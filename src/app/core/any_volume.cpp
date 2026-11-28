@@ -49,6 +49,7 @@ int bytesPerVoxel(VoxelType type) noexcept
         case VoxelType::UInt16:
         case VoxelType::Int16:
             return 2;
+        case VoxelType::Int32:
         case VoxelType::Float32:
             return 4;
     }
@@ -67,6 +68,8 @@ VoxelType AnyVolume::type() const noexcept
             return VoxelType::UInt16;
         case 2:
             return VoxelType::Int16;
+        case 3:
+            return VoxelType::Int32;
         default:
             return VoxelType::Float32;
     }

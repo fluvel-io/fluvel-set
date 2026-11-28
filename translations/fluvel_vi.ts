@@ -108,47 +108,101 @@ R: %3  G: %4  B: %5</translation>
         <translation> · Khung hình bị loại bỏ: %1% (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="190"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="515"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>Kích thước của khối phải là số dương.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="196"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="295"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="462"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="521"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="655"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>Khối quá lớn (%1 x %2 x %3 voxel).</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="204"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="265"/>
+        <source>%1 is shorter than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="353"/>
+        <source>The compressed data of %1 is damaged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="476"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="529"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="575"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="591"/>
         <source>Cannot open %1: %2</source>
         <translation>Không thể mở %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="211"/>
-        <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of 8 bits.</source>
-        <translation>Tệp có %1 byte nhưng cần %2 byte cho %3 x %4 x %5 voxel 8 bit.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="223"/>
-        <source>The file probably holds voxels of %1 bits: only 8 bits are supported for now.</source>
-        <translation>Tệp có thể chứa voxel %1 bit: hiện chỉ hỗ trợ 8 bit.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="231"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="240"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="286"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="284"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="322"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="491"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="563"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="581"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="597"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="646"/>
         <source>Cannot read %1: %2</source>
         <translation>Không thể đọc %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="258"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="505"/>
+        <source>The data of %1 is compressed, which this version cannot read.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="536"/>
+        <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="552"/>
+        <source>The size of the file matches voxels of %1 bits.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="612"/>
+        <source>Unsupported volume format: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_loader.cpp" line="618"/>
         <source>No image to load.</source>
         <translation>Không có ảnh để tải.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="304"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="665"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 có kích thước %2 x %3 nhưng ảnh đầu tiên là %4 x %5. Tất cả các ảnh phải có cùng kích thước.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="30"/>
+        <source>The header has no &quot;%1&quot; field.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="35"/>
+        <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="301"/>
+        <source>This is not a NRRD file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="394"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="600"/>
+        <source>The volume must have 3 dimensions, this one has %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="474"/>
+        <source>The end of the header was not found.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -669,6 +723,29 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/components/configuration_actions_widget.cpp" line="33"/>
         <source>Preferences...</source>
         <translation>Tùy chọn...</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::ContrastControl</name>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="40"/>
+        <source>Reset</source>
+        <translation type="unfinished">Đặt lại</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="42"/>
+        <source>Values below the minimum are shown black, values above the maximum white.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="46"/>
+        <source>Minimum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="48"/>
+        <source>Maximum</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1620,69 +1697,109 @@ hoặc chọn Tệp → Mở</translation>
 <context>
     <name>fluvel::RawVolumeDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="35"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="36"/>
         <source>Open raw volume</source>
         <translation>Mở khối thô</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="50"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="51"/>
         <source> bytes</source>
         <translation> byte</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="51"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="52"/>
         <source>Number of bytes to skip at the beginning of the file.</source>
         <translation>Số byte bỏ qua ở đầu tệp.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="53"/>
-        <source>8-bit voxels (one byte per voxel)</source>
-        <translation>Voxel 8 bit (một byte cho mỗi voxel)</translation>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="55"/>
+        <source>8-bit unsigned</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="56"/>
+        <source>16-bit unsigned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="57"/>
+        <source>16-bit signed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="58"/>
+        <source>32-bit signed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="59"/>
+        <source>32-bit float</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="62"/>
+        <source>Little endian (most files)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="63"/>
+        <source>Big endian</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="64"/>
+        <source>Order of the bytes of the voxels of 16 bits or more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="67"/>
         <source>File:</source>
         <translation>Tệp:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="57"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="68"/>
         <source>Width:</source>
         <translation>Chiều rộng:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="58"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="69"/>
         <source>Height:</source>
         <translation>Chiều cao:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="59"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="70"/>
         <source>Depth (number of slices):</source>
         <translation>Chiều sâu (số lát cắt):</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="60"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="71"/>
         <source>Header:</source>
         <translation>Tiêu đề:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="61"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="72"/>
         <source>Data type:</source>
         <translation>Kiểu dữ liệu:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="116"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="73"/>
+        <source>Byte order:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="138"/>
         <source>The sizes match the file (%1 bytes).</source>
         <translation>Kích thước khớp với tệp (%1 byte).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="120"/>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="142"/>
         <source>The sizes do not match the file: %1 bytes expected, %2 bytes in the file.</source>
         <translation>Kích thước không khớp với tệp: cần %1 byte, tệp có %2 byte.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="126"/>
-        <source>The file name suggests voxels that are not 8-bit: only 8-bit voxels are supported for now.</source>
-        <translation>Tên tệp gợi ý voxel không phải 8 bit: hiện chỉ hỗ trợ voxel 8 bit.</translation>
+        <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="148"/>
+        <source>The file name suggests a voxel type that is not supported.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2390,126 +2507,165 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeSliceView</name>
+    <message>
+        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="117"/>
+        <source>Right-click and drag to adjust the contrast.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="85"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="86"/>
         <source>Fluvel Set - Volume</source>
         <translation>Fluvel Set - Khối</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="123"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="124"/>
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="124"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="125"/>
         <source>Coronal</source>
         <translation>Coronal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="126"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="127"/>
         <source>Sagittal</source>
         <translation>Sagittal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="130"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="132"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
         <source>3D view (work in progress)</source>
         <translation>Chế độ xem 3D (đang phát triển)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="146"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
+        <source>Contrast</source>
+        <translation type="unfinished">Độ tương phản</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="166"/>
+        <source>&amp;View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="174"/>
         <source>Open image &amp;series...</source>
         <translation>Mở &amp;chuỗi ảnh...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="177"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Tải nhiều ảnh (hoặc một TIFF nhiều trang) thành khối, mỗi ảnh là một lát cắt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="151"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="179"/>
         <source>Open &amp;folder...</source>
         <translation>Mở &amp;thư mục...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="152"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="180"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Tải tất cả ảnh trong một thư mục thành khối.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="154"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="182"/>
+        <source>Open &amp;NRRD or MetaImage...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="184"/>
+        <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="187"/>
         <source>Open &amp;raw volume...</source>
         <translation>Mở khối &amp;thô...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="155"/>
-        <source>Load a raw file of 8-bit voxels. Its sizes are asked, since the file does not contain them.</source>
-        <translation>Tải một tệp thô chứa voxel 8 bit. Kích thước được yêu cầu vì tệp không chứa chúng.</translation>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="189"/>
+        <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="158"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="192"/>
         <source>&amp;File</source>
         <translation>&amp;Tệp</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="175"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="211"/>
         <source>Images (%1)</source>
         <translation>Ảnh (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="178"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="214"/>
         <source>Open image series</source>
         <translation>Mở chuỗi ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="233"/>
         <source>Open folder</source>
         <translation>Mở thư mục</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="208"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="242"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="283"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="308"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="349"/>
         <source>Error</source>
         <translation>Lỗi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="208"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>No supported image found in this folder.</source>
         <translation>Không tìm thấy ảnh được hỗ trợ trong thư mục này.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="231"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="267"/>
+        <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="270"/>
+        <source>Open NRRD or MetaImage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="297"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Khối thô (*.raw *.bin *.vol *.img *.dat);;Tất cả tệp (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="233"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="299"/>
         <source>Open raw volume</source>
         <translation>Mở khối thô</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="263"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Loading the volume...</source>
         <translation>Đang tải khối...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="263"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="355"/>
         <source>Fluvel Set - Volume - %1</source>
         <translation>Fluvel Set - Khối - %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="356"/>
         <source>Volume loaded: %1 x %2 x %3</source>
         <translation>Đã tải khối: %1 x %2 x %3</translation>
     </message>

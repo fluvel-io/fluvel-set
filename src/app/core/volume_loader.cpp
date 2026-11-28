@@ -185,7 +185,8 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
     p.height = h;
     p.depth = d;
 
-    // "uint16" must be tested before "int16", which it contains.
+    // "uint16" must be tested before "int16", which it contains. A name with "uint32" is not
+    // supported, so it never reaches the test of "int32".
     if (!nameSuggestsUnsupportedVoxelType(name))
     {
         const auto has = [&name](const char* word)
@@ -197,6 +198,8 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
             p.type = VoxelType::UInt16;
         else if (has("int16"))
             p.type = VoxelType::Int16;
+        else if (has("int32"))
+            p.type = VoxelType::Int32;
         else if (has("float"))
             p.type = VoxelType::Float32;
     }
@@ -206,7 +209,7 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
 
 bool nameSuggestsUnsupportedVoxelType(const QString& fileName)
 {
-    static const QRegularExpression re(QStringLiteral("u?int(32|64)|double|float64"),
+    static const QRegularExpression re(QStringLiteral("uint(32|64)|int64|double|float64"),
                                        QRegularExpression::CaseInsensitiveOption);
 
     return re.match(QFileInfo(fileName).fileName()).hasMatch();
@@ -225,6 +228,7 @@ void swapBytes(T* data, std::size_t count)
         {
             if constexpr (std::is_same_v<T, float>)
             {
+                // A float is swapped through an integer of the same size.
                 std::uint32_t bits = 0;
                 std::memcpy(&bits, &data[i], sizeof(bits));
                 bits = std::byteswap(bits);
@@ -428,6 +432,9 @@ Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int heigh
                                              orientation, progress);
         case VoxelType::Int16:
             return readVoxels<std::int16_t>(source, width, height, depth, bigEndian, spacing,
+                                            orientation, progress);
+        case VoxelType::Int32:
+            return readVoxels<std::int32_t>(source, width, height, depth, bigEndian, spacing,
                                             orientation, progress);
         case VoxelType::Float32:
             return readVoxels<float>(source, width, height, depth, bigEndian, spacing, orientation,

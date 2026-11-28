@@ -137,6 +137,9 @@ std::optional<VoxelType> nrrdType(const QString& name)
         t == "uint16_t")
         return VoxelType::UInt16;
 
+    if (t == "int" || t == "signed int" || t == "int32" || t == "int32_t")
+        return VoxelType::Int32;
+
     if (t == "float")
         return VoxelType::Float32;
 
@@ -492,6 +495,9 @@ std::optional<VoxelType> metaType(const QString& name)
 
     if (t == "MET_USHORT")
         return VoxelType::UInt16;
+
+    if (t == "MET_INT")
+        return VoxelType::Int32;
 
     if (t == "MET_FLOAT")
         return VoxelType::Float32;

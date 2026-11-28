@@ -89,7 +89,8 @@ struct RawParameters
  * @brief Guesses the sizes of a raw volume from its file name.
  *
  * Recognizes names like "tooth_103x94x161_uint8.raw" (width x height x depth). The voxel type
- * is also read from the name when it contains uint8, uint16, int16 or float (uint8 otherwise).
+ * is also read from the name when it contains uint8, uint16, int16, int32 or float (uint8
+ * otherwise).
  *
  * @return The parameters found, with no header, or std::nullopt if the name does not contain
  *         the sizes.
@@ -98,7 +99,7 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName);
 
 /**
  * @brief Tells whether the file name announces a voxel type that is not supported
- *        (32 or 64-bit integers, double).
+ *        (unsigned 32-bit or 64-bit integers, double).
  */
 bool nameSuggestsUnsupportedVoxelType(const QString& fileName);
 

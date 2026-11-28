@@ -22,6 +22,7 @@ enum class VoxelType
     UInt8,
     UInt16,
     Int16,
+    Int32,
     Float32
 };
 
@@ -58,7 +59,8 @@ class AnyVolume
 public:
     using Storage =
         std::variant<fluvel_ip::VolumeOwner<std::uint8_t>, fluvel_ip::VolumeOwner<std::uint16_t>,
-                     fluvel_ip::VolumeOwner<std::int16_t>, fluvel_ip::VolumeOwner<float>>;
+                     fluvel_ip::VolumeOwner<std::int16_t>, fluvel_ip::VolumeOwner<std::int32_t>,
+                     fluvel_ip::VolumeOwner<float>>;
 
     /// Empty volume.
     AnyVolume() = default;
