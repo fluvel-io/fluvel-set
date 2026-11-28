@@ -18,7 +18,8 @@ namespace fluvel
  *
  * It is a child of the widget it decorates, follows its size, and lets the mouse go through.
  * The letters follow the usual medical convention (not translated): Left, Right, Inferior
- * (feet), Superior (head), Posterior (back) and Anterior (front).
+ * (feet), Superior (head), Posterior (back) and Anterior (front). Each axis has the color of the
+ * plane it is perpendicular to (see planeColor()), so it cannot be mistaken for another plane.
  */
 class CompassOverlay final : public QWidget
 {

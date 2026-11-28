@@ -3,6 +3,8 @@
 
 #include "compass_overlay.hpp"
 
+#include "volume_plane_style.hpp"
+
 #include <QEvent>
 #include <QPainter>
 #include <QPen>
@@ -60,14 +62,21 @@ void CompassOverlay::paintEvent(QPaintEvent*)
     static const char* const kNegative[3] = {"R", "S", "A"};
     static const char* const kPositive[3] = {"L", "I", "P"};
 
+    // Each axis has the color of the plane it is perpendicular to: left-right for the sagittal
+    // plane, feet-head for the axial one and back-front for the coronal one.
+    static const fluvel_ip::VolumeAxis kPlanes[3] = {fluvel_ip::VolumeAxis::Sagittal,
+                                                     fluvel_ip::VolumeAxis::Axial,
+                                                     fluvel_ip::VolumeAxis::Coronal};
+
     const QPointF center(width() / 2.0, height() / 2.0);
 
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.setPen(QPen(QColor(255, 235, 59, 200), 1.5));
 
     for (int k = 0; k < 3; ++k)
     {
+        painter.setPen(QPen(planeColor(kPlanes[k]), 1.5));
+
         const QPointF tip((*axes_)[k].x() * kRadius, (*axes_)[k].y() * kRadius);
         const double length = std::hypot(tip.x(), tip.y());
 
