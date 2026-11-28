@@ -38,8 +38,8 @@ public:
      * The current range becomes @p defaultWindow. The control is disabled when
      * @p lowest >= @p highest (nothing to adjust).
      *
-     * @param lowest Smallest value of the volume (widened to include @p defaultWindow).
-     * @param highest Largest value of the volume (widened to include @p defaultWindow).
+     * @param lowest Smallest value to reach (widened to include @p defaultWindow).
+     * @param highest Largest value to reach (widened to include @p defaultWindow).
      * @param defaultWindow Range restored by the reset button.
      * @param integerValues True to show whole numbers (integer voxels).
      * @param histogram Number of voxels for each value, drawn above the slider.

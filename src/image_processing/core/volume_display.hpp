@@ -109,8 +109,8 @@ std::pair<double, double> valueRange(const VolumeView<T>& volume)
  * @brief Number of voxels for each range of values of a volume.
  *
  * The values between @c low and @c high are split into @c counts.size() bins of the same
- * width. For a volume of integers whose values fit, there is one bin per value (@c exact), so
- * nothing is lost.
+ * width. For a volume of integers whose values fit (every 16-bit volume does), there is one bin
+ * per value (@c exact), so nothing is lost.
  */
 struct VoxelHistogram
 {
@@ -143,6 +143,92 @@ struct VoxelHistogram
 
         const double width = (high - low) / static_cast<double>(counts.size());
         return low + (static_cast<double>(index) + 0.5) * width;
+    }
+
+    /**
+     * @brief Copy without the voxels of a padding value.
+     *
+     * Scanners fill what is outside their field of view with one value, often the largest or the
+     * smallest of the file, far from the other values. The largest (or smallest) value is taken
+     * for such a value, and its voxels are removed, when it is shared by more than @p minShare of
+     * the voxels and the next value present is farther than @p minGap of the range. The zero of
+     * the air of an MRI, which is next to the other values, is therefore kept.
+     *
+     * @param minShare Fraction of the voxels (0.01 = 1 %).
+     * @param minGap Fraction of the number of bins (0.05 = 5 %).
+     */
+    VoxelHistogram withoutPadding(double minShare, double minGap) const
+    {
+        VoxelHistogram out = *this;
+
+        const double limit = minShare * static_cast<double>(total());
+        const double gap = minGap * static_cast<double>(counts.size());
+
+        std::size_t first = 0;
+        std::size_t last = counts.size();
+
+        while (first < last && counts[first] == 0)
+            ++first;
+
+        while (last > first && counts[last - 1] == 0)
+            --last;
+
+        // Fewer than two different values: nothing to compare with.
+        if (last - first < 2)
+            return out;
+
+        std::size_t second = first + 1;
+
+        while (counts[second] == 0)
+            ++second;
+
+        std::size_t beforeLast = last - 2;
+
+        while (counts[beforeLast] == 0)
+            --beforeLast;
+
+        const bool lowIsPadding =
+            static_cast<double>(counts[first]) > limit && static_cast<double>(second - first) > gap;
+
+        const bool highIsPadding = static_cast<double>(counts[last - 1]) > limit &&
+                                   static_cast<double>(last - 1 - beforeLast) > gap;
+
+        if (lowIsPadding)
+            out.counts[first] = 0;
+
+        if (highIsPadding)
+            out.counts[last - 1] = 0;
+
+        return out;
+    }
+
+    /**
+     * @brief Smallest and largest values that are present.
+     *
+     * For bins wider than one value, the edges of the first and of the last bin that is not
+     * empty. @c low and @c high for an empty histogram.
+     */
+    std::pair<double, double> occupiedRange() const noexcept
+    {
+        std::size_t first = 0;
+        std::size_t last = counts.size();
+
+        while (first < last && counts[first] == 0)
+            ++first;
+
+        while (last > first && counts[last - 1] == 0)
+            --last;
+
+        if (first == last)
+            return {low, high};
+
+        if (exact)
+            return {low + static_cast<double>(first), low + static_cast<double>(last - 1)};
+
+        const double width = (high - low) / static_cast<double>(counts.size());
+
+        return {low + static_cast<double>(first) * width,
+                std::min(high, low + static_cast<double>(last) * width)};
     }
 
     /**
@@ -188,7 +274,7 @@ struct VoxelHistogram
 template <Voxel T>
 [[nodiscard]]
 VoxelHistogram voxelHistogram(const VolumeView<T>& volume, double low, double high,
-                              std::size_t maxBins = 4096)
+                              std::size_t maxBins = 65536)
 {
     VoxelHistogram h;
     h.low = low;

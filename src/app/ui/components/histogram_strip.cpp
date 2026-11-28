@@ -79,7 +79,13 @@ void HistogramStrip::computeColumns()
     // Each bin goes to the column of its middle value (several bins can share a column).
     for (std::size_t i = 0; i < histogram_.counts.size(); ++i)
     {
-        const auto x = static_cast<std::size_t>(xOf(histogram_.binValue(i)) - left_);
+        const double value = histogram_.binValue(i);
+
+        // Values outside the strip (a padding value) are not drawn.
+        if (value < lowest_ || value > highest_)
+            continue;
+
+        const auto x = static_cast<std::size_t>(xOf(value) - left_);
         filled[x] = true;
 
         sums[x] += static_cast<double>(histogram_.counts[i]);

@@ -15,6 +15,11 @@ namespace
 /// Fraction of the voxels left out at each end of the default window.
 constexpr double kDefaultWindowFraction = 0.01;
 
+/// Share of the voxels of a padding value, and distance to the other values (fraction of the
+/// range).
+constexpr double kPaddingMinShare = 0.01;
+constexpr double kPaddingMinGap = 0.05;
+
 /// Mirrors a gray image from left to right and/or from top to bottom.
 void flip(fluvel_ip::ImageOwner& image, bool horizontal, bool vertical)
 {
@@ -134,6 +139,8 @@ int AnyVolume::sliceCount(fluvel_ip::VolumeAxis axis) const noexcept
 
 void AnyVolume::computeDefaultWindow()
 {
+    displayRange_ = range_;
+
     if (type() == VoxelType::UInt8)
     {
         defaultWindow_ = {0.0, 255.0};
@@ -142,8 +149,17 @@ void AnyVolume::computeDefaultWindow()
 
     defaultWindow_ = {range_.first, range_.second};
 
-    const double low = histogram_.percentile(kDefaultWindowFraction);
-    const double high = histogram_.percentile(1.0 - kDefaultWindowFraction);
+    // A padding value (outside the field of view of a scanner) must not count: it can be shared
+    // by more than 1 % of the voxels and would become the end of the range.
+    const auto data = histogram_.withoutPadding(kPaddingMinShare, kPaddingMinGap);
+
+    if (data.total() == 0)
+        return;
+
+    displayRange_ = data.occupiedRange();
+
+    const double low = data.percentile(kDefaultWindowFraction);
+    const double high = data.percentile(1.0 - kDefaultWindowFraction);
 
     if (high > low)
         defaultWindow_ = {low, high};

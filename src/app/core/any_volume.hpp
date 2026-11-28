@@ -121,6 +121,20 @@ public:
         return range_;
     }
 
+    /**
+     * @brief Range of values worth showing: the values of the volume without a padding value.
+     *
+     * Same as valueRange(), except when a value shared by many voxels and far from the others
+     * (the outside of the field of view of a scanner) hides the useful values: the range is then
+     * the one of the other values. Always contains defaultWindow() (except for 8 bits, which
+     * keeps the whole range).
+     */
+    [[nodiscard]]
+    std::pair<double, double> displayRange() const noexcept
+    {
+        return displayRange_;
+    }
+
     /// Number of voxels for each range of values, computed once at construction.
     [[nodiscard]]
     const fluvel_ip::VoxelHistogram& histogram() const noexcept
@@ -132,9 +146,10 @@ public:
      * @brief Window shown by default.
      *
      * 0..255 for 8 bits. Otherwise the values between the 1st and the 99th percentile, so
-     * that a few very high or very low voxels (padding value, noise) do not squeeze the
-     * interesting values into a few gray levels. The whole value range when these two
-     * percentiles are equal.
+     * that a few very high or very low voxels (noise) do not squeeze the interesting values into
+     * a few gray levels. A padding value shared by more than 1 % of the voxels (the outside of the
+     * field of view of a scanner) is not counted. The whole value range when these two percentiles
+     * are equal.
      */
     [[nodiscard]]
     fluvel_ip::VoxelWindow defaultWindow() const noexcept
@@ -170,6 +185,7 @@ private:
     Storage storage_;
     VolumeOrientation orientation_;
     std::pair<double, double> range_{0.0, 0.0};
+    std::pair<double, double> displayRange_{0.0, 0.0};
     fluvel_ip::VoxelHistogram histogram_;
     fluvel_ip::VoxelWindow defaultWindow_{0.0, 0.0};
 };

@@ -371,7 +371,7 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     // The views start with the default window of the volume: the control must show the same.
     if (volume_ && !volume_->isEmpty())
     {
-        const auto [lowest, highest] = volume_->valueRange();
+        const auto [lowest, highest] = volume_->displayRange();
         contrastControl_->setLimits(lowest, highest, volume_->defaultWindow(),
                                     volume_->type() != VoxelType::Float32, volume_->histogram());
     }
