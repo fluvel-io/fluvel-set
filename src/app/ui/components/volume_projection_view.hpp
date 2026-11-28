@@ -13,7 +13,11 @@
 #include <optional>
 #include <thread>
 
+class QComboBox;
+class QLabel;
 class QRadioButton;
+class QSlider;
+class QTimer;
 
 namespace fluvel
 {
@@ -28,6 +32,11 @@ class SliceCanvas;
  * radio buttons put the volume back in the axial, coronal or sagittal view (the chosen one is
  * remembered between two runs, coronal the first time). A small compass shows where the
  * patient is.
+ *
+ * A list chooses what a pixel takes from the voxels behind it: the largest value (MIP), the
+ * largest value after a fade with the distance, so that what is near is not hidden by brighter
+ * things behind, or the top of the first structure above a threshold (local maximum). A slider
+ * sets the fade or the threshold. These choices are remembered between two runs.
  *
  * The images are computed in a worker thread, so the window stays responsive. While the volume
  * is turned, a fast and coarse image is computed (from a reduced copy of a large volume); the
@@ -62,6 +71,18 @@ public:
     /// Turns the volume to the given direction, with the full quality image at the end.
     void setCamera(const fluvel_ip::ProjectionCamera& camera);
 
+    /// What a pixel takes from the voxels behind it.
+    fluvel_ip::RenderMode mode() const;
+
+    /// Chooses what a pixel takes from the voxels behind it.
+    void setMode(fluvel_ip::RenderMode mode);
+
+    /// Fade (depth mode) or threshold (local mode), from 0 to 100 %.
+    int strength() const;
+
+    /// Sets the fade of the current mode (depth) or its threshold (local), from 0 to 100 %.
+    void setStrength(int percent);
+
     /// True while an image is being computed (for the tests).
     bool isBusy() const;
 
@@ -87,6 +108,16 @@ private:
     void updateCanvas();
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked);
 
+    /// Shows the slider and its label for the current mode.
+    void updateModeControls();
+
+    /// Options of the rendering for the current mode, window and volume.
+    fluvel_ip::RenderOptions modeOptions() const;
+
+    /// A change of the mode, the fade, the threshold or (in local mode) the window: a fast image
+    /// at once, and the full one when nothing has changed for a moment.
+    void settingsChanged();
+
     fluvel_ip::ProjectionCamera camera_;
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
@@ -108,8 +139,18 @@ private:
     /// A new fast image is wanted as soon as the one in progress is done.
     bool previewPending_{false};
 
+    fluvel_ip::RenderMode mode_{fluvel_ip::RenderMode::Maximum};
+
+    /// Fade of the depth mode and threshold of the local mode, in percent.
+    int depthPercent_{60};
+    int thresholdPercent_{50};
+
     SliceCanvas* canvas_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
+    QComboBox* modeCombo_{nullptr};
+    QSlider* strengthSlider_{nullptr};
+    QLabel* strengthLabel_{nullptr};
+    QTimer* settleTimer_{nullptr};
 };
 
 } // namespace fluvel

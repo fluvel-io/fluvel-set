@@ -6,10 +6,15 @@
 #include "image_adapters.hpp"
 #include "volume_slice_view.hpp"
 
+#include <QComboBox>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QMetaObject>
 #include <QRadioButton>
 #include <QSettings>
+#include <QSignalBlocker>
+#include <QSlider>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -23,6 +28,12 @@ namespace
 {
 
 constexpr auto kAxisKey = "volume/mip_axis";
+constexpr auto kModeKey = "volume/mip_mode";
+constexpr auto kDepthKey = "volume/mip_depth";
+constexpr auto kThresholdKey = "volume/mip_threshold";
+
+/// Time without any change of the settings before the full image is computed.
+constexpr int kSettleMilliseconds = 200;
 
 /// Largest side of the full image, in pixels.
 constexpr int kMaxImageSide = 720;
@@ -163,9 +174,58 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
 
     buttonRow->addStretch(1);
 
+    modeCombo_ = new QComboBox(this);
+    modeCombo_->addItem(tr("Maximum"), static_cast<int>(fluvel_ip::RenderMode::Maximum));
+    modeCombo_->addItem(tr("Depth"), static_cast<int>(fluvel_ip::RenderMode::DepthWeighted));
+    modeCombo_->addItem(tr("Local"), static_cast<int>(fluvel_ip::RenderMode::Local));
+    modeCombo_->setItemData(0, tr("The largest value along each line of voxels."), Qt::ToolTipRole);
+    modeCombo_->setItemData(1,
+                            tr("The largest value, with the voxels at the back darkened: what is "
+                               "near is not hidden by brighter things behind."),
+                            Qt::ToolTipRole);
+    modeCombo_->setItemData(2,
+                            tr("The top of the first structure above a threshold: a bright "
+                               "structure behind does not hide it."),
+                            Qt::ToolTipRole);
+
+    strengthSlider_ = new QSlider(Qt::Horizontal, this);
+    strengthSlider_->setRange(0, 100);
+
+    strengthLabel_ = new QLabel(this);
+    strengthLabel_->setMinimumWidth(40);
+    strengthLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+
+    settleTimer_ = new QTimer(this);
+    settleTimer_->setSingleShot(true);
+    settleTimer_->setInterval(kSettleMilliseconds);
+
+    connect(settleTimer_, &QTimer::timeout, this,
+            [this]
+            {
+                requestImage(true);
+            });
+
+    connect(modeCombo_, &QComboBox::activated, this,
+            [this](int index)
+            {
+                setMode(static_cast<fluvel_ip::RenderMode>(modeCombo_->itemData(index).toInt()));
+            });
+
+    connect(strengthSlider_, &QSlider::valueChanged, this,
+            [this](int percent)
+            {
+                setStrength(percent);
+            });
+
+    auto* modeRow = new QHBoxLayout;
+    modeRow->addWidget(modeCombo_);
+    modeRow->addWidget(strengthSlider_, 1);
+    modeRow->addWidget(strengthLabel_);
+
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(canvas_, 1);
+    layout->addLayout(modeRow);
     layout->addLayout(buttonRow);
 
     // The first time, the view of the front of the patient (coronal) is the usual one.
@@ -179,6 +239,17 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
 
     camera_ = cameraOf(axis);
     updateButtons(axis);
+
+    const int savedMode = settings.value(kModeKey, 0).toInt();
+
+    if (savedMode >= 0 && savedMode < modeCombo_->count())
+        mode_ = static_cast<fluvel_ip::RenderMode>(savedMode);
+
+    depthPercent_ = std::clamp(settings.value(kDepthKey, depthPercent_).toInt(), 0, 100);
+    thresholdPercent_ =
+        std::clamp(settings.value(kThresholdKey, thresholdPercent_).toInt(), 0, 100);
+
+    updateModeControls();
     updateCanvas();
 }
 
@@ -216,6 +287,94 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
 {
     window_ = window;
     updateCanvas();
+
+    // The threshold of the local mode is a share of the window: the image must be computed again.
+    if (mode_ == fluvel_ip::RenderMode::Local)
+        settingsChanged();
+}
+
+fluvel_ip::RenderMode VolumeProjectionView::mode() const
+{
+    return mode_;
+}
+
+void VolumeProjectionView::setMode(fluvel_ip::RenderMode mode)
+{
+    if (mode == mode_)
+        return;
+
+    mode_ = mode;
+
+    QSettings settings;
+    settings.setValue(kModeKey, static_cast<int>(mode_));
+
+    const int index = modeCombo_->findData(static_cast<int>(mode_));
+    modeCombo_->setCurrentIndex(index);
+
+    updateModeControls();
+    settingsChanged();
+}
+
+int VolumeProjectionView::strength() const
+{
+    return mode_ == fluvel_ip::RenderMode::Local ? thresholdPercent_ : depthPercent_;
+}
+
+void VolumeProjectionView::setStrength(int percent)
+{
+    percent = std::clamp(percent, 0, 100);
+
+    if (mode_ == fluvel_ip::RenderMode::Maximum || percent == strength())
+        return;
+
+    const bool local = mode_ == fluvel_ip::RenderMode::Local;
+
+    (local ? thresholdPercent_ : depthPercent_) = percent;
+
+    QSettings settings;
+    settings.setValue(local ? kThresholdKey : kDepthKey, percent);
+
+    updateModeControls();
+    settingsChanged();
+}
+
+void VolumeProjectionView::updateModeControls()
+{
+    const bool maximum = mode_ == fluvel_ip::RenderMode::Maximum;
+
+    {
+        const QSignalBlocker blocker(strengthSlider_);
+        strengthSlider_->setValue(strength());
+    }
+
+    strengthSlider_->setEnabled(!maximum);
+    strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(strength()));
+
+    strengthSlider_->setToolTip(
+        mode_ == fluvel_ip::RenderMode::Local
+            ? tr("Brightness, as a share of the contrast window, that a structure must reach to "
+                 "hide what is behind it.")
+            : tr("How much the voxels at the back are darkened."));
+}
+
+fluvel_ip::RenderOptions VolumeProjectionView::modeOptions() const
+{
+    fluvel_ip::RenderOptions options;
+    options.mode = mode_;
+    options.depthStrength = depthPercent_ / 100.0;
+    options.threshold = window_.low + (thresholdPercent_ / 100.0) * (window_.high - window_.low);
+
+    // Fade toward the lowest value of the volume, which is shown as black.
+    if (volume_ && !volume_->isEmpty())
+        options.depthFloor = volume_->displayRange().first;
+
+    return options;
+}
+
+void VolumeProjectionView::settingsChanged()
+{
+    requestImage(false);
+    settleTimer_->start();
 }
 
 void VolumeProjectionView::setView(fluvel_ip::VolumeAxis axis)
@@ -278,10 +437,11 @@ void VolumeProjectionView::requestImage(bool finalImage)
     const auto volume = volume_;
     const auto reducedAtStart = reduced_;
     const auto camera = camera_;
+    const auto modeSettings = modeOptions();
     const bool large = voxelCount(*volume) >= kReduceFromVoxels;
 
     worker_ = std::thread(
-        [this, generation, cancel, volume, reducedAtStart, camera, finalImage, large]
+        [this, generation, cancel, volume, reducedAtStart, camera, modeSettings, finalImage, large]
         {
             auto reduced = reducedAtStart;
 
@@ -303,7 +463,7 @@ void VolumeProjectionView::requestImage(bool finalImage)
                 const auto fullGeometry = imageGeometry(*volume, kMaxImageSide);
                 const int side = std::max(kMinImageSide, fullGeometry.side / 3);
 
-                fluvel_ip::RenderOptions options;
+                fluvel_ip::RenderOptions options = modeSettings;
                 options.stepScale = large ? 1.0 : 2.0;
                 options.cancel = cancel.get();
 
@@ -328,7 +488,7 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
             const auto geometry = imageGeometry(*volume, kMaxImageSide);
 
-            fluvel_ip::RenderOptions options;
+            fluvel_ip::RenderOptions options = modeSettings;
             options.cancel = cancel.get();
 
             auto projection = volume->renderProjection(camera, geometry.side, geometry.side,

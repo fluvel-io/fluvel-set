@@ -53,6 +53,28 @@ struct VolumeRenderFrame
     double signZ{1.0}; ///< Index z grows toward the bottom of the screen (+1) or the top (-1).
 };
 
+/// What a pixel takes from the voxels met along its ray.
+enum class RenderMode
+{
+    /// The largest value (maximum intensity projection).
+    Maximum,
+
+    /**
+     * The largest value after the values have been faded with the distance to the viewer: a
+     * voxel at the back counts less than the same voxel at the front, so the structures near the
+     * viewer are not hidden by brighter ones behind. See RenderOptions::depthStrength.
+     */
+    DepthWeighted,
+
+    /**
+     * Local maximum projection: the ray stops on the first structure above a threshold, at the
+     * top of that structure, so a bright structure behind does not hide it. When no value
+     * reaches the threshold, the largest value of the ray is used. See
+     * RenderOptions::threshold.
+     */
+    Local
+};
+
 /// Quality and speed of the rendering.
 struct RenderOptions
 {
@@ -78,6 +100,22 @@ struct RenderOptions
      * thrown away. It lets the caller start a new image when the camera moves again.
      */
     const std::atomic<bool>* cancel{nullptr};
+
+    /// What a pixel takes from its ray.
+    RenderMode mode{RenderMode::Maximum};
+
+    /**
+     * @brief Loss of brightness at the back of the volume for RenderMode::DepthWeighted, from 0
+     *        (none: the same as Maximum) to 1 (the back of the volume is black).
+     */
+    double depthStrength{0.5};
+
+    /// Value toward which the values fade for RenderMode::DepthWeighted (usually the lowest
+    /// value of the volume, shown as black).
+    double depthFloor{0.0};
+
+    /// Value that a structure must reach to stop the ray, for RenderMode::Local.
+    double threshold{0.0};
 };
 
 /**
@@ -116,6 +154,10 @@ inline std::array<std::array<double, 3>, 3> cameraMatrix(const ProjectionCamera&
 
 namespace detail
 {
+
+/// Local mode: share of the height of a structure (above the threshold) that the values must
+/// lose to end it. A small noise on the top does not stop the ray.
+constexpr double kLocalFall = 0.1;
 
 struct Vec3
 {
@@ -259,6 +301,10 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
 
                 double best = std::numeric_limits<double>::quiet_NaN();
 
+                // Local mode: the top of the first structure above the threshold.
+                double peak = std::numeric_limits<double>::quiet_NaN();
+                bool onStructure = false;
+
                 double fx = fx0;
                 double fy = fy0;
                 double fz = fz0;
@@ -307,9 +353,56 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                     }
 
                     // NaN voxels are ignored; the first usable value starts the maximum.
-                    if (value == value && !(best >= value))
-                        best = value;
+                    if (!(value == value))
+                        continue;
+
+                    switch (options.mode)
+                    {
+                        case RenderMode::Maximum:
+                            if (!(best >= value))
+                                best = value;
+                            break;
+
+                        case RenderMode::DepthWeighted:
+                        {
+                            // The depth is the distance from the screen plane, in [0, 1].
+                            const double depth = (t0 + n * step) / (2.0 * radius);
+                            const double weight = 1.0 - options.depthStrength * depth;
+                            const double faded =
+                                options.depthFloor + (value - options.depthFloor) * weight;
+
+                            if (!(best >= faded))
+                                best = faded;
+                            break;
+                        }
+
+                        case RenderMode::Local:
+                            if (!(best >= value))
+                                best = value; // fallback: the largest value of the ray
+
+                            if (!onStructure)
+                            {
+                                if (value >= options.threshold)
+                                {
+                                    onStructure = true;
+                                    peak = value;
+                                }
+                            }
+                            else if (value > peak)
+                            {
+                                peak = value;
+                            }
+                            else if (value < peak - detail::kLocalFall * (peak - options.threshold))
+                            {
+                                // The values went down: the top of the structure is behind us.
+                                n = count;
+                            }
+                            break;
+                    }
                 }
+
+                if (options.mode == RenderMode::Local && onStructure)
+                    best = peak;
 
                 dst[i] = best;
             }
