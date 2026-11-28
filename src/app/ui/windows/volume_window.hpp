@@ -82,6 +82,7 @@ private:
 
     VolumeCursor* cursor_{nullptr};
     QLabel* probeLabel_{nullptr};
+    QAction* linkZoomAct_{nullptr};
 
     VolumeSliceView* axialView_{nullptr};
     VolumeSliceView* coronalView_{nullptr};

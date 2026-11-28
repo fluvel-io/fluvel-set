@@ -120,12 +120,23 @@ public:
      */
     void setCursor(VolumeCursor* cursor);
 
+    /**
+     * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
+     *
+     * Used to give the views of one volume the same zoom. A zoomed view is centered on the
+     * point of the cursor. It does not emit zoomChanged().
+     */
+    void setZoomRatio(double ratio);
+
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
 signals:
     /// Emitted when the displayed slice changes.
     void sliceChanged(int index);
+
+    /// Emitted when the user zooms this view: its zoom as a ratio of the fitted size (1 = fitted).
+    void zoomChanged(double ratio);
 
     /// Emitted while the middle button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);
@@ -140,6 +151,15 @@ private:
     void pick(const QPoint& pos);
 
     void updateCrosshair();
+
+    /// Zoom of the viewer as a ratio of the size that shows the whole slice.
+    double zoomRatio() const;
+
+    /// Position of the cursor in the scene of the viewer.
+    QPointF cursorScenePos() const;
+
+    /// Scrolls a zoomed view when the cursor has left it.
+    void keepCursorVisible();
 
     /// Width of a pixel of the slice divided by its height, from the voxel spacing.
     double pixelAspect() const;
@@ -160,6 +180,15 @@ private:
 
     /// Width of the image given to the viewer divided by the number of columns of the slice.
     double columnScale_{1.0};
+
+    /// Pixel of the slice the cursor was at, to see whether the cursor moved inside the slice.
+    std::array<int, 2> lastPixel_{-1, -1};
+
+    /// True while this view moves the cursor itself (it must not scroll under the mouse).
+    bool picking_{false};
+
+    /// True while a zoom coming from another view is applied (not to be sent back).
+    bool applyingZoom_{false};
 
     QGraphicsLineItem* verticalLine_{nullptr};
     QGraphicsLineItem* horizontalLine_{nullptr};

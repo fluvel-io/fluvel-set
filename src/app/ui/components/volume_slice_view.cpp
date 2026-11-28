@@ -239,6 +239,13 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
 
     viewer_->setInteraction(interaction);
 
+    connect(viewer_, &ImageViewerWidget::zoomChanged, this,
+            [this]
+            {
+                if (!applyingZoom_)
+                    emit zoomChanged(zoomRatio());
+            });
+
     slider_ = new QSlider(Qt::Horizontal, this);
     slider_->setEnabled(false);
 
@@ -283,6 +290,7 @@ void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
     volume_ = std::move(volume);
     shownIndex_ = -1;
+    lastPixel_ = {-1, -1};
 
     const int count = volume_ ? volume_->sliceCount(axis_) : 0;
     window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
@@ -323,6 +331,7 @@ void VolumeSliceView::onCursorMoved()
     }
 
     updateCrosshair();
+    keepCursorVisible();
 }
 
 void VolumeSliceView::setWindow(const fluvel_ip::VoxelWindow& window)
@@ -355,7 +364,10 @@ void VolumeSliceView::pick(const QPoint& pos)
         return;
 
     const auto voxel = volume_->voxelAt(axis_, shownIndex_, column, row);
+
+    picking_ = true;
     cursor_->setPosition(voxel[0], voxel[1], voxel[2]);
+    picking_ = false;
 }
 
 namespace
@@ -394,6 +406,66 @@ std::pair<fluvel_ip::VolumeAxis, fluvel_ip::VolumeAxis> cuttingPlanes(fluvel_ip:
     return {VolumeAxis::Sagittal, VolumeAxis::Coronal};
 }
 } // namespace
+
+double VolumeSliceView::zoomRatio() const
+{
+    if (viewer_->isAutoFitEnabled() || columns_ <= 0 || rows_ <= 0)
+        return 1.0;
+
+    // fitInView() keeps a margin of 2 pixels around the image.
+    const double fit = std::min((viewer_->viewport()->width() - 4.0) / (columns_ * columnScale_),
+                                (viewer_->viewport()->height() - 4.0) / rows_);
+
+    return fit > 0.0 ? viewer_->transform().m11() / fit : 1.0;
+}
+
+void VolumeSliceView::setZoomRatio(double ratio)
+{
+    if (!volume_ || volume_->isEmpty() || columns_ <= 0)
+        return;
+
+    applyingZoom_ = true;
+
+    viewer_->applyAutoFit();
+
+    if (ratio > 1.001)
+    {
+        viewer_->scaleView(ratio, ratio);
+        viewer_->userInteracted();
+        viewer_->centerOn(cursorScenePos());
+    }
+
+    applyingZoom_ = false;
+}
+
+QPointF VolumeSliceView::cursorScenePos() const
+{
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    return {(pixel[0] + 0.5) * columnScale_, pixel[1] + 0.5};
+}
+
+void VolumeSliceView::keepCursorVisible()
+{
+    if (!volume_ || volume_->isEmpty() || shownIndex_ < 0)
+        return;
+
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    // Only a move of the point inside this slice can take it out of the view.
+    const bool moved = pixel != lastPixel_;
+    lastPixel_ = pixel;
+
+    if (!moved || picking_ || viewer_->isAutoFitEnabled())
+        return;
+
+    const QPoint where = viewer_->mapFromScene(cursorScenePos());
+
+    if (!viewer_->viewport()->rect().adjusted(16, 16, -16, -16).contains(where))
+        viewer_->centerOn(cursorScenePos());
+}
 
 void VolumeSliceView::updateCrosshair()
 {

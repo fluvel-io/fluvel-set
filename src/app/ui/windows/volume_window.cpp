@@ -164,6 +164,23 @@ void VolumeWindow::setupDocks()
                 &ContrastControl::dragWindow);
     }
 
+    // The zoom of a slice view goes to the other two (unless the user unlinks them).
+    for (VolumeSliceView* source : {axialView_, coronalView_, sagittalView_})
+    {
+        connect(source, &VolumeSliceView::zoomChanged, this,
+                [this, source](double ratio)
+                {
+                    if (!linkZoomAct_->isChecked())
+                        return;
+
+                    for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+                    {
+                        if (view != source)
+                            view->setZoomRatio(ratio);
+                    }
+                });
+    }
+
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
 
@@ -196,6 +213,20 @@ void VolumeWindow::setupDocks()
     for (QDockWidget* dock :
          {axialDock, coronalDock, sagittalDock, mipDock, viewer3dDock, contrastDock})
         viewMenu->addAction(dock->toggleViewAction());
+
+    viewMenu->addSeparator();
+
+    linkZoomAct_ = new QAction(tr("&Link the zoom of the slices"), this);
+    linkZoomAct_->setCheckable(true);
+    linkZoomAct_->setChecked(QSettings().value("volume/link_zoom", true).toBool());
+    linkZoomAct_->setStatusTip(tr("Zooming one slice view zooms the other two the same way."));
+    viewMenu->addAction(linkZoomAct_);
+
+    connect(linkZoomAct_, &QAction::toggled, this,
+            [](bool linked)
+            {
+                QSettings().setValue("volume/link_zoom", linked);
+            });
 }
 
 void VolumeWindow::setupMenus()
