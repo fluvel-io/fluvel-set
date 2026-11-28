@@ -72,7 +72,16 @@ enum class RenderMode
      * reaches the threshold, the largest value of the ray is used. See
      * RenderOptions::threshold.
      */
-    Local
+    Local,
+
+    /**
+     * Surface: the ray stops on the first voxel above a threshold, as a z-buffer would, and the
+     * pixel gets the brightness of a lit surface, from the slope of the volume there (a light
+     * coming from the viewer, a little from the upper left) and a slight fade with the
+     * distance. The values of the result are brightnesses from 0 to 1, not values of the volume;
+     * NaN where the ray meets nothing above the threshold. See RenderOptions::threshold.
+     */
+    Surface
 };
 
 /// Quality and speed of the rendering.
@@ -114,8 +123,19 @@ struct RenderOptions
     /// value of the volume, shown as black).
     double depthFloor{0.0};
 
-    /// Value that a structure must reach to stop the ray, for RenderMode::Local.
+    /// Value that a structure must reach to stop the ray, for RenderMode::Local and
+    /// RenderMode::Surface.
     double threshold{0.0};
+
+    /**
+     * @brief Smallest and largest values taken into account: the voxels outside are ignored, as
+     *        if there were nothing there.
+     *
+     * It leaves out the padding value that a scanner writes outside its field of view, which
+     * would otherwise be the maximum of every ray that crosses it. NaN voxels are always ignored.
+     */
+    double validMin{-std::numeric_limits<double>::infinity()};
+    double validMax{std::numeric_limits<double>::infinity()};
 };
 
 /**
@@ -235,6 +255,76 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
     unsigned threads = options.threads != 0 ? options.threads : std::thread::hardware_concurrency();
     threads = std::max(1u, std::min(threads, static_cast<unsigned>(height)));
 
+    // Brightness of the surface met at voxel (ix, iy, iz), at a depth (0 to 1) from the viewer.
+    const auto shadeAt = [&](int ix, int iy, int iz, double depth)
+    {
+        const auto at = [&](int x, int y, int z)
+        {
+            const double value = static_cast<double>(volume.at(
+                std::clamp(x, 0, w - 1), std::clamp(y, 0, h - 1), std::clamp(z, 0, d - 1)));
+
+            // A NaN voxel or a value out of the valid range counts as nothing.
+            return (value >= options.validMin && value <= options.validMax) ? value : 0.0;
+        };
+
+        // Gradient of the volume (3 x 3 x 3 Sobel, in values per unit of length).
+        constexpr int kWeight[3] = {1, 2, 1};
+
+        double gx = 0.0;
+        double gy = 0.0;
+        double gz = 0.0;
+
+        for (int a = -1; a <= 1; ++a)
+        {
+            for (int b = -1; b <= 1; ++b)
+            {
+                const double k = kWeight[a + 1] * kWeight[b + 1] / 16.0;
+
+                gx += k * (at(ix + 1, iy + a, iz + b) - at(ix - 1, iy + a, iz + b));
+                gy += k * (at(ix + a, iy + 1, iz + b) - at(ix + a, iy - 1, iz + b));
+                gz += k * (at(ix + a, iy + b, iz + 1) - at(ix + a, iy + b, iz - 1));
+            }
+        }
+
+        // Along the display axes (X = x, V = z, D = y), then on the screen.
+        const double go[3] = {frame.signX * gx / (2.0 * sx), frame.signZ * gz / (2.0 * sz),
+                              frame.signY * gy / (2.0 * sy)};
+
+        double gs[3];
+
+        for (int k = 0; k < 3; ++k)
+            gs[k] = m[k][0] * go[0] + m[k][1] * go[1] + m[k][2] * go[2];
+
+        const double length = std::sqrt(gs[0] * gs[0] + gs[1] * gs[1] + gs[2] * gs[2]);
+
+        // The values grow inside the object: the outward normal is the opposite of the gradient.
+        // Without a gradient the surface faces the viewer.
+        double nx = 0.0;
+        double ny = 0.0;
+        double nz = -1.0;
+
+        if (length > 1e-12)
+        {
+            nx = -gs[0] / length;
+            ny = -gs[1] / length;
+            nz = -gs[2] / length;
+        }
+
+        // Light toward the viewer (-D), a little from the upper left.
+        constexpr double kLx = -0.3;
+        constexpr double kLy = -0.3;
+        constexpr double kLz = -1.0;
+        const double lightLength = std::sqrt(kLx * kLx + kLy * kLy + kLz * kLz);
+
+        const double diffuse = std::max(0.0, (nx * kLx + ny * kLy + nz * kLz) / lightLength);
+
+        constexpr double kAmbient = 0.18;
+        constexpr double kDepthFade = 0.35;
+
+        return std::clamp((kAmbient + (1.0 - kAmbient) * diffuse) * (1.0 - kDepthFade * depth), 0.0,
+                          1.0);
+    };
+
     const auto renderRows = [&](int firstRow, int endRow)
     {
         for (int j = firstRow; j < endRow; ++j)
@@ -352,8 +442,9 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                                 (c01 * (1 - ay) + c11 * ay) * az;
                     }
 
-                    // NaN voxels are ignored; the first usable value starts the maximum.
-                    if (!(value == value))
+                    // NaN voxels and values outside the valid range are ignored; the first
+                    // usable value starts the maximum.
+                    if (!(value >= options.validMin && value <= options.validMax))
                         continue;
 
                     switch (options.mode)
@@ -375,6 +466,21 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                                 best = faded;
                             break;
                         }
+
+                        case RenderMode::Surface:
+                            if (value >= options.threshold)
+                            {
+                                const double depth = (t0 + n * step) / (2.0 * radius);
+
+                                best = shadeAt(
+                                    std::clamp(static_cast<int>(std::floor(fx + 0.5)), 0, w - 1),
+                                    std::clamp(static_cast<int>(std::floor(fy + 0.5)), 0, h - 1),
+                                    std::clamp(static_cast<int>(std::floor(fz + 0.5)), 0, d - 1),
+                                    depth);
+
+                                n = count; // the first surface hides the rest
+                            }
+                            break;
 
                         case RenderMode::Local:
                             if (!(best >= value))
@@ -451,13 +557,18 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
  * @param volume Non-empty volume.
  * @param cancel Stops the work early when it becomes true (not used when null); the result is
  *               then incomplete and must be thrown away.
+ * @param validMin Voxels below this value are left out of the maximum of their block (a padding
+ *                 value would otherwise win everywhere near it), unless the whole block is out.
+ * @param validMax Voxels above this value are left out in the same way.
  *
  * @return An empty volume for an empty volume.
  */
 template <Voxel T>
 [[nodiscard]]
 VolumeOwner<T> reduceByMaximum(const VolumeView<T>& volume,
-                               const std::atomic<bool>* cancel = nullptr)
+                               const std::atomic<bool>* cancel = nullptr,
+                               double validMin = -std::numeric_limits<double>::infinity(),
+                               double validMax = std::numeric_limits<double>::infinity())
 {
     if (volume.isEmpty())
         return {};
@@ -486,6 +597,10 @@ VolumeOwner<T> reduceByMaximum(const VolumeView<T>& volume,
                 T best{};
                 bool found = false;
 
+                // A block with no valid voxel gets the largest value anyway.
+                T fallback{};
+                bool anyValue = false;
+
                 for (int z = 2 * oz; z < std::min(d, 2 * oz + 2); ++z)
                 {
                     for (int y = 2 * oy; y < std::min(h, 2 * oy + 2); ++y)
@@ -500,6 +615,17 @@ VolumeOwner<T> reduceByMaximum(const VolumeView<T>& volume,
                                     continue;
                             }
 
+                            if (!anyValue || value > fallback)
+                            {
+                                fallback = value;
+                                anyValue = true;
+                            }
+
+                            const double asDouble = static_cast<double>(value);
+
+                            if (asDouble < validMin || asDouble > validMax)
+                                continue;
+
                             if (!found || value > best)
                             {
                                 best = value;
@@ -507,6 +633,12 @@ VolumeOwner<T> reduceByMaximum(const VolumeView<T>& volume,
                             }
                         }
                     }
+                }
+
+                if (!found)
+                {
+                    best = fallback;
+                    found = anyValue;
                 }
 
                 // A block of NaN stays NaN.

@@ -178,6 +178,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     modeCombo_->addItem(tr("Maximum"), static_cast<int>(fluvel_ip::RenderMode::Maximum));
     modeCombo_->addItem(tr("Depth"), static_cast<int>(fluvel_ip::RenderMode::DepthWeighted));
     modeCombo_->addItem(tr("Local"), static_cast<int>(fluvel_ip::RenderMode::Local));
+    modeCombo_->addItem(tr("Surface"), static_cast<int>(fluvel_ip::RenderMode::Surface));
     modeCombo_->setItemData(0, tr("The largest value along each line of voxels."), Qt::ToolTipRole);
     modeCombo_->setItemData(1,
                             tr("The largest value, with the voxels at the back darkened: what is "
@@ -186,6 +187,10 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     modeCombo_->setItemData(2,
                             tr("The top of the first structure above a threshold: a bright "
                                "structure behind does not hide it."),
+                            Qt::ToolTipRole);
+    modeCombo_->setItemData(3,
+                            tr("The first surface above a threshold, lit as a solid: skin or bone "
+                               "of a scan."),
                             Qt::ToolTipRole);
 
     strengthSlider_ = new QSlider(Qt::Horizontal, this);
@@ -288,8 +293,8 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
     window_ = window;
     updateCanvas();
 
-    // The threshold of the local mode is a share of the window: the image must be computed again.
-    if (mode_ == fluvel_ip::RenderMode::Local)
+    // The threshold of these modes is a share of the window: the image must be computed again.
+    if (usesThreshold())
         settingsChanged();
 }
 
@@ -315,9 +320,14 @@ void VolumeProjectionView::setMode(fluvel_ip::RenderMode mode)
     settingsChanged();
 }
 
+bool VolumeProjectionView::usesThreshold() const
+{
+    return mode_ == fluvel_ip::RenderMode::Local || mode_ == fluvel_ip::RenderMode::Surface;
+}
+
 int VolumeProjectionView::strength() const
 {
-    return mode_ == fluvel_ip::RenderMode::Local ? thresholdPercent_ : depthPercent_;
+    return usesThreshold() ? thresholdPercent_ : depthPercent_;
 }
 
 void VolumeProjectionView::setStrength(int percent)
@@ -327,12 +337,12 @@ void VolumeProjectionView::setStrength(int percent)
     if (mode_ == fluvel_ip::RenderMode::Maximum || percent == strength())
         return;
 
-    const bool local = mode_ == fluvel_ip::RenderMode::Local;
+    const bool threshold = usesThreshold();
 
-    (local ? thresholdPercent_ : depthPercent_) = percent;
+    (threshold ? thresholdPercent_ : depthPercent_) = percent;
 
     QSettings settings;
-    settings.setValue(local ? kThresholdKey : kDepthKey, percent);
+    settings.setValue(threshold ? kThresholdKey : kDepthKey, percent);
 
     updateModeControls();
     settingsChanged();
@@ -351,7 +361,7 @@ void VolumeProjectionView::updateModeControls()
     strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(strength()));
 
     strengthSlider_->setToolTip(
-        mode_ == fluvel_ip::RenderMode::Local
+        usesThreshold()
             ? tr("Brightness, as a share of the contrast window, that a structure must reach to "
                  "hide what is behind it.")
             : tr("How much the voxels at the back are darkened."));
@@ -364,9 +374,20 @@ fluvel_ip::RenderOptions VolumeProjectionView::modeOptions() const
     options.depthStrength = depthPercent_ / 100.0;
     options.threshold = window_.low + (thresholdPercent_ / 100.0) * (window_.high - window_.low);
 
-    // Fade toward the lowest value of the volume, which is shown as black.
     if (volume_ && !volume_->isEmpty())
-        options.depthFloor = volume_->displayRange().first;
+    {
+        const auto range = volume_->displayRange();
+
+        // Fade toward the lowest value of the volume, which is shown as black.
+        options.depthFloor = range.first;
+
+        // The padding value of a scanner (outside the displayed range) must not count.
+        if (range.second > range.first)
+        {
+            options.validMin = range.first;
+            options.validMax = range.second;
+        }
+    }
 
     return options;
 }
@@ -453,7 +474,7 @@ void VolumeProjectionView::requestImage(bool finalImage)
             // 1. The fast and coarse image, from a reduced copy when the volume is large.
             {
                 if (large && !reduced)
-                    reduced = volume->reducedByMaximum(cancel.get());
+                    reduced = volume->reducedByMaximum(cancel.get(), true);
 
                 if (cancelled())
                     return;
@@ -475,9 +496,10 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
                 QMetaObject::invokeMethod(
                     this,
-                    [this, generation, reduced, finalImage, p = std::move(projection)]() mutable
+                    [this, generation, reduced, finalImage, mode = modeSettings.mode,
+                     p = std::move(projection)]() mutable
                     {
-                        showResult(generation, std::move(p), true, !finalImage, reduced);
+                        showResult(generation, std::move(p), mode, true, !finalImage, reduced);
                     },
                     Qt::QueuedConnection);
             }
@@ -499,16 +521,16 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
             QMetaObject::invokeMethod(
                 this,
-                [this, generation, p = std::move(projection)]() mutable
+                [this, generation, mode = modeSettings.mode, p = std::move(projection)]() mutable
                 {
-                    showResult(generation, std::move(p), false, true, nullptr);
+                    showResult(generation, std::move(p), mode, false, true, nullptr);
                 },
                 Qt::QueuedConnection);
         });
 }
 
 void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjection projection,
-                                      bool preview, bool last,
+                                      fluvel_ip::RenderMode mode, bool preview, bool last,
                                       std::shared_ptr<const AnyVolume> reduced)
 {
     // A result computed for a direction that has changed since is dropped.
@@ -519,6 +541,7 @@ void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjec
         reduced_ = std::move(reduced);
 
     projection_ = std::move(projection);
+    projectionMode_ = mode;
 
     if (last)
     {
@@ -547,7 +570,14 @@ void VolumeProjectionView::updateCanvas()
 
     // The orientation and the voxel spacing are already applied by the rendering: square pixels.
     canvas_->setPixelAspect(1.0);
-    canvas_->setImage(toQImageCopy(fluvel_ip::projectionToGray8(projection_, window_)));
+
+    // A surface is made of brightnesses from 0 to 1 and not of values of the volume: the window
+    // is only used for the threshold.
+    const fluvel_ip::VoxelWindow shown = projectionMode_ == fluvel_ip::RenderMode::Surface
+                                             ? fluvel_ip::VoxelWindow{0.0, 1.0}
+                                             : window_;
+
+    canvas_->setImage(toQImageCopy(fluvel_ip::projectionToGray8(projection_, shown)));
     canvas_->setOverlayText(windowDescription(window_));
 
     const auto m = fluvel_ip::cameraMatrix(camera_);

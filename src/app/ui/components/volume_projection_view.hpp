@@ -35,8 +35,9 @@ class SliceCanvas;
  *
  * A list chooses what a pixel takes from the voxels behind it: the largest value (MIP), the
  * largest value after a fade with the distance, so that what is near is not hidden by brighter
- * things behind, or the top of the first structure above a threshold (local maximum). A slider
- * sets the fade or the threshold. These choices are remembered between two runs.
+ * things behind, the top of the first structure above a threshold (local maximum), or the first
+ * surface above a threshold, lit as a solid. A slider sets the fade or the threshold. These choices
+ * are remembered between two runs.
  *
  * The images are computed in a worker thread, so the window stays responsive. While the volume
  * is turned, a fast and coarse image is computed (from a reduced copy of a large volume); the
@@ -102,11 +103,15 @@ private:
     void stopWorker();
 
     /// Result of the worker thread (runs in the thread of the widget).
-    void showResult(quint64 generation, fluvel_ip::VoxelProjection projection, bool preview,
-                    bool last, std::shared_ptr<const AnyVolume> reduced);
+    void showResult(quint64 generation, fluvel_ip::VoxelProjection projection,
+                    fluvel_ip::RenderMode mode, bool preview, bool last,
+                    std::shared_ptr<const AnyVolume> reduced);
 
     void updateCanvas();
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked);
+
+    /// True for the modes where the slider is a threshold (local and surface).
+    bool usesThreshold() const;
 
     /// Shows the slider and its label for the current mode.
     void updateModeControls();
@@ -127,6 +132,9 @@ private:
 
     /// Last image computed, kept so that the window can change without a new computation.
     fluvel_ip::VoxelProjection projection_;
+
+    /// Mode of the image kept (it can differ from the current mode until the new image comes).
+    fluvel_ip::RenderMode projectionMode_{fluvel_ip::RenderMode::Maximum};
 
     std::thread worker_;
     std::shared_ptr<std::atomic<bool>> cancel_;

@@ -4,6 +4,7 @@
 #include "any_volume.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <utility>
 
 namespace fluvel
@@ -229,12 +230,18 @@ AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width
         });
 }
 
-std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel) const
+std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,
+                                                             bool ignorePadding) const
 {
+    constexpr double kInfinity = std::numeric_limits<double>::infinity();
+
+    const double low = ignorePadding ? displayRange_.first : -kInfinity;
+    const double high = ignorePadding ? displayRange_.second : kInfinity;
+
     auto reduced = visit(
         [&](const auto& v)
         {
-            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel), orientation_);
+            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel, low, high), orientation_);
         });
 
     if (cancel != nullptr && cancel->load(std::memory_order_relaxed))

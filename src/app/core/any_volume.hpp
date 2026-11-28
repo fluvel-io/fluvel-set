@@ -207,14 +207,16 @@ public:
      *        2 x 2 x 2), with the same orientation: a light version for a fast preview.
      *
      * @param cancel Stops the work early when it becomes true (not used when null).
+     * @param ignorePadding Leaves out the values outside displayRange() (a padding value) when
+     *                      taking the maximum of a block.
      *
      * @return Null if the work was cancelled.
      *
      * @pre !isEmpty()
      */
     [[nodiscard]]
-    std::shared_ptr<const AnyVolume>
-    reducedByMaximum(const std::atomic<bool>* cancel = nullptr) const;
+    std::shared_ptr<const AnyVolume> reducedByMaximum(const std::atomic<bool>* cancel = nullptr,
+                                                      bool ignorePadding = false) const;
 
     /**
      * @brief Projection of maximumProjection() converted to an 8-bit image for display.
