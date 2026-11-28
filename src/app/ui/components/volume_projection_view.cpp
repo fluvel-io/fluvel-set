@@ -10,9 +10,14 @@
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
+#include "volume_cursor.hpp"
+#include "volume_plane_style.hpp"
 #include "volume_slice_view.hpp"
 
+#include <QCheckBox>
 #include <QComboBox>
+#include <QGraphicsPolygonItem>
+#include <QGraphicsScene>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMetaObject>
@@ -34,6 +39,7 @@ namespace
 {
 
 constexpr auto kAxisKey = "volume/mip_axis";
+constexpr auto kPlanesKey = "volume/mip_planes";
 constexpr auto kModeKey = "volume/mip_mode";
 constexpr auto kDepthKey = "volume/mip_depth";
 constexpr auto kThresholdKey = "volume/mip_threshold";
@@ -197,6 +203,18 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     }
 
     buttonRow->addStretch(1);
+
+    planesCheck_ = new QCheckBox(tr("Planes"), this);
+    planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
+    planesCheck_->setChecked(QSettings().value(kPlanesKey, true).toBool());
+    buttonRow->addWidget(planesCheck_);
+
+    connect(planesCheck_, &QCheckBox::toggled, this,
+            [this](bool shown)
+            {
+                QSettings().setValue(kPlanesKey, shown);
+                updatePlanes();
+            });
 
     modeCombo_ = new QComboBox(this);
     modeCombo_->addItem(tr("Maximum"), static_cast<int>(fluvel_ip::RenderMode::Maximum));
@@ -461,6 +479,9 @@ void VolumeProjectionView::updateButtons(std::optional<fluvel_ip::VolumeAxis> ch
 
 void VolumeProjectionView::requestImage(bool finalImage)
 {
+    // The planes follow the camera at once, before the image is ready.
+    updatePlanes();
+
     if (!volume_ || volume_->isEmpty())
         return;
 
@@ -586,6 +607,100 @@ void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjec
     emit imageShown(preview);
 }
 
+void VolumeProjectionView::setCursor(VolumeCursor* cursor)
+{
+    if (cursor == cursor_)
+        return;
+
+    if (cursor_)
+        disconnect(cursor_, &VolumeCursor::positionChanged, this, nullptr);
+
+    cursor_ = cursor;
+
+    if (cursor_)
+        connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeProjectionView::updatePlanes);
+
+    updatePlanes();
+}
+
+void VolumeProjectionView::updatePlanes()
+{
+    QGraphicsScene* scene = viewer_->scene();
+
+    if (!scene)
+        return;
+
+    if (!planeItems_[0])
+    {
+        // Sagittal (x), coronal (y) and axial (z), in the colors of their views.
+        const std::array<fluvel_ip::VolumeAxis, 3> planes{fluvel_ip::VolumeAxis::Sagittal,
+                                                          fluvel_ip::VolumeAxis::Coronal,
+                                                          fluvel_ip::VolumeAxis::Axial};
+
+        for (int k = 0; k < 3; ++k)
+        {
+            QColor color = planeColor(planes[k]);
+
+            QPen pen(color, 1.5);
+            pen.setCosmetic(true);
+
+            color.setAlpha(28);
+
+            auto* item = scene->addPolygon(QPolygonF(), pen, QBrush(color));
+            item->setZValue(50.0);
+            item->setAcceptedMouseButtons(Qt::NoButton);
+            item->hide();
+            planeItems_[k] = item;
+        }
+    }
+
+    const bool visible = planesCheck_->isChecked() && cursor_ && volume_ && !volume_->isEmpty() &&
+                         !projection_.isEmpty();
+
+    for (auto* item : planeItems_)
+        item->setVisible(visible);
+
+    if (!visible)
+        return;
+
+    const auto geometry = imageGeometry(*volume_, kMaxImageSide);
+    const auto [cx, cy, cz] = cursor_->position();
+
+    // Positions of the planes and limits of the box of the volume, along x, y and z (the center
+    // of voxel i is at i).
+    const double at[3] = {static_cast<double>(cx), static_cast<double>(cy),
+                          static_cast<double>(cz)};
+    const double low[3] = {-0.5, -0.5, -0.5};
+    const double high[3] = {volume_->width() - 0.5, volume_->height() - 0.5,
+                            volume_->depth() - 0.5};
+
+    for (int k = 0; k < 3; ++k)
+    {
+        // The two other axes give the sides of the rectangle.
+        const int a = (k + 1) % 3;
+        const int b = (k + 2) % 3;
+
+        const double corners[4][2] = {
+            {low[a], low[b]}, {high[a], low[b]}, {high[a], high[b]}, {low[a], high[b]}};
+
+        QPolygonF polygon;
+
+        for (const auto& corner : corners)
+        {
+            double p[3];
+            p[k] = at[k];
+            p[a] = corner[0];
+            p[b] = corner[1];
+
+            const auto s = volume_->projectPoint(camera_, geometry.side, geometry.side,
+                                                 geometry.pixelSize, p[0], p[1], p[2]);
+            polygon << QPointF(s[0], s[1]);
+        }
+
+        planeItems_[k]->setPolygon(polygon);
+    }
+}
+
 void VolumeProjectionView::updateCanvas()
 {
     if (!volume_ || volume_->isEmpty() || projection_.isEmpty())
@@ -613,6 +728,7 @@ void VolumeProjectionView::updateCanvas()
 
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));
+    updatePlanes();
 
     const auto m = fluvel_ip::cameraMatrix(camera_);
 

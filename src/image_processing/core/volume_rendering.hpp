@@ -53,6 +53,38 @@ struct VolumeRenderFrame
     double signZ{1.0}; ///< Index z grows toward the bottom of the screen (+1) or the top (-1).
 };
 
+/// Position on an image of renderMaximumProjection(), in pixels (a pixel i covers [i, i + 1]).
+struct ScreenPoint
+{
+    double x{0.0};
+    double y{0.0};
+};
+
+/**
+ * @brief Where a point of the volume appears on the image made by renderMaximumProjection().
+ *
+ * It uses the same geometry as the rendering, so a mark drawn at this place stays on the voxels
+ * when the volume is turned.
+ *
+ * @param frame Same value as given to the rendering.
+ * @param spacing Voxel spacing of the volume.
+ * @param width Number of voxels along x.
+ * @param height Number of voxels along y.
+ * @param depth Number of voxels along z.
+ * @param camera Same value as given to the rendering.
+ * @param imageWidth Width of the image in pixels.
+ * @param imageHeight Height of the image in pixels.
+ * @param pixelSize Size of a pixel of the image, in the unit of the spacing.
+ * @param fx Position along x, in voxels: the center of voxel i is at i.
+ * @param fy Position along y.
+ * @param fz Position along z.
+ */
+inline ScreenPoint projectIndexPoint(const VolumeRenderFrame& frame, const VoxelSpacing& spacing,
+                                     int width, int height, int depth,
+                                     const ProjectionCamera& camera, int imageWidth,
+                                     int imageHeight, double pixelSize, double fx, double fy,
+                                     double fz);
+
 /// What a pixel takes from the voxels met along its ray.
 enum class RenderMode
 {
@@ -170,6 +202,29 @@ inline std::array<std::array<double, 3>, 3> cameraMatrix(const ProjectionCamera&
     }
 
     return m;
+}
+
+inline ScreenPoint projectIndexPoint(const VolumeRenderFrame& frame, const VoxelSpacing& spacing,
+                                     int width, int height, int depth,
+                                     const ProjectionCamera& camera, int imageWidth,
+                                     int imageHeight, double pixelSize, double fx, double fy,
+                                     double fz)
+{
+    const double sx = spacing.x > 0.0 ? spacing.x : 1.0;
+    const double sy = spacing.y > 0.0 ? spacing.y : 1.0;
+    const double sz = spacing.z > 0.0 ? spacing.z : 1.0;
+
+    // The point in the axes of the display (X = x, V = z, D = y), from the middle of the volume.
+    const double object[3] = {frame.signX * (fx - 0.5 * width + 0.5) * sx,
+                              frame.signZ * (fz - 0.5 * depth + 0.5) * sz,
+                              frame.signY * (fy - 0.5 * height + 0.5) * sy};
+
+    const auto m = cameraMatrix(camera);
+
+    const double u = m[0][0] * object[0] + m[0][1] * object[1] + m[0][2] * object[2];
+    const double v = m[1][0] * object[0] + m[1][1] * object[1] + m[1][2] * object[2];
+
+    return {u / pixelSize + 0.5 * imageWidth, v / pixelSize + 0.5 * imageHeight};
 }
 
 namespace detail

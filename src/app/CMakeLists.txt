@@ -35,6 +35,7 @@ set(app_src
 
     ${UI_COMP_DIR}/volume_cursor.cpp
     ${UI_COMP_DIR}/volume_cursor.hpp
+    ${UI_COMP_DIR}/volume_plane_style.hpp
     ${UI_COMP_DIR}/volume_projection_view.cpp
     ${UI_COMP_DIR}/volume_projection_view.hpp
     ${UI_COMP_DIR}/volume_slice_view.cpp

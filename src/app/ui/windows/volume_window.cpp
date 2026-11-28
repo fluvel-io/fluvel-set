@@ -181,6 +181,8 @@ void VolumeWindow::setupDocks()
                 });
     }
 
+    projectionView_->setCursor(cursor_);
+
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
 

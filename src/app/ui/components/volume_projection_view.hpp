@@ -13,7 +13,9 @@
 #include <optional>
 #include <thread>
 
+class QCheckBox;
 class QComboBox;
+class QGraphicsPolygonItem;
 class QLabel;
 class QRadioButton;
 class QSlider;
@@ -24,6 +26,7 @@ namespace fluvel
 
 class CompassOverlay;
 class ImageViewerWidget;
+class VolumeCursor;
 
 /**
  * @brief Maximum intensity projection (MIP) of a volume that can be turned with the mouse.
@@ -73,6 +76,14 @@ public:
     /// Turns the volume to the given direction, with the full quality image at the end.
     void setCamera(const fluvel_ip::ProjectionCamera& camera);
 
+    /**
+     * @brief Draws the three planes of the slice views, through the point of a cursor.
+     *
+     * The planes are rectangles in the color of each view, that turn with the volume. A check box
+     * hides them. The cursor is not owned.
+     */
+    void setCursor(VolumeCursor* cursor);
+
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;
 
@@ -109,6 +120,9 @@ private:
                     std::shared_ptr<const AnyVolume> reduced);
 
     void updateCanvas();
+
+    /// Places the three plane rectangles for the current camera and cursor.
+    void updatePlanes();
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked);
 
     /// True for the modes where the slider is a threshold (local and surface).
@@ -156,6 +170,11 @@ private:
 
     ImageViewerWidget* viewer_{nullptr};
     CompassOverlay* compass_{nullptr};
+    QCheckBox* planesCheck_{nullptr};
+    VolumeCursor* cursor_{nullptr};
+
+    /// Rectangles of the planes of the sagittal (x), coronal (y) and axial (z) views.
+    std::array<QGraphicsPolygonItem*, 3> planeItems_{};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};

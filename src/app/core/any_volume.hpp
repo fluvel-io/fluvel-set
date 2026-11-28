@@ -227,6 +227,20 @@ public:
                                                 const fluvel_ip::RenderOptions& options = {}) const;
 
     /**
+     * @brief Where a point of the volume appears on an image made by renderProjection().
+     *
+     * @param x Position along x, in voxels (the center of voxel i is at i).
+     * @param y Position along y.
+     * @param z Position along z.
+     * @return The pair {column, row} in pixels (a pixel i covers [i, i + 1]).
+     * @see renderProjection() for the other parameters.
+     */
+    [[nodiscard]]
+    std::array<double, 2> projectPoint(const fluvel_ip::ProjectionCamera& camera, int width,
+                                       int height, double pixelSize, double x, double y,
+                                       double z) const;
+
+    /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
      *        2 x 2 x 2), with the same orientation: a light version for a fast preview.
      *

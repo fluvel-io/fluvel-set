@@ -10,6 +10,7 @@
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
 #include "volume_cursor.hpp"
+#include "volume_plane_style.hpp"
 
 #include <QGraphicsLineItem>
 #include <QGraphicsScene>
@@ -222,22 +223,6 @@ void VolumeSliceView::pick(const QPoint& pos)
 
 namespace
 {
-/// Color of the line that marks a plane in the other views (the usual convention of viewers).
-QColor planeColor(fluvel_ip::VolumeAxis axis)
-{
-    switch (axis)
-    {
-        case fluvel_ip::VolumeAxis::Axial:
-            return {240, 70, 70};
-        case fluvel_ip::VolumeAxis::Coronal:
-            return {70, 220, 100};
-        case fluvel_ip::VolumeAxis::Sagittal:
-            return {255, 220, 0};
-    }
-
-    return Qt::white;
-}
-
 /// Planes that cut a slice of @p axis along its columns (a vertical line) and its rows.
 std::pair<fluvel_ip::VolumeAxis, fluvel_ip::VolumeAxis> cuttingPlanes(fluvel_ip::VolumeAxis axis)
 {
