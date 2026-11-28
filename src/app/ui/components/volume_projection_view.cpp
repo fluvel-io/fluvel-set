@@ -245,10 +245,14 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     camera_ = cameraOf(axis);
     updateButtons(axis);
 
-    const int savedMode = settings.value(kModeKey, 0).toInt();
+    // The combo must show the restored mode, not only the view use it.
+    const int savedModeIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
 
-    if (savedMode >= 0 && savedMode < modeCombo_->count())
-        mode_ = static_cast<fluvel_ip::RenderMode>(savedMode);
+    if (savedModeIndex >= 0)
+    {
+        modeCombo_->setCurrentIndex(savedModeIndex);
+        mode_ = static_cast<fluvel_ip::RenderMode>(modeCombo_->itemData(savedModeIndex).toInt());
+    }
 
     depthPercent_ = std::clamp(settings.value(kDepthKey, depthPercent_).toInt(), 0, 100);
     thresholdPercent_ =
