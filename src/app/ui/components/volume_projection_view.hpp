@@ -15,6 +15,7 @@
 
 class QCheckBox;
 class QComboBox;
+class QGraphicsPixmapItem;
 class QGraphicsPolygonItem;
 class QLabel;
 class QRadioButton;
@@ -116,12 +117,18 @@ private:
 
     /// Result of the worker thread (runs in the thread of the widget).
     void showResult(quint64 generation, fluvel_ip::VoxelProjection projection,
-                    fluvel_ip::RenderMode mode, bool preview, bool last,
-                    std::shared_ptr<const AnyVolume> reduced);
+                    fluvel_ip::RenderMode mode, const fluvel_ip::ProjectionCamera& camera,
+                    bool preview, bool last, std::shared_ptr<const AnyVolume> reduced);
 
     void updateCanvas();
 
-    /// Places the three plane rectangles for the current camera and cursor.
+    /**
+     * @brief Places the planes for the current cursor.
+     *
+     * With a surface (modes Surface and Local) the planes are an image drawn with the depth of
+     * the surface, so that what lies behind it is hidden. Otherwise they are three rectangles
+     * that follow the camera at once.
+     */
     void updatePlanes();
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked);
 
@@ -151,6 +158,9 @@ private:
     /// Mode of the image kept (it can differ from the current mode until the new image comes).
     fluvel_ip::RenderMode projectionMode_{fluvel_ip::RenderMode::Maximum};
 
+    /// Camera that made projection_ (the camera of the view may have moved since).
+    fluvel_ip::ProjectionCamera projectionCamera_;
+
     std::thread worker_;
     std::shared_ptr<std::atomic<bool>> cancel_;
     quint64 generation_{0};
@@ -175,6 +185,9 @@ private:
 
     /// Rectangles of the planes of the sagittal (x), coronal (y) and axial (z) views.
     std::array<QGraphicsPolygonItem*, 3> planeItems_{};
+
+    /// The planes as an image, when they are hidden behind a surface.
+    QGraphicsPixmapItem* planeImageItem_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};

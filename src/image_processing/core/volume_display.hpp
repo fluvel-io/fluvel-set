@@ -414,6 +414,14 @@ struct VoxelProjection
     /// Row by row, width * height values. NaN where every voxel of the ray is NaN.
     std::vector<double> values;
 
+    /**
+     * @brief Row by row, the distance from the screen plane to the surface met by each ray.
+     *
+     * Only filled by the modes that stop on a surface, when RenderOptions::recordDepth is set
+     * (empty otherwise). NaN where the ray meets no surface.
+     */
+    std::vector<double> depths;
+
     [[nodiscard]]
     bool isEmpty() const noexcept
     {

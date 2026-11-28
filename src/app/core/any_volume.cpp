@@ -339,6 +339,17 @@ std::array<double, 2> AnyVolume::projectPoint(const fluvel_ip::ProjectionCamera&
     return {point.x, point.y};
 }
 
+std::vector<std::uint8_t>
+AnyVolume::renderPlanes(const fluvel_ip::ProjectionCamera& camera, int width, int height,
+                        double pixelSize, const std::array<double, 3>& at,
+                        const std::array<std::array<std::uint8_t, 3>, 3>& colors,
+                        const fluvel_ip::VoxelProjection* surface) const
+{
+    return fluvel_ip::renderPlaneOverlay(radiologicalFrame(orientation_), spacing(), this->width(),
+                                         this->height(), depth(), camera, width, height, pixelSize,
+                                         at, colors, surface);
+}
+
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,
                                                              bool ignorePadding) const
 {

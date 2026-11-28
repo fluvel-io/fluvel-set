@@ -14,6 +14,7 @@
 #include <memory>
 #include <utility>
 #include <variant>
+#include <vector>
 
 namespace fluvel
 {
@@ -239,6 +240,23 @@ public:
     std::array<double, 2> projectPoint(const fluvel_ip::ProjectionCamera& camera, int width,
                                        int height, double pixelSize, double x, double y,
                                        double z) const;
+
+    /**
+     * @brief Draws three planes of the volume over an image made by renderProjection().
+     *
+     * @param at Position of the planes along x, y and z, in voxels.
+     * @param colors Red, green and blue of the planes perpendicular to x, y and z.
+     * @param surface The rendering with its depths (RenderOptions::recordDepth), so that the
+     *                parts of the planes behind a surface are hidden; null to draw over all.
+     * @return RGBA pixels with premultiplied colors, row by row (see renderPlaneOverlay()).
+     * @see renderProjection() for the other parameters.
+     */
+    [[nodiscard]]
+    std::vector<std::uint8_t> renderPlanes(const fluvel_ip::ProjectionCamera& camera, int width,
+                                           int height, double pixelSize,
+                                           const std::array<double, 3>& at,
+                                           const std::array<std::array<std::uint8_t, 3>, 3>& colors,
+                                           const fluvel_ip::VoxelProjection* surface) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of

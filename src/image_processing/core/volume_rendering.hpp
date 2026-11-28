@@ -12,6 +12,7 @@
 #include <atomic>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <limits>
 #include <thread>
 #include <vector>
@@ -168,6 +169,12 @@ struct RenderOptions
      */
     double validMin{-std::numeric_limits<double>::infinity()};
     double validMax{std::numeric_limits<double>::infinity()};
+
+    /**
+     * @brief Also fills VoxelProjection::depths, for the modes that stop on a surface
+     *        (RenderMode::Surface and RenderMode::Local).
+     */
+    bool recordDepth{false};
 };
 
 /**
@@ -282,6 +289,12 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
     out.values.assign(static_cast<std::size_t>(width) * static_cast<std::size_t>(height),
                       std::numeric_limits<double>::quiet_NaN());
 
+    const bool recordDepth = options.recordDepth && (options.mode == RenderMode::Surface ||
+                                                     options.mode == RenderMode::Local);
+
+    if (recordDepth)
+        out.depths.assign(out.values.size(), std::numeric_limits<double>::quiet_NaN());
+
     const int w = volume.width();
     const int h = volume.height();
     const int d = volume.depth();
@@ -389,6 +402,8 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
 
             const double v = (j + 0.5 - 0.5 * height) * pixelSize;
             double* dst = out.values.data() + static_cast<std::size_t>(j) * width;
+            double* depthDst =
+                recordDepth ? out.depths.data() + static_cast<std::size_t>(j) * width : nullptr;
 
             for (int i = 0; i < width; ++i)
             {
@@ -445,6 +460,9 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                 const int count = static_cast<int>((t1 - t0) / step) + 1;
 
                 double best = std::numeric_limits<double>::quiet_NaN();
+
+                // Distance from the screen plane to the surface, when there is one.
+                double surfaceDepth = std::numeric_limits<double>::quiet_NaN();
 
                 // Local mode: the top of the first structure above the threshold.
                 double peak = std::numeric_limits<double>::quiet_NaN();
@@ -533,6 +551,8 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                                     std::clamp(static_cast<int>(std::floor(fz + 0.5)), 0, d - 1),
                                     depth);
 
+                                surfaceDepth = t0 + n * step;
+
                                 n = count; // the first surface hides the rest
                             }
                             break;
@@ -547,6 +567,7 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                                 {
                                     onStructure = true;
                                     peak = value;
+                                    surfaceDepth = t0 + n * step;
                                 }
                             }
                             else if (value > peak)
@@ -566,6 +587,9 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
                     best = peak;
 
                 dst[i] = best;
+
+                if (depthDst != nullptr)
+                    depthDst[i] = surfaceDepth;
             }
         }
     };
@@ -597,6 +621,178 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
 
     for (auto& thread : pool)
         thread.join();
+
+    return out;
+}
+
+/**
+ * @brief Draws three planes of the volume over an image of renderMaximumProjection().
+ *
+ * Each plane is a rectangle with the size of the volume, filled lightly and framed. The planes
+ * are drawn with the same rays as the rendering, so they sit on the voxels when the volume is
+ * turned. Where the rendering met a surface (see VoxelProjection::depths), a part of a plane
+ * that lies behind it is hidden.
+ *
+ * @param frame Same value as given to the rendering.
+ * @param spacing Voxel spacing of the volume.
+ * @param w Number of voxels along x.
+ * @param h Number of voxels along y.
+ * @param d Number of voxels along z.
+ * @param camera Same value as given to the rendering.
+ * @param width Width of the overlay in pixels.
+ * @param height Height of the overlay in pixels.
+ * @param pixelSize Size of a pixel of the overlay, in the unit of the spacing.
+ * @param at Position of the planes along x, y and z, in voxels (the center of voxel i is at i).
+ * @param colors Red, green and blue of the planes perpendicular to x, y and z.
+ * @param surface Result of the rendering with its depths, or null to draw the planes over
+ *                everything. It may have another size than the overlay.
+ * @param borderPixels Width of the frame of the planes, in pixels.
+ *
+ * @return width * height pixels of 4 bytes (red, green, blue, alpha), with the colors
+ *         multiplied by the alpha, row by row.
+ */
+inline std::vector<std::uint8_t>
+renderPlaneOverlay(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, int w, int h, int d,
+                   const ProjectionCamera& camera, int width, int height, double pixelSize,
+                   const std::array<double, 3>& at,
+                   const std::array<std::array<std::uint8_t, 3>, 3>& colors,
+                   const VoxelProjection* surface, double borderPixels = 1.5)
+{
+    std::vector<std::uint8_t> out;
+
+    if (w <= 0 || h <= 0 || d <= 0 || width <= 0 || height <= 0 || !(pixelSize > 0.0))
+        return out;
+
+    out.assign(static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4, 0);
+
+    const double sx = spacing.x > 0.0 ? spacing.x : 1.0;
+    const double sy = spacing.y > 0.0 ? spacing.y : 1.0;
+    const double sz = spacing.z > 0.0 ? spacing.z : 1.0;
+
+    // Half sizes along the display axes (X = x, V = z, D = y), as in renderMaximumProjection().
+    const double hs[3] = {0.5 * w * sx, 0.5 * d * sz, 0.5 * h * sy};
+    const double radius = std::sqrt(hs[0] * hs[0] + hs[1] * hs[1] + hs[2] * hs[2]);
+
+    const auto m = cameraMatrix(camera);
+
+    // The display axis of each index axis (x, y, z), its sign and the position of its plane.
+    constexpr int kDisplayAxis[3] = {0, 2, 1};
+    const double sign[3] = {frame.signX, frame.signY, frame.signZ};
+    const double size[3] = {static_cast<double>(w), static_cast<double>(h), static_cast<double>(d)};
+    const double spacings[3] = {sx, sy, sz};
+
+    double planeAt[3];
+    for (int k = 0; k < 3; ++k)
+        planeAt[k] = sign[k] * (at[k] - 0.5 * size[k] + 0.5) * spacings[k];
+
+    const bool hasSurface = surface != nullptr && surface->width > 0 && surface->height > 0 &&
+                            surface->depths.size() == surface->values.size();
+
+    constexpr double kFillAlpha = 0.16;
+    constexpr double kBorderAlpha = 0.9;
+
+    for (int j = 0; j < height; ++j)
+    {
+        const double v = (j + 0.5 - 0.5 * height) * pixelSize;
+
+        for (int i = 0; i < width; ++i)
+        {
+            const double u = (i + 0.5 - 0.5 * width) * pixelSize;
+
+            // The ray of the pixel, in the display axes (X, V, D).
+            const double o[3] = {m[0][0] * u + m[1][0] * v - m[2][0] * radius,
+                                 m[0][1] * u + m[1][1] * v - m[2][1] * radius,
+                                 m[0][2] * u + m[1][2] * v - m[2][2] * radius};
+            const double dir[3] = {m[2][0], m[2][1], m[2][2]};
+
+            double surfaceDepth = std::numeric_limits<double>::quiet_NaN();
+
+            if (hasSurface)
+            {
+                const int si = std::min(i * surface->width / width, surface->width - 1);
+                const int sj = std::min(j * surface->height / height, surface->height - 1);
+
+                surfaceDepth = surface->depths[static_cast<std::size_t>(sj) * surface->width + si];
+            }
+
+            struct Hit
+            {
+                double t;
+                int plane;
+                bool border;
+            };
+
+            Hit hits[3];
+            int count = 0;
+
+            for (int k = 0; k < 3; ++k)
+            {
+                const int a = kDisplayAxis[k];
+
+                if (std::abs(dir[a]) < 1e-9)
+                    continue;
+
+                const double t = (planeAt[k] - o[a]) / dir[a];
+
+                if (t < 0.0 || t > 2.0 * radius)
+                    continue;
+
+                // Inside the rectangle: the two other display axes stay within the volume.
+                double edge = std::numeric_limits<double>::infinity();
+                bool inside = true;
+
+                for (int b = 0; b < 3 && inside; ++b)
+                {
+                    if (b == a)
+                        continue;
+
+                    const double margin = hs[b] - std::abs(o[b] + dir[b] * t);
+
+                    inside = margin >= 0.0;
+                    edge = std::min(edge, margin);
+                }
+
+                if (!inside)
+                    continue;
+
+                // Behind the surface that the rendering met: hidden.
+                if (hasSurface && !std::isnan(surfaceDepth) && t > surfaceDepth + pixelSize)
+                    continue;
+
+                hits[count++] = {t, k, edge < borderPixels * pixelSize};
+            }
+
+            if (count == 0)
+                continue;
+
+            // From the farthest to the nearest, each one over the previous.
+            std::sort(hits, hits + count,
+                      [](const Hit& l, const Hit& r)
+                      {
+                          return l.t > r.t;
+                      });
+
+            double rgba[4] = {0.0, 0.0, 0.0, 0.0};
+
+            for (int n = 0; n < count; ++n)
+            {
+                const double alpha = hits[n].border ? kBorderAlpha : kFillAlpha;
+                const auto& color = colors[static_cast<std::size_t>(hits[n].plane)];
+
+                for (int c = 0; c < 3; ++c)
+                    rgba[c] = color[static_cast<std::size_t>(c)] * alpha + rgba[c] * (1.0 - alpha);
+
+                rgba[3] = 255.0 * alpha + rgba[3] * (1.0 - alpha);
+            }
+
+            std::uint8_t* px =
+                out.data() +
+                (static_cast<std::size_t>(j) * width + static_cast<std::size_t>(i)) * 4;
+
+            for (int c = 0; c < 4; ++c)
+                px[c] = static_cast<std::uint8_t>(std::clamp(rgba[c] + 0.5, 0.0, 255.0));
+        }
+    }
 
     return out;
 }

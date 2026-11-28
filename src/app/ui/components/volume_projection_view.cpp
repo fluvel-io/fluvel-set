@@ -16,6 +16,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QGraphicsPixmapItem>
 #include <QGraphicsPolygonItem>
 #include <QGraphicsScene>
 #include <QHBoxLayout>
@@ -417,6 +418,7 @@ fluvel_ip::RenderOptions VolumeProjectionView::modeOptions() const
 {
     fluvel_ip::RenderOptions options;
     options.mode = mode_;
+    options.recordDepth = true; // the planes are hidden behind a surface
     options.depthStrength = depthPercent_ / 100.0;
     options.threshold = window_.low + (thresholdPercent_ / 100.0) * (window_.high - window_.low);
 
@@ -545,10 +547,11 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
                 QMetaObject::invokeMethod(
                     this,
-                    [this, generation, reduced, finalImage, mode = modeSettings.mode,
+                    [this, generation, reduced, finalImage, camera, mode = modeSettings.mode,
                      p = std::move(projection)]() mutable
                     {
-                        showResult(generation, std::move(p), mode, true, !finalImage, reduced);
+                        showResult(generation, std::move(p), mode, camera, true, !finalImage,
+                                   reduced);
                     },
                     Qt::QueuedConnection);
             }
@@ -570,17 +573,19 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
             QMetaObject::invokeMethod(
                 this,
-                [this, generation, mode = modeSettings.mode, p = std::move(projection)]() mutable
+                [this, generation, camera, mode = modeSettings.mode,
+                 p = std::move(projection)]() mutable
                 {
-                    showResult(generation, std::move(p), mode, false, true, nullptr);
+                    showResult(generation, std::move(p), mode, camera, false, true, nullptr);
                 },
                 Qt::QueuedConnection);
         });
 }
 
 void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjection projection,
-                                      fluvel_ip::RenderMode mode, bool preview, bool last,
-                                      std::shared_ptr<const AnyVolume> reduced)
+                                      fluvel_ip::RenderMode mode,
+                                      const fluvel_ip::ProjectionCamera& camera, bool preview,
+                                      bool last, std::shared_ptr<const AnyVolume> reduced)
 {
     // A result computed for a direction that has changed since is dropped.
     if (generation != generation_)
@@ -591,6 +596,7 @@ void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjec
 
     projection_ = std::move(projection);
     projectionMode_ = mode;
+    projectionCamera_ = camera;
 
     if (last)
     {
@@ -657,14 +663,54 @@ void VolumeProjectionView::updatePlanes()
     const bool visible = planesCheck_->isChecked() && cursor_ && volume_ && !volume_->isEmpty() &&
                          !projection_.isEmpty();
 
+    // A surface (modes Surface and Local) hides the part of the planes that lies behind it.
+    const bool hasSurface = (projectionMode_ == fluvel_ip::RenderMode::Surface ||
+                             projectionMode_ == fluvel_ip::RenderMode::Local) &&
+                            !projection_.depths.empty();
+
+    if (!planeImageItem_)
+    {
+        planeImageItem_ = scene->addPixmap(QPixmap());
+        planeImageItem_->setZValue(50.0);
+        planeImageItem_->setAcceptedMouseButtons(Qt::NoButton);
+        planeImageItem_->hide();
+    }
+
     for (auto* item : planeItems_)
-        item->setVisible(visible);
+        item->setVisible(visible && !hasSurface);
+
+    planeImageItem_->setVisible(visible && hasSurface);
 
     if (!visible)
         return;
 
     const auto geometry = imageGeometry(*volume_, kMaxImageSide);
     const auto [cx, cy, cz] = cursor_->position();
+
+    if (hasSurface)
+    {
+        // Sagittal (x), coronal (y) and axial (z): the planes perpendicular to each axis.
+        const auto rgb = [](fluvel_ip::VolumeAxis plane)
+        {
+            const QColor color = planeColor(plane);
+            return std::array<std::uint8_t, 3>{static_cast<std::uint8_t>(color.red()),
+                                               static_cast<std::uint8_t>(color.green()),
+                                               static_cast<std::uint8_t>(color.blue())};
+        };
+
+        const auto pixels = volume_->renderPlanes(
+            projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
+            {static_cast<double>(cx), static_cast<double>(cy), static_cast<double>(cz)},
+            {rgb(fluvel_ip::VolumeAxis::Sagittal), rgb(fluvel_ip::VolumeAxis::Coronal),
+             rgb(fluvel_ip::VolumeAxis::Axial)},
+            &projection_);
+
+        const QImage image(pixels.data(), geometry.side, geometry.side, geometry.side * 4,
+                           QImage::Format_RGBA8888_Premultiplied);
+
+        planeImageItem_->setPixmap(QPixmap::fromImage(image));
+        return;
+    }
 
     // Positions of the planes and limits of the box of the volume, along x, y and z (the center
     // of voxel i is at i).
