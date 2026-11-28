@@ -122,12 +122,12 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="265"/>
         <source>%1 is shorter than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 est plus court que prévu.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="353"/>
         <source>The compressed data of %1 is damaged.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les données compressées de %1 sont endommagées.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="476"/>
@@ -151,22 +151,22 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="505"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les données de %1 sont compressées, ce que cette version ne sait pas lire.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="536"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le fichier fait %1 octets, mais %2 sont attendus pour %3 x %4 x %5 voxels de %6 bits.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="552"/>
         <source>The size of the file matches voxels of %1 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>La taille du fichier correspond à des voxels de %1 bits.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="612"/>
         <source>Unsupported volume format: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Format de volume non pris en charge : %1</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="618"/>
@@ -181,28 +181,28 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="30"/>
         <source>The header has no &quot;%1&quot; field.</source>
-        <translation type="unfinished"></translation>
+        <translation>L’en-tête ne contient pas de champ « %1 ».</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="35"/>
         <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>La valeur « %2 » du champ « %1 » n’est pas prise en charge.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="301"/>
         <source>This is not a NRRD file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ce n’est pas un fichier NRRD.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="394"/>
         <location filename="../src/app/core/volume_formats.cpp" line="600"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le volume doit avoir 3 dimensions, celui-ci en a %1.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="474"/>
         <source>The end of the header was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>La fin de l’en-tête est introuvable.</translation>
     </message>
 </context>
 <context>
@@ -730,22 +730,22 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="40"/>
         <source>Reset</source>
-        <translation type="unfinished">Réinitialiser</translation>
+        <translation>Réinitialiser</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="42"/>
         <source>Values below the minimum are shown black, values above the maximum white.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les valeurs inférieures au minimum sont affichées en noir, celles supérieures au maximum en blanc.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="46"/>
         <source>Minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimum</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="48"/>
         <source>Maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximum</translation>
     </message>
 </context>
 <context>
@@ -1714,42 +1714,42 @@ ou choisissez Fichier → Ouvrir</translation>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="55"/>
         <source>8-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>8 bits non signé</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="56"/>
         <source>16-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>16 bits non signé</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="57"/>
         <source>16-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>16 bits signé</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="58"/>
         <source>32-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>32 bits signé</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="59"/>
         <source>32-bit float</source>
-        <translation type="unfinished"></translation>
+        <translation>32 bits flottant</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="62"/>
         <source>Little endian (most files)</source>
-        <translation type="unfinished"></translation>
+        <translation>Little endian (la plupart des fichiers)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="63"/>
         <source>Big endian</source>
-        <translation type="unfinished"></translation>
+        <translation>Big endian</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="64"/>
         <source>Order of the bytes of the voxels of 16 bits or more.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordre des octets des voxels de 16 bits ou plus.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="67"/>
@@ -1784,7 +1784,7 @@ ou choisissez Fichier → Ouvrir</translation>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="73"/>
         <source>Byte order:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordre des octets :</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="138"/>
@@ -1799,7 +1799,7 @@ ou choisissez Fichier → Ouvrir</translation>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="148"/>
         <source>The file name suggests a voxel type that is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le nom du fichier suggère un type de voxel non pris en charge.</translation>
     </message>
 </context>
 <context>
@@ -2511,7 +2511,7 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     <message>
         <location filename="../src/app/ui/components/volume_slice_view.cpp" line="117"/>
         <source>Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clic droit et glisser pour régler le contraste.</translation>
     </message>
 </context>
 <context>
@@ -2549,12 +2549,12 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
         <source>Contrast</source>
-        <translation type="unfinished">Contraste</translation>
+        <translation>Contraste</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="166"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Affichage</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="174"/>
@@ -2579,12 +2579,12 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="182"/>
         <source>Open &amp;NRRD or MetaImage...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir un volume &amp;NRRD ou MetaImage...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="184"/>
         <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>Charge un volume enregistré dans un fichier NRRD ou MetaImage, qui décrit lui-même ses dimensions et son type de voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="187"/>
@@ -2594,7 +2594,7 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="189"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Charge un fichier brut de voxels. Ses dimensions et son type de voxel sont demandés, car le fichier ne les contient pas.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="192"/>
@@ -2632,12 +2632,12 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="267"/>
         <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD et MetaImage (*.nrrd *.nhdr *.mha *.mhd);;Tous les fichiers (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="270"/>
         <source>Open NRRD or MetaImage</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir un NRRD ou MetaImage</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="297"/>

@@ -122,12 +122,12 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="265"/>
         <source>%1 is shorter than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1이(가) 예상보다 짧습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="353"/>
         <source>The compressed data of %1 is damaged.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 압축된 데이터가 손상되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="476"/>
@@ -151,22 +151,22 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="505"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1의 데이터는 압축되어 있으며, 이 버전에서는 읽을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="536"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>파일은 %1바이트이지만 %3 x %4 x %5 복셀(%6비트)에는 %2바이트가 필요합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="552"/>
         <source>The size of the file matches voxels of %1 bits.</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 크기가 %1비트 복셀과 일치합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="612"/>
         <source>Unsupported volume format: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>지원되지 않는 볼륨 형식: %1</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_loader.cpp" line="618"/>
@@ -181,28 +181,28 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="30"/>
         <source>The header has no &quot;%1&quot; field.</source>
-        <translation type="unfinished"></translation>
+        <translation>헤더에 ‘%1’ 필드가 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="35"/>
         <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>‘%1’ 필드의 값 ‘%2’은(는) 지원되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="301"/>
         <source>This is not a NRRD file.</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD 파일이 아닙니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="394"/>
         <location filename="../src/app/core/volume_formats.cpp" line="600"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>볼륨은 3차원이어야 하지만 이 볼륨은 %1차원입니다.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="474"/>
         <source>The end of the header was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>헤더의 끝을 찾을 수 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -730,22 +730,22 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="40"/>
         <source>Reset</source>
-        <translation type="unfinished">초기화</translation>
+        <translation>초기화</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="42"/>
         <source>Values below the minimum are shown black, values above the maximum white.</source>
-        <translation type="unfinished"></translation>
+        <translation>최솟값 미만의 값은 검은색, 최댓값 초과의 값은 흰색으로 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="46"/>
         <source>Minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>최솟값</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="48"/>
         <source>Maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>최댓값</translation>
     </message>
 </context>
 <context>
@@ -1714,42 +1714,42 @@ or choose File → Open</source>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="55"/>
         <source>8-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>8비트 부호 없음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="56"/>
         <source>16-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>16비트 부호 없음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="57"/>
         <source>16-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>16비트 부호 있음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="58"/>
         <source>32-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>32비트 부호 있음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="59"/>
         <source>32-bit float</source>
-        <translation type="unfinished"></translation>
+        <translation>32비트 부동 소수점</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="62"/>
         <source>Little endian (most files)</source>
-        <translation type="unfinished"></translation>
+        <translation>리틀 엔디언(대부분의 파일)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="63"/>
         <source>Big endian</source>
-        <translation type="unfinished"></translation>
+        <translation>빅 엔디언</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="64"/>
         <source>Order of the bytes of the voxels of 16 bits or more.</source>
-        <translation type="unfinished"></translation>
+        <translation>16비트 이상 복셀의 바이트 순서입니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="67"/>
@@ -1784,7 +1784,7 @@ or choose File → Open</source>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="73"/>
         <source>Byte order:</source>
-        <translation type="unfinished"></translation>
+        <translation>바이트 순서:</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="138"/>
@@ -1799,7 +1799,7 @@ or choose File → Open</source>
     <message>
         <location filename="../src/app/ui/windows/raw_volume_dialog.cpp" line="148"/>
         <source>The file name suggests a voxel type that is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 이름이 지원되지 않는 복셀 형식임을 나타냅니다.</translation>
     </message>
 </context>
 <context>
@@ -2511,7 +2511,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/components/volume_slice_view.cpp" line="117"/>
         <source>Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>마우스 오른쪽 버튼을 누른 채 드래그하여 대비를 조정합니다.</translation>
     </message>
 </context>
 <context>
@@ -2549,12 +2549,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
         <source>Contrast</source>
-        <translation type="unfinished">대비</translation>
+        <translation>대비</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="166"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>보기(&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="174"/>
@@ -2579,12 +2579,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="182"/>
         <source>Open &amp;NRRD or MetaImage...</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD 또는 MetaImage 열기(&amp;N)...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="184"/>
         <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD 또는 MetaImage 파일로 저장된 볼륨을 불러옵니다. 크기와 복셀 형식은 파일 자체에 기록되어 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="187"/>
@@ -2594,7 +2594,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="189"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
-        <translation type="unfinished"></translation>
+        <translation>복셀의 원시 파일을 불러옵니다. 파일에 크기와 복셀 형식이 없으므로 입력해야 합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="192"/>
@@ -2632,12 +2632,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="267"/>
         <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD 및 MetaImage (*.nrrd *.nhdr *.mha *.mhd);;모든 파일 (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="270"/>
         <source>Open NRRD or MetaImage</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD 또는 MetaImage 열기</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="297"/>
