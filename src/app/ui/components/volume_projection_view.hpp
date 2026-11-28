@@ -22,7 +22,8 @@ class QTimer;
 namespace fluvel
 {
 
-class SliceCanvas;
+class CompassOverlay;
+class ImageViewerWidget;
 
 /**
  * @brief Maximum intensity projection (MIP) of a volume that can be turned with the mouse.
@@ -153,7 +154,8 @@ private:
     int depthPercent_{60};
     int thresholdPercent_{50};
 
-    SliceCanvas* canvas_{nullptr};
+    ImageViewerWidget* viewer_{nullptr};
+    CompassOverlay* compass_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};

@@ -3,7 +3,13 @@
 
 #include "volume_projection_view.hpp"
 
+#include "autofit_behavior.hpp"
+#include "compass_overlay.hpp"
+#include "drag_behavior.hpp"
 #include "image_adapters.hpp"
+#include "image_viewer_widget.hpp"
+#include "interaction_set.hpp"
+#include "pan_behavior.hpp"
 #include "volume_slice_view.hpp"
 
 #include <QComboBox>
@@ -129,27 +135,45 @@ std::size_t voxelCount(const AnyVolume& volume)
 VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     : QWidget(parent)
 {
-    canvas_ = new SliceCanvas(this);
-    canvas_->setToolTip(tr("Drag to turn the volume. Right-click and drag to adjust the "
-                           "contrast."));
-    connect(canvas_, &SliceCanvas::dragged, this, &VolumeProjectionView::windowDragged);
+    // Same gestures as the slice views: the left button acts (here it turns the volume), the
+    // middle one pans a zoomed image and the right one sets the contrast.
+    ViewConfig view;
+    view.algorithmOverlayEnabled = true;
+    view.miniMapEnabled = true;
 
-    connect(canvas_, &SliceCanvas::turned, this,
-            [this](int dx, int dy)
-            {
-                camera_.yaw = wrapped(camera_.yaw + dx * kRadiansPerPixel);
-                camera_.pitch = wrapped(camera_.pitch + dy * kRadiansPerPixel);
+    viewer_ = new ImageViewerWidget(view, this);
+    viewer_->setBackgroundBrush(Qt::black);
+    viewer_->setMinimumSize(120, 120);
+    viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
+    viewer_->setToolTip(tr("Left-drag to turn the volume, wheel to zoom, middle-drag to pan, "
+                           "right-drag to adjust the contrast."));
 
-                // The volume no longer lies in one of the three views.
-                updateButtons(std::nullopt);
-                requestImage(false);
-            });
+    compass_ = new CompassOverlay(viewer_->viewport());
 
-    connect(canvas_, &SliceCanvas::turnFinished, this,
-            [this]
-            {
-                requestImage(true);
-            });
+    auto* interaction = new InteractionSet;
+    interaction->addBehavior(std::make_unique<AutoFitBehavior>());
+    interaction->addBehavior(std::make_unique<PanBehavior>(Qt::MiddleButton));
+    interaction->addBehavior(std::make_unique<DragBehavior>(Qt::RightButton,
+                                                            [this](int dx, int dy)
+                                                            {
+                                                                emit windowDragged(dx, dy);
+                                                            }));
+    interaction->addBehavior(std::make_unique<DragBehavior>(
+        Qt::LeftButton,
+        [this](int dx, int dy)
+        {
+            camera_.yaw = wrapped(camera_.yaw + dx * kRadiansPerPixel);
+            camera_.pitch = wrapped(camera_.pitch + dy * kRadiansPerPixel);
+
+            // The volume no longer lies in one of the three views.
+            updateButtons(std::nullopt);
+            requestImage(false);
+        },
+        [this]
+        {
+            requestImage(true);
+        }));
+    viewer_->setInteraction(interaction);
 
     buttons_[indexOf(fluvel_ip::VolumeAxis::Axial)] = new QRadioButton(tr("Axial"), this);
     buttons_[indexOf(fluvel_ip::VolumeAxis::Coronal)] = new QRadioButton(tr("Coronal"), this);
@@ -229,7 +253,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
-    layout->addWidget(canvas_, 1);
+    layout->addWidget(viewer_, 1);
     layout->addLayout(modeRow);
     layout->addLayout(buttonRow);
 
@@ -566,14 +590,11 @@ void VolumeProjectionView::updateCanvas()
 {
     if (!volume_ || volume_->isEmpty() || projection_.isEmpty())
     {
-        canvas_->setImage({});
-        canvas_->setOverlayText({});
-        canvas_->setCompass(std::nullopt);
+        viewer_->setImage({});
+        viewer_->setText({});
+        compass_->setAxes(std::nullopt);
         return;
     }
-
-    // The orientation and the voxel spacing are already applied by the rendering: square pixels.
-    canvas_->setPixelAspect(1.0);
 
     // A surface is made of brightnesses from 0 to 1 and not of values of the volume: the window
     // is only used for the threshold.
@@ -581,13 +602,22 @@ void VolumeProjectionView::updateCanvas()
                                              ? fluvel_ip::VoxelWindow{0.0, 1.0}
                                              : window_;
 
-    canvas_->setImage(toQImageCopy(fluvel_ip::projectionToGray8(projection_, shown)));
-    canvas_->setOverlayText(windowDescription(window_));
+    // The orientation and the voxel spacing are already applied by the rendering: square pixels.
+    QImage image = toQImageCopy(fluvel_ip::projectionToGray8(projection_, shown));
+
+    // A fast image has fewer pixels than the final one: give them the same size so that the
+    // zoom of the viewer does not jump when the final image replaces it.
+    const int fullSide = imageGeometry(*volume_, kMaxImageSide).side;
+    if (image.width() != fullSide)
+        image = image.scaledToWidth(fullSide, Qt::FastTransformation);
+
+    viewer_->setImage(image);
+    viewer_->setText(windowDescription(window_));
 
     const auto m = fluvel_ip::cameraMatrix(camera_);
 
-    canvas_->setCompass(std::array<QPointF, 3>{QPointF(m[0][0], m[1][0]), QPointF(m[0][1], m[1][1]),
-                                               QPointF(m[0][2], m[1][2])});
+    compass_->setAxes(std::array<QPointF, 3>{QPointF(m[0][0], m[1][0]), QPointF(m[0][1], m[1][1]),
+                                             QPointF(m[0][2], m[1][2])});
 }
 
 } // namespace fluvel

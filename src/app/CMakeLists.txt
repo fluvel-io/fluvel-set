@@ -97,6 +97,8 @@ set(app_src
     ${UI_COMP_DIR}/autofit_behavior.cpp
     ${UI_COMP_DIR}/autofit_behavior.hpp
 
+    ${UI_COMP_DIR}/compass_overlay.cpp
+    ${UI_COMP_DIR}/compass_overlay.hpp
     ${UI_COMP_DIR}/drag_behavior.hpp
     ${UI_COMP_DIR}/pan_behavior.cpp
     ${UI_COMP_DIR}/pan_behavior.hpp
