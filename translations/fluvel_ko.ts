@@ -2524,72 +2524,82 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="133"/>
-        <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation>드래그하여 볼륨을 회전합니다. 마우스 오른쪽 버튼을 누른 채 드래그하여 대비를 조정합니다.</translation>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
+        <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="154"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
         <source>Axial</source>
         <translation>횡단면</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="186"/>
         <source>Coronal</source>
         <translation>관상면</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="156"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="187"/>
         <source>Sagittal</source>
         <translation>시상면</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="178"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
+        <source>Planes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
+        <source>Show the planes of the three slice views.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
         <source>Maximum</source>
         <translation type="unfinished">최댓값</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="179"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
         <source>Depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="180"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
         <source>Local</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="181"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
         <source>Surface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="182"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
         <source>The largest value along each line of voxels.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="184"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="188"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="192"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="369"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="371"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2597,7 +2607,7 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="219"/>
+        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="75"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation type="unfinished"></translation>
@@ -2651,135 +2661,135 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>대비</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="211"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="213"/>
         <source>&amp;View</source>
         <translation>보기(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="219"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="221"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="224"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="234"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="236"/>
         <source>Open image &amp;series...</source>
         <translation>이미지 시리즈 열기(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="237"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="239"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>여러 이미지(또는 여러 페이지의 TIFF)를 볼륨으로 불러옵니다. 이미지 한 장이 슬라이스 하나가 됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="239"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="241"/>
         <source>Open &amp;folder...</source>
         <translation>폴더 열기(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="240"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="242"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>폴더의 모든 이미지를 볼륨으로 불러옵니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="242"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;NRRD or MetaImage...</source>
         <translation>NRRD 또는 MetaImage 열기(&amp;N)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
         <translation>NRRD 또는 MetaImage 파일로 저장된 볼륨을 불러옵니다. 크기와 복셀 형식은 파일 자체에 기록되어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
         <source>Open &amp;raw volume...</source>
         <translation>원시 볼륨 열기(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="251"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>복셀의 원시 파일을 불러옵니다. 파일에 크기와 복셀 형식이 없으므로 입력해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="252"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="254"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="271"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="273"/>
         <source>Images (%1)</source>
         <translation>이미지 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="274"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="276"/>
         <source>Open image series</source>
         <translation>이미지 시리즈 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="295"/>
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="304"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="339"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="368"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="306"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="370"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="411"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="306"/>
         <source>No supported image found in this folder.</source>
         <translation>이 폴더에서 지원되는 이미지를 찾을 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
         <translation>NRRD 및 MetaImage (*.nrrd *.nhdr *.mha *.mhd);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="330"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open NRRD or MetaImage</source>
         <translation>NRRD 또는 MetaImage 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="359"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>원시 볼륨 (*.raw *.bin *.vol *.img *.dat);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="359"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="361"/>
         <source>Open raw volume</source>
         <translation>원시 볼륨 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="391"/>
         <source>Loading the volume...</source>
         <translation>볼륨을 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="391"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="415"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="417"/>
         <source>Fluvel Set - Volume - %1</source>
         <translation>Fluvel Set - 볼륨 - %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="418"/>
         <source>Volume loaded: %1 x %2 x %3</source>
         <translation>볼륨을 불러왔습니다: %1 x %2 x %3</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="463"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation type="unfinished"></translation>
     </message>

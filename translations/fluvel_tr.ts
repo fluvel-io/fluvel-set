@@ -2524,72 +2524,82 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="133"/>
-        <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation>Hacmi döndürmek için sürükleyin. Kontrastı ayarlamak için sağ tıklayıp sürükleyin.</translation>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
+        <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="154"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
         <source>Axial</source>
         <translation>Aksiyal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="186"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="156"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="187"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="178"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
+        <source>Planes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
+        <source>Show the planes of the three slice views.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
         <source>Maximum</source>
         <translation type="unfinished">Maksimum</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="179"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
         <source>Depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="180"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
         <source>Local</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="181"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
         <source>Surface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="182"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
         <source>The largest value along each line of voxels.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="184"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="188"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="192"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="369"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="371"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2597,7 +2607,7 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="219"/>
+        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="75"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation type="unfinished"></translation>
@@ -2651,135 +2661,135 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Kontrast</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="211"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="213"/>
         <source>&amp;View</source>
         <translation>&amp;Görünüm</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="219"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="221"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="224"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="234"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="236"/>
         <source>Open image &amp;series...</source>
         <translation>Görüntü &amp;serisini aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="237"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="239"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Birden çok görüntüyü (veya çok sayfalı bir TIFF’i) hacim olarak yükle; her görüntü bir kesittir.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="239"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="241"/>
         <source>Open &amp;folder...</source>
         <translation>&amp;Klasörü aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="240"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="242"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Bir klasördeki tüm görüntüleri hacim olarak yükle.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="242"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;NRRD or MetaImage...</source>
         <translation>&amp;NRRD veya MetaImage aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
         <translation>NRRD veya MetaImage dosyası olarak kaydedilmiş, boyutlarını ve voksel türünü kendisi tanımlayan bir hacmi yükler.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
         <source>Open &amp;raw volume...</source>
         <translation>&amp;Ham hacmi aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="251"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Ham voksel dosyası yükler. Dosya boyutları ve voksel türünü içermediği için bunlar sorulur.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="252"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="254"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="271"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="273"/>
         <source>Images (%1)</source>
         <translation>Görüntüler (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="274"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="276"/>
         <source>Open image series</source>
         <translation>Görüntü serisini aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="295"/>
         <source>Open folder</source>
         <translation>Klasörü aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="304"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="339"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="368"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="306"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="370"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="411"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="306"/>
         <source>No supported image found in this folder.</source>
         <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
         <translation>NRRD ve MetaImage (*.nrrd *.nhdr *.mha *.mhd);;Tüm dosyalar (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="330"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open NRRD or MetaImage</source>
         <translation>NRRD veya MetaImage aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="359"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Ham hacimler (*.raw *.bin *.vol *.img *.dat);;Tüm dosyalar (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="359"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="361"/>
         <source>Open raw volume</source>
         <translation>Ham hacmi aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="391"/>
         <source>Loading the volume...</source>
         <translation>Hacim yükleniyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="391"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="415"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="417"/>
         <source>Fluvel Set - Volume - %1</source>
         <translation>Fluvel Set - Hacim - %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="418"/>
         <source>Volume loaded: %1 x %2 x %3</source>
         <translation>Hacim yüklendi: %1 x %2 x %3</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="463"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation type="unfinished"></translation>
     </message>
