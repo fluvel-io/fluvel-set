@@ -116,6 +116,36 @@ Result loadRaw(const QString& path, const RawParameters& parameters,
                const ProgressCallback& progress = {});
 
 /**
+ * @brief Loads a NRRD volume (".nrrd", or ".nhdr" with its data file).
+ *
+ * Supports 3D volumes of 8 or 16-bit integers (signed or not) and 32-bit floats, raw or
+ * gzip-compressed (gzip needs zlib, see the CMake option), in both byte orders. The voxel
+ * spacing is read from the header. The orientation in space is ignored.
+ *
+ * @param path NRRD file.
+ * @param progress Optional progress and cancellation callback (called after each slice).
+ */
+Result loadNrrd(const QString& path, const ProgressCallback& progress = {});
+
+/**
+ * @brief Loads a MetaImage volume (".mha", or ".mhd" with its data file).
+ *
+ * Supports the same voxel types as loadNrrd(), raw or zlib-compressed. The voxel spacing is
+ * read from the header. The orientation in space is ignored.
+ *
+ * @param path MetaImage file.
+ * @param progress Optional progress and cancellation callback (called after each slice).
+ */
+Result loadMetaImage(const QString& path, const ProgressCallback& progress = {});
+
+/**
+ * @brief Loads a NRRD or MetaImage volume, according to the extension of the file.
+ *
+ * Extensions: .nrrd, .nhdr, .mha, .mhd. Any other one gives an error.
+ */
+Result loadVolumeFile(const QString& path, const ProgressCallback& progress = {});
+
+/**
  * @brief Loads a stack of images as an 8-bit grayscale volume.
  *
  * Each file gives one axial slice, in the order given. A single multi-page file (for example

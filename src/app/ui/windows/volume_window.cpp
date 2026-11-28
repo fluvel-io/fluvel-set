@@ -179,6 +179,11 @@ void VolumeWindow::setupMenus()
     openFolderAct_ = new QAction(tr("Open &folder..."), this);
     openFolderAct_->setStatusTip(tr("Load all the images of a folder as a volume."));
 
+    openVolumeFileAct_ = new QAction(tr("Open &NRRD or MetaImage..."), this);
+    openVolumeFileAct_->setStatusTip(
+        tr("Load a volume stored as a NRRD or MetaImage file, which describes its own sizes "
+           "and voxel type."));
+
     openRawAct_ = new QAction(tr("Open &raw volume..."), this);
     openRawAct_->setStatusTip(
         tr("Load a raw file of voxels. Its sizes and voxel type are asked, since the "
@@ -188,10 +193,12 @@ void VolumeWindow::setupMenus()
     fileMenu->addAction(openSeriesAct_);
     fileMenu->addAction(openFolderAct_);
     fileMenu->addSeparator();
+    fileMenu->addAction(openVolumeFileAct_);
     fileMenu->addAction(openRawAct_);
 
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
+    connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
     connect(openRawAct_, &QAction::triggered, this, &VolumeWindow::openRawVolume);
 }
 
@@ -249,6 +256,36 @@ void VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName
             return volume_loader::loadImageSeries(files, progress);
         },
         sourceName);
+}
+
+void VolumeWindow::openVolumeFile()
+{
+    QSettings settings;
+    const QString start =
+        settings.value("history/last_volume_directory", QDir::homePath()).toString();
+
+    const QString filter = tr("NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)");
+
+    const QString path =
+        QFileDialog::getOpenFileName(this, tr("Open NRRD or MetaImage"), start, filter);
+
+    if (path.isEmpty())
+        return;
+
+    settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
+
+    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), problem);
+        return;
+    }
+
+    runLoad(
+        [&path](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadVolumeFile(path, progress);
+        },
+        QFileInfo(path).fileName());
 }
 
 void VolumeWindow::openRawVolume()

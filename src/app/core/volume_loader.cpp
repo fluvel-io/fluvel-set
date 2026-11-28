@@ -4,7 +4,9 @@
 #include "volume_loader.hpp"
 
 #include "file_utils.hpp"
+#include "volume_formats.hpp"
 
+#include <QByteArray>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -17,6 +19,11 @@
 #include <cstdint>
 #include <cstring>
 #include <type_traits>
+#include <utility>
+
+#ifdef FLUVEL_HAS_ZLIB
+#include <zlib.h>
+#endif
 
 namespace fluvel::volume_loader
 {
@@ -231,32 +238,168 @@ void swapBytes(T* data, std::size_t count)
     }
 }
 
-/// Reads the voxels of a file already checked against the parameters.
-template <fluvel_ip::Voxel T>
-Result readRawVoxels(QFile& file, const QString& path, const RawParameters& p,
-                     const ProgressCallback& progress)
+/// Where the bytes of the voxels come from: the file as it is, or the file decompressed.
+class ByteSource
 {
-    fluvel_ip::VolumeOwner<T> volume(p.width, p.height, p.depth);
+public:
+    virtual ~ByteSource() = default;
 
-    const std::size_t sliceVoxels = static_cast<std::size_t>(p.width) * p.height;
+    /// Reads exactly @p count bytes. On failure returns false and error() tells why.
+    virtual bool read(char* dst, qint64 count) = 0;
+
+    const QString& error() const
+    {
+        return error_;
+    }
+
+protected:
+    QString error_;
+};
+
+QString shorterThanExpected(const QString& path)
+{
+    return QObject::tr("%1 is shorter than expected.").arg(QFileInfo(path).fileName());
+}
+
+/// The bytes of an open file.
+class FileSource final : public ByteSource
+{
+public:
+    FileSource(QFile& file, QString path)
+        : file_(file)
+        , path_(std::move(path))
+    {
+    }
+
+    bool read(char* dst, qint64 count) override
+    {
+        if (file_.read(dst, count) == count)
+            return true;
+
+        error_ = file_.atEnd() ? shorterThanExpected(path_)
+                               : QObject::tr("Cannot read %1: %2").arg(path_, file_.errorString());
+        return false;
+    }
+
+private:
+    QFile& file_;
+    QString path_;
+};
+
+#ifdef FLUVEL_HAS_ZLIB
+
+/// The bytes of a gzip or zlib stream stored in an open file, decompressed on the fly.
+class InflateSource final : public ByteSource
+{
+public:
+    InflateSource(QFile& file, QString path)
+        : file_(file)
+        , path_(std::move(path))
+        , input_(1 << 16, '\0')
+    {
+        std::memset(&stream_, 0, sizeof(stream_));
+
+        // 15 + 32: window of 32 KiB, and the header (gzip or zlib) is detected automatically.
+        ready_ = inflateInit2(&stream_, 15 + 32) == Z_OK;
+    }
+
+    ~InflateSource() override
+    {
+        if (ready_)
+            inflateEnd(&stream_);
+    }
+
+    InflateSource(const InflateSource&) = delete;
+    InflateSource& operator=(const InflateSource&) = delete;
+
+    bool read(char* dst, qint64 count) override
+    {
+        if (!ready_)
+            return fail(QObject::tr("Cannot read %1: %2").arg(path_, QStringLiteral("zlib")));
+
+        while (count > 0)
+        {
+            // z_stream counts the bytes in unsigned int: very large requests are cut.
+            const qint64 chunk = std::min<qint64>(count, 1LL << 28);
+
+            stream_.next_out = reinterpret_cast<Bytef*>(dst);
+            stream_.avail_out = static_cast<uInt>(chunk);
+
+            while (stream_.avail_out > 0)
+            {
+                if (ended_)
+                    return fail(shorterThanExpected(path_));
+
+                if (stream_.avail_in == 0)
+                {
+                    const qint64 n = file_.read(input_.data(), input_.size());
+
+                    if (n <= 0)
+                        return fail(shorterThanExpected(path_));
+
+                    stream_.next_in = reinterpret_cast<Bytef*>(input_.data());
+                    stream_.avail_in = static_cast<uInt>(n);
+                }
+
+                const int result = inflate(&stream_, Z_NO_FLUSH);
+
+                if (result == Z_STREAM_END)
+                    ended_ = true;
+                else if (result != Z_OK && result != Z_BUF_ERROR)
+                    return fail(QObject::tr("The compressed data of %1 is damaged.")
+                                    .arg(QFileInfo(path_).fileName()));
+            }
+
+            dst += chunk;
+            count -= chunk;
+        }
+
+        return true;
+    }
+
+private:
+    bool fail(const QString& message)
+    {
+        error_ = message;
+        return false;
+    }
+
+    QFile& file_;
+    QString path_;
+    QByteArray input_;
+    z_stream stream_;
+    bool ready_{false};
+    bool ended_{false};
+};
+
+#endif // FLUVEL_HAS_ZLIB
+
+/// Reads the voxels, slice by slice, from a source positioned on the first voxel.
+template <fluvel_ip::Voxel T>
+Result readVoxels(ByteSource& source, int width, int height, int depth, bool bigEndian,
+                  const fluvel_ip::VoxelSpacing& spacing, const ProgressCallback& progress)
+{
+    fluvel_ip::VolumeOwner<T> volume(width, height, depth, T{}, spacing);
+
+    const std::size_t sliceVoxels =
+        static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
     const qint64 sliceBytes = static_cast<qint64>(sliceVoxels * sizeof(T));
 
-    // The file is read as it is, then swapped when its byte order is not the one of the machine.
-    const bool fileIsBigEndian = p.bigEndian;
+    // The data is read as it is, then swapped when its byte order is not the one of the machine.
     const bool machineIsBigEndian = std::endian::native == std::endian::big;
-    const bool mustSwap = fileIsBigEndian != machineIsBigEndian;
+    const bool mustSwap = bigEndian != machineIsBigEndian;
 
-    for (int z = 0; z < p.depth; ++z)
+    for (int z = 0; z < depth; ++z)
     {
         T* dst = volume.sliceData(z);
 
-        if (file.read(reinterpret_cast<char*>(dst), sliceBytes) != sliceBytes)
-            return failure(QObject::tr("Cannot read %1: %2").arg(path, file.errorString()));
+        if (!source.read(reinterpret_cast<char*>(dst), sliceBytes))
+            return failure(source.error());
 
         if (mustSwap)
             swapBytes(dst, sliceVoxels);
 
-        if (progress && !progress(z + 1, p.depth))
+        if (progress && !progress(z + 1, depth))
         {
             Result r;
             r.cancelled = true;
@@ -267,6 +410,92 @@ Result readRawVoxels(QFile& file, const QString& path, const RawParameters& p,
     Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     return r;
+}
+
+/// Calls readVoxels() with the C++ type of @p type.
+Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int height, int depth,
+                        bool bigEndian, const fluvel_ip::VoxelSpacing& spacing,
+                        const ProgressCallback& progress)
+{
+    switch (type)
+    {
+        case VoxelType::UInt8:
+            return readVoxels<std::uint8_t>(source, width, height, depth, bigEndian, spacing,
+                                            progress);
+        case VoxelType::UInt16:
+            return readVoxels<std::uint16_t>(source, width, height, depth, bigEndian, spacing,
+                                             progress);
+        case VoxelType::Int16:
+            return readVoxels<std::int16_t>(source, width, height, depth, bigEndian, spacing,
+                                            progress);
+        case VoxelType::Float32:
+            return readVoxels<float>(source, width, height, depth, bigEndian, spacing, progress);
+    }
+
+    return {};
+}
+
+/// Reads the first bytes of a header file (a header is far smaller than this).
+QByteArray readHeaderBytes(QFile& file)
+{
+    constexpr qint64 kMaxHeaderBytes = 1 << 20;
+    return file.read(kMaxHeaderBytes);
+}
+
+/// Loads the voxels described by a header, from the header file itself or a data file.
+Result loadWithHeader(const QString& headerPath, const volume_formats::Header& header,
+                      const ProgressCallback& progress)
+{
+    const qint64 voxels = static_cast<qint64>(header.width) * header.height * header.depth;
+    const qint64 expected = voxels * bytesPerVoxel(header.type);
+
+    if (expected > kMaxVolumeBytes)
+        return failure(QObject::tr("The volume is too large (%1 x %2 x %3 voxels).")
+                           .arg(header.width)
+                           .arg(header.height)
+                           .arg(header.depth));
+
+    // A relative data file is next to the header.
+    const bool attached = header.dataFile.isEmpty();
+    const QString dataPath =
+        attached ? headerPath
+                 : QFileInfo(headerPath).absoluteDir().absoluteFilePath(header.dataFile);
+
+    QFile file(dataPath);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return failure(QObject::tr("Cannot open %1: %2").arg(dataPath, file.errorString()));
+
+    const qint64 dataStart = attached ? header.headerLength : 0;
+    qint64 offset = dataStart;
+
+    if (header.byteSkip >= 0)
+        offset += header.byteSkip;
+    else
+        offset = file.size() - expected; // The voxels are the last bytes of the file.
+
+    if (offset < dataStart || (header.compression == volume_formats::Compression::None &&
+                               file.size() - offset < expected))
+        return failure(shorterThanExpected(dataPath));
+
+    if (!file.seek(offset))
+        return failure(QObject::tr("Cannot read %1: %2").arg(dataPath, file.errorString()));
+
+    if (header.compression == volume_formats::Compression::None)
+    {
+        FileSource source(file, dataPath);
+        return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
+                                header.bigEndian, header.spacing, progress);
+    }
+
+#ifdef FLUVEL_HAS_ZLIB
+    InflateSource source(file, dataPath);
+    return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
+                            header.bigEndian, header.spacing, progress);
+#else
+    return failure(QObject::tr("The data of %1 is compressed, which this version cannot read.")
+                       .arg(QFileInfo(dataPath).fileName()));
+#endif
 }
 
 } // namespace
@@ -324,20 +553,53 @@ Result loadRaw(const QString& path, const RawParameters& p, const ProgressCallba
     if (!file.seek(p.headerBytes))
         return failure(QObject::tr("Cannot read %1: %2").arg(path, file.errorString()));
 
-    switch (p.type)
-    {
-        case VoxelType::UInt8:
-            return readRawVoxels<std::uint8_t>(file, path, p, progress);
-        case VoxelType::UInt16:
-            return readRawVoxels<std::uint16_t>(file, path, p, progress);
-        case VoxelType::Int16:
-            return readRawVoxels<std::int16_t>(file, path, p, progress);
-        case VoxelType::Float32:
-            return readRawVoxels<float>(file, path, p, progress);
-    }
+    FileSource source(file, path);
+    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {}, progress);
+}
 
-    // Unreachable: every voxel type is handled above.
-    return {};
+Result loadNrrd(const QString& path, const ProgressCallback& progress)
+{
+    QFile file(path);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return failure(QObject::tr("Cannot open %1: %2").arg(path, file.errorString()));
+
+    const auto header = volume_formats::parseNrrdHeader(readHeaderBytes(file));
+    file.close();
+
+    if (!header.ok())
+        return failure(QObject::tr("Cannot read %1: %2").arg(path, header.error));
+
+    return loadWithHeader(path, header, progress);
+}
+
+Result loadMetaImage(const QString& path, const ProgressCallback& progress)
+{
+    QFile file(path);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return failure(QObject::tr("Cannot open %1: %2").arg(path, file.errorString()));
+
+    const auto header = volume_formats::parseMetaImageHeader(readHeaderBytes(file));
+    file.close();
+
+    if (!header.ok())
+        return failure(QObject::tr("Cannot read %1: %2").arg(path, header.error));
+
+    return loadWithHeader(path, header, progress);
+}
+
+Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
+{
+    const QString suffix = QFileInfo(path).suffix().toLower();
+
+    if (suffix == QLatin1String("nrrd") || suffix == QLatin1String("nhdr"))
+        return loadNrrd(path, progress);
+
+    if (suffix == QLatin1String("mha") || suffix == QLatin1String("mhd"))
+        return loadMetaImage(path, progress);
+
+    return failure(QObject::tr("Unsupported volume format: %1").arg(QFileInfo(path).fileName()));
 }
 
 Result loadImageSeries(const QStringList& files, const ProgressCallback& progress)

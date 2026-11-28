@@ -127,6 +127,8 @@ Volumes
 
 .. doxygenfile:: any_volume.hpp
 
+.. doxygenfile:: volume_formats.hpp
+
 .. doxygenfile:: volume_loader.hpp
 
 

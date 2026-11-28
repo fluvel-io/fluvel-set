@@ -309,6 +309,8 @@ set(app_src
     ${CORE_DIR}/any_volume.cpp
     ${CORE_DIR}/any_volume.hpp
 
+    ${CORE_DIR}/volume_formats.cpp
+    ${CORE_DIR}/volume_formats.hpp
     ${CORE_DIR}/volume_loader.cpp
     ${CORE_DIR}/volume_loader.hpp
 
@@ -512,6 +514,16 @@ if(FLUVEL_USE_FFMPEG)
         endif()
 
 endif()
+
+# zlib is optional: it is only needed to read the compressed (gzip) NRRD and MetaImage volumes.
+find_package(ZLIB QUIET)
+
+if(ZLIB_FOUND)
+    target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_ZLIB)
+    target_link_libraries(${APP_TARGET_NAME} PRIVATE ZLIB::ZLIB)
+endif()
+
+message(STATUS "zlib (compressed NRRD and MetaImage volumes): ${ZLIB_FOUND}")
 
 fluvel_configure_target(${APP_TARGET_NAME})
 

@@ -57,6 +57,7 @@ private:
     void setupMenus();
     void openImageSeries();
     void openFolder();
+    void openVolumeFile();
     void openRawVolume();
 
     /// Loads the files (with a progress dialog) and displays the volume.
@@ -80,6 +81,7 @@ private:
 
     QAction* openSeriesAct_{nullptr};
     QAction* openFolderAct_{nullptr};
+    QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
 };
 
