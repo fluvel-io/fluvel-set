@@ -14,12 +14,14 @@
 class QCloseEvent;
 class QAction;
 class QDockWidget;
+class QLabel;
 class QShowEvent;
 
 namespace fluvel
 {
 
 class ContrastControl;
+class VolumeCursor;
 class VolumeProjectionView;
 class VolumeSliceView;
 
@@ -58,6 +60,9 @@ private:
     void setupMenus();
     void openImageSeries();
     void openFolder();
+
+    /// Shows the place and the value of the voxel under the cursor in the status bar.
+    void updateProbe();
     void openVolumeFile();
     void openRawVolume();
 
@@ -74,6 +79,9 @@ private:
     void setupDocks();
 
     std::shared_ptr<const AnyVolume> volume_;
+
+    VolumeCursor* cursor_{nullptr};
+    QLabel* probeLabel_{nullptr};
 
     VolumeSliceView* axialView_{nullptr};
     VolumeSliceView* coronalView_{nullptr};

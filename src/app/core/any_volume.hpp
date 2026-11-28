@@ -8,6 +8,7 @@
 #include "volume_owner.hpp"
 #include "volume_rendering.hpp"
 
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -116,6 +117,29 @@ public:
     /// Number of slices along @p axis (0 for an empty volume).
     [[nodiscard]]
     int sliceCount(fluvel_ip::VolumeAxis axis) const noexcept;
+
+    /**
+     * @brief Voxel shown at a pixel of a slice image (see sliceToGray8()).
+     *
+     * The image follows the radiological convention, so its columns and rows can run against
+     * the axes of the volume. The result is clamped to the volume.
+     *
+     * @return The voxel indices {x, y, z}.
+     */
+    [[nodiscard]]
+    std::array<int, 3> voxelAt(fluvel_ip::VolumeAxis axis, int slice, int column, int row) const;
+
+    /**
+     * @brief Pixel of the slice image of @p axis showing a voxel: the inverse of voxelAt().
+     *
+     * @return The pair {column, row}.
+     */
+    [[nodiscard]]
+    std::array<int, 2> pixelOf(fluvel_ip::VolumeAxis axis, int x, int y, int z) const;
+
+    /// Value of a voxel (converted to double). @pre The indices lie inside the volume.
+    [[nodiscard]]
+    double valueAt(int x, int y, int z) const;
 
     /// Smallest and largest voxel values, computed once at construction.
     [[nodiscard]]

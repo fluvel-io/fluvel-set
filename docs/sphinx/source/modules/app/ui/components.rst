@@ -153,6 +153,8 @@ Miscellaneous Widgets
 
 .. doxygenfile:: volume_slice_view.hpp
 
+.. doxygenfile:: volume_cursor.hpp
+
 .. doxygenfile:: volume_projection_view.hpp
 
 .. doxygenfile:: range_slider.hpp

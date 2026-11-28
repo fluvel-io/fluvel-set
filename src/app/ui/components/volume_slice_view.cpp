@@ -9,7 +9,10 @@
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
+#include "volume_cursor.hpp"
 
+#include <QGraphicsLineItem>
+#include <QGraphicsScene>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMouseEvent>
@@ -18,6 +21,7 @@
 #include <QSlider>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <cmath>
 #include <utility>
 
@@ -211,18 +215,29 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
     viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
-    viewer_->setToolTip(tr("Wheel to zoom, left-drag to pan, middle-drag to adjust the contrast."));
+    viewer_->setToolTip(
+        tr("Left-click or drag to move the point shown in the three views.\n"
+           "Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast."));
 
-    // Same gestures as an image window; the middle button is free for the contrast.
-    auto interaction = std::make_unique<InteractionSet>();
+    // The left button picks a point, the middle one pans and the right one sets the contrast.
+    auto* interaction = new InteractionSet;
     interaction->addBehavior(std::make_unique<AutoFitBehavior>());
-    interaction->addBehavior(std::make_unique<PanBehavior>());
-    interaction->addBehavior(std::make_unique<DragBehavior>(Qt::MiddleButton,
+    interaction->addBehavior(std::make_unique<PanBehavior>(Qt::MiddleButton));
+    interaction->addBehavior(std::make_unique<DragBehavior>(Qt::RightButton,
                                                             [this](int dx, int dy)
                                                             {
                                                                 emit windowDragged(dx, dy);
                                                             }));
-    viewer_->setInteraction(interaction.release());
+
+    auto picker = std::make_unique<DragBehavior>(Qt::LeftButton, DragBehavior::DragCallback{});
+    picker->onPointer(
+        [this](const QPoint& pos)
+        {
+            pick(pos);
+        });
+    interaction->addBehavior(std::move(picker));
+
+    viewer_->setInteraction(interaction);
 
     slider_ = new QSlider(Qt::Horizontal, this);
     slider_->setEnabled(false);
@@ -240,17 +255,34 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     layout->addWidget(viewer_, 1);
     layout->addLayout(sliderRow);
 
+    ownCursor_ = new VolumeCursor(this);
+    setCursor(ownCursor_);
+
     connect(slider_, &QSlider::valueChanged, this,
             [this](int index)
             {
-                refresh();
-                emit sliceChanged(index);
+                cursor_->setSliceIndex(axis_, index);
             });
+}
+
+void VolumeSliceView::setCursor(VolumeCursor* cursor)
+{
+    if (!cursor || cursor == cursor_)
+        return;
+
+    if (cursor_)
+        disconnect(cursor_, &VolumeCursor::positionChanged, this, nullptr);
+
+    cursor_ = cursor;
+    connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeSliceView::onCursorMoved);
+
+    onCursorMoved();
 }
 
 void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
     volume_ = std::move(volume);
+    shownIndex_ = -1;
 
     const int count = volume_ ? volume_->sliceCount(axis_) : 0;
     window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
@@ -258,12 +290,39 @@ void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume)
     // Block the signals so the display is refreshed only once, after the new range is set.
     slider_->blockSignals(true);
     slider_->setRange(0, count > 0 ? count - 1 : 0);
-    slider_->setValue(count / 2);
     slider_->setEnabled(count > 1);
     slider_->blockSignals(false);
 
-    refresh();
-    emit sliceChanged(slider_->value());
+    // A view that has no shared cursor puts its own in the middle of the volume.
+    if (cursor_ == ownCursor_ && volume_)
+        ownCursor_->setShape(volume_->width(), volume_->height(), volume_->depth());
+
+    onCursorMoved();
+}
+
+void VolumeSliceView::onCursorMoved()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        refresh();
+        return;
+    }
+
+    const int index = std::clamp(cursor_->sliceIndex(axis_), 0, volume_->sliceCount(axis_) - 1);
+
+    if (slider_->value() != index)
+    {
+        const QSignalBlocker blocker(slider_);
+        slider_->setValue(index);
+    }
+
+    if (index != shownIndex_)
+    {
+        refresh();
+        emit sliceChanged(index);
+    }
+
+    updateCrosshair();
 }
 
 void VolumeSliceView::setWindow(const fluvel_ip::VoxelWindow& window)
@@ -282,17 +341,123 @@ int VolumeSliceView::sliceIndex() const
     return slider_->value();
 }
 
+void VolumeSliceView::pick(const QPoint& pos)
+{
+    if (!volume_ || volume_->isEmpty() || shownIndex_ < 0)
+        return;
+
+    const QPointF scenePos = viewer_->mapToScene(pos);
+    const int column = static_cast<int>(std::floor(scenePos.x() / columnScale_));
+    const int row = static_cast<int>(std::floor(scenePos.y()));
+
+    // A click beside the image does not move anything.
+    if (column < 0 || column >= columns_ || row < 0 || row >= rows_)
+        return;
+
+    const auto voxel = volume_->voxelAt(axis_, shownIndex_, column, row);
+    cursor_->setPosition(voxel[0], voxel[1], voxel[2]);
+}
+
+namespace
+{
+/// Color of the line that marks a plane in the other views (the usual convention of viewers).
+QColor planeColor(fluvel_ip::VolumeAxis axis)
+{
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return {240, 70, 70};
+        case fluvel_ip::VolumeAxis::Coronal:
+            return {70, 220, 100};
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return {255, 220, 0};
+    }
+
+    return Qt::white;
+}
+
+/// Planes that cut a slice of @p axis along its columns (a vertical line) and its rows.
+std::pair<fluvel_ip::VolumeAxis, fluvel_ip::VolumeAxis> cuttingPlanes(fluvel_ip::VolumeAxis axis)
+{
+    using fluvel_ip::VolumeAxis;
+
+    switch (axis)
+    {
+        case VolumeAxis::Axial:
+            return {VolumeAxis::Sagittal, VolumeAxis::Coronal};
+        case VolumeAxis::Coronal:
+            return {VolumeAxis::Sagittal, VolumeAxis::Axial};
+        case VolumeAxis::Sagittal:
+            return {VolumeAxis::Coronal, VolumeAxis::Axial};
+    }
+
+    return {VolumeAxis::Sagittal, VolumeAxis::Coronal};
+}
+} // namespace
+
+void VolumeSliceView::updateCrosshair()
+{
+    QGraphicsScene* scene = viewer_->scene();
+
+    if (!verticalLine_ && scene)
+    {
+        const auto [vertical, horizontal] = cuttingPlanes(axis_);
+
+        const auto make = [scene](fluvel_ip::VolumeAxis plane)
+        {
+            QPen pen(planeColor(plane), 1.0);
+            pen.setCosmetic(true);
+
+            auto* line = scene->addLine(QLineF(), pen);
+            line->setZValue(50.0);
+            line->setAcceptedMouseButtons(Qt::NoButton);
+            return line;
+        };
+
+        verticalLine_ = make(vertical);
+        horizontalLine_ = make(horizontal);
+    }
+
+    if (!verticalLine_)
+        return;
+
+    const bool visible = volume_ && !volume_->isEmpty() && shownIndex_ >= 0;
+    verticalLine_->setVisible(visible);
+    horizontalLine_->setVisible(visible);
+
+    if (!visible)
+        return;
+
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    const double width = columns_ * columnScale_;
+    const double height = rows_;
+
+    const double px = (pixel[0] + 0.5) * columnScale_;
+    const double py = pixel[1] + 0.5;
+
+    verticalLine_->setLine(px, 0.0, px, height);
+    horizontalLine_->setLine(0.0, py, width, py);
+}
+
 void VolumeSliceView::refresh()
 {
     if (!volume_ || volume_->isEmpty())
     {
+        shownIndex_ = -1;
         viewer_->setImage({});
         viewer_->setText({});
         indexLabel_->clear();
+        updateCrosshair();
         return;
     }
 
-    QImage image = toQImageCopy(volume_->sliceToGray8(axis_, slider_->value(), window_));
+    shownIndex_ = std::clamp(cursor_->sliceIndex(axis_), 0, volume_->sliceCount(axis_) - 1);
+
+    QImage image = toQImageCopy(volume_->sliceToGray8(axis_, shownIndex_, window_));
+    columns_ = image.width();
+    rows_ = image.height();
 
     // The viewer draws square pixels: stretch the slice so that the body keeps its proportions
     // when the voxels are not cubic.
@@ -301,11 +466,13 @@ void VolumeSliceView::refresh()
         image = image.scaled(qRound(image.width() * aspect), image.height(), Qt::IgnoreAspectRatio,
                              Qt::SmoothTransformation);
 
+    columnScale_ = static_cast<double>(image.width()) / columns_;
+
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));
 
     indexLabel_->setText(
-        QStringLiteral("%1 / %2").arg(slider_->value() + 1).arg(slider_->maximum() + 1));
+        QStringLiteral("%1 / %2").arg(shownIndex_ + 1).arg(slider_->maximum() + 1));
 }
 
 } // namespace fluvel

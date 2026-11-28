@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 
 #include <QImage>
+#include <QPoint>
 #include <QPointF>
 #include <QString>
 #include <QWidget>
@@ -14,6 +15,7 @@
 #include <memory>
 #include <optional>
 
+class QGraphicsLineItem;
 class QLabel;
 class QMouseEvent;
 class QPaintEvent;
@@ -23,6 +25,7 @@ namespace fluvel
 {
 
 class ImageViewerWidget;
+class VolumeCursor;
 
 /// "W: width  L: level" of a displayed range (the usual way to describe a window).
 QString windowDescription(const fluvel_ip::VoxelWindow& window);
@@ -93,6 +96,10 @@ private:
 
 /**
  * @brief View of one slice of a volume, with a slider to move through the slices.
+ *
+ * The slice shown is the one that goes through the point of a VolumeCursor, which the views can
+ * share: a left click or drag on the image moves the point, and lines mark where the planes of
+ * the other views cut this one.
  */
 class VolumeSliceView final : public QWidget
 {
@@ -105,6 +112,13 @@ public:
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 
     int sliceIndex() const;
+
+    /**
+     * @brief Makes the view follow (and move) the point of a cursor shared with other views.
+     *
+     * Without this call the view uses a cursor of its own. The cursor is not owned.
+     */
+    void setCursor(VolumeCursor* cursor);
 
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
@@ -119,12 +133,36 @@ signals:
 private:
     void refresh();
 
+    /// Follows the cursor: shows the right slice and places the crosshair.
+    void onCursorMoved();
+
+    /// Moves the cursor to the voxel under a point of the viewer (in viewer pixels).
+    void pick(const QPoint& pos);
+
+    void updateCrosshair();
+
     /// Width of a pixel of the slice divided by its height, from the voxel spacing.
     double pixelAspect() const;
 
     fluvel_ip::VolumeAxis axis_;
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
+
+    VolumeCursor* ownCursor_{nullptr};
+    VolumeCursor* cursor_{nullptr};
+
+    /// Index of the slice drawn in the viewer (-1 when none).
+    int shownIndex_{-1};
+
+    /// Number of columns and rows of the slice.
+    int columns_{0};
+    int rows_{0};
+
+    /// Width of the image given to the viewer divided by the number of columns of the slice.
+    double columnScale_{1.0};
+
+    QGraphicsLineItem* verticalLine_{nullptr};
+    QGraphicsLineItem* horizontalLine_{nullptr};
 
     ImageViewerWidget* viewer_{nullptr};
     QSlider* slider_{nullptr};

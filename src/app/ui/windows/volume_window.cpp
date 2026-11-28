@@ -5,6 +5,7 @@
 
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
+#include "volume_cursor.hpp"
 #include "volume_loader.hpp"
 #include "volume_projection_view.hpp"
 #include "volume_slice_view.hpp"
@@ -149,9 +150,19 @@ void VolumeWindow::setupDocks()
     contrastDock->setObjectName("volume_dock_contrast");
     contrastDock->setWidget(contrastControl_);
 
+    // The three slice views look at the same point.
+    cursor_ = new VolumeCursor(this);
+
+    probeLabel_ = new QLabel(this);
+    statusBar()->addPermanentWidget(probeLabel_);
+    connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeWindow::updateProbe);
+
     for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+    {
+        view->setCursor(cursor_);
         connect(view, &VolumeSliceView::windowDragged, contrastControl_,
                 &ContrastControl::dragWindow);
+    }
 
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
@@ -387,6 +398,11 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     sagittalView_->setVolume(volume_);
     projectionView_->setVolume(volume_);
 
+    if (volume_ && !volume_->isEmpty())
+        cursor_->setShape(volume_->width(), volume_->height(), volume_->depth());
+    else
+        cursor_->setShape(0, 0, 0);
+
     // The views start with the default window of the volume: the control must show the same.
     if (volume_ && !volume_->isEmpty())
     {
@@ -394,6 +410,24 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
         contrastControl_->setLimits(lowest, highest, volume_->defaultWindow(),
                                     volume_->type() != VoxelType::Float32, volume_->histogram());
     }
+}
+
+void VolumeWindow::updateProbe()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        probeLabel_->clear();
+        return;
+    }
+
+    const auto [x, y, z] = cursor_->position();
+    const double value = volume_->valueAt(x, y, z);
+
+    // Whole numbers for integer voxels, a few significant digits for floating point ones.
+    const QString text = volume_->type() == VoxelType::Float32 ? QString::number(value, 'g', 6)
+                                                               : QString::number(value, 'f', 0);
+
+    probeLabel_->setText(tr("Voxel (%1, %2, %3)   Value: %4").arg(x).arg(y).arg(z).arg(text));
 }
 
 void VolumeWindow::showEvent(QShowEvent* event)

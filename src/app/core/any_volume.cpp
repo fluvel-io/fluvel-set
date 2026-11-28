@@ -150,6 +150,94 @@ const fluvel_ip::VoxelSpacing& AnyVolume::spacing() const noexcept
         });
 }
 
+namespace
+{
+/// Which volume axis runs along the columns and along the rows of a slice image, and whether the
+/// radiological convention mirrors them (see toRadiological()).
+struct SliceFrame
+{
+    int columnAxis; // 0 = x, 1 = y, 2 = z
+    int rowAxis;
+    bool flipColumns;
+    bool flipRows;
+};
+
+SliceFrame sliceFrame(fluvel_ip::VolumeAxis axis, const fluvel::VolumeOrientation& o)
+{
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return {0, 1, o.xToRight, o.yToAnterior};
+        case fluvel_ip::VolumeAxis::Coronal:
+            return {0, 2, o.xToRight, o.zToSuperior};
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return {1, 2, o.yToAnterior, o.zToSuperior};
+    }
+
+    return {0, 1, false, false};
+}
+
+int sliceAxisOf(fluvel_ip::VolumeAxis axis)
+{
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return 2;
+        case fluvel_ip::VolumeAxis::Coronal:
+            return 1;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return 0;
+    }
+
+    return 2;
+}
+} // namespace
+
+std::array<int, 3> AnyVolume::voxelAt(fluvel_ip::VolumeAxis axis, int slice, int column,
+                                      int row) const
+{
+    const std::array<int, 3> size{width(), height(), depth()};
+    const SliceFrame f = sliceFrame(axis, orientation_);
+
+    const auto clampTo = [&size](int axisIndex, int value)
+    {
+        return std::clamp(value, 0, std::max(size[axisIndex] - 1, 0));
+    };
+
+    std::array<int, 3> voxel{};
+    voxel[sliceAxisOf(axis)] = clampTo(sliceAxisOf(axis), slice);
+
+    column = clampTo(f.columnAxis, column);
+    row = clampTo(f.rowAxis, row);
+
+    voxel[f.columnAxis] = f.flipColumns ? size[f.columnAxis] - 1 - column : column;
+    voxel[f.rowAxis] = f.flipRows ? size[f.rowAxis] - 1 - row : row;
+
+    return voxel;
+}
+
+std::array<int, 2> AnyVolume::pixelOf(fluvel_ip::VolumeAxis axis, int x, int y, int z) const
+{
+    const std::array<int, 3> size{width(), height(), depth()};
+    const std::array<int, 3> voxel{x, y, z};
+    const SliceFrame f = sliceFrame(axis, orientation_);
+
+    const int column =
+        f.flipColumns ? size[f.columnAxis] - 1 - voxel[f.columnAxis] : voxel[f.columnAxis];
+    const int row = f.flipRows ? size[f.rowAxis] - 1 - voxel[f.rowAxis] : voxel[f.rowAxis];
+
+    return {column, row};
+}
+
+double AnyVolume::valueAt(int x, int y, int z) const
+{
+    return visit(
+        [x, y, z](const auto& v)
+        {
+            return static_cast<double>(v.view().at(x, y, z));
+        });
+}
+
 int AnyVolume::sliceCount(fluvel_ip::VolumeAxis axis) const noexcept
 {
     return visit(

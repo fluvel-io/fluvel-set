@@ -19,15 +19,18 @@ namespace fluvel
  * @brief Behavior reporting the movement of a mouse button dragged over the viewer.
  *
  * It does not move anything by itself: the owner decides what a drag means (adjusting a
- * contrast, turning a volume...) through the callbacks. It captures the interaction while the
- * button is held, and has a higher priority than the panning so it can share a button with it
- * through the keyboard modifiers.
+ * contrast, turning a volume, moving a point...) through the callbacks. It captures the interaction
+ * while the button is held, and has a higher priority than the panning so it can share a button
+ * with it through the keyboard modifiers.
  */
 class DragBehavior : public ImageViewerBehavior
 {
 public:
     /// Called with the movement in widget pixels since the previous call.
     using DragCallback = std::function<void(int dx, int dy)>;
+
+    /// Called with the position in widget pixels, on the press and on every movement.
+    using PointerCallback = std::function<void(const QPoint& pos)>;
 
     /// Called when the button is released after the drag has begun.
     using FinishCallback = std::function<void()>;
@@ -47,6 +50,13 @@ public:
     {
     }
 
+    /// Also reports the absolute position of the pointer (for a click that picks a point).
+    DragBehavior& onPointer(PointerCallback callback)
+    {
+        onPointer_ = std::move(callback);
+        return *this;
+    }
+
     bool mousePress(ImageViewerWidget& view, QMouseEvent* e) override
     {
         if (e->button() != button_ || e->modifiers() != modifiers_ || !view.hasImage())
@@ -54,6 +64,10 @@ public:
 
         capturing_ = true;
         lastPos_ = e->pos();
+
+        if (onPointer_)
+            onPointer_(e->pos());
+
         e->accept();
         return true;
     }
@@ -68,6 +82,9 @@ public:
 
         if (!delta.isNull() && onDrag_)
             onDrag_(delta.x(), delta.y());
+
+        if (onPointer_)
+            onPointer_(e->pos());
 
         e->accept();
         return true;
@@ -112,6 +129,7 @@ private:
     Qt::KeyboardModifiers modifiers_;
     DragCallback onDrag_;
     FinishCallback onFinished_;
+    PointerCallback onPointer_;
     QPoint lastPos_;
     bool capturing_{false};
 };
