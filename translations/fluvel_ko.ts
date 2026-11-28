@@ -730,17 +730,17 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="35"/>
         <source>Number of voxels for each value.</source>
-        <translation type="unfinished"></translation>
+        <translation>각 값의 복셀 수입니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="37"/>
         <source>Log scale</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 스케일</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
         <source>Draw the histogram on a logarithmic scale, which shows the small numbers of voxels next to the large ones.</source>
-        <translation type="unfinished"></translation>
+        <translation>히스토그램을 로그 스케일로 그려서 적은 복셀 수도 많은 복셀 수 옆에서 볼 수 있게 합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="58"/>

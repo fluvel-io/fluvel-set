@@ -730,17 +730,17 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="35"/>
         <source>Number of voxels for each value.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de voxels pour chaque valeur.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="37"/>
         <source>Log scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Échelle logarithmique</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
         <source>Draw the histogram on a logarithmic scale, which shows the small numbers of voxels next to the large ones.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dessine l&apos;histogramme en échelle logarithmique, ce qui montre les petits nombres de voxels à côté des grands.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="58"/>

@@ -730,17 +730,17 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="35"/>
         <source>Number of voxels for each value.</source>
-        <translation type="unfinished"></translation>
+        <translation>每个值的体素数量。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="37"/>
         <source>Log scale</source>
-        <translation type="unfinished"></translation>
+        <translation>对数刻度</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
         <source>Draw the histogram on a logarithmic scale, which shows the small numbers of voxels next to the large ones.</source>
-        <translation type="unfinished"></translation>
+        <translation>以对数刻度绘制直方图，使数量少的体素与数量多的体素一样清晰可见。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="58"/>
