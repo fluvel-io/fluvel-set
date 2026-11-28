@@ -2526,22 +2526,22 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="122"/>
         <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrastre para girar el volumen. Haga clic con el botón derecho y arrastre para ajustar el contraste.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="143"/>
         <source>Axial</source>
-        <translation type="unfinished">Axial</translation>
+        <translation>Axial</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="144"/>
         <source>Coronal</source>
-        <translation type="unfinished">Coronal</translation>
+        <translation>Coronal</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="145"/>
         <source>Sagittal</source>
-        <translation type="unfinished">Sagital</translation>
+        <translation>Sagital</translation>
     </message>
 </context>
 <context>
@@ -2577,12 +2577,12 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
         <source>MIP</source>
-        <translation type="unfinished"></translation>
+        <translation>MIP</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="135"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Proyección de máxima intensidad: el valor más grande a lo largo de cada línea de vóxeles.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>

@@ -2526,22 +2526,22 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="122"/>
         <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>拖动以旋转体数据。右键单击并拖动以调整对比度。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="143"/>
         <source>Axial</source>
-        <translation type="unfinished">轴位</translation>
+        <translation>轴位</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="144"/>
         <source>Coronal</source>
-        <translation type="unfinished">冠状位</translation>
+        <translation>冠状位</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="145"/>
         <source>Sagittal</source>
-        <translation type="unfinished">矢状位</translation>
+        <translation>矢状位</translation>
     </message>
 </context>
 <context>
@@ -2577,12 +2577,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
         <source>MIP</source>
-        <translation type="unfinished"></translation>
+        <translation>MIP</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="135"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>最大强度投影：沿每条体素线取最大值。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>

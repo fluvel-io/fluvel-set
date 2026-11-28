@@ -2526,22 +2526,22 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="122"/>
         <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kéo để xoay khối thể tích. Nhấp chuột phải và kéo để điều chỉnh độ tương phản.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="143"/>
         <source>Axial</source>
-        <translation type="unfinished">Axial</translation>
+        <translation>Axial</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="144"/>
         <source>Coronal</source>
-        <translation type="unfinished">Coronal</translation>
+        <translation>Coronal</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="145"/>
         <source>Sagittal</source>
-        <translation type="unfinished">Sagittal</translation>
+        <translation>Sagittal</translation>
     </message>
 </context>
 <context>
@@ -2577,12 +2577,12 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
         <source>MIP</source>
-        <translation type="unfinished"></translation>
+        <translation>MIP</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="135"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Phép chiếu cường độ cực đại: giá trị lớn nhất dọc theo mỗi đường voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>

@@ -2526,22 +2526,22 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="122"/>
         <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>ドラッグするとボリュームを回転できます。右クリックしてドラッグすると、コントラストを調整できます。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="143"/>
         <source>Axial</source>
-        <translation type="unfinished">アキシャル</translation>
+        <translation>アキシャル</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="144"/>
         <source>Coronal</source>
-        <translation type="unfinished">コロナル</translation>
+        <translation>コロナル</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="145"/>
         <source>Sagittal</source>
-        <translation type="unfinished">サジタル</translation>
+        <translation>サジタル</translation>
     </message>
 </context>
 <context>
@@ -2577,12 +2577,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
         <source>MIP</source>
-        <translation type="unfinished"></translation>
+        <translation>MIP</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="135"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>最大値投影：各ボクセル列に沿った最大の値を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
