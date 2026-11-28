@@ -9,9 +9,11 @@
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPen>
 #include <QSlider>
 #include <QVBoxLayout>
 
+#include <cmath>
 #include <utility>
 
 namespace fluvel
@@ -66,6 +68,12 @@ void SliceCanvas::setOverlayText(const QString& text)
     update();
 }
 
+void SliceCanvas::setCompass(const std::optional<std::array<QPointF, 3>>& axes)
+{
+    compass_ = axes;
+    update();
+}
+
 QSize SliceCanvas::sizeHint() const
 {
     return {320, 320};
@@ -92,10 +100,51 @@ void SliceCanvas::paintEvent(QPaintEvent*)
         painter.setPen(QColor(255, 235, 59));
         painter.drawText(rect().adjusted(6, 4, -6, -4), Qt::AlignLeft | Qt::AlignTop, overlayText_);
     }
+
+    if (compass_)
+    {
+        // Letters of the usual medical convention (not translated): Left, Right, Inferior (feet),
+        // Superior (head), Posterior (back), Anterior (front).
+        static const char* const kNegative[3] = {"R", "S", "A"};
+        static const char* const kPositive[3] = {"L", "I", "P"};
+
+        constexpr double kRadius = 28.0;
+        const QPointF center(kRadius + 16.0, height() - kRadius - 16.0);
+
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(QPen(QColor(255, 235, 59, 200), 1.5));
+
+        for (int k = 0; k < 3; ++k)
+        {
+            const QPointF tip((*compass_)[k].x() * kRadius, (*compass_)[k].y() * kRadius);
+
+            // An axis that points mostly toward or away from the viewer has no length to draw.
+            if (std::hypot(tip.x(), tip.y()) < 6.0)
+                continue;
+
+            painter.drawLine(center - tip, center + tip);
+
+            const double length = std::hypot(tip.x(), tip.y());
+            const QPointF out = tip / length * 9.0;
+
+            painter.drawText(QRectF(center + tip + out - QPointF(6, 6), QSizeF(12, 12)),
+                             Qt::AlignCenter, QString::fromLatin1(kPositive[k]));
+            painter.drawText(QRectF(center - tip - out - QPointF(6, 6), QSizeF(12, 12)),
+                             Qt::AlignCenter, QString::fromLatin1(kNegative[k]));
+        }
+    }
 }
 
 void SliceCanvas::mousePressEvent(QMouseEvent* event)
 {
+    if (event->button() == Qt::LeftButton)
+    {
+        turning_ = true;
+        lastDragPos_ = event->position().toPoint();
+        event->accept();
+        return;
+    }
+
     if (event->button() != Qt::RightButton)
     {
         QWidget::mousePressEvent(event);
@@ -109,7 +158,7 @@ void SliceCanvas::mousePressEvent(QMouseEvent* event)
 
 void SliceCanvas::mouseMoveEvent(QMouseEvent* event)
 {
-    if (!dragging_)
+    if (!dragging_ && !turning_)
     {
         QWidget::mouseMoveEvent(event);
         return;
@@ -120,7 +169,12 @@ void SliceCanvas::mouseMoveEvent(QMouseEvent* event)
     lastDragPos_ = pos;
 
     if (!delta.isNull())
-        emit dragged(delta.x(), delta.y());
+    {
+        if (turning_)
+            emit turned(delta.x(), delta.y());
+        else
+            emit dragged(delta.x(), delta.y());
+    }
 
     event->accept();
 }
@@ -129,6 +183,12 @@ void SliceCanvas::mouseReleaseEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::RightButton)
         dragging_ = false;
+
+    if (event->button() == Qt::LeftButton && turning_)
+    {
+        turning_ = false;
+        emit turnFinished();
+    }
 
     QWidget::mouseReleaseEvent(event);
 }

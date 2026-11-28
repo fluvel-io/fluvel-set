@@ -229,6 +229,20 @@ AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width
         });
 }
 
+std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel) const
+{
+    auto reduced = visit(
+        [&](const auto& v)
+        {
+            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel), orientation_);
+        });
+
+    if (cancel != nullptr && cancel->load(std::memory_order_relaxed))
+        return nullptr;
+
+    return std::make_shared<const AnyVolume>(std::move(reduced));
+}
+
 fluvel_ip::ImageOwner AnyVolume::projectionToGray8(const fluvel_ip::VoxelProjection& projection,
                                                    fluvel_ip::VolumeAxis axis,
                                                    const fluvel_ip::VoxelWindow& window) const

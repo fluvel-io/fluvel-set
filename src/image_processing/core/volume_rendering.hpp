@@ -4,10 +4,12 @@
 #pragma once
 
 #include "volume_display.hpp"
+#include "volume_owner.hpp"
 #include "volume_view.hpp"
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstddef>
 #include <limits>
@@ -68,20 +70,25 @@ struct RenderOptions
 
     /// Number of threads (0 = all the cores of the machine).
     unsigned threads{0};
+
+    /**
+     * @brief Flag that stops the rendering early when it becomes true (not used when null).
+     *
+     * The rendering then returns quickly with a projection that is not complete and must be
+     * thrown away. It lets the caller start a new image when the camera moves again.
+     */
+    const std::atomic<bool>* cancel{nullptr};
 };
 
-namespace detail
-{
-
-struct Vec3
-{
-    double x{0.0};
-    double y{0.0};
-    double z{0.0};
-};
-
-/// Rotation matrix of the object in front of the screen (screen = m * object).
-inline std::array<std::array<double, 3>, 3> objectToScreen(const ProjectionCamera& camera)
+/**
+ * @brief Rotation matrix of the volume in front of the screen, for a camera.
+ *
+ * The rows and the columns are the display axes: X (right of the screen), V (bottom) and D (away
+ * from the viewer). Column k is the direction taken on the screen by the axis k of the volume
+ * (as drawn with all the angles at 0): used to draw a compass that follows the volume.
+ */
+[[nodiscard]]
+inline std::array<std::array<double, 3>, 3> cameraMatrix(const ProjectionCamera& camera)
 {
     // Rx(pitch) * Ry(-yaw), with the usual right-handed matrices in the (X, V, D) axes.
     const double a = -camera.yaw;
@@ -106,6 +113,16 @@ inline std::array<std::array<double, 3>, 3> objectToScreen(const ProjectionCamer
 
     return m;
 }
+
+namespace detail
+{
+
+struct Vec3
+{
+    double x{0.0};
+    double y{0.0};
+    double z{0.0};
+};
 
 } // namespace detail
 
@@ -164,7 +181,7 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
 
     const double radius = std::sqrt(halfX * halfX + halfD * halfD + halfV * halfV);
 
-    const auto m = detail::objectToScreen(camera);
+    const auto m = cameraMatrix(camera);
 
     // Screen axes expressed in the axes of the volume (transpose of m: the matrix is a rotation).
     const detail::Vec3 right{m[0][0], m[0][1], m[0][2]}; // screen X in the object (X, V, D)
@@ -180,6 +197,9 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
     {
         for (int j = firstRow; j < endRow; ++j)
         {
+            if (options.cancel != nullptr && options.cancel->load(std::memory_order_relaxed))
+                return;
+
             const double v = (j + 0.5 - 0.5 * height) * pixelSize;
             double* dst = out.values.data() + static_cast<std::size_t>(j) * width;
 
@@ -323,6 +343,87 @@ VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const Volum
 
     for (auto& thread : pool)
         thread.join();
+
+    return out;
+}
+
+/**
+ * @brief Volume with half the voxels along each axis, each one being the maximum of a block of
+ *        2 x 2 x 2 voxels (NaN voxels are ignored).
+ *
+ * The spacing is doubled. Keeping the maximum, not the mean, keeps the bright details of a
+ * maximum intensity projection: it is a fast preview of the full volume (one eighth of the
+ * memory).
+ *
+ * @param volume Non-empty volume.
+ * @param cancel Stops the work early when it becomes true (not used when null); the result is
+ *               then incomplete and must be thrown away.
+ *
+ * @return An empty volume for an empty volume.
+ */
+template <Voxel T>
+[[nodiscard]]
+VolumeOwner<T> reduceByMaximum(const VolumeView<T>& volume,
+                               const std::atomic<bool>* cancel = nullptr)
+{
+    if (volume.isEmpty())
+        return {};
+
+    const int w = volume.width();
+    const int h = volume.height();
+    const int d = volume.depth();
+
+    const int ow = (w + 1) / 2;
+    const int oh = (h + 1) / 2;
+    const int od = (d + 1) / 2;
+
+    const auto& sp = volume.spacing();
+
+    VolumeOwner<T> out(ow, oh, od, T{}, VoxelSpacing{sp.x * 2.0, sp.y * 2.0, sp.z * 2.0});
+
+    for (int oz = 0; oz < od; ++oz)
+    {
+        if (cancel != nullptr && cancel->load(std::memory_order_relaxed))
+            return out;
+
+        for (int oy = 0; oy < oh; ++oy)
+        {
+            for (int ox = 0; ox < ow; ++ox)
+            {
+                T best{};
+                bool found = false;
+
+                for (int z = 2 * oz; z < std::min(d, 2 * oz + 2); ++z)
+                {
+                    for (int y = 2 * oy; y < std::min(h, 2 * oy + 2); ++y)
+                    {
+                        for (int x = 2 * ox; x < std::min(w, 2 * ox + 2); ++x)
+                        {
+                            const T value = volume.at(x, y, z);
+
+                            if constexpr (std::is_floating_point_v<T>)
+                            {
+                                if (value != value)
+                                    continue;
+                            }
+
+                            if (!found || value > best)
+                            {
+                                best = value;
+                                found = true;
+                            }
+                        }
+                    }
+                }
+
+                // A block of NaN stays NaN.
+                if constexpr (std::is_floating_point_v<T>)
+                    out.at(ox, oy, oz) = found ? best : std::numeric_limits<T>::quiet_NaN();
+                else
+                    out.at(ox, oy, oz) = best;
+            }
+        }
+    }
 
     return out;
 }

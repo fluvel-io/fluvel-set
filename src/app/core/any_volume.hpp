@@ -8,7 +8,9 @@
 #include "volume_owner.hpp"
 #include "volume_rendering.hpp"
 
+#include <atomic>
 #include <cstdint>
+#include <memory>
 #include <utility>
 #include <variant>
 
@@ -199,6 +201,20 @@ public:
     fluvel_ip::VoxelProjection renderProjection(const fluvel_ip::ProjectionCamera& camera,
                                                 int width, int height, double pixelSize,
                                                 const fluvel_ip::RenderOptions& options = {}) const;
+
+    /**
+     * @brief Copy with half the voxels along each axis (the maximum of every block of
+     *        2 x 2 x 2), with the same orientation: a light version for a fast preview.
+     *
+     * @param cancel Stops the work early when it becomes true (not used when null).
+     *
+     * @return Null if the work was cancelled.
+     *
+     * @pre !isEmpty()
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume>
+    reducedByMaximum(const std::atomic<bool>* cancel = nullptr) const;
 
     /**
      * @brief Projection of maximumProjection() converted to an 8-bit image for display.

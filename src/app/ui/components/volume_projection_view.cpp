@@ -6,11 +6,15 @@
 #include "image_adapters.hpp"
 #include "volume_slice_view.hpp"
 
-#include <QApplication>
 #include <QHBoxLayout>
+#include <QMetaObject>
 #include <QRadioButton>
 #include <QSettings>
 #include <QVBoxLayout>
+
+#include <algorithm>
+#include <cmath>
+#include <numbers>
 
 namespace fluvel
 {
@@ -20,9 +24,93 @@ namespace
 
 constexpr auto kAxisKey = "volume/mip_axis";
 
+/// Largest side of the full image, in pixels.
+constexpr int kMaxImageSide = 720;
+
+/// Smallest side of any image.
+constexpr int kMinImageSide = 64;
+
+/// A volume with fewer voxels is turned at full resolution, even for the fast images.
+constexpr std::size_t kReduceFromVoxels = 8'000'000;
+
+/// Angle added for each pixel of a drag, in radians (a drag over 300 pixels is a half turn).
+constexpr double kRadiansPerPixel = std::numbers::pi / 300.0;
+
 constexpr std::size_t indexOf(fluvel_ip::VolumeAxis axis) noexcept
 {
     return static_cast<std::size_t>(axis);
+}
+
+/// Camera of the axial (seen from the feet), coronal (from the front) and sagittal (from the
+/// left of the screen, the front of the patient on the left) views.
+fluvel_ip::ProjectionCamera cameraOf(fluvel_ip::VolumeAxis axis)
+{
+    constexpr double kQuarter = std::numbers::pi / 2.0;
+
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return {0.0, -kQuarter};
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return {-kQuarter, 0.0};
+        case fluvel_ip::VolumeAxis::Coronal:
+            break;
+    }
+
+    return {0.0, 0.0};
+}
+
+/// Brings an angle back to [-pi, pi].
+double wrapped(double angle)
+{
+    constexpr double kTwoPi = 2.0 * std::numbers::pi;
+
+    angle = std::fmod(angle + std::numbers::pi, kTwoPi);
+
+    if (angle < 0.0)
+        angle += kTwoPi;
+
+    return angle - std::numbers::pi;
+}
+
+/// Size of the images: a square that holds the volume whatever its direction.
+struct ImageGeometry
+{
+    int side{0};
+    double pixelSize{1.0};
+};
+
+ImageGeometry imageGeometry(const AnyVolume& volume, int maxSide)
+{
+    const auto [w, h, d] = volume.visit(
+        [](const auto& v)
+        {
+            return std::array<int, 3>{v.view().width(), v.view().height(), v.view().depth()};
+        });
+
+    const auto& s = volume.spacing();
+    const double lx = w * s.x;
+    const double ly = h * s.y;
+    const double lz = d * s.z;
+    const double diagonal = std::sqrt(lx * lx + ly * ly + lz * lz);
+    const double smallest = std::min({s.x, s.y, s.z});
+
+    // One pixel per voxel along the longest diagonal, within the limits.
+    const int side = std::clamp(static_cast<int>(std::ceil(diagonal / smallest)), kMinImageSide,
+                                std::max(kMinImageSide, maxSide));
+
+    return {side, diagonal / side};
+}
+
+std::size_t voxelCount(const AnyVolume& volume)
+{
+    return volume.visit(
+        [](const auto& v)
+        {
+            return static_cast<std::size_t>(v.view().width()) *
+                   static_cast<std::size_t>(v.view().height()) *
+                   static_cast<std::size_t>(v.view().depth());
+        });
 }
 
 } // namespace
@@ -31,8 +119,26 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     : QWidget(parent)
 {
     canvas_ = new SliceCanvas(this);
-    canvas_->setToolTip(tr("Right-click and drag to adjust the contrast."));
+    canvas_->setToolTip(tr("Drag to turn the volume. Right-click and drag to adjust the "
+                           "contrast."));
     connect(canvas_, &SliceCanvas::dragged, this, &VolumeProjectionView::windowDragged);
+
+    connect(canvas_, &SliceCanvas::turned, this,
+            [this](int dx, int dy)
+            {
+                camera_.yaw = wrapped(camera_.yaw + dx * kRadiansPerPixel);
+                camera_.pitch = wrapped(camera_.pitch + dy * kRadiansPerPixel);
+
+                // The volume no longer lies in one of the three views.
+                updateButtons(std::nullopt);
+                requestImage(false);
+            });
+
+    connect(canvas_, &SliceCanvas::turnFinished, this,
+            [this]
+            {
+                requestImage(true);
+            });
 
     buttons_[indexOf(fluvel_ip::VolumeAxis::Axial)] = new QRadioButton(tr("Axial"), this);
     buttons_[indexOf(fluvel_ip::VolumeAxis::Coronal)] = new QRadioButton(tr("Coronal"), this);
@@ -41,19 +147,17 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch(1);
 
-    for (QRadioButton* button : buttons_)
+    for (std::size_t i = 0; i < buttons_.size(); ++i)
     {
-        buttonRow->addWidget(button);
-        connect(button, &QRadioButton::toggled, this,
-                [this](bool checked)
+        // Not exclusive by themselves: turning the volume unchecks all of them, and a click on
+        // the checked one must still put the volume back.
+        buttons_[i]->setAutoExclusive(false);
+        buttonRow->addWidget(buttons_[i]);
+
+        connect(buttons_[i], &QRadioButton::clicked, this,
+                [this, i]
                 {
-                    if (!checked)
-                        return;
-
-                    QSettings settings;
-                    settings.setValue(kAxisKey, static_cast<int>(axis()));
-
-                    refresh();
+                    setView(static_cast<fluvel_ip::VolumeAxis>(i));
                 });
     }
 
@@ -64,72 +168,232 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     layout->addWidget(canvas_, 1);
     layout->addLayout(buttonRow);
 
-    // The first time, the projection of the front of the patient (coronal) is the usual one.
+    // The first time, the view of the front of the patient (coronal) is the usual one.
     const QSettings settings;
     const int saved =
         settings.value(kAxisKey, static_cast<int>(fluvel_ip::VolumeAxis::Coronal)).toInt();
 
-    const bool valid = saved >= 0 && saved < static_cast<int>(buttons_.size());
-    buttons_[valid ? static_cast<std::size_t>(saved) : indexOf(fluvel_ip::VolumeAxis::Coronal)]
-        ->setChecked(true);
+    const auto axis = saved >= 0 && saved < static_cast<int>(buttons_.size())
+                          ? static_cast<fluvel_ip::VolumeAxis>(saved)
+                          : fluvel_ip::VolumeAxis::Coronal;
+
+    camera_ = cameraOf(axis);
+    updateButtons(axis);
+    updateCanvas();
+}
+
+VolumeProjectionView::~VolumeProjectionView()
+{
+    stopWorker();
+}
+
+void VolumeProjectionView::stopWorker()
+{
+    if (cancel_)
+        cancel_->store(true);
+
+    if (worker_.joinable())
+        worker_.join();
+
+    busy_ = false;
+    previewOnly_ = false;
 }
 
 void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
+    stopWorker();
+
     volume_ = std::move(volume);
+    reduced_.reset();
+    projection_ = {};
     window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
 
-    for (auto& projection : projections_)
-        projection = {};
-
-    refresh();
+    updateCanvas();
+    requestImage(true);
 }
 
 void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
 {
     window_ = window;
-    refresh();
+    updateCanvas();
 }
 
-fluvel_ip::VolumeAxis VolumeProjectionView::axis() const
+void VolumeProjectionView::setView(fluvel_ip::VolumeAxis axis)
+{
+    QSettings settings;
+    settings.setValue(kAxisKey, static_cast<int>(axis));
+
+    camera_ = cameraOf(axis);
+    updateButtons(axis);
+    requestImage(true);
+}
+
+fluvel_ip::ProjectionCamera VolumeProjectionView::camera() const
+{
+    return camera_;
+}
+
+void VolumeProjectionView::setCamera(const fluvel_ip::ProjectionCamera& camera)
+{
+    camera_ = {wrapped(camera.yaw), wrapped(camera.pitch)};
+    updateButtons(std::nullopt);
+    requestImage(true);
+}
+
+bool VolumeProjectionView::isBusy() const
+{
+    return busy_;
+}
+
+void VolumeProjectionView::updateButtons(std::optional<fluvel_ip::VolumeAxis> checked)
 {
     for (std::size_t i = 0; i < buttons_.size(); ++i)
-    {
-        if (buttons_[i]->isChecked())
-            return static_cast<fluvel_ip::VolumeAxis>(i);
-    }
-
-    return fluvel_ip::VolumeAxis::Coronal;
+        buttons_[i]->setChecked(checked && indexOf(*checked) == i);
 }
 
-void VolumeProjectionView::setAxis(fluvel_ip::VolumeAxis axis)
-{
-    buttons_[indexOf(axis)]->setChecked(true);
-}
-
-void VolumeProjectionView::refresh()
+void VolumeProjectionView::requestImage(bool finalImage)
 {
     if (!volume_ || volume_->isEmpty())
+        return;
+
+    // While the volume is turned, a fast image in progress is left to finish, and the next one
+    // is made for the latest direction. Waiting for it costs a few tens of milliseconds; a
+    // cancellation at every movement would starve the display.
+    if (!finalImage && busy_ && previewOnly_)
     {
-        canvas_->setImage({});
-        canvas_->setOverlayText({});
+        previewPending_ = true;
         return;
     }
 
-    const auto current = axis();
-    auto& projection = projections_[indexOf(current)];
+    // Any other image in progress is for a direction that is no longer the current one.
+    stopWorker();
+    previewPending_ = false;
+    previewOnly_ = !finalImage;
 
-    if (projection.isEmpty())
+    cancel_ = std::make_shared<std::atomic<bool>>(false);
+    busy_ = true;
+
+    const quint64 generation = ++generation_;
+    const auto cancel = cancel_;
+    const auto volume = volume_;
+    const auto reducedAtStart = reduced_;
+    const auto camera = camera_;
+    const bool large = voxelCount(*volume) >= kReduceFromVoxels;
+
+    worker_ = std::thread(
+        [this, generation, cancel, volume, reducedAtStart, camera, finalImage, large]
+        {
+            auto reduced = reducedAtStart;
+
+            const auto cancelled = [&]
+            {
+                return cancel->load();
+            };
+
+            // 1. The fast and coarse image, from a reduced copy when the volume is large.
+            {
+                if (large && !reduced)
+                    reduced = volume->reducedByMaximum(cancel.get());
+
+                if (cancelled())
+                    return;
+
+                const AnyVolume& source = (large && reduced) ? *reduced : *volume;
+
+                const auto fullGeometry = imageGeometry(*volume, kMaxImageSide);
+                const int side = std::max(kMinImageSide, fullGeometry.side / 3);
+
+                fluvel_ip::RenderOptions options;
+                options.stepScale = large ? 1.0 : 2.0;
+                options.cancel = cancel.get();
+
+                auto projection = source.renderProjection(
+                    camera, side, side, fullGeometry.pixelSize * fullGeometry.side / side, options);
+
+                if (cancelled())
+                    return;
+
+                QMetaObject::invokeMethod(
+                    this,
+                    [this, generation, reduced, finalImage, p = std::move(projection)]() mutable
+                    {
+                        showResult(generation, std::move(p), true, !finalImage, reduced);
+                    },
+                    Qt::QueuedConnection);
+            }
+
+            // 2. The full image.
+            if (!finalImage)
+                return;
+
+            const auto geometry = imageGeometry(*volume, kMaxImageSide);
+
+            fluvel_ip::RenderOptions options;
+            options.cancel = cancel.get();
+
+            auto projection = volume->renderProjection(camera, geometry.side, geometry.side,
+                                                       geometry.pixelSize, options);
+
+            if (cancelled())
+                return;
+
+            QMetaObject::invokeMethod(
+                this,
+                [this, generation, p = std::move(projection)]() mutable
+                {
+                    showResult(generation, std::move(p), false, true, nullptr);
+                },
+                Qt::QueuedConnection);
+        });
+}
+
+void VolumeProjectionView::showResult(quint64 generation, fluvel_ip::VoxelProjection projection,
+                                      bool preview, bool last,
+                                      std::shared_ptr<const AnyVolume> reduced)
+{
+    // A result computed for a direction that has changed since is dropped.
+    if (generation != generation_)
+        return;
+
+    if (reduced)
+        reduced_ = std::move(reduced);
+
+    projection_ = std::move(projection);
+
+    if (last)
     {
-        // One pass over all the voxels: a short wait on a large volume.
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-        projection = volume_->maximumProjection(current);
-        QApplication::restoreOverrideCursor();
+        busy_ = false;
+
+        if (previewPending_)
+        {
+            previewPending_ = false;
+            requestImage(false);
+        }
     }
 
-    canvas_->setPixelAspect(pixelAspectOf(volume_->spacing(), current));
-    canvas_->setImage(toQImageCopy(volume_->projectionToGray8(projection, current, window_)));
+    updateCanvas();
+    emit imageShown(preview);
+}
+
+void VolumeProjectionView::updateCanvas()
+{
+    if (!volume_ || volume_->isEmpty() || projection_.isEmpty())
+    {
+        canvas_->setImage({});
+        canvas_->setOverlayText({});
+        canvas_->setCompass(std::nullopt);
+        return;
+    }
+
+    // The orientation and the voxel spacing are already applied by the rendering: square pixels.
+    canvas_->setPixelAspect(1.0);
+    canvas_->setImage(toQImageCopy(fluvel_ip::projectionToGray8(projection_, window_)));
     canvas_->setOverlayText(windowDescription(window_));
+
+    const auto m = fluvel_ip::cameraMatrix(camera_);
+
+    canvas_->setCompass(std::array<QPointF, 3>{QPointF(m[0][0], m[1][0]), QPointF(m[0][1], m[1][1]),
+                                               QPointF(m[0][2], m[1][2])});
 }
 
 } // namespace fluvel
