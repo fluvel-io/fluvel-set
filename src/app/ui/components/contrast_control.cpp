@@ -6,10 +6,12 @@
 #include "histogram_strip.hpp"
 #include "range_slider.hpp"
 
+#include <QCheckBox>
 #include <QDoubleSpinBox>
 #include <QGridLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QSettings>
 #include <QSignalBlocker>
 
 #include <algorithm>
@@ -30,7 +32,19 @@ ContrastControl::ContrastControl(QWidget* parent)
     : QWidget(parent)
 {
     histogram_ = new HistogramStrip(this);
-    histogram_->setToolTip(tr("Number of voxels for each value (logarithmic scale)."));
+    histogram_->setToolTip(tr("Number of voxels for each value."));
+
+    logCheck_ = new QCheckBox(tr("Log scale"), this);
+    logCheck_->setToolTip(tr("Draw the histogram on a logarithmic scale, which shows the small "
+                             "numbers of voxels next to the large ones."));
+
+    {
+        const QSettings settings;
+        const bool logarithmic = settings.value("volume/histogram_log", true).toBool();
+
+        logCheck_->setChecked(logarithmic);
+        histogram_->setLogarithmic(logarithmic);
+    }
 
     slider_ = new RangeSlider(this);
     slider_->setRange(0, kSliderSteps);
@@ -53,7 +67,8 @@ ContrastControl::ContrastControl(QWidget* parent)
     grid->addWidget(new QLabel(tr("Maximum"), this), 3, 0);
     grid->addWidget(highSpin_, 3, 1);
     grid->addWidget(resetButton_, 4, 0, 1, 2);
-    grid->setRowStretch(5, 1);
+    grid->addWidget(logCheck_, 5, 0, 1, 2);
+    grid->setRowStretch(6, 1);
 
     connect(slider_, &RangeSlider::lowValueChanged, this,
             [this](int position)
@@ -74,6 +89,15 @@ ContrastControl::ContrastControl(QWidget* parent)
             [this](double value)
             {
                 moveEdge(Edge::High, value);
+            });
+
+    connect(logCheck_, &QCheckBox::toggled, this,
+            [this](bool logarithmic)
+            {
+                histogram_->setLogarithmic(logarithmic);
+
+                QSettings settings;
+                settings.setValue("volume/histogram_log", logarithmic);
             });
 
     connect(resetButton_, &QPushButton::clicked, this,

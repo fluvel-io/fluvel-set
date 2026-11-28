@@ -7,6 +7,7 @@
 
 #include <QWidget>
 
+class QCheckBox;
 class QDoubleSpinBox;
 class QPushButton;
 
@@ -23,7 +24,8 @@ class RangeSlider;
  * maximum, displayed white. The minimum always stays below the maximum. A button restores the
  * default range. Typical use is a 16-bit or CT volume, where the interesting values only span a
  * small part of the whole range. An histogram of the values is drawn above the slider, with a
- * line over each handle, to see where the displayed range falls among the values of the volume.
+ * line over each handle, to see where the displayed range falls among the values of the volume. Its
+ * scale (logarithmic or linear) is chosen with a check box and remembered between two runs.
  */
 class ContrastControl final : public QWidget
 {
@@ -104,6 +106,7 @@ private:
     QDoubleSpinBox* lowSpin_{nullptr};
     QDoubleSpinBox* highSpin_{nullptr};
     QPushButton* resetButton_{nullptr};
+    QCheckBox* logCheck_{nullptr};
 };
 
 } // namespace fluvel

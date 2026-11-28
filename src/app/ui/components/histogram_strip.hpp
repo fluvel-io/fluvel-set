@@ -16,9 +16,10 @@ namespace fluvel
  * @brief Strip showing how many voxels have each value, with the displayed range marked.
  *
  * It is drawn above the double handle slider of ContrastControl. The height of a column is
- * the number of voxels of a range of values, on a logarithmic scale: a volume has so many voxels
- * of air that on a linear scale everything else would be flat. Two vertical lines mark the
- * minimum and the maximum of the displayed range, and the part between them is tinted.
+ * the number of voxels of a range of values. On a logarithmic scale (the default) small and large
+ * counts are both visible: a volume has so many voxels of air that on a linear scale everything
+ * else would be flat. Two vertical lines mark the minimum and the maximum of the displayed range,
+ * and the part between them is tinted.
  */
 class HistogramStrip final : public QWidget
 {
@@ -35,6 +36,9 @@ public:
      * @param highest Value at the right end of the strip.
      */
     void setHistogram(const fluvel_ip::VoxelHistogram& histogram, double lowest, double highest);
+
+    /// Chooses the logarithmic scale (true, the default) or the linear scale for the heights.
+    void setLogarithmic(bool logarithmic);
 
     /// Sets the displayed range, marked by the two lines.
     void setWindow(const fluvel_ip::VoxelWindow& window);
@@ -57,8 +61,11 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    /// Heights (0 to 1) of the columns, one per pixel between the two ends.
+    /// Number of voxels of each column, one per pixel between the two ends.
     void computeColumns();
+
+    /// Heights (0 to 1) of the columns from their counts, with the chosen scale.
+    void computeHeights();
 
     int xOf(double value) const;
 
@@ -68,6 +75,8 @@ private:
     double highest_{1.0};
     int left_{0};
     int right_{0};
+    bool logarithmic_{true};
+    std::vector<double> counts_;
     std::vector<double> columns_;
 };
 

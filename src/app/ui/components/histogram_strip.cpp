@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace fluvel
 {
@@ -25,6 +26,17 @@ void HistogramStrip::setHistogram(const fluvel_ip::VoxelHistogram& histogram, do
     highest_ = highest;
 
     computeColumns();
+    update();
+}
+
+void HistogramStrip::setLogarithmic(bool logarithmic)
+{
+    if (logarithmic == logarithmic_)
+        return;
+
+    logarithmic_ = logarithmic;
+
+    computeHeights();
     update();
 }
 
@@ -66,6 +78,7 @@ int HistogramStrip::xOf(double value) const
 
 void HistogramStrip::computeColumns()
 {
+    counts_.clear();
     columns_.clear();
 
     const int count = right_ - left_ + 1;
@@ -117,22 +130,30 @@ void HistogramStrip::computeColumns()
         sums[column] = static_cast<double>(histogram_.counts[static_cast<std::size_t>(position)]);
     }
 
+    counts_ = std::move(sums);
+    computeHeights();
+}
+
+void HistogramStrip::computeHeights()
+{
+    columns_ = counts_;
+
     double tallest = 0.0;
 
-    for (double& s : sums)
+    for (double& s : columns_)
     {
         // log1p: a column with a single voxel is still visible, an empty one has height 0.
-        s = std::log1p(s);
+        if (logarithmic_)
+            s = std::log1p(s);
+
         tallest = std::max(tallest, s);
     }
 
     if (tallest > 0.0)
     {
-        for (double& s : sums)
+        for (double& s : columns_)
             s /= tallest;
     }
-
-    columns_ = std::move(sums);
 }
 
 void HistogramStrip::paintEvent(QPaintEvent*)
