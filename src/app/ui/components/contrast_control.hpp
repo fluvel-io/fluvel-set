@@ -13,6 +13,7 @@ class QPushButton;
 namespace fluvel
 {
 
+class HistogramStrip;
 class RangeSlider;
 
 /**
@@ -21,7 +22,8 @@ class RangeSlider;
  * A slider with two handles (and two spin boxes) sets the minimum, displayed black, and the
  * maximum, displayed white. The minimum always stays below the maximum. A button restores the
  * default range. Typical use is a 16-bit or CT volume, where the interesting values only span a
- * small part of the whole range.
+ * small part of the whole range. An histogram of the values is drawn above the slider, with a
+ * line over each handle, to see where the displayed range falls among the values of the volume.
  */
 class ContrastControl final : public QWidget
 {
@@ -40,9 +42,10 @@ public:
      * @param highest Largest value of the volume (widened to include @p defaultWindow).
      * @param defaultWindow Range restored by the reset button.
      * @param integerValues True to show whole numbers (integer voxels).
+     * @param histogram Number of voxels for each value, drawn above the slider.
      */
     void setLimits(double lowest, double highest, const fluvel_ip::VoxelWindow& defaultWindow,
-                   bool integerValues);
+                   bool integerValues, const fluvel_ip::VoxelHistogram& histogram);
 
     /// Range currently chosen.
     fluvel_ip::VoxelWindow window() const;
@@ -66,7 +69,14 @@ signals:
     /// Emitted when the user changes the range.
     void windowChanged(const fluvel_ip::VoxelWindow& window);
 
+protected:
+    void resizeEvent(QResizeEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+
 private:
+    /// Puts the lines of the histogram above the handles of the slider.
+    void alignHistogram();
+
     enum class Edge
     {
         Low,
@@ -89,6 +99,7 @@ private:
     fluvel_ip::VoxelWindow default_;
     fluvel_ip::VoxelWindow current_;
 
+    HistogramStrip* histogram_{nullptr};
     RangeSlider* slider_{nullptr};
     QDoubleSpinBox* lowSpin_{nullptr};
     QDoubleSpinBox* highSpin_{nullptr};

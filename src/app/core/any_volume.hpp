@@ -76,6 +76,14 @@ public:
             {
                 return fluvel_ip::valueRange(v.view());
             });
+
+        histogram_ = visit(
+            [this](const auto& v)
+            {
+                return fluvel_ip::voxelHistogram(v.view(), range_.first, range_.second);
+            });
+
+        computeDefaultWindow();
     }
 
     [[nodiscard]]
@@ -113,11 +121,26 @@ public:
         return range_;
     }
 
+    /// Number of voxels for each range of values, computed once at construction.
+    [[nodiscard]]
+    const fluvel_ip::VoxelHistogram& histogram() const noexcept
+    {
+        return histogram_;
+    }
+
     /**
-     * @brief Window shown by default: 0..255 for 8 bits, the whole value range otherwise.
+     * @brief Window shown by default.
+     *
+     * 0..255 for 8 bits. Otherwise the values between the 1st and the 99th percentile, so
+     * that a few very high or very low voxels (padding value, noise) do not squeeze the
+     * interesting values into a few gray levels. The whole value range when these two
+     * percentiles are equal.
      */
     [[nodiscard]]
-    fluvel_ip::VoxelWindow defaultWindow() const noexcept;
+    fluvel_ip::VoxelWindow defaultWindow() const noexcept
+    {
+        return defaultWindow_;
+    }
 
     /**
      * @brief Slice converted to an 8-bit image for display.
@@ -142,9 +165,13 @@ public:
     }
 
 private:
+    void computeDefaultWindow();
+
     Storage storage_;
     VolumeOrientation orientation_;
     std::pair<double, double> range_{0.0, 0.0};
+    fluvel_ip::VoxelHistogram histogram_;
+    fluvel_ip::VoxelWindow defaultWindow_{0.0, 0.0};
 };
 
 } // namespace fluvel

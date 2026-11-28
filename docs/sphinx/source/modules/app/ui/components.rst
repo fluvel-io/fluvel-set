@@ -155,6 +155,8 @@ Miscellaneous Widgets
 
 .. doxygenfile:: contrast_control.hpp
 
+.. doxygenfile:: histogram_strip.hpp
+
 
 UI Infrastructure
 -----------------

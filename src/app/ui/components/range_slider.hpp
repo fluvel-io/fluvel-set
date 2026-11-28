@@ -5,6 +5,8 @@
 
 #include <QWidget>
 
+#include <utility>
+
 namespace fluvel
 {
 
@@ -39,6 +41,14 @@ public:
     {
         return high_;
     }
+
+    /**
+     * @brief Positions of the center of a handle at the minimum and at the maximum.
+     *
+     * In pixels, in the coordinates of the slider. Something drawn above or below the slider
+     * (a histogram) uses them to be aligned with the handles.
+     */
+    std::pair<int, int> handleTravel() const;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;

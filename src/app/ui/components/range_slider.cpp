@@ -58,6 +58,11 @@ void RangeSlider::setValues(int low, int high)
     update();
 }
 
+std::pair<int, int> RangeSlider::handleTravel() const
+{
+    return {positionFromValue(minimum_), positionFromValue(maximum_)};
+}
+
 QSize RangeSlider::sizeHint() const
 {
     return {200, style()->pixelMetric(QStyle::PM_SliderThickness, nullptr, this) + 4};

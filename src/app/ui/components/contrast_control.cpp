@@ -3,6 +3,7 @@
 
 #include "contrast_control.hpp"
 
+#include "histogram_strip.hpp"
 #include "range_slider.hpp"
 
 #include <QDoubleSpinBox>
@@ -28,6 +29,9 @@ constexpr int kSliderSteps = 1000;
 ContrastControl::ContrastControl(QWidget* parent)
     : QWidget(parent)
 {
+    histogram_ = new HistogramStrip(this);
+    histogram_->setToolTip(tr("Number of voxels for each value (logarithmic scale)."));
+
     slider_ = new RangeSlider(this);
     slider_->setRange(0, kSliderSteps);
 
@@ -42,13 +46,14 @@ ContrastControl::ContrastControl(QWidget* parent)
         tr("Values below the minimum are shown black, values above the maximum white."));
 
     auto* grid = new QGridLayout(this);
-    grid->addWidget(slider_, 0, 0, 1, 2);
-    grid->addWidget(new QLabel(tr("Minimum"), this), 1, 0);
-    grid->addWidget(lowSpin_, 1, 1);
-    grid->addWidget(new QLabel(tr("Maximum"), this), 2, 0);
-    grid->addWidget(highSpin_, 2, 1);
-    grid->addWidget(resetButton_, 3, 0, 1, 2);
-    grid->setRowStretch(4, 1);
+    grid->addWidget(histogram_, 0, 0, 1, 2);
+    grid->addWidget(slider_, 1, 0, 1, 2);
+    grid->addWidget(new QLabel(tr("Minimum"), this), 2, 0);
+    grid->addWidget(lowSpin_, 2, 1);
+    grid->addWidget(new QLabel(tr("Maximum"), this), 3, 0);
+    grid->addWidget(highSpin_, 3, 1);
+    grid->addWidget(resetButton_, 4, 0, 1, 2);
+    grid->setRowStretch(5, 1);
 
     connect(slider_, &RangeSlider::lowValueChanged, this,
             [this](int position)
@@ -83,7 +88,8 @@ ContrastControl::ContrastControl(QWidget* parent)
 }
 
 void ContrastControl::setLimits(double lowest, double highest,
-                                const fluvel_ip::VoxelWindow& defaultWindow, bool integerValues)
+                                const fluvel_ip::VoxelWindow& defaultWindow, bool integerValues,
+                                const fluvel_ip::VoxelHistogram& histogram)
 {
     // The sliders must reach the default range too (0..255 for an 8-bit volume whose values
     // only span a part of it).
@@ -116,8 +122,31 @@ void ContrastControl::setLimits(double lowest, double highest,
         spin->setSingleStep(step);
     }
 
+    histogram_->setHistogram(histogram, lowest, highest);
+
     setEnabled(span >= minGap_);
     showWindow();
+    alignHistogram();
+}
+
+void ContrastControl::alignHistogram()
+{
+    // The slider and the histogram have the same width: the positions of the handles of the
+    // slider are also the ones of the ends of the histogram.
+    const auto [left, right] = slider_->handleTravel();
+    histogram_->setTravel(left, right);
+}
+
+void ContrastControl::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    alignHistogram();
+}
+
+void ContrastControl::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+    alignHistogram();
 }
 
 fluvel_ip::VoxelWindow ContrastControl::window() const
@@ -159,6 +188,8 @@ void ContrastControl::showWindow()
     slider_->setValues(toSliderPosition(current_.low), toSliderPosition(current_.high));
     lowSpin_->setValue(current_.low);
     highSpin_->setValue(current_.high);
+
+    histogram_->setWindow(current_);
 }
 
 void ContrastControl::dragWindow(int dx, int dy)

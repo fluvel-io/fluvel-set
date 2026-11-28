@@ -9,9 +9,12 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 #include <utility>
+#include <vector>
 
 namespace fluvel_ip
 {
@@ -58,8 +61,11 @@ std::pair<double, double> valueRange(const VolumeView<T>& volume)
     if (volume.isEmpty())
         return {0.0, 0.0};
 
-    T lowest = volume.at(0, 0, 0);
-    T highest = lowest;
+    // The first value that is not NaN starts the range: a NaN as first voxel must not stay as
+    // the smallest and the largest value (a comparison with NaN is always false).
+    T lowest{};
+    T highest{};
+    bool found = false;
 
     for (int z = 0; z < volume.depth(); ++z)
     {
@@ -70,13 +76,173 @@ std::pair<double, double> valueRange(const VolumeView<T>& volume)
 
             for (int x = 0; x < volume.width(); ++x)
             {
-                lowest = std::min(lowest, row[x]);
-                highest = std::max(highest, row[x]);
+                const T value = row[x];
+
+                if constexpr (std::is_floating_point_v<T>)
+                {
+                    if (value != value)
+                        continue;
+                }
+
+                if (!found)
+                {
+                    lowest = value;
+                    highest = value;
+                    found = true;
+                    continue;
+                }
+
+                lowest = std::min(lowest, value);
+                highest = std::max(highest, value);
             }
         }
     }
 
+    // A volume of NaN only has no range.
+    if (!found)
+        return {0.0, 0.0};
+
     return {static_cast<double>(lowest), static_cast<double>(highest)};
+}
+
+/**
+ * @brief Number of voxels for each range of values of a volume.
+ *
+ * The values between @c low and @c high are split into @c counts.size() bins of the same
+ * width. For a volume of integers whose values fit, there is one bin per value (@c exact), so
+ * nothing is lost.
+ */
+struct VoxelHistogram
+{
+    double low{0.0};
+    double high{0.0};
+    bool exact{false};
+    std::vector<std::uint64_t> counts;
+
+    bool isEmpty() const noexcept
+    {
+        return counts.empty();
+    }
+
+    /// Number of voxels counted (voxels that are not NaN).
+    std::uint64_t total() const noexcept
+    {
+        std::uint64_t sum = 0;
+
+        for (const std::uint64_t c : counts)
+            sum += c;
+
+        return sum;
+    }
+
+    /// Value at the middle of bin @p index.
+    double binValue(std::size_t index) const noexcept
+    {
+        if (exact)
+            return low + static_cast<double>(index);
+
+        const double width = (high - low) / static_cast<double>(counts.size());
+        return low + (static_cast<double>(index) + 0.5) * width;
+    }
+
+    /**
+     * @brief Value below which a fraction of the voxels lies.
+     *
+     * @param fraction Between 0 and 1 (0.01 = 1 % of the voxels). The precision is the width of
+     *        a bin.
+     * @return @c low for an empty histogram.
+     */
+    double percentile(double fraction) const noexcept
+    {
+        const std::uint64_t count = total();
+
+        if (count == 0)
+            return low;
+
+        const double target = std::clamp(fraction, 0.0, 1.0) * static_cast<double>(count);
+
+        std::uint64_t cumulative = 0;
+
+        for (std::size_t i = 0; i < counts.size(); ++i)
+        {
+            cumulative += counts[i];
+
+            if (static_cast<double>(cumulative) >= target && counts[i] > 0)
+                return binValue(i);
+        }
+
+        return high;
+    }
+};
+
+/**
+ * @brief Histogram of the values of a volume.
+ *
+ * @param volume Volume to count.
+ * @param low Smallest value of the volume (see valueRange()).
+ * @param high Largest value of the volume.
+ * @param maxBins Largest number of bins.
+ *
+ * @return An empty histogram for an empty volume.
+ */
+template <Voxel T>
+[[nodiscard]]
+VoxelHistogram voxelHistogram(const VolumeView<T>& volume, double low, double high,
+                              std::size_t maxBins = 4096)
+{
+    VoxelHistogram h;
+    h.low = low;
+    h.high = high;
+
+    if (volume.isEmpty() || maxBins == 0)
+        return h;
+
+    std::size_t bins = maxBins;
+
+    // One bin per value when the integers of the volume fit in the bins.
+    if constexpr (std::is_integral_v<T>)
+    {
+        const double values = high - low + 1.0;
+
+        if (values <= static_cast<double>(maxBins))
+        {
+            bins = static_cast<std::size_t>(values);
+            h.exact = true;
+        }
+    }
+
+    h.counts.assign(bins, 0);
+
+    const double scale = high > low ? static_cast<double>(bins) / (high - low) : 0.0;
+    const std::size_t last = bins - 1;
+
+    for (int z = 0; z < volume.depth(); ++z)
+    {
+        for (int y = 0; y < volume.height(); ++y)
+        {
+            const T* row = volume.data() + static_cast<std::ptrdiff_t>(z) * volume.sliceStride() +
+                           static_cast<std::ptrdiff_t>(y) * volume.rowStride();
+
+            for (int x = 0; x < volume.width(); ++x)
+            {
+                const double value = static_cast<double>(row[x]);
+
+                if (value != value) // NaN
+                    continue;
+
+                std::size_t bin = 0;
+
+                if (h.exact)
+                    bin = static_cast<std::size_t>(value - low);
+                else
+                    bin = std::min(static_cast<std::size_t>((value - low) * scale), last);
+
+                ++h.counts[bin];
+            }
+        }
+    }
+
+    return h;
 }
 
 /**

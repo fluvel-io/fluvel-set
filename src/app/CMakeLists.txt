@@ -30,6 +30,8 @@ set(app_src
     ${UI_COMP_DIR}/range_slider.hpp
     ${UI_COMP_DIR}/contrast_control.cpp
     ${UI_COMP_DIR}/contrast_control.hpp
+    ${UI_COMP_DIR}/histogram_strip.cpp
+    ${UI_COMP_DIR}/histogram_strip.hpp
 
     ${UI_COMP_DIR}/volume_slice_view.cpp
     ${UI_COMP_DIR}/volume_slice_view.hpp

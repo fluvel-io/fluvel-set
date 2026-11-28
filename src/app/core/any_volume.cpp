@@ -12,6 +12,9 @@ namespace fluvel
 namespace
 {
 
+/// Fraction of the voxels left out at each end of the default window.
+constexpr double kDefaultWindowFraction = 0.01;
+
 /// Mirrors a gray image from left to right and/or from top to bottom.
 void flip(fluvel_ip::ImageOwner& image, bool horizontal, bool vertical)
 {
@@ -129,12 +132,21 @@ int AnyVolume::sliceCount(fluvel_ip::VolumeAxis axis) const noexcept
         });
 }
 
-fluvel_ip::VoxelWindow AnyVolume::defaultWindow() const noexcept
+void AnyVolume::computeDefaultWindow()
 {
     if (type() == VoxelType::UInt8)
-        return {0.0, 255.0};
+    {
+        defaultWindow_ = {0.0, 255.0};
+        return;
+    }
 
-    return {range_.first, range_.second};
+    defaultWindow_ = {range_.first, range_.second};
+
+    const double low = histogram_.percentile(kDefaultWindowFraction);
+    const double high = histogram_.percentile(1.0 - kDefaultWindowFraction);
+
+    if (high > low)
+        defaultWindow_ = {low, high};
 }
 
 fluvel_ip::ImageOwner AnyVolume::sliceToGray8(fluvel_ip::VolumeAxis axis, int index,

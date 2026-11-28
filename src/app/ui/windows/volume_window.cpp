@@ -373,7 +373,7 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     {
         const auto [lowest, highest] = volume_->valueRange();
         contrastControl_->setLimits(lowest, highest, volume_->defaultWindow(),
-                                    volume_->type() != VoxelType::Float32);
+                                    volume_->type() != VoxelType::Float32, volume_->histogram());
     }
 }
 
