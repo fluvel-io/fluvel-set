@@ -6,6 +6,7 @@
 #include "image_owner.hpp"
 #include "volume_display.hpp"
 #include "volume_owner.hpp"
+#include "volume_rendering.hpp"
 
 #include <cstdint>
 #include <utility>
@@ -181,6 +182,23 @@ public:
      */
     [[nodiscard]]
     fluvel_ip::VoxelProjection maximumProjection(fluvel_ip::VolumeAxis axis) const;
+
+    /**
+     * @brief Maximum intensity projection seen from any direction (see
+     *        fluvel_ip::renderMaximumProjection()).
+     *
+     * With both angles at 0 the image is the coronal projection, in the radiological
+     * convention (head up, right of the patient on the left of the image). A positive yaw turns
+     * the front of the patient toward the right of the screen, a positive pitch turns it toward
+     * the bottom. The result goes to fluvel_ip::projectionToGray8() through a window: the
+     * orientation is already applied.
+     *
+     * @pre !isEmpty()
+     */
+    [[nodiscard]]
+    fluvel_ip::VoxelProjection renderProjection(const fluvel_ip::ProjectionCamera& camera,
+                                                int width, int height, double pixelSize,
+                                                const fluvel_ip::RenderOptions& options = {}) const;
 
     /**
      * @brief Projection of maximumProjection() converted to an 8-bit image for display.

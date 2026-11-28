@@ -1,0 +1,330 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "volume_display.hpp"
+#include "volume_view.hpp"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <limits>
+#include <thread>
+#include <vector>
+
+namespace fluvel_ip
+{
+
+/**
+ * @brief Direction from which a volume is looked at.
+ *
+ * The volume turns in front of a fixed screen. With both angles at 0 the volume is seen from
+ * the front: the columns of the image follow the first display axis and its rows the second one
+ * (see VolumeRenderFrame).
+ */
+struct ProjectionCamera
+{
+    /// Rotation around the vertical axis, in radians. A positive angle moves the side of the
+    /// volume that faces the viewer toward the right of the screen.
+    double yaw{0.0};
+
+    /// Rotation around the horizontal axis of the screen, in radians. A positive angle moves
+    /// the side of the volume that faces the viewer toward the bottom of the screen.
+    double pitch{0.0};
+};
+
+/**
+ * @brief How the axes of the volume lie on the screen when the angles are 0.
+ *
+ * The display axes are: right of the screen (X), bottom of the screen (V) and into the screen
+ * (D), away from the viewer. For each axis of the volume (x, y, z), the sign tells if its index
+ * grows along the display axis (+1) or against it (-1), and which display axis it follows:
+ * x follows X, z follows V and y follows D. Pass the signs that give the display wanted (for a
+ * medical volume, see AnyVolume::renderProjection()).
+ */
+struct VolumeRenderFrame
+{
+    double signX{1.0}; ///< Index x grows toward the right of the screen (+1) or the left (-1).
+    double signY{1.0}; ///< Index y grows away from the viewer (+1) or toward it (-1).
+    double signZ{1.0}; ///< Index z grows toward the bottom of the screen (+1) or the top (-1).
+};
+
+/// Quality and speed of the rendering.
+struct RenderOptions
+{
+    /**
+     * @brief Distance between two samples along a ray, as a multiple of the smallest voxel
+     *        spacing.
+     *
+     * 1 or less looks at every voxel; larger values are faster and may skip thin bright
+     * features (good while the volume is being turned).
+     */
+    double stepScale{1.0};
+
+    /// Reads the volume with a trilinear interpolation instead of the nearest voxel.
+    bool interpolate{false};
+
+    /// Number of threads (0 = all the cores of the machine).
+    unsigned threads{0};
+};
+
+namespace detail
+{
+
+struct Vec3
+{
+    double x{0.0};
+    double y{0.0};
+    double z{0.0};
+};
+
+/// Rotation matrix of the object in front of the screen (screen = m * object).
+inline std::array<std::array<double, 3>, 3> objectToScreen(const ProjectionCamera& camera)
+{
+    // Rx(pitch) * Ry(-yaw), with the usual right-handed matrices in the (X, V, D) axes.
+    const double a = -camera.yaw;
+    const double ca = std::cos(a);
+    const double sa = std::sin(a);
+    const double cp = std::cos(camera.pitch);
+    const double sp = std::sin(camera.pitch);
+
+    const std::array<std::array<double, 3>, 3> ry{{{ca, 0.0, sa}, {0.0, 1.0, 0.0}, {-sa, 0.0, ca}}};
+    const std::array<std::array<double, 3>, 3> rx{{{1.0, 0.0, 0.0}, {0.0, cp, -sp}, {0.0, sp, cp}}};
+
+    std::array<std::array<double, 3>, 3> m{};
+
+    for (int r = 0; r < 3; ++r)
+    {
+        for (int c = 0; c < 3; ++c)
+        {
+            for (int k = 0; k < 3; ++k)
+                m[r][c] += rx[r][k] * ry[k][c];
+        }
+    }
+
+    return m;
+}
+
+} // namespace detail
+
+/**
+ * @brief Maximum intensity projection of a volume seen from any direction.
+ *
+ * Every pixel of the image is a ray that crosses the volume; the pixel gets the largest value
+ * met along it. The rays are parallel (no perspective). The image is centered on the center of
+ * the volume, with square pixels of @p pixelSize (same unit as the voxel spacing). The voxel
+ * spacing is taken into account, so a volume with thick slices is not distorted.
+ *
+ * With both angles at 0 and a pixel size equal to the voxel spacing, the result is the same as
+ * maximumProjection() along the y axis (coronal), for an image of x by z voxels, in the
+ * orientation given by @p frame.
+ *
+ * @param volume Non-empty volume.
+ * @param frame How the axes of the volume lie on the screen (the orientation).
+ * @param camera Direction of the view.
+ * @param width Width of the image, in pixels.
+ * @param height Height of the image, in pixels.
+ * @param pixelSize Side of a pixel, in the unit of the spacing (> 0).
+ * @param options Quality and speed.
+ *
+ * @return The projection; NaN where the ray does not meet the volume (or only NaN voxels).
+ *         An empty projection for an empty volume or an empty image.
+ */
+template <Voxel T>
+[[nodiscard]]
+VoxelProjection renderMaximumProjection(const VolumeView<T>& volume, const VolumeRenderFrame& frame,
+                                        const ProjectionCamera& camera, int width, int height,
+                                        double pixelSize, const RenderOptions& options = {})
+{
+    VoxelProjection out;
+
+    if (volume.isEmpty() || width <= 0 || height <= 0 || !(pixelSize > 0.0))
+        return out;
+
+    out.width = width;
+    out.height = height;
+    out.values.assign(static_cast<std::size_t>(width) * static_cast<std::size_t>(height),
+                      std::numeric_limits<double>::quiet_NaN());
+
+    const int w = volume.width();
+    const int h = volume.height();
+    const int d = volume.depth();
+
+    const auto& sp = volume.spacing();
+    const double sx = sp.x > 0.0 ? sp.x : 1.0;
+    const double sy = sp.y > 0.0 ? sp.y : 1.0;
+    const double sz = sp.z > 0.0 ? sp.z : 1.0;
+
+    // Half sizes of the volume, along the display axes (X = x, D = y, V = z).
+    const double halfX = 0.5 * w * sx;
+    const double halfD = 0.5 * h * sy;
+    const double halfV = 0.5 * d * sz;
+
+    const double radius = std::sqrt(halfX * halfX + halfD * halfD + halfV * halfV);
+
+    const auto m = detail::objectToScreen(camera);
+
+    // Screen axes expressed in the axes of the volume (transpose of m: the matrix is a rotation).
+    const detail::Vec3 right{m[0][0], m[0][1], m[0][2]}; // screen X in the object (X, V, D)
+    const detail::Vec3 down{m[1][0], m[1][1], m[1][2]};
+    const detail::Vec3 depth{m[2][0], m[2][1], m[2][2]};
+
+    const double step = std::max(options.stepScale, 1e-3) * std::min({sx, sy, sz});
+
+    unsigned threads = options.threads != 0 ? options.threads : std::thread::hardware_concurrency();
+    threads = std::max(1u, std::min(threads, static_cast<unsigned>(height)));
+
+    const auto renderRows = [&](int firstRow, int endRow)
+    {
+        for (int j = firstRow; j < endRow; ++j)
+        {
+            const double v = (j + 0.5 - 0.5 * height) * pixelSize;
+            double* dst = out.values.data() + static_cast<std::size_t>(j) * width;
+
+            for (int i = 0; i < width; ++i)
+            {
+                const double u = (i + 0.5 - 0.5 * width) * pixelSize;
+
+                // Ray in the object axes (X, V, D): start at the screen plane, direction depth.
+                const detail::Vec3 o{right.x * u + down.x * v - depth.x * radius,
+                                     right.y * u + down.y * v - depth.y * radius,
+                                     right.z * u + down.z * v - depth.z * radius};
+                const detail::Vec3 dir = depth;
+
+                // Part of the ray inside the box of the volume (slab method).
+                double t0 = 0.0;
+                double t1 = 2.0 * radius;
+
+                const double os[3] = {o.x, o.y, o.z};
+                const double ds[3] = {dir.x, dir.y, dir.z};
+                const double hs[3] = {halfX, halfV, halfD};
+
+                bool hit = true;
+
+                for (int k = 0; k < 3 && hit; ++k)
+                {
+                    if (std::abs(ds[k]) < 1e-12)
+                    {
+                        hit = std::abs(os[k]) <= hs[k];
+                        continue;
+                    }
+
+                    double ta = (-hs[k] - os[k]) / ds[k];
+                    double tb = (hs[k] - os[k]) / ds[k];
+
+                    if (ta > tb)
+                        std::swap(ta, tb);
+
+                    t0 = std::max(t0, ta);
+                    t1 = std::min(t1, tb);
+                    hit = t0 <= t1;
+                }
+
+                if (!hit)
+                    continue;
+
+                // Continuous voxel coordinates along the ray: index = sign * offset / spacing
+                // + size / 2 - 1 / 2 (the center of voxel 0 is at -(size - 1) / 2 spacings).
+                const double fx0 = frame.signX * (o.x + dir.x * t0) / sx + 0.5 * w - 0.5;
+                const double fz0 = frame.signZ * (o.y + dir.y * t0) / sz + 0.5 * d - 0.5;
+                const double fy0 = frame.signY * (o.z + dir.z * t0) / sy + 0.5 * h - 0.5;
+
+                const double dfx = frame.signX * dir.x * step / sx;
+                const double dfz = frame.signZ * dir.y * step / sz;
+                const double dfy = frame.signY * dir.z * step / sy;
+
+                const int count = static_cast<int>((t1 - t0) / step) + 1;
+
+                double best = std::numeric_limits<double>::quiet_NaN();
+
+                double fx = fx0;
+                double fy = fy0;
+                double fz = fz0;
+
+                for (int n = 0; n < count; ++n, fx += dfx, fy += dfy, fz += dfz)
+                {
+                    double value;
+
+                    if (!options.interpolate)
+                    {
+                        const int ix = std::clamp(static_cast<int>(std::floor(fx + 0.5)), 0, w - 1);
+                        const int iy = std::clamp(static_cast<int>(std::floor(fy + 0.5)), 0, h - 1);
+                        const int iz = std::clamp(static_cast<int>(std::floor(fz + 0.5)), 0, d - 1);
+
+                        value = static_cast<double>(volume.at(ix, iy, iz));
+                    }
+                    else
+                    {
+                        const double cx = std::clamp(fx, 0.0, w - 1.0);
+                        const double cy = std::clamp(fy, 0.0, h - 1.0);
+                        const double cz = std::clamp(fz, 0.0, d - 1.0);
+
+                        const int x0 = std::min(static_cast<int>(cx), w - 2 < 0 ? 0 : w - 2);
+                        const int y0 = std::min(static_cast<int>(cy), h - 2 < 0 ? 0 : h - 2);
+                        const int z0 = std::min(static_cast<int>(cz), d - 2 < 0 ? 0 : d - 2);
+                        const int x1 = std::min(x0 + 1, w - 1);
+                        const int y1 = std::min(y0 + 1, h - 1);
+                        const int z1 = std::min(z0 + 1, d - 1);
+
+                        const double ax = cx - x0;
+                        const double ay = cy - y0;
+                        const double az = cz - z0;
+
+                        const auto at = [&](int x, int y, int z)
+                        {
+                            return static_cast<double>(volume.at(x, y, z));
+                        };
+
+                        const double c00 = at(x0, y0, z0) * (1 - ax) + at(x1, y0, z0) * ax;
+                        const double c10 = at(x0, y1, z0) * (1 - ax) + at(x1, y1, z0) * ax;
+                        const double c01 = at(x0, y0, z1) * (1 - ax) + at(x1, y0, z1) * ax;
+                        const double c11 = at(x0, y1, z1) * (1 - ax) + at(x1, y1, z1) * ax;
+
+                        value = (c00 * (1 - ay) + c10 * ay) * (1 - az) +
+                                (c01 * (1 - ay) + c11 * ay) * az;
+                    }
+
+                    // NaN voxels are ignored; the first usable value starts the maximum.
+                    if (value == value && !(best >= value))
+                        best = value;
+                }
+
+                dst[i] = best;
+            }
+        }
+    };
+
+    if (threads == 1)
+    {
+        renderRows(0, height);
+        return out;
+    }
+
+    std::vector<std::thread> pool;
+    pool.reserve(threads);
+
+    // Interleaved bands of rows: the cost of a row changes with the direction, so a few rows
+    // for each thread in turn balance the work better than one block per thread.
+    constexpr int kBand = 4;
+    const int bands = (height + kBand - 1) / kBand;
+
+    for (unsigned t = 0; t < threads; ++t)
+    {
+        pool.emplace_back(
+            [&, t]
+            {
+                for (int band = static_cast<int>(t); band < bands;
+                     band += static_cast<int>(threads))
+                    renderRows(band * kBand, std::min(height, (band + 1) * kBand));
+            });
+    }
+
+    for (auto& thread : pool)
+        thread.join();
+
+    return out;
+}
+
+} // namespace fluvel_ip

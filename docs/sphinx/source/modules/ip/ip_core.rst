@@ -28,6 +28,8 @@ segmentation and analysis algorithms.
 
 .. doxygenfile:: volume_display.hpp
 
+.. doxygenfile:: volume_rendering.hpp
+
 
 .. doxygenfile:: image_conversions.hpp
 

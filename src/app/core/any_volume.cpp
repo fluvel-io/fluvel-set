@@ -209,6 +209,26 @@ fluvel_ip::VoxelProjection AnyVolume::maximumProjection(fluvel_ip::VolumeAxis ax
         });
 }
 
+fluvel_ip::VoxelProjection
+AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width, int height,
+                            double pixelSize, const fluvel_ip::RenderOptions& options) const
+{
+    // The radiological display: the screen right is the left of the patient, the bottom of the
+    // screen is the feet, and the viewer looks at the patient from the front (the depth goes
+    // toward the back).
+    fluvel_ip::VolumeRenderFrame frame;
+    frame.signX = orientation_.xToRight ? -1.0 : 1.0;
+    frame.signY = orientation_.yToAnterior ? -1.0 : 1.0;
+    frame.signZ = orientation_.zToSuperior ? -1.0 : 1.0;
+
+    return visit(
+        [&](const auto& v)
+        {
+            return fluvel_ip::renderMaximumProjection(v.view(), frame, camera, width, height,
+                                                      pixelSize, options);
+        });
+}
+
 fluvel_ip::ImageOwner AnyVolume::projectionToGray8(const fluvel_ip::VoxelProjection& projection,
                                                    fluvel_ip::VolumeAxis axis,
                                                    const fluvel_ip::VoxelWindow& window) const
