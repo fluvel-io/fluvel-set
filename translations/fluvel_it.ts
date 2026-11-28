@@ -728,22 +728,37 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ContrastControl</name>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="40"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="35"/>
+        <source>Number of voxels for each value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="37"/>
+        <source>Log scale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
+        <source>Draw the histogram on a logarithmic scale, which shows the small numbers of voxels next to the large ones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="58"/>
         <source>Reset</source>
         <translation>Ripristina</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="42"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="60"/>
         <source>Values below the minimum are shown black, values above the maximum white.</source>
         <translation>I valori inferiori al minimo sono mostrati in nero, quelli superiori al massimo in bianco.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="46"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="65"/>
         <source>Minimum</source>
         <translation>Minimo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="48"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="67"/>
         <source>Maximum</source>
         <translation>Massimo</translation>
     </message>
