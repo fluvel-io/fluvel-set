@@ -66,6 +66,11 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
     viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
+
+    // A frame in the color that marks this plane in the other views tells which line is which.
+    viewer_->setStyleSheet(
+        QStringLiteral("QGraphicsView { border: 2px solid %1; }").arg(planeColor(axis_).name()));
+
     viewer_->setToolTip(
         tr("Left-click or drag to move the point shown in the three views.\n"
            "Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast."));
