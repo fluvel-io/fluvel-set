@@ -22,6 +22,8 @@ class QSlider;
 namespace fluvel
 {
 
+class ImageViewerWidget;
+
 /// "W: width  L: level" of a displayed range (the usual way to describe a window).
 QString windowDescription(const fluvel_ip::VoxelWindow& window);
 
@@ -111,7 +113,7 @@ signals:
     /// Emitted when the displayed slice changes.
     void sliceChanged(int index);
 
-    /// Emitted while the right button is dragged on the image, with the movement in pixels.
+    /// Emitted while the middle button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);
 
 private:
@@ -124,7 +126,7 @@ private:
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
 
-    SliceCanvas* canvas_{nullptr};
+    ImageViewerWidget* viewer_{nullptr};
     QSlider* slider_{nullptr};
     QLabel* indexLabel_{nullptr};
 };

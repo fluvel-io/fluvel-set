@@ -3,7 +3,12 @@
 
 #include "volume_slice_view.hpp"
 
+#include "autofit_behavior.hpp"
+#include "drag_behavior.hpp"
 #include "image_adapters.hpp"
+#include "image_viewer_widget.hpp"
+#include "interaction_set.hpp"
+#include "pan_behavior.hpp"
 
 #include <QHBoxLayout>
 #include <QLabel>
@@ -197,9 +202,27 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     : QWidget(parent)
     , axis_(axis)
 {
-    canvas_ = new SliceCanvas(this);
-    canvas_->setToolTip(tr("Right-click and drag to adjust the contrast."));
-    connect(canvas_, &SliceCanvas::dragged, this, &VolumeSliceView::windowDragged);
+    // The overlay carries the window ("W: L:"); the minimap helps once the image is zoomed.
+    ViewConfig view;
+    view.algorithmOverlayEnabled = true;
+    view.miniMapEnabled = true;
+
+    viewer_ = new ImageViewerWidget(view, this);
+    viewer_->setBackgroundBrush(Qt::black);
+    viewer_->setMinimumSize(120, 120);
+    viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
+    viewer_->setToolTip(tr("Wheel to zoom, left-drag to pan, middle-drag to adjust the contrast."));
+
+    // Same gestures as an image window; the middle button is free for the contrast.
+    auto interaction = std::make_unique<InteractionSet>();
+    interaction->addBehavior(std::make_unique<AutoFitBehavior>());
+    interaction->addBehavior(std::make_unique<PanBehavior>());
+    interaction->addBehavior(std::make_unique<DragBehavior>(Qt::MiddleButton,
+                                                            [this](int dx, int dy)
+                                                            {
+                                                                emit windowDragged(dx, dy);
+                                                            }));
+    viewer_->setInteraction(interaction.release());
 
     slider_ = new QSlider(Qt::Horizontal, this);
     slider_->setEnabled(false);
@@ -214,7 +237,7 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
-    layout->addWidget(canvas_, 1);
+    layout->addWidget(viewer_, 1);
     layout->addLayout(sliderRow);
 
     connect(slider_, &QSlider::valueChanged, this,
@@ -263,17 +286,23 @@ void VolumeSliceView::refresh()
 {
     if (!volume_ || volume_->isEmpty())
     {
-        canvas_->setImage({});
-        canvas_->setOverlayText({});
+        viewer_->setImage({});
+        viewer_->setText({});
         indexLabel_->clear();
         return;
     }
 
-    const int index = slider_->value();
+    QImage image = toQImageCopy(volume_->sliceToGray8(axis_, slider_->value(), window_));
 
-    canvas_->setPixelAspect(pixelAspect());
-    canvas_->setImage(toQImageCopy(volume_->sliceToGray8(axis_, index, window_)));
-    canvas_->setOverlayText(windowDescription(window_));
+    // The viewer draws square pixels: stretch the slice so that the body keeps its proportions
+    // when the voxels are not cubic.
+    const double aspect = pixelAspect();
+    if (std::abs(aspect - 1.0) > 1e-3)
+        image = image.scaled(qRound(image.width() * aspect), image.height(), Qt::IgnoreAspectRatio,
+                             Qt::SmoothTransformation);
+
+    viewer_->setImage(image);
+    viewer_->setText(windowDescription(window_));
 
     indexLabel_->setText(
         QStringLiteral("%1 / %2").arg(slider_->value() + 1).arg(slider_->maximum() + 1));

@@ -49,6 +49,8 @@ Image Viewer
 
 .. doxygenfile:: autofit_behavior.hpp
 
+.. doxygenfile:: drag_behavior.hpp
+
 .. doxygenfile:: pan_behavior.hpp
 
 .. doxygenfile:: color_picker_behavior.hpp
