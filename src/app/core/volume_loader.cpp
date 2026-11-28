@@ -377,7 +377,8 @@ private:
 /// Reads the voxels, slice by slice, from a source positioned on the first voxel.
 template <fluvel_ip::Voxel T>
 Result readVoxels(ByteSource& source, int width, int height, int depth, bool bigEndian,
-                  const fluvel_ip::VoxelSpacing& spacing, const ProgressCallback& progress)
+                  const fluvel_ip::VoxelSpacing& spacing, const VolumeOrientation& orientation,
+                  const ProgressCallback& progress)
 {
     fluvel_ip::VolumeOwner<T> volume(width, height, depth, T{}, spacing);
 
@@ -408,28 +409,29 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
     }
 
     Result r;
-    r.volume = std::make_shared<const AnyVolume>(std::move(volume));
+    r.volume = std::make_shared<const AnyVolume>(std::move(volume), orientation);
     return r;
 }
 
 /// Calls readVoxels() with the C++ type of @p type.
 Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int height, int depth,
                         bool bigEndian, const fluvel_ip::VoxelSpacing& spacing,
-                        const ProgressCallback& progress)
+                        const VolumeOrientation& orientation, const ProgressCallback& progress)
 {
     switch (type)
     {
         case VoxelType::UInt8:
             return readVoxels<std::uint8_t>(source, width, height, depth, bigEndian, spacing,
-                                            progress);
+                                            orientation, progress);
         case VoxelType::UInt16:
             return readVoxels<std::uint16_t>(source, width, height, depth, bigEndian, spacing,
-                                             progress);
+                                             orientation, progress);
         case VoxelType::Int16:
             return readVoxels<std::int16_t>(source, width, height, depth, bigEndian, spacing,
-                                            progress);
+                                            orientation, progress);
         case VoxelType::Float32:
-            return readVoxels<float>(source, width, height, depth, bigEndian, spacing, progress);
+            return readVoxels<float>(source, width, height, depth, bigEndian, spacing, orientation,
+                                     progress);
     }
 
     return {};
@@ -485,13 +487,13 @@ Result loadWithHeader(const QString& headerPath, const volume_formats::Header& h
     {
         FileSource source(file, dataPath);
         return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                                header.bigEndian, header.spacing, progress);
+                                header.bigEndian, header.spacing, header.orientation, progress);
     }
 
 #ifdef FLUVEL_HAS_ZLIB
     InflateSource source(file, dataPath);
     return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                            header.bigEndian, header.spacing, progress);
+                            header.bigEndian, header.spacing, header.orientation, progress);
 #else
     return failure(QObject::tr("The data of %1 is compressed, which this version cannot read.")
                        .arg(QFileInfo(dataPath).fileName()));
@@ -554,7 +556,8 @@ Result loadRaw(const QString& path, const RawParameters& p, const ProgressCallba
         return failure(QObject::tr("Cannot read %1: %2").arg(path, file.errorString()));
 
     FileSource source(file, path);
-    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {}, progress);
+    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {}, {},
+                            progress);
 }
 
 Result loadNrrd(const QString& path, const ProgressCallback& progress)

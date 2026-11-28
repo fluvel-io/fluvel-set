@@ -3,8 +3,42 @@
 
 #include "any_volume.hpp"
 
+#include <algorithm>
+#include <utility>
+
 namespace fluvel
 {
+
+namespace
+{
+
+/// Mirrors a gray image from left to right and/or from top to bottom.
+void flip(fluvel_ip::ImageOwner& image, bool horizontal, bool vertical)
+{
+    const int width = image.width();
+    const int height = image.height();
+
+    if (horizontal)
+    {
+        for (int y = 0; y < height; ++y)
+        {
+            std::uint8_t* row = image.rowPtr(y);
+            std::reverse(row, row + width);
+        }
+    }
+
+    if (vertical)
+    {
+        for (int y = 0; y < height / 2; ++y)
+        {
+            std::uint8_t* top = image.rowPtr(y);
+            std::uint8_t* bottom = image.rowPtr(height - 1 - y);
+            std::swap_ranges(top, top + width, bottom);
+        }
+    }
+}
+
+} // namespace
 
 int bytesPerVoxel(VoxelType type) noexcept
 {
@@ -103,11 +137,29 @@ fluvel_ip::VoxelWindow AnyVolume::defaultWindow() const noexcept
 fluvel_ip::ImageOwner AnyVolume::sliceToGray8(fluvel_ip::VolumeAxis axis, int index,
                                               const fluvel_ip::VoxelWindow& window) const
 {
-    return visit(
+    auto image = visit(
         [&](const auto& v)
         {
             return fluvel_ip::sliceToGray8(v.view(), axis, index, window);
         });
+
+    // The columns must go toward the left of the patient (toward the back in a sagittal slice)
+    // and the rows toward the feet (toward the back in an axial slice): mirror an axis that
+    // runs the other way.
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            flip(image, orientation_.xToRight, orientation_.yToAnterior);
+            break;
+        case fluvel_ip::VolumeAxis::Coronal:
+            flip(image, orientation_.xToRight, orientation_.zToSuperior);
+            break;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            flip(image, orientation_.yToAnterior, orientation_.zToSuperior);
+            break;
+    }
+
+    return image;
 }
 
 } // namespace fluvel

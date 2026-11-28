@@ -25,6 +25,23 @@ enum class VoxelType
     Float32
 };
 
+/**
+ * @brief Direction of the three axes of a volume relative to the patient.
+ *
+ * Only the case where the axes are aligned with the patient is described: x runs along the
+ * left-right axis, y along the front-back axis and z along the head-feet axis. The default value
+ * (nothing set) is the one of the DICOM standard (x to the left, y to the back, z to the head),
+ * which is also what a file without orientation is assumed to use.
+ */
+struct VolumeOrientation
+{
+    bool xToRight{false};    ///< x increases toward the right of the patient (else the left).
+    bool yToAnterior{false}; ///< y increases toward the front of the patient (else the back).
+    bool zToSuperior{false}; ///< z increases toward the head of the patient (else the feet).
+
+    bool operator==(const VolumeOrientation&) const = default;
+};
+
 /// Size in bytes of one voxel of the given type.
 [[nodiscard]]
 int bytesPerVoxel(VoxelType type) noexcept;
@@ -48,8 +65,9 @@ public:
 
     /// Take the ownership of a typed volume.
     template <fluvel_ip::Voxel T>
-    explicit AnyVolume(fluvel_ip::VolumeOwner<T> volume)
+    explicit AnyVolume(fluvel_ip::VolumeOwner<T> volume, VolumeOrientation orientation = {})
         : storage_(std::move(volume))
+        , orientation_(orientation)
     {
         range_ = visit(
             [](const auto& v)
@@ -76,6 +94,12 @@ public:
     [[nodiscard]]
     const fluvel_ip::VoxelSpacing& spacing() const noexcept;
 
+    [[nodiscard]]
+    const VolumeOrientation& orientation() const noexcept
+    {
+        return orientation_;
+    }
+
     /// Number of slices along @p axis (0 for an empty volume).
     [[nodiscard]]
     int sliceCount(fluvel_ip::VolumeAxis axis) const noexcept;
@@ -96,6 +120,10 @@ public:
     /**
      * @brief Slice converted to an 8-bit image for display.
      *
+     * The image follows the radiological convention: the head is at the top and the right of
+     * the patient is on the left of the image (as if facing the patient), whatever the
+     * orientation of the stored volume. In a sagittal slice the front is on the left.
+     *
      * @pre !isEmpty() and 0 <= index < sliceCount(axis)
      */
     [[nodiscard]]
@@ -113,6 +141,7 @@ public:
 
 private:
     Storage storage_;
+    VolumeOrientation orientation_;
     std::pair<double, double> range_{0.0, 0.0};
 };
 

@@ -30,6 +30,12 @@ void SliceCanvas::setImage(const QImage& image)
     update();
 }
 
+void SliceCanvas::setPixelAspect(double aspect)
+{
+    pixelAspect_ = aspect > 0.0 ? aspect : 1.0;
+    update();
+}
+
 void SliceCanvas::setOverlayText(const QString& text)
 {
     overlayText_ = text;
@@ -49,7 +55,8 @@ void SliceCanvas::paintEvent(QPaintEvent*)
     if (image_.isNull())
         return;
 
-    const QSize target = image_.size().scaled(size(), Qt::KeepAspectRatio);
+    const QSize shape(qRound(image_.width() * pixelAspect_), image_.height());
+    const QSize target = shape.scaled(size(), Qt::KeepAspectRatio);
     const QRect area(QPoint((width() - target.width()) / 2, (height() - target.height()) / 2),
                      target);
 
@@ -167,6 +174,27 @@ QString VolumeSliceView::windowText() const
     return QStringLiteral("W: %1  L: %2").arg(width, 0, 'g', 6).arg(level, 0, 'g', 6);
 }
 
+double VolumeSliceView::pixelAspect() const
+{
+    if (!volume_)
+        return 1.0;
+
+    // Columns and rows of the slice: x/y (axial), x/z (coronal), y/z (sagittal).
+    const auto& s = volume_->spacing();
+
+    switch (axis_)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return s.x / s.y;
+        case fluvel_ip::VolumeAxis::Coronal:
+            return s.x / s.z;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return s.y / s.z;
+    }
+
+    return 1.0;
+}
+
 int VolumeSliceView::sliceIndex() const
 {
     return slider_->value();
@@ -184,6 +212,7 @@ void VolumeSliceView::refresh()
 
     const int index = slider_->value();
 
+    canvas_->setPixelAspect(pixelAspect());
     canvas_->setImage(toQImageCopy(volume_->sliceToGray8(axis_, index, window_)));
     canvas_->setOverlayText(windowText());
 

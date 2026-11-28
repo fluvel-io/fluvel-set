@@ -3,6 +3,7 @@
 
 #include "volume_formats.hpp"
 
+#include <QHash>
 #include <QObject>
 #include <QRegularExpression>
 #include <QStringList>
@@ -182,6 +183,113 @@ std::optional<std::array<double, 3>> nrrdDirectionLengths(const QString& text)
     return lengths;
 }
 
+/// Directions of the 3 axes named by a NRRD "space" ("RAS", "left-posterior-superior"...).
+struct SpaceAxes
+{
+    bool xIsRight{false};
+    bool yIsAnterior{false};
+    bool zIsSuperior{false};
+};
+
+std::optional<SpaceAxes> parseNrrdSpace(const QString& text)
+{
+    QString s = text.trimmed().toLower();
+
+    static const QHash<QString, QString> longNames = {
+        {"right-anterior-superior", "ras"}, {"left-anterior-superior", "las"},
+        {"left-posterior-superior", "lps"}, {"right-posterior-superior", "rps"},
+        {"right-anterior-inferior", "rai"}, {"left-anterior-inferior", "lai"},
+        {"left-posterior-inferior", "lpi"}, {"right-posterior-inferior", "rpi"}};
+
+    if (const auto it = longNames.constFind(s); it != longNames.constEnd())
+        s = it.value();
+
+    if (s.size() != 3 || (s[0] != 'r' && s[0] != 'l') || (s[1] != 'a' && s[1] != 'p') ||
+        (s[2] != 's' && s[2] != 'i'))
+        return std::nullopt;
+
+    return SpaceAxes{s[0] == 'r', s[1] == 'a', s[2] == 's'};
+}
+
+/**
+ * @brief Orientation from the "space" and "space directions" fields of a NRRD header.
+ *
+ * Each array axis must run along its own axis of the space (the directions form a diagonal
+ * matrix, the sign tells the way). Otherwise nothing is known and nothing is returned.
+ */
+std::optional<VolumeOrientation> nrrdOrientation(const QString& space, const QString& directions)
+{
+    const auto axes = parseNrrdSpace(space);
+
+    if (!axes)
+        return std::nullopt;
+
+    static const QRegularExpression vectorRe(QStringLiteral("\\(([^)]*)\\)"));
+
+    double m[3][3] = {};
+    int count = 0;
+
+    auto it = vectorRe.globalMatch(directions);
+
+    while (it.hasNext())
+    {
+        const QStringList parts = it.next().captured(1).split(',', Qt::SkipEmptyParts);
+
+        if (count >= 3 || parts.size() != 3)
+            return std::nullopt;
+
+        for (int j = 0; j < 3; ++j)
+        {
+            bool ok = false;
+            m[count][j] = parts[j].trimmed().toDouble(&ok);
+
+            if (!ok)
+                return std::nullopt;
+        }
+
+        ++count;
+    }
+
+    if (count != 3)
+        return std::nullopt;
+
+    for (int i = 0; i < 3; ++i)
+    {
+        const double length = std::abs(m[i][0]) + std::abs(m[i][1]) + std::abs(m[i][2]);
+
+        // A small tolerance for the tiny off-axis terms some scanners write.
+        if (!(length > 0.0) || std::abs(m[i][i]) < 0.99 * length)
+            return std::nullopt;
+    }
+
+    VolumeOrientation o;
+    o.xToRight = axes->xIsRight == (m[0][0] > 0.0);
+    o.yToAnterior = axes->yIsAnterior == (m[1][1] > 0.0);
+    o.zToSuperior = axes->zIsSuperior == (m[2][2] > 0.0);
+    return o;
+}
+
+/**
+ * @brief Orientation from the "AnatomicalOrientation" of a MetaImage header ("RAI"...).
+ *
+ * Each letter is the side where the axis starts: "RAI" means x goes from the right toward the
+ * left, y from the front toward the back, z from the feet toward the head.
+ */
+std::optional<VolumeOrientation> metaImageOrientation(const QString& text)
+{
+    const QString s = text.trimmed().toUpper();
+
+    if (s.size() != 3 || (s[0] != 'R' && s[0] != 'L') || (s[1] != 'A' && s[1] != 'P') ||
+        (s[2] != 'S' && s[2] != 'I'))
+        return std::nullopt;
+
+    VolumeOrientation o;
+    o.xToRight = s[0] == 'L';
+    o.yToAnterior = s[1] == 'P';
+    o.zToSuperior = s[2] == 'I';
+    return o;
+}
+
 } // namespace
 
 Header parseNrrdHeader(const QByteArray& bytes)
@@ -223,6 +331,7 @@ Header parseNrrdHeader(const QByteArray& bytes)
     QString encoding;
     QString endian;
     QString directions;
+    QString space;
     QString spacings;
     QString byteSkipText;
     QString lineSkipText;
@@ -256,6 +365,8 @@ Header parseNrrdHeader(const QByteArray& bytes)
             endian = value;
         else if (key == "space directions")
             directions = value;
+        else if (key == "space")
+            space = value;
         else if (key == "spacings")
             spacings = value;
         else if (key == "byte skip")
@@ -344,6 +455,9 @@ Header parseNrrdHeader(const QByteArray& bytes)
                      validSpacing((*numbers)[2])};
     }
 
+    if (const auto orientation = nrrdOrientation(space, directions))
+        h.orientation = *orientation;
+
     if (!dataFile.isEmpty())
     {
         // Lists of files and numbered files ("slice%03d.raw 1 100 1") are not supported.
@@ -394,6 +508,7 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     QString elementType;
     QString spacing;
     QString elementSize;
+    QString anatomicalOrientation;
     QString byteOrderMsb;
     QString binaryData;
     QString compressed;
@@ -435,6 +550,8 @@ Header parseMetaImageHeader(const QByteArray& bytes)
                 spacing = value;
             else if (key == "elementsize")
                 elementSize = value;
+            else if (key == "anatomicalorientation")
+                anatomicalOrientation = value;
             else if (key == "elementbyteordermsb" || key == "binarydatabyteordermsb")
                 byteOrderMsb = value;
             else if (key == "binarydata")
@@ -518,6 +635,9 @@ Header parseMetaImageHeader(const QByteArray& bytes)
         h.spacing = {validSpacing((*numbers)[0]), validSpacing((*numbers)[1]),
                      validSpacing((*numbers)[2])};
     }
+
+    if (const auto orientation = metaImageOrientation(anatomicalOrientation))
+        h.orientation = *orientation;
 
     if (dataFile.compare(QLatin1String("LOCAL"), Qt::CaseInsensitive) != 0)
     {

@@ -17,8 +17,9 @@
  * Both formats are a text header followed by the voxels, in the same file or in a separate data
  * file. The functions here only read the header: they do not open any file.
  *
- * The orientation of the volume in space (axes directions, origin) is not used: the slices are
- * shown as they are stored.
+ * The direction of the axes relative to the patient is read when the axes are aligned with the
+ * patient (see VolumeOrientation). A volume with tilted or permuted axes, or without any
+ * orientation, is shown as it is stored. The origin is not used.
  */
 namespace fluvel::volume_formats
 {
@@ -50,6 +51,8 @@ struct Header
     bool bigEndian{false};
 
     fluvel_ip::VoxelSpacing spacing;
+
+    VolumeOrientation orientation;
 
     Compression compression{Compression::None};
 

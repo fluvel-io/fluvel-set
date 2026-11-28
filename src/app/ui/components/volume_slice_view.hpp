@@ -30,6 +30,14 @@ public:
 
     void setImage(const QImage& image);
 
+    /**
+     * @brief Width of a pixel divided by its height (1 for square pixels).
+     *
+     * Voxels are not always cubic: the image is drawn stretched by this ratio so that the
+     * proportions of the body are right.
+     */
+    void setPixelAspect(double aspect);
+
     /// Text drawn in the top left corner (nothing when empty).
     void setOverlayText(const QString& text);
 
@@ -47,6 +55,7 @@ protected:
 
 private:
     QImage image_;
+    double pixelAspect_{1.0};
     QString overlayText_;
     QPoint lastDragPos_;
     bool dragging_{false};
@@ -82,6 +91,9 @@ private:
 
     /// "W: width  L: level" of the displayed range.
     QString windowText() const;
+
+    /// Width of a pixel of the slice divided by its height, from the voxel spacing.
+    double pixelAspect() const;
 
     fluvel_ip::VolumeAxis axis_;
     fluvel_ip::VoxelWindow window_;
