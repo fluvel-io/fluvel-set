@@ -2522,9 +2522,32 @@ O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeProjectionView</name>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="122"/>
+        <source>Drag to turn the volume. Right-click and drag to adjust the contrast.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="143"/>
+        <source>Axial</source>
+        <translation type="unfinished">Axial</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="144"/>
+        <source>Coronal</source>
+        <translation type="unfinished">Coronal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="145"/>
+        <source>Sagittal</source>
+        <translation type="unfinished">Sagital</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="117"/>
+        <location filename="../src/app/ui/components/volume_slice_view.cpp" line="201"/>
         <source>Right-click and drag to adjust the contrast.</source>
         <translation>Clique com o botão direito e arraste para ajustar o contraste.</translation>
     </message>
@@ -2532,155 +2555,165 @@ O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="86"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="87"/>
         <source>Fluvel Set - Volume</source>
         <translation>Fluvel Set - Volume</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="124"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="125"/>
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="125"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="126"/>
         <source>Coronal</source>
         <translation>Coronal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="127"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="128"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
+        <source>MIP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="135"/>
+        <source>Maximum intensity projection: the largest value along each line of voxels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="133"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="142"/>
         <source>3D view (work in progress)</source>
         <translation>Visualização 3D (em desenvolvimento)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="139"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="148"/>
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="166"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="183"/>
         <source>&amp;View</source>
         <translation>E&amp;xibir</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="174"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="192"/>
         <source>Open image &amp;series...</source>
         <translation>Abrir &amp;série de imagens...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="177"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="195"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Carregar várias imagens (ou um TIFF de várias páginas) como volume, uma imagem por corte.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="179"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="197"/>
         <source>Open &amp;folder...</source>
         <translation>Abrir &amp;pasta...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="180"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="198"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Carregar todas as imagens de uma pasta como volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="182"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="200"/>
         <source>Open &amp;NRRD or MetaImage...</source>
         <translation>Abrir &amp;NRRD ou MetaImage...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="184"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="202"/>
         <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
         <translation>Carrega um volume salvo como arquivo NRRD ou MetaImage, que descreve por si só suas dimensões e seu tipo de voxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="187"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="205"/>
         <source>Open &amp;raw volume...</source>
         <translation>Abrir volume &amp;bruto...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="189"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="207"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Carrega um arquivo bruto de voxels. Suas dimensões e seu tipo de voxel são solicitados, pois o arquivo não os contém.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="192"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="210"/>
         <source>&amp;File</source>
         <translation>&amp;Arquivo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="211"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="229"/>
         <source>Images (%1)</source>
         <translation>Imagens (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="214"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="232"/>
         <source>Open image series</source>
         <translation>Abrir série de imagens</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="233"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="251"/>
         <source>Open folder</source>
         <translation>Abrir pasta</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="279"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="308"/>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="262"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="367"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="262"/>
         <source>No supported image found in this folder.</source>
         <translation>Nenhuma imagem suportada encontrada nesta pasta.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="267"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="285"/>
         <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
         <translation>NRRD e MetaImage (*.nrrd *.nhdr *.mha *.mhd);;Todos os arquivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="288"/>
         <source>Open NRRD or MetaImage</source>
         <translation>Abrir NRRD ou MetaImage</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="315"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Volumes brutos (*.raw *.bin *.vol *.img *.dat);;Todos os arquivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="299"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="317"/>
         <source>Open raw volume</source>
         <translation>Abrir volume bruto</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="347"/>
         <source>Loading the volume...</source>
         <translation>Carregando o volume...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="347"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="373"/>
         <source>Fluvel Set - Volume - %1</source>
         <translation>Fluvel Set - Volume - %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="356"/>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="374"/>
         <source>Volume loaded: %1 x %2 x %3</source>
         <translation>Volume carregado: %1 x %2 x %3</translation>
     </message>
