@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 
 #include <QImage>
+#include <QString>
 #include <QWidget>
 
 #include <memory>
@@ -17,6 +18,12 @@ class QSlider;
 
 namespace fluvel
 {
+
+/// "W: width  L: level" of a displayed range (the usual way to describe a window).
+QString windowDescription(const fluvel_ip::VoxelWindow& window);
+
+/// Width of a pixel divided by its height for an image cut along @p axis (from the voxel spacing).
+double pixelAspectOf(const fluvel_ip::VoxelSpacing& spacing, fluvel_ip::VolumeAxis axis);
 
 /**
  * @brief Paints one image, scaled to fit while keeping its aspect ratio.
@@ -88,9 +95,6 @@ signals:
 
 private:
     void refresh();
-
-    /// "W: width  L: level" of the displayed range.
-    QString windowText() const;
 
     /// Width of a pixel of the slice divided by its height, from the voxel spacing.
     double pixelAspect() const;

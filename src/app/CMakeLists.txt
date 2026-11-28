@@ -33,6 +33,8 @@ set(app_src
     ${UI_COMP_DIR}/histogram_strip.cpp
     ${UI_COMP_DIR}/histogram_strip.hpp
 
+    ${UI_COMP_DIR}/volume_projection_view.cpp
+    ${UI_COMP_DIR}/volume_projection_view.hpp
     ${UI_COMP_DIR}/volume_slice_view.cpp
     ${UI_COMP_DIR}/volume_slice_view.hpp
 

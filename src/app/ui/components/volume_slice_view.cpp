@@ -17,6 +17,30 @@
 namespace fluvel
 {
 
+QString windowDescription(const fluvel_ip::VoxelWindow& window)
+{
+    const double width = window.high - window.low;
+    const double level = (window.high + window.low) / 2.0;
+
+    return QStringLiteral("W: %1  L: %2").arg(width, 0, 'g', 6).arg(level, 0, 'g', 6);
+}
+
+double pixelAspectOf(const fluvel_ip::VoxelSpacing& s, fluvel_ip::VolumeAxis axis)
+{
+    // Columns and rows of the image: x/y (axial), x/z (coronal), y/z (sagittal).
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return s.x / s.y;
+        case fluvel_ip::VolumeAxis::Coronal:
+            return s.x / s.z;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return s.y / s.z;
+    }
+
+    return 1.0;
+}
+
 SliceCanvas::SliceCanvas(QWidget* parent)
     : QWidget(parent)
 {
@@ -165,34 +189,9 @@ void VolumeSliceView::setWindow(const fluvel_ip::VoxelWindow& window)
     refresh();
 }
 
-QString VolumeSliceView::windowText() const
-{
-    // The usual way to describe the range: width (W) and level, the center (L).
-    const double width = window_.high - window_.low;
-    const double level = (window_.high + window_.low) / 2.0;
-
-    return QStringLiteral("W: %1  L: %2").arg(width, 0, 'g', 6).arg(level, 0, 'g', 6);
-}
-
 double VolumeSliceView::pixelAspect() const
 {
-    if (!volume_)
-        return 1.0;
-
-    // Columns and rows of the slice: x/y (axial), x/z (coronal), y/z (sagittal).
-    const auto& s = volume_->spacing();
-
-    switch (axis_)
-    {
-        case fluvel_ip::VolumeAxis::Axial:
-            return s.x / s.y;
-        case fluvel_ip::VolumeAxis::Coronal:
-            return s.x / s.z;
-        case fluvel_ip::VolumeAxis::Sagittal:
-            return s.y / s.z;
-    }
-
-    return 1.0;
+    return volume_ ? pixelAspectOf(volume_->spacing(), axis_) : 1.0;
 }
 
 int VolumeSliceView::sliceIndex() const
@@ -214,7 +213,7 @@ void VolumeSliceView::refresh()
 
     canvas_->setPixelAspect(pixelAspect());
     canvas_->setImage(toQImageCopy(volume_->sliceToGray8(axis_, index, window_)));
-    canvas_->setOverlayText(windowText());
+    canvas_->setOverlayText(windowDescription(window_));
 
     indexLabel_->setText(
         QStringLiteral("%1 / %2").arg(slider_->value() + 1).arg(slider_->maximum() + 1));

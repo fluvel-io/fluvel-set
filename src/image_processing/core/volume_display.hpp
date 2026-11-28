@@ -12,6 +12,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -394,6 +395,145 @@ ImageOwner sliceToGray8(const VolumeView<T>& volume, VolumeAxis axis, int index,
 
             dst[i] = detail::mapToGray8(static_cast<double>(value), window.low, scale);
         }
+    }
+
+    return out;
+}
+
+/**
+ * @brief Maximum intensity projection of a volume along one axis.
+ *
+ * The values are kept as they are in the volume (converted to double), so that the display
+ * window can change without computing the projection again.
+ */
+struct VoxelProjection
+{
+    int width{0};
+    int height{0};
+
+    /// Row by row, width * height values. NaN where every voxel of the ray is NaN.
+    std::vector<double> values;
+
+    [[nodiscard]]
+    bool isEmpty() const noexcept
+    {
+        return values.empty();
+    }
+};
+
+/**
+ * @brief Maximum of the voxels along @p axis (maximum intensity projection, or MIP).
+ *
+ * The result has the size of a slice cut along @p axis (see sliceToGray8()). NaN voxels are
+ * ignored.
+ *
+ * @return An empty projection for an empty volume.
+ */
+template <Voxel T>
+[[nodiscard]]
+VoxelProjection maximumProjection(const VolumeView<T>& volume, VolumeAxis axis)
+{
+    VoxelProjection out;
+
+    if (volume.isEmpty())
+        return out;
+
+    const int w = volume.width();
+    const int h = volume.height();
+    const int d = volume.depth();
+
+    switch (axis)
+    {
+        case VolumeAxis::Axial:
+            out.width = w;
+            out.height = h;
+            break;
+        case VolumeAxis::Coronal:
+            out.width = w;
+            out.height = d;
+            break;
+        case VolumeAxis::Sagittal:
+            out.width = h;
+            out.height = d;
+            break;
+    }
+
+    constexpr double kNone = std::numeric_limits<double>::quiet_NaN();
+
+    out.values.assign(static_cast<std::size_t>(out.width) * static_cast<std::size_t>(out.height),
+                      kNone);
+
+    // The current maximum becomes the value when it is larger, or when there is none yet (NaN).
+    const auto keepMax = [](double& current, T voxel)
+    {
+        const double value = static_cast<double>(voxel);
+
+        if (value == value && !(current >= value))
+            current = value;
+    };
+
+    // Rows are read in memory order: x is the innermost loop (or the whole row for sagittal).
+    for (int z = 0; z < d; ++z)
+    {
+        for (int y = 0; y < h; ++y)
+        {
+            const T* row = volume.data() + static_cast<std::ptrdiff_t>(z) * volume.sliceStride() +
+                           static_cast<std::ptrdiff_t>(y) * volume.rowStride();
+
+            switch (axis)
+            {
+                case VolumeAxis::Axial:
+                {
+                    double* dst = out.values.data() + static_cast<std::size_t>(y) * w;
+
+                    for (int x = 0; x < w; ++x)
+                        keepMax(dst[x], row[x]);
+                    break;
+                }
+                case VolumeAxis::Coronal:
+                {
+                    double* dst = out.values.data() + static_cast<std::size_t>(z) * w;
+
+                    for (int x = 0; x < w; ++x)
+                        keepMax(dst[x], row[x]);
+                    break;
+                }
+                case VolumeAxis::Sagittal:
+                {
+                    double& dst = out.values[static_cast<std::size_t>(z) * h + y];
+
+                    for (int x = 0; x < w; ++x)
+                        keepMax(dst, row[x]);
+                    break;
+                }
+            }
+        }
+    }
+
+    return out;
+}
+
+/**
+ * @brief Projection converted to an 8-bit image through a window.
+ *
+ * Same mapping as sliceToGray8(): values <= low are black, values >= high white, NaN black.
+ * The image is black when the window is empty (high <= low).
+ */
+[[nodiscard]]
+inline ImageOwner projectionToGray8(const VoxelProjection& projection, const VoxelWindow& window)
+{
+    ImageOwner out(projection.width, projection.height, ImageFormat::Gray8);
+
+    const double scale = window.high > window.low ? 255.0 / (window.high - window.low) : 0.0;
+
+    for (int j = 0; j < projection.height; ++j)
+    {
+        const double* src =
+            projection.values.data() + static_cast<std::size_t>(j) * projection.width;
+        std::uint8_t* dst = out.rowPtr(j);
+
+        for (int i = 0; i < projection.width; ++i)
+            dst[i] = detail::mapToGray8(src[i], window.low, scale);
     }
 
     return out;

@@ -46,6 +46,27 @@ void flip(fluvel_ip::ImageOwner& image, bool horizontal, bool vertical)
     }
 }
 
+/// Mirrors a slice (or a projection) cut along @p axis to the radiological convention: the columns
+/// must go toward the left of the patient (toward the back in a sagittal image) and the rows
+/// toward the feet (toward the back in an axial image). An axis that runs the other way is
+/// mirrored.
+void toRadiological(fluvel_ip::ImageOwner& image, fluvel_ip::VolumeAxis axis,
+                    const fluvel::VolumeOrientation& orientation)
+{
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            flip(image, orientation.xToRight, orientation.yToAnterior);
+            break;
+        case fluvel_ip::VolumeAxis::Coronal:
+            flip(image, orientation.xToRight, orientation.zToSuperior);
+            break;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            flip(image, orientation.yToAnterior, orientation.zToSuperior);
+            break;
+    }
+}
+
 } // namespace
 
 int bytesPerVoxel(VoxelType type) noexcept
@@ -174,21 +195,27 @@ fluvel_ip::ImageOwner AnyVolume::sliceToGray8(fluvel_ip::VolumeAxis axis, int in
             return fluvel_ip::sliceToGray8(v.view(), axis, index, window);
         });
 
-    // The columns must go toward the left of the patient (toward the back in a sagittal slice)
-    // and the rows toward the feet (toward the back in an axial slice): mirror an axis that
-    // runs the other way.
-    switch (axis)
-    {
-        case fluvel_ip::VolumeAxis::Axial:
-            flip(image, orientation_.xToRight, orientation_.yToAnterior);
-            break;
-        case fluvel_ip::VolumeAxis::Coronal:
-            flip(image, orientation_.xToRight, orientation_.zToSuperior);
-            break;
-        case fluvel_ip::VolumeAxis::Sagittal:
-            flip(image, orientation_.yToAnterior, orientation_.zToSuperior);
-            break;
-    }
+    toRadiological(image, axis, orientation_);
+
+    return image;
+}
+
+fluvel_ip::VoxelProjection AnyVolume::maximumProjection(fluvel_ip::VolumeAxis axis) const
+{
+    return visit(
+        [axis](const auto& v)
+        {
+            return fluvel_ip::maximumProjection(v.view(), axis);
+        });
+}
+
+fluvel_ip::ImageOwner AnyVolume::projectionToGray8(const fluvel_ip::VoxelProjection& projection,
+                                                   fluvel_ip::VolumeAxis axis,
+                                                   const fluvel_ip::VoxelWindow& window) const
+{
+    auto image = fluvel_ip::projectionToGray8(projection, window);
+
+    toRadiological(image, axis, orientation_);
 
     return image;
 }

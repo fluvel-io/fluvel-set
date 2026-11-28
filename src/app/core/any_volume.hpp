@@ -171,6 +171,28 @@ public:
                                        const fluvel_ip::VoxelWindow& window) const;
 
     /**
+     * @brief Maximum intensity projection (MIP) of the volume along @p axis.
+     *
+     * The values are those of the volume, so the display window can change without computing
+     * the projection again: see projectionToGray8(). This is the long part (one pass over all
+     * the voxels).
+     *
+     * @pre !isEmpty()
+     */
+    [[nodiscard]]
+    fluvel_ip::VoxelProjection maximumProjection(fluvel_ip::VolumeAxis axis) const;
+
+    /**
+     * @brief Projection of maximumProjection() converted to an 8-bit image for display.
+     *
+     * The image follows the same radiological convention as sliceToGray8().
+     */
+    [[nodiscard]]
+    fluvel_ip::ImageOwner projectionToGray8(const fluvel_ip::VoxelProjection& projection,
+                                            fluvel_ip::VolumeAxis axis,
+                                            const fluvel_ip::VoxelWindow& window) const;
+
+    /**
      * @brief Call @p visitor with the typed volume (a fluvel_ip::VolumeOwner<T>).
      */
     template <typename Visitor>

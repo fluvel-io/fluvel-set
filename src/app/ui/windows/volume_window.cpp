@@ -6,6 +6,7 @@
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
 #include "volume_loader.hpp"
+#include "volume_projection_view.hpp"
 #include "volume_slice_view.hpp"
 
 #include "file_utils.hpp"
@@ -127,6 +128,14 @@ void VolumeWindow::setupDocks()
     auto* sagittalDock = addSliceDock(tr("Sagittal"), "volume_dock_sagittal",
                                       fluvel_ip::VolumeAxis::Sagittal, sagittalView_);
 
+    projectionView_ = new VolumeProjectionView(this);
+
+    auto* mipDock = new QDockWidget(tr("MIP"), this);
+    mipDock->setObjectName("volume_dock_mip");
+    mipDock->setToolTip(tr("Maximum intensity projection: the largest value along each line of "
+                           "voxels."));
+    mipDock->setWidget(projectionView_);
+
     auto* viewer3dDock = new QDockWidget(tr("3D"), this);
     viewer3dDock->setObjectName("volume_dock_3d");
 
@@ -144,12 +153,16 @@ void VolumeWindow::setupDocks()
         connect(view, &VolumeSliceView::windowDragged, contrastControl_,
                 &ContrastControl::dragWindow);
 
+    connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
+            &ContrastControl::dragWindow);
+
     connect(contrastControl_, &ContrastControl::windowChanged, this,
             [this](const fluvel_ip::VoxelWindow& window)
             {
                 axialView_->setWindow(window);
                 coronalView_->setWindow(window);
                 sagittalView_->setWindow(window);
+                projectionView_->setWindow(window);
             });
 
     // Default layout: 2 x 2.
@@ -157,15 +170,20 @@ void VolumeWindow::setupDocks()
     splitDockWidget(axialDock, coronalDock, Qt::Horizontal);
 
     addDockWidget(Qt::BottomDockWidgetArea, sagittalDock);
-    splitDockWidget(sagittalDock, viewer3dDock, Qt::Horizontal);
+    splitDockWidget(sagittalDock, mipDock, Qt::Horizontal);
 
-    // The contrast sits under the 3D view, in the bottom right cell of the 2 x 2 grid.
-    splitDockWidget(viewer3dDock, contrastDock, Qt::Vertical);
+    // The 3D view shares the tab of the MIP, until it is written.
+    tabifyDockWidget(mipDock, viewer3dDock);
+    mipDock->raise();
+
+    // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
+    splitDockWidget(mipDock, contrastDock, Qt::Vertical);
 
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
 
-    for (QDockWidget* dock : {axialDock, coronalDock, sagittalDock, viewer3dDock, contrastDock})
+    for (QDockWidget* dock :
+         {axialDock, coronalDock, sagittalDock, mipDock, viewer3dDock, contrastDock})
         viewMenu->addAction(dock->toggleViewAction());
 }
 
@@ -367,6 +385,7 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     axialView_->setVolume(volume_);
     coronalView_->setVolume(volume_);
     sagittalView_->setVolume(volume_);
+    projectionView_->setVolume(volume_);
 
     // The views start with the default window of the volume: the control must show the same.
     if (volume_ && !volume_->isEmpty())
