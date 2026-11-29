@@ -18,17 +18,28 @@ Each case is stored as hashes of the result in active_contour_reference.json:
   traversed. It is tested apart, so that a failure tells which of the two
   changed.
 
-The images are built with integer arithmetic only, not with a random generator,
-because the stream of numpy generators is not guaranteed across versions.
+Two kinds of images are used:
+
+* synthetic ones, built with integer arithmetic only (not with a random
+  generator, whose stream is not guaranteed across versions), where each case
+  changes one thing and is meant to give a different result;
+* a few real photos of the demo dataset (examples/resources/dataset_demo),
+  which exercise the algorithm much harder (textures, thin parts, hundreds of
+  iterations). They are decoded by a small reader of 8-bit RGB PNG files, so the
+  tests need nothing more than numpy and the pixels cannot depend on an image
+  library.
 
 If the result is meant to change, regenerate the reference and review the diff:
 
     PYTHONPATH=build-bindings/python python tests/python/test_active_contour_reference.py
 """
 
+import functools
 import hashlib
 import json
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +48,7 @@ import pytest
 fluvel = pytest.importorskip("fluvel")
 
 REFERENCE_FILE = Path(__file__).with_name("active_contour_reference.json")
+DATASET_DIR = Path(__file__).resolve().parents[2] / "examples" / "resources" / "dataset_demo"
 
 
 #
@@ -139,6 +151,109 @@ def initial_small_disk(shape):
     return phi
 
 
+#
+# Real images
+#
+
+
+def read_png_rgb(path):
+    """Decodes a non-interlaced 8-bit RGB PNG file into an array (height, width, 3)."""
+    data = Path(path).read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{path} is not a PNG file"
+
+    position = 8
+    header = None
+    compressed = b""
+
+    while position < len(data):
+        (length,) = struct.unpack(">I", data[position : position + 4])
+        kind = data[position + 4 : position + 8]
+        body = data[position + 8 : position + 8 + length]
+        position += 12 + length
+
+        if kind == b"IHDR":
+            header = struct.unpack(">IIBBBBB", body)
+        elif kind == b"IDAT":
+            compressed += body
+
+    width, height, depth, color_type, _, _, interlace = header
+    assert (depth, color_type, interlace) == (8, 2, 0), f"{path}: unsupported PNG format"
+
+    stride = width * 3
+    raw = zlib.decompress(compressed)
+    image = np.zeros((height, stride), np.uint8)
+    previous = np.zeros(stride, np.int32)
+
+    for y in range(height):
+        start = y * (stride + 1)
+        filter_type = raw[start]
+        line = np.frombuffer(raw, np.uint8, stride, start + 1).astype(np.int32)
+
+        if filter_type == 0:
+            current = line
+        elif filter_type == 1:
+            current = line.copy()
+            for x in range(3, stride):
+                current[x] = (current[x] + current[x - 3]) & 255
+        elif filter_type == 2:
+            current = (line + previous) & 255
+        elif filter_type == 3:
+            current = line.copy()
+            for x in range(stride):
+                left = current[x - 3] if x >= 3 else 0
+                current[x] = (current[x] + ((left + previous[x]) >> 1)) & 255
+        elif filter_type == 4:
+            current = line.copy()
+            for x in range(stride):
+                left = current[x - 3] if x >= 3 else 0
+                up = previous[x]
+                up_left = previous[x - 3] if x >= 3 else 0
+                estimate = left + up - up_left
+                da, db, dc = abs(estimate - left), abs(estimate - up), abs(estimate - up_left)
+                predictor = left if da <= db and da <= dc else (up if db <= dc else up_left)
+                current[x] = (current[x] + predictor) & 255
+        else:
+            raise AssertionError(f"{path}: unknown PNG filter {filter_type}")
+
+        image[y] = current
+        previous = current
+
+    # The files are written as RGB, the bindings read BGR by default.
+    return np.ascontiguousarray(image.reshape(height, width, 3)[:, :, ::-1])
+
+
+@functools.lru_cache(maxsize=None)
+def photo(name):
+    image = read_png_rgb(DATASET_DIR / f"{name}.png")
+    image.flags.writeable = False  # shared between the cases, must stay untouched
+
+    return image
+
+
+def centered_rectangle(shape, margin=0.25):
+    """Initial contour: a rectangle in the middle of the image."""
+    height, width = shape[:2]
+    top, left = int(height * margin), int(width * margin)
+
+    phi = np.zeros(shape[:2], np.uint8)
+    phi[top : height - top, left : width - left] = 255
+
+    return phi
+
+
+# Photos with an object of a different aspect each: a compact fish, small
+# helicopters on a bright sky, an airplane with thin parts, a tree, a bird on a
+# textured background, a bunch of berries in a hand.
+PHOTOS = [
+    "bream_in_basin",
+    "b9vehicles_air015",
+    "b9vehicles_air018_cropped",
+    "100_0109",
+    "dscf0459",
+    "redberry_rb03",
+]
+
+
 def _params(**kwargs):
     params = fluvel.ActiveContourParams()
 
@@ -212,7 +327,54 @@ def _cases():
         "color_yuv": (color, {"region_model_params": _region(color_space=yuv)}),
         "color_lab": (color, {"region_model_params": _region(color_space=lab)}),
         "color_luv": (color, {"region_model_params": _region(color_space=luv)}),
+        **_photo_cases(),
     }
+
+
+def _photo_cases():
+    cases = {}
+
+    for name in PHOTOS:
+        image = photo(name)
+
+        cases[f"photo_{name}"] = (image, {"phi_mask": centered_rectangle(image.shape)})
+
+    # A few other settings on two photos, to cover the other code paths on real data.
+    fish = photo(PHOTOS[0])
+    helicopters = photo(PHOTOS[1])
+    tree = photo(PHOTOS[3])
+
+    cases["photo_fish_cycle2_disabled"] = (
+        fish,
+        {
+            "phi_mask": centered_rectangle(fish.shape),
+            "active_contour_params": _params(cycle2_enabled=False),
+        },
+    )
+    cases["photo_fish_lab"] = (
+        fish,
+        {
+            "phi_mask": centered_rectangle(fish.shape),
+            "region_model_params": _region(color_space=fluvel.ColorSpaceOption.Lab),
+        },
+    )
+    cases["photo_helicopters_yuv_rgb_order"] = (
+        helicopters,
+        {
+            "phi_mask": centered_rectangle(helicopters.shape),
+            "channel_order": fluvel.ChannelOrder.RGB,
+            "region_model_params": _region(color_space=fluvel.ColorSpaceOption.YUV),
+        },
+    )
+    cases["photo_tree_long_cycle1"] = (
+        tree,
+        {
+            "phi_mask": centered_rectangle(tree.shape),
+            "active_contour_params": _params(Na=50, Ns=5, disk_radius=3),
+        },
+    )
+
+    return cases
 
 
 CASE_NAMES = list(_cases())
@@ -305,6 +467,10 @@ def test_the_variants_give_different_regions():
             "gray_unbalanced_lambdas",
             "gray_initial_rectangle",
             "gray_initial_small_disk",
+        ],
+        "photo_bream_in_basin": [
+            "photo_fish_cycle2_disabled",
+            "photo_fish_lab",
         ],
         "color_default": [
             "color_weights",
