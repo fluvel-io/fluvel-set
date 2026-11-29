@@ -1,8 +1,8 @@
 {
-  "version": "dev-177780e",
+  "version": "dev-80eed50",
   "branch": "release",
-  "commit": "177780e5",
-  "date": "2026-11-27T18:08:55Z",
+  "commit": "80eed506",
+  "date": "2026-11-29T12:47:29Z",
 
   "windows": {
     "installer": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-win64-installer.exe",
@@ -18,5 +18,5 @@
     "flatpak": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.flatpak"
   },
 
-  "checksums": "5266889d100b9ca5c69e57114ac87678b7a64c5f1c908410d06914ff80a49951  FluvelSet-win64-installer.exe\r\n83643eeb8f654fc2a7d237aaa904318c6089a06debecdbcec862b260be2b85bd  FluvelSet-win64-portable.zip\r\n480efa38dae31974b7e6f772af644acd2a783fecb47a78d8e08773a2255026d1  FluvelSet-macos.dmg\n84bcddbb97ee02df48197519f5f48673d8557f3af0b10f84103d0dc85c003133  FluvelSet-linux.AppImage\na718374d8682df9dd29a82ed8b6b84393ac7343786e6aaec53c1a34b09163c51  FluvelSet-linux.flatpak"
+  "checksums": "e47b0b3b9f1e132d2f0b841b80aaf00152955c723dc1821a297c75aa3801979f  FluvelSet-win64-installer.exe\r\n4d1084c9efa399ac72f477db0221d49ada49caee226b72db02933aeea99343d3  FluvelSet-win64-portable.zip\r\neebbef7818e4a353aa9277196d04a0872ecf8515da8bdb18f100297eb76994ce  FluvelSet-macos.dmg\nda5cde8b9b8dc47de125a61e47886f8acc3bf276b41d440b281dbea50030ae09  FluvelSet-linux.AppImage\n6f4c92121d6e13c25aa9a573ad9c16669efa43da78d00cb164aa909465faaf0f  FluvelSet-linux.flatpak"
 }
