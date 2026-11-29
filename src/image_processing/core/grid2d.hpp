@@ -36,7 +36,7 @@ public:
     Grid2D(int width, int height)
         : width_(width)
         , height_(height)
-        , data_(static_cast<size_t>(width * height))
+        , data_(static_cast<size_t>(width) * static_cast<size_t>(height))
     {
     }
 
@@ -204,7 +204,9 @@ public:
      */
     Point2D_i coord(size_t offset) const noexcept
     {
-        return {static_cast<int>(offset) % width_, static_cast<int>(offset) / width_};
+        const size_t w = static_cast<size_t>(width_);
+
+        return {static_cast<int>(offset % w), static_cast<int>(offset / w)};
     }
 
     /**
@@ -254,7 +256,7 @@ public:
         assert(y >= 0);
         assert(y < height_);
 
-        return data() + y * width_;
+        return data() + static_cast<size_t>(y) * static_cast<size_t>(width_);
     }
 
 private:
