@@ -2526,7 +2526,7 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seret dengan tombol kiri untuk memutar volume, gunakan roda untuk memperbesar, seret dengan tombol tengah untuk menggeser gambar dan dengan tombol kanan untuk mengatur kontras.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
@@ -2546,62 +2546,62 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
         <source>Planes</source>
-        <translation type="unfinished"></translation>
+        <translation>Bidang</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan bidang dari ketiga tampilan irisan.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
         <source>Maximum</source>
-        <translation type="unfinished">Maksimum</translation>
+        <translation>Maksimum</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>Kedalaman</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
         <source>Local</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokal</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
         <source>Surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Permukaan</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nilai terbesar di sepanjang setiap garis voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nilai terbesar, dengan voxel di belakang digelapkan: yang dekat tidak tertutup oleh benda yang lebih terang di belakangnya.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Puncak struktur pertama di atas ambang: struktur terang di belakangnya tidak menutupinya.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished"></translation>
+        <translation>Permukaan pertama di atas ambang, disinari seperti benda padat: kulit atau tulang pada hasil pindai.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kecerahan, sebagai bagian dari jendela kontras, yang harus dicapai suatu struktur untuk menutupi apa yang ada di belakangnya.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seberapa gelap voxel di belakang.</translation>
     </message>
 </context>
 <context>
@@ -2610,7 +2610,8 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
         <location filename="../src/app/ui/components/volume_slice_view.cpp" line="75"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klik kiri atau seret untuk memindahkan titik yang ditampilkan di ketiga tampilan.
+Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan untuk mengatur kontras.</translation>
     </message>
 </context>
 <context>
@@ -2668,12 +2669,12 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="221"/>
         <source>&amp;Link the zoom of the slices</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kaitkan zoom irisan</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="224"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
-        <translation type="unfinished"></translation>
+        <translation>Memperbesar satu tampilan irisan memperbesar dua lainnya dengan cara yang sama.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="236"/>
@@ -2791,7 +2792,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="463"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Voxel (%1, %2, %3)   Nilai: %4</translation>
     </message>
 </context>
 </TS>

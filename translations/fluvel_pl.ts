@@ -2526,7 +2526,7 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Przeciągnij lewym przyciskiem, aby obrócić wolumen, użyj kółka, aby powiększać, przeciągnij środkowym przyciskiem, aby przesunąć obraz, a prawym, aby dostosować kontrast.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
@@ -2546,62 +2546,62 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
         <source>Planes</source>
-        <translation type="unfinished"></translation>
+        <translation>Płaszczyzny</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokazuje płaszczyzny trzech widoków przekrojów.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
         <source>Maximum</source>
-        <translation type="unfinished">Maksimum</translation>
+        <translation>Maksimum</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>Głębokość</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
         <source>Local</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokalny</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
         <source>Surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Powierzchnia</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Największa wartość wzdłuż każdej linii wokseli.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished"></translation>
+        <translation>Największa wartość, z przyciemnionymi wokselami z tyłu: to, co jest blisko, nie jest zasłaniane przez jaśniejsze elementy z tyłu.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Szczyt pierwszej struktury powyżej progu: jasna struktura z tyłu go nie zasłania.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pierwsza powierzchnia powyżej progu, oświetlona jak bryła: skóra lub kość ze skanu.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jasność, jako część okna kontrastu, jaką struktura musi osiągnąć, aby zasłonić to, co za nią.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jak bardzo woksele z tyłu są przyciemniane.</translation>
     </message>
 </context>
 <context>
@@ -2610,7 +2610,8 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
         <location filename="../src/app/ui/components/volume_slice_view.cpp" line="75"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliknij lewym przyciskiem lub przeciągnij, aby przesunąć punkt widoczny w trzech widokach.
+Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwanie, prawym – dostosowanie kontrastu.</translation>
     </message>
 </context>
 <context>
@@ -2668,12 +2669,12 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="221"/>
         <source>&amp;Link the zoom of the slices</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Połącz powiększenie przekrojów</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="224"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
-        <translation type="unfinished"></translation>
+        <translation>Powiększenie jednego widoku przekroju powiększa pozostałe dwa w ten sam sposób.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="236"/>
@@ -2791,7 +2792,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="463"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Woksel (%1, %2, %3)   Wartość: %4</translation>
     </message>
 </context>
 </TS>

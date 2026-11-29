@@ -2526,7 +2526,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>左ドラッグでボリュームを回転、ホイールで拡大縮小、中ボタンのドラッグで画像を移動、右ドラッグでコントラストを調整します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
@@ -2546,62 +2546,62 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
         <source>Planes</source>
-        <translation type="unfinished"></translation>
+        <translation>断面</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished"></translation>
+        <translation>3つのスライスビューの断面を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
         <source>Maximum</source>
-        <translation type="unfinished">最大値</translation>
+        <translation>最大値</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>深度</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
         <source>Local</source>
-        <translation type="unfinished"></translation>
+        <translation>ローカル</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
         <source>Surface</source>
-        <translation type="unfinished"></translation>
+        <translation>サーフェス</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>各ボクセル列に沿った最大の値。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished"></translation>
+        <translation>最大の値。奥のボクセルは暗くなるため、手前にあるものが奥の明るいものに隠れません。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished"></translation>
+        <translation>しきい値を超える最初の構造の頂点。奥にある明るい構造に隠されません。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished"></translation>
+        <translation>しきい値を超える最初の表面を、立体のように照らして表示します。スキャンの皮膚や骨に向いています。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished"></translation>
+        <translation>構造が奥にあるものを隠すために達する必要がある明るさ（コントラストウィンドウに対する割合）。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished"></translation>
+        <translation>奥のボクセルをどれだけ暗くするか。</translation>
     </message>
 </context>
 <context>
@@ -2610,7 +2610,8 @@ The source stream may have stalled or become unavailable.</source>
         <location filename="../src/app/ui/components/volume_slice_view.cpp" line="75"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation type="unfinished"></translation>
+        <translation>左クリックまたはドラッグで、3つのビューに表示される点を移動します。
+ホイールで拡大縮小、中ボタンのドラッグで移動、右ドラッグでコントラストを調整します。</translation>
     </message>
 </context>
 <context>
@@ -2668,12 +2669,12 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="221"/>
         <source>&amp;Link the zoom of the slices</source>
-        <translation type="unfinished"></translation>
+        <translation>スライスのズームを連動(&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="224"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
-        <translation type="unfinished"></translation>
+        <translation>1つのスライスビューを拡大縮小すると、他の2つも同じように拡大縮小されます。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="236"/>
@@ -2791,7 +2792,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="463"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>ボクセル (%1, %2, %3)   値: %4</translation>
     </message>
 </context>
 </TS>
