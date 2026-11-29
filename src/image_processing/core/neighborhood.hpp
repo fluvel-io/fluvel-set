@@ -4,6 +4,7 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 
 namespace fluvel_ip
 {
@@ -71,5 +72,153 @@ constexpr bool fullyInside8(int x, int y, int w, int h) noexcept
 {
     return x > 0 && x + 1 < w && y > 0 && y + 1 < h;
 }
+
+/**
+ * @brief Relative offset of a neighbor in a grid of N dimensions.
+ *
+ * Component i is the displacement along axis i (axis 0 is x, axis 1 is y,
+ * axis 2 is z).
+ */
+template <int N>
+using Offset = std::array<int, static_cast<std::size_t>(N)>;
+
+namespace detail
+{
+
+/// 3 to the power n.
+constexpr int power3(int n) noexcept
+{
+    int result = 1;
+
+    for (int i = 0; i < n; ++i)
+    {
+        result *= 3;
+    }
+
+    return result;
+}
+
+} // namespace detail
+
+/**
+ * @brief Face-adjacent neighbors in N dimensions (2N offsets).
+ *
+ * Generalizes kNeighbors4: for each axis, the negative then the positive
+ * displacement. In 2D this gives left, right, up, down, in the same order
+ * as kNeighbors4. In 3D it gives the 6 face neighbors.
+ */
+template <int N>
+[[nodiscard]]
+constexpr std::array<Offset<N>, static_cast<std::size_t>(2 * N)> faceOffsets() noexcept
+{
+    std::array<Offset<N>, static_cast<std::size_t>(2 * N)> result{};
+
+    for (int axis = 0; axis < N; ++axis)
+    {
+        result[static_cast<std::size_t>(2 * axis)][static_cast<std::size_t>(axis)] = -1;
+        result[static_cast<std::size_t>(2 * axis + 1)][static_cast<std::size_t>(axis)] = 1;
+    }
+
+    return result;
+}
+
+/**
+ * @brief Neighbors that are not face-adjacent in N dimensions (3^N - 1 - 2N offsets).
+ *
+ * Generalizes kNeighbors4Diag: all the offsets in {-1, 0, 1}^N with at least two
+ * non-zero components, which complete the face neighbors into the full
+ * neighborhood (8 neighbors in 2D, 26 in 3D). The axis 0 varies fastest, which in
+ * 2D gives the same order as kNeighbors4Diag. In 3D these are the 12 edge
+ * neighbors and the 8 corner neighbors.
+ */
+template <int N>
+[[nodiscard]]
+constexpr std::array<Offset<N>, static_cast<std::size_t>(detail::power3(N) - 1 - 2 * N)>
+cornerOffsets() noexcept
+{
+    std::array<Offset<N>, static_cast<std::size_t>(detail::power3(N) - 1 - 2 * N)> result{};
+    std::size_t next = 0;
+
+    for (int code = 0; code < detail::power3(N); ++code)
+    {
+        Offset<N> offset{};
+        int rest = code;
+        int nonZero = 0;
+
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            offset[axis] = rest % 3 - 1;
+            rest /= 3;
+
+            if (offset[axis] != 0)
+            {
+                ++nonZero;
+            }
+        }
+
+        if (nonZero >= 2)
+        {
+            result[next++] = offset;
+        }
+    }
+
+    return result;
+}
+
+/**
+ * @brief Check if a point is strictly inside the domain on every axis.
+ *
+ * Generalizes fullyInside8: all the neighbors of the point, whatever the
+ * connectivity, lie within the bounds when this returns true.
+ *
+ * @param point Coordinates of the point.
+ * @param size Size of the domain along each axis.
+ */
+template <int N>
+[[nodiscard]]
+constexpr bool fullyInside(const Offset<N>& point, const Offset<N>& size) noexcept
+{
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    {
+        if (point[axis] <= 0 || point[axis] + 1 >= size[axis])
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// The generic tables must give exactly the 2D tables above, in the same order: the
+// order of the neighbors is the order in which the contour points are processed,
+// and the results of the algorithm depend on it.
+namespace detail
+{
+
+template <std::size_t Count>
+constexpr bool sameAs2D(const std::array<Vec2i, Count>& table,
+                        const std::array<Offset<2>, Count>& generic) noexcept
+{
+    for (std::size_t i = 0; i < Count; ++i)
+    {
+        if (table[i].dx != generic[i][0] || table[i].dy != generic[i][1])
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+} // namespace detail
+
+static_assert(detail::sameAs2D(kNeighbors4, faceOffsets<2>()));
+static_assert(detail::sameAs2D(kNeighbors4Diag, cornerOffsets<2>()));
+static_assert(fullyInside<2>({1, 1}, {3, 3}) && !fullyInside<2>({0, 1}, {3, 3}) &&
+              !fullyInside<2>({1, 2}, {3, 3}));
+
+static_assert(faceOffsets<3>().size() == 6);
+static_assert(cornerOffsets<3>().size() == 20);
+static_assert(fullyInside<3>({1, 1, 1}, {3, 3, 3}) && !fullyInside<3>({1, 1, 2}, {3, 3, 3}));
 
 } // namespace fluvel_ip
