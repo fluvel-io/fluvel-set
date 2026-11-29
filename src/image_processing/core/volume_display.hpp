@@ -430,6 +430,87 @@ struct VoxelProjection
 };
 
 /**
+ * @brief Smaller copy of a projection, where every pixel is the mean of a block of
+ *        @p factor x @p factor pixels: an antialiased image from one rendered larger.
+ *
+ * @param factor Size of the blocks, in pixels (1 or less gives a plain copy). The size of the
+ *               projection should be a multiple of it; the pixels beyond are ignored.
+ * @param nanAsZero Counts the NaN pixels as 0 in the mean instead of ignoring them. It softens
+ *                  the edge of what is rendered over the empty background (a pixel half covered
+ *                  gets half of the brightness), and it is right when 0 is black (a surface).
+ *                  The result is NaN only where the whole block is NaN.
+ * @return The reduced values and, if the projection has them, the mean of the depths that are
+ *         known (NaN where the whole block has none).
+ */
+[[nodiscard]]
+inline VoxelProjection reduceProjection(const VoxelProjection& projection, int factor,
+                                        bool nanAsZero)
+{
+    if (factor <= 1 || projection.isEmpty())
+        return projection;
+
+    VoxelProjection out;
+    out.width = projection.width / factor;
+    out.height = projection.height / factor;
+
+    if (out.width <= 0 || out.height <= 0)
+        return projection;
+
+    const std::size_t count = static_cast<std::size_t>(out.width) * out.height;
+    constexpr double kNaN = std::numeric_limits<double>::quiet_NaN();
+    const bool hasDepths = projection.depths.size() == projection.values.size();
+
+    out.values.assign(count, kNaN);
+
+    if (hasDepths)
+        out.depths.assign(count, kNaN);
+
+    for (int j = 0; j < out.height; ++j)
+    {
+        for (int i = 0; i < out.width; ++i)
+        {
+            double sum = 0.0;
+            int known = 0;
+            double depthSum = 0.0;
+            int knownDepths = 0;
+
+            for (int v = 0; v < factor; ++v)
+            {
+                const std::size_t row = static_cast<std::size_t>(j * factor + v) *
+                                        static_cast<std::size_t>(projection.width);
+
+                for (int u = 0; u < factor; ++u)
+                {
+                    const std::size_t k = row + static_cast<std::size_t>(i * factor + u);
+
+                    if (!std::isnan(projection.values[k]))
+                    {
+                        sum += projection.values[k];
+                        ++known;
+                    }
+
+                    if (hasDepths && !std::isnan(projection.depths[k]))
+                    {
+                        depthSum += projection.depths[k];
+                        ++knownDepths;
+                    }
+                }
+            }
+
+            const std::size_t index = static_cast<std::size_t>(j) * out.width + i;
+
+            if (known > 0)
+                out.values[index] = sum / (nanAsZero ? factor * factor : known);
+
+            if (knownDepths > 0)
+                out.depths[index] = depthSum / knownDepths;
+        }
+    }
+
+    return out;
+}
+
+/**
  * @brief Maximum of the voxels along @p axis (maximum intensity projection, or MIP).
  *
  * The result has the size of a slice cut along @p axis (see sliceToGray8()). NaN voxels are

@@ -54,6 +54,15 @@ constexpr int kMaxImageSide = 720;
 /// Smallest side of any image.
 constexpr int kMinImageSide = 64;
 
+/// The fast images made while the volume is turned have this fraction of the side of the full
+/// image (1 / 2: a quarter of the pixels).
+constexpr int kPreviewDivisor = 2;
+
+/// Each pixel of an image is the mean of this many by this many rays (antialiasing): the fast
+/// images, and the full image once the volume stops. 1 turns it off.
+constexpr int kPreviewSupersampling = 2;
+constexpr int kFinalSupersampling = 2;
+
 /// A volume with fewer voxels is turned at full resolution, even for the fast images.
 constexpr std::size_t kReduceFromVoxels = 8'000'000;
 
@@ -124,6 +133,24 @@ ImageGeometry imageGeometry(const AnyVolume& volume, int maxSide)
                                 std::max(kMinImageSide, maxSide));
 
     return {side, diagonal / side};
+}
+
+/// Renders an image of @p side pixels where each pixel is the mean of @p supersampling squared
+/// rays (a larger image is rendered, then reduced). Same extent as an image without it.
+fluvel_ip::VoxelProjection
+renderAntialiased(const AnyVolume& source, const fluvel_ip::ProjectionCamera& camera, int side,
+                  double pixelSize, const fluvel_ip::RenderOptions& options, int supersampling)
+{
+    if (supersampling <= 1)
+        return source.renderProjection(camera, side, side, pixelSize, options);
+
+    const auto large = source.renderProjection(camera, side * supersampling, side * supersampling,
+                                               pixelSize / supersampling, options);
+
+    // A surface is black where there is nothing: its edge is softened by the mean. The other
+    // modes keep the values of the rays that met the volume.
+    return fluvel_ip::reduceProjection(large, supersampling,
+                                       options.mode == fluvel_ip::RenderMode::Surface);
 }
 
 std::size_t voxelCount(const AnyVolume& volume)
@@ -533,14 +560,15 @@ void VolumeProjectionView::requestImage(bool finalImage)
                 const AnyVolume& source = (large && reduced) ? *reduced : *volume;
 
                 const auto fullGeometry = imageGeometry(*volume, kMaxImageSide);
-                const int side = std::max(kMinImageSide, fullGeometry.side / 3);
+                const int side = std::max(kMinImageSide, fullGeometry.side / kPreviewDivisor);
 
                 fluvel_ip::RenderOptions options = modeSettings;
                 options.stepScale = large ? 1.0 : 2.0;
                 options.cancel = cancel.get();
 
-                auto projection = source.renderProjection(
-                    camera, side, side, fullGeometry.pixelSize * fullGeometry.side / side, options);
+                auto projection = renderAntialiased(
+                    source, camera, side, fullGeometry.pixelSize * fullGeometry.side / side,
+                    options, kPreviewSupersampling);
 
                 if (cancelled())
                     return;
@@ -565,8 +593,8 @@ void VolumeProjectionView::requestImage(bool finalImage)
             fluvel_ip::RenderOptions options = modeSettings;
             options.cancel = cancel.get();
 
-            auto projection = volume->renderProjection(camera, geometry.side, geometry.side,
-                                                       geometry.pixelSize, options);
+            auto projection = renderAntialiased(*volume, camera, geometry.side, geometry.pixelSize,
+                                                options, kFinalSupersampling);
 
             if (cancelled())
                 return;
@@ -770,7 +798,7 @@ void VolumeProjectionView::updateCanvas()
     // zoom of the viewer does not jump when the final image replaces it.
     const int fullSide = imageGeometry(*volume_, kMaxImageSide).side;
     if (image.width() != fullSide)
-        image = image.scaledToWidth(fullSide, Qt::FastTransformation);
+        image = image.scaledToWidth(fullSide, Qt::SmoothTransformation);
 
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));
