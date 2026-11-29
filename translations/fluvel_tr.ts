@@ -108,101 +108,152 @@ R: %3  G: %4  B: %5</translation>
         <translation> · Atılan kareler: %%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="515"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="694"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>Hacmin boyutları kesinlikle pozitif olmalıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="462"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="521"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="655"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="639"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="700"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="826"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="905"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>Hacim çok büyük (%1 x %2 x %3 vokseller).</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="265"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="268"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 beklenenden kısa.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="353"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="356"/>
         <source>The compressed data of %1 is damaged.</source>
         <translation>%1 dosyasının sıkıştırılmış verileri bozuk.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="476"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="529"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="575"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="591"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="653"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="708"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="754"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="770"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="786"/>
         <source>Cannot open %1: %2</source>
         <translation>%1 açılamıyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="284"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="322"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="491"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="563"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="581"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="597"/>
-        <location filename="../src/app/core/volume_loader.cpp" line="646"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="287"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="325"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="668"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="742"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="760"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="776"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="816"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="821"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="896"/>
         <source>Cannot read %1: %2</source>
         <translation>%1 okunamıyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="505"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="684"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="801"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>%1 dosyasının verileri sıkıştırılmış ve bu sürüm onları okuyamıyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="536"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="715"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>Dosya %1 bayt, ancak %3 x %4 x %5 adet %6 bitlik voksel için %2 bayt bekleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="552"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="731"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>Dosya boyutu %1 bitlik voksellerle eşleşiyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="612"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="862"/>
         <source>Unsupported volume format: %1</source>
         <translation>Desteklenmeyen hacim biçimi: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="618"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="868"/>
         <source>No image to load.</source>
         <translation>Yüklenecek görüntü yok.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_loader.cpp" line="665"/>
+        <location filename="../src/app/core/volume_loader.cpp" line="915"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 boyutu %2 x %3, ancak ilk görüntü %4 x %5. Tüm görüntülerin boyutu aynı olmalıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_formats.cpp" line="30"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="34"/>
         <source>The header has no &quot;%1&quot; field.</source>
         <translation>Başlıkta “%1” alanı yok.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_formats.cpp" line="35"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="39"/>
         <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
         <translation>“%1” alanının “%2” değeri desteklenmiyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_formats.cpp" line="301"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="393"/>
         <source>This is not a NRRD file.</source>
         <translation>Bu bir NRRD dosyası değil.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_formats.cpp" line="394"/>
-        <location filename="../src/app/core/volume_formats.cpp" line="600"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="486"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="695"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
         <translation>Hacim 3 boyutlu olmalıdır, bunun %1 boyutu var.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/volume_formats.cpp" line="474"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="569"/>
         <source>The end of the header was not found.</source>
         <translation>Başlığın sonu bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="815"/>
+        <source>The file is too short to be a NIfTI file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="823"/>
+        <source>The NIfTI-2 format is not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="826"/>
+        <location filename="../src/app/core/volume_formats.cpp" line="837"/>
+        <source>This is not a NIfTI-1 file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="834"/>
+        <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="848"/>
+        <source>The number of dimensions (%1) is not valid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="858"/>
+        <source>The size along the dimension %1 is not valid (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="863"/>
+        <source>The files of more than 3 dimensions are not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="907"/>
+        <source>The voxel type (code %1) is not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/volume_formats.cpp" line="928"/>
+        <source>The position of the voxels (%1) is not valid.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2524,82 +2575,82 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="155"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="182"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Sol tuşla sürükleyerek hacmi döndürün, tekerlekle yakınlaştırın, orta tuşla sürükleyerek görüntüyü kaydırın, sağ tuşla sürükleyerek kontrastı ayarlayın.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="185"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="212"/>
         <source>Axial</source>
         <translation>Aksiyal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="186"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="213"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="187"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="214"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="208"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
         <source>Planes</source>
         <translation>Düzlemler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="209"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="236"/>
         <source>Show the planes of the three slice views.</source>
         <translation>Üç kesit görünümünün düzlemlerini gösterir.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="221"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="248"/>
         <source>Maximum</source>
         <translation>Maksimum</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="222"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="249"/>
         <source>Depth</source>
         <translation>Derinlik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="223"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="250"/>
         <source>Local</source>
         <translation>Yerel</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="224"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="251"/>
         <source>Surface</source>
         <translation>Yüzey</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="225"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="252"/>
         <source>The largest value along each line of voxels.</source>
         <translation>Her voksel hattı boyunca en büyük değer.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="227"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="254"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>En büyük değer; arkadaki vokseller karartılır: yakındaki şeyler, arkadaki daha parlak şeyler tarafından gizlenmez.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="231"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="258"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>Bir eşiğin üzerindeki ilk yapının tepesi: arkadaki parlak bir yapı onu gizlemez.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="235"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="262"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>Bir eşiğin üzerindeki ilk yüzey, katı bir cisim gibi aydınlatılır: bir taramadaki deri veya kemik.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="412"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="439"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Bir yapının arkasındakini gizlemek için ulaşması gereken parlaklık, kontrast penceresinin bir oranı olarak.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="414"/>
+        <location filename="../src/app/ui/components/volume_projection_view.cpp" line="441"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Arkadaki voksellerin ne kadar karartılacağı.</translation>
     </message>
@@ -2698,13 +2749,23 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
-        <source>Open &amp;NRRD or MetaImage...</source>
-        <translation>&amp;NRRD veya MetaImage aç...</translation>
+        <source>Open &amp;volume file...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
-        <source>Load a volume stored as a NRRD or MetaImage file, which describes its own sizes and voxel type.</source>
-        <translation>NRRD veya MetaImage dosyası olarak kaydedilmiş, boyutlarını ve voksel türünü kendisi tanımlayan bir hacmi yükler.</translation>
+        <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
+        <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
+        <source>Open volume file</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
@@ -2748,16 +2809,6 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <location filename="../src/app/ui/windows/volume_window.cpp" line="306"/>
         <source>No supported image found in this folder.</source>
         <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
-        <source>NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)</source>
-        <translation>NRRD ve MetaImage (*.nrrd *.nhdr *.mha *.mhd);;Tüm dosyalar (*)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
-        <source>Open NRRD or MetaImage</source>
-        <translation>NRRD veya MetaImage aç</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="359"/>
