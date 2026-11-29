@@ -241,10 +241,10 @@ void VolumeWindow::setupMenus()
     openFolderAct_ = new QAction(tr("Open &folder..."), this);
     openFolderAct_->setStatusTip(tr("Load all the images of a folder as a volume."));
 
-    openVolumeFileAct_ = new QAction(tr("Open &NRRD or MetaImage..."), this);
+    openVolumeFileAct_ = new QAction(tr("Open &volume file..."), this);
     openVolumeFileAct_->setStatusTip(
-        tr("Load a volume stored as a NRRD or MetaImage file, which describes its own sizes "
-           "and voxel type."));
+        tr("Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own "
+           "sizes and voxel type."));
 
     openRawAct_ = new QAction(tr("Open &raw volume..."), this);
     openRawAct_->setStatusTip(
@@ -326,10 +326,10 @@ void VolumeWindow::openVolumeFile()
     const QString start =
         settings.value("history/last_volume_directory", QDir::homePath()).toString();
 
-    const QString filter = tr("NRRD and MetaImage (*.nrrd *.nhdr *.mha *.mhd);;All files (*)");
+    const QString filter = tr("Volumes: NRRD, MetaImage, NIfTI "
+                              "(*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)");
 
-    const QString path =
-        QFileDialog::getOpenFileName(this, tr("Open NRRD or MetaImage"), start, filter);
+    const QString path = QFileDialog::getOpenFileName(this, tr("Open volume file"), start, filter);
 
     if (path.isEmpty())
         return;

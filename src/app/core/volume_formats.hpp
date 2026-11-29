@@ -12,10 +12,11 @@
 
 /**
  * @file volume_formats.hpp
- * @brief Headers of the NRRD and MetaImage volume formats.
+ * @brief Headers of the NRRD, MetaImage and NIfTI volume formats.
  *
- * Both formats are a text header followed by the voxels, in the same file or in a separate data
- * file. The functions here only read the header: they do not open any file.
+ * NRRD and MetaImage are a text header followed by the voxels, in the same file or in a separate
+ * data file. NIfTI-1 is a binary header of 348 bytes followed by the voxels, in the same file.
+ * The functions here only read the header: they do not open any file.
  *
  * The direction of the axes relative to the patient is read when the axes are aligned with the
  * patient (see VolumeOrientation). A volume with tilted or permuted axes, or without any
@@ -83,5 +84,60 @@ Header parseNrrdHeader(const QByteArray& bytes);
 
 /// Reads the header of a MetaImage file (".mha" or ".mhd") from its first bytes.
 Header parseMetaImageHeader(const QByteArray& bytes);
+
+/**
+ * @brief Type in which the voxels are stored in a NIfTI file.
+ *
+ * It can be a type that a volume cannot hold (see NiftiHeader::type for the one that is used).
+ */
+enum class NiftiStoredType
+{
+    UInt8,
+    Int8,
+    UInt16,
+    Int16,
+    UInt32,
+    Int32,
+    Float32,
+    Float64
+};
+
+/**
+ * @brief What the header of a NIfTI-1 file says about its voxels.
+ *
+ * @c type is the type of the volume that is made: the stored type when a volume can hold it,
+ * otherwise a type that holds its values (8-bit signed integers become 16-bit ones; 32-bit
+ * unsigned integers and 64-bit floats become 32-bit floats). When the file asks for a scaling
+ * of the values (see scaled()) the volume is made of 32-bit floats.
+ *
+ * @c bigEndian is the byte order of the file, @c headerLength is where the voxels start in the
+ * data (decompressed when the file is). @c compression is always None: whether the file is
+ * compressed is known from the file and not from its header.
+ */
+struct NiftiHeader : Header
+{
+    NiftiStoredType storedType{NiftiStoredType::UInt8};
+
+    /// The value of a voxel is @c slope * stored value + @c intercept (when scaled()).
+    double slope{1.0};
+    double intercept{0.0};
+
+    /// True when the stored values are not the values of the volume (slope and intercept).
+    bool scaled() const
+    {
+        return slope != 1.0 || intercept != 0.0;
+    }
+};
+
+/**
+ * @brief Reads the header of a NIfTI-1 file (".nii") from its first bytes.
+ *
+ * The bytes must be the ones of the file once decompressed, and at least the first 348 (the
+ * size of the header). The NIfTI-2 format and the pairs of files (".hdr" and ".img") are not
+ * supported, nor are the files of more than 3 dimensions. The spacing is given in
+ * millimeters. The orientation comes from the sform, else from the qform, when it does not
+ * tilt the axes.
+ */
+NiftiHeader parseNiftiHeader(const QByteArray& bytes);
 
 } // namespace fluvel::volume_formats

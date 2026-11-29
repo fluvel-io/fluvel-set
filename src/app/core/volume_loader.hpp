@@ -140,9 +140,26 @@ Result loadNrrd(const QString& path, const ProgressCallback& progress = {});
 Result loadMetaImage(const QString& path, const ProgressCallback& progress = {});
 
 /**
- * @brief Loads a NRRD or MetaImage volume, according to the extension of the file.
+ * @brief Loads a NIfTI-1 volume (".nii" or ".nii.gz").
  *
- * Extensions: .nrrd, .nhdr, .mha, .mhd. Any other one gives an error.
+ * Supports 3D volumes (or 2D: one slice) of 8, 16 and 32-bit integers (signed or not) and of
+ * 32 and 64-bit floats, in both byte orders, with the gzip compression (which needs zlib, see
+ * the CMake option; it is recognized from the content of the file). A volume is made of the same
+ * type of voxels when it can hold it: 8-bit signed integers become 16-bit ones, 32-bit unsigned
+ * integers and 64-bit floats become 32-bit floats, and so do the values that the file asks to
+ * scale (scl_slope and scl_inter). The spacing is read in millimeters, and the orientation
+ * from the sform or the qform when they keep the axes aligned with the patient. The files of
+ * more than 3 dimensions, NIfTI-2 and the pairs ".hdr" and ".img" are not supported.
+ *
+ * @param path NIfTI file.
+ * @param progress Optional progress and cancellation callback (called after each slice).
+ */
+Result loadNifti(const QString& path, const ProgressCallback& progress = {});
+
+/**
+ * @brief Loads a NRRD, MetaImage or NIfTI volume, according to the extension of the file.
+ *
+ * Extensions: .nrrd, .nhdr, .mha, .mhd, .nii, .nii.gz. Any other one gives an error.
  */
 Result loadVolumeFile(const QString& path, const ProgressCallback& progress = {});
 

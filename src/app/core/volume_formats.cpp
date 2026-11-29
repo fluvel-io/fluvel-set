@@ -7,9 +7,13 @@
 #include <QObject>
 #include <QRegularExpression>
 #include <QStringList>
+#include <QtEndian>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <cstring>
 #include <optional>
 
 namespace fluvel::volume_formats
@@ -654,6 +658,261 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     }
 
     h.headerLength = headerLength;
+    return h;
+}
+
+namespace
+{
+
+NiftiHeader niftiFailure(const QString& message)
+{
+    NiftiHeader h;
+    h.error = message;
+    return h;
+}
+
+/// Reads the fields of a NIfTI header, in the byte order of the file.
+class NiftiReader
+{
+public:
+    NiftiReader(const QByteArray& bytes, bool bigEndian)
+        : data_(reinterpret_cast<const uchar*>(bytes.constData()))
+        , bigEndian_(bigEndian)
+    {
+    }
+
+    qint16 int16At(int offset) const
+    {
+        return bigEndian_ ? qFromBigEndian<qint16>(data_ + offset)
+                          : qFromLittleEndian<qint16>(data_ + offset);
+    }
+
+    qint32 int32At(int offset) const
+    {
+        return bigEndian_ ? qFromBigEndian<qint32>(data_ + offset)
+                          : qFromLittleEndian<qint32>(data_ + offset);
+    }
+
+    double floatAt(int offset) const
+    {
+        const auto bits = static_cast<quint32>(int32At(offset));
+        float value = 0.0F;
+        std::memcpy(&value, &bits, sizeof(value));
+        return static_cast<double>(value);
+    }
+
+    int byteAt(int offset) const
+    {
+        return data_[offset];
+    }
+
+private:
+    const uchar* data_;
+    bool bigEndian_;
+};
+
+constexpr int kNiftiHeaderBytes = 348;
+
+/**
+ * @brief Orientation from the matrix that maps the indices of the voxels to the space of the
+ *        patient (x to the right, y to the front, z to the head).
+ *
+ * @p m is indexed by [axis of the space][axis of the voxels]. Each axis of the voxels must run
+ * along its own axis of the space, as for a NRRD: otherwise nothing is returned.
+ */
+std::optional<VolumeOrientation> niftiOrientation(const double (&m)[3][3])
+{
+    for (int c = 0; c < 3; ++c)
+    {
+        const double length = std::abs(m[0][c]) + std::abs(m[1][c]) + std::abs(m[2][c]);
+
+        if (!(length > 0.0) || std::abs(m[c][c]) < 0.99 * length)
+            return std::nullopt;
+    }
+
+    VolumeOrientation o;
+    o.xToRight = m[0][0] > 0.0;
+    o.yToAnterior = m[1][1] > 0.0;
+    o.zToSuperior = m[2][2] > 0.0;
+    return o;
+}
+
+} // namespace
+
+NiftiHeader parseNiftiHeader(const QByteArray& bytes)
+{
+    if (bytes.size() < kNiftiHeaderBytes)
+        return niftiFailure(QObject::tr("The file is too short to be a NIfTI file."));
+
+    // The size of the header tells the byte order: 348 in one of them.
+    const auto* raw = reinterpret_cast<const uchar*>(bytes.constData());
+    const qint32 asLittle = qFromLittleEndian<qint32>(raw);
+    const qint32 asBig = qFromBigEndian<qint32>(raw);
+
+    if (asLittle == 540 || asBig == 540)
+        return niftiFailure(QObject::tr("The NIfTI-2 format is not supported."));
+
+    if (asLittle != kNiftiHeaderBytes && asBig != kNiftiHeaderBytes)
+        return niftiFailure(QObject::tr("This is not a NIfTI-1 file."));
+
+    const bool bigEndian = asLittle != kNiftiHeaderBytes;
+    const NiftiReader r(bytes, bigEndian);
+
+    if (std::memcmp(bytes.constData() + 344, "n+1\0", 4) != 0)
+    {
+        if (std::memcmp(bytes.constData() + 344, "ni1\0", 4) == 0)
+            return niftiFailure(QObject::tr("The NIfTI files made of a pair (.hdr and .img) are "
+                                            "not supported."));
+
+        return niftiFailure(QObject::tr("This is not a NIfTI-1 file."));
+    }
+
+    NiftiHeader h;
+    h.bigEndian = bigEndian;
+
+    // dim[0] is the number of dimensions, then the size of each one.
+    const int dimensions = r.int16At(40);
+
+    if (dimensions < 2 || dimensions > 7)
+        return niftiFailure(
+            QObject::tr("The number of dimensions (%1) is not valid.").arg(dimensions));
+
+    std::array<int, 3> size{1, 1, 1};
+
+    for (int i = 1; i <= dimensions; ++i)
+    {
+        const int n = r.int16At(40 + 2 * i);
+
+        if (n <= 0)
+            return niftiFailure(
+                QObject::tr("The size along the dimension %1 is not valid (%2).").arg(i).arg(n));
+
+        if (i <= 3)
+            size[static_cast<std::size_t>(i - 1)] = n;
+        else if (n > 1)
+            return niftiFailure(QObject::tr("The files of more than 3 dimensions are not "
+                                            "supported."));
+    }
+
+    h.width = size[0];
+    h.height = size[1];
+    h.depth = size[2];
+
+    switch (r.int16At(70))
+    {
+        case 2:
+            h.storedType = NiftiStoredType::UInt8;
+            h.type = VoxelType::UInt8;
+            break;
+        case 256:
+            h.storedType = NiftiStoredType::Int8;
+            h.type = VoxelType::Int16;
+            break;
+        case 512:
+            h.storedType = NiftiStoredType::UInt16;
+            h.type = VoxelType::UInt16;
+            break;
+        case 4:
+            h.storedType = NiftiStoredType::Int16;
+            h.type = VoxelType::Int16;
+            break;
+        case 768:
+            h.storedType = NiftiStoredType::UInt32;
+            h.type = VoxelType::Float32;
+            break;
+        case 8:
+            h.storedType = NiftiStoredType::Int32;
+            h.type = VoxelType::Int32;
+            break;
+        case 16:
+            h.storedType = NiftiStoredType::Float32;
+            h.type = VoxelType::Float32;
+            break;
+        case 64:
+            h.storedType = NiftiStoredType::Float64;
+            h.type = VoxelType::Float32;
+            break;
+        default:
+            return niftiFailure(
+                QObject::tr("The voxel type (code %1) is not supported.").arg(r.int16At(70)));
+    }
+
+    // A slope of 0 means that there is no scaling.
+    const double slope = r.floatAt(112);
+    const double intercept = r.floatAt(116);
+
+    if (slope != 0.0 && std::isfinite(slope) && std::isfinite(intercept))
+    {
+        h.slope = slope;
+        h.intercept = intercept;
+    }
+
+    if (h.scaled())
+        h.type = VoxelType::Float32;
+
+    // Where the voxels start: after the header and the extensions, in the decompressed data.
+    const double offset = r.floatAt(108);
+
+    if (!(offset >= kNiftiHeaderBytes) || offset > 1.0e9)
+        return niftiFailure(
+            QObject::tr("The position of the voxels (%1) is not valid.").arg(offset));
+
+    h.headerLength = static_cast<qint64>(offset);
+
+    // The spacing is in the unit of the file: converted to millimeters.
+    const int unit = r.byteAt(123) & 7;
+    const double toMillimeters = unit == 1 ? 1000.0 : unit == 3 ? 0.001 : 1.0;
+
+    const auto spacingAt = [&](int axis)
+    {
+        const double value = r.floatAt(76 + 4 * axis) * toMillimeters;
+        return std::isfinite(value) && value > 0.0 ? value : 1.0;
+    };
+
+    h.spacing.x = spacingAt(1);
+    h.spacing.y = spacingAt(2);
+    h.spacing.z = spacingAt(3);
+
+    // The orientation comes from the sform, else from the qform.
+    double m[3][3] = {};
+    bool known = false;
+
+    if (r.int16At(254) > 0)
+    {
+        for (int row = 0; row < 3; ++row)
+            for (int col = 0; col < 3; ++col)
+                m[row][col] = r.floatAt(280 + 16 * row + 4 * col);
+
+        known = true;
+    }
+    else if (r.int16At(252) > 0)
+    {
+        const double b = r.floatAt(256);
+        const double c = r.floatAt(260);
+        const double d = r.floatAt(264);
+        const double a = std::sqrt(std::max(0.0, 1.0 - (b * b + c * c + d * d)));
+        const double qfac = r.floatAt(76) < 0.0 ? -1.0 : 1.0;
+
+        const double rotation[3][3] = {
+            {a * a + b * b - c * c - d * d, 2.0 * (b * c - a * d), 2.0 * (b * d + a * c)},
+            {2.0 * (b * c + a * d), a * a + c * c - b * b - d * d, 2.0 * (c * d - a * b)},
+            {2.0 * (b * d - a * c), 2.0 * (c * d + a * b), a * a + d * d - b * b - c * c}};
+
+        const double scale[3] = {h.spacing.x, h.spacing.y, h.spacing.z * qfac};
+
+        for (int row = 0; row < 3; ++row)
+            for (int col = 0; col < 3; ++col)
+                m[row][col] = rotation[row][col] * scale[col];
+
+        known = true;
+    }
+
+    if (known)
+    {
+        if (const auto orientation = niftiOrientation(m))
+            h.orientation = *orientation;
+    }
+
     return h;
 }
 

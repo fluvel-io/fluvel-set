@@ -18,8 +18,10 @@
 #include <bit>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 #ifdef FLUVEL_HAS_ZLIB
 #include <zlib.h>
@@ -444,6 +446,120 @@ Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int heigh
     return {};
 }
 
+/// Reads the voxels of a NIfTI file, stored as @p Src, into a volume of @p Dst.
+template <typename Src, fluvel_ip::Voxel Dst>
+Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& header,
+                       const ProgressCallback& progress)
+{
+    fluvel_ip::VolumeOwner<Dst> volume(header.width, header.height, header.depth, Dst{},
+                                       header.spacing);
+
+    const std::size_t sliceVoxels =
+        static_cast<std::size_t>(header.width) * static_cast<std::size_t>(header.height);
+
+    const bool machineIsBigEndian = std::endian::native == std::endian::big;
+    const bool mustSwap = header.bigEndian != machineIsBigEndian && sizeof(Src) > 1;
+
+    std::vector<Src> stored(sliceVoxels);
+
+    for (int z = 0; z < header.depth; ++z)
+    {
+        if (!source.read(reinterpret_cast<char*>(stored.data()),
+                         static_cast<qint64>(sliceVoxels * sizeof(Src))))
+            return failure(source.error());
+
+        if (mustSwap)
+        {
+            auto* bytes = reinterpret_cast<unsigned char*>(stored.data());
+
+            for (std::size_t i = 0; i < sliceVoxels; ++i)
+                std::reverse(bytes + i * sizeof(Src), bytes + (i + 1) * sizeof(Src));
+        }
+
+        Dst* dst = volume.sliceData(z);
+
+        for (std::size_t i = 0; i < sliceVoxels; ++i)
+        {
+            if constexpr (std::is_floating_point_v<Dst>)
+            {
+                // The only case with a scaling: the volume is made of floats.
+                double value = static_cast<double>(stored[i]);
+
+                if (header.scaled())
+                    value = value * header.slope + header.intercept;
+
+                dst[i] = static_cast<Dst>(value);
+            }
+            else
+            {
+                dst[i] = static_cast<Dst>(stored[i]);
+            }
+        }
+
+        if (progress && !progress(z + 1, header.depth))
+        {
+            Result r;
+            r.cancelled = true;
+            return r;
+        }
+    }
+
+    Result r;
+    r.volume = std::make_shared<const AnyVolume>(std::move(volume), header.orientation);
+    return r;
+}
+
+/// Calls readNiftiVoxels() with the type of the volume that is made.
+template <typename Src>
+Result readNiftiAs(ByteSource& source, const volume_formats::NiftiHeader& header,
+                   const ProgressCallback& progress)
+{
+    switch (header.type)
+    {
+        case VoxelType::UInt8:
+            return readNiftiVoxels<Src, std::uint8_t>(source, header, progress);
+        case VoxelType::UInt16:
+            return readNiftiVoxels<Src, std::uint16_t>(source, header, progress);
+        case VoxelType::Int16:
+            return readNiftiVoxels<Src, std::int16_t>(source, header, progress);
+        case VoxelType::Int32:
+            return readNiftiVoxels<Src, std::int32_t>(source, header, progress);
+        case VoxelType::Float32:
+            return readNiftiVoxels<Src, float>(source, header, progress);
+    }
+
+    return {};
+}
+
+/// Calls readNiftiAs() with the type in which the voxels are stored.
+Result readNiftiVoxelsOfType(ByteSource& source, const volume_formats::NiftiHeader& header,
+                             const ProgressCallback& progress)
+{
+    using volume_formats::NiftiStoredType;
+
+    switch (header.storedType)
+    {
+        case NiftiStoredType::UInt8:
+            return readNiftiAs<std::uint8_t>(source, header, progress);
+        case NiftiStoredType::Int8:
+            return readNiftiAs<std::int8_t>(source, header, progress);
+        case NiftiStoredType::UInt16:
+            return readNiftiAs<std::uint16_t>(source, header, progress);
+        case NiftiStoredType::Int16:
+            return readNiftiAs<std::int16_t>(source, header, progress);
+        case NiftiStoredType::UInt32:
+            return readNiftiAs<std::uint32_t>(source, header, progress);
+        case NiftiStoredType::Int32:
+            return readNiftiAs<std::int32_t>(source, header, progress);
+        case NiftiStoredType::Float32:
+            return readNiftiAs<float>(source, header, progress);
+        case NiftiStoredType::Float64:
+            return readNiftiAs<double>(source, header, progress);
+    }
+
+    return {};
+}
+
 /// Reads the first bytes of a header file (a header is far smaller than this).
 QByteArray readHeaderBytes(QFile& file)
 {
@@ -599,6 +715,71 @@ Result loadMetaImage(const QString& path, const ProgressCallback& progress)
     return loadWithHeader(path, header, progress);
 }
 
+Result loadNifti(const QString& path, const ProgressCallback& progress)
+{
+    QFile file(path);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return failure(QObject::tr("Cannot open %1: %2").arg(path, file.errorString()));
+
+    // A file is compressed when it starts with the gzip signature, whatever its name.
+    const QByteArray signature = file.peek(2);
+    const bool compressed = signature.size() == 2 &&
+                            static_cast<unsigned char>(signature[0]) == 0x1f &&
+                            static_cast<unsigned char>(signature[1]) == 0x8b;
+
+    std::unique_ptr<ByteSource> source;
+
+    if (compressed)
+    {
+#ifdef FLUVEL_HAS_ZLIB
+        source = std::make_unique<InflateSource>(file, path);
+#else
+        return failure(QObject::tr("The data of %1 is compressed, which this version cannot read.")
+                           .arg(QFileInfo(path).fileName()));
+#endif
+    }
+    else
+    {
+        source = std::make_unique<FileSource>(file, path);
+    }
+
+    // The header of 348 bytes, then the extensions up to the first voxel.
+    constexpr qint64 kHeaderBytes = 348;
+
+    QByteArray headerBytes(kHeaderBytes, '\0');
+
+    if (!source->read(headerBytes.data(), kHeaderBytes))
+        return failure(QObject::tr("Cannot read %1: %2").arg(path, source->error()));
+
+    const auto header = volume_formats::parseNiftiHeader(headerBytes);
+
+    if (!header.ok())
+        return failure(QObject::tr("Cannot read %1: %2").arg(path, header.error));
+
+    const qint64 voxels = static_cast<qint64>(header.width) * header.height * header.depth;
+
+    if (voxels * bytesPerVoxel(header.type) > kMaxVolumeBytes)
+        return failure(QObject::tr("The volume is too large (%1 x %2 x %3 voxels).")
+                           .arg(header.width)
+                           .arg(header.height)
+                           .arg(header.depth));
+
+    QByteArray skipped(1 << 16, '\0');
+
+    for (qint64 left = header.headerLength - kHeaderBytes; left > 0;)
+    {
+        const qint64 n = std::min<qint64>(left, skipped.size());
+
+        if (!source->read(skipped.data(), n))
+            return failure(source->error());
+
+        left -= n;
+    }
+
+    return readNiftiVoxelsOfType(*source, header, progress);
+}
+
 Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
 {
     const QString suffix = QFileInfo(path).suffix().toLower();
@@ -608,6 +789,12 @@ Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
 
     if (suffix == QLatin1String("mha") || suffix == QLatin1String("mhd"))
         return loadMetaImage(path, progress);
+
+    // "nii.gz" has two suffixes.
+    const QString name = QFileInfo(path).fileName().toLower();
+
+    if (name.endsWith(QLatin1String(".nii")) || name.endsWith(QLatin1String(".nii.gz")))
+        return loadNifti(path, progress);
 
     return failure(QObject::tr("Unsupported volume format: %1").arg(QFileInfo(path).fileName()));
 }
