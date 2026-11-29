@@ -81,12 +81,12 @@ void ImageProcessingWorker::togglePause()
     post([this] { togglePauseImpl(); });
 }
 
-void ImageProcessingWorker::stepImpl()
+void ImageProcessingWorker::step()
 {
     post([this] { stepImpl(); });
 }
 
-void ImageProcessingWorker::convergeImpl()
+void ImageProcessingWorker::converge()
 {
     post([this] { convergeImpl(); });
 }
@@ -170,7 +170,7 @@ void ImageProcessingWorker::togglePauseImpl()
     }
 }
 
-void ImageProcessingWorker::step()
+void ImageProcessingWorker::stepImpl()
 {
     if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
         return;
@@ -213,7 +213,7 @@ void ImageProcessingWorker::performStep()
     }
 }
 
-void ImageProcessingWorker::converge()
+void ImageProcessingWorker::convergeImpl()
 {
     if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
         return;
