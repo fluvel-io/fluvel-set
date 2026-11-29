@@ -10,6 +10,8 @@
 #include <QString>
 #include <QtGlobal>
 
+#include <array>
+
 /**
  * @file volume_formats.hpp
  * @brief Headers of the NRRD, MetaImage and NIfTI volume formats.
@@ -18,9 +20,10 @@
  * data file. NIfTI-1 is a binary header of 348 bytes followed by the voxels, in the same file.
  * The functions here only read the header: they do not open any file.
  *
- * The direction of the axes relative to the patient is read when the axes are aligned with the
- * patient (see VolumeOrientation). A volume with tilted or permuted axes, or without any
- * orientation, is shown as it is stored. The origin is not used.
+ * The direction of the axes relative to the patient is read when it is given and each axis of the
+ * file follows an axis of the patient (see VolumeOrientation): the axes are put in the order of
+ * the patient, and a slight tilt is ignored. A volume without orientation, or with axes too
+ * oblique to tell, is shown as it is stored. The origin is not used.
  */
 namespace fluvel::volume_formats
 {
@@ -52,6 +55,16 @@ struct Header
     bool bigEndian{false};
 
     fluvel_ip::VoxelSpacing spacing;
+
+    /**
+     * @brief Which axis of the file is x, y and z of the volume (0: columns, 1: rows, 2: slices).
+     *
+     * The identity unless the axes of the file are not in the order of the patient (for
+     * example slices that are sagittal where the volume expects axial ones): the voxels are
+     * then stored in the order of the volume when the file is read. The sizes and the spacing
+     * above are those of the file, in its own order; @c orientation is that of the volume.
+     */
+    std::array<int, 3> axisOrder{0, 1, 2};
 
     VolumeOrientation orientation;
 
@@ -135,8 +148,8 @@ struct NiftiHeader : Header
  * The bytes must be the ones of the file once decompressed, and at least the first 348 (the
  * size of the header). The NIfTI-2 format and the pairs of files (".hdr" and ".img") are not
  * supported, nor are the files of more than 3 dimensions. The spacing is given in
- * millimeters. The orientation comes from the sform, else from the qform, when it does not
- * tilt the axes.
+ * millimeters. The orientation comes from the sform, else from the qform, when each axis of
+ * the voxels follows an axis of the patient (see NiftiHeader and Header::axisOrder).
  */
 NiftiHeader parseNiftiHeader(const QByteArray& bytes);
 

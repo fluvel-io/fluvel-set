@@ -190,6 +190,68 @@ std::optional<std::array<double, 3>> nrrdDirectionLengths(const QString& text)
     return lengths;
 }
 
+/**
+ * @brief How the axes of the file become the axes of the volume, and where they point.
+ *
+ * @c order tells for each axis of the volume (x, y, z) which axis of the file it is (0 for the
+ * columns, 1 for the rows, 2 for the slices).
+ */
+struct AxisAssignment
+{
+    std::array<int, 3> order{0, 1, 2};
+    VolumeOrientation orientation;
+};
+
+/**
+ * @brief Finds the axes of the volume from the direction of each axis of the file.
+ *
+ * @p m gives, for each axis of the file (second index), its direction in the space of the
+ * patient (first index: x to the right, y to the front, z to the head). Each axis of the file
+ * is given the axis of the patient it follows the most, as long as it is within 45 degrees of
+ * it (a scanner often tilts the slices a little): it can differ from the axis of the same rank
+ * (a file of sagittal slices). Nothing is returned when two axes of the file follow the same
+ * axis of the patient, or when one of them is too oblique: the volume is then shown as stored.
+ */
+std::optional<AxisAssignment> assignAxes(const double (&m)[3][3])
+{
+    std::array<int, 3> patientAxisOf{};
+    std::array<bool, 3> used{};
+    AxisAssignment out;
+
+    for (int c = 0; c < 3; ++c)
+    {
+        const double norm = std::sqrt(m[0][c] * m[0][c] + m[1][c] * m[1][c] + m[2][c] * m[2][c]);
+
+        int best = 0;
+
+        for (int r = 1; r < 3; ++r)
+        {
+            if (std::abs(m[r][c]) > std::abs(m[best][c]))
+                best = r;
+        }
+
+        // The cosine of 45 degrees is 0.707: below it the closest axis is not clear.
+        if (!(norm > 0.0) || std::abs(m[best][c]) < 0.7 * norm ||
+            used[static_cast<std::size_t>(best)])
+            return std::nullopt;
+
+        used[static_cast<std::size_t>(best)] = true;
+        patientAxisOf[static_cast<std::size_t>(c)] = best;
+        out.order[static_cast<std::size_t>(best)] = c;
+    }
+
+    const auto positive = [&](int patientAxis)
+    {
+        const int c = out.order[static_cast<std::size_t>(patientAxis)];
+        return m[patientAxis][c] > 0.0;
+    };
+
+    out.orientation.xToRight = positive(0);
+    out.orientation.yToAnterior = positive(1);
+    out.orientation.zToSuperior = positive(2);
+    return out;
+}
+
 /// Directions of the 3 axes named by a NRRD "space" ("RAS", "left-posterior-superior"...).
 struct SpaceAxes
 {
@@ -219,12 +281,12 @@ std::optional<SpaceAxes> parseNrrdSpace(const QString& text)
 }
 
 /**
- * @brief Orientation from the "space" and "space directions" fields of a NRRD header.
+ * @brief Axes of the volume from the "space" and "space directions" fields of a NRRD header.
  *
- * Each array axis must run along its own axis of the space (the directions form a diagonal
- * matrix, the sign tells the way). Otherwise nothing is known and nothing is returned.
+ * Nothing is returned when the header has no space or directions, or when they do not give a
+ * clear axis of the patient to each axis of the array (see assignAxes()).
  */
-std::optional<VolumeOrientation> nrrdOrientation(const QString& space, const QString& directions)
+std::optional<AxisAssignment> nrrdOrientation(const QString& space, const QString& directions)
 {
     const auto axes = parseNrrdSpace(space);
 
@@ -260,41 +322,67 @@ std::optional<VolumeOrientation> nrrdOrientation(const QString& space, const QSt
     if (count != 3)
         return std::nullopt;
 
-    for (int i = 0; i < 3; ++i)
-    {
-        const double length = std::abs(m[i][0]) + std::abs(m[i][1]) + std::abs(m[i][2]);
+    // The directions are in the space of the file, which can be left, posterior or inferior
+    // where the patient space is right, anterior and superior: signs are turned to the latter.
+    const double sign[3] = {axes->xIsRight ? 1.0 : -1.0, axes->yIsAnterior ? 1.0 : -1.0,
+                            axes->zIsSuperior ? 1.0 : -1.0};
 
-        // A small tolerance for the tiny off-axis terms some scanners write.
-        if (!(length > 0.0) || std::abs(m[i][i]) < 0.99 * length)
-            return std::nullopt;
-    }
+    double ras[3][3] = {};
 
-    VolumeOrientation o;
-    o.xToRight = axes->xIsRight == (m[0][0] > 0.0);
-    o.yToAnterior = axes->yIsAnterior == (m[1][1] > 0.0);
-    o.zToSuperior = axes->zIsSuperior == (m[2][2] > 0.0);
-    return o;
+    for (int file = 0; file < 3; ++file)
+        for (int space = 0; space < 3; ++space)
+            ras[space][file] = m[file][space] * sign[space];
+
+    return assignAxes(ras);
 }
 
 /**
- * @brief Orientation from the "AnatomicalOrientation" of a MetaImage header ("RAI"...).
+ * @brief Axes of the volume from the "AnatomicalOrientation" of a MetaImage header ("RAI"...).
  *
- * Each letter is the side where the axis starts: "RAI" means x goes from the right toward the
- * left, y from the front toward the back, z from the feet toward the head.
+ * There is one letter per axis of the file, in this order: each is the side where the axis
+ * starts, so "RAI" means x goes from the right toward the left, y from the front toward the back,
+ * z from the feet toward the head. The three letters can come in any order ("PIR"), but must
+ * name the left-right, front-back and head-feet axes once each.
  */
-std::optional<VolumeOrientation> metaImageOrientation(const QString& text)
+std::optional<AxisAssignment> metaImageOrientation(const QString& text)
 {
     const QString s = text.trimmed().toUpper();
 
-    if (s.size() != 3 || (s[0] != 'R' && s[0] != 'L') || (s[1] != 'A' && s[1] != 'P') ||
-        (s[2] != 'S' && s[2] != 'I'))
+    if (s.size() != 3)
         return std::nullopt;
 
-    VolumeOrientation o;
-    o.xToRight = s[0] == 'L';
-    o.yToAnterior = s[1] == 'P';
-    o.zToSuperior = s[2] == 'I';
-    return o;
+    double ras[3][3] = {};
+
+    for (int file = 0; file < 3; ++file)
+    {
+        // The axis starts at the letter: it goes toward the other side.
+        switch (s[file].unicode())
+        {
+            case 'R':
+                ras[0][file] = -1.0;
+                break;
+            case 'L':
+                ras[0][file] = 1.0;
+                break;
+            case 'A':
+                ras[1][file] = -1.0;
+                break;
+            case 'P':
+                ras[1][file] = 1.0;
+                break;
+            case 'S':
+                ras[2][file] = -1.0;
+                break;
+            case 'I':
+                ras[2][file] = 1.0;
+                break;
+            default:
+                return std::nullopt;
+        }
+    }
+
+    // Each axis of the patient is named once: assignAxes() would otherwise give it twice.
+    return assignAxes(ras);
 }
 
 } // namespace
@@ -462,8 +550,11 @@ Header parseNrrdHeader(const QByteArray& bytes)
                      validSpacing((*numbers)[2])};
     }
 
-    if (const auto orientation = nrrdOrientation(space, directions))
-        h.orientation = *orientation;
+    if (const auto axes = nrrdOrientation(space, directions))
+    {
+        h.orientation = axes->orientation;
+        h.axisOrder = axes->order;
+    }
 
     if (!dataFile.isEmpty())
     {
@@ -646,8 +737,11 @@ Header parseMetaImageHeader(const QByteArray& bytes)
                      validSpacing((*numbers)[2])};
     }
 
-    if (const auto orientation = metaImageOrientation(anatomicalOrientation))
-        h.orientation = *orientation;
+    if (const auto axes = metaImageOrientation(anatomicalOrientation))
+    {
+        h.orientation = axes->orientation;
+        h.axisOrder = axes->order;
+    }
 
     if (dataFile.compare(QLatin1String("LOCAL"), Qt::CaseInsensitive) != 0)
     {
@@ -712,30 +806,6 @@ private:
 };
 
 constexpr int kNiftiHeaderBytes = 348;
-
-/**
- * @brief Orientation from the matrix that maps the indices of the voxels to the space of the
- *        patient (x to the right, y to the front, z to the head).
- *
- * @p m is indexed by [axis of the space][axis of the voxels]. Each axis of the voxels must run
- * along its own axis of the space, as for a NRRD: otherwise nothing is returned.
- */
-std::optional<VolumeOrientation> niftiOrientation(const double (&m)[3][3])
-{
-    for (int c = 0; c < 3; ++c)
-    {
-        const double length = std::abs(m[0][c]) + std::abs(m[1][c]) + std::abs(m[2][c]);
-
-        if (!(length > 0.0) || std::abs(m[c][c]) < 0.99 * length)
-            return std::nullopt;
-    }
-
-    VolumeOrientation o;
-    o.xToRight = m[0][0] > 0.0;
-    o.yToAnterior = m[1][1] > 0.0;
-    o.zToSuperior = m[2][2] > 0.0;
-    return o;
-}
 
 } // namespace
 
@@ -909,8 +979,12 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
 
     if (known)
     {
-        if (const auto orientation = niftiOrientation(m))
-            h.orientation = *orientation;
+        // m is indexed by [axis of the space][axis of the voxels], as assignAxes() wants.
+        if (const auto axes = assignAxes(m))
+        {
+            h.orientation = axes->orientation;
+            h.axisOrder = axes->order;
+        }
     }
 
     return h;

@@ -15,6 +15,7 @@
 #include <QRegularExpression>
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cstdint>
 #include <cstring>
@@ -380,13 +381,59 @@ private:
 
 #endif // FLUVEL_HAS_ZLIB
 
+/// Size of the volume made from a file whose axes are put in @p order (see Header::axisOrder).
+std::array<int, 3> volumeSizes(int width, int height, int depth, const std::array<int, 3>& order)
+{
+    const std::array<int, 3> file{width, height, depth};
+    return {file[static_cast<std::size_t>(order[0])], file[static_cast<std::size_t>(order[1])],
+            file[static_cast<std::size_t>(order[2])]};
+}
+
+/// Spacing of the volume made from a file whose axes are put in @p order.
+fluvel_ip::VoxelSpacing volumeSpacing(const fluvel_ip::VoxelSpacing& spacing,
+                                      const std::array<int, 3>& order)
+{
+    const std::array<double, 3> file{spacing.x, spacing.y, spacing.z};
+    return {file[static_cast<std::size_t>(order[0])], file[static_cast<std::size_t>(order[1])],
+            file[static_cast<std::size_t>(order[2])]};
+}
+
+bool isIdentity(const std::array<int, 3>& order)
+{
+    return order[0] == 0 && order[1] == 1 && order[2] == 2;
+}
+
+/// Puts slice @p slice of a file (@p width x @p height voxels) in a volume whose axes are the
+/// ones of the file put in @p order.
+template <fluvel_ip::Voxel T>
+void placeSlice(fluvel_ip::VolumeOwner<T>& volume, const std::array<int, 3>& order, int width,
+                int height, int slice, const T* voxels)
+{
+    for (int j = 0; j < height; ++j)
+    {
+        for (int i = 0; i < width; ++i)
+        {
+            const std::array<int, 3> file{i, j, slice};
+            volume.at(file[static_cast<std::size_t>(order[0])],
+                      file[static_cast<std::size_t>(order[1])],
+                      file[static_cast<std::size_t>(order[2])]) =
+                voxels[static_cast<std::size_t>(j) * static_cast<std::size_t>(width) +
+                       static_cast<std::size_t>(i)];
+        }
+    }
+}
+
 /// Reads the voxels, slice by slice, from a source positioned on the first voxel.
 template <fluvel_ip::Voxel T>
 Result readVoxels(ByteSource& source, int width, int height, int depth, bool bigEndian,
                   const fluvel_ip::VoxelSpacing& spacing, const VolumeOrientation& orientation,
-                  const ProgressCallback& progress)
+                  const ProgressCallback& progress, const std::array<int, 3>& axisOrder)
 {
-    fluvel_ip::VolumeOwner<T> volume(width, height, depth, T{}, spacing);
+    const bool inPlace = isIdentity(axisOrder);
+    const auto sizes = volumeSizes(width, height, depth, axisOrder);
+
+    fluvel_ip::VolumeOwner<T> volume(sizes[0], sizes[1], sizes[2], T{},
+                                     volumeSpacing(spacing, axisOrder));
 
     const std::size_t sliceVoxels =
         static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
@@ -396,15 +443,21 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
     const bool machineIsBigEndian = std::endian::native == std::endian::big;
     const bool mustSwap = bigEndian != machineIsBigEndian;
 
+    // A slice of the file is not a slice of the volume when the axes are put in another order.
+    std::vector<T> slice(inPlace ? 0 : sliceVoxels);
+
     for (int z = 0; z < depth; ++z)
     {
-        T* dst = volume.sliceData(z);
+        T* dst = inPlace ? volume.sliceData(z) : slice.data();
 
         if (!source.read(reinterpret_cast<char*>(dst), sliceBytes))
             return failure(source.error());
 
         if (mustSwap)
             swapBytes(dst, sliceVoxels);
+
+        if (!inPlace)
+            placeSlice(volume, axisOrder, width, height, z, dst);
 
         if (progress && !progress(z + 1, depth))
         {
@@ -422,25 +475,26 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
 /// Calls readVoxels() with the C++ type of @p type.
 Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int height, int depth,
                         bool bigEndian, const fluvel_ip::VoxelSpacing& spacing,
-                        const VolumeOrientation& orientation, const ProgressCallback& progress)
+                        const VolumeOrientation& orientation, const ProgressCallback& progress,
+                        const std::array<int, 3>& axisOrder = {0, 1, 2})
 {
     switch (type)
     {
         case VoxelType::UInt8:
             return readVoxels<std::uint8_t>(source, width, height, depth, bigEndian, spacing,
-                                            orientation, progress);
+                                            orientation, progress, axisOrder);
         case VoxelType::UInt16:
             return readVoxels<std::uint16_t>(source, width, height, depth, bigEndian, spacing,
-                                             orientation, progress);
+                                             orientation, progress, axisOrder);
         case VoxelType::Int16:
             return readVoxels<std::int16_t>(source, width, height, depth, bigEndian, spacing,
-                                            orientation, progress);
+                                            orientation, progress, axisOrder);
         case VoxelType::Int32:
             return readVoxels<std::int32_t>(source, width, height, depth, bigEndian, spacing,
-                                            orientation, progress);
+                                            orientation, progress, axisOrder);
         case VoxelType::Float32:
             return readVoxels<float>(source, width, height, depth, bigEndian, spacing, orientation,
-                                     progress);
+                                     progress, axisOrder);
     }
 
     return {};
@@ -451,8 +505,11 @@ template <typename Src, fluvel_ip::Voxel Dst>
 Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& header,
                        const ProgressCallback& progress)
 {
-    fluvel_ip::VolumeOwner<Dst> volume(header.width, header.height, header.depth, Dst{},
-                                       header.spacing);
+    const bool inPlace = isIdentity(header.axisOrder);
+    const auto sizes = volumeSizes(header.width, header.height, header.depth, header.axisOrder);
+
+    fluvel_ip::VolumeOwner<Dst> volume(sizes[0], sizes[1], sizes[2], Dst{},
+                                       volumeSpacing(header.spacing, header.axisOrder));
 
     const std::size_t sliceVoxels =
         static_cast<std::size_t>(header.width) * static_cast<std::size_t>(header.height);
@@ -461,6 +518,7 @@ Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& he
     const bool mustSwap = header.bigEndian != machineIsBigEndian && sizeof(Src) > 1;
 
     std::vector<Src> stored(sliceVoxels);
+    std::vector<Dst> converted(inPlace ? 0 : sliceVoxels);
 
     for (int z = 0; z < header.depth; ++z)
     {
@@ -476,7 +534,7 @@ Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& he
                 std::reverse(bytes + i * sizeof(Src), bytes + (i + 1) * sizeof(Src));
         }
 
-        Dst* dst = volume.sliceData(z);
+        Dst* dst = inPlace ? volume.sliceData(z) : converted.data();
 
         for (std::size_t i = 0; i < sliceVoxels; ++i)
         {
@@ -495,6 +553,9 @@ Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& he
                 dst[i] = static_cast<Dst>(stored[i]);
             }
         }
+
+        if (!inPlace)
+            placeSlice(volume, header.axisOrder, header.width, header.height, z, dst);
 
         if (progress && !progress(z + 1, header.depth))
         {
@@ -610,13 +671,15 @@ Result loadWithHeader(const QString& headerPath, const volume_formats::Header& h
     {
         FileSource source(file, dataPath);
         return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                                header.bigEndian, header.spacing, header.orientation, progress);
+                                header.bigEndian, header.spacing, header.orientation, progress,
+                                header.axisOrder);
     }
 
 #ifdef FLUVEL_HAS_ZLIB
     InflateSource source(file, dataPath);
     return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                            header.bigEndian, header.spacing, header.orientation, progress);
+                            header.bigEndian, header.spacing, header.orientation, progress,
+                            header.axisOrder);
 #else
     return failure(QObject::tr("The data of %1 is compressed, which this version cannot read.")
                        .arg(QFileInfo(dataPath).fileName()));

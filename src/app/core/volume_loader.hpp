@@ -121,7 +121,9 @@ Result loadRaw(const QString& path, const RawParameters& parameters,
  *
  * Supports 3D volumes of 8 or 16-bit integers (signed or not) and 32-bit floats, raw or
  * gzip-compressed (gzip needs zlib, see the CMake option), in both byte orders. The voxel
- * spacing is read from the header. The orientation in space is ignored.
+ * spacing is read from the header, and so is the orientation in space when each axis of the
+ * array follows an axis of the patient: the axes are then put in the order of the patient (see
+ * volume_formats::Header::axisOrder).
  *
  * @param path NRRD file.
  * @param progress Optional progress and cancellation callback (called after each slice).
@@ -131,8 +133,9 @@ Result loadNrrd(const QString& path, const ProgressCallback& progress = {});
 /**
  * @brief Loads a MetaImage volume (".mha", or ".mhd" with its data file).
  *
- * Supports the same voxel types as loadNrrd(), raw or zlib-compressed. The voxel spacing is
- * read from the header. The orientation in space is ignored.
+ * Supports the same voxel types as loadNrrd(), raw or zlib-compressed. The voxel spacing and
+ * the orientation ("AnatomicalOrientation", in any order of the axes) are read from the header,
+ * as for loadNrrd().
  *
  * @param path MetaImage file.
  * @param progress Optional progress and cancellation callback (called after each slice).
@@ -148,7 +151,8 @@ Result loadMetaImage(const QString& path, const ProgressCallback& progress = {})
  * type of voxels when it can hold it: 8-bit signed integers become 16-bit ones, 32-bit unsigned
  * integers and 64-bit floats become 32-bit floats, and so do the values that the file asks to
  * scale (scl_slope and scl_inter). The spacing is read in millimeters, and the orientation
- * from the sform or the qform when they keep the axes aligned with the patient. The files of
+ * from the sform or the qform when each axis of the voxels follows an axis of the patient: the
+ * axes are put in the order of the patient, as for loadNrrd(). The files of
  * more than 3 dimensions, NIfTI-2 and the pairs ".hdr" and ".img" are not supported.
  *
  * @param path NIfTI file.
