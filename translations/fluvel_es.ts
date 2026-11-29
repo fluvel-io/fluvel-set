@@ -212,48 +212,48 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="815"/>
         <source>The file is too short to be a NIfTI file.</source>
-        <translation type="unfinished"></translation>
+        <translation>El archivo es demasiado corto para ser un archivo NIfTI.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="823"/>
         <source>The NIfTI-2 format is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>El formato NIfTI-2 no es compatible.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="826"/>
         <location filename="../src/app/core/volume_formats.cpp" line="837"/>
         <source>This is not a NIfTI-1 file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Este no es un archivo NIfTI-1.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="834"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Los archivos NIfTI formados por un par (.hdr y .img) no son compatibles.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="848"/>
         <source>The number of dimensions (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>El número de dimensiones (%1) no es válido.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="858"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>El tamaño en la dimensión %1 no es válido (%2).</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="863"/>
         <source>The files of more than 3 dimensions are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Los archivos de más de 3 dimensiones no son compatibles.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="907"/>
         <source>The voxel type (code %1) is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>El tipo de vóxel (código %1) no es compatible.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="928"/>
         <source>The position of the voxels (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>La posición de los vóxeles (%1) no es válida.</translation>
     </message>
 </context>
 <context>
@@ -2750,22 +2750,22 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;volume file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir archivo de &amp;volumen...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>Carga un volumen guardado como archivo NRRD, MetaImage o NIfTI, que describe por sí mismo sus dimensiones y su tipo de vóxel.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Volúmenes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Todos los archivos (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open volume file</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir archivo de volumen</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>

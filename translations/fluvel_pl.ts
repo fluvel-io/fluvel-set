@@ -212,48 +212,48 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="815"/>
         <source>The file is too short to be a NIfTI file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik jest zbyt krótki, aby być plikiem NIfTI.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="823"/>
         <source>The NIfTI-2 format is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Format NIfTI-2 nie jest obsługiwany.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="826"/>
         <location filename="../src/app/core/volume_formats.cpp" line="837"/>
         <source>This is not a NIfTI-1 file.</source>
-        <translation type="unfinished"></translation>
+        <translation>To nie jest plik NIfTI-1.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="834"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki NIfTI składające się z pary (.hdr i .img) nie są obsługiwane.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="848"/>
         <source>The number of dimensions (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba wymiarów (%1) jest nieprawidłowa.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="858"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozmiar w wymiarze %1 jest nieprawidłowy (%2).</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="863"/>
         <source>The files of more than 3 dimensions are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki o więcej niż 3 wymiarach nie są obsługiwane.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="907"/>
         <source>The voxel type (code %1) is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ woksela (kod %1) nie jest obsługiwany.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="928"/>
         <source>The position of the voxels (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Położenie wokseli (%1) jest nieprawidłowe.</translation>
     </message>
 </context>
 <context>
@@ -2577,7 +2577,7 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="182"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
-        <translation>Przeciągnij lewym przyciskiem, aby obrócić wolumen, użyj kółka, aby powiększać, przeciągnij środkowym przyciskiem, aby przesunąć obraz, a prawym, aby dostosować kontrast.</translation>
+        <translation>Przeciągnij lewym przyciskiem, aby obrócić wolumin, użyj kółka, aby powiększać, przeciągnij środkowym przyciskiem, aby przesunąć obraz, a prawym, aby dostosować kontrast.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/volume_projection_view.cpp" line="212"/>
@@ -2750,22 +2750,22 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;volume file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwórz plik &amp;woluminu...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wczytuje wolumin zapisany jako plik NRRD, MetaImage lub NIfTI, który sam opisuje swoje rozmiary i typ woksela.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Woluminy: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Wszystkie pliki (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open volume file</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwórz plik woluminu</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>

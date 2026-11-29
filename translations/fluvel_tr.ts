@@ -212,48 +212,48 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="815"/>
         <source>The file is too short to be a NIfTI file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosya bir NIfTI dosyası olamayacak kadar kısa.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="823"/>
         <source>The NIfTI-2 format is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>NIfTI-2 biçimi desteklenmiyor.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="826"/>
         <location filename="../src/app/core/volume_formats.cpp" line="837"/>
         <source>This is not a NIfTI-1 file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bu bir NIfTI-1 dosyası değil.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="834"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bir çiftten (.hdr ve .img) oluşan NIfTI dosyaları desteklenmiyor.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="848"/>
         <source>The number of dimensions (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Boyut sayısı (%1) geçerli değil.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="858"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>%1. boyuttaki büyüklük geçerli değil (%2).</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="863"/>
         <source>The files of more than 3 dimensions are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>3&apos;ten fazla boyutlu dosyalar desteklenmiyor.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="907"/>
         <source>The voxel type (code %1) is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Voksel türü (kod %1) desteklenmiyor.</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="928"/>
         <source>The position of the voxels (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vokselların konumu (%1) geçerli değil.</translation>
     </message>
 </context>
 <context>
@@ -2750,22 +2750,22 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;volume file...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hacim dosyasını aç...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD, MetaImage veya NIfTI dosyası olarak kaydedilmiş, boyutlarını ve voksel türünü kendisi tanımlayan bir hacmi yükler.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hacimler: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Tüm dosyalar (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open volume file</source>
-        <translation type="unfinished"></translation>
+        <translation>Hacim dosyasını aç</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>

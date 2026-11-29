@@ -212,48 +212,48 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="815"/>
         <source>The file is too short to be a NIfTI file.</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルが短すぎて NIfTI ファイルではありません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="823"/>
         <source>The NIfTI-2 format is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>NIfTI-2 形式はサポートされていません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="826"/>
         <location filename="../src/app/core/volume_formats.cpp" line="837"/>
         <source>This is not a NIfTI-1 file.</source>
-        <translation type="unfinished"></translation>
+        <translation>NIfTI-1 ファイルではありません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="834"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>2 つのファイル (.hdr と .img) で構成される NIfTI ファイルはサポートされていません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="848"/>
         <source>The number of dimensions (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>次元数 (%1) が正しくありません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="858"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>次元 %1 のサイズが正しくありません (%2)。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="863"/>
         <source>The files of more than 3 dimensions are not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>4 次元以上のファイルはサポートされていません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="907"/>
         <source>The voxel type (code %1) is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボクセル型 (コード %1) はサポートされていません。</translation>
     </message>
     <message>
         <location filename="../src/app/core/volume_formats.cpp" line="928"/>
         <source>The position of the voxels (%1) is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボクセルの位置 (%1) が正しくありません。</translation>
     </message>
 </context>
 <context>
@@ -2750,22 +2750,22 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="244"/>
         <source>Open &amp;volume file...</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームファイルを開く(&amp;V)...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="246"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
-        <translation type="unfinished"></translation>
+        <translation>NRRD、MetaImage、または NIfTI ファイルとして保存されたボリュームを読み込みます。サイズとボクセル型はファイル自体に記述されています。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="329"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリューム: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="332"/>
         <source>Open volume file</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームファイルを開く</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/volume_window.cpp" line="249"/>
