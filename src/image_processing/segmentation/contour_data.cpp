@@ -72,7 +72,7 @@ BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity 
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(ContourPoints outerBoundary, ContourPoints innerBoundary, int phiWidth,
+BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary, int phiWidth,
                          int phiHeight, Connectivity connectivity)
     : phi_(phiWidth, phiHeight)
     , outerBoundary_(std::move(outerBoundary))
@@ -127,8 +127,20 @@ BasicContourData<N>::BasicContourData(BasicContourData&& contour) noexcept
 template <int N>
 void BasicContourData<N>::allocateLists()
 {
-    const size_t perimeter =
-        2 * (static_cast<size_t>(phi_.width()) + static_cast<size_t>(phi_.height()));
+    // Size of the boundary of the grid: its perimeter in 2D, its surface in 3D.
+    size_t perimeter = 0;
+    for (size_t axis = 0; axis < static_cast<size_t>(N); ++axis)
+    {
+        size_t faceSize = 1;
+        for (size_t other = 0; other < static_cast<size_t>(N); ++other)
+        {
+            if (other != axis)
+                faceSize *= static_cast<size_t>(phi_.extents()[other]);
+        }
+
+        perimeter += 2 * faceSize;
+    }
+
     const size_t elemAllocSize = 3 * perimeter;
 
     outerBoundary_.reserve(elemAllocSize);
@@ -153,7 +165,7 @@ void BasicContourData<N>::defineListsAndPhiFromBinaryPhi()
     {
         PhiValue& currentPhi = phi_[offset];
         PhiValue regionVal;
-        ContourPoints* boundary = nullptr;
+        BasicContourPoints<N>* boundary = nullptr;
         bool isBoundary = false;
 
         // get the generic currentMapping to eliminate redundant points
@@ -172,8 +184,7 @@ void BasicContourData<N>::defineListsAndPhiFromBinaryPhi()
 
         if (isBoundary)
         {
-            const Point2D_i currentPoint = phi_.coord(offset);
-            const ContourPoint point{currentPoint.x, currentPoint.y};
+            const BasicContourPoint<N> point(phi_.coordinates(offset));
 
             if (isRedundant(point))
                 currentPhi = regionVal;
@@ -190,14 +201,14 @@ void BasicContourData<N>::definePhiFromLists()
 
     for (const auto& point : outerBoundary_)
     {
-        phi_.at(point.x(), point.y()) = PhiValue::ExteriorBoundary;
+        phi_.at(point.position()) = PhiValue::ExteriorBoundary;
     }
 
     for (const auto& point : innerBoundary_)
     {
         floodFill({point.x(), point.y()}, PhiValue::OutsideRegion, PhiValue::InsideRegion);
 
-        phi_.at(point.x(), point.y()) = PhiValue::InteriorBoundary;
+        phi_.at(point.position()) = PhiValue::InteriorBoundary;
     }
 
     eliminateRedundantPointsIfNeeded();
@@ -270,7 +281,7 @@ void BasicContourData<N>::eliminateRedundantPointsIfNeeded()
 }
 
 template <int N>
-void BasicContourData<N>::eliminateRedundantPoints(ContourPoints& boundary, PhiValue regionValue)
+void BasicContourData<N>::eliminateRedundantPoints(BasicContourPoints<N>& boundary, PhiValue regionValue)
 {
     for (std::size_t i = 0; i < boundary.size();)
     {
@@ -278,7 +289,7 @@ void BasicContourData<N>::eliminateRedundantPoints(ContourPoints& boundary, PhiV
 
         if (isRedundant(point))
         {
-            phi_.at(point.x(), point.y()) = regionValue;
+            phi_.at(point.position()) = regionValue;
             point = boundary.back();
             boundary.pop_back();
         }
@@ -290,73 +301,44 @@ void BasicContourData<N>::eliminateRedundantPoints(ContourPoints& boundary, PhiV
 }
 
 template <int N>
-bool BasicContourData<N>::isRedundant(const ContourPoint& point) const
+bool BasicContourData<N>::isRedundant(const BasicContourPoint<N>& point) const
 {
-    const int x = point.x();
-    const int y = point.y();
+    const Offset<N>& position = point.position();
 
-    const int w = phi_.width();
-    const int h = phi_.height();
+    const auto phiCenter = phi_.at(position);
 
-    const auto phiCenter = phi_.at(x, y);
-    const auto connectivity = connectivity_;
+    // Face neighbors first, then the others: the first neighborCount() entries
+    // are the neighbors of the connectivity.
+    static constexpr auto kOffsets = neighborOffsets<N, N>();
+    const std::size_t count = neighborCount<N>(connectivity_);
 
-    // dn, neighbor position difference
-
-    if (fullyInside8(x, y, w, h))
+    if (fullyInside<N>(position, phi_.extents()))
     {
         // FAST PATH: no valid() check, no stray branch
 
-        for (const auto& dn : kNeighbors4)
+        for (std::size_t i = 0; i < count; ++i)
         {
-            if (phi_value::differentSide(phi_.at(x + dn.dx, y + dn.dy), phiCenter))
+            if (phi_value::differentSide(phi_.at(shifted<N>(position, kOffsets[i])), phiCenter))
                 return false;
         }
-
-        if (connectivity == Connectivity::Eight)
-        {
-            for (const auto& dn : kNeighbors4Diag)
-            {
-                if (phi_value::differentSide(phi_.at(x + dn.dx, y + dn.dy), phiCenter))
-                    return false;
-            }
-        }
-
-        return true;
     }
     else
     {
         // SLOW PATH: borders
 
-        for (const auto& dn : kNeighbors4)
+        for (std::size_t i = 0; i < count; ++i)
         {
-            const int nx = x + dn.dx;
-            const int ny = y + dn.dy;
+            const Offset<N> neighbor = shifted<N>(position, kOffsets[i]);
 
-            if (!phi_.valid(nx, ny))
+            if (!phi_.valid(neighbor))
                 continue;
 
-            if (phi_value::differentSide(phi_.at(nx, ny), phiCenter))
+            if (phi_value::differentSide(phi_.at(neighbor), phiCenter))
                 return false;
         }
-
-        if (connectivity == Connectivity::Eight)
-        {
-            for (const auto& dn : kNeighbors4Diag)
-            {
-                const int nx = x + dn.dx;
-                const int ny = y + dn.dy;
-
-                if (!phi_.valid(nx, ny))
-                    continue;
-
-                if (phi_value::differentSide(phi_.at(nx, ny), phiCenter))
-                    return false;
-            }
-        }
-
-        return true;
     }
+
+    return true;
 }
 
 template <int N>
@@ -367,7 +349,7 @@ bool BasicContourData<N>::isValid() const
 
     for (const auto& p : outerBoundary_)
     {
-        if (phi_.at(p.x(), p.y()) != PhiValue::ExteriorBoundary)
+        if (phi_.at(p.position()) != PhiValue::ExteriorBoundary)
             return false;
 
         if (isRedundant(p))
@@ -376,14 +358,14 @@ bool BasicContourData<N>::isValid() const
 
     for (const auto& p : innerBoundary_)
     {
-        if (phi_.at(p.x(), p.y()) != PhiValue::InteriorBoundary)
+        if (phi_.at(p.position()) != PhiValue::InteriorBoundary)
             return false;
 
         if (isRedundant(p))
             return false;
     }
 
-    ContourPoints result;
+    BasicContourPoints<N> result;
     result.reserve(outerBoundary_.size() + innerBoundary_.size());
     result.insert(result.end(), outerBoundary_.begin(), outerBoundary_.end());
     result.insert(result.end(), innerBoundary_.begin(), innerBoundary_.end());
@@ -395,7 +377,7 @@ bool BasicContourData<N>::isValid() const
 }
 
 template <int N>
-Contour BasicContourData<N>::toContour(const ContourPoints& boundary)
+Contour BasicContourData<N>::toContour(const BasicContourPoints<N>& boundary)
 {
     Contour geometricBoundary;
     geometricBoundary.reserve(boundary.size());

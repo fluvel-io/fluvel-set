@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: CeCILL-2.1
+// SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "active_contour.hpp"
@@ -273,13 +273,6 @@ bool BasicActiveContour<N>::directionalSubstep(SwitchDirection direction)
 
 namespace
 {
-
-/// Number of neighbors visited for a connectivity (the 2D connectivities for now).
-constexpr std::size_t neighborCount(Connectivity connectivity) noexcept
-{
-    return connectivity == Connectivity::Eight ? 8 : 4;
-}
-
 } // namespace
 
 template <int N>
@@ -292,7 +285,7 @@ void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
     // Face neighbors first, then the others: the first neighborCount() entries
     // are the neighbors of the connectivity.
     static constexpr auto kOffsets = neighborOffsets<N, N>();
-    const std::size_t count = neighborCount(cd_.connectivity());
+    const std::size_t count = neighborCount<N>(cd_.connectivity());
 
     if (fullyInside<N>(position, cd_.phi().extents()))
     {

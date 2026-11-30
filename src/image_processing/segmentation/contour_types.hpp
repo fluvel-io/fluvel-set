@@ -338,6 +338,23 @@ enum class Connectivity
 };
 
 /**
+ * @brief Number of neighbors of a point for a connectivity.
+ *
+ * They are the first entries of neighborOffsets<N, N>(), where the face
+ * neighbors come first. Only the 2D connectivities exist for now.
+ *
+ * @tparam N Number of dimensions of the grid.
+ */
+template <int N>
+[[nodiscard]]
+constexpr std::size_t neighborCount(Connectivity connectivity) noexcept
+{
+    static_assert(N == 2, "Only the 2D connectivities (Four, Eight) exist so far.");
+
+    return connectivity == Connectivity::Eight ? 8 : 4;
+}
+
+/**
  * @brief Convert connectivity to string.
  */
 inline constexpr const char* to_string(Connectivity connectivity)

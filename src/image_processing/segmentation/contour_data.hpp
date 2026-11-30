@@ -71,7 +71,7 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(ContourPoints outerBoundary, ContourPoints innerBoundary, int phiWidth,
+    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary, int phiWidth,
                 int phiHeight, Connectivity connectivity = Connectivity::Four);
 
     /**
@@ -124,7 +124,7 @@ public:
     /**
      * @brief Access the discrete level-set function.
      */
-    DiscreteLevelSet& phi()
+    BasicDiscreteLevelSet<N>& phi()
     {
         return phi_;
     }
@@ -132,7 +132,7 @@ public:
     /**
      * @brief Const access to the discrete level-set function.
      */
-    const DiscreteLevelSet& phi() const
+    const BasicDiscreteLevelSet<N>& phi() const
     {
         return phi_;
     }
@@ -140,7 +140,7 @@ public:
     /**
      * @brief Access the outer boundary (Lout).
      */
-    ContourPoints& outerBoundary()
+    BasicContourPoints<N>& outerBoundary()
     {
         return outerBoundary_;
     }
@@ -148,7 +148,7 @@ public:
     /**
      * @brief Const access to the outer boundary (Lout).
      */
-    const ContourPoints& outerBoundary() const
+    const BasicContourPoints<N>& outerBoundary() const
     {
         return outerBoundary_;
     }
@@ -156,7 +156,7 @@ public:
     /**
      * @brief Access the inner boundary (Lin).
      */
-    ContourPoints& innerBoundary()
+    BasicContourPoints<N>& innerBoundary()
     {
         return innerBoundary_;
     }
@@ -164,7 +164,7 @@ public:
     /**
      * @brief Const access to the inner boundary (Lin).
      */
-    const ContourPoints& innerBoundary() const
+    const BasicContourPoints<N>& innerBoundary() const
     {
         return innerBoundary_;
     }
@@ -217,7 +217,7 @@ private:
      *
      * Ensures the contour remains contiguous and minimal.
      */
-    void eliminateRedundantPoints(ContourPoints& boundary, PhiValue regionValue);
+    void eliminateRedundantPoints(BasicContourPoints<N>& boundary, PhiValue regionValue);
 
     /**
      * @brief Allow BasicActiveContour to access internal helpers.
@@ -230,7 +230,7 @@ private:
      *
      * A point is redundant if all its neighbors belong to the same region.
      */
-    bool isRedundant(const ContourPoint& point) const;
+    bool isRedundant(const BasicContourPoint<N>& point) const;
 
     /**
      * @brief Allocate memory for boundary lists.
@@ -260,7 +260,7 @@ private:
     /**
      * @brief Convert contour points to a geometric contour.
      */
-    static Contour toContour(const ContourPoints& boundary);
+    static Contour toContour(const BasicContourPoints<N>& boundary);
 
     /**
      * @brief Check if a vector contains duplicate elements.
@@ -268,10 +268,10 @@ private:
     template <typename T>
     static bool hasDuplicates(const std::vector<T>& v);
 
-    DiscreteLevelSet phi_; ///< Discrete level-set function (4 possible values).
+    BasicDiscreteLevelSet<N> phi_; ///< Discrete level-set function (4 possible values).
 
-    ContourPoints outerBoundary_; ///< Exterior boundary (Lout).
-    ContourPoints innerBoundary_; ///< Interior boundary (Lin).
+    BasicContourPoints<N> outerBoundary_; ///< Exterior boundary (Lout).
+    BasicContourPoints<N> innerBoundary_; ///< Interior boundary (Lin).
 
     const Connectivity connectivity_; ///< Pixel connectivity (4- or 8-connected).
 };
