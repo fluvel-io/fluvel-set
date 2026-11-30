@@ -321,12 +321,12 @@ private:
     /**
      * @brief Switches a boundary point between inner and outer lists.
      */
-    void switchBoundaryPoint(ContourPoint& point);
+    void switchBoundaryPoint(BasicContourPoint<N>& point);
 
     /**
      * @brief Promotes a region point to a boundary point.
      */
-    void promoteRegionToBoundary(int nx, int ny);
+    void promoteRegionToBoundary(const Offset<N>& neighbor);
 
     /**
      * @brief Stops the contour evolution.

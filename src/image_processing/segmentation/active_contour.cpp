@@ -271,86 +271,91 @@ bool BasicActiveContour<N>::directionalSubstep(SwitchDirection direction)
     return didMove;
 }
 
+namespace
+{
+
+/// Number of neighbors visited for a connectivity (the 2D connectivities for now).
+constexpr std::size_t neighborCount(Connectivity connectivity) noexcept
+{
+    return connectivity == Connectivity::Eight ? 8 : 4;
+}
+
 template <int N>
-void BasicActiveContour<N>::switchBoundaryPoint(ContourPoint& point)
+constexpr Offset<N> shifted(const Offset<N>& point, const Offset<N>& offset) noexcept
+{
+    Offset<N> sum{};
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        sum[axis] = point[axis] + offset[axis];
+
+    return sum;
+}
+
+template <int N>
+constexpr bool inside(const Offset<N>& point, const Offset<N>& size) noexcept
+{
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    {
+        if (point[axis] < 0 || point[axis] >= size[axis])
+            return false;
+    }
+
+    return true;
+}
+
+} // namespace
+
+template <int N>
+void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
 {
     assert(!isStopped());
 
-    const int x = point.x();
-    const int y = point.y();
+    const Offset<N> position = point.position();
 
-    const int w = cd_.phi().width();
-    const int h = cd_.phi().height();
+    // Face neighbors first, then the others: the first neighborCount() entries
+    // are the neighbors of the connectivity.
+    static constexpr auto kOffsets = neighborOffsets<N, N>();
+    const std::size_t count = neighborCount(cd_.connectivity());
 
-    const auto connected = cd_.connectivity();
-
-    // ---------- FAST PATH ----------
-    if (x > 0 && x + 1 < w && y > 0 && y + 1 < h)
+    if (fullyInside<N>(position, cd_.phi().extents()))
     {
-        // 4-connected neighbors
-        for (const auto& d : kNeighbors4)
-        {
-            promoteRegionToBoundary(x + d.dx, y + d.dy);
-        }
-
-        // diagonal extension
-        if (connected == Connectivity::Eight)
-        {
-            for (const auto& d : kNeighbors4Diag)
-            {
-                promoteRegionToBoundary(x + d.dx, y + d.dy);
-            }
-        }
+        // ---------- FAST PATH: no neighbor can leave the domain ----------
+        for (std::size_t i = 0; i < count; ++i)
+            promoteRegionToBoundary(shifted<N>(position, kOffsets[i]));
     }
     else
     {
         // ---------- SLOW PATH (borders) ----------
-        for (const auto& d : kNeighbors4)
+        for (std::size_t i = 0; i < count; ++i)
         {
-            const int nx = x + d.dx;
-            const int ny = y + d.dy;
+            const Offset<N> neighbor = shifted<N>(position, kOffsets[i]);
 
-            if (nx < 0 || nx >= w || ny < 0 || ny >= h)
+            if (!inside<N>(neighbor, cd_.phi().extents()))
                 continue;
 
-            promoteRegionToBoundary(nx, ny);
-        }
-
-        if (connected == Connectivity::Eight)
-        {
-            for (const auto& d : kNeighbors4Diag)
-            {
-                const int nx = x + d.dx;
-                const int ny = y + d.dy;
-
-                if (nx < 0 || nx >= w || ny < 0 || ny >= h)
-                    continue;
-
-                promoteRegionToBoundary(nx, ny);
-            }
+            promoteRegionToBoundary(neighbor);
         }
     }
 
     const auto& cm = currentMapping();
 
     // switch the current point
-    cd_.phi().at(x, y) = cm.currentToAdjacentVal;
+    cd_.phi().at(position) = cm.currentToAdjacentVal;
 
     // move into the adjacent boundary
-    cm.toBoundary.emplace_back(x, y);
+    cm.toBoundary.emplace_back(position);
 
     point = cm.fromBoundary.back();
     cm.fromBoundary.pop_back();
 }
 
 template <int N>
-void BasicActiveContour<N>::promoteRegionToBoundary(int nx, int ny)
+void BasicActiveContour<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
 {
     assert(!isStopped());
 
     const auto& cm = currentMapping();
 
-    auto& phiNeighbor = cd_.phi().at(nx, ny);
+    auto& phiNeighbor = cd_.phi().at(neighbor);
 
     // neighbor ∈ region ?
     if (phiNeighbor == cm.neighborFromRegionVal)
@@ -358,7 +363,7 @@ void BasicActiveContour<N>::promoteRegionToBoundary(int nx, int ny)
         phiNeighbor = cm.neighborToBoundaryVal;
 
         // neighbor pending to the scanned boundary
-        pendingBoundaryPoints_.emplace_back(nx, ny);
+        pendingBoundaryPoints_.emplace_back(neighbor);
     }
 }
 
