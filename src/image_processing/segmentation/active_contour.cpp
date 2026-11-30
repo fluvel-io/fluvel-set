@@ -23,7 +23,7 @@ BasicActiveContour<N>::BasicActiveContour(ContourData initialContour, std::uniqu
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
     , params_(params)
-    , internalSpeedModel_(params_.diskRadius, cd_.phi_.width())
+    , internalSpeedModel_(params_.diskRadius, cd_.phi_.extents())
     , switchInMapping_(BoundarySwitchMapping::makeSwitchIn(cd_))
     , switchOutMapping_(BoundarySwitchMapping::makeSwitchOut(cd_))
     , currentMapping_(&switchInMapping_)
@@ -280,28 +280,6 @@ constexpr std::size_t neighborCount(Connectivity connectivity) noexcept
     return connectivity == Connectivity::Eight ? 8 : 4;
 }
 
-template <int N>
-constexpr Offset<N> shifted(const Offset<N>& point, const Offset<N>& offset) noexcept
-{
-    Offset<N> sum{};
-    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
-        sum[axis] = point[axis] + offset[axis];
-
-    return sum;
-}
-
-template <int N>
-constexpr bool inside(const Offset<N>& point, const Offset<N>& size) noexcept
-{
-    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
-    {
-        if (point[axis] < 0 || point[axis] >= size[axis])
-            return false;
-    }
-
-    return true;
-}
-
 } // namespace
 
 template <int N>
@@ -329,7 +307,7 @@ void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
         {
             const Offset<N> neighbor = shifted<N>(position, kOffsets[i]);
 
-            if (!inside<N>(neighbor, cd_.phi().extents()))
+            if (!inBounds<N>(neighbor, cd_.phi().extents()))
                 continue;
 
             promoteRegionToBoundary(neighbor);

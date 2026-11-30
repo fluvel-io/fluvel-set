@@ -364,7 +364,7 @@ private:
 
     const ActiveContourParams params_; //!< Algorithm parameters.
 
-    MajorityInternalSpeed internalSpeedModel_; //!< Internal smoothing speed model.
+    BasicMajorityInternalSpeed<N> internalSpeedModel_; //!< Internal smoothing speed model.
 
     const BoundarySwitchMapping switchInMapping_;  //!< Mapping for inward switch.
     const BoundarySwitchMapping switchOutMapping_; //!< Mapping for outward switch.

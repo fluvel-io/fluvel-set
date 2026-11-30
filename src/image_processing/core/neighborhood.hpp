@@ -230,6 +230,46 @@ constexpr bool fullyInside(const Offset<N>& point, const Offset<N>& size) noexce
     return true;
 }
 
+/**
+ * @brief Translate a point by an offset.
+ *
+ * @param point Coordinates of the point.
+ * @param offset Offset to add along each axis.
+ */
+template <int N>
+[[nodiscard]]
+constexpr Offset<N> shifted(const Offset<N>& point, const Offset<N>& offset) noexcept
+{
+    Offset<N> result{};
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    {
+        result[axis] = point[axis] + offset[axis];
+    }
+
+    return result;
+}
+
+/**
+ * @brief Check if a point lies within the domain on every axis.
+ *
+ * @param point Coordinates of the point.
+ * @param size Size of the domain along each axis.
+ */
+template <int N>
+[[nodiscard]]
+constexpr bool inBounds(const Offset<N>& point, const Offset<N>& size) noexcept
+{
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    {
+        if (point[axis] < 0 || point[axis] >= size[axis])
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 namespace detail
 {
 
