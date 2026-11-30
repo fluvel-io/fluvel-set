@@ -9,16 +9,13 @@
 #include "majority_internal_speed.hpp"
 #include "point_containers.hpp"
 #include "shape.hpp"
+#include "speed_model.hpp"
 
 #include <cstddef>
 #include <memory>
 
 namespace fluvel_ip
 {
-
-template <int N>
-class BasicSpeedModel;
-using ISpeedModel = BasicSpeedModel<2>;
 
 /**
  * @brief Initial allocation size for speed arrays.
@@ -138,8 +135,11 @@ struct EvolutionData
  *
  * It supports both image segmentation and video tracking scenarios.
  */
-class ActiveContour
+template <int N>
+class BasicActiveContour
 {
+    static_assert(N == 2, "BasicActiveContour is only implemented for N = 2 so far.");
+
 public:
     /**
      * @brief Constructs an active contour instance.
@@ -149,7 +149,7 @@ public:
      * @param params Algorithm parameters (optional).
      *        Defaults to ActiveContourParams{}.
      */
-    ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
+    BasicActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
                   const ActiveContourParams& params = {});
 
     /**
@@ -167,7 +167,7 @@ public:
      *
      * @param image Input image.
      */
-    void update(const ImageView& image);
+    void update(const AnyView<N>& image);
 
     /**
      * @brief Runs the contour evolution until a stopping condition is reached.
@@ -379,5 +379,8 @@ private:
 
     EvolutionData ed_; //!< Evolution tracking data.
 };
+
+/// Active contour on a 2D image.
+using ActiveContour = BasicActiveContour<2>;
 
 } // namespace fluvel_ip

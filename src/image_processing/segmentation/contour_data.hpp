@@ -11,6 +11,9 @@
 namespace fluvel_ip
 {
 
+template <int N>
+class BasicActiveContour;
+
 /**
  * @brief Represents the full data structure of an active contour.
  *
@@ -217,9 +220,10 @@ private:
     void eliminateRedundantPoints(ContourPoints& boundary, PhiValue regionValue);
 
     /**
-     * @brief Allow ActiveContour to access internal helpers.
+     * @brief Allow BasicActiveContour to access internal helpers.
      */
-    friend class ActiveContour;
+    template <int M>
+    friend class BasicActiveContour;
 
     /**
      * @brief Check if a point is redundant in the boundary.

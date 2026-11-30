@@ -17,7 +17,8 @@ namespace fluvel_ip
 {
 
 // Definitions
-ActiveContour::ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
+template <int N>
+BasicActiveContour<N>::BasicActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
                              const ActiveContourParams& params)
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
@@ -53,7 +54,8 @@ ActiveContour::ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedM
     }
 }
 
-void ActiveContour::checkContourFailure()
+template <int N>
+void BasicActiveContour<N>::checkContourFailure()
 {
     if (!cd_.empty())
         return;
@@ -67,7 +69,8 @@ void ActiveContour::checkContourFailure()
         cd_.defineFromEllipse();
 }
 
-void ActiveContour::checkSpeedModelFailure()
+template <int N>
+void BasicActiveContour<N>::checkSpeedModelFailure()
 {
     if (externalSpeedModel_->status() == SpeedModelStatus::Ok)
         return;
@@ -81,7 +84,8 @@ void ActiveContour::checkSpeedModelFailure()
         cd_.defineFromEllipse();
 }
 
-void ActiveContour::enforceIterationLimit()
+template <int N>
+void BasicActiveContour<N>::enforceIterationLimit()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -102,7 +106,8 @@ void ActiveContour::enforceIterationLimit()
     }
 }
 
-void ActiveContour::converge()
+template <int N>
+void BasicActiveContour<N>::converge()
 {
     // Fast Two Cycle algorithm
 
@@ -120,7 +125,8 @@ void ActiveContour::converge()
     }
 }
 
-void ActiveContour::runSteps(int nSteps)
+template <int N>
+void BasicActiveContour<N>::runSteps(int nSteps)
 {
     if (nSteps < 1)
     {
@@ -143,12 +149,14 @@ void ActiveContour::runSteps(int nSteps)
     }
 }
 
-void ActiveContour::step()
+template <int N>
+void BasicActiveContour<N>::step()
 {
     runSteps(1);
 }
 
-void ActiveContour::runCycles(int nCycles)
+template <int N>
+void BasicActiveContour<N>::runCycles(int nCycles)
 {
     if (nCycles < 1)
     {
@@ -160,7 +168,8 @@ void ActiveContour::runCycles(int nCycles)
     runSteps(nSteps);
 }
 
-void ActiveContour::stepCycle1()
+template <int N>
+void BasicActiveContour<N>::stepCycle1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -189,7 +198,8 @@ void ActiveContour::stepCycle1()
     checkStateStep1();
 }
 
-void ActiveContour::stepCycle2()
+template <int N>
+void BasicActiveContour<N>::stepCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -206,7 +216,8 @@ void ActiveContour::stepCycle2()
     updateStateCycle2();
 }
 
-void ActiveContour::selectCurrentMapping(SwitchDirection direction)
+template <int N>
+void BasicActiveContour<N>::selectCurrentMapping(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -216,7 +227,8 @@ void ActiveContour::selectCurrentMapping(SwitchDirection direction)
         currentMapping_ = &switchOutMapping_;
 }
 
-bool ActiveContour::directionalSubstep(SwitchDirection direction)
+template <int N>
+bool BasicActiveContour<N>::directionalSubstep(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -259,7 +271,8 @@ bool ActiveContour::directionalSubstep(SwitchDirection direction)
     return didMove;
 }
 
-void ActiveContour::switchBoundaryPoint(ContourPoint& point)
+template <int N>
+void BasicActiveContour<N>::switchBoundaryPoint(ContourPoint& point)
 {
     assert(!isStopped());
 
@@ -330,7 +343,8 @@ void ActiveContour::switchBoundaryPoint(ContourPoint& point)
     cm.fromBoundary.pop_back();
 }
 
-void ActiveContour::promoteRegionToBoundary(int nx, int ny)
+template <int N>
+void BasicActiveContour<N>::promoteRegionToBoundary(int nx, int ny)
 {
     assert(!isStopped());
 
@@ -348,7 +362,8 @@ void ActiveContour::promoteRegionToBoundary(int nx, int ny)
     }
 }
 
-void ActiveContour::updateSpeeds(ContourPoints& boundary)
+template <int N>
+void BasicActiveContour<N>::updateSpeeds(ContourPoints& boundary)
 {
     assert(!isStopped());
 
@@ -358,14 +373,16 @@ void ActiveContour::updateSpeeds(ContourPoints& boundary)
         computeSpeeds(boundary, internalSpeedModel_);
 }
 
-void ActiveContour::stop()
+template <int N>
+void BasicActiveContour<N>::stop()
 {
     assert(state_ != PhaseState::Stopped);
 
     state_ = PhaseState::Stopped;
 }
 
-void ActiveContour::checkStateStep1()
+template <int N>
+void BasicActiveContour<N>::checkStateStep1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -390,7 +407,8 @@ void ActiveContour::checkStateStep1()
     }
 }
 
-void ActiveContour::updateStateCycle2()
+template <int N>
+void BasicActiveContour<N>::updateStateCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -415,7 +433,8 @@ void ActiveContour::updateStateCycle2()
     }
 }
 
-void ActiveContour::checkHausdorffStoppingCondition()
+template <int N>
+void BasicActiveContour<N>::checkHausdorffStoppingCondition()
 {
     assert(state_ == PhaseState::Cycle2 &&
            params_.failureMode == FailureHandlingMode::StopOnFailure);
@@ -457,7 +476,8 @@ void ActiveContour::checkHausdorffStoppingCondition()
     }
 }
 
-void ActiveContour::calculateShapesIntersection()
+template <int N>
+void BasicActiveContour<N>::calculateShapesIntersection()
 {
     assert(state_ == PhaseState::Cycle2);
 
@@ -471,7 +491,8 @@ void ActiveContour::calculateShapesIntersection()
     }
 }
 
-void ActiveContour::update(const ImageView& image)
+template <int N>
+void BasicActiveContour<N>::update(const AnyView<N>& image)
 {
     assert(image.width() == cd_.phi().width() && image.height() == cd_.phi().height());
 
@@ -482,7 +503,8 @@ void ActiveContour::update(const ImageView& image)
     externalSpeedModel_->onStepCycle1();
 }
 
-void ActiveContour::fillDiagnostics(ContourDiagnostics& d) const
+template <int N>
+void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
     d.stepCount = ed_.stepCount;
     d.state = state_;
@@ -494,5 +516,8 @@ void ActiveContour::fillDiagnostics(ContourDiagnostics& d) const
 
     externalSpeedModel_->fillDiagnostics(d);
 }
+
+// Only the 2D case exists for now; other dimensions fail at link time.
+template class BasicActiveContour<2>;
 
 } // namespace fluvel_ip
