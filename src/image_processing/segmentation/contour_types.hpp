@@ -6,6 +6,8 @@
 #include "grid.hpp"
 
 #include <cassert>
+#include <concepts>
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 #include <vector>
@@ -137,21 +139,43 @@ constexpr SpeedValue getDiscreteSpeed(int64_t speed)
 } // namespace speed_value
 
 /**
- * @brief Represents a point belonging to a contour.
+ * @brief Represents a point belonging to a contour, in a grid of N dimensions.
  *
  * Stores:
  * - spatial coordinates,
  * - current evolution speed (direction).
+ *
+ * ContourPoint is the 2D point, ContourPoint3D the 3D one.
+ *
+ * @tparam N Number of dimensions (at least 2).
  */
-class ContourPoint
+template <int N>
+class BasicContourPoint
 {
+    static_assert(N >= 2, "A contour point has at least 2 dimensions");
+
+    /// True if the types are N values convertible to int.
+    template <typename... Ints>
+    static constexpr bool kAreCoordinates =
+        sizeof...(Ints) == static_cast<std::size_t>(N) && (std::convertible_to<Ints, int> && ...);
+
 public:
     /**
-     * @brief Construct a contour point from coordinates.
+     * @brief Construct a contour point from coordinates, e.g. ContourPoint(x, y).
      */
-    ContourPoint(int x, int y)
-        : x_(x)
-        , y_(y)
+    template <typename... Ints>
+        requires(kAreCoordinates<Ints...>)
+    BasicContourPoint(Ints... coordinates)
+        : position_{static_cast<int>(coordinates)...}
+        , speed_(SpeedValue::NoMove)
+    {
+    }
+
+    /**
+     * @brief Construct a contour point from its coordinates in an array.
+     */
+    explicit BasicContourPoint(const Offset<N>& position)
+        : position_(position)
         , speed_(SpeedValue::NoMove)
     {
     }
@@ -159,9 +183,9 @@ public:
     /**
      * @brief Construct a contour point from a 2D point.
      */
-    ContourPoint(const Point2D_i& p)
-        : x_(p.x)
-        , y_(p.y)
+    BasicContourPoint(const Point2D_i& p)
+        requires(N == 2)
+        : position_{p.x, p.y}
         , speed_(SpeedValue::NoMove)
     {
     }
@@ -170,8 +194,17 @@ public:
      * @brief Get position as a 2D point.
      */
     Point2D_i pos() const noexcept
+        requires(N == 2)
     {
-        return {x_, y_};
+        return {position_[0], position_[1]};
+    }
+
+    /**
+     * @brief Get position as an array of coordinates.
+     */
+    const Offset<N>& position() const noexcept
+    {
+        return position_;
     }
 
     /**
@@ -179,7 +212,7 @@ public:
      */
     int x() const noexcept
     {
-        return x_;
+        return position_[0];
     }
 
     /**
@@ -187,7 +220,16 @@ public:
      */
     int y() const noexcept
     {
-        return y_;
+        return position_[1];
+    }
+
+    /**
+     * @brief Get z coordinate.
+     */
+    int z() const noexcept
+        requires(N >= 3)
+    {
+        return position_[2];
     }
 
     /**
@@ -207,24 +249,24 @@ public:
     }
 
     /**
-     * @brief Equality comparison.
+     * @brief Equality comparison (the speed is not compared).
      */
-    bool operator==(const ContourPoint& other) const noexcept
+    bool operator==(const BasicContourPoint& other) const noexcept
     {
-        return x_ == other.x_ && y_ == other.y_;
+        return position_ == other.position_;
     }
 
     /**
      * @brief Inequality comparison.
      */
-    bool operator!=(const ContourPoint& other) const noexcept
+    bool operator!=(const BasicContourPoint& other) const noexcept
     {
         return !(*this == other);
     }
 
 private:
-    int x_; ///< X coordinate
-    int y_; ///< Y coordinate
+    /// Coordinates (x, y, then z in 3D).
+    Offset<N> position_;
 
     /**
      * @brief Pending speed used by the algorithm to drive contour evolution.
@@ -232,9 +274,12 @@ private:
     SpeedValue speed_;
 };
 
-/**
- * @brief Internal algorithm container for contour points.
- */
+/// Contour point of a 2D image.
+using ContourPoint = BasicContourPoint<2>;
+
+/// Contour point of a 3D volume.
+using ContourPoint3D = BasicContourPoint<3>;
+
 using ContourPoints = std::vector<ContourPoint>;
 
 /**
