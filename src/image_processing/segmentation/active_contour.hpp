@@ -16,7 +16,9 @@
 namespace fluvel_ip
 {
 
-class ISpeedModel;
+template <int N>
+class BasicSpeedModel;
+using ISpeedModel = BasicSpeedModel<2>;
 
 /**
  * @brief Initial allocation size for speed arrays.

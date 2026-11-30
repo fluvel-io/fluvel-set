@@ -31,6 +31,26 @@ enum class SpeedModelStatus
 };
 
 /**
+ * @brief Image view type received by the speed models of N-dimensional images.
+ *
+ * It names the view the speed models receive: ImageView for 2D images.
+ * Further dimensions specialize AnyViewOf, e.g. as a std::variant of the
+ * supported volume views, so that a single virtual function covers every
+ * supported pixel type.
+ */
+template <int N>
+struct AnyViewOf;
+
+template <>
+struct AnyViewOf<2>
+{
+    using type = ImageView;
+};
+
+template <int N>
+using AnyView = typename AnyViewOf<N>::type;
+
+/**
  * @brief Interface for speed models used in active contour evolution.
  *
  * A speed model defines how the contour evolves by computing a speed value
@@ -40,17 +60,20 @@ enum class SpeedModelStatus
  * - topology changes (switch in/out)
  *
  * This interface enables interchangeable models (e.g. grayscale, color, texture).
+ *
+ * @tparam N Number of dimensions of the image.
  */
-class ISpeedModel
+template <int N>
+class BasicSpeedModel
 {
 public:
     /// Virtual destructor.
-    virtual ~ISpeedModel() = default;
+    virtual ~BasicSpeedModel() = default;
 
     /// Interface: not copyable, to avoid slicing.
-    ISpeedModel() = default;
-    ISpeedModel(const ISpeedModel&) = delete;
-    ISpeedModel& operator=(const ISpeedModel&) = delete;
+    BasicSpeedModel() = default;
+    BasicSpeedModel(const BasicSpeedModel&) = delete;
+    BasicSpeedModel& operator=(const BasicSpeedModel&) = delete;
 
     /**
      * @brief Called when a new input image is provided.
@@ -59,17 +82,17 @@ public:
      * (e.g. region statistics, histograms, precomputed terms).
      *
      * ⚠️ Lifetime requirement:
-     * The provided ImageView may be stored and reused by the implementation.
+     * The provided view may be stored and reused by the implementation.
      * The underlying image data MUST remain valid for the entire duration
      * of its usage (typically until the next call to onImageChanged()).
      *
-     * Passing a temporary or short-lived ImageView may lead to undefined behavior.
+     * Passing a temporary or short-lived view may lead to undefined behavior.
      * Use an ImageOwner to guarantee safe lifetime when needed.
      *
      * @param image Input image.
      * @param contour Current contour data.
      */
-    virtual void onImageChanged(const ImageView&, const ContourData&)
+    virtual void onImageChanged(const AnyView<N>&, const BasicContourData<N>&)
     {
     }
 
@@ -90,7 +113,7 @@ public:
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    virtual void computeSpeed(ContourPoint&, const DiscreteLevelSet& phi) = 0;
+    virtual void computeSpeed(BasicContourPoint<N>&, const BasicDiscreteLevelSet<N>& phi) = 0;
 
     /**
      * @brief Called when a point switches region (in/out).
@@ -100,7 +123,7 @@ public:
      * @param point Contour point involved in the switch.
      * @param direction Direction of the switch.
      */
-    virtual void onSwitch(const ContourPoint&, SwitchDirection)
+    virtual void onSwitch(const BasicContourPoint<N>&, SwitchDirection)
     {
     }
 
@@ -127,5 +150,8 @@ protected:
     /// Internal status of the model.
     SpeedModelStatus status_{SpeedModelStatus::Ok};
 };
+
+/// Speed model of 2D images.
+using ISpeedModel = BasicSpeedModel<2>;
 
 } // namespace fluvel_ip

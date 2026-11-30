@@ -35,9 +35,13 @@ enum class PhiValue : int8_t
 };
 
 /**
- * @brief Discrete level-set representation.
+ * @brief Discrete level-set representation, on a grid of N dimensions.
  */
-using DiscreteLevelSet = Grid2D<PhiValue>;
+template <int N>
+using BasicDiscreteLevelSet = Grid<PhiValue, N>;
+
+/// Discrete level-set of a 2D image.
+using DiscreteLevelSet = BasicDiscreteLevelSet<2>;
 
 namespace phi_value
 {
@@ -280,7 +284,11 @@ using ContourPoint = BasicContourPoint<2>;
 /// Contour point of a 3D volume.
 using ContourPoint3D = BasicContourPoint<3>;
 
-using ContourPoints = std::vector<ContourPoint>;
+/// Contour points of a grid of N dimensions.
+template <int N>
+using BasicContourPoints = std::vector<BasicContourPoint<N>>;
+
+using ContourPoints = BasicContourPoints<2>;
 
 /**
  * @brief Geometric contour represented as a list of 2D points.
