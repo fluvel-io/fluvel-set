@@ -19,6 +19,7 @@ InternalKernel MajorityInternalSpeed::makeInternalKernelOffsets(int diskRadius, 
     InternalKernel kernel;
     kernel.offsets.reserve(static_cast<std::size_t>(2 * r + 1) *
                            static_cast<std::size_t>(2 * r + 1));
+    kernel.displacements.reserve(kernel.offsets.capacity());
 
     kernel.support.minDx = r;
     kernel.support.maxDx = -r;
@@ -32,6 +33,7 @@ InternalKernel MajorityInternalSpeed::makeInternalKernelOffsets(int diskRadius, 
             if (dx * dx + dy * dy <= r * r)
             {
                 kernel.offsets.push_back(dy * w + dx);
+                kernel.displacements.push_back({dx, dy});
 
                 kernel.support.minDx = std::min(kernel.support.minDx, dx);
                 kernel.support.maxDx = std::max(kernel.support.maxDx, dx);
@@ -80,13 +82,16 @@ void MajorityInternalSpeed::computeSpeed(ContourPoint& point, const DiscreteLeve
     }
     else
     {
-        for (int delta : kernel_.offsets)
+        // Near the borders, only the neighbors that exist take part in the vote.
+        // The test is made on the coordinates: a linear offset that stays inside
+        // the array can still belong to another row (wrap-around).
+        for (std::size_t i = 0; i < kernel_.offsets.size(); ++i)
         {
-            neighborOffset = base + delta;
+            const Vec2i& d = kernel_.displacements[i];
 
-            if (phi.valid(neighborOffset) /* all checks */)
+            if (phi.valid(point.x() + d.dx, point.y() + d.dy))
             {
-                PhiValue v = phi[neighborOffset];
+                PhiValue v = phi[base + kernel_.offsets[i]];
 
                 if (phi_value::isInside(v))
                     ++inside;

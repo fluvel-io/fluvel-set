@@ -325,20 +325,20 @@
   },
   "photo_100_0109": {
     "order": {
-      "inner_sequence": "996e219ae21b6a3325da0a9d079917280646555bda3d01e8f02d3513f3773360",
-      "outer_sequence": "1470c599283f5a25cc51cc390917ac1f69e8e026b36457663c3d470d8bb46d81"
+      "inner_sequence": "0fe7918bff45455717791d6f31cabeb2a492e364f4d0c6c0b40ea4eb8b59bb4a",
+      "outer_sequence": "1d2f66601d82bdcb01fa9d6ee7bebdd17a23980e7b4edb2fa284a020b47d329f"
     },
     "region": {
       "grid": [
         225,
         300
       ],
-      "inner_points": 1098,
-      "inner_set": "d895a0ecf86da5260bdcac74b3dfdf47d5176da76e59c888bbd7852c6e79afce",
-      "inside_pixels": 35707,
-      "mask": "ba682b01a4e4701ccdb2e3350ec7df48ee385f44538bb628dce425fc7a2686e7",
-      "outer_points": 1082,
-      "outer_set": "cacde089b04772d5e49958788ba1f43ec14d34ff8c63900b9dadb486afa4b23d"
+      "inner_points": 1104,
+      "inner_set": "46fdf26ec9c16d1a7a7f0056b07c265633d7cf98ef4476b876747e85c69a62b2",
+      "inside_pixels": 35702,
+      "mask": "5c50ee49685cbde069d439a3d2c4a3d0468b9c3c3daa371a9198c15d1fe73fb3",
+      "outer_points": 1086,
+      "outer_set": "a6a28b27b9750019a1d9915162489800cbbc93d9cf039305edf20996afe59fcb"
     }
   },
   "photo_b9vehicles_air015": {
@@ -397,20 +397,20 @@
   },
   "photo_dscf0459": {
     "order": {
-      "inner_sequence": "0019b74059a3d00bf76b94c5f4f19f7768486f8396bfe36990c8e28d934ab6b7",
-      "outer_sequence": "ea1c50b9c2b09315bd5c35034927a321cb2f4f0a560f2c25b0d3bc7b1dcf4806"
+      "inner_sequence": "48af56984546366017644000097a9a71b0ca38e8803a568a9d3531535074b9a0",
+      "outer_sequence": "93bad120117c5a9864f519d788618193472f497104f8c6693e232883dc6396af"
     },
     "region": {
       "grid": [
         225,
         300
       ],
-      "inner_points": 783,
-      "inner_set": "263f7585c533c8722df23028c6804d5a18d4562d16c80dde681553aa47cf0b70",
-      "inside_pixels": 11129,
-      "mask": "b5d32ea78272ca62a03c91d8660d68aed19fb621da7e27593d8207a984105049",
-      "outer_points": 770,
-      "outer_set": "e0c96a45a0aaf0376ae12f4c2d590510afa634ab5f23e703560d7eaa3b6e2914"
+      "inner_points": 776,
+      "inner_set": "f8f404e7b2e8dcea3a11e0b31612c01d423ab700a48c5b73d2e0e146ccd5674b",
+      "inside_pixels": 11135,
+      "mask": "f764db76adb2d49658c1b85fc08e5ff1136e4ae960179e0f61a1059295fe4a6b",
+      "outer_points": 765,
+      "outer_set": "e4a86991aea5ad8281c90361d93967b17efb940ce976e0ff44d7330c37f68cee"
     }
   },
   "photo_fish_cycle2_disabled": {
@@ -487,20 +487,20 @@
   },
   "photo_tree_long_cycle1": {
     "order": {
-      "inner_sequence": "ea579fe7596af710bb7abbe85f99f5b4a723de9a3ab131ebbdc19c379f37b39e",
-      "outer_sequence": "f523648bbada792c570669e20bab51cdb8d5c3eec82565b19497d3d2187a80d3"
+      "inner_sequence": "bce7903529e7a88a5d1d654d802b559547dd7ecd8ac027e383ca234602dd39e5",
+      "outer_sequence": "eacb4345066d2f86c8cdb114444396ae2043c7033d4f3b067cda36f65dc62d51"
     },
     "region": {
       "grid": [
         225,
         300
       ],
-      "inner_points": 946,
-      "inner_set": "e3f906f48032a8e76a7cc70cb06a25e51717762048a05aba1a62d6022819e74d",
-      "inside_pixels": 35856,
-      "mask": "443c41892f90afa8b159459a6bedfbd0560e4a1c3861595dd98c93e4b463cbfc",
-      "outer_points": 934,
-      "outer_set": "19ae73ac185e64a2c057c17a4a6f635ebd246585a2246423097ad8a864b7b0aa"
+      "inner_points": 945,
+      "inner_set": "d6eefa4dff8825d3d770999df37c0653932785ed134805ae27b182dac0056f6e",
+      "inside_pixels": 35854,
+      "mask": "6bc522bec07086b6048f6d1e18be548d00055f6bccc076b1041eae1913679c95",
+      "outer_points": 933,
+      "outer_set": "8ddeffea811cd6f7b7c52a4686b94568d6290a0972a120705d5c448558ca8b05"
     }
   },
   "ring": {

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "neighborhood.hpp"
 #include "speed_model.hpp"
 
 namespace fluvel_ip
@@ -37,6 +38,7 @@ struct KernelSupport
 struct InternalKernel
 {
     std::vector<int> offsets; ///< Linearized offsets of the kernel.
+    std::vector<Vec2i> displacements; ///< The same offsets as (dx, dy), in the same order.
     KernelSupport support;    ///< Bounding box of the kernel.
 
     /**
