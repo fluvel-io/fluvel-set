@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "grid2d.hpp"
+#include "grid.hpp"
 
 #include <cassert>
 #include <cstdint>

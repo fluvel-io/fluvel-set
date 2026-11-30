@@ -8,7 +8,7 @@ It provides image abstractions, geometric primitives, memory views,
 mathematical utilities and common infrastructure shared by filtering,
 segmentation and analysis algorithms.
 
-.. doxygenfile:: grid2d.hpp
+.. doxygenfile:: grid.hpp
 
 
 .. doxygenfile:: image_format.hpp
