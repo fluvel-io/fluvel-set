@@ -104,6 +104,44 @@ public:
         return data_[offset(coordinates)];
     }
 
+    // at(), valid() and offset() are written out for 2 and 3 dimensions (the cases used in the
+    // inner loops): the generic version loops over the axes, which gives the same result.
+    T& at(int x, int y)
+        requires(N == 2)
+    {
+        assert(x >= 0 && x < size_[0] && y >= 0 && y < size_[1]);
+        return data_[static_cast<size_t>(y) * static_cast<size_t>(size_[0]) +
+                     static_cast<size_t>(x)];
+    }
+
+    const T& at(int x, int y) const
+        requires(N == 2)
+    {
+        assert(x >= 0 && x < size_[0] && y >= 0 && y < size_[1]);
+        return data_[static_cast<size_t>(y) * static_cast<size_t>(size_[0]) +
+                     static_cast<size_t>(x)];
+    }
+
+    T& at(int x, int y, int z)
+        requires(N == 3)
+    {
+        assert(valid(x, y, z));
+        return data_[(static_cast<size_t>(z) * static_cast<size_t>(size_[1]) +
+                      static_cast<size_t>(y)) *
+                         static_cast<size_t>(size_[0]) +
+                     static_cast<size_t>(x)];
+    }
+
+    const T& at(int x, int y, int z) const
+        requires(N == 3)
+    {
+        assert(valid(x, y, z));
+        return data_[(static_cast<size_t>(z) * static_cast<size_t>(size_[1]) +
+                      static_cast<size_t>(y)) *
+                         static_cast<size_t>(size_[0]) +
+                     static_cast<size_t>(x)];
+    }
+
     template <typename... Ints>
         requires(kAreCoordinates<Ints...>)
     T& at(Ints... coordinates)
@@ -243,15 +281,31 @@ public:
      */
     size_t offset(const Offset<N>& coordinates) const noexcept
     {
-        size_t result = 0;
-
-        for (std::size_t axis = static_cast<std::size_t>(N); axis-- > 0;)
+        // The 2D and 3D cases are written out: they are the ones used in the inner loops.
+        if constexpr (N == 2)
         {
-            result =
-                result * static_cast<size_t>(size_[axis]) + static_cast<size_t>(coordinates[axis]);
+            return static_cast<size_t>(coordinates[1]) * static_cast<size_t>(size_[0]) +
+                   static_cast<size_t>(coordinates[0]);
         }
+        else if constexpr (N == 3)
+        {
+            return (static_cast<size_t>(coordinates[2]) * static_cast<size_t>(size_[1]) +
+                    static_cast<size_t>(coordinates[1])) *
+                       static_cast<size_t>(size_[0]) +
+                   static_cast<size_t>(coordinates[0]);
+        }
+        else
+        {
+            size_t result = 0;
 
-        return result;
+            for (std::size_t axis = static_cast<std::size_t>(N); axis-- > 0;)
+            {
+                result = result * static_cast<size_t>(size_[axis]) +
+                         static_cast<size_t>(coordinates[axis]);
+            }
+
+            return result;
+        }
     }
 
     template <typename... Ints>
@@ -266,15 +320,41 @@ public:
      */
     bool valid(const Offset<N>& coordinates) const noexcept
     {
-        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        // The 2D and 3D cases are written out, like in offset().
+        if constexpr (N == 2)
         {
-            if (coordinates[axis] < 0 || coordinates[axis] >= size_[axis])
-            {
-                return false;
-            }
+            return coordinates[0] >= 0 && coordinates[0] < size_[0] && coordinates[1] >= 0 &&
+                   coordinates[1] < size_[1];
         }
+        else if constexpr (N == 3)
+        {
+            return coordinates[0] >= 0 && coordinates[0] < size_[0] && coordinates[1] >= 0 &&
+                   coordinates[1] < size_[1] && coordinates[2] >= 0 && coordinates[2] < size_[2];
+        }
+        else
+        {
+            for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+            {
+                if (coordinates[axis] < 0 || coordinates[axis] >= size_[axis])
+                {
+                    return false;
+                }
+            }
 
-        return true;
+            return true;
+        }
+    }
+
+    bool valid(int x, int y) const noexcept
+        requires(N == 2)
+    {
+        return x >= 0 && x < size_[0] && y >= 0 && y < size_[1];
+    }
+
+    bool valid(int x, int y, int z) const noexcept
+        requires(N == 3)
+    {
+        return x >= 0 && x < size_[0] && y >= 0 && y < size_[1] && z >= 0 && z < size_[2];
     }
 
     template <typename... Ints>
