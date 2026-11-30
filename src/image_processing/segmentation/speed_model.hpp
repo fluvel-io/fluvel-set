@@ -12,7 +12,9 @@ namespace fluvel_ip
 template <int N>
 class BasicContourPoint;
 using ContourPoint = BasicContourPoint<2>;
-class ContourData;
+template <int N>
+class BasicContourData;
+using ContourData = BasicContourData<2>;
 struct ContourDiagnostics;
 enum class SwitchDirection;
 

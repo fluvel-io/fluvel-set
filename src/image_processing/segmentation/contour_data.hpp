@@ -27,8 +27,11 @@ namespace fluvel_ip
  * It also ensures consistency between the level-set representation
  * and the boundary lists.
  */
-class ContourData
+template <int N>
+class BasicContourData
 {
+    static_assert(N == 2, "BasicContourData is only implemented for N = 2 so far.");
+
 public:
     /**
      * @brief Construct a contour initialized with a default ellipse.
@@ -37,7 +40,7 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    ContourData(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four);
+    BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Construct contour data from a binary initialization mask.
@@ -54,7 +57,7 @@ public:
      * @param binaryMask Input binary mask used to initialize the contour.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    ContourData(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four);
+    BasicContourData(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Construct a contour from explicit boundary lists.
@@ -65,24 +68,24 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    ContourData(ContourPoints outerBoundary, ContourPoints innerBoundary, int phiWidth,
+    BasicContourData(ContourPoints outerBoundary, ContourPoints innerBoundary, int phiWidth,
                 int phiHeight, Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Copy constructor.
      */
-    ContourData(const ContourData& contour);
+    BasicContourData(const BasicContourData& contour);
 
     /**
      * @brief Move constructor.
      */
-    ContourData(ContourData&& contour) noexcept;
+    BasicContourData(BasicContourData&& contour) noexcept;
 
     /// Not assignable (kept explicit: the boundary lists are tied to the phi buffer).
-    ContourData& operator=(const ContourData&) = delete;
-    ContourData& operator=(ContourData&&) = delete;
+    BasicContourData& operator=(const BasicContourData&) = delete;
+    BasicContourData& operator=(BasicContourData&&) = delete;
 
-    ~ContourData() = default;
+    ~BasicContourData() = default;
 
     /**
      * @brief Convert an offset index into 2D coordinates.
@@ -272,8 +275,9 @@ private:
 /**
  * @brief Check if a vector contains duplicate elements.
  */
+template <int N>
 template <typename T>
-bool ContourData::hasDuplicates(const std::vector<T>& v)
+bool BasicContourData<N>::hasDuplicates(const std::vector<T>& v)
 {
     for (std::size_t i = 0; i < v.size(); ++i)
     {
@@ -286,5 +290,10 @@ bool ContourData::hasDuplicates(const std::vector<T>& v)
 
     return false;
 }
+
+/// Contour data of a 2D image.
+using ContourData = BasicContourData<2>;
+
+extern template class BasicContourData<2>;
 
 } // namespace fluvel_ip
