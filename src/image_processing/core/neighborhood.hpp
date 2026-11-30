@@ -98,6 +98,32 @@ constexpr int power3(int n) noexcept
     return result;
 }
 
+/// Number of ways to choose k axes among n.
+constexpr int binomial(int n, int k) noexcept
+{
+    int result = 1;
+
+    for (int i = 1; i <= k; ++i)
+    {
+        result = result * (n - k + i) / i;
+    }
+
+    return result;
+}
+
+/// Number of neighbors with 1 to maxNonZero non-zero components in n dimensions.
+constexpr int neighborCount(int n, int maxNonZero) noexcept
+{
+    int count = 0;
+
+    for (int k = 1; k <= maxNonZero; ++k)
+    {
+        count += binomial(n, k) * (1 << k);
+    }
+
+    return count;
+}
+
 } // namespace detail
 
 /**
@@ -123,42 +149,57 @@ constexpr std::array<Offset<N>, static_cast<std::size_t>(2 * N)> faceOffsets() n
 }
 
 /**
- * @brief Neighbors that are not face-adjacent in N dimensions (3^N - 1 - 2N offsets).
+ * @brief Neighbors with at most M non-zero components, in N dimensions.
  *
- * Generalizes kNeighbors4Diag: all the offsets in {-1, 0, 1}^N with at least two
- * non-zero components, which complete the face neighbors into the full
- * neighborhood (8 neighbors in 2D, 26 in 3D). The axis 0 varies fastest, which in
- * 2D gives the same order as kNeighbors4Diag. In 3D these are the 12 edge
- * neighbors and the 8 corner neighbors.
+ * The offsets are in {-1, 0, 1}^N, the zero offset excluded. M selects the
+ * connectivity:
+ * - M = 1: the face neighbors (4 in 2D, 6 in 3D);
+ * - M = 2: plus the neighbors sharing an edge (8 in 2D, 18 in 3D);
+ * - M = 3: plus the neighbors sharing a corner (26 in 3D).
+ *
+ * The face neighbors come first, in the order of faceOffsets(), then the ones
+ * with 2 non-zero components, then 3, and so on. Inside a group the axis 0 varies
+ * fastest. In 2D, neighborOffsets<2, 2>() is kNeighbors4 followed by
+ * kNeighbors4Diag, which is the order in which the algorithm visits them.
  */
-template <int N>
+template <int N, int M>
 [[nodiscard]]
-constexpr std::array<Offset<N>, static_cast<std::size_t>(detail::power3(N) - 1 - 2 * N)>
-cornerOffsets() noexcept
+constexpr std::array<Offset<N>, static_cast<std::size_t>(detail::neighborCount(N, M))>
+neighborOffsets() noexcept
 {
-    std::array<Offset<N>, static_cast<std::size_t>(detail::power3(N) - 1 - 2 * N)> result{};
+    static_assert(M >= 1 && M <= N, "M must be between 1 and the number of dimensions");
+
+    std::array<Offset<N>, static_cast<std::size_t>(detail::neighborCount(N, M))> result{};
     std::size_t next = 0;
 
-    for (int code = 0; code < detail::power3(N); ++code)
+    for (const auto& offset : faceOffsets<N>())
     {
-        Offset<N> offset{};
-        int rest = code;
-        int nonZero = 0;
+        result[next++] = offset;
+    }
 
-        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    for (int count = 2; count <= M; ++count)
+    {
+        for (int code = 0; code < detail::power3(N); ++code)
         {
-            offset[axis] = rest % 3 - 1;
-            rest /= 3;
+            Offset<N> offset{};
+            int rest = code;
+            int nonZero = 0;
 
-            if (offset[axis] != 0)
+            for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
             {
-                ++nonZero;
-            }
-        }
+                offset[axis] = rest % 3 - 1;
+                rest /= 3;
 
-        if (nonZero >= 2)
-        {
-            result[next++] = offset;
+                if (offset[axis] != 0)
+                {
+                    ++nonZero;
+                }
+            }
+
+            if (nonZero == count)
+            {
+                result[next++] = offset;
+            }
         }
     }
 
@@ -189,19 +230,18 @@ constexpr bool fullyInside(const Offset<N>& point, const Offset<N>& size) noexce
     return true;
 }
 
-// The generic tables must give exactly the 2D tables above, in the same order: the
-// order of the neighbors is the order in which the contour points are processed,
-// and the results of the algorithm depend on it.
 namespace detail
 {
 
-template <std::size_t Count>
+/// True if the table equals count offsets of the generic table starting at first.
+template <std::size_t Count, std::size_t GenericCount>
 constexpr bool sameAs2D(const std::array<Vec2i, Count>& table,
-                        const std::array<Offset<2>, Count>& generic) noexcept
+                        const std::array<Offset<2>, GenericCount>& generic,
+                        std::size_t first) noexcept
 {
     for (std::size_t i = 0; i < Count; ++i)
     {
-        if (table[i].dx != generic[i][0] || table[i].dy != generic[i][1])
+        if (table[i].dx != generic[first + i][0] || table[i].dy != generic[first + i][1])
         {
             return false;
         }
@@ -210,15 +250,55 @@ constexpr bool sameAs2D(const std::array<Vec2i, Count>& table,
     return true;
 }
 
+/// True if no offset is zero and no two offsets are equal.
+template <std::size_t Count, std::size_t Dim>
+constexpr bool distinctAndNonZero(const std::array<std::array<int, Dim>, Count>& offsets) noexcept
+{
+    for (std::size_t i = 0; i < Count; ++i)
+    {
+        bool zero = true;
+
+        for (std::size_t axis = 0; axis < Dim; ++axis)
+        {
+            zero = zero && offsets[i][axis] == 0;
+        }
+
+        if (zero)
+        {
+            return false;
+        }
+
+        for (std::size_t j = i + 1; j < Count; ++j)
+        {
+            if (offsets[i] == offsets[j])
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
 } // namespace detail
 
-static_assert(detail::sameAs2D(kNeighbors4, faceOffsets<2>()));
-static_assert(detail::sameAs2D(kNeighbors4Diag, cornerOffsets<2>()));
+// The generic tables must give exactly the 2D tables above, in the same order: the
+// order of the neighbors is the order in which the contour points are processed,
+// and the results of the algorithm depend on it.
+static_assert(detail::sameAs2D(kNeighbors4, faceOffsets<2>(), 0));
+static_assert(detail::sameAs2D(kNeighbors4, neighborOffsets<2, 1>(), 0));
+static_assert(detail::sameAs2D(kNeighbors4, neighborOffsets<2, 2>(), 0));
+static_assert(detail::sameAs2D(kNeighbors4Diag, neighborOffsets<2, 2>(), 4));
 static_assert(fullyInside<2>({1, 1}, {3, 3}) && !fullyInside<2>({0, 1}, {3, 3}) &&
               !fullyInside<2>({1, 2}, {3, 3}));
 
-static_assert(faceOffsets<3>().size() == 6);
-static_assert(cornerOffsets<3>().size() == 20);
+// 3D: 6, 18 and 26 neighbors, all different, each connectivity extending the previous one.
+static_assert(neighborOffsets<3, 1>().size() == 6);
+static_assert(neighborOffsets<3, 2>().size() == 18);
+static_assert(neighborOffsets<3, 3>().size() == 26);
+static_assert(detail::distinctAndNonZero(neighborOffsets<3, 3>()));
+static_assert(neighborOffsets<3, 3>()[5] == faceOffsets<3>()[5] &&
+              neighborOffsets<3, 3>()[17] == neighborOffsets<3, 2>()[17]);
 static_assert(fullyInside<3>({1, 1, 1}, {3, 3, 3}) && !fullyInside<3>({1, 1, 2}, {3, 3, 3}));
 
 } // namespace fluvel_ip
