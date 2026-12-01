@@ -33,8 +33,6 @@ class BasicActiveContour;
 template <int N>
 class BasicContourData
 {
-    static_assert(N == 2, "BasicContourData is only implemented for N = 2 so far.");
-
 public:
     /**
      * @brief Construct a contour initialized with a default ellipse.
@@ -43,7 +41,17 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four);
+    BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four)
+        requires(N == 2);
+
+    /**
+     * @brief Construct a contour initialized with a default ellipse (an ellipsoid in 3D).
+     *
+     * @param extents Size of the domain along each axis.
+     * @param connectivity Neighborhood connectivity.
+     */
+    explicit BasicContourData(const Offset<N>& extents,
+                              Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Construct contour data from a binary initialization mask.
@@ -60,7 +68,8 @@ public:
      * @param binaryMask Input binary mask used to initialize the contour.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four);
+    BasicContourData(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four)
+        requires(N == 2);
 
     /**
      * @brief Construct a contour from explicit boundary lists.
@@ -71,8 +80,20 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary, int phiWidth,
-                int phiHeight, Connectivity connectivity = Connectivity::Four);
+    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary,
+                     int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four)
+        requires(N == 2);
+
+    /**
+     * @brief Construct a contour from explicit boundary lists, on a domain of any dimension.
+     *
+     * @param outerBoundary Exterior boundary (Lout).
+     * @param innerBoundary Interior boundary (Lin).
+     * @param extents Size of the domain along each axis.
+     * @param connectivity Neighborhood connectivity.
+     */
+    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary,
+                     const Offset<N>& extents, Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Copy constructor.
@@ -97,6 +118,7 @@ public:
      * @return Corresponding 2D coordinates.
      */
     Point2D_i coord(size_t offet) const
+        requires(N == 2)
     {
         return phi_.coord(offet);
     }
@@ -107,6 +129,7 @@ public:
      * @return A vector of 2D points representing Lout.
      */
     Contour exportOuterBoundary() const
+        requires(N == 2)
     {
         return toContour(outerBoundary_);
     }
@@ -117,6 +140,7 @@ public:
      * @return A vector of 2D points representing Lin.
      */
     Contour exportInnerBoundary() const
+        requires(N == 2)
     {
         return toContour(innerBoundary_);
     }
@@ -201,7 +225,13 @@ public:
      */
     bool isTrivialDomain() const
     {
-        return phi_.width() < 2 || phi_.height() < 2;
+        for (const int size : phi_.extents())
+        {
+            if (size < 2)
+                return true;
+        }
+
+        return false;
     }
 
 private:
@@ -211,6 +241,11 @@ private:
      * Used when no valid boundary is provided.
      */
     void defineFromEllipse();
+
+    /**
+     * @brief Define the contour from the binary mask of a centered ellipsoid.
+     */
+    void defineFromEllipsoid();
 
     /**
      * @brief Remove redundant points from a boundary.
@@ -260,7 +295,8 @@ private:
     /**
      * @brief Convert contour points to a geometric contour.
      */
-    static Contour toContour(const BasicContourPoints<N>& boundary);
+    static Contour toContour(const BasicContourPoints<N>& boundary)
+        requires(N == 2);
 
     /**
      * @brief Check if a vector contains duplicate elements.
@@ -299,5 +335,6 @@ bool BasicContourData<N>::hasDuplicates(const std::vector<T>& v)
 using ContourData = BasicContourData<2>;
 
 extern template class BasicContourData<2>;
+extern template class BasicContourData<3>;
 
 } // namespace fluvel_ip

@@ -6,6 +6,9 @@
 #include "flood_fill.hpp"
 #include "neighborhood.hpp"
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <cstddef>
 #include <utility>
 
@@ -14,15 +17,24 @@ namespace fluvel_ip
 
 template <int N>
 BasicContourData<N>::BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity)
-    : phi_(phiWidth, phiHeight)
+    requires(N == 2)
+    : BasicContourData(Offset<N>{phiWidth, phiHeight}, connectivity)
+{
+}
+
+template <int N>
+BasicContourData<N>::BasicContourData(const Offset<N>& extents, Connectivity connectivity)
+    : phi_(extents)
     , connectivity_(connectivity)
 {
-    assert(phiWidth >= 1);
-    assert(phiHeight >= 1);
+    for (const int size : extents)
+        assert(size >= 1);
+
+    assert(isValidConnectivity<N>(connectivity_));
 
     allocateLists();
 
-    if (phiWidth < 2 || phiHeight < 2)
+    if (isTrivialDomain())
     {
         // A zero-initialized phi holds no valid PhiValue: mark everything as outside.
         phi_.fill(PhiValue::OutsideRegion);
@@ -39,9 +51,12 @@ BasicContourData<N>::BasicContourData(int phiWidth, int phiHeight, Connectivity 
 
 template <int N>
 BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity connectivity)
+    requires(N == 2)
     : phi_(binaryMask.width(), binaryMask.height())
     , connectivity_(connectivity)
 {
+    assert(isValidConnectivity<N>(connectivity_));
+
     for (int y = 0; y < phi_.height(); ++y)
     {
         for (int x = 0; x < phi_.width(); ++x)
@@ -72,17 +87,31 @@ BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity 
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary, int phiWidth,
-                         int phiHeight, Connectivity connectivity)
-    : phi_(phiWidth, phiHeight)
+BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary,
+                                      BasicContourPoints<N> innerBoundary, int phiWidth,
+                                      int phiHeight, Connectivity connectivity)
+    requires(N == 2)
+    : BasicContourData(std::move(outerBoundary), std::move(innerBoundary),
+                       Offset<N>{phiWidth, phiHeight}, connectivity)
+{
+}
+
+template <int N>
+BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary,
+                                      BasicContourPoints<N> innerBoundary,
+                                      const Offset<N>& extents, Connectivity connectivity)
+    : phi_(extents)
     , outerBoundary_(std::move(outerBoundary))
     , innerBoundary_(std::move(innerBoundary))
     , connectivity_(connectivity)
 {
     assert(!outerBoundary_.empty());
     assert(!innerBoundary_.empty());
-    assert(phiWidth >= 1);
-    assert(phiHeight >= 1);
+
+    for (const int size : extents)
+        assert(size >= 1);
+
+    assert(isValidConnectivity<N>(connectivity_));
 
     allocateLists();
 
@@ -150,12 +179,59 @@ void BasicContourData<N>::allocateLists()
 template <int N>
 void BasicContourData<N>::defineFromEllipse()
 {
-    auto contourSet = BoundaryFactory::generateEllipse(phi_.width(), phi_.height(), 0.8f, 0.8f);
+    if constexpr (N == 2)
+    {
+        auto contourSet =
+            BoundaryFactory::generateEllipse(phi_.width(), phi_.height(), 0.8f, 0.8f);
 
-    outerBoundary_ = std::move(contourSet.outer);
-    innerBoundary_ = std::move(contourSet.inner);
+        outerBoundary_ = std::move(contourSet.outer);
+        innerBoundary_ = std::move(contourSet.inner);
 
-    definePhiFromLists();
+        definePhiFromLists();
+    }
+    else
+    {
+        defineFromEllipsoid();
+    }
+}
+
+template <int N>
+void BasicContourData<N>::defineFromEllipsoid()
+{
+    // Same size as the 2D ellipse: centered, with semi-axes of 0.4 times the size of the axis.
+    const Offset<N>& size = phi_.extents();
+
+    std::array<int, static_cast<std::size_t>(N)> center{};
+    std::array<int, static_cast<std::size_t>(N)> radius{};
+
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+    {
+        center[axis] = static_cast<int>(std::lround(0.5f * static_cast<float>(size[axis])));
+        radius[axis] = std::max(1, static_cast<int>(std::lround(0.4f * static_cast<float>(size[axis]))));
+    }
+
+    // Binary mask of the ellipsoid, then the same extraction of the boundaries as for a mask.
+    for (std::size_t offset = 0; offset < phi_.size(); ++offset)
+    {
+        const Offset<N> position = phi_.coordinates(offset);
+
+        double squaredDistance = 0.0;
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            const double d = static_cast<double>(position[axis] - center[axis]) /
+                             static_cast<double>(radius[axis]);
+            squaredDistance += d * d;
+        }
+
+        phi_[offset] = squaredDistance <= 1.0 ? PhiValue::InteriorBoundary
+                                              : PhiValue::ExteriorBoundary;
+    }
+
+    outerBoundary_.clear();
+    innerBoundary_.clear();
+
+    defineListsAndPhiFromBinaryPhi();
+    eliminateRedundantPointsIfNeeded();
 }
 
 template <int N>
@@ -326,6 +402,7 @@ bool BasicContourData<N>::isValid() const
 
 template <int N>
 Contour BasicContourData<N>::toContour(const BasicContourPoints<N>& boundary)
+    requires(N == 2)
 {
     Contour geometricBoundary;
     geometricBoundary.reserve(boundary.size());
@@ -340,5 +417,6 @@ Contour BasicContourData<N>::toContour(const BasicContourPoints<N>& boundary)
 
 // Only the 2D case exists for now; other dimensions fail at link time.
 template class BasicContourData<2>;
+template class BasicContourData<3>;
 
 } // namespace fluvel_ip
