@@ -8,15 +8,21 @@
 #include <QObject>
 #include <QString>
 #include <QThread>
+#include <QTimer>
+
+// Plain enums, with no dependency: also read by moc.
+#include "processing_worker_types.hpp"
 
 #ifndef Q_MOC_RUN
 
+#include "active_contour.hpp"
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_diagnostics.hpp"
 #include "contour_types.hpp"
 
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <optional>
 
@@ -25,31 +31,26 @@
 namespace fluvel
 {
 
-/**
- * @brief Final result of a volume segmentation.
- */
-struct VolumeSegmentationResult
-{
-    /// Statistics of the run (steps, stopping status, means, time, boundary size).
-    fluvel_ip::ContourDiagnostics diagnostics;
-
-    /// Final level-set function, one value per voxel.
-    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi;
-};
+/// Level set of a volume, shared with the receivers of the signals.
+using VolumeLevelSet = std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>>;
 
 /**
  * @brief Qt worker running the 3D active contour in its own thread.
  *
- * The worker owns a QThread and lives in it. run() only posts a request, so it returns
- * immediately and never blocks the interface. The segmentation runs until a stopping
- * condition is reached, then the final result is sent through a signal (queued to the
- * receivers). No intermediate result is published.
+ * Same principle and same commands as ImageProcessingWorker: the public methods can be called
+ * from any thread (typically the GUI thread), they only post a command to the worker thread and
+ * return immediately. The results are sent back through Qt signals, queued to the receivers.
  *
- * The contour starts from the default ellipsoid of the volume. 8-bit and 16-bit voxels
- * (signed or not) are supported.
+ * The contour starts from the default ellipsoid of the volume. 8-bit and 16-bit voxels (signed
+ * or not) are supported.
  *
- * @note Consecutive calls to run() are coalesced: only the latest request is run, and a
- *       run in progress is abandoned as soon as a newer request or cancel() arrives.
+ * Execution is a chain of short ticks processed by the worker event loop, so commands (pause,
+ * step, restart, ...) are handled between two ticks:
+ * - Interactive: one frame at most every kFrameIntervalMs, never ahead of the consumer
+ *   (see acknowledgeFrame()).
+ * - Converge: full speed, nothing is published until the end.
+ *
+ * @note A frame carries a copy of the level set (one byte per voxel).
  */
 class VolumeProcessingWorker : public QObject
 {
@@ -70,60 +71,169 @@ public:
     VolumeProcessingWorker& operator=(const VolumeProcessingWorker&) = delete;
 
     /**
-     * @brief Run the segmentation of a volume.
+     * @brief Prepare the segmentation of a volume.
      *
-     * Asynchronous. The volume is shared with the worker thread: it is never modified.
+     * Asynchronous: the volume is shared with the worker thread and never modified. Only the
+     * latest request is run. When it is ready, the worker is in the Ready state and the initial
+     * contour is published.
      *
      * @param volume Volume to segment.
      * @param config Computation settings.
-     * @return Generation of the request, given back by the result signals.
+     * @return Generation of the request, given back by the signals.
      */
-    quint64 run(std::shared_ptr<const AnyVolume> volume, const VolumeComputeConfig& config);
+    quint64 initialize(std::shared_ptr<const AnyVolume> volume, const VolumeComputeConfig& config);
 
     /**
-     * @brief Abandon the run in progress and the pending request, if any.
+     * @brief Start again from the initial contour, then run interactively.
+     */
+    void restart();
+
+    /**
+     * @brief Pause the execution, or resume it.
+     */
+    void togglePause();
+
+    /**
+     * @brief Advance by one iteration (pauses the execution when it runs).
+     */
+    void step();
+
+    /**
+     * @brief Run until a stopping condition, without publishing intermediate frames.
+     */
+    void converge();
+
+    /**
+     * @brief Abandon the pending request and the run in progress.
      *
-     * No result signal is sent for an abandoned request.
+     * The worker goes back to the Uninitialized state and releases the volume.
      */
     void cancel();
 
-signals:
-    /// The run of a request starts.
-    void runStarted(quint64 generation);
+    /**
+     * @brief Tell the worker that the last frame has been shown.
+     *
+     * In interactive mode, the worker does not compute a new frame before this call (or a
+     * timeout), so it never computes ahead of the display.
+     */
+    void acknowledgeFrame() noexcept;
 
-    /// The run of a request is over.
-    void runFinished(quint64 generation, fluvel::VolumeSegmentationResult result);
+signals:
+    /// Level set of a frame (initial, intermediate or final), for the given generation.
+    void levelSetUpdated(fluvel::VolumeLevelSet phi, quint64 generation);
+
+    /// State of the worker.
+    void stateChanged(fluvel::WorkerState state);
+
+    /// Statistics of the run, for the given generation.
+    void diagnosticsUpdated(fluvel_ip::ContourDiagnostics diag, bool streaming, quint64 generation);
 
     /// The request cannot be run (unsupported voxel type, volume too small, ...).
-    void runFailed(quint64 generation, QString message);
+    void initializationFailed(quint64 generation, QString message);
 
 private:
-    struct Request
+    /// Pending initialization request (latest one wins).
+    struct InitRequest
     {
         std::shared_ptr<const AnyVolume> volume;
         VolumeComputeConfig config;
         quint64 generation{0};
     };
 
-    /// Run the pending request (worker thread).
-    void runImpl();
+    using Clock = std::chrono::steady_clock;
 
-    /// Segment a volume of a supported voxel type (worker thread).
-    template <typename View>
-    void segment(const View& view, const Request& request);
+    // Command implementations, always executed in the worker thread.
+    void initializeImpl();
+    void restartImpl();
+    void togglePauseImpl();
+    void stepImpl();
+    void convergeImpl();
+    void cancelImpl();
 
-    /// True when a newer request or a cancellation has made @p generation obsolete.
-    bool isObsolete(quint64 generation) const noexcept;
+    /// Post a command to the worker thread.
+    template <typename F>
+    void post(F&& f);
 
+    /// Schedule the next tick (immediately when the delay is zero).
+    void scheduleTick(std::chrono::milliseconds delay = std::chrono::milliseconds{0});
+
+    /// Run a slice of work: some iterations, then publication.
+    void onTick();
+
+    /// Send the diagnostics and the level set.
+    void publish(bool streaming = false);
+
+    void suspend();
+    void resume();
+    void start();
+
+    /// One iteration, then publication (or end of the run).
+    void performStep();
+
+    /// One iteration of the algorithm. Returns false when the contour has stopped.
+    bool stepOnceAlgo();
+
+    /// Build the contour from the default ellipsoid.
+    void initializeActiveContour();
+
+    void finalizeAndPrepareNextRun();
+
+    void setMode(RunMode mode);
+    void setState(WorkerState state);
+    void resetMeasurement();
+
+    // Shared between threads.
     QThread thread_;
 
+    QTimer* tickTimer_{nullptr};
     QMutex requestMutex_;
-    std::optional<Request> pending_;
+    std::optional<InitRequest> pendingInit_;
 
-    /// Generation of the latest request (any thread). Incremented by cancel() too.
-    std::atomic<quint64> latestGeneration_{0};
+    std::atomic<bool> frameInFlight_{false};
+    std::atomic<bool> shuttingDown_{false};
+    std::atomic<quint64> initCount_{0};
+
+    // Used by the worker thread only.
+    quint64 generation_{0};
+
+    WorkerState state_{WorkerState::Uninitialized};
+    RunMode mode_{RunMode::Interactive};
+
+    std::shared_ptr<const AnyVolume> volume_;
+    VolumeComputeConfig config_{};
+
+    std::unique_ptr<fluvel_ip::BasicActiveContour<3>> activeContour_;
+
+    /// Duration of a slice of work in Converge mode, which leaves room for the commands.
+    static constexpr std::chrono::milliseconds kTimeSliceConvergeMs{50};
+
+    /// Interval between two frames in interactive mode (about 60 frames per second).
+    static constexpr std::chrono::milliseconds kFrameIntervalMs{16};
+
+    /// Maximum number of iterations computed for one frame.
+    static constexpr int kMaxIterationsPerFrame{10};
+
+    /// Compute time after which no more iteration is started for the current frame.
+    static constexpr std::chrono::milliseconds kFrameComputeBudgetMs{12};
+
+    /// Poll interval while the consumer has not acknowledged the last frame.
+    static constexpr std::chrono::milliseconds kAckPollMs{2};
+
+    /// Without acknowledgement after this delay, the worker goes on anyway.
+    static constexpr std::chrono::milliseconds kAckTimeoutMs{250};
+
+    Clock::time_point lastPublish_{};
+    Clock::time_point nextFrameDue_{};
+
+    bool tickScheduled_{false};
+
+    /// The initial contour has been shown.
+    bool initialShown_{false};
+
+    double computeSec_{0.0};
+    bool isMeasuring_{false};
 };
 
 } // namespace fluvel
 
-Q_DECLARE_METATYPE(fluvel::VolumeSegmentationResult)
+Q_DECLARE_METATYPE(fluvel::VolumeLevelSet)

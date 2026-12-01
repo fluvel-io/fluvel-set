@@ -97,32 +97,54 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 
     worker_ = std::make_unique<VolumeProcessingWorker>();
 
-    connect(worker_.get(), &VolumeProcessingWorker::runFinished, this,
-            [this](quint64 generation, const VolumeSegmentationResult& result)
+    connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
+            [this](const VolumeLevelSet& phi, quint64 generation)
             {
                 // The volume may have been replaced since the request.
                 if (generation != requestedGeneration_)
+                {
+                    worker_->acknowledgeFrame();
+                    return;
+                }
+
+                axialView_->setLevelSet(phi);
+                coronalView_->setLevelSet(phi);
+                sagittalView_->setLevelSet(phi);
+
+                // The worker computes the next frame once this one is shown.
+                worker_->acknowledgeFrame();
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::diagnosticsUpdated, this,
+            [this](const fluvel_ip::ContourDiagnostics& d, bool streaming, quint64 generation)
+            {
+                if (generation != requestedGeneration_)
                     return;
 
-                segmentAct_->setEnabled(true);
-
-                axialView_->setLevelSet(result.phi);
-                coronalView_->setLevelSet(result.phi);
-                sagittalView_->setLevelSet(result.phi);
-
-                const auto& d = result.diagnostics;
+                if (streaming)
+                {
+                    statusBar()->showMessage(tr("Iteration %1").arg(d.stepCount));
+                    return;
+                }
 
                 statusBar()->showMessage(
-                    tr("Segmentation done: %1 iterations in %2 s (%3), "
-                       "inside mean %4, outside mean %5")
+                    tr("Iteration %1 (%2), %3 s, inside mean %4, outside mean %5")
                         .arg(d.stepCount)
-                        .arg(d.elapsedSec, 0, 'f', 2)
                         .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
+                        .arg(d.elapsedSec, 0, 'f', 2)
                         .arg(d.meanInside.values().front())
                         .arg(d.meanOutside.values().front()));
             });
 
-    connect(worker_.get(), &VolumeProcessingWorker::runFailed, this,
+    connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
+            [this](WorkerState state)
+            {
+                // A new segmentation can be started once the previous one is over.
+                segmentAct_->setEnabled(state != WorkerState::Initializing &&
+                                        state != WorkerState::Running);
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
             [this](quint64 generation, const QString& message)
             {
                 if (generation != requestedGeneration_)
@@ -479,10 +501,10 @@ void VolumeWindow::startSegmentation()
 
     clearSegmentation();
 
-    segmentAct_->setEnabled(false);
     statusBar()->showMessage(tr("Segmentation in progress..."));
 
-    requestedGeneration_ = worker_->run(volume_, VolumeComputeConfig{});
+    requestedGeneration_ = worker_->initialize(volume_, VolumeComputeConfig{});
+    worker_->converge();
 }
 
 void VolumeWindow::clearSegmentation()
@@ -494,7 +516,7 @@ void VolumeWindow::clearSegmentation()
 
 void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
-    // A segmentation of the previous volume is abandoned.
+    // A segmentation of the previous volume is abandoned, and its results are ignored.
     worker_->cancel();
     requestedGeneration_ = 0;
     segmentAct_->setEnabled(true);
