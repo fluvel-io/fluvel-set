@@ -12,6 +12,8 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <type_traits>
+#include <variant>
 
 namespace fluvel_ip
 {
@@ -20,94 +22,193 @@ namespace fluvel_ip
 static_assert(int64_t{RegionParams::kMaxWeight} * 255 * 255 <= std::numeric_limits<int>::max(),
               "the gray speed must fit in an int");
 
-RegionGraySpeedModel::RegionGraySpeedModel(
+namespace
+{
+
+/// Intensity of a pixel of a 2D image.
+inline int64_t intensityAt(const ImageView& image, const Offset<2>& p)
+{
+    return static_cast<int64_t>(image.at(p[0], p[1]));
+}
+
+/// Intensity of a voxel of a volume.
+template <Voxel T>
+inline int64_t intensityAt(const VolumeView<T>& volume, const Offset<3>& p)
+{
+    return static_cast<int64_t>(volume.at(p[0], p[1], p[2]));
+}
+
+/// Intensity at a position of any supported volume view.
+inline int64_t intensityAt(const AnyView<3>& volume, const Offset<3>& p)
+{
+    return std::visit(
+        [&p](const auto& v)
+        {
+            return intensityAt(v, p);
+        },
+        volume);
+}
+
+/// Floating-point type of the means: float in 2D (8-bit sums), double for volumes (16-bit sums).
+template <int N>
+using MeanReal = std::conditional_t<N == 2, float, double>;
+
+} // namespace
+
+template <int N>
+BasicRegionGraySpeedModel<N>::BasicRegionGraySpeedModel(
     const RegionParams& params) /* optional parameter with RegionParams() */
     : params_(params)
 {
 }
 
-void RegionGraySpeedModel::onImageChanged(const ImageView& image, const ContourData& contour)
+template <int N>
+template <typename View>
+void BasicRegionGraySpeedModel<N>::accumulate(const View& image, const DiscreteLevelSetN& phi)
 {
-    assert(image.format() == ImageFormat::Gray8);
+    if constexpr (N == 2)
+    {
+        for (int y = 0; y < phi.height(); ++y)
+        {
+            for (int x = 0; x < phi.width(); ++x)
+            {
+                const int64_t intensity = intensityAt(image, Offset<2>{x, y});
+
+                sumTotal_ += intensity;
+
+                if (phi_value::isOutside(phi.at(x, y)))
+                {
+                    sumOutside_ += intensity;
+                    ++pixelCountOutside_;
+                }
+            }
+        }
+    }
+    else
+    {
+        for (int z = 0; z < phi.depth(); ++z)
+        {
+            for (int y = 0; y < phi.height(); ++y)
+            {
+                for (int x = 0; x < phi.width(); ++x)
+                {
+                    const int64_t intensity = intensityAt(image, Offset<3>{x, y, z});
+
+                    sumTotal_ += intensity;
+
+                    if (phi_value::isOutside(phi.at(x, y, z)))
+                    {
+                        sumOutside_ += intensity;
+                        ++pixelCountOutside_;
+                    }
+                }
+            }
+        }
+    }
+}
+
+template <int N>
+void BasicRegionGraySpeedModel<N>::onImageChanged(const AnyView<N>& image,
+                                                  const ContourDataN& contour)
+{
+    if constexpr (N == 2)
+        assert(image.format() == ImageFormat::Gray8);
 
     initialMeansChecked_ = false;
-    status_ = SpeedModelStatus::Ok;
+    this->status_ = SpeedModelStatus::Ok;
 
     image_ = image;
-    pixelCountTotal_ = image_.pixelCount();
+
+    const Offset<N> extents = viewExtents(image_);
+    pixelCountTotal_ = 1;
+    for (int axis = 0; axis < N; ++axis)
+        pixelCountTotal_ *= extents[axis];
 
     sumTotal_ = 0;
 
     sumOutside_ = 0;
     pixelCountOutside_ = 0;
 
-    const auto& phi = contour.phi();
-
-    for (int y = 0; y < phi.height(); ++y)
-    {
-        for (int x = 0; x < phi.width(); ++x)
-        {
-            const int64_t intensity = static_cast<int64_t>(image_.at(x, y));
-
-            sumTotal_ += intensity;
-
-            if (phi_value::isOutside(phi.at(x, y)))
+    if constexpr (N == 2)
+        accumulate(image_, contour.phi());
+    else
+        std::visit(
+            [&](const auto& v)
             {
-                sumOutside_ += intensity;
-                ++pixelCountOutside_;
-            }
-        }
-    }
+                accumulate(v, contour.phi());
+            },
+            image_);
 }
 
-void RegionGraySpeedModel::onStepCycle1()
+template <int N>
+void BasicRegionGraySpeedModel<N>::onStepCycle1()
 {
-    if (status_ != SpeedModelStatus::Ok)
+    if (this->status_ != SpeedModelStatus::Ok)
         return;
 
+    using Real = MeanReal<N>;
+
     if (pixelCountOutside_ >= 1)
-        meanOutside_ = std::lround(static_cast<float>(sumOutside_) / pixelCountOutside_);
+        meanOutside_ = std::lround(static_cast<Real>(sumOutside_) / pixelCountOutside_);
     else
-        status_ = SpeedModelStatus::RuntimeFailure;
+        this->status_ = SpeedModelStatus::RuntimeFailure;
 
     const int64_t sumInside = sumTotal_ - sumOutside_;
     const int64_t pixelCountInside = pixelCountTotal_ - pixelCountOutside_;
 
     if (pixelCountInside >= 1)
-        meanInside_ = std::lround(static_cast<float>(sumInside) / pixelCountInside);
+        meanInside_ = std::lround(static_cast<Real>(sumInside) / pixelCountInside);
     else
-        status_ = SpeedModelStatus::RuntimeFailure;
+        this->status_ = SpeedModelStatus::RuntimeFailure;
 
     if (!initialMeansChecked_)
     {
-        if (status_ == SpeedModelStatus::Ok)
+        if (this->status_ == SpeedModelStatus::Ok)
         {
             if (meanOutside_ == meanInside_)
-                status_ = SpeedModelStatus::InitFailed;
+                this->status_ = SpeedModelStatus::InitFailed;
 
             initialMeansChecked_ = true;
         }
     }
 }
 
-void RegionGraySpeedModel::computeSpeed(ContourPoint& point, const DiscreteLevelSet&)
+template <int N>
+void BasicRegionGraySpeedModel<N>::computeSpeed(ContourPointN& point, const DiscreteLevelSetN&)
 {
-    const int pxl = static_cast<int>(image_.at(point.x(), point.y()));
+    if constexpr (N == 2)
+    {
+        const int pxl = static_cast<int>(intensityAt(image_, point.position()));
 
-    const int diffOut = pxl - meanOutside_;
-    const int diffIn = pxl - meanInside_;
+        const int diffOut = pxl - meanOutside_;
+        const int diffIn = pxl - meanInside_;
 
-    // The weights are at most RegionParams::kMaxWeight and a difference is at
-    // most 255: the speed fits in an int (checked at the top of this file).
-    const int speed =
-        params_.lambdaOut * (math::square(diffOut)) - params_.lambdaIn * (math::square(diffIn));
+        // The weights are at most RegionParams::kMaxWeight and a difference is at
+        // most 255: the speed fits in an int (checked at the top of this file).
+        const int speed =
+            params_.lambdaOut * (math::square(diffOut)) - params_.lambdaIn * (math::square(diffIn));
 
-    point.setSpeed(speed_value::getDiscreteSpeed(speed));
+        point.setSpeed(speed_value::getDiscreteSpeed(speed));
+    }
+    else
+    {
+        // 16-bit voxels: a squared difference reaches 2^32, so the speed is computed on 64 bits.
+        const int64_t pxl = intensityAt(image_, point.position());
+
+        const int64_t diffOut = pxl - meanOutside_;
+        const int64_t diffIn = pxl - meanInside_;
+
+        const int64_t speed = int64_t{params_.lambdaOut} * math::square(diffOut) -
+                              int64_t{params_.lambdaIn} * math::square(diffIn);
+
+        point.setSpeed(speed_value::getDiscreteSpeed(speed));
+    }
 }
 
-void RegionGraySpeedModel::onSwitch(const ContourPoint& point, SwitchDirection direction)
+template <int N>
+void BasicRegionGraySpeedModel<N>::onSwitch(const ContourPointN& point, SwitchDirection direction)
 {
-    const int64_t intensity = static_cast<int64_t>(image_.at(point.x(), point.y()));
+    const int64_t intensity = intensityAt(image_, point.position());
 
     if (direction == SwitchDirection::In)
     {
@@ -121,10 +222,14 @@ void RegionGraySpeedModel::onSwitch(const ContourPoint& point, SwitchDirection d
     }
 }
 
-void RegionGraySpeedModel::fillDiagnostics(ContourDiagnostics& d) const
+template <int N>
+void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
     d.meanInside = ChannelVector(meanInside_);
     d.meanOutside = ChannelVector(meanOutside_);
 }
+
+template class BasicRegionGraySpeedModel<2>;
+template class BasicRegionGraySpeedModel<3>;
 
 } // namespace fluvel_ip

@@ -5,6 +5,10 @@
 
 #include "contour_types.hpp"
 #include "image_view.hpp"
+#include "volume_view.hpp"
+
+#include <cstdint>
+#include <variant>
 
 namespace fluvel_ip
 {
@@ -47,6 +51,13 @@ struct AnyViewOf<2>
     using type = ImageView;
 };
 
+/// Volumes: one alternative per supported voxel type.
+template <>
+struct AnyViewOf<3>
+{
+    using type = std::variant<VolumeView<uint8_t>, VolumeView<uint16_t>, VolumeView<int16_t>>;
+};
+
 template <int N>
 using AnyView = typename AnyViewOf<N>::type;
 
@@ -55,6 +66,26 @@ using AnyView = typename AnyViewOf<N>::type;
 inline Offset<2> viewExtents(const ImageView& image) noexcept
 {
     return {image.width(), image.height()};
+}
+
+/// Size of a volume view along each axis.
+template <Voxel T>
+[[nodiscard]]
+inline Offset<3> viewExtents(const VolumeView<T>& volume) noexcept
+{
+    return {volume.width(), volume.height(), volume.depth()};
+}
+
+/// Size of any supported volume view along each axis.
+[[nodiscard]]
+inline Offset<3> viewExtents(const AnyView<3>& volume) noexcept
+{
+    return std::visit(
+        [](const auto& v)
+        {
+            return viewExtents(v);
+        },
+        volume);
 }
 
 /**
