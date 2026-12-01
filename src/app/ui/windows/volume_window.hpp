@@ -4,8 +4,10 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "processing_worker_types.hpp"
 #include "volume_loader.hpp"
 
+#include <QIcon>
 #include <QMainWindow>
 
 #include <functional>
@@ -20,6 +22,7 @@ class QShowEvent;
 namespace fluvel
 {
 
+class AnimatedPushButton;
 class ContrastControl;
 class VolumeCursor;
 class VolumeProcessingWorker;
@@ -69,8 +72,17 @@ private:
     void openVolumeFile();
     void openRawVolume();
 
-    /// Runs the 3D segmentation of the displayed volume (result shown on the slices).
-    void startSegmentation();
+    /// Creates the toolbar that drives the segmentation (start, pause, step, converge).
+    void setupControlBar();
+
+    /// Prepares the segmentation of the displayed volume (the initial contour is shown).
+    void initializeSegmentation();
+
+    /// Enables the buttons and sets their texts and tooltips according to the worker state.
+    void updateButtonState(WorkerState state);
+
+    /// Sets the icons of the buttons according to the worker state.
+    void updateButtonIcons(WorkerState state);
 
     /// Removes the contour shown on the slices.
     void clearSegmentation();
@@ -103,7 +115,15 @@ private:
     QAction* openFolderAct_{nullptr};
     QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
-    QAction* segmentAct_{nullptr};
+
+    AnimatedPushButton* restartButton_{nullptr};
+    AnimatedPushButton* togglePauseButton_{nullptr};
+    AnimatedPushButton* stepButton_{nullptr};
+    AnimatedPushButton* convergeButton_{nullptr};
+
+    QIcon startResumeIcon_;
+    QIcon restartIcon_;
+    QIcon pauseIcon_;
 
     /// Runs the segmentation in its own thread.
     std::unique_ptr<VolumeProcessingWorker> worker_;

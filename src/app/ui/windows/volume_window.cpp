@@ -2,6 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "volume_window.hpp"
+#include "animated_push_button.hpp"
 
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
@@ -12,6 +13,7 @@
 #include "volume_slice_view.hpp"
 
 #include "file_utils.hpp"
+#include "icon_loader.hpp"
 
 #include <QAction>
 #include <QCloseEvent>
@@ -26,6 +28,7 @@
 #include <QSettings>
 #include <QShowEvent>
 #include <QStatusBar>
+#include <QToolBar>
 
 #include <algorithm>
 #include <utility>
@@ -139,9 +142,8 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
             [this](WorkerState state)
             {
-                // A new segmentation can be started once the previous one is over.
-                segmentAct_->setEnabled(state != WorkerState::Initializing &&
-                                        state != WorkerState::Running);
+                updateButtonState(state);
+                updateButtonIcons(state);
             });
 
     connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
@@ -150,11 +152,11 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 if (generation != requestedGeneration_)
                     return;
 
-                segmentAct_->setEnabled(true);
                 statusBar()->showMessage(tr("Segmentation failed: %1").arg(message));
             });
 
     setupMenus();
+    setupControlBar();
     setupDocks();
 
     setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)));
@@ -320,16 +322,6 @@ void VolumeWindow::setupMenus()
     fileMenu->addAction(openVolumeFileAct_);
     fileMenu->addAction(openRawAct_);
 
-    segmentAct_ = new QAction(tr("&Segment the volume"), this);
-    segmentAct_->setStatusTip(
-        tr("Segment the volume in 3D from a default ellipsoid. The contour is drawn on the "
-           "slices."));
-
-    auto* segmentationMenu = menuBar()->addMenu(tr("&Segmentation"));
-    segmentationMenu->addAction(segmentAct_);
-
-    connect(segmentAct_, &QAction::triggered, this, &VolumeWindow::startSegmentation);
-
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
     connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
@@ -494,17 +486,137 @@ void VolumeWindow::runLoad(
                              8000);
 }
 
-void VolumeWindow::startSegmentation()
+void VolumeWindow::setupControlBar()
+{
+    startResumeIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackStart,
+                                    ":/icons/media/media-playback-start-symbolic.svg");
+    restartIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaylistRepeat,
+                                ":/icons/media/media-playlist-repeat-symbolic.svg");
+    pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
+                              ":/icons/media/media-playback-pause-symbolic.svg");
+
+    restartButton_ = new AnimatedPushButton(tr("Start"));
+    restartButton_->setToolTip(tr("Run the active contour."));
+    restartButton_->setIcon(startResumeIcon_);
+
+    togglePauseButton_ = new AnimatedPushButton(tr("Resume"));
+    togglePauseButton_->setTransitionEffect(TransitionEffect::Flip);
+    togglePauseButton_->setClickAnimation(ClickAnimation::None);
+    togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
+    togglePauseButton_->setIcon(pauseIcon_);
+
+    stepButton_ = new AnimatedPushButton(tr("Step"));
+    stepButton_->setToolTip(tr("Advance the active contour by one iteration."));
+    stepButton_->setIcon(
+        il::loadIcon(QIcon::ThemeIcon::GoNext, ":/icons/actions/go-next-symbolic.svg"));
+    stepButton_->setAutoRepeat(true);
+    stepButton_->setAutoRepeatDelay(300);
+    stepButton_->setAutoRepeatInterval(100);
+
+    convergeButton_ = new AnimatedPushButton(tr("Converge"));
+    convergeButton_->setToolTip(tr("Run until completion without displaying intermediate steps."));
+    convergeButton_->setIcon(il::loadIcon(QIcon::ThemeIcon::MediaSeekForward,
+                                          ":/icons/media/media-seek-forward-symbolic.svg"));
+
+    const int w = AnimatedPushButton::recommendedWidth(
+        *restartButton_,
+        {tr("Start"), tr("Restart"), tr("Pause"), tr("Resume"), tr("Step"), tr("Converge")});
+
+    for (AnimatedPushButton* button :
+         {restartButton_, togglePauseButton_, stepButton_, convergeButton_})
+    {
+        button->setFixedWidth(w);
+        button->setEnabled(false); // until the worker is ready
+    }
+
+    auto* bar = new QToolBar(tr("Segmentation"), this);
+    bar->setObjectName("volume_toolbar_segmentation"); // required by saveState()/restoreState()
+    bar->setMovable(false);
+
+    bar->addWidget(restartButton_);
+    bar->addWidget(togglePauseButton_);
+    bar->addWidget(stepButton_);
+    bar->addWidget(convergeButton_);
+
+    addToolBar(Qt::TopToolBarArea, bar);
+
+    connect(restartButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->restart();
+            });
+    connect(togglePauseButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->togglePause();
+            });
+    connect(stepButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->step();
+            });
+    connect(convergeButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->converge();
+            });
+}
+
+void VolumeWindow::initializeSegmentation()
 {
     if (!volume_ || volume_->isEmpty())
         return;
 
-    clearSegmentation();
-
-    statusBar()->showMessage(tr("Segmentation in progress..."));
-
+    // The worker publishes the initial contour once ready: the slices show it.
     requestedGeneration_ = worker_->initialize(volume_, VolumeComputeConfig{});
-    worker_->converge();
+
+    statusBar()->showMessage(tr("Preparing the segmentation..."));
+}
+
+void VolumeWindow::updateButtonState(WorkerState state)
+{
+    const bool enabled = state != WorkerState::Uninitialized && state != WorkerState::Initializing;
+
+    restartButton_->setEnabled(enabled);
+    stepButton_->setEnabled(enabled);
+    convergeButton_->setEnabled(enabled);
+    togglePauseButton_->setEnabled(state == WorkerState::Running ||
+                                   state == WorkerState::Suspended);
+
+    if (state == WorkerState::Ready)
+    {
+        restartButton_->setText(tr("Start"));
+        restartButton_->setToolTip(tr("Run the active contour."));
+    }
+    else if (state == WorkerState::Running || state == WorkerState::Suspended)
+    {
+        restartButton_->setText(tr("Restart"));
+        restartButton_->setToolTip(tr("Restart the active contour from its initial state."));
+    }
+
+    if (state == WorkerState::Running)
+    {
+        togglePauseButton_->setText(tr("Pause"));
+        togglePauseButton_->setToolTip(tr("Suspend execution and display the current state."));
+    }
+    else if (state == WorkerState::Suspended)
+    {
+        togglePauseButton_->setText(tr("Resume"));
+        togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
+    }
+}
+
+void VolumeWindow::updateButtonIcons(WorkerState state)
+{
+    if (state == WorkerState::Ready)
+        restartButton_->setIcon(startResumeIcon_);
+    else if (state == WorkerState::Running || state == WorkerState::Suspended)
+        restartButton_->setIcon(restartIcon_);
+
+    if (state == WorkerState::Running)
+        togglePauseButton_->setAnimatedIcon(pauseIcon_);
+    else if (state == WorkerState::Suspended)
+        togglePauseButton_->setAnimatedIcon(startResumeIcon_);
 }
 
 void VolumeWindow::clearSegmentation()
@@ -519,7 +631,6 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     // A segmentation of the previous volume is abandoned, and its results are ignored.
     worker_->cancel();
     requestedGeneration_ = 0;
-    segmentAct_->setEnabled(true);
 
     volume_ = std::move(volume);
 
@@ -542,6 +653,8 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
         contrastControl_->setLimits(lowest, highest, volume_->defaultWindow(),
                                     volume_->type() != VoxelType::Float32, volume_->histogram());
     }
+
+    initializeSegmentation();
 }
 
 void VolumeWindow::updateProbe()
