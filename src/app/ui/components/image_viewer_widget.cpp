@@ -329,6 +329,7 @@ void ImageViewerWidget::setLayers(const QVector<PointLayer>& layers)
         item->setPoints(layers[i].points);
         item->setScale(layers[i].scale);
         item->setSmooth(layers[i].smooth);
+        item->setPointSize(layers[i].pointSize);
         layerColors_[i] = layers[i].color;
         layerVisible_[i] = layers[i].visible;
     }

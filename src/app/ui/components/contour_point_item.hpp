@@ -5,7 +5,10 @@
 
 #include <QGraphicsItem>
 #include <QPoint>
+#include <QSizeF>
 #include <QVector>
+
+class QPainter;
 
 namespace fluvel
 {
@@ -62,6 +65,15 @@ public:
     void setSmooth(bool smooth);
 
     /**
+     * @brief Sets the size of a point, in the coordinates of the points.
+     *
+     * The default size (1 x 1) draws the points with the pen. Any other size draws each
+     * point as a filled rectangle of this size, centered on the point, so that the points of
+     * a boundary touch each other when the image is stretched.
+     */
+    void setPointSize(const QSizeF& size);
+
+    /**
      * @brief Sets the drawing color.
      *
      * @param color Contour color.
@@ -90,6 +102,9 @@ protected:
     /** @} */
 
 private:
+    /// Draws each point as a filled rectangle of the point size.
+    void paintRects(QPainter* painter) const;
+
     /// Computes the bounding rectangle of the current points (stroke included).
     QRectF computeBoundingRect() const;
 
@@ -97,6 +112,7 @@ private:
     QRectF boundingRect_{0.0, 0.0, 1.0, 1.0};
     QColor color_{Qt::red};
     bool smooth_{false};
+    QSizeF pointSize_{1.0, 1.0};
 };
 
 } // namespace fluvel
