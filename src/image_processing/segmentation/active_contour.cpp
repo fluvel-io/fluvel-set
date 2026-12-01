@@ -18,14 +18,15 @@ namespace fluvel_ip
 
 // Definitions
 template <int N>
-BasicActiveContour<N>::BasicActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
+BasicActiveContour<N>::BasicActiveContour(BasicContourData<N> initialContour,
+                                          std::unique_ptr<BasicSpeedModel<N>> speedModel,
                              const ActiveContourParams& params)
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
     , params_(params)
     , internalSpeedModel_(params_.diskRadius, cd_.phi_.extents())
-    , switchInMapping_(BoundarySwitchMapping::makeSwitchIn(cd_))
-    , switchOutMapping_(BoundarySwitchMapping::makeSwitchOut(cd_))
+    , switchInMapping_(BasicBoundarySwitchMapping<N>::makeSwitchIn(cd_))
+    , switchOutMapping_(BasicBoundarySwitchMapping<N>::makeSwitchOut(cd_))
     , currentMapping_(&switchInMapping_)
     , ed_(cd_)
 {
@@ -339,7 +340,7 @@ void BasicActiveContour<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
 }
 
 template <int N>
-void BasicActiveContour<N>::updateSpeeds(ContourPoints& boundary)
+void BasicActiveContour<N>::updateSpeeds(BasicContourPoints<N>& boundary)
 {
     assert(!isStopped());
 
@@ -398,7 +399,10 @@ void BasicActiveContour<N>::updateStateCycle2()
         else if (state_ == PhaseState::Cycle2 &&
                  params_.failureMode == FailureHandlingMode::StopOnFailure)
         {
-            checkHausdorffStoppingCondition();
+            // The Hausdorff condition exists in 2D only: in other dimensions the contour
+            // stops when its lists converge or at the iteration limit.
+            if constexpr (N == 2)
+                checkHausdorffStoppingCondition();
         }
 
         if (!isStopped())
@@ -411,6 +415,7 @@ void BasicActiveContour<N>::updateStateCycle2()
 
 template <int N>
 void BasicActiveContour<N>::checkHausdorffStoppingCondition()
+    requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2 &&
            params_.failureMode == FailureHandlingMode::StopOnFailure);
@@ -454,6 +459,7 @@ void BasicActiveContour<N>::checkHausdorffStoppingCondition()
 
 template <int N>
 void BasicActiveContour<N>::calculateShapesIntersection()
+    requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2);
 
@@ -470,7 +476,7 @@ void BasicActiveContour<N>::calculateShapesIntersection()
 template <int N>
 void BasicActiveContour<N>::update(const AnyView<N>& image)
 {
-    assert(image.width() == cd_.phi().width() && image.height() == cd_.phi().height());
+    assert(viewExtents(image) == cd_.phi().extents());
 
     state_ = PhaseState::Cycle1;
     ed_.resetExecutionState();

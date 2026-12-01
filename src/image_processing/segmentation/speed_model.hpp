@@ -50,6 +50,13 @@ struct AnyViewOf<2>
 template <int N>
 using AnyView = typename AnyViewOf<N>::type;
 
+/// Size of a 2D view along each axis.
+[[nodiscard]]
+inline Offset<2> viewExtents(const ImageView& image) noexcept
+{
+    return {image.width(), image.height()};
+}
+
 /**
  * @brief Interface for speed models used in active contour evolution.
  *
