@@ -225,8 +225,24 @@ void BasicRegionGraySpeedModel<N>::onSwitch(const ContourPointN& point, SwitchDi
 template <int N>
 void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
-    d.meanInside = ChannelVector(meanInside_);
-    d.meanOutside = ChannelVector(meanOutside_);
+    // The sums follow every switch of the contour, whereas the means used by the speed are only
+    // refreshed at the start of cycle 1: the means shown are recomputed from the current sums
+    // (the means of the speed are left untouched).
+    using Real = MeanReal<N>;
+
+    int meanOut = meanOutside_;
+    int meanIn = meanInside_;
+
+    if (pixelCountOutside_ >= 1)
+        meanOut = std::lround(static_cast<Real>(sumOutside_) / pixelCountOutside_);
+
+    const int64_t pixelCountInside = pixelCountTotal_ - pixelCountOutside_;
+
+    if (pixelCountInside >= 1)
+        meanIn = std::lround(static_cast<Real>(sumTotal_ - sumOutside_) / pixelCountInside);
+
+    d.meanInside = ChannelVector(meanIn);
+    d.meanOutside = ChannelVector(meanOut);
 }
 
 template class BasicRegionGraySpeedModel<2>;

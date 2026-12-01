@@ -464,6 +464,10 @@ void VolumeSliceView::refreshContour()
     layers[kOuter].color = toQColor(style.outerColor);
     layers[kInner].color = toQColor(style.innerColor);
 
+    // Joins the points: the boundary of a slice is not a dotted line.
+    layers[kOuter].smooth = true;
+    layers[kInner].smooth = true;
+
     viewer_->setLayers(layers);
 }
 
