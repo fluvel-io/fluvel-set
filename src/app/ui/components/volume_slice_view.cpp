@@ -3,12 +3,15 @@
 
 #include "volume_slice_view.hpp"
 
+#include "application_settings_types.hpp"
 #include "autofit_behavior.hpp"
+#include "color_adapters.hpp"
 #include "drag_behavior.hpp"
 #include "image_adapters.hpp"
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
+#include "point_layer.hpp"
 #include "volume_cursor.hpp"
 #include "volume_plane_style.hpp"
 
@@ -360,6 +363,7 @@ void VolumeSliceView::refresh()
         shownIndex_ = -1;
         viewer_->setImage({});
         viewer_->setText({});
+        viewer_->setLayers({});
         indexLabel_->clear();
         updateCrosshair();
         return;
@@ -385,6 +389,82 @@ void VolumeSliceView::refresh()
 
     indexLabel_->setText(
         QStringLiteral("%1 / %2").arg(shownIndex_ + 1).arg(slider_->maximum() + 1));
+
+    refreshContour();
+}
+
+void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+{
+    phi_ = std::move(phi);
+
+    refreshContour();
+}
+
+void VolumeSliceView::refreshContour()
+{
+    const bool matches = phi_ && volume_ && !volume_->isEmpty() && shownIndex_ >= 0 &&
+                         phi_->width() == volume_->width() && phi_->height() == volume_->height() &&
+                         phi_->depth() == volume_->depth();
+
+    if (!matches)
+    {
+        viewer_->setLayers({});
+        return;
+    }
+
+    constexpr int kOuter = 0;
+    constexpr int kInner = 1;
+
+    QVector<PointLayer> layers(2);
+
+    // Same drawing as the 2D contour: a point at the center of each pixel of the boundary.
+    constexpr qreal kPixelCenterOffset{0.5};
+
+    // The voxels of the displayed slice (the cutting axis is fixed, the two others are scanned).
+    const int width = volume_->width();
+    const int height = volume_->height();
+    const int depth = volume_->depth();
+
+    const int xBegin = axis_ == fluvel_ip::VolumeAxis::Sagittal ? shownIndex_ : 0;
+    const int xEnd = axis_ == fluvel_ip::VolumeAxis::Sagittal ? shownIndex_ + 1 : width;
+    const int yBegin = axis_ == fluvel_ip::VolumeAxis::Coronal ? shownIndex_ : 0;
+    const int yEnd = axis_ == fluvel_ip::VolumeAxis::Coronal ? shownIndex_ + 1 : height;
+    const int zBegin = axis_ == fluvel_ip::VolumeAxis::Axial ? shownIndex_ : 0;
+    const int zEnd = axis_ == fluvel_ip::VolumeAxis::Axial ? shownIndex_ + 1 : depth;
+
+    for (int z = zBegin; z < zEnd; ++z)
+    {
+        for (int y = yBegin; y < yEnd; ++y)
+        {
+            for (int x = xBegin; x < xEnd; ++x)
+            {
+                const fluvel_ip::PhiValue value = phi_->at(x, y, z);
+
+                int layer = -1;
+
+                if (value == fluvel_ip::PhiValue::ExteriorBoundary)
+                    layer = kOuter;
+                else if (value == fluvel_ip::PhiValue::InteriorBoundary)
+                    layer = kInner;
+
+                if (layer < 0)
+                    continue;
+
+                const auto [column, row] = volume_->pixelOf(axis_, x, y, z);
+
+                // The image is stretched along x when the voxels are not cubic.
+                layers[layer].points.emplace_back((column + kPixelCenterOffset) * columnScale_,
+                                                  row + kPixelCenterOffset);
+            }
+        }
+    }
+
+    const ContourStyleConfig style;
+
+    layers[kOuter].color = toQColor(style.outerColor);
+    layers[kInner].color = toQColor(style.innerColor);
+
+    viewer_->setLayers(layers);
 }
 
 } // namespace fluvel

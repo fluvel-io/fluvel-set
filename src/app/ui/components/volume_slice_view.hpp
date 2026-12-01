@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "contour_types.hpp"
 
 #include <QPoint>
 #include <QPointF>
@@ -66,6 +67,14 @@ public:
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
+    /**
+     * @brief Draws the boundaries of a level set over the slices (shared, not copied).
+     *
+     * The inner and the outer boundary are drawn like the 2D contour. A null pointer, or a
+     * level set that does not have the size of the volume, removes them.
+     */
+    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+
 signals:
     /// Emitted when the displayed slice changes.
     void sliceChanged(int index);
@@ -78,6 +87,9 @@ signals:
 
 private:
     void refresh();
+
+    /// Shows the boundaries of the level set that cross the displayed slice.
+    void refreshContour();
 
     /// Follows the cursor: shows the right slice and places the crosshair.
     void onCursorMoved();
@@ -102,6 +114,7 @@ private:
     fluvel_ip::VolumeAxis axis_;
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
 
     VolumeCursor* ownCursor_{nullptr};
     VolumeCursor* cursor_{nullptr};
