@@ -59,6 +59,7 @@ set(ip_src
 
     ${SEGMENTATION_DIR}/active_contour.cpp
     ${SEGMENTATION_DIR}/active_contour.hpp
+    ${SEGMENTATION_DIR}/bounded_hausdorff.hpp
 
     ${SEGMENTATION_DIR}/speed_model.hpp
 

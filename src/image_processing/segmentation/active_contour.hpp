@@ -4,6 +4,7 @@
 #pragma once
 
 #include "active_contour_types.hpp"
+#include "bounded_hausdorff.hpp"
 #include "contour_data.hpp"
 #include "contour_diagnostics.hpp"
 #include "majority_internal_speed.hpp"
@@ -34,13 +35,13 @@ constexpr size_t kInitialSpeedArrayAllocSize{10000u};
 template <int N>
 struct BasicBoundarySwitchMapping
 {
-    BasicContourPoints<N>& fromBoundary;    //!< Source boundary (points to remove from).
-    BasicContourPoints<N>& toBoundary;      //!< Destination boundary (points to add to).
-    SpeedValue requiredSpeedSign;   //!< Required speed sign to trigger the switch.
-    PhiValue currentToAdjacentVal;  //!< Phi value for adjacent transition.
-    PhiValue neighborFromRegionVal; //!< Phi value for neighbor in source region.
-    PhiValue neighborToBoundaryVal; //!< Phi value for neighbor in destination boundary.
-    PhiValue redundantToRegionVal;  //!< Phi value for redundant region update.
+    BasicContourPoints<N>& fromBoundary; //!< Source boundary (points to remove from).
+    BasicContourPoints<N>& toBoundary;   //!< Destination boundary (points to add to).
+    SpeedValue requiredSpeedSign;        //!< Required speed sign to trigger the switch.
+    PhiValue currentToAdjacentVal;       //!< Phi value for adjacent transition.
+    PhiValue neighborFromRegionVal;      //!< Phi value for neighbor in source region.
+    PhiValue neighborToBoundaryVal;      //!< Phi value for neighbor in destination boundary.
+    PhiValue redundantToRegionVal;       //!< Phi value for redundant region update.
 
     /**
      * @brief Creates a mapping for a "switch in" operation.
@@ -86,7 +87,7 @@ struct EvolutionData
 
     bool didMove{true}; //!< Indicates if the contour moved during Cycle1.
 
-    Shape lOutShape;   //!< Outer boundary shape at the end of the current Cycle2.
+    Shape lOutShape;     //!< Outer boundary shape at the end of the current Cycle2.
     Shape previousShape; //!< Outer boundary shape at the end of the previous Cycle2.
 
     int previousStepCount{0}; //!< Step count at the previous Cycle2.
@@ -97,6 +98,9 @@ struct EvolutionData
         std::numeric_limits<float>::quiet_NaN()}; //!< Current normalized Hausdorff distance.
 
     PointSet intersection; //!< Intersection between current and previous shapes.
+
+    BasicContourPoints<3> previousBoundary3D; //!< 3D: outer boundary at the previous check.
+    BoundedHausdorff<3> boundaryDistance3D;   //!< 3D: distance between two successive boundaries.
 
     StoppingStatus stoppingStatus{StoppingStatus::None}; //!< Current stopping condition.
 
@@ -148,7 +152,6 @@ struct EvolutionData
 template <int N>
 class BasicActiveContour
 {
-
 public:
     /**
      * @brief Constructs an active contour instance.
@@ -158,8 +161,9 @@ public:
      * @param params Algorithm parameters (optional).
      *        Defaults to ActiveContourParams{}.
      */
-    BasicActiveContour(BasicContourData<N> initialContour, std::unique_ptr<BasicSpeedModel<N>> speedModel,
-                  const ActiveContourParams& params = {});
+    BasicActiveContour(BasicContourData<N> initialContour,
+                       std::unique_ptr<BasicSpeedModel<N>> speedModel,
+                       const ActiveContourParams& params = {});
 
     /**
      * @brief Updates the contour with a new input image.
@@ -364,6 +368,15 @@ private:
      */
     void checkHausdorffStoppingCondition()
         requires(N == 2);
+
+    /**
+     * @brief Checks the 3D equivalent of the Hausdorff stopping condition.
+     *
+     * Same rule as in 2D, on the outer boundary: the distance (as a percentage of the diagonal
+     * of the grid) is computed up to 2 %, which is all the rule needs.
+     */
+    void checkBoundaryStoppingCondition()
+        requires(N == 3);
 
     /**
      * @brief Computes intersection between current and previous shapes.

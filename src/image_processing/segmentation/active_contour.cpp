@@ -8,8 +8,9 @@
 #include "shape_conversion.hpp"
 #include "speed_model.hpp"
 
+#include <algorithm>
 #include <cassert>
-#include <cstddef>
+#include <cmath>
 #include <cstdlib>
 #include <utility>
 
@@ -20,7 +21,7 @@ namespace fluvel_ip
 template <int N>
 BasicActiveContour<N>::BasicActiveContour(BasicContourData<N> initialContour,
                                           std::unique_ptr<BasicSpeedModel<N>> speedModel,
-                             const ActiveContourParams& params)
+                                          const ActiveContourParams& params)
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
     , params_(params)
@@ -399,10 +400,12 @@ void BasicActiveContour<N>::updateStateCycle2()
         else if (state_ == PhaseState::Cycle2 &&
                  params_.failureMode == FailureHandlingMode::StopOnFailure)
         {
-            // The Hausdorff condition exists in 2D only: in other dimensions the contour
-            // stops when its lists converge or at the iteration limit.
+            // The distance between two successive contours is the Hausdorff distance in 2D,
+            // and its capped version in 3D.
             if constexpr (N == 2)
                 checkHausdorffStoppingCondition();
+            else if constexpr (N == 3)
+                checkBoundaryStoppingCondition();
         }
 
         if (!isStopped())
@@ -452,6 +455,55 @@ void BasicActiveContour<N>::checkHausdorffStoppingCondition()
         // swap the shapes in constant time O(1)
         // to prepare data for the next periodic check of the hausdorff condition
         ed_.lOutShape.swap(ed_.previousShape);
+        ed_.previousStepCount = ed_.stepCount;
+        ed_.previousHausdorff = ed_.hausdorffDistance;
+    }
+}
+
+template <int N>
+void BasicActiveContour<N>::checkBoundaryStoppingCondition()
+    requires(N == 3)
+{
+    assert(state_ == PhaseState::Cycle2 &&
+           params_.failureMode == FailureHandlingMode::StopOnFailure);
+
+    const float stepDelta = float(ed_.stepCount - ed_.previousStepCount);
+
+    const Offset<3>& extents = cd_.phi().extents();
+
+    // Diagonal of the grid, between the first and the last voxel (as in 2D).
+    const float dx = float(extents[0] - 1);
+    const float dy = float(extents[1] - 1);
+    const float dz = float(extents[2] - 1);
+    const float diagonal = std::sqrt(dx * dx + dy * dy + dz * dz);
+
+    // Same cadence and thresholds as the 2D condition, relative to the size of the grid.
+    if (stepDelta >= diagonal / 20.f)
+    {
+        constexpr float kMaxNormalizedDistance = 2.f;
+
+        const float sizeFactor = 100.f / diagonal;
+
+        // The first check only records the boundary: there is nothing to compare it to.
+        if (!ed_.previousBoundary3D.empty())
+        {
+            const float maxDistance = kMaxNormalizedDistance / sizeFactor;
+
+            const float distance = ed_.boundaryDistance3D.distance(
+                cd_.outerBoundary(), ed_.previousBoundary3D, extents, maxDistance);
+
+            ed_.hausdorffDistance = sizeFactor * distance;
+            const float deltaHausdorff = ed_.previousHausdorff - ed_.hausdorffDistance;
+
+            if (ed_.hausdorffDistance < 1.f ||
+                (ed_.hausdorffDistance < 2.f && deltaHausdorff < 0.f))
+            {
+                ed_.stoppingStatus = StoppingStatus::Hausdorff;
+                stop();
+            }
+        }
+
+        ed_.previousBoundary3D = cd_.outerBoundary();
         ed_.previousStepCount = ed_.stepCount;
         ed_.previousHausdorff = ed_.hausdorffDistance;
     }
