@@ -501,5 +501,6 @@ void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
 
 // Only the 2D case exists for now; other dimensions fail at link time.
 template class BasicActiveContour<2>;
+template class BasicActiveContour<3>;
 
 } // namespace fluvel_ip

@@ -188,5 +188,6 @@ private:
 using MajorityInternalSpeed = BasicMajorityInternalSpeed<2>;
 
 extern template class BasicMajorityInternalSpeed<2>;
+extern template class BasicMajorityInternalSpeed<3>;
 
 } // namespace fluvel_ip

@@ -79,5 +79,6 @@ void BasicMajorityInternalSpeed<N>::computeSpeed(BasicContourPoint<N>& point,
 
 // Only the 2D case exists for now; other dimensions fail at link time.
 template class BasicMajorityInternalSpeed<2>;
+template class BasicMajorityInternalSpeed<3>;
 
 } // namespace fluvel_ip
