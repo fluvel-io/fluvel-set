@@ -22,6 +22,7 @@ namespace fluvel
 
 class ContrastControl;
 class VolumeCursor;
+class VolumeProcessingWorker;
 class VolumeProjectionView;
 class VolumeSliceView;
 
@@ -41,6 +42,8 @@ class VolumeWindow final : public QMainWindow
 
 public:
     explicit VolumeWindow(QWidget* parent = nullptr);
+
+    ~VolumeWindow() override;
 
     /// Replaces the displayed volume.
     void setVolume(std::shared_ptr<const AnyVolume> volume);
@@ -65,6 +68,12 @@ private:
     void updateProbe();
     void openVolumeFile();
     void openRawVolume();
+
+    /// Runs the 3D segmentation of the displayed volume (result shown on the slices).
+    void startSegmentation();
+
+    /// Removes the contour shown on the slices.
+    void clearSegmentation();
 
     /// Loads the files (with a progress dialog) and displays the volume.
     void loadFiles(const QStringList& files, const QString& sourceName);
@@ -94,6 +103,13 @@ private:
     QAction* openFolderAct_{nullptr};
     QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
+    QAction* segmentAct_{nullptr};
+
+    /// Runs the segmentation in its own thread.
+    std::unique_ptr<VolumeProcessingWorker> worker_;
+
+    /// Generation of the segmentation requested last (0 when none is wanted).
+    quint64 requestedGeneration_{0};
 };
 
 } // namespace fluvel

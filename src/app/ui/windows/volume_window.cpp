@@ -7,6 +7,7 @@
 #include "raw_volume_dialog.hpp"
 #include "volume_cursor.hpp"
 #include "volume_loader.hpp"
+#include "volume_processing_worker.hpp"
 #include "volume_projection_view.hpp"
 #include "volume_slice_view.hpp"
 
@@ -94,6 +95,43 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     setCentralWidget(central);
     setDockNestingEnabled(true);
 
+    worker_ = std::make_unique<VolumeProcessingWorker>();
+
+    connect(worker_.get(), &VolumeProcessingWorker::runFinished, this,
+            [this](quint64 generation, const VolumeSegmentationResult& result)
+            {
+                // The volume may have been replaced since the request.
+                if (generation != requestedGeneration_)
+                    return;
+
+                segmentAct_->setEnabled(true);
+
+                axialView_->setLevelSet(result.phi);
+                coronalView_->setLevelSet(result.phi);
+                sagittalView_->setLevelSet(result.phi);
+
+                const auto& d = result.diagnostics;
+
+                statusBar()->showMessage(
+                    tr("Segmentation done: %1 iterations in %2 s (%3), "
+                       "inside mean %4, outside mean %5")
+                        .arg(d.stepCount)
+                        .arg(d.elapsedSec, 0, 'f', 2)
+                        .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
+                        .arg(d.meanInside.values().front())
+                        .arg(d.meanOutside.values().front()));
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::runFailed, this,
+            [this](quint64 generation, const QString& message)
+            {
+                if (generation != requestedGeneration_)
+                    return;
+
+                segmentAct_->setEnabled(true);
+                statusBar()->showMessage(tr("Segmentation failed: %1").arg(message));
+            });
+
     setupMenus();
     setupDocks();
 
@@ -107,6 +145,8 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     if (settings.contains("ui_geometry/volume_window_state"))
         restoreState(settings.value("ui_geometry/volume_window_state").toByteArray());
 }
+
+VolumeWindow::~VolumeWindow() = default;
 
 QDockWidget* VolumeWindow::addSliceDock(const QString& title, const QString& objectName,
                                         fluvel_ip::VolumeAxis axis, VolumeSliceView*& view)
@@ -257,6 +297,16 @@ void VolumeWindow::setupMenus()
     fileMenu->addSeparator();
     fileMenu->addAction(openVolumeFileAct_);
     fileMenu->addAction(openRawAct_);
+
+    segmentAct_ = new QAction(tr("&Segment the volume"), this);
+    segmentAct_->setStatusTip(
+        tr("Segment the volume in 3D from a default ellipsoid. The contour is drawn on the "
+           "slices."));
+
+    auto* segmentationMenu = menuBar()->addMenu(tr("&Segmentation"));
+    segmentationMenu->addAction(segmentAct_);
+
+    connect(segmentAct_, &QAction::triggered, this, &VolumeWindow::startSegmentation);
 
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
@@ -422,9 +472,36 @@ void VolumeWindow::runLoad(
                              8000);
 }
 
+void VolumeWindow::startSegmentation()
+{
+    if (!volume_ || volume_->isEmpty())
+        return;
+
+    clearSegmentation();
+
+    segmentAct_->setEnabled(false);
+    statusBar()->showMessage(tr("Segmentation in progress..."));
+
+    requestedGeneration_ = worker_->run(volume_, VolumeComputeConfig{});
+}
+
+void VolumeWindow::clearSegmentation()
+{
+    axialView_->setLevelSet(nullptr);
+    coronalView_->setLevelSet(nullptr);
+    sagittalView_->setLevelSet(nullptr);
+}
+
 void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
+    // A segmentation of the previous volume is abandoned.
+    worker_->cancel();
+    requestedGeneration_ = 0;
+    segmentAct_->setEnabled(true);
+
     volume_ = std::move(volume);
+
+    clearSegmentation();
 
     axialView_->setVolume(volume_);
     coronalView_->setVolume(volume_);
