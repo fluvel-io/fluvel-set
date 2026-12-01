@@ -383,6 +383,20 @@ struct VideoComputeConfig
 };
 
 /**
+ * @brief Computation settings of a volume session.
+ *
+ * Volumes use the 3D connectivities (Six, Eighteen, TwentySix) and the gray speed model.
+ */
+struct VolumeComputeConfig
+{
+    static constexpr fluvel_ip::Connectivity kDefaultConnectivity{fluvel_ip::Connectivity::Six};
+
+    fluvel_ip::Connectivity connectivity = kDefaultConnectivity;
+    fluvel_ip::ActiveContourParams contourParams{};
+    fluvel_ip::RegionParams regionParams{};
+};
+
+/**
  * @brief Complete settings for a video session.
  *
  * Includes both computation and display configuration.

@@ -499,7 +499,7 @@ void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
     externalSpeedModel_->fillDiagnostics(d);
 }
 
-// Only the 2D case exists for now; other dimensions fail at link time.
+// The 2D and 3D cases are instantiated; other dimensions fail at link time.
 template class BasicActiveContour<2>;
 template class BasicActiveContour<3>;
 

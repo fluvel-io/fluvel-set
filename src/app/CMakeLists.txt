@@ -238,6 +238,9 @@ set(app_src
     ${CORE_DIR}/image_processing_worker.cpp
     ${CORE_DIR}/image_processing_worker.hpp
 
+    ${CORE_DIR}/volume_processing_worker.cpp
+    ${CORE_DIR}/volume_processing_worker.hpp
+
     ${CORE_DIR}/video_processing_thread.cpp
     ${CORE_DIR}/video_processing_thread.hpp
 
