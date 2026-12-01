@@ -4,6 +4,7 @@
 #pragma once
 
 #include "grid.hpp"
+#include "neighborhood.hpp"
 
 #include <cassert>
 #include <concepts>
@@ -328,20 +329,53 @@ struct ContourPointsSet
  * @brief Pixel connectivity used by the algorithm.
  *
  * Determines neighborhood definition:
- * - Four: 4-connected grid
- * - Eight: 8-connected grid
+ * - Four: 4-connected grid (2D)
+ * - Eight: 8-connected grid (2D)
+ * - Six: 6-connected grid, the neighbors by the faces (3D)
+ * - Eighteen: 18-connected grid, the neighbors by the faces and the edges (3D)
+ * - TwentySix: 26-connected grid, all the neighbors (3D)
+ *
+ * The 2D connectivities are the only ones valid in 2D, and the 3D ones in 3D.
+ * The values of Four and Eight are stored in the settings: new values are only added
+ * at the end.
  */
 enum class Connectivity
 {
     Four,
-    Eight
+    Eight,
+    Six,
+    Eighteen,
+    TwentySix
 };
+
+/**
+ * @brief Check that a connectivity exists in a grid of N dimensions.
+ *
+ * @tparam N Number of dimensions of the grid.
+ */
+template <int N>
+[[nodiscard]]
+constexpr bool isValidConnectivity(Connectivity connectivity) noexcept
+{
+    static_assert(N == 2 || N == 3, "Connectivities exist for 2D and 3D grids only.");
+
+    if constexpr (N == 2)
+    {
+        return connectivity == Connectivity::Four || connectivity == Connectivity::Eight;
+    }
+    else
+    {
+        return connectivity == Connectivity::Six || connectivity == Connectivity::Eighteen ||
+               connectivity == Connectivity::TwentySix;
+    }
+}
 
 /**
  * @brief Number of neighbors of a point for a connectivity.
  *
  * They are the first entries of neighborOffsets<N, N>(), where the face
- * neighbors come first. Only the 2D connectivities exist for now.
+ * neighbors come first. A connectivity that does not exist in N dimensions
+ * gives the neighbors by the faces.
  *
  * @tparam N Number of dimensions of the grid.
  */
@@ -349,10 +383,30 @@ template <int N>
 [[nodiscard]]
 constexpr std::size_t neighborCount(Connectivity connectivity) noexcept
 {
-    static_assert(N == 2, "Only the 2D connectivities (Four, Eight) exist so far.");
+    static_assert(N == 2 || N == 3, "Connectivities exist for 2D and 3D grids only.");
 
-    return connectivity == Connectivity::Eight ? 8 : 4;
+    if constexpr (N == 2)
+    {
+        return connectivity == Connectivity::Eight ? 8 : 4;
+    }
+    else
+    {
+        if (connectivity == Connectivity::Eighteen)
+            return 18;
+
+        if (connectivity == Connectivity::TwentySix)
+            return 26;
+
+        return 6;
+    }
 }
+
+// The counts are the sizes of the neighbor tables of neighborhood.hpp.
+static_assert(neighborCount<2>(Connectivity::Four) == neighborOffsets<2, 1>().size());
+static_assert(neighborCount<2>(Connectivity::Eight) == neighborOffsets<2, 2>().size());
+static_assert(neighborCount<3>(Connectivity::Six) == neighborOffsets<3, 1>().size());
+static_assert(neighborCount<3>(Connectivity::Eighteen) == neighborOffsets<3, 2>().size());
+static_assert(neighborCount<3>(Connectivity::TwentySix) == neighborOffsets<3, 3>().size());
 
 /**
  * @brief Convert connectivity to string.
@@ -365,6 +419,12 @@ inline constexpr const char* to_string(Connectivity connectivity)
             return "4";
         case Connectivity::Eight:
             return "8";
+        case Connectivity::Six:
+            return "6";
+        case Connectivity::Eighteen:
+            return "18";
+        case Connectivity::TwentySix:
+            return "26";
     }
 
     return "4";
@@ -379,6 +439,12 @@ inline Connectivity connectivityFromString(std::string_view c)
         return Connectivity::Four;
     if (c == "8")
         return Connectivity::Eight;
+    if (c == "6")
+        return Connectivity::Six;
+    if (c == "18")
+        return Connectivity::Eighteen;
+    if (c == "26")
+        return Connectivity::TwentySix;
 
     return Connectivity::Four;
 }
