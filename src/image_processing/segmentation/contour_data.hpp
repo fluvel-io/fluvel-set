@@ -250,7 +250,7 @@ private:
     /**
      * @brief Flood fill used during phi reconstruction.
      */
-    void floodFill(const Point2D_i& seed, PhiValue targetValue, PhiValue replacementValue);
+    void floodFill(const Offset<N>& seed, PhiValue targetValue, PhiValue replacementValue);
 
     /**
      * @brief Remove redundant points in both boundaries if needed.

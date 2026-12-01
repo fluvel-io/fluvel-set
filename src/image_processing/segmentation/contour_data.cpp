@@ -3,10 +3,10 @@
 
 #include "boundary_factory.hpp"
 #include "contour_data.hpp"
+#include "flood_fill.hpp"
 #include "neighborhood.hpp"
 
 #include <cstddef>
-#include <stack>
 #include <utility>
 
 namespace fluvel_ip
@@ -206,7 +206,7 @@ void BasicContourData<N>::definePhiFromLists()
 
     for (const auto& point : innerBoundary_)
     {
-        floodFill({point.x(), point.y()}, PhiValue::OutsideRegion, PhiValue::InsideRegion);
+        floodFill(point.position(), PhiValue::OutsideRegion, PhiValue::InsideRegion);
 
         phi_.at(point.position()) = PhiValue::InteriorBoundary;
     }
@@ -215,62 +215,10 @@ void BasicContourData<N>::definePhiFromLists()
 }
 
 template <int N>
-void BasicContourData<N>::floodFill(const Point2D_i& seed, PhiValue targetValue, PhiValue replacementValue)
+void BasicContourData<N>::floodFill(const Offset<N>& seed, PhiValue targetValue,
+                                    PhiValue replacementValue)
 {
-    if (targetValue != replacementValue && phi_.valid(seed))
-    {
-        std::stack<Point2D_i> seedsStack;
-        // top seed coordinates (x_ts,y_ts) and x for scan the row
-        int x;
-        bool spanUp, spanDown;
-
-        seedsStack.push(seed);
-
-        while (!seedsStack.empty())
-        {
-            // unstack the top seed
-            const auto [x_ts, y_ts] = seedsStack.top();
-
-            seedsStack.pop();
-
-            // x initialization at the left-most point of the seed
-            x = x_ts;
-            while (x > 0 && phi_.at(x - 1, y_ts) == targetValue)
-                x--;
-
-            spanUp = false;
-            spanDown = false;
-
-            // pixels are treated row-wise
-            while (x < phi_.width() && phi_.at(x, y_ts) == targetValue)
-            {
-                phi_.at(x, y_ts) = replacementValue;
-
-                if (!spanUp && y_ts > 0 && phi_.at(x, y_ts - 1) == targetValue)
-                {
-                    seedsStack.emplace(x, y_ts - 1);
-                    spanUp = true;
-                }
-                else if (spanUp && y_ts > 0 && phi_.at(x, y_ts - 1) != targetValue)
-                {
-                    spanUp = false;
-                }
-
-                if (!spanDown && y_ts < phi_.height() - 1 && phi_.at(x, y_ts + 1) == targetValue)
-                {
-                    seedsStack.emplace(x, y_ts + 1);
-                    spanDown = true;
-                }
-                else if (spanDown && y_ts < phi_.height() - 1 &&
-                         phi_.at(x, y_ts + 1) != targetValue)
-                {
-                    spanDown = false;
-                }
-
-                ++x;
-            }
-        }
-    }
+    fluvel_ip::floodFill(phi_, seed, targetValue, replacementValue);
 }
 
 template <int N>

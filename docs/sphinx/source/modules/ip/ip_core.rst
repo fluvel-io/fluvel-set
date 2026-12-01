@@ -54,5 +54,8 @@ segmentation and analysis algorithms.
 .. doxygenfile:: neighborhood.hpp
 
 
+.. doxygenfile:: flood_fill.hpp
+
+
 .. doxygenfile:: elapsed_timer.hpp
 

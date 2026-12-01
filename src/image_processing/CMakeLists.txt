@@ -89,6 +89,7 @@ set(ip_src
     ${ANALYSIS_DIR}/histogram.hpp
 
 
+    ${CORE_DIR}/flood_fill.hpp
     ${CORE_DIR}/grid.hpp
     ${CORE_DIR}/image_format.hpp
     ${CORE_DIR}/image_view.hpp
