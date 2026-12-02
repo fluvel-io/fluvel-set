@@ -39,7 +39,6 @@ namespace fluvel
 namespace
 {
 
-constexpr auto kAxisKey = "volume/mip_axis";
 constexpr auto kPlanesKey = "volume/mip_planes";
 constexpr auto kModeKey = "volume/mip_mode";
 constexpr auto kDepthKey = "volume/mip_depth";
@@ -91,6 +90,16 @@ fluvel_ip::ProjectionCamera cameraOf(fluvel_ip::VolumeAxis axis)
     }
 
     return {0.0, 0.0};
+}
+
+/// Camera of the oblique view: three quarters (45 degrees to the left), seen from above (30
+/// degrees), the patient looking toward the left and the bottom of the screen. It is the view
+/// shown at start.
+fluvel_ip::ProjectionCamera obliqueCamera()
+{
+    constexpr double kDegree = std::numbers::pi / 180.0;
+
+    return {-45.0 * kDegree, 30.0 * kDegree};
 }
 
 /// Brings an angle back to [-pi, pi].
@@ -210,12 +219,20 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
         }));
     viewer_->setInteraction(interaction);
 
+    obliqueButton_ = new QRadioButton(tr("Oblique"), this);
+    obliqueButton_->setToolTip(tr("Three-quarter view from above."));
+
     buttons_[indexOf(fluvel_ip::VolumeAxis::Axial)] = new QRadioButton(tr("Axial"), this);
     buttons_[indexOf(fluvel_ip::VolumeAxis::Coronal)] = new QRadioButton(tr("Coronal"), this);
     buttons_[indexOf(fluvel_ip::VolumeAxis::Sagittal)] = new QRadioButton(tr("Sagittal"), this);
 
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch(1);
+
+    // Same behavior as the other buttons (see below).
+    obliqueButton_->setAutoExclusive(false);
+    buttonRow->addWidget(obliqueButton_);
+    connect(obliqueButton_, &QRadioButton::clicked, this, &VolumeProjectionView::setObliqueView);
 
     for (std::size_t i = 0; i < buttons_.size(); ++i)
     {
@@ -304,17 +321,11 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     layout->addLayout(modeRow);
     layout->addLayout(buttonRow);
 
-    // The first time, the view of the front of the patient (coronal) is the usual one.
+    // The oblique view is always the one at start: it shows the volume best.
     const QSettings settings;
-    const int saved =
-        settings.value(kAxisKey, static_cast<int>(fluvel_ip::VolumeAxis::Coronal)).toInt();
 
-    const auto axis = saved >= 0 && saved < static_cast<int>(buttons_.size())
-                          ? static_cast<fluvel_ip::VolumeAxis>(saved)
-                          : fluvel_ip::VolumeAxis::Coronal;
-
-    camera_ = cameraOf(axis);
-    updateButtons(axis);
+    camera_ = obliqueCamera();
+    updateButtons(std::nullopt, true);
 
     // The combo must show the restored mode, not only the view use it.
     const int savedModeIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
@@ -476,11 +487,15 @@ void VolumeProjectionView::settingsChanged()
 
 void VolumeProjectionView::setView(fluvel_ip::VolumeAxis axis)
 {
-    QSettings settings;
-    settings.setValue(kAxisKey, static_cast<int>(axis));
-
     camera_ = cameraOf(axis);
     updateButtons(axis);
+    requestImage(true);
+}
+
+void VolumeProjectionView::setObliqueView()
+{
+    camera_ = obliqueCamera();
+    updateButtons(std::nullopt, true);
     requestImage(true);
 }
 
@@ -501,8 +516,11 @@ bool VolumeProjectionView::isBusy() const
     return busy_;
 }
 
-void VolumeProjectionView::updateButtons(std::optional<fluvel_ip::VolumeAxis> checked)
+void VolumeProjectionView::updateButtons(std::optional<fluvel_ip::VolumeAxis> checked,
+                                         bool obliqueChecked)
 {
+    obliqueButton_->setChecked(obliqueChecked);
+
     for (std::size_t i = 0; i < buttons_.size(); ++i)
         buttons_[i]->setChecked(checked && indexOf(*checked) == i);
 }

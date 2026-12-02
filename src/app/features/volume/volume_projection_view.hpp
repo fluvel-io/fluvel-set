@@ -33,10 +33,10 @@ class VolumeCursor;
  * @brief Maximum intensity projection (MIP) of a volume that can be turned with the mouse.
  *
  * Dragging with the left button turns the volume (around the vertical axis and the horizontal
- * axis of the screen); the right button adjusts the contrast, as in the slice views. Three
- * radio buttons put the volume back in the axial, coronal or sagittal view (the chosen one is
- * remembered between two runs, coronal the first time). A small compass shows where the
- * patient is.
+ * axis of the screen); the right button adjusts the contrast, as in the slice views. Four
+ * radio buttons put the volume back in the oblique (three quarters, seen from above), axial,
+ * coronal or sagittal view. The oblique view is the one shown at start. A small compass shows
+ * where the patient is.
  *
  * A list chooses what a pixel takes from the voxels behind it: the largest value (MIP), the
  * largest value after a fade with the distance, so that what is near is not hidden by brighter
@@ -70,6 +70,9 @@ public:
 
     /// Puts the volume back in the axial, coronal or sagittal view.
     void setView(fluvel_ip::VolumeAxis axis);
+
+    /// Puts the volume in the oblique view: three quarters, seen from above.
+    void setObliqueView();
 
     /// Direction of the view.
     fluvel_ip::ProjectionCamera camera() const;
@@ -130,7 +133,8 @@ private:
      * that follow the camera at once.
      */
     void updatePlanes();
-    void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked);
+    /// Checks the button of the given view (none after the volume has been turned by hand).
+    void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked, bool obliqueChecked = false);
 
     /// True for the modes where the slider is a threshold (local and surface).
     bool usesThreshold() const;
@@ -188,6 +192,7 @@ private:
 
     /// The planes as an image, when they are hidden behind a surface.
     QGraphicsPixmapItem* planeImageItem_{nullptr};
+    QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};
