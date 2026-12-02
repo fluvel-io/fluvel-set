@@ -34,6 +34,18 @@
 #include <algorithm>
 #include <utility>
 
+namespace
+{
+// Directory in which the next file dialog opens: the folder of a file, and the parent of a
+// folder (the next folder looked for is more likely a neighbor than one of its sub-folders).
+QString startDirectoryAfter(const QString& path, bool isFolder)
+{
+    const QString cleaned = QDir::cleanPath(path);
+
+    return isFolder ? QFileInfo(cleaned).absolutePath() : QFileInfo(path).absolutePath();
+}
+} // namespace
+
 namespace fluvel
 {
 
@@ -383,7 +395,7 @@ void VolumeWindow::openFolder()
     if (folder.isEmpty())
         return;
 
-    settings.setValue("history/last_volume_directory", folder);
+    settings.setValue("history/last_volume_directory", startDirectoryAfter(folder, true));
 
     if (loadFolderAt(folder))
         recentVolumes_->add("folder:" + folder);
@@ -500,7 +512,7 @@ void VolumeWindow::openRecentEntry(const QString& entry)
     const QString kind = entry.left(colon);
     const QString path = entry.mid(colon + 1);
 
-    // The entry goes first in the list again when its loading succeeds.
+    // On success, the next file dialog opens next to the entry and the entry goes first again.
     bool loaded = false;
 
     if (kind == "folder")
@@ -517,8 +529,13 @@ void VolumeWindow::openRecentEntry(const QString& entry)
             loaded = loadFiles({path}, QFileInfo(path).fileName());
     }
 
-    if (loaded)
-        recentVolumes_->add(entry);
+    if (!loaded)
+        return;
+
+    QSettings().setValue("history/last_volume_directory",
+                         startDirectoryAfter(path, kind == "folder"));
+
+    recentVolumes_->add(entry);
 }
 
 bool VolumeWindow::runLoad(
