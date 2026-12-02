@@ -14,6 +14,10 @@
 #include <memory>
 
 class QCloseEvent;
+class QDragEnterEvent;
+class QDragLeaveEvent;
+class QDragMoveEvent;
+class QDropEvent;
 class QAction;
 class QDockWidget;
 class QLabel;
@@ -63,6 +67,12 @@ protected:
     void showEvent(QShowEvent* event) override;
     void closeEvent(QCloseEvent* event) override;
 
+    /// Files, a folder or a series of images dropped on the window are opened as a volume.
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragMoveEvent(QDragMoveEvent* event) override;
+    void dragLeaveEvent(QDragLeaveEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
+
 private:
     void setupMenus();
     void openImageSeries();
@@ -80,6 +90,9 @@ private:
 
     /// Opens a recent entry: its kind (folder, series, volume, raw) then a colon and its path.
     void openRecentEntry(const QString& entry);
+
+    /// Shows (or hides) a light veil over the window while something is dragged over it.
+    void showDropOverlay(bool shown);
 
     /// Creates the toolbar that drives the segmentation (start, pause, step, converge).
     void setupControlBar();
@@ -116,6 +129,12 @@ private:
     void setupDocks();
 
     std::shared_ptr<const AnyVolume> volume_;
+
+    /// Veil shown over the window while a drop is possible.
+    QWidget* dropOverlay_{nullptr};
+
+    /// True while what is dragged over the window can be opened (checked when it enters).
+    bool dropPossible_{false};
 
     VolumeCursor* cursor_{nullptr};
     QLabel* probeLabel_{nullptr};

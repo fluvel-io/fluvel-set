@@ -20,16 +20,23 @@
 #include <QCloseEvent>
 #include <QDir>
 #include <QDockWidget>
+#include <QDragEnterEvent>
+#include <QDragLeaveEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QLabel>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QMimeData>
 #include <QProgressDialog>
 #include <QSettings>
 #include <QShowEvent>
 #include <QStatusBar>
+#include <QTimer>
 #include <QToolBar>
+#include <QUrl>
 
 #include <algorithm>
 #include <utility>
@@ -51,6 +58,76 @@ namespace fluvel
 
 namespace
 {
+
+/// What a drop on the window contains, and so how it is opened.
+enum class DropKind
+{
+    None,       ///< Nothing that can be opened.
+    Folder,     ///< A folder of images (a series).
+    VolumeFile, ///< A NRRD, MetaImage or NIfTI file.
+    RawFile,    ///< A raw volume: its sizes are asked.
+    Images      ///< One image (maybe multi-page) or several (the slices).
+};
+
+struct Drop
+{
+    DropKind kind{DropKind::None};
+    QStringList paths;
+};
+
+bool endsWithOneOf(const QString& name, std::initializer_list<const char*> suffixes)
+{
+    return std::any_of(suffixes.begin(), suffixes.end(),
+                       [&name](const char* suffix)
+                       {
+                           return name.endsWith(QLatin1String(suffix));
+                       });
+}
+
+/// Tells what the dropped URLs are. Mixed or unknown files are refused.
+Drop classifyDrop(const QList<QUrl>& urls)
+{
+    QStringList paths;
+
+    for (const QUrl& url : urls)
+    {
+        if (!url.isLocalFile())
+            return {};
+
+        paths << url.toLocalFile();
+    }
+
+    if (paths.isEmpty())
+        return {};
+
+    if (paths.size() == 1)
+    {
+        const QFileInfo info(paths.first());
+        const QString name = info.fileName().toLower();
+
+        if (info.isDir())
+            return {DropKind::Folder, paths};
+
+        if (endsWithOneOf(name, {".nrrd", ".nhdr", ".mha", ".mhd", ".nii", ".nii.gz"}))
+            return {DropKind::VolumeFile, paths};
+
+        if (endsWithOneOf(name, {".raw", ".bin", ".vol", ".img", ".dat"}))
+            return {DropKind::RawFile, paths};
+    }
+
+    // Reading every file of a long series to check it would be slow: the first one is checked
+    // and the loader reports a file that cannot be read.
+    const bool onlyFiles = std::all_of(paths.begin(), paths.end(),
+                                       [](const QString& path)
+                                       {
+                                           return QFileInfo(path).isFile();
+                                       });
+
+    if (onlyFiles && file_utils::isSupportedImage(paths.first()))
+        return {DropKind::Images, paths};
+
+    return {};
+}
 
 /// Demo volume embedded in the application (see resources/data/MRHead.README.md).
 constexpr auto kDemoVolumePath = ":/data/MRHead.nrrd";
@@ -113,6 +190,15 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     central->setMaximumSize(0, 0);
     setCentralWidget(central);
     setDockNestingEnabled(true);
+
+    // A drop anywhere on the window opens a volume. The viewers do not take drops themselves.
+    setAcceptDrops(true);
+
+    dropOverlay_ = new QWidget(this);
+    dropOverlay_->setAttribute(Qt::WA_TransparentForMouseEvents);
+    dropOverlay_->setAttribute(Qt::WA_StyledBackground);
+    dropOverlay_->setStyleSheet("background-color: rgba(100, 150, 255, 40);");
+    dropOverlay_->hide();
 
     worker_ = std::make_unique<VolumeProcessingWorker>();
 
@@ -806,6 +892,111 @@ void VolumeWindow::updateProbe()
                                                                : QString::number(value, 'f', 0);
 
     probeLabel_->setText(tr("Voxel (%1, %2, %3)   Value: %4").arg(x).arg(y).arg(z).arg(text));
+}
+
+void VolumeWindow::showDropOverlay(bool shown)
+{
+    if (shown)
+    {
+        dropOverlay_->setGeometry(rect());
+        dropOverlay_->raise();
+    }
+
+    dropOverlay_->setVisible(shown);
+}
+
+void VolumeWindow::dragEnterEvent(QDragEnterEvent* event)
+{
+    // Checked once here: the mouse then moves over the window many times.
+    dropPossible_ = classifyDrop(event->mimeData()->urls()).kind != DropKind::None;
+
+    if (!dropPossible_)
+    {
+        event->ignore();
+        return;
+    }
+
+    showDropOverlay(true);
+    event->acceptProposedAction();
+}
+
+void VolumeWindow::dragMoveEvent(QDragMoveEvent* event)
+{
+    if (dropPossible_)
+        event->acceptProposedAction();
+    else
+        event->ignore();
+}
+
+void VolumeWindow::dragLeaveEvent(QDragLeaveEvent* event)
+{
+    dropPossible_ = false;
+    showDropOverlay(false);
+    QMainWindow::dragLeaveEvent(event);
+}
+
+void VolumeWindow::dropEvent(QDropEvent* event)
+{
+    dropPossible_ = false;
+    showDropOverlay(false);
+
+    const Drop drop = classifyDrop(event->mimeData()->urls());
+
+    if (drop.kind == DropKind::None)
+    {
+        event->ignore();
+        return;
+    }
+
+    event->acceptProposedAction();
+
+    // The loading blocks (progress dialog, raw dialog): leave the drop first, so that the file
+    // manager is not kept waiting.
+    QTimer::singleShot(0, this,
+                       [this, drop]
+                       {
+                           const QString& first = drop.paths.first();
+
+                           switch (drop.kind)
+                           {
+                               case DropKind::Folder:
+                                   openRecentEntry("folder:" + first);
+                                   break;
+
+                               case DropKind::VolumeFile:
+                                   openRecentEntry("volume:" + first);
+                                   break;
+
+                               case DropKind::RawFile:
+                                   openRecentEntry("raw:" + first);
+                                   break;
+
+                               case DropKind::Images:
+                               {
+                                   // One file is a multi-page file: its pages are the slices.
+                                   if (drop.paths.size() == 1)
+                                   {
+                                       openRecentEntry("series:" + first);
+                                       break;
+                                   }
+
+                                   const QStringList ordered =
+                                       volume_loader::sortedNaturally(drop.paths);
+                                   const QString folder = QFileInfo(ordered.first()).absolutePath();
+
+                                   QSettings().setValue("history/last_volume_directory", folder);
+
+                                   // Several files are stored as their folder.
+                                   if (loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
+                                       recentVolumes_->add("folder:" + folder);
+
+                                   break;
+                               }
+
+                               case DropKind::None:
+                                   break;
+                           }
+                       });
 }
 
 void VolumeWindow::showEvent(QShowEvent* event)

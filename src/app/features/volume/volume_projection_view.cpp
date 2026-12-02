@@ -186,6 +186,8 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     view.miniMapSize = ViewConfig::kCompactMiniMapSize;
 
     viewer_ = new ImageViewerWidget(view, this);
+    // The volume window takes the drops, wherever they fall on it.
+    viewer_->setAcceptDrops(false);
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
     viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
