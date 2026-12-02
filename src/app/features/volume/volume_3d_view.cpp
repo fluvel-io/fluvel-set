@@ -65,11 +65,46 @@ struct PaletteStop
 };
 
 /// The colors of a palette (at most 8): a gray palette has none.
-std::vector<PaletteStop> paletteStops(Palette3D palette)
+std::vector<PaletteStop> paletteStops(Palette3D palette, const fluvel_ip::VoxelWindow& window)
 {
     switch (palette)
     {
+        case Palette3D::AnatomyCt:
+        {
+            // The tissues of a CT are at known values (Hounsfield units): air and lung, fat, soft
+            // tissue, vessels with contrast, bone. The places are those of the values in the
+            // contrast window, so the colors stay on their tissue when the window moves.
+            struct Tissue
+            {
+                double value;
+                float red;
+                float green;
+                float blue;
+            };
+
+            static constexpr Tissue kTissues[] = {
+                {-1000.0, 0.00f, 0.00f, 0.10f}, {-600.0, 0.30f, 0.35f, 0.60f},
+                {-100.0, 0.95f, 0.82f, 0.40f},  {30.0, 0.88f, 0.45f, 0.42f},
+                {200.0, 0.80f, 0.15f, 0.15f},   {350.0, 0.93f, 0.90f, 0.80f},
+                {1000.0, 1.00f, 1.00f, 1.00f}};
+
+            const double width = window.high - window.low;
+
+            if (!(width > 0.0))
+                return {};
+
+            std::vector<PaletteStop> stops;
+
+            for (const Tissue& tissue : kTissues)
+            {
+                stops.push_back({tissue.red, tissue.green, tissue.blue,
+                                 static_cast<float>((tissue.value - window.low) / width)});
+            }
+
+            return stops;
+        }
         case Palette3D::Anatomy:
+        case Palette3D::AnatomyMri:
             return {{0.00f, 0.00f, 0.00f, 0.00f},
                     {0.35f, 0.12f, 0.14f, 0.20f},
                     {0.78f, 0.43f, 0.43f, 0.45f},
@@ -347,6 +382,9 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     // The same range as the contrast control: the values it can reach.
     const auto [lowest, highest] = volume_->displayRange();
     const fluvel_ip::VoxelWindow standard = volume_->defaultWindow();
+
+    // A CT in Hounsfield units has air near -1000 and bone above 300, an MRI has no such range.
+    looksLikeCt_ = lowest <= -300.0 && highest >= 400.0;
 
     lowest_ = std::min(lowest, standard.low);
     highest_ = std::max(highest, standard.high);
@@ -635,7 +673,13 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
 
         params.contour[0] = static_cast<float>(contourLayer_);
 
-        const std::vector<PaletteStop> stops = paletteStops(palette_);
+        // "Anatomy" is the CT palette for what looks like a CT, the MRI one for the rest.
+        const Palette3D palette =
+            palette_ == Palette3D::Anatomy
+                ? (looksLikeCt_ ? Palette3D::AnatomyCt : Palette3D::AnatomyMri)
+                : palette_;
+
+        const std::vector<PaletteStop> stops = paletteStops(palette, window_);
 
         params.contour[1] = static_cast<float>(stops.size());
 

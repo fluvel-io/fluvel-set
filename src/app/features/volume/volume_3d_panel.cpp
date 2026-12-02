@@ -95,11 +95,14 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     paletteCombo_ = new QComboBox(this);
     paletteCombo_->addItem(tr("Gray"), static_cast<int>(Palette3D::Gray));
     paletteCombo_->addItem(tr("Anatomy"), static_cast<int>(Palette3D::Anatomy));
+    paletteCombo_->addItem(tr("Anatomy CT"), static_cast<int>(Palette3D::AnatomyCt));
+    paletteCombo_->addItem(tr("Anatomy MRI"), static_cast<int>(Palette3D::AnatomyMri));
     paletteCombo_->addItem(tr("Fire"), static_cast<int>(Palette3D::Fire));
     paletteCombo_->addItem(tr("Ice"), static_cast<int>(Palette3D::Ice));
     paletteCombo_->addItem(tr("Spectrum"), static_cast<int>(Palette3D::Spectrum));
     paletteCombo_->setToolTip(
-        tr("Colors of the image, from the bottom to the top of the contrast window."));
+        tr("Colors of the image. Anatomy looks at the values to choose between CT (the colors "
+           "follow the tissues) and MRI (the colors follow the contrast window)."));
 
     auto* modeRow = new QHBoxLayout;
     modeRow->addWidget(modeCombo_);

@@ -41,11 +41,15 @@ enum class Render3DMode : int
 /// scale of the values (a CT in Hounsfield units, an MRI).
 enum class Palette3D : int
 {
-    Gray = 0,     ///< No color.
-    Anatomy = 1,  ///< Dark red, rose, pink, ivory: tissues, as in an anatomy book.
-    Fire = 2,     ///< Black, red, orange, yellow, white.
-    Ice = 3,      ///< Black, blue, cyan, white.
-    Spectrum = 4, ///< Violet, blue, green, yellow, red.
+    Gray = 0, ///< No color.
+    Anatomy =
+        1,    ///< The tissues in the colors of an anatomy book: CT or MRI, found from the values.
+    Fire = 2, ///< Black, red, orange, yellow, white.
+    Ice = 3,  ///< Black, blue, cyan, white.
+    Spectrum = 4,  ///< Violet, blue, green, yellow, red.
+    AnatomyCt = 5, ///< Anatomy for a CT in Hounsfield units: the colors follow the tissues (air,
+                   ///< fat, soft tissue, vessels, bone) whatever the contrast window.
+    AnatomyMri = 6, ///< Anatomy for an MRI: dark red, rose, pink, ivory over the contrast window.
 };
 
 /**
@@ -192,6 +196,9 @@ private:
     bool contourVisible_{true};
     int contourLayer_{0};
     Palette3D palette_{Palette3D::Gray};
+
+    /// True if the values look like a CT in Hounsfield units (see uploadVolume()).
+    bool looksLikeCt_{false};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).
