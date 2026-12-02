@@ -21,6 +21,7 @@
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
 #include "pixel_info_behavior.hpp"
+#include "recent_files_menu.hpp"
 
 #include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
@@ -304,24 +305,6 @@ void ImageWindow::setupActions()
 
     openAct_->setIcon(openIcon);
 
-    clearAct_ = new QAction(tr("Clear recent files"), this);
-
-    QIcon deleteIcon =
-        il::loadIcon(QIcon::ThemeIcon::EditClear, ":/icons/actions/edit-clear-history.svg");
-
-    clearAct_->setIcon(deleteIcon);
-
-    QIcon recentIcon = il::loadIcon(QIcon::ThemeIcon::DocumentOpenRecent,
-                                    ":/icons/file/document-open-recent-symbolic.svg");
-
-    for (auto& act : recentFileActs_)
-    {
-        act = new QAction(this);
-        act->setVisible(false);
-
-        act->setIcon(recentIcon);
-    }
-
     hausdorffAct_ = new QAction(tr("Ha&usdorff distance..."), this);
     hausdorffAct_->setStatusTip(tr("Compute the Hausdorff distance."));
     hausdorffAct_->setShortcut(tr("Ctrl+A"));
@@ -357,13 +340,8 @@ void ImageWindow::setupMenus()
     fileMenu_ = new QMenu(tr("&File"), this);
     fileMenu_->addAction(openAct_);
 
-    separatorAct_ = fileMenu_->addSeparator();
-    for (auto& act : recentFileActs_)
-    {
-        fileMenu_->addAction(act);
-    }
-
-    fileMenu_->addAction(clearAct_);
+    recentFiles_ = new RecentFilesMenu(fileMenu_, "history/recent_files", kMaxRecentFiles,
+                                       tr("Clear recent files"), this);
 
     analysisMenu_ = new QMenu(tr("&Analysis"), this);
     analysisMenu_->addAction(hausdorffAct_);
@@ -448,8 +426,6 @@ void ImageWindow::applyInitialSettings()
         config.compute.downscale.downscaleEnabled || config.compute.processing.hasActiveProcessing();
 
     displayBar_->updateBackgroundAvailability(preprocessing);
-
-    updateRecentFileActions();
 }
 
 void ImageWindow::setupConnections()
@@ -710,18 +686,7 @@ void ImageWindow::setupUserActionsConnections()
                 emit fileSelected(fileName);
             });
 
-    for (auto* act : recentFileActs_)
-    {
-        connect(act, &QAction::triggered, this,
-                [this, act]()
-                {
-                    const QString fileName = act->data().toString();
-                    if (!fileName.isEmpty())
-                        emit fileSelected(fileName);
-                });
-    }
-
-    connect(clearAct_, &QAction::triggered, this, &ImageWindow::clearRecentFiles);
+    connect(recentFiles_, &RecentFilesMenu::entryChosen, this, &ImageWindow::fileSelected);
 
     // ---   3rd menu   ---
 
@@ -787,60 +752,6 @@ void ImageWindow::setupFileEventConnections()
     connect(imageController_, &ImageController::imageOpened, this, &ImageWindow::onFileOpened);
 }
 
-void ImageWindow::setCurrentFile(const QString& fileName)
-{
-    QSettings settings;
-    QStringList files = settings.value("history/recent_files").toStringList();
-    files.removeAll(fileName);
-    files.prepend(fileName);
-    while (files.size() > kMaxRecentFiles)
-    {
-        files.removeLast();
-    }
-
-    settings.setValue("history/recent_files", files);
-    updateRecentFileActions();
-}
-
-void ImageWindow::updateRecentFileActions()
-{
-    QSettings settings;
-    const auto files = settings.value("history/recent_files").toStringList();
-
-    const std::size_t numRecentFiles =
-        std::min<std::size_t>(static_cast<std::size_t>(files.size()), kMaxRecentFiles);
-
-    // Hide all recent file actions.
-    for (auto& act : recentFileActs_)
-    {
-        act->setVisible(false);
-    }
-
-    // Show only the available recent files.
-    for (std::size_t i = 0; i < numRecentFiles; ++i)
-    {
-        const QString& file = files[static_cast<qsizetype>(i)];
-
-        QString text = tr("&%1").arg(file_utils::strippedName(file));
-
-        recentFileActs_[i]->setText(text);
-        recentFileActs_[i]->setData(file);
-        recentFileActs_[i]->setVisible(true);
-        recentFileActs_[i]->setStatusTip(file);
-    }
-
-    separatorAct_->setVisible(numRecentFiles > 0);
-    clearAct_->setVisible(!files.isEmpty());
-}
-
-void ImageWindow::clearRecentFiles()
-{
-    QSettings settings;
-    settings.setValue("history/recent_files", QStringList());
-
-    updateRecentFileActions();
-}
-
 void ImageWindow::onImageSessionActionTriggered()
 {
     assert(imageSessionAct_);
@@ -897,7 +808,7 @@ void ImageWindow::onFileOpened(const QString& path)
     if (path.isEmpty())
         return;
 
-    setCurrentFile(path); // for recent file
+    recentFiles_->add(path);
 
     lastDirectoryUsed_ = QFileInfo(path).absolutePath();
 

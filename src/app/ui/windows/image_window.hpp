@@ -81,6 +81,7 @@ class CaptureController;
 class CaptureControlsWidget;
 
 class ImageViewerWidget;
+class RecentFilesMenu;
 class ImageController;
 
 /**
@@ -161,9 +162,6 @@ private:
     void bindUiToApplicationSettings();
 
     void updateWindowTitle();
-    void setCurrentFile(const QString& fileName);
-    void updateRecentFileActions();
-    void clearRecentFiles();
 
     void showErrorMessage(const QString& msg);
     void showWarningMessage(const QString& msg);
@@ -223,12 +221,10 @@ private:
     // --- Actions ---
 
     QAction* openAct_{nullptr};
-    QAction* separatorAct_{nullptr};
 
     static constexpr qsizetype kMaxRecentFiles{5};
-    std::array<QAction*, kMaxRecentFiles> recentFileActs_{};
+    RecentFilesMenu* recentFiles_{nullptr};
 
-    QAction* clearAct_{nullptr};
     QAction* quitAct_{nullptr};
 
     QAction* imageSessionAct_{nullptr};

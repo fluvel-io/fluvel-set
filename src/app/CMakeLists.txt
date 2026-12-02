@@ -30,6 +30,9 @@ set(app_src
 
     ${UI_COMP_DIR}/range_slider.cpp
     ${UI_COMP_DIR}/range_slider.hpp
+
+    ${UI_COMP_DIR}/recent_files_menu.cpp
+    ${UI_COMP_DIR}/recent_files_menu.hpp
     ${UI_COMP_DIR}/contrast_control.cpp
     ${UI_COMP_DIR}/contrast_control.hpp
     ${UI_COMP_DIR}/histogram_strip.cpp
