@@ -33,23 +33,29 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     downscaleGb_->setLayout(downscaleLayout);
 
     gaussianGb_ =
-        createNoiseGroup(tr("Gaussian noise"), tr("Adds a Gaussian noise to each voxel."),
+        createValueGroup(tr("Gaussian noise"), tr("Adds a Gaussian noise to each voxel."),
                          tr("Sigma: "), gaussianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
 
-    saltGb_ = createNoiseGroup(
+    saltGb_ = createValueGroup(
         tr("Salt-and-pepper noise"),
         tr("Replaces some voxels by the lowest or the highest intensity of the volume."),
         tr("Probability: "), saltProbabilitySpin_, 0.001, 1.0, 0.005, 3, QString());
 
-    speckleGb_ = createNoiseGroup(
+    speckleGb_ = createValueGroup(
         tr("Speckle noise"), tr("Multiplies each voxel by a random factor around 1."),
         tr("Std. deviation: "), speckleStdSpin_, 0.01, 1.0, 0.01, 2, QString());
 
-    ricianGb_ = createNoiseGroup(
+    ricianGb_ = createValueGroup(
         tr("Rician noise"),
         tr("Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its "
            "real and imaginary parts."),
         tr("Sigma: "), ricianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
+
+    gaussianFilterGb_ = createValueGroup(
+        tr("Gaussian filter"),
+        tr("Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a "
+           "medical image): the smoothing is the same in millimeters along each axis."),
+        tr("Sigma: "), gaussianFilterSigmaSpin_, 0.1, 20.0, 0.1, 1, QString());
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -59,13 +65,15 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     layout->addWidget(saltGb_);
     layout->addWidget(speckleGb_);
     layout->addWidget(ricianGb_);
+    layout->addSpacing(8);
+    layout->addWidget(gaussianFilterGb_);
     layout->addStretch(1);
 
     // To initialize the UI from the configuration.
     reject();
 }
 
-QGroupBox* VolumePreprocessWidget::createNoiseGroup(const QString& title, const QString& toolTip,
+QGroupBox* VolumePreprocessWidget::createValueGroup(const QString& title, const QString& toolTip,
                                                     const QString& label, QDoubleSpinBox*& spin,
                                                     double minimum, double maximum, double step,
                                                     int decimals, const QString& suffix)
@@ -105,6 +113,9 @@ void VolumePreprocessWidget::accept()
 
     noise.ricianEnabled = ricianGb_->isChecked();
     noise.ricianSigma = static_cast<float>(ricianSigmaSpin_->value());
+
+    config_.filter.gaussianEnabled = gaussianFilterGb_->isChecked();
+    config_.filter.gaussianSigma = static_cast<float>(gaussianFilterSigmaSpin_->value());
 }
 
 void VolumePreprocessWidget::reject()
@@ -119,6 +130,8 @@ void VolumePreprocessWidget::reject()
     const QSignalBlocker b8(speckleStdSpin_);
     const QSignalBlocker b9(ricianGb_);
     const QSignalBlocker b10(ricianSigmaSpin_);
+    const QSignalBlocker b11(gaussianFilterGb_);
+    const QSignalBlocker b12(gaussianFilterSigmaSpin_);
 
     downscaleGb_->setChecked(config_.downscale.downscaleEnabled);
 
@@ -140,6 +153,9 @@ void VolumePreprocessWidget::reject()
 
     ricianGb_->setChecked(noise.ricianEnabled);
     ricianSigmaSpin_->setValue(noise.ricianSigma);
+
+    gaussianFilterGb_->setChecked(config_.filter.gaussianEnabled);
+    gaussianFilterSigmaSpin_->setValue(config_.filter.gaussianSigma);
 }
 
 } // namespace fluvel

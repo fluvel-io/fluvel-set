@@ -194,6 +194,9 @@ VolumeProcessingWorker::preprocess(std::shared_ptr<const AnyVolume> volume,
     if (auto noisy = volume->withNoise(config.noise))
         volume = std::move(noisy);
 
+    if (auto smoothed = volume->filtered(config.filter))
+        volume = std::move(smoothed);
+
     return volume;
 }
 

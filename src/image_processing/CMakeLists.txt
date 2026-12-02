@@ -18,6 +18,7 @@ set(ip_src
 
     ${FILTERING_DIR}/noise.cpp
     ${FILTERING_DIR}/noise.hpp
+    ${FILTERING_DIR}/volume_filters.hpp
     ${FILTERING_DIR}/volume_noise.hpp
 
     ${FILTERING_DIR}/mean_filter.cpp

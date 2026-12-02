@@ -492,6 +492,26 @@ AnyVolume::withNoise(const fluvel_ip::VolumeNoiseParams& params) const
     return std::make_shared<const AnyVolume>(std::move(noisy));
 }
 
+std::shared_ptr<const AnyVolume>
+AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params) const
+{
+    if (isEmpty() || !params.isActive())
+        return nullptr;
+
+    auto result = visit(
+        [&](const auto& owner)
+        {
+            auto copy = owner;
+
+            if (params.gaussianEnabled)
+                fluvel_ip::filter::gaussian(copy, params.gaussianSigma);
+
+            return AnyVolume(std::move(copy), orientation_);
+        });
+
+    return std::make_shared<const AnyVolume>(std::move(result));
+}
+
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,
                                                              bool ignorePadding) const
 {

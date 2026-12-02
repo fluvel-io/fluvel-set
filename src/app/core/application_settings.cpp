@@ -316,6 +316,13 @@ void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
         settings.value("preprocess/rician_noise_enabled", Noise::kDefaultDisabled).toBool();
     noise.ricianSigma =
         settings.value("preprocess/rician_noise_sigma", Noise::kDefaultSigmaPercent).toFloat();
+
+    using Filter = fluvel_ip::VolumeFilterParams;
+
+    algoConfig.filter.gaussianEnabled =
+        settings.value("preprocess/gaussian_filter_enabled", Filter::kDefaultDisabled).toBool();
+    algoConfig.filter.gaussianSigma =
+        settings.value("preprocess/gaussian_filter_sigma", Filter::kDefaultGaussianSigma).toFloat();
 }
 
 void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
@@ -340,6 +347,9 @@ void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
     settings.setValue("preprocess/speckle_noise_std", noise.speckleStdDev);
     settings.setValue("preprocess/rician_noise_enabled", noise.ricianEnabled);
     settings.setValue("preprocess/rician_noise_sigma", noise.ricianSigma);
+
+    settings.setValue("preprocess/gaussian_filter_enabled", algoConfig.filter.gaussianEnabled);
+    settings.setValue("preprocess/gaussian_filter_sigma", algoConfig.filter.gaussianSigma);
 }
 
 void ApplicationSettings::saveAlgo(Session session, const ActiveContourConfig& algoConfig)

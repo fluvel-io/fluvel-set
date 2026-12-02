@@ -21,6 +21,7 @@
 #include "processing_params.hpp"
 #include "speed_model_types.hpp"
 #include "video_export_settings.hpp"
+#include "volume_filters.hpp"
 #include "volume_noise.hpp"
 
 #include <QByteArray>
@@ -405,6 +406,9 @@ struct VolumeComputeConfig
 
     /// Noises added to the volume (after the downscale), to test the segmentation.
     fluvel_ip::VolumeNoiseParams noise{};
+
+    /// Filters applied to the volume (after the noises).
+    fluvel_ip::VolumeFilterParams filter{};
 };
 
 /**

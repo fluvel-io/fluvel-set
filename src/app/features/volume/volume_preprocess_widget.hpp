@@ -20,8 +20,9 @@ namespace fluvel
  * @brief Widget for configuring the preprocessing of a volume.
  *
  * The preprocessing is a cascade run before the segmentation, in this order: downscale, then
- * the noises (Gaussian, impulsive, speckle, Rician). Each step can be enabled independently.
- * The noises are meant to test the robustness of the segmentation.
+ * the noises (Gaussian, impulsive, speckle, Rician), then the filters (Gaussian smoothing). Each
+ * step can be enabled independently. The noises are meant to test the robustness of the
+ * segmentation.
  *
  * @note The configuration is modified by reference and must remain valid for the lifetime of
  *       the widget.
@@ -46,8 +47,8 @@ public:
     void reject();
 
 private:
-    /// Creates a checkable group with a single value.
-    QGroupBox* createNoiseGroup(const QString& title, const QString& toolTip, const QString& label,
+    /// Creates a checkable group with a single value (a noise, a filter).
+    QGroupBox* createValueGroup(const QString& title, const QString& toolTip, const QString& label,
                                 QDoubleSpinBox*& spin, double minimum, double maximum, double step,
                                 int decimals, const QString& suffix);
 
@@ -67,6 +68,9 @@ private:
 
     QGroupBox* ricianGb_{nullptr};
     QDoubleSpinBox* ricianSigmaSpin_{nullptr};
+
+    QGroupBox* gaussianFilterGb_{nullptr};
+    QDoubleSpinBox* gaussianFilterSigmaSpin_{nullptr};
 };
 
 } // namespace fluvel

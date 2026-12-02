@@ -185,7 +185,7 @@ private:
     bool stepOnceAlgo();
 
     /**
-     * @brief Runs the preprocessing of the volume: downscale, then noise.
+     * @brief Runs the preprocessing of the volume: downscale, noise, then filters.
      *
      * @return The volume that the algorithm works on (the same pointer if nothing is enabled).
      */

@@ -5,6 +5,7 @@
 
 #include "image_owner.hpp"
 #include "volume_display.hpp"
+#include "volume_filters.hpp"
 #include "volume_noise.hpp"
 #include "volume_owner.hpp"
 #include "volume_rendering.hpp"
@@ -313,6 +314,18 @@ public:
      */
     [[nodiscard]]
     std::shared_ptr<const AnyVolume> withNoise(const fluvel_ip::VolumeNoiseParams& params) const;
+
+    /**
+     * @brief Copy with the filters of @p params applied (see fluvel_ip::VolumeFilterParams).
+     *
+     * The sizes are in the unit of the spacing of the volume, so the smoothing is the same in
+     * millimeters along each axis whatever the spacing.
+     *
+     * @param params Filters to apply.
+     * @return The filtered volume; null when the volume is empty or no filter is enabled.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> filtered(const fluvel_ip::VolumeFilterParams& params) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
