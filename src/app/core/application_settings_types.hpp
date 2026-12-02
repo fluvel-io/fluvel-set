@@ -21,6 +21,7 @@
 #include "processing_params.hpp"
 #include "speed_model_types.hpp"
 #include "video_export_settings.hpp"
+#include "volume_noise.hpp"
 
 #include <QByteArray>
 #include <QImage>
@@ -401,6 +402,9 @@ struct VolumeComputeConfig
 
     /// The segmentation runs on a smaller volume when enabled.
     DownscaleParams downscale{};
+
+    /// Noises added to the volume (after the downscale), to test the segmentation.
+    fluvel_ip::VolumeNoiseParams noise{};
 };
 
 /**

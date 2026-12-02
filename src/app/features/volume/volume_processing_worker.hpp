@@ -34,6 +34,9 @@ namespace fluvel
 /// Level set of a volume, shared with the receivers of the signals.
 using VolumeLevelSet = std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>>;
 
+/// Volume that the algorithm works on, shared with the receivers of the signals.
+using ProcessedVolume = std::shared_ptr<const AnyVolume>;
+
 /**
  * @brief Qt worker running the 3D active contour in its own thread.
  *
@@ -119,6 +122,14 @@ public:
     void acknowledgeFrame() noexcept;
 
 signals:
+    /**
+     * @brief The volume that the algorithm works on is ready.
+     *
+     * It is the volume of the request after the preprocessing (downscale, noise): the same
+     * volume when nothing is enabled. Sent before the first level set of the generation.
+     */
+    void processedVolumeReady(fluvel::ProcessedVolume volume, quint64 generation);
+
     /// Level set of a frame (initial, intermediate or final), for the given generation.
     void levelSetUpdated(fluvel::VolumeLevelSet phi, quint64 generation);
 
@@ -172,6 +183,14 @@ private:
 
     /// One iteration of the algorithm. Returns false when the contour has stopped.
     bool stepOnceAlgo();
+
+    /**
+     * @brief Runs the preprocessing of the volume: downscale, then noise.
+     *
+     * @return The volume that the algorithm works on (the same pointer if nothing is enabled).
+     */
+    static std::shared_ptr<const AnyVolume> preprocess(std::shared_ptr<const AnyVolume> volume,
+                                                       const VolumeComputeConfig& config);
 
     /// Build the contour from the default ellipsoid.
     void initializeActiveContour();
@@ -237,3 +256,4 @@ private:
 } // namespace fluvel
 
 Q_DECLARE_METATYPE(fluvel::VolumeLevelSet)
+Q_DECLARE_METATYPE(fluvel::ProcessedVolume)

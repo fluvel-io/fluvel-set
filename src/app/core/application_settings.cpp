@@ -294,6 +294,28 @@ void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
         settings.value("algo/lambda_out", fluvel_ip::RegionParams::kDefaultLambdaOut).toInt();
     algoConfig.regionParams.lambdaIn =
         settings.value("algo/lambda_in", fluvel_ip::RegionParams::kDefaultLambdaIn).toInt();
+
+    using Noise = fluvel_ip::VolumeNoiseParams;
+
+    auto& noise = algoConfig.noise;
+
+    noise.gaussianEnabled =
+        settings.value("preprocess/gaussian_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.gaussianSigma =
+        settings.value("preprocess/gaussian_noise_sigma", Noise::kDefaultSigmaPercent).toFloat();
+    noise.saltEnabled =
+        settings.value("preprocess/salt_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.saltProbability =
+        settings.value("preprocess/salt_noise_probability", Noise::kDefaultSaltProbability)
+            .toFloat();
+    noise.speckleEnabled =
+        settings.value("preprocess/speckle_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.speckleStdDev =
+        settings.value("preprocess/speckle_noise_std", Noise::kDefaultSpeckleStdDev).toFloat();
+    noise.ricianEnabled =
+        settings.value("preprocess/rician_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.ricianSigma =
+        settings.value("preprocess/rician_noise_sigma", Noise::kDefaultSigmaPercent).toFloat();
 }
 
 void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
@@ -307,6 +329,17 @@ void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
     settings.setValue("algo/disk_radius", algoConfig.contourParams.diskRadius);
     settings.setValue("algo/lambda_out", algoConfig.regionParams.lambdaOut);
     settings.setValue("algo/lambda_in", algoConfig.regionParams.lambdaIn);
+
+    const auto& noise = algoConfig.noise;
+
+    settings.setValue("preprocess/gaussian_noise_enabled", noise.gaussianEnabled);
+    settings.setValue("preprocess/gaussian_noise_sigma", noise.gaussianSigma);
+    settings.setValue("preprocess/salt_noise_enabled", noise.saltEnabled);
+    settings.setValue("preprocess/salt_noise_probability", noise.saltProbability);
+    settings.setValue("preprocess/speckle_noise_enabled", noise.speckleEnabled);
+    settings.setValue("preprocess/speckle_noise_std", noise.speckleStdDev);
+    settings.setValue("preprocess/rician_noise_enabled", noise.ricianEnabled);
+    settings.setValue("preprocess/rician_noise_sigma", noise.ricianSigma);
 }
 
 void ApplicationSettings::saveAlgo(Session session, const ActiveContourConfig& algoConfig)

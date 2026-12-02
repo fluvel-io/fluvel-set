@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_preprocess_widget.hpp"
+
+#include <QComboBox>
+#include <QDoubleSpinBox>
+#include <QFormLayout>
+#include <QGroupBox>
+#include <QSignalBlocker>
+#include <QVBoxLayout>
+
+namespace fluvel
+{
+
+VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWidget* parent)
+    : QWidget(parent)
+    , config_(config)
+{
+    downscaleGb_ = new QGroupBox(tr("Downscale"));
+    downscaleGb_->setCheckable(true);
+    downscaleGb_->setToolTip(tr("Segment a smaller volume (each voxel is the mean of a block of "
+                                "voxels) to reduce the computation time."));
+
+    downscaleFactorCb_ = new QComboBox;
+    downscaleFactorCb_->addItem("2", 2);
+    downscaleFactorCb_->addItem("4", 4);
+    downscaleFactorCb_->addItem("8", 8);
+    downscaleFactorCb_->addItem("16", 16);
+
+    auto* downscaleLayout = new QFormLayout;
+    downscaleLayout->addRow(tr("Factor: "), downscaleFactorCb_);
+    downscaleGb_->setLayout(downscaleLayout);
+
+    gaussianGb_ =
+        createNoiseGroup(tr("Gaussian noise"), tr("Adds a Gaussian noise to each voxel."),
+                         tr("Sigma: "), gaussianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
+
+    saltGb_ = createNoiseGroup(
+        tr("Salt-and-pepper noise"),
+        tr("Replaces some voxels by the lowest or the highest intensity of the volume."),
+        tr("Probability: "), saltProbabilitySpin_, 0.001, 1.0, 0.005, 3, QString());
+
+    speckleGb_ = createNoiseGroup(
+        tr("Speckle noise"), tr("Multiplies each voxel by a random factor around 1."),
+        tr("Std. deviation: "), speckleStdSpin_, 0.01, 1.0, 0.01, 2, QString());
+
+    ricianGb_ = createNoiseGroup(
+        tr("Rician noise"),
+        tr("Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its "
+           "real and imaginary parts."),
+        tr("Sigma: "), ricianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
+
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(downscaleGb_);
+    layout->addSpacing(8);
+    layout->addWidget(gaussianGb_);
+    layout->addWidget(saltGb_);
+    layout->addWidget(speckleGb_);
+    layout->addWidget(ricianGb_);
+    layout->addStretch(1);
+
+    // To initialize the UI from the configuration.
+    reject();
+}
+
+QGroupBox* VolumePreprocessWidget::createNoiseGroup(const QString& title, const QString& toolTip,
+                                                    const QString& label, QDoubleSpinBox*& spin,
+                                                    double minimum, double maximum, double step,
+                                                    int decimals, const QString& suffix)
+{
+    auto* group = new QGroupBox(title);
+    group->setCheckable(true);
+    group->setToolTip(toolTip);
+
+    spin = new QDoubleSpinBox;
+    spin->setRange(minimum, maximum);
+    spin->setSingleStep(step);
+    spin->setDecimals(decimals);
+    spin->setSuffix(suffix);
+
+    auto* form = new QFormLayout;
+    form->addRow(label, spin);
+    group->setLayout(form);
+
+    return group;
+}
+
+void VolumePreprocessWidget::accept()
+{
+    config_.downscale.downscaleEnabled = downscaleGb_->isChecked();
+    config_.downscale.downscaleFactor = downscaleFactorCb_->currentData().toInt();
+
+    auto& noise = config_.noise;
+
+    noise.gaussianEnabled = gaussianGb_->isChecked();
+    noise.gaussianSigma = static_cast<float>(gaussianSigmaSpin_->value());
+
+    noise.saltEnabled = saltGb_->isChecked();
+    noise.saltProbability = static_cast<float>(saltProbabilitySpin_->value());
+
+    noise.speckleEnabled = speckleGb_->isChecked();
+    noise.speckleStdDev = static_cast<float>(speckleStdSpin_->value());
+
+    noise.ricianEnabled = ricianGb_->isChecked();
+    noise.ricianSigma = static_cast<float>(ricianSigmaSpin_->value());
+}
+
+void VolumePreprocessWidget::reject()
+{
+    const QSignalBlocker b1(downscaleGb_);
+    const QSignalBlocker b2(downscaleFactorCb_);
+    const QSignalBlocker b3(gaussianGb_);
+    const QSignalBlocker b4(gaussianSigmaSpin_);
+    const QSignalBlocker b5(saltGb_);
+    const QSignalBlocker b6(saltProbabilitySpin_);
+    const QSignalBlocker b7(speckleGb_);
+    const QSignalBlocker b8(speckleStdSpin_);
+    const QSignalBlocker b9(ricianGb_);
+    const QSignalBlocker b10(ricianSigmaSpin_);
+
+    downscaleGb_->setChecked(config_.downscale.downscaleEnabled);
+
+    const int index = downscaleFactorCb_->findData(config_.downscale.downscaleFactor);
+
+    if (index >= 0)
+        downscaleFactorCb_->setCurrentIndex(index);
+
+    const auto& noise = config_.noise;
+
+    gaussianGb_->setChecked(noise.gaussianEnabled);
+    gaussianSigmaSpin_->setValue(noise.gaussianSigma);
+
+    saltGb_->setChecked(noise.saltEnabled);
+    saltProbabilitySpin_->setValue(noise.saltProbability);
+
+    speckleGb_->setChecked(noise.speckleEnabled);
+    speckleStdSpin_->setValue(noise.speckleStdDev);
+
+    ricianGb_->setChecked(noise.ricianEnabled);
+    ricianSigmaSpin_->setValue(noise.ricianSigma);
+}
+
+} // namespace fluvel

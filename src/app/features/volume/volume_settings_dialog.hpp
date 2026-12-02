@@ -10,20 +10,20 @@
 #include <QDialog>
 
 class QCloseEvent;
-class QComboBox;
 class QDialogButtonBox;
-class QGroupBox;
 
 namespace fluvel
 {
 
 class VolumeAlgoSettingsWidget;
+class VolumePreprocessWidget;
 
 /**
  * @brief Dialog for configuring the computation settings of the volume session.
  *
- * It holds the downscale of the volume and the parameters of the 3D active contour (see
- * VolumeAlgoSettingsWidget). The configuration is applied when the dialog is accepted.
+ * Two tabs: the preprocessing of the volume (downscale and noise, see VolumePreprocessWidget)
+ * and the parameters of the 3D active contour (see VolumeAlgoSettingsWidget). The configuration is
+ * applied when the dialog is accepted.
  *
  * @note Same rules as the other session dialogs: it never reads or writes the application
  *       settings. It receives its configuration once, at construction, and keeps its own
@@ -65,14 +65,7 @@ private:
     /// Restores default configuration values.
     void restoreToDefaults();
 
-    /// Initializes the downscale group.
-    void setupDownscaleGroup();
-
-    /// Shows the downscale of the edited configuration.
-    void updateDownscaleUi();
-
-    QGroupBox* downscaleGb_{nullptr};
-    QComboBox* downscaleFactorCb_{nullptr};
+    VolumePreprocessWidget* preprocessWidget_{nullptr};
     VolumeAlgoSettingsWidget* algoWidget_{nullptr};
     QDialogButtonBox* dialogButtons_{nullptr};
 

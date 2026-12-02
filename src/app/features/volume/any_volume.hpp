@@ -5,6 +5,7 @@
 
 #include "image_owner.hpp"
 #include "volume_display.hpp"
+#include "volume_noise.hpp"
 #include "volume_owner.hpp"
 #include "volume_rendering.hpp"
 
@@ -299,6 +300,19 @@ public:
      */
     [[nodiscard]]
     std::shared_ptr<const AnyVolume> downscaledByMean(int factor) const;
+
+    /**
+     * @brief Copy with the noises of @p params added (see fluvel_ip::VolumeNoiseParams).
+     *
+     * The strength of the additive noises is a percentage of displayRange(), so it means the
+     * same thing for a CT in Hounsfield units and for a 12 bits MRI. The values stay in the
+     * range of the voxel type.
+     *
+     * @param params Noises to add.
+     * @return The noisy volume; null when the volume is empty or no noise is enabled.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> withNoise(const fluvel_ip::VolumeNoiseParams& params) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of

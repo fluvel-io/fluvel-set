@@ -24,6 +24,7 @@ VolumeProcessingWorker::VolumeProcessingWorker()
 {
     // Needed to queue these types across threads.
     qRegisterMetaType<fluvel::VolumeLevelSet>("fluvel::VolumeLevelSet");
+    qRegisterMetaType<fluvel::ProcessedVolume>("fluvel::ProcessedVolume");
     qRegisterMetaType<fluvel_ip::ContourDiagnostics>("fluvel_ip::ContourDiagnostics");
     qRegisterMetaType<fluvel::WorkerState>("fluvel::WorkerState");
 
@@ -157,9 +158,14 @@ void VolumeProcessingWorker::initializeImpl()
     activeContour_.reset();
     resetMeasurement();
 
-    volume_ = std::move(request->volume);
     config_ = request->config;
     generation_ = request->generation;
+
+    volume_ = preprocess(std::move(request->volume), config_);
+
+    // The window shows it as soon as it is known, before the first level set.
+    if (volume_)
+        emit processedVolumeReady(volume_, generation_);
 
     initializeActiveContour();
 
@@ -169,6 +175,26 @@ void VolumeProcessingWorker::initializeImpl()
     publish();
 
     initialShown_ = true;
+}
+
+std::shared_ptr<const AnyVolume>
+VolumeProcessingWorker::preprocess(std::shared_ptr<const AnyVolume> volume,
+                                   const VolumeComputeConfig& config)
+{
+    if (!volume || volume->isEmpty())
+        return volume;
+
+    // The downscale comes first: the next steps work on the smaller volume.
+    if (config.downscale.downscaleEnabled && config.downscale.downscaleFactor > 1)
+    {
+        if (auto reduced = volume->downscaledByMean(config.downscale.downscaleFactor))
+            volume = std::move(reduced);
+    }
+
+    if (auto noisy = volume->withNoise(config.noise))
+        volume = std::move(noisy);
+
+    return volume;
 }
 
 void VolumeProcessingWorker::initializeActiveContour()

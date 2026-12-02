@@ -211,6 +211,21 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 
     worker_ = std::make_unique<VolumeProcessingWorker>();
 
+    connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
+            [this](const ProcessedVolume& volume, quint64 generation)
+            {
+                // The volume may have been replaced since the request.
+                if (generation != requestedGeneration_)
+                    return;
+
+                processed_ = volume;
+
+                // The choice of the image only matters when the volume has been changed.
+                displayWidget_->setPreprocessingAvailable(processed_ && processed_ != volume_);
+
+                updateShownVolume(true);
+            });
+
     connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
             [this](const VolumeLevelSet& phi, quint64 generation)
             {
@@ -857,10 +872,7 @@ void VolumeWindow::setupControlBar()
                 requestedGeneration_ = 0;
                 clearSegmentation();
 
-                // The downscale may have changed: so may the volume to segment and to show.
-                prepareProcessedVolume();
-                updateShownVolume(true);
-
+                // The worker prepares the volume again (downscale, noise) and sends it back.
                 initializeSegmentation();
             });
 
@@ -907,8 +919,7 @@ void VolumeWindow::initializeSegmentation()
 
     // The worker publishes the initial contour once ready: the slices show it.
     requestedGeneration_ =
-        worker_->initialize(processed_ ? processed_ : volume_,
-                            ApplicationSettings::instance().volumeSettings().compute);
+        worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
 
     statusBar()->showMessage(tr("Preparing the segmentation..."));
 }
@@ -967,31 +978,6 @@ void VolumeWindow::clearSegmentation()
     coronalView_->setLevelSet(nullptr);
     sagittalView_->setLevelSet(nullptr);
     projectionView_->setLevelSet(nullptr);
-}
-
-void VolumeWindow::prepareProcessedVolume()
-{
-    const auto& downscale = ApplicationSettings::instance().volumeSettings().compute.downscale;
-
-    const int factor = downscale.downscaleEnabled ? std::max(downscale.downscaleFactor, 1) : 1;
-
-    if (!volume_ || volume_->isEmpty())
-    {
-        processed_.reset();
-        processedFactor_ = 1;
-    }
-    else if (!processed_ || factor != processedFactor_)
-    {
-        // The mean of the blocks is computed here: a big volume may take a moment.
-        processed_ = factor > 1 ? volume_->downscaledByMean(factor) : nullptr;
-
-        if (!processed_)
-            processed_ = volume_;
-
-        processedFactor_ = processed_ == volume_ ? 1 : factor;
-    }
-
-    displayWidget_->setPreprocessingAvailable(processed_ && processed_ != volume_);
 }
 
 void VolumeWindow::updateShownVolume(bool keepPosition)
@@ -1065,7 +1051,9 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
 
     clearSegmentation();
 
-    prepareProcessedVolume();
+    displayWidget_->setPreprocessingAvailable(false);
+
+    // The source volume is shown until the worker has prepared the volume to segment.
     updateShownVolume(false);
 
     initializeSegmentation();

@@ -117,9 +117,6 @@ private:
     /// Removes the contour shown on the slices.
     void clearSegmentation();
 
-    /// Builds the volume that the algorithm works on (the downscaled volume, if enabled).
-    void prepareProcessedVolume();
-
     /**
      * @brief Shows on the views the volume chosen by the display settings.
      *
@@ -157,9 +154,9 @@ private:
     /// The volume as loaded.
     std::shared_ptr<const AnyVolume> volume_;
 
-    /// The volume that the algorithm works on: volume_ itself, or its downscaled version.
+    /// The volume that the algorithm works on, sent by the worker: volume_ itself, or the volume
+    /// after the downscale and the noise.
     std::shared_ptr<const AnyVolume> processed_;
-    int processedFactor_{1};
 
     /// The volume that the views show: volume_ or processed_.
     std::shared_ptr<const AnyVolume> shown_;

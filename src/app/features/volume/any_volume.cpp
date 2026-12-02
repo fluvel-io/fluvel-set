@@ -448,6 +448,50 @@ std::shared_ptr<const AnyVolume> AnyVolume::downscaledByMean(int factor) const
     return std::make_shared<const AnyVolume>(std::move(reduced));
 }
 
+std::shared_ptr<const AnyVolume>
+AnyVolume::withNoise(const fluvel_ip::VolumeNoiseParams& params) const
+{
+    if (isEmpty() || !params.isActive())
+        return nullptr;
+
+    // The range of the content; the whole range of the data if it is reduced to a point.
+    const bool contentRange = displayRange_.second > displayRange_.first;
+
+    const double low = contentRange ? displayRange_.first : range_.first;
+    const double high = contentRange ? displayRange_.second : range_.second;
+    const double range = high > low ? high - low : 1.0;
+
+    auto noisy = visit(
+        [&](const auto& owner)
+        {
+            auto copy = owner;
+
+            using Voxel = std::decay_t<decltype(owner.at(0, 0, 0))>;
+
+            Voxel* data = copy.sliceData(0);
+
+            const std::size_t count = static_cast<std::size_t>(copy.width()) *
+                                      static_cast<std::size_t>(copy.height()) *
+                                      static_cast<std::size_t>(copy.depth());
+
+            if (params.gaussianEnabled)
+                fluvel_ip::noise::addGaussian(data, count, params.gaussianSigma / 100.0 * range);
+
+            if (params.saltEnabled)
+                fluvel_ip::noise::addImpulsive(data, count, params.saltProbability, low, high);
+
+            if (params.speckleEnabled)
+                fluvel_ip::noise::addSpeckle(data, count, params.speckleStdDev);
+
+            if (params.ricianEnabled)
+                fluvel_ip::noise::addRician(data, count, params.ricianSigma / 100.0 * range);
+
+            return AnyVolume(std::move(copy), orientation_);
+        });
+
+    return std::make_shared<const AnyVolume>(std::move(noisy));
+}
+
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,
                                                              bool ignorePadding) const
 {
