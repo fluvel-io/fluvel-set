@@ -576,16 +576,20 @@ bool VolumeWindow::runLoad(
 
     setVolume(result.volume);
 
+    const QString typeName = QString::fromLatin1(voxelTypeName(result.volume->type()));
+
     // The name of the application is added by Qt, as for the other sessions.
-    setWindowTitle(QString("%1 - %2 x %3 x %4")
+    setWindowTitle(QString("%1 - %2 x %3 x %4, %5")
                        .arg(sourceName)
                        .arg(result.volume->width())
                        .arg(result.volume->height())
-                       .arg(result.volume->depth()));
-    statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3")
+                       .arg(result.volume->depth())
+                       .arg(typeName));
+    statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3, %4")
                                  .arg(result.volume->width())
                                  .arg(result.volume->height())
-                                 .arg(result.volume->depth()),
+                                 .arg(result.volume->depth())
+                                 .arg(typeName),
                              8000);
 
     return true;

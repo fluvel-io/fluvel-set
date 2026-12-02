@@ -87,6 +87,25 @@ int bytesPerVoxel(VoxelType type) noexcept
     return 1;
 }
 
+const char* voxelTypeName(VoxelType type) noexcept
+{
+    switch (type)
+    {
+        case VoxelType::UInt8:
+            return "uint8";
+        case VoxelType::UInt16:
+            return "uint16";
+        case VoxelType::Int16:
+            return "int16";
+        case VoxelType::Int32:
+            return "int32";
+        case VoxelType::Float32:
+            return "float32";
+    }
+
+    return "";
+}
+
 VoxelType AnyVolume::type() const noexcept
 {
     // The order of the alternatives of Storage gives the type.

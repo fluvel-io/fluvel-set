@@ -52,6 +52,10 @@ struct VolumeOrientation
 [[nodiscard]]
 int bytesPerVoxel(VoxelType type) noexcept;
 
+/// Short name of a voxel type ("uint8", "uint16", "int16", "int32", "float32").
+[[nodiscard]]
+const char* voxelTypeName(VoxelType type) noexcept;
+
 /**
  * @brief Volume whose voxel type is only known at run time (type erasure).
  *
