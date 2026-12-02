@@ -797,6 +797,151 @@ renderPlaneOverlay(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
     return out;
 }
 
+/// Opacity of the shell drawn by renderVoxelSurface() unless another one is asked.
+inline constexpr double kVoxelSurfaceAlpha{0.65};
+
+/// Index of a voxel of a volume.
+struct VoxelIndex
+{
+    int x{0};
+    int y{0};
+    int z{0};
+};
+
+/**
+ * @brief Draws a surface made of voxels (such as the boundary of a segmentation) as a lit,
+ *        translucent shell over an image of renderMaximumProjection().
+ *
+ * The voxels have their own depth buffer, so the shell is drawn whatever the rendering shows:
+ * a segmentation lies inside the body, and a surface rendering would hide it. The nearest voxel
+ * wins in each pixel, then the brightness comes from the slope of the depth (a light coming from
+ * the viewer, a little from the upper left), as in RenderMode::Surface. The rim of the shell is
+ * a little more opaque, so that its outline stays visible over a bright image.
+ *
+ * @param frame Same value as given to the rendering.
+ * @param spacing Voxel spacing of the volume.
+ * @param w Number of voxels along x.
+ * @param h Number of voxels along y.
+ * @param d Number of voxels along z.
+ * @param camera Same value as given to the rendering.
+ * @param width Width of the overlay in pixels.
+ * @param height Height of the overlay in pixels.
+ * @param pixelSize Size of a pixel of the overlay, in the unit of the spacing.
+ * @param voxels The voxels of the surface.
+ * @param color Red, green and blue of the shell where it is lit the most.
+ * @param alpha Opacity of the shell, from 0 to 1.
+ * @param stride Only one voxel out of @p stride is drawn (1 = all), to bound the time of a
+ *               very large surface.
+ *
+ * @return width * height pixels of 4 bytes (red, green, blue, alpha), with the colors
+ *         multiplied by the alpha, row by row; empty when an argument is not valid.
+ */
+inline std::vector<std::uint8_t>
+renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, int w, int h, int d,
+                   const ProjectionCamera& camera, int width, int height, double pixelSize,
+                   const std::vector<VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
+                   double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1)
+{
+    if (w <= 0 || h <= 0 || d <= 0 || width <= 0 || height <= 0 || !(pixelSize > 0.0) ||
+        stride == 0)
+        return {};
+
+    const double sx = spacing.x > 0.0 ? spacing.x : 1.0;
+    const double sy = spacing.y > 0.0 ? spacing.y : 1.0;
+    const double sz = spacing.z > 0.0 ? spacing.z : 1.0;
+
+    const double hs[3] = {0.5 * w * sx, 0.5 * d * sz, 0.5 * h * sy};
+    const double radius = std::sqrt(hs[0] * hs[0] + hs[1] * hs[1] + hs[2] * hs[2]);
+
+    const auto m = cameraMatrix(camera);
+
+    // Side of the square drawn for a voxel: wide enough to leave no hole between neighbors.
+    const double footprint = std::min({sx, sy, sz}) / pixelSize;
+    const int splat = std::max(2, static_cast<int>(std::ceil(footprint)) + 1);
+
+    constexpr double kFar = std::numeric_limits<double>::infinity();
+
+    const auto count = static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
+    std::vector<double> depthBuffer(count, kFar);
+
+    for (std::size_t n = 0; n < voxels.size(); n += stride)
+    {
+        const auto& voxel = voxels[n];
+
+        // The voxel in the axes of the display (X = x, V = z, D = y), from the middle.
+        const double object[3] = {frame.signX * (voxel.x - 0.5 * w + 0.5) * sx,
+                                  frame.signZ * (voxel.z - 0.5 * d + 0.5) * sz,
+                                  frame.signY * (voxel.y - 0.5 * h + 0.5) * sy};
+
+        const double u = m[0][0] * object[0] + m[0][1] * object[1] + m[0][2] * object[2];
+        const double v = m[1][0] * object[0] + m[1][1] * object[1] + m[1][2] * object[2];
+        const double t = m[2][0] * object[0] + m[2][1] * object[1] + m[2][2] * object[2] + radius;
+
+        const int column =
+            static_cast<int>(std::floor(u / pixelSize + 0.5 * width)) - splat / 2 + 1;
+        const int row = static_cast<int>(std::floor(v / pixelSize + 0.5 * height)) - splat / 2 + 1;
+
+        for (int j = std::max(row, 0); j < std::min(row + splat, height); ++j)
+        {
+            for (int i = std::max(column, 0); i < std::min(column + splat, width); ++i)
+            {
+                double& z = depthBuffer[static_cast<std::size_t>(j) * width + i];
+                z = std::min(z, t);
+            }
+        }
+    }
+
+    std::vector<std::uint8_t> out(count * 4, 0);
+
+    const auto depthAt = [&](int i, int j, double fallback)
+    {
+        const double z = depthBuffer[static_cast<std::size_t>(j) * width + i];
+        return std::isinf(z) ? fallback : z;
+    };
+
+    for (int j = 1; j < height - 1; ++j)
+    {
+        for (int i = 1; i < width - 1; ++i)
+        {
+            const double z = depthBuffer[static_cast<std::size_t>(j) * width + i];
+
+            if (std::isinf(z))
+                continue;
+
+            // Normal from the slope of the depth (the depth grows away from the viewer).
+            const double gx = (depthAt(i + 1, j, z) - depthAt(i - 1, j, z)) / (2.0 * pixelSize);
+            const double gy = (depthAt(i, j + 1, z) - depthAt(i, j - 1, z)) / (2.0 * pixelSize);
+            const double norm = std::sqrt(gx * gx + gy * gy + 1.0);
+            const double nx = gx / norm;
+            const double ny = gy / norm;
+            const double nz = -1.0 / norm;
+
+            const double light = std::clamp(-0.8 * nz - 0.3 * nx - 0.3 * ny, 0.0, 1.0);
+            const double shade = 0.25 + 0.75 * light;
+
+            bool rim = false;
+
+            for (int dj = -1; dj <= 1 && !rim; ++dj)
+                for (int di = -1; di <= 1 && !rim; ++di)
+                    rim =
+                        std::isinf(depthBuffer[static_cast<std::size_t>(j + dj) * width + i + di]);
+
+            constexpr double kRimBoost = 0.3;
+            const double a = std::min(1.0, rim ? alpha + kRimBoost : alpha);
+
+            std::uint8_t* px = out.data() + (static_cast<std::size_t>(j) * width + i) * 4;
+
+            for (int c = 0; c < 3; ++c)
+                px[c] = static_cast<std::uint8_t>(
+                    std::clamp(color[static_cast<std::size_t>(c)] * shade * a + 0.5, 0.0, 255.0));
+
+            px[3] = static_cast<std::uint8_t>(std::clamp(255.0 * a + 0.5, 0.0, 255.0));
+        }
+    }
+
+    return out;
+}
+
 /**
  * @brief Volume with half the voxels along each axis, each one being the maximum of a block of
  *        2 x 2 x 2 voxels (NaN voxels are ignored).

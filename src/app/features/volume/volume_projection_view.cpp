@@ -3,7 +3,9 @@
 
 #include "volume_projection_view.hpp"
 
+#include "application_settings_types.hpp"
 #include "autofit_behavior.hpp"
+#include "color_adapters.hpp"
 #include "compass_overlay.hpp"
 #include "drag_behavior.hpp"
 #include "image_adapters.hpp"
@@ -40,9 +42,16 @@ namespace
 {
 
 constexpr auto kPlanesKey = "volume/mip_planes";
+constexpr auto kContourKey = "volume/mip_contour";
 constexpr auto kModeKey = "volume/mip_mode";
 constexpr auto kDepthKey = "volume/mip_depth";
 constexpr auto kThresholdKey = "volume/mip_threshold";
+
+/// Time between two shells of a running segmentation (the level sets in between are dropped).
+constexpr int kContourMilliseconds = 100;
+
+/// A surface of more voxels is drawn with a part of them, to bound the time of an image.
+constexpr std::size_t kMaxContourVoxels = 600'000;
 
 /// Time without any change of the settings before the full image is computed.
 constexpr int kSettleMilliseconds = 200;
@@ -264,6 +273,30 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
                 updatePlanes();
             });
 
+    contourCheck_ = new QCheckBox(tr("Contour"), this);
+    contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
+    contourCheck_->setChecked(QSettings().value(kContourKey, true).toBool());
+    buttonRow->addWidget(contourCheck_);
+
+    contourTimer_ = new QTimer(this);
+    contourTimer_->setSingleShot(true);
+    contourTimer_->setInterval(kContourMilliseconds);
+
+    connect(contourTimer_, &QTimer::timeout, this,
+            [this]
+            {
+                collectContour();
+                updateContour();
+            });
+
+    connect(contourCheck_, &QCheckBox::toggled, this,
+            [this](bool shown)
+            {
+                QSettings().setValue(kContourKey, shown);
+                collectContour();
+                updateContour();
+            });
+
     modeCombo_ = new QComboBox(this);
     modeCombo_->addItem(tr("Maximum"), static_cast<int>(fluvel_ip::RenderMode::Maximum));
     modeCombo_->addItem(tr("Depth"), static_cast<int>(fluvel_ip::RenderMode::DepthWeighted));
@@ -371,6 +404,11 @@ void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume)
     reduced_.reset();
     projection_ = {};
     window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
+
+    // A segmentation belongs to the previous volume.
+    phi_.reset();
+    contourVoxels_.clear();
+    contourStale_ = false;
 
     updateCanvas();
     requestImage(true);
@@ -796,6 +834,108 @@ void VolumeProjectionView::updatePlanes()
     }
 }
 
+void VolumeProjectionView::setLevelSet(
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+{
+    phi_ = std::move(phi);
+
+    if (!phi_)
+    {
+        contourTimer_->stop();
+        contourVoxels_.clear();
+        contourStale_ = false;
+        updateContour();
+        return;
+    }
+
+    // Nothing is done for a hidden shell. Otherwise the next one is made after a short time,
+    // from the last level set: the ones that come before are dropped.
+    contourStale_ = true;
+
+    if (contourCheck_->isChecked() && !contourTimer_->isActive())
+        contourTimer_->start();
+}
+
+void VolumeProjectionView::collectContour()
+{
+    if (!contourCheck_->isChecked() || !contourStale_)
+        return;
+
+    contourStale_ = false;
+    contourVoxels_.clear();
+
+    if (!phi_ || !volume_ || volume_->isEmpty() || phi_->width() != volume_->width() ||
+        phi_->height() != volume_->height() || phi_->depth() != volume_->depth())
+        return;
+
+    for (int z = 0; z < phi_->depth(); ++z)
+    {
+        for (int y = 0; y < phi_->height(); ++y)
+        {
+            for (int x = 0; x < phi_->width(); ++x)
+            {
+                const fluvel_ip::PhiValue value = phi_->at(x, y, z);
+
+                if (value == fluvel_ip::PhiValue::ExteriorBoundary ||
+                    value == fluvel_ip::PhiValue::InteriorBoundary)
+                    contourVoxels_.push_back({x, y, z});
+            }
+        }
+    }
+}
+
+void VolumeProjectionView::updateContour()
+{
+    QGraphicsScene* scene = viewer_->scene();
+
+    if (!scene)
+        return;
+
+    if (!contourItem_)
+    {
+        contourItem_ = scene->addPixmap(QPixmap());
+
+        // Under the planes.
+        contourItem_->setZValue(49.0);
+        contourItem_->setAcceptedMouseButtons(Qt::NoButton);
+        contourItem_->hide();
+    }
+
+    const bool visible = contourCheck_->isChecked() && !contourVoxels_.empty() && volume_ &&
+                         !volume_->isEmpty() && !projection_.isEmpty();
+
+    contourItem_->setVisible(visible);
+
+    if (!visible)
+        return;
+
+    const auto geometry = imageGeometry(*volume_, kMaxImageSide);
+
+    const ContourStyleConfig style;
+    const QColor color = toQColor(style.outerColor);
+
+    const std::size_t stride = (contourVoxels_.size() + kMaxContourVoxels - 1) / kMaxContourVoxels;
+
+    // The camera of the image shown: the shell must agree with it, not with a camera that has
+    // moved since.
+    const auto pixels = volume_->renderVoxelSurface(
+        projectionCamera_, geometry.side, geometry.side, geometry.pixelSize, contourVoxels_,
+        {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
+         static_cast<std::uint8_t>(color.blue())},
+        stride);
+
+    if (pixels.empty())
+    {
+        contourItem_->hide();
+        return;
+    }
+
+    const QImage image(pixels.data(), geometry.side, geometry.side, geometry.side * 4,
+                       QImage::Format_RGBA8888_Premultiplied);
+
+    contourItem_->setPixmap(QPixmap::fromImage(image));
+}
+
 void VolumeProjectionView::updateCanvas()
 {
     if (!volume_ || volume_->isEmpty() || projection_.isEmpty())
@@ -803,6 +943,7 @@ void VolumeProjectionView::updateCanvas()
         viewer_->setImage({});
         viewer_->setText({});
         compass_->setAxes(std::nullopt);
+        updateContour();
         return;
     }
 
@@ -824,6 +965,7 @@ void VolumeProjectionView::updateCanvas()
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));
     updatePlanes();
+    updateContour();
 
     const auto m = fluvel_ip::cameraMatrix(camera_);
 

@@ -263,6 +263,22 @@ public:
                                            const fluvel_ip::VoxelProjection* surface) const;
 
     /**
+     * @brief Draws a surface made of voxels (the boundary of a segmentation) as a translucent lit
+     *        shell over an image made by renderProjection().
+     *
+     * @param voxels The voxels of the surface.
+     * @param color Red, green and blue of the shell.
+     * @param stride Only one voxel out of @p stride is drawn (1 = all).
+     * @return RGBA pixels with premultiplied colors, row by row (see renderVoxelSurface()).
+     * @see renderProjection() for the other parameters.
+     */
+    [[nodiscard]]
+    std::vector<std::uint8_t>
+    renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
+                       double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
+                       const std::array<std::uint8_t, 3>& color, std::size_t stride = 1) const;
+
+    /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
      *        2 x 2 x 2), with the same orientation: a light version for a fast preview.
      *

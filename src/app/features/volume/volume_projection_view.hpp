@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "contour_types.hpp"
 
 #include <QWidget>
 
@@ -12,6 +13,7 @@
 #include <memory>
 #include <optional>
 #include <thread>
+#include <vector>
 
 class QCheckBox;
 class QComboBox;
@@ -43,6 +45,9 @@ class VolumeCursor;
  * things behind, the top of the first structure above a threshold (local maximum), or the first
  * surface above a threshold, lit as a solid. A slider sets the fade or the threshold. These choices
  * are remembered between two runs.
+ *
+ * The planes of the slice views and the surface of the segmentation (see setLevelSet()) are drawn
+ * over the image; a check box hides each of them (the choice is remembered too).
  *
  * The images are computed in a worker thread, so the window stays responsive. While the volume
  * is turned, a fast and coarse image is computed (from a reduced copy of a large volume); the
@@ -87,6 +92,16 @@ public:
      * hides them. The cursor is not owned.
      */
     void setCursor(VolumeCursor* cursor);
+
+    /**
+     * @brief Gives the segmentation to draw (null to remove it).
+     *
+     * The boundary of the level set is drawn as a translucent lit shell over the image, whatever
+     * the mode: it lies inside the body, so a surface rendering would otherwise hide it. A check
+     * box hides it. The level sets of a running segmentation come faster than they can be drawn:
+     * the shell is made for the last one every few tenths of a second, the others are dropped.
+     */
+    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
 
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;
@@ -133,6 +148,17 @@ private:
      * that follow the camera at once.
      */
     void updatePlanes();
+
+    /**
+     * @brief Draws the shell of the segmentation for the image shown.
+     *
+     * Made in the thread of the widget from the camera of the image (the shell and the image
+     * always agree), so it costs one pass over the boundary voxels and one over the pixels.
+     */
+    void updateContour();
+
+    /// Lists the boundary voxels of the last level set received (if it has not been done yet).
+    void collectContour();
     /// Checks the button of the given view (none after the volume has been turned by hand).
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked, bool obliqueChecked = false);
 
@@ -185,6 +211,7 @@ private:
     ImageViewerWidget* viewer_{nullptr};
     CompassOverlay* compass_{nullptr};
     QCheckBox* planesCheck_{nullptr};
+    QCheckBox* contourCheck_{nullptr};
     VolumeCursor* cursor_{nullptr};
 
     /// Rectangles of the planes of the sagittal (x), coronal (y) and axial (z) views.
@@ -192,6 +219,18 @@ private:
 
     /// The planes as an image, when they are hidden behind a surface.
     QGraphicsPixmapItem* planeImageItem_{nullptr};
+
+    /// The shell of the segmentation, as an image.
+    QGraphicsPixmapItem* contourItem_{nullptr};
+
+    /// Groups the level sets of a running segmentation (only the last one is drawn).
+    QTimer* contourTimer_{nullptr};
+
+    /// Last level set received, and its boundary once listed (collectContour()).
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
+    std::vector<fluvel_ip::VoxelIndex> contourVoxels_;
+    bool contourStale_{false};
+
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};

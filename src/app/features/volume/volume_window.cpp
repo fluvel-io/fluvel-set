@@ -215,6 +215,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 axialView_->setLevelSet(phi);
                 coronalView_->setLevelSet(phi);
                 sagittalView_->setLevelSet(phi);
+                projectionView_->setLevelSet(phi);
 
                 // The worker computes the next frame once this one is shown.
                 worker_->acknowledgeFrame();
@@ -843,6 +844,7 @@ void VolumeWindow::clearSegmentation()
     axialView_->setLevelSet(nullptr);
     coronalView_->setLevelSet(nullptr);
     sagittalView_->setLevelSet(nullptr);
+    projectionView_->setLevelSet(nullptr);
 }
 
 void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
