@@ -534,11 +534,9 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.shell[1] = static_cast<float>(shell.greenF());
         params.shell[2] = static_cast<float>(shell.blueF());
 
-        // Without the image, the surface is opaque: it is all that is seen.
-        const float shellOpacity = imageVisible_ ? static_cast<float>(shellPercent_) / 100.f : 1.f;
-
-        params.shell[3] =
-            contourStyle_.outerVisible && contourVisible_ && levelSet_ ? shellOpacity : 0.f;
+        params.shell[3] = contourStyle_.outerVisible && contourVisible_ && levelSet_
+                              ? static_cast<float>(shellPercent_) / 100.f
+                              : 0.f;
 
         // The threshold is a share of the window, as in the MIP view, and the values of the
         // texture go from 0 to 1 over the whole range.

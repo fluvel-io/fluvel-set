@@ -77,7 +77,6 @@ private:
     QCheckBox* imageCheck_{nullptr};
     QCheckBox* contourCheck_{nullptr};
     QComboBox* layerCombo_{nullptr};
-    int shellPercent_{60}; // the value of the user, the slider shows 100 % without the image
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> axisButtons_{}; // axial, coronal, sagittal
 

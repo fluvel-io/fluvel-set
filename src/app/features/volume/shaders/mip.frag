@@ -163,15 +163,17 @@ void main()
                        (2.0 * vec3(params.halfExtent.x, params.halfExtent.z, params.halfExtent.y));
 
     // The surface of the segmentation shown: the layer asked for among the crossings of the
-    // boundary along the ray (in and out), counted from the viewer or from the back. The last four
-    // crossings are kept to count from the back.
+    // boundary along the ray (in and out), counted from the viewer or from the back (the last
+    // four crossings are kept for that).
     int layer = int(params.contour.x);
-    bool shellHit = false;
-    float shellT = 0.0;
+    // Translucent, the surface is seen with the ones behind it: the crossings from the layer
+    // asked for are kept (up to eight, or only the first when it is opaque).
+    int kept = 0;
+    int maxKept = params.shell.a >= 0.999 ? 1 : 8;
     float previousInside = 0.0;
     bool previousState = false;
     int crossings = 0;
-    float crossingT[4];
+    float crossingT[8];
 
     bool wantsShell = params.shell.a > 0.0;
 
@@ -278,7 +280,7 @@ void main()
             }
         }
 
-        if (wantsShell && !(layer >= 0 && shellHit))
+        if (wantsShell && !(layer >= 0 && kept >= maxKept))
         {
             float inside = textureLod(insideTex, coordinates, 0.0).r;
             bool state = inside >= 0.5;
@@ -292,10 +294,10 @@ void main()
 
                 if (layer >= 0)
                 {
-                    if (crossings == layer)
+                    if (crossings >= layer && kept < maxKept)
                     {
-                        shellT = crossing;
-                        shellHit = true;
+                        crossingT[kept] = crossing;
+                        ++kept;
                     }
                 }
                 else
@@ -311,7 +313,7 @@ void main()
         }
 
         // Nothing more to find on the ray (counted from the back, it is the whole ray).
-        bool shellDone = !wantsShell || (layer >= 0 && shellHit);
+        bool shellDone = !wantsShell || (layer >= 0 && kept >= maxKept);
 
         if (shellDone && ((mode == 3 && surfaceHit) || (mode == 2 && structureEnded) ||
                           (mode == 4 && opacity >= 0.98)))
@@ -348,19 +350,31 @@ void main()
     }
 
     // Counted from the back: the layer is known once the ray is over.
-    if (wantsShell && layer < 0 && crossings >= -layer)
+    int shown = 0;
+    int first = 0;
+
+    if (wantsShell)
     {
-        shellT = crossingT[(crossings + layer) & 3];
-        shellHit = true;
+        if (layer >= 0)
+        {
+            shown = kept;
+        }
+        else if (crossings >= -layer)
+        {
+            shown = -layer;
+            first = crossings + layer;
+        }
     }
 
     // Without the image, only the segmentation (and the planes) remain.
     if (params.render.w < 0.5)
         color = vec3(0.0);
 
-    if (shellHit)
+    // The surfaces, from the back to the front.
+    for (int j = shown - 1; j >= 0; --j)
     {
-        vec3 normal = shellNormal(origin + direction * shellT);
+        float surfaceAt = crossingT[layer >= 0 ? j : ((first + j) & 3)];
+        vec3 normal = shellNormal(origin + direction * surfaceAt);
 
         // The back of the surface (where the ray leaves the segmentation) is lit as the front.
         if (dot(normal, direction) > 0.0)

@@ -200,8 +200,16 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
         std::clamp(settings.value(kThresholdKey, thresholdPercent_).toInt(), 0, 100);
     opacityPercent_ = std::clamp(settings.value(kOpacityKey, opacityPercent_).toInt(), 0, 100);
 
-    shellPercent_ = std::clamp(settings.value(kShellKey, kDefaultShellPercent).toInt(), 0, 100);
-    view_->setShellOpacity(shellPercent_);
+    const int shellPercent =
+        std::clamp(settings.value(kShellKey, kDefaultShellPercent).toInt(), 0, 100);
+
+    {
+        const QSignalBlocker blocker(shellSlider_);
+        shellSlider_->setValue(shellPercent);
+    }
+
+    shellLabel_->setText(QStringLiteral("%1 %").arg(shellPercent));
+    view_->setShellOpacity(shellPercent);
 
     layerCombo_->setCurrentIndex(
         std::max(0, layerCombo_->findData(settings.value(kLayerKey, 0).toInt())));
@@ -247,7 +255,6 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     connect(shellSlider_, &QSlider::valueChanged, this,
             [this](int percent)
             {
-                shellPercent_ = percent;
                 QSettings().setValue(kShellKey, percent);
                 shellLabel_->setText(QStringLiteral("%1 %").arg(percent));
                 view_->setShellOpacity(percent);
@@ -344,15 +351,9 @@ void Volume3DPanel::applyMode()
 
     modeCombo_->setEnabled(imageShown);
 
-    // Without the image the surface is opaque (the slider shows 100 %, and the opacity of the
-    // user comes back with the image), and without the contour there is none.
-    {
-        const QSignalBlocker blocker(shellSlider_);
-        shellSlider_->setValue(imageShown ? shellPercent_ : 100);
-    }
-
-    shellLabel_->setText(QStringLiteral("%1 %").arg(imageShown ? shellPercent_ : 100));
-    shellSlider_->setEnabled(imageShown && contourCheck_->isChecked());
+    // The segmentation does not depend on the image or on the mode: its opacity stays available
+    // (translucent, the surfaces behind the first one are seen through it).
+    shellSlider_->setEnabled(contourCheck_->isChecked());
     layerCombo_->setEnabled(contourCheck_->isChecked());
     strengthSlider_->setEnabled(imageShown && !maximum);
     strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(percent));
