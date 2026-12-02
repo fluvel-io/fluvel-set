@@ -27,7 +27,11 @@ Controllers
 Execution
 ---------
 
+.. doxygenfile:: processing_worker_types.hpp
+
 .. doxygenfile:: image_processing_worker.hpp
+
+.. doxygenfile:: volume_processing_worker.hpp
 
 .. doxygenfile:: image_preview_worker.hpp
 

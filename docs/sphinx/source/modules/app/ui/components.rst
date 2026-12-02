@@ -87,9 +87,9 @@ Video Playback
 
 .. doxygenfile:: styled_slider.hpp
 
-.. doxygenfile:: volume_slider.hpp
+.. doxygenfile:: audio_volume_slider.hpp
 
-.. doxygenfile:: volume_controller.hpp
+.. doxygenfile:: audio_volume_controller.hpp
 
 .. doxygenfile:: video_shortcut_manager.hpp
 
@@ -164,6 +164,8 @@ Miscellaneous Widgets
 .. doxygenfile:: range_slider.hpp
 
 .. doxygenfile:: contrast_control.hpp
+
+.. doxygenfile:: recent_files_menu.hpp
 
 .. doxygenfile:: histogram_strip.hpp
 
