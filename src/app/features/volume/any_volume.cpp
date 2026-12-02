@@ -539,8 +539,8 @@ std::shared_ptr<const AnyVolume> AnyVolume::axialSlab(int first, int last) const
     return std::make_shared<const AnyVolume>(std::move(slab));
 }
 
-std::shared_ptr<const AnyVolume>
-AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params) const
+std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params,
+                                                     std::pair<double, double> contentRange) const
 {
     if (isEmpty() || !params.isActive())
         return nullptr;
@@ -549,6 +549,14 @@ AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params) const
         [&](const auto& owner)
         {
             auto copy = owner;
+
+            if (params.anisoEnabled)
+            {
+                const double kappa =
+                    params.anisoKappaPercent / 100.0 * (contentRange.second - contentRange.first);
+
+                fluvel_ip::filter::anisotropicDiffusion(copy, params.anisoIterations, kappa);
+            }
 
             if (params.gaussianEnabled)
                 fluvel_ip::filter::gaussian(copy, params.gaussianSigma);

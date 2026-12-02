@@ -23,6 +23,8 @@ struct VolumeFilterParams
 {
     static constexpr bool kDefaultDisabled{false};
     static constexpr float kDefaultGaussianSigma{1.f};
+    static constexpr int kDefaultAnisoIterations{5};
+    static constexpr float kDefaultAnisoKappaPercent{5.f};
 
     /// Gaussian smoothing.
     bool gaussianEnabled{kDefaultDisabled};
@@ -32,10 +34,22 @@ struct VolumeFilterParams
     /// smoothed more along z than along x and y.
     float gaussianSigma{kDefaultGaussianSigma};
 
+    /// Perona-Malik anisotropic diffusion: smooths the homogeneous regions and keeps the edges.
+    /// It runs before the Gaussian smoothing.
+    bool anisoEnabled{kDefaultDisabled};
+
+    /// Number of iterations. Each one spreads the filter by one voxel on each side.
+    int anisoIterations{kDefaultAnisoIterations};
+
+    /// Conduction coefficient, as a percentage of the width of the intensity range of the
+    /// volume: the differences between neighbors much larger than it are kept (edges), the
+    /// smaller ones are smoothed.
+    float anisoKappaPercent{kDefaultAnisoKappaPercent};
+
     [[nodiscard]]
     bool isActive() const noexcept
     {
-        return gaussianEnabled;
+        return gaussianEnabled || anisoEnabled;
     }
 };
 
@@ -172,7 +186,144 @@ inline void gaussianAlongZ(float* data, int w, int h, int d, const std::vector<f
     }
 }
 
+/// Time step of the diffusion. The scheme is stable under 1/6 with the 6 neighbors of a voxel.
+constexpr float kAnisoLambda{1.f / 7.f};
+
+/// Conduction exp(-v), with v = (difference / kappa)^2, tabulated (it is the hot spot of the
+/// diffusion). It is negligible beyond kAnisoMaxV.
+constexpr float kAnisoMaxV{16.f};
+constexpr int kAnisoTableSize{1024};
+
+inline const std::vector<float>& anisoConductionTable()
+{
+    static const std::vector<float> table = []
+    {
+        std::vector<float> values(static_cast<std::size_t>(kAnisoTableSize) + 2);
+
+        for (std::size_t i = 0; i < values.size(); ++i)
+            values[i] = std::exp(-static_cast<float>(i) * kAnisoMaxV / kAnisoTableSize);
+
+        return values;
+    }();
+
+    return table;
+}
+
+inline float anisoConduction(const std::vector<float>& table, float v) noexcept
+{
+    if (v >= kAnisoMaxV)
+        return 0.f;
+
+    const float position = v * (kAnisoTableSize / kAnisoMaxV);
+    const auto index = static_cast<std::size_t>(position);
+    const float fraction = position - static_cast<float>(index);
+
+    return table[index] + fraction * (table[index + 1] - table[index]);
+}
+
 } // namespace detail
+
+/**
+ * @brief Perona-Malik anisotropic diffusion of a volume (conduction exp(-(difference/kappa)^2)).
+ *
+ * Each voxel exchanges with its 6 face neighbors an amount proportional to their difference,
+ * reduced when the difference is large: the homogeneous regions are smoothed and the edges are
+ * kept. The exchanges across an axis are weighted by (smallest spacing / spacing)^2, so the
+ * diffusion is the same in millimeters along each axis. There is no exchange through the border.
+ * The computation is done in floating point and the result is rounded to the type of the voxels.
+ *
+ * @param volume Volume to filter, in place.
+ * @param iterations Number of iterations.
+ * @param kappa Conduction coefficient, in the unit of the voxel values.
+ */
+template <typename T>
+void anisotropicDiffusion(VolumeOwner<T>& volume, int iterations, double kappa)
+{
+    if (volume.isEmpty() || iterations <= 0 || !(kappa > 0.0))
+        return;
+
+    const int w = volume.width();
+    const int h = volume.height();
+    const int d = volume.depth();
+
+    const VoxelSpacing& spacing = volume.spacing();
+
+    // Weight of the exchanges along an axis.
+    double smallest = 0.0;
+
+    for (const double s : {spacing.x, spacing.y, spacing.z})
+    {
+        if (s > 0.0 && (smallest == 0.0 || s < smallest))
+            smallest = s;
+    }
+
+    const auto axisWeight = [&](double s)
+    {
+        return s > 0.0 ? static_cast<float>((smallest / s) * (smallest / s)) : 1.f;
+    };
+
+    const float weightX = axisWeight(spacing.x) * detail::kAnisoLambda;
+    const float weightY = axisWeight(spacing.y) * detail::kAnisoLambda;
+    const float weightZ = axisWeight(spacing.z) * detail::kAnisoLambda;
+
+    const std::size_t planeSize = static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
+    const std::size_t count = planeSize * static_cast<std::size_t>(d);
+
+    T* voxels = volume.sliceData(0);
+
+    std::vector<float> current(count);
+    std::vector<float> next(count);
+
+    for (std::size_t i = 0; i < count; ++i)
+        current[i] = static_cast<float>(voxels[i]);
+
+    const auto& table = detail::anisoConductionTable();
+    const float inverseKappa2 = static_cast<float>(1.0 / (kappa * kappa));
+
+    for (int it = 0; it < iterations; ++it)
+    {
+        next = current;
+
+        // Each edge between two voxels is visited once, from its first voxel.
+        const auto exchange = [&](std::size_t from, std::size_t to, float weight)
+        {
+            const float difference = current[to] - current[from];
+
+            const float flux =
+                weight * detail::anisoConduction(table, difference * difference * inverseKappa2) *
+                difference;
+
+            next[from] += flux;
+            next[to] -= flux;
+        };
+
+        for (int z = 0; z < d; ++z)
+        {
+            for (int y = 0; y < h; ++y)
+            {
+                std::size_t p = static_cast<std::size_t>(z) * planeSize +
+                                static_cast<std::size_t>(y) * static_cast<std::size_t>(w);
+
+                for (int x = 0; x < w; ++x, ++p)
+                {
+                    if (x + 1 < w)
+                        exchange(p, p + 1, weightX);
+
+                    if (y + 1 < h)
+                        exchange(p, p + static_cast<std::size_t>(w), weightY);
+
+                    if (z + 1 < d)
+                        exchange(p, p + planeSize, weightZ);
+                }
+            }
+        }
+
+        current.swap(next);
+    }
+
+    for (std::size_t i = 0; i < count; ++i)
+        voxels[i] = noise::detail::fromDouble<T>(static_cast<double>(current[i]));
+}
 
 /**
  * @brief Gaussian smoothing of a volume, separable (one pass per axis).

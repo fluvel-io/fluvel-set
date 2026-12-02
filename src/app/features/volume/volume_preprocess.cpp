@@ -23,7 +23,7 @@ std::shared_ptr<const AnyVolume> preprocessVolume(std::shared_ptr<const AnyVolum
     if (auto noisy = volume->withNoise(config.noise, noiseRange))
         volume = std::move(noisy);
 
-    if (auto smoothed = volume->filtered(config.filter))
+    if (auto smoothed = volume->filtered(config.filter, noiseRange))
         volume = std::move(smoothed);
 
     return volume;

@@ -12,6 +12,7 @@
 class QComboBox;
 class QDoubleSpinBox;
 class QGroupBox;
+class QSpinBox;
 
 namespace fluvel
 {
@@ -20,9 +21,9 @@ namespace fluvel
  * @brief Widget for configuring the preprocessing of a volume.
  *
  * The preprocessing is a cascade run before the segmentation, in this order: downscale, then
- * the noises (Gaussian, impulsive, speckle, Rician), then the filters (Gaussian smoothing). Each
- * step can be enabled independently. The noises are meant to test the robustness of the
- * segmentation.
+ * the noises (Gaussian, impulsive, speckle, Rician), then the filters (anisotropic diffusion, then
+ * Gaussian smoothing). Each step can be enabled independently. The noises are meant to test the
+ * robustness of the segmentation.
  *
  * @note The configuration is modified by reference and must remain valid for the lifetime of
  *       the widget.
@@ -72,6 +73,10 @@ private:
 
     QGroupBox* ricianGb_{nullptr};
     QDoubleSpinBox* ricianSigmaSpin_{nullptr};
+
+    QGroupBox* anisoGb_{nullptr};
+    QSpinBox* anisoIterationsSpin_{nullptr};
+    QDoubleSpinBox* anisoKappaSpin_{nullptr};
 
     QGroupBox* gaussianFilterGb_{nullptr};
     QDoubleSpinBox* gaussianFilterSigmaSpin_{nullptr};

@@ -8,6 +8,7 @@
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QSignalBlocker>
+#include <QSpinBox>
 #include <QVBoxLayout>
 
 namespace fluvel
@@ -52,6 +53,28 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
            "real and imaginary parts."),
         tr("Sigma: "), ricianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
 
+    anisoGb_ = new QGroupBox(tr("Anisotropic diffusion"));
+    anisoGb_->setCheckable(true);
+    anisoGb_->setToolTip(tr("Perona-Malik diffusion: smooths the homogeneous regions and keeps "
+                            "the edges. Applied before the Gaussian filter."));
+
+    anisoIterationsSpin_ = new QSpinBox;
+    anisoIterationsSpin_->setRange(1, 50);
+    anisoIterationsSpin_->setToolTip(tr("Number of iterations."));
+
+    anisoKappaSpin_ = new QDoubleSpinBox;
+    anisoKappaSpin_->setRange(0.1, 50.0);
+    anisoKappaSpin_->setSingleStep(0.5);
+    anisoKappaSpin_->setDecimals(1);
+    anisoKappaSpin_->setSuffix(tr(" % of range"));
+    anisoKappaSpin_->setToolTip(tr("Conduction coefficient: the differences between neighbors "
+                                   "much larger than it are kept as edges."));
+
+    auto* anisoLayout = new QFormLayout;
+    anisoLayout->addRow(tr("Iterations: "), anisoIterationsSpin_);
+    anisoLayout->addRow(tr("Kappa: "), anisoKappaSpin_);
+    anisoGb_->setLayout(anisoLayout);
+
     gaussianFilterGb_ = createValueGroup(
         tr("Gaussian filter"),
         tr("Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a "
@@ -65,6 +88,7 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     layout->addWidget(saltGb_);
     layout->addWidget(speckleGb_);
     layout->addWidget(ricianGb_);
+    layout->addWidget(anisoGb_);
     layout->addWidget(gaussianFilterGb_);
     layout->addStretch(1);
 
@@ -73,12 +97,15 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
 
     // Any change made by the user (the changes made by reject() do not signal).
     for (QGroupBox* group :
-         {downscaleGb_, gaussianGb_, saltGb_, speckleGb_, ricianGb_, gaussianFilterGb_})
+         {downscaleGb_, gaussianGb_, saltGb_, speckleGb_, ricianGb_, anisoGb_, gaussianFilterGb_})
         connect(group, &QGroupBox::toggled, this, &VolumePreprocessWidget::configChanged);
 
     for (QDoubleSpinBox* spin : {gaussianSigmaSpin_, saltProbabilitySpin_, speckleStdSpin_,
-                                 ricianSigmaSpin_, gaussianFilterSigmaSpin_})
+                                 ricianSigmaSpin_, anisoKappaSpin_, gaussianFilterSigmaSpin_})
         connect(spin, &QDoubleSpinBox::valueChanged, this, &VolumePreprocessWidget::configChanged);
+
+    connect(anisoIterationsSpin_, &QSpinBox::valueChanged, this,
+            &VolumePreprocessWidget::configChanged);
 
     connect(downscaleFactorCb_, &QComboBox::currentIndexChanged, this,
             &VolumePreprocessWidget::configChanged);
@@ -125,6 +152,10 @@ void VolumePreprocessWidget::accept()
     noise.ricianEnabled = ricianGb_->isChecked();
     noise.ricianSigma = static_cast<float>(ricianSigmaSpin_->value());
 
+    config_.filter.anisoEnabled = anisoGb_->isChecked();
+    config_.filter.anisoIterations = anisoIterationsSpin_->value();
+    config_.filter.anisoKappaPercent = static_cast<float>(anisoKappaSpin_->value());
+
     config_.filter.gaussianEnabled = gaussianFilterGb_->isChecked();
     config_.filter.gaussianSigma = static_cast<float>(gaussianFilterSigmaSpin_->value());
 }
@@ -143,6 +174,9 @@ void VolumePreprocessWidget::reject()
     const QSignalBlocker b10(ricianSigmaSpin_);
     const QSignalBlocker b11(gaussianFilterGb_);
     const QSignalBlocker b12(gaussianFilterSigmaSpin_);
+    const QSignalBlocker b13(anisoGb_);
+    const QSignalBlocker b14(anisoIterationsSpin_);
+    const QSignalBlocker b15(anisoKappaSpin_);
 
     downscaleGb_->setChecked(config_.downscale.downscaleEnabled);
 
@@ -164,6 +198,10 @@ void VolumePreprocessWidget::reject()
 
     ricianGb_->setChecked(noise.ricianEnabled);
     ricianSigmaSpin_->setValue(noise.ricianSigma);
+
+    anisoGb_->setChecked(config_.filter.anisoEnabled);
+    anisoIterationsSpin_->setValue(config_.filter.anisoIterations);
+    anisoKappaSpin_->setValue(config_.filter.anisoKappaPercent);
 
     gaussianFilterGb_->setChecked(config_.filter.gaussianEnabled);
     gaussianFilterSigmaSpin_->setValue(config_.filter.gaussianSigma);

@@ -349,13 +349,18 @@ public:
      * @brief Copy with the filters of @p params applied (see fluvel_ip::VolumeFilterParams).
      *
      * The sizes are in the unit of the spacing of the volume, so the smoothing is the same in
-     * millimeters along each axis whatever the spacing.
+     * millimeters along each axis whatever the spacing. The filters run in this order:
+     * anisotropic diffusion, then Gaussian smoothing.
      *
      * @param params Filters to apply.
+     * @param contentRange Range of the intensities that gives the conduction coefficient of the
+     *                     anisotropic diffusion (a percentage of its width). It should come
+     *                     from the whole source volume (see noiseRange()).
      * @return The filtered volume; null when the volume is empty or no filter is enabled.
      */
     [[nodiscard]]
-    std::shared_ptr<const AnyVolume> filtered(const fluvel_ip::VolumeFilterParams& params) const;
+    std::shared_ptr<const AnyVolume> filtered(const fluvel_ip::VolumeFilterParams& params,
+                                              std::pair<double, double> contentRange) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
