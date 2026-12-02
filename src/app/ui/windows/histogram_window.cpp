@@ -5,6 +5,7 @@
 
 #include "histogram.hpp"
 #include "histogram_widget.hpp"
+#include "icon_loader.hpp"
 #include "image_adapters.hpp"
 
 #include <QCheckBox>
@@ -135,6 +136,14 @@ void HistogramWindow::refresh()
 void HistogramWindow::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
+
+    // Set once the window is shown: setting it earlier leaves a pixelated icon with
+    // Qt/KDE on Wayland (Plasma) until the window decorations are refreshed.
+    QTimer::singleShot(0, this,
+                       [this]()
+                       {
+                           setWindowIcon(il::appIcon());
+                       });
 
     // The image may have changed while the window was hidden.
     if (dirty_)
