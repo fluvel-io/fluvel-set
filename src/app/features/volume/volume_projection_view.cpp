@@ -42,6 +42,7 @@ namespace fluvel
 namespace
 {
 
+constexpr auto kImageKey = "volume/mip_image";
 constexpr auto kPlanesKey = "volume/mip_planes";
 constexpr auto kContourKey = "volume/mip_contour";
 constexpr auto kContourLayerKey = "volume/mip_contour_layer";
@@ -262,6 +263,20 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     }
 
     buttonRow->addStretch(1);
+
+    imageCheck_ = new QCheckBox(tr("Image"), this);
+    imageCheck_->setToolTip(
+        tr("Show the projection of the volume. Hide it to see the surface of the segmentation "
+           "alone."));
+    imageCheck_->setChecked(QSettings().value(kImageKey, true).toBool());
+    buttonRow->addWidget(imageCheck_);
+
+    connect(imageCheck_, &QCheckBox::toggled, this,
+            [this](bool shown)
+            {
+                QSettings().setValue(kImageKey, shown);
+                updateCanvas();
+            });
 
     planesCheck_ = new QCheckBox(tr("Planes"), this);
     planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
@@ -949,6 +964,9 @@ void VolumeProjectionView::updateContour()
     const ContourStyleConfig style;
     const QColor color = toQColor(style.outerColor);
 
+    // Alone on the black display, the shell is opaque: a translucent one would only be darker.
+    const double alpha = imageCheck_->isChecked() ? fluvel_ip::kVoxelSurfaceAlpha : 1.0;
+
     const std::size_t stride = (contourVoxels_.size() + kMaxContourVoxels - 1) / kMaxContourVoxels;
 
     // The camera of the image shown: the shell must agree with it, not with a camera that has
@@ -957,7 +975,7 @@ void VolumeProjectionView::updateContour()
         projectionCamera_, geometry.side, geometry.side, geometry.pixelSize, contourVoxels_,
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},
-        contourLayerCombo_->currentData().toInt(), stride);
+        contourLayerCombo_->currentData().toInt(), alpha, stride);
 
     if (pixels.empty())
     {
@@ -990,6 +1008,10 @@ void VolumeProjectionView::updateCanvas()
 
     // The orientation and the voxel spacing are already applied by the rendering: square pixels.
     QImage image = toQImageCopy(fluvel_ip::projectionToGray8(projection_, shown));
+
+    // The projection is still computed (the planes and the shell use it), only not shown.
+    if (!imageCheck_->isChecked())
+        image.fill(Qt::black);
 
     // A fast image has fewer pixels than the final one: give them the same size so that the
     // zoom of the viewer does not jump when the final image replaces it.

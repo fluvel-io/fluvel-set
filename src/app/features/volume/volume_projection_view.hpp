@@ -48,7 +48,8 @@ class VolumeCursor;
  *
  * The planes of the slice views and the surface of the segmentation (see setLevelSet()) are drawn
  * over the image; a check box hides each of them, and a list chooses the layer of the surface that
- * is drawn (the choices are remembered too).
+ * is drawn. A check box also hides the image itself (the display is black), to see the surface of
+ * the segmentation alone. The choices are remembered too.
  *
  * The images are computed in a worker thread, so the window stays responsive. While the volume
  * is turned, a fast and coarse image is computed (from a reduced copy of a large volume); the
@@ -215,6 +216,7 @@ private:
 
     ImageViewerWidget* viewer_{nullptr};
     CompassOverlay* compass_{nullptr};
+    QCheckBox* imageCheck_{nullptr};
     QCheckBox* planesCheck_{nullptr};
     QCheckBox* contourCheck_{nullptr};
 
