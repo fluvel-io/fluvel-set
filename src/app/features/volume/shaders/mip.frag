@@ -23,7 +23,8 @@ layout(std140, binding = 0) uniform Params
     vec4 shell;      // rgb: color of the segmentation surface, a: its opacity (0: not drawn)
     vec4 render;     // x: mode (0 maximum, 1 depth, 2 local, 3 surface, 4 transparent),
                      // y: threshold (local, surface; 0 to 1 like the values of the volume),
-                     // z: fade (depth) or opacity (transparent), from 0 to 1
+                     // z: fade (depth) or opacity (transparent), from 0 to 1,
+                     // w: 1 if the image of the volume is shown (0: the segmentation alone)
     vec4 planeAt;    // xyz: position of the three planes of the slice views, in texture
                      // coordinates (0 to 1) along x, y and z, w: 1 if they are drawn
     vec4 planeColors[3]; // color of the plane perpendicular to x, y and z
@@ -176,7 +177,8 @@ void main()
 
         // A plane is crossed between the previous sample and this one. The ones behind the
         // surface (mode Surface) or the structure (mode Local) that stops the ray are hidden.
-        bool rayOpen = !((mode == 3 && surfaceHit) || (mode == 2 && structureEnded));
+        bool rayOpen = params.render.w < 0.5 ||
+                       !((mode == 3 && surfaceHit) || (mode == 2 && structureEnded));
 
         if (params.planeAt.w > 0.5 && i > 0 && rayOpen)
         {
@@ -320,6 +322,10 @@ void main()
 
         color = vec3(clamp((best - low) / range, 0.0, 1.0));
     }
+
+    // Without the image, only the segmentation (and the planes) remain.
+    if (params.render.w < 0.5)
+        color = vec3(0.0);
 
     if (shellHit)
     {

@@ -12,6 +12,7 @@
 class QCheckBox;
 class QComboBox;
 class QLabel;
+class QRadioButton;
 class QSlider;
 
 namespace fluvel
@@ -53,6 +54,9 @@ public:
 private:
     Render3DMode mode() const;
 
+    /// Checks the button of a direction of the view (none: the volume was turned by hand).
+    void checkDirection(QRadioButton* checked);
+
     /// The strength of the current mode (its own value).
     int& strength();
 
@@ -66,6 +70,10 @@ private:
     QSlider* shellSlider_{nullptr};
     QLabel* shellLabel_{nullptr};
     QCheckBox* planesCheck_{nullptr};
+    QCheckBox* imageCheck_{nullptr};
+    QCheckBox* contourCheck_{nullptr};
+    QRadioButton* obliqueButton_{nullptr};
+    std::array<QRadioButton*, 3> axisButtons_{}; // axial, coronal, sagittal
 
     int depthPercent_{60};
     int thresholdPercent_{50};

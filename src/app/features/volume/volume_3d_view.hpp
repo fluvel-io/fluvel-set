@@ -101,6 +101,26 @@ public:
     /// Puts the camera back in the oblique view, the one shown at start by the MIP.
     void resetCamera();
 
+    /// Looks at the volume along one of its axes (axial: from the feet, coronal: from the
+    /// front, sagittal: from the left of the screen), as the buttons of the MIP view do.
+    void setViewAxis(fluvel_ip::VolumeAxis axis);
+
+    /// Looks at the volume from the oblique direction, without changing the zoom.
+    void setObliqueView();
+
+    /// Shows or hides the image of the volume (hidden: the segmentation alone is seen).
+    void setImageVisible(bool visible);
+
+    /// Shows or hides the surface of the segmentation.
+    void setContourVisible(bool visible);
+
+signals:
+    /// The user turned the volume with the mouse: it no longer lies in a standard direction.
+    void cameraTurned();
+
+    /// A double click put the camera back in the oblique view.
+    void cameraReset();
+
 protected:
     void initialize(QRhiCommandBuffer* cb) override;
     void render(QRhiCommandBuffer* cb) override;
@@ -144,6 +164,8 @@ private:
     int shellPercent_{60};
     std::array<int, 3> planePosition_{0, 0, 0};
     bool planesVisible_{true};
+    bool imageVisible_{true};
+    bool contourVisible_{true};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).

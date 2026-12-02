@@ -7,6 +7,7 @@
 #include <QComboBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QRadioButton>
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QSlider>
@@ -28,6 +29,8 @@ constexpr auto kThresholdKey = "volume/3d_threshold";
 constexpr auto kOpacityKey = "volume/3d_opacity";
 constexpr auto kShellKey = "volume/3d_shell";
 constexpr auto kPlanesKey = "volume/3d_planes";
+constexpr auto kImageKey = "volume/3d_image";
+constexpr auto kContourKey = "volume/3d_contour";
 
 constexpr int kDefaultShellPercent = 60;
 
@@ -89,15 +92,82 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     planesCheck_ = new QCheckBox(tr("Planes"), this);
     planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
 
+    imageCheck_ = new QCheckBox(tr("Image"), this);
+    imageCheck_->setToolTip(
+        tr("Show the projection of the volume. Hide it to see the surface of the segmentation "
+           "alone."));
+
+    contourCheck_ = new QCheckBox(tr("Contour"), this);
+    contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
+
+    // Not exclusive by themselves, as in the MIP view: turning the volume by hand unchecks all
+    // of them, and a click on the checked one puts the volume back.
+    obliqueButton_ = new QRadioButton(tr("Oblique"), this);
+    obliqueButton_->setToolTip(tr("Three-quarter view from above."));
+    obliqueButton_->setAutoExclusive(false);
+
+    const std::pair<QString, fluvel_ip::VolumeAxis> directions[] = {
+        {tr("Axial"), fluvel_ip::VolumeAxis::Axial},
+        {tr("Coronal"), fluvel_ip::VolumeAxis::Coronal},
+        {tr("Sagittal"), fluvel_ip::VolumeAxis::Sagittal}};
+
+    auto* directionRow = new QHBoxLayout;
+    directionRow->addStretch(1);
+    directionRow->addWidget(obliqueButton_);
+
+    connect(obliqueButton_, &QRadioButton::clicked, this,
+            [this]
+            {
+                view_->setObliqueView();
+                checkDirection(obliqueButton_);
+            });
+
+    for (std::size_t i = 0; i < axisButtons_.size(); ++i)
+    {
+        const auto& [text, axis] = directions[i];
+
+        auto* button = new QRadioButton(text, this);
+        button->setAutoExclusive(false);
+        axisButtons_[i] = button;
+        directionRow->addWidget(button);
+
+        connect(button, &QRadioButton::clicked, this,
+                [this, button, axis]
+                {
+                    view_->setViewAxis(axis);
+                    checkDirection(button);
+                });
+    }
+
+    directionRow->addStretch(1);
+    directionRow->addWidget(imageCheck_);
+    directionRow->addWidget(planesCheck_);
+    directionRow->addWidget(contourCheck_);
+
+    // Turning the volume by hand leaves the standard directions; a double click returns to the
+    // oblique one.
+    connect(view_, &Volume3DView::cameraTurned, this,
+            [this]
+            {
+                checkDirection(nullptr);
+            });
+    connect(view_, &Volume3DView::cameraReset, this,
+            [this]
+            {
+                checkDirection(obliqueButton_);
+            });
+
+    obliqueButton_->setChecked(true);
+
     auto* shellRow = new QHBoxLayout;
     shellRow->addWidget(shellCaption);
     shellRow->addWidget(shellSlider_, 1);
     shellRow->addWidget(shellLabel_);
-    shellRow->addWidget(planesCheck_);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(view_, 1);
+    layout->addLayout(directionRow);
     layout->addLayout(modeRow);
     layout->addLayout(shellRow);
 
@@ -121,6 +191,13 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
     planesCheck_->setChecked(settings.value(kPlanesKey, true).toBool());
     view_->setPlanesVisible(planesCheck_->isChecked());
+
+    imageCheck_->setChecked(settings.value(kImageKey, true).toBool());
+    view_->setImageVisible(imageCheck_->isChecked());
+
+    contourCheck_->setChecked(settings.value(kContourKey, true).toBool());
+    view_->setContourVisible(contourCheck_->isChecked());
+    shellSlider_->setEnabled(contourCheck_->isChecked());
 
     const int savedIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
 
@@ -165,7 +242,30 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
                 view_->setPlanesVisible(checked);
             });
 
+    connect(imageCheck_, &QCheckBox::toggled, this,
+            [this](bool checked)
+            {
+                QSettings().setValue(kImageKey, checked);
+                view_->setImageVisible(checked);
+            });
+
+    connect(contourCheck_, &QCheckBox::toggled, this,
+            [this](bool checked)
+            {
+                QSettings().setValue(kContourKey, checked);
+                shellSlider_->setEnabled(checked);
+                view_->setContourVisible(checked);
+            });
+
     applyMode();
+}
+
+void Volume3DPanel::checkDirection(QRadioButton* checked)
+{
+    obliqueButton_->setChecked(obliqueButton_ == checked);
+
+    for (QRadioButton* button : axisButtons_)
+        button->setChecked(button == checked);
 }
 
 void Volume3DPanel::setCursor(VolumeCursor* cursor)

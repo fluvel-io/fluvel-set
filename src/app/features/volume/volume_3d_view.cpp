@@ -36,6 +36,25 @@ fluvel_ip::ProjectionCamera obliqueCamera()
     return {-45.0 * kDegree, 30.0 * kDegree};
 }
 
+/// Camera of the axial (seen from the feet), coronal (from the front) and sagittal (from the
+/// left of the screen) views, the same as in the MIP view.
+fluvel_ip::ProjectionCamera cameraOf(fluvel_ip::VolumeAxis axis)
+{
+    constexpr double kQuarter = std::numbers::pi / 2.0;
+
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return {0.0, -kQuarter};
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return {-kQuarter, 0.0};
+        case fluvel_ip::VolumeAxis::Coronal:
+            break;
+    }
+
+    return {0.0, 0.0};
+}
+
 /// Brings an angle back to [-pi, pi].
 double wrapped(double angle)
 {
@@ -179,6 +198,34 @@ void Volume3DView::resetCamera()
 {
     camera_ = obliqueCamera();
     zoom_ = 1.f;
+
+    update();
+}
+
+void Volume3DView::setViewAxis(fluvel_ip::VolumeAxis axis)
+{
+    camera_ = cameraOf(axis);
+
+    update();
+}
+
+void Volume3DView::setObliqueView()
+{
+    camera_ = obliqueCamera();
+
+    update();
+}
+
+void Volume3DView::setImageVisible(bool visible)
+{
+    imageVisible_ = visible;
+
+    update();
+}
+
+void Volume3DView::setContourVisible(bool visible)
+{
+    contourVisible_ = visible;
 
     update();
 }
@@ -471,9 +518,12 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.shell[0] = static_cast<float>(shell.redF());
         params.shell[1] = static_cast<float>(shell.greenF());
         params.shell[2] = static_cast<float>(shell.blueF());
-        params.shell[3] = contourStyle_.outerVisible && levelSet_
-                              ? static_cast<float>(shellPercent_) / 100.f
-                              : 0.f;
+
+        // Without the image, the surface is opaque: it is all that is seen.
+        const float shellOpacity = imageVisible_ ? static_cast<float>(shellPercent_) / 100.f : 1.f;
+
+        params.shell[3] =
+            contourStyle_.outerVisible && contourVisible_ && levelSet_ ? shellOpacity : 0.f;
 
         // The threshold is a share of the window, as in the MIP view, and the values of the
         // texture go from 0 to 1 over the whole range.
@@ -483,6 +533,7 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.render[0] = static_cast<float>(mode_);
         params.render[1] = static_cast<float>((threshold - lowest_) / span);
         params.render[2] = static_cast<float>(strengthPercent_) / 100.f;
+        params.render[3] = imageVisible_ ? 1.f : 0.f;
 
         // The planes of the slice views pass through the center of the voxel of the cursor. The
         // texture coordinates go along x, y and z: the plane k is perpendicular to the axis k.
@@ -555,12 +606,14 @@ void Volume3DView::mouseMoveEvent(QMouseEvent* event)
     camera_.yaw = wrapped(camera_.yaw + delta.x() * kRadiansPerPixel);
     camera_.pitch = wrapped(camera_.pitch + delta.y() * kRadiansPerPixel);
 
+    emit cameraTurned();
     update();
 }
 
 void Volume3DView::mouseDoubleClickEvent(QMouseEvent*)
 {
     resetCamera();
+    emit cameraReset();
 }
 
 void Volume3DView::wheelEvent(QWheelEvent* event)
