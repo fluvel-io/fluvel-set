@@ -33,16 +33,13 @@ namespace fluvel
 
 namespace
 {
-/// Side of the mini-maps: smaller than the default, since two views share the window.
-constexpr int kMiniMapSize{100};
-
 /// Presentation of the viewers of the Hausdorff window.
 ViewConfig hausdorffViewConfig()
 {
     ViewConfig view;
     view.algorithmOverlayEnabled = false;
     view.miniMapEnabled = true;
-    view.miniMapSize = kMiniMapSize;
+    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
     return view;
 }
 } // namespace

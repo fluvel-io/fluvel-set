@@ -266,6 +266,9 @@ struct ViewConfig
     static constexpr bool kDefaultOverlayEnabled{true};
     static constexpr int kDefaultMiniMapSize{160};
 
+    /// Side of the mini-map in a window that shows several viewers (Hausdorff, volume).
+    static constexpr int kCompactMiniMapSize{100};
+
     /// Limit of the brightness and contrast adjustments (they go from -limit to +limit).
     static constexpr int kAdjustmentLimit{100};
 

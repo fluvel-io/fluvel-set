@@ -64,6 +64,7 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     ViewConfig view;
     view.algorithmOverlayEnabled = true;
     view.miniMapEnabled = true;
+    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
 
     viewer_ = new ImageViewerWidget(view, this);
     viewer_->setBackgroundBrush(Qt::black);
