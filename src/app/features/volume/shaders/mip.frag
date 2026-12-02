@@ -32,7 +32,8 @@ layout(std140, binding = 0) uniform Params
                     // z: sign of the vertical axis of the normalized device coordinates,
                     // w: number of samples along a ray
     vec4 contour;   // x: layer of the segmentation surface shown (0, 1... counted from the viewer,
-                    // -1, -2... from the back)
+                    // -1, -2... from the back), y: number of colors of the palette (0: gray)
+    vec4 palette[8]; // rgb: color of the palette, a: its place from 0 (black) to 1 (white)
 } params;
 
 layout(binding = 1) uniform sampler3D volumeTex;
@@ -91,6 +92,35 @@ vec3 shellNormal(vec3 p)
     float length2 = dot(inDisplay, inDisplay);
 
     return length2 > 1e-12 ? -inDisplay * inversesqrt(length2) : -params.forward.xyz;
+}
+
+// The color of a brightness (0 to 1) in the palette: the colors are joined by straight lines.
+vec3 tint(float level)
+{
+    int count = int(params.contour.y);
+
+    if (count < 2)
+        return vec3(level);
+
+    vec4 previous = params.palette[0];
+
+    if (level <= previous.a)
+        return previous.rgb;
+
+    for (int i = 1; i < 8; ++i)
+    {
+        if (i >= count)
+            break;
+
+        vec4 next = params.palette[i];
+
+        if (level <= next.a)
+            return mix(previous.rgb, next.rgb, (level - previous.a) / max(next.a - previous.a, 1e-5));
+
+        previous = next;
+    }
+
+    return previous.rgb;
 }
 
 void main()
@@ -273,7 +303,7 @@ void main()
                 float edge = clamp(length(slope) * 0.15, 0.0, 1.0);
                 float lit = 0.35 + 0.65 * abs(dot(normalize(slope + 1e-9), direction));
 
-                vec3 color = vec3(level) * mix(1.0, lit, edge);
+                vec3 color = tint(level) * mix(1.0, lit, edge);
 
                 gathered += (1.0 - opacity) * alpha * color;
                 opacity += (1.0 - opacity) * alpha;
@@ -335,7 +365,7 @@ void main()
             float lit = 0.25 + 0.75 * max(dot(normal, -direction), 0.0);
             float fade = 1.0 - 0.3 * (surfaceT - tNear) / max(tFar - tNear, 1e-6);
 
-            color = vec3(lit * fade);
+            color = tint(clamp((threshold - low) / range, 0.0, 1.0)) * (lit * fade);
         }
     }
     else if (mode == 4)
@@ -346,7 +376,7 @@ void main()
     {
         float best = mode == 1 ? faded : ((mode == 2 && inStructure) ? top : maximum);
 
-        color = vec3(clamp((best - low) / range, 0.0, 1.0));
+        color = tint(clamp((best - low) / range, 0.0, 1.0));
     }
 
     // Counted from the back: the layer is known once the ray is over.

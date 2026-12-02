@@ -55,6 +55,50 @@ fluvel_ip::ProjectionCamera cameraOf(fluvel_ip::VolumeAxis axis)
     return {0.0, 0.0};
 }
 
+/// A color of a palette and its place from 0 (black) to 1 (white).
+struct PaletteStop
+{
+    float red;
+    float green;
+    float blue;
+    float place;
+};
+
+/// The colors of a palette (at most 8): a gray palette has none.
+std::vector<PaletteStop> paletteStops(Palette3D palette)
+{
+    switch (palette)
+    {
+        case Palette3D::Anatomy:
+            return {{0.00f, 0.00f, 0.00f, 0.00f},
+                    {0.35f, 0.12f, 0.14f, 0.20f},
+                    {0.78f, 0.43f, 0.43f, 0.45f},
+                    {0.92f, 0.69f, 0.63f, 0.70f},
+                    {1.00f, 0.98f, 0.94f, 1.00f}};
+        case Palette3D::Fire:
+            return {{0.00f, 0.00f, 0.00f, 0.00f},
+                    {0.51f, 0.00f, 0.00f, 0.30f},
+                    {1.00f, 0.47f, 0.00f, 0.60f},
+                    {1.00f, 0.86f, 0.16f, 0.85f},
+                    {1.00f, 1.00f, 1.00f, 1.00f}};
+        case Palette3D::Ice:
+            return {{0.00f, 0.00f, 0.00f, 0.00f},
+                    {0.00f, 0.16f, 0.55f, 0.35f},
+                    {0.00f, 0.63f, 0.86f, 0.70f},
+                    {1.00f, 1.00f, 1.00f, 1.00f}};
+        case Palette3D::Spectrum:
+            return {{0.08f, 0.00f, 0.24f, 0.00f},
+                    {0.00f, 0.31f, 1.00f, 0.25f},
+                    {0.00f, 0.86f, 0.47f, 0.50f},
+                    {1.00f, 0.86f, 0.00f, 0.75f},
+                    {1.00f, 0.24f, 0.24f, 1.00f}};
+        case Palette3D::Gray:
+            break;
+    }
+
+    return {};
+}
+
 /// Brings an angle back to [-pi, pi].
 double wrapped(double angle)
 {
@@ -78,7 +122,7 @@ constexpr float kViewHalfHeight = 0.9f;
 constexpr int kMinSamples = 64;
 constexpr int kMaxSamples = 768;
 
-/// Layout of the uniform block of mip.frag (std140): 14 vec4.
+/// Layout of the uniform block of mip.frag (std140): 22 vec4.
 struct Params
 {
     float right[4];
@@ -93,9 +137,10 @@ struct Params
     float planeColors[3][4];
     float view[4];
     float contour[4];
+    float palette[8][4];
 };
 
-static_assert(sizeof(Params) == 224);
+static_assert(sizeof(Params) == 352);
 
 QShader loadShader(const QString& resource)
 {
@@ -222,6 +267,13 @@ void Volume3DView::setObliqueView()
 void Volume3DView::setImageVisible(bool visible)
 {
     imageVisible_ = visible;
+
+    update();
+}
+
+void Volume3DView::setPalette(Palette3D palette)
+{
+    palette_ = palette;
 
     update();
 }
@@ -582,6 +634,18 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.view[3] = static_cast<float>(samples_);
 
         params.contour[0] = static_cast<float>(contourLayer_);
+
+        const std::vector<PaletteStop> stops = paletteStops(palette_);
+
+        params.contour[1] = static_cast<float>(stops.size());
+
+        for (std::size_t i = 0; i < stops.size() && i < 8; ++i)
+        {
+            params.palette[i][0] = stops[i].red;
+            params.palette[i][1] = stops[i].green;
+            params.palette[i][2] = stops[i].blue;
+            params.palette[i][3] = stops[i].place;
+        }
 
         updates->updateDynamicBuffer(uniformBuffer_.get(), 0, sizeof(Params), &params);
     }

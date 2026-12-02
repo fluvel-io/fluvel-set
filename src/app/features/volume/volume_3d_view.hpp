@@ -36,6 +36,18 @@ enum class Render3DMode : int
     Transparent = 4, ///< All the voxels, more or less transparent, composed from the front.
 };
 
+/// Colors that the brightness of the image goes through, from black (the bottom of the contrast
+/// window) to white (its top). The palettes are relative to the window: they do not depend on the
+/// scale of the values (a CT in Hounsfield units, an MRI).
+enum class Palette3D : int
+{
+    Gray = 0,     ///< No color.
+    Anatomy = 1,  ///< Dark red, rose, pink, ivory: tissues, as in an anatomy book.
+    Fire = 2,     ///< Black, red, orange, yellow, white.
+    Ice = 3,      ///< Black, blue, cyan, white.
+    Spectrum = 4, ///< Violet, blue, green, yellow, red.
+};
+
 /**
  * @brief 3D view of a volume that can be turned around.
  *
@@ -81,6 +93,9 @@ public:
 
     /// Shows or hides the three planes.
     void setPlanesVisible(bool visible);
+
+    /// Sets the colors of the image (the surface of the segmentation keeps its own color).
+    void setPalette(Palette3D palette);
 
     /// Sets the opacity of the surface of the segmentation, from 0 to 100 %.
     void setShellOpacity(int percent);
@@ -176,6 +191,7 @@ private:
     bool imageVisible_{true};
     bool contourVisible_{true};
     int contourLayer_{0};
+    Palette3D palette_{Palette3D::Gray};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).

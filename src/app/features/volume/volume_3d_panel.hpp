@@ -80,6 +80,7 @@ private:
     QCheckBox* imageCheck_{nullptr};
     QCheckBox* contourCheck_{nullptr};
     QComboBox* layerCombo_{nullptr};
+    QComboBox* paletteCombo_{nullptr};
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> axisButtons_{}; // axial, coronal, sagittal
 
