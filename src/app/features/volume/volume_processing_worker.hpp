@@ -184,14 +184,6 @@ private:
     /// One iteration of the algorithm. Returns false when the contour has stopped.
     bool stepOnceAlgo();
 
-    /**
-     * @brief Runs the preprocessing of the volume: downscale, noise, then filters.
-     *
-     * @return The volume that the algorithm works on (the same pointer if nothing is enabled).
-     */
-    static std::shared_ptr<const AnyVolume> preprocess(std::shared_ptr<const AnyVolume> volume,
-                                                       const VolumeComputeConfig& config);
-
     /// Build the contour from the default ellipsoid.
     void initializeActiveContour();
 

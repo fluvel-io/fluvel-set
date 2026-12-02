@@ -316,6 +316,36 @@ public:
     std::shared_ptr<const AnyVolume> withNoise(const fluvel_ip::VolumeNoiseParams& params) const;
 
     /**
+     * @brief Intensity range that gives the strength of the additive noises: the range of the
+     *        content (displayRange()), or the whole range of the data if it is reduced to a
+     *        point.
+     */
+    [[nodiscard]]
+    std::pair<double, double> noiseRange() const noexcept;
+
+    /**
+     * @brief Same as withNoise(), with the strength of the additive noises given by @p range
+     *        (a percentage of its width) instead of noiseRange().
+     *
+     * Lets a part of a volume, or its downscaled version, get the same noise as the whole
+     * volume.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> withNoise(const fluvel_ip::VolumeNoiseParams& params,
+                                               std::pair<double, double> range) const;
+
+    /**
+     * @brief Copy of the axial slices from @p first (included) to @p last (excluded).
+     *
+     * The spacing and the orientation are kept. Slices are those of the stored volume, which
+     * are the axial ones (see VolumeAxis::Axial).
+     *
+     * @return The slab; null when the volume is empty or the range is empty.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> axialSlab(int first, int last) const;
+
+    /**
      * @brief Copy with the filters of @p params applied (see fluvel_ip::VolumeFilterParams).
      *
      * The sizes are in the unit of the spacing of the volume, so the smoothing is the same in

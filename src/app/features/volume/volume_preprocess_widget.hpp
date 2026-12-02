@@ -46,6 +46,10 @@ public:
     /// Restores UI values from the current configuration.
     void reject();
 
+signals:
+    /// Emitted when the user changes a setting of the preprocessing.
+    void configChanged();
+
 private:
     /// Creates a checkable group with a single value (a noise, a filter).
     QGroupBox* createValueGroup(const QString& title, const QString& toolTip, const QString& label,

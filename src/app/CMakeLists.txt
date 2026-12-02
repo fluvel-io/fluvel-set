@@ -48,6 +48,8 @@ set(app_src
     ${VOLUME_DIR}/volume_projection_view.cpp
     ${VOLUME_DIR}/volume_projection_view.hpp
     ${VOLUME_DIR}/volume_slice_view.cpp
+    ${VOLUME_DIR}/volume_preprocess.cpp
+    ${VOLUME_DIR}/volume_preprocess.hpp
     ${VOLUME_DIR}/volume_preprocess_widget.cpp
     ${VOLUME_DIR}/volume_preprocess_widget.hpp
     ${VOLUME_DIR}/volume_settings_dialog.cpp
@@ -252,6 +254,8 @@ set(app_src
     ${CORE_DIR}/image_processing_worker.hpp
     ${CORE_DIR}/processing_worker_types.hpp
 
+    ${VOLUME_DIR}/volume_preview_worker.cpp
+    ${VOLUME_DIR}/volume_preview_worker.hpp
     ${VOLUME_DIR}/volume_processing_worker.cpp
     ${VOLUME_DIR}/volume_processing_worker.hpp
 

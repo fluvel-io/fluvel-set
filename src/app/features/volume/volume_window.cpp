@@ -901,8 +901,12 @@ void VolumeWindow::setupControlBar()
 void VolumeWindow::openSettingsDialog()
 {
     // A fresh dialog each time: it always starts from the settings in force.
-    auto* dialog =
-        new VolumeSettingsDialog(ApplicationSettings::instance().volumeSettings().compute, this);
+    // The preview shows the slice that the cursor is on.
+    const int slice =
+        volume_ && !volume_->isEmpty() ? cursor_->sliceIndex(fluvel_ip::VolumeAxis::Axial) : 0;
+
+    auto* dialog = new VolumeSettingsDialog(
+        ApplicationSettings::instance().volumeSettings().compute, volume_, slice, this);
 
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 

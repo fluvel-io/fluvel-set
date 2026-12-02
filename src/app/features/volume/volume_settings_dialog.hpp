@@ -8,15 +8,24 @@
 #endif
 
 #include <QDialog>
+#include <QImage>
+#include <QTimer>
+
+#include <memory>
 
 class QCloseEvent;
 class QDialogButtonBox;
+class QGroupBox;
+class QLabel;
+class QResizeEvent;
 
 namespace fluvel
 {
 
+class AnyVolume;
 class VolumeAlgoSettingsWidget;
 class VolumePreprocessWidget;
+class VolumePreviewWorker;
 
 /**
  * @brief Dialog for configuring the computation settings of the volume session.
@@ -39,9 +48,15 @@ public:
      * @brief Constructs the dialog.
      *
      * @param config Initial volume compute configuration.
+     * @param volume Volume used for the preview of the preprocessing (none: no preview).
+     * @param slice Index of the axial slice shown by the preview.
      * @param parent Optional parent widget.
      */
-    explicit VolumeSettingsDialog(const VolumeComputeConfig& config, QWidget* parent = nullptr);
+    explicit VolumeSettingsDialog(const VolumeComputeConfig& config,
+                                  std::shared_ptr<const AnyVolume> volume = nullptr, int slice = 0,
+                                  QWidget* parent = nullptr);
+
+    ~VolumeSettingsDialog() override;
 
 signals:
     /**
@@ -61,13 +76,39 @@ protected:
     /// Saves the geometry of the dialog.
     void closeEvent(QCloseEvent* event) override;
 
+    /// Fits the preview images to their labels.
+    void resizeEvent(QResizeEvent* event) override;
+
 private:
     /// Restores default configuration values.
     void restoreToDefaults();
 
+    /// Asks the preview worker for the preview of the edited preprocessing.
+    void requestPreview();
+
+    /// Receives a preview from the worker.
+    void onPreviewReady(quint64 id, const QImage& source, const QImage& processed,
+                        double elapsedSec);
+
+    /// Fits the preview images to their labels.
+    void updatePreviewImages();
+
     VolumePreprocessWidget* preprocessWidget_{nullptr};
     VolumeAlgoSettingsWidget* algoWidget_{nullptr};
     QDialogButtonBox* dialogButtons_{nullptr};
+
+    // Preview of the preprocessing: an axial slice before and after.
+    QGroupBox* previewGroup_{nullptr};
+    QLabel* sourceLabel_{nullptr};
+    QLabel* processedLabel_{nullptr};
+    QLabel* previewInfoLabel_{nullptr};
+    QTimer previewTimer_;
+    std::unique_ptr<VolumePreviewWorker> previewWorker_;
+    std::shared_ptr<const AnyVolume> volume_;
+    int slice_{0};
+    quint64 previewId_{0};
+    QImage sourceImage_;
+    QImage processedImage_;
 
     VolumeComputeConfig committedConfig_{}; // applied settings
     VolumeComputeConfig editedConfig_{};    // pending changes

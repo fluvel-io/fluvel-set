@@ -71,6 +71,18 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
 
     // To initialize the UI from the configuration.
     reject();
+
+    // Any change made by the user (the changes made by reject() do not signal).
+    for (QGroupBox* group :
+         {downscaleGb_, gaussianGb_, saltGb_, speckleGb_, ricianGb_, gaussianFilterGb_})
+        connect(group, &QGroupBox::toggled, this, &VolumePreprocessWidget::configChanged);
+
+    for (QDoubleSpinBox* spin : {gaussianSigmaSpin_, saltProbabilitySpin_, speckleStdSpin_,
+                                 ricianSigmaSpin_, gaussianFilterSigmaSpin_})
+        connect(spin, &QDoubleSpinBox::valueChanged, this, &VolumePreprocessWidget::configChanged);
+
+    connect(downscaleFactorCb_, &QComboBox::currentIndexChanged, this,
+            &VolumePreprocessWidget::configChanged);
 }
 
 QGroupBox* VolumePreprocessWidget::createValueGroup(const QString& title, const QString& toolTip,

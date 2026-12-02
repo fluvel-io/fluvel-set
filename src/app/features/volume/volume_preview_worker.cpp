@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_preview_worker.hpp"
+
+#include "elapsed_timer.hpp"
+#include "image_adapters.hpp"
+#include "volume_preprocess.hpp"
+
+#include <QMetaObject>
+#include <QMutexLocker>
+
+#include <algorithm>
+#include <cmath>
+
+namespace fluvel
+{
+
+namespace
+{
+
+/// Half-width of the Gaussian kernel, in slices of the downscaled volume (see VolumeFilterParams).
+int filterReach(const VolumeComputeConfig& config, double sliceSpacing)
+{
+    if (!config.filter.gaussianEnabled || !(sliceSpacing > 0.0))
+        return 0;
+
+    const double sigmaSlices = config.filter.gaussianSigma / sliceSpacing;
+
+    if (sigmaSlices < fluvel_ip::filter::detail::kMinGaussianSigma)
+        return 0;
+
+    return std::clamp(static_cast<int>(std::ceil(3.0 * sigmaSlices)), 1,
+                      fluvel_ip::filter::detail::kMaxGaussianRadius);
+}
+
+} // namespace
+
+VolumePreviewWorker::VolumePreviewWorker()
+    : QObject(nullptr)
+{
+    moveToThread(&thread_);
+    thread_.start();
+}
+
+VolumePreviewWorker::~VolumePreviewWorker()
+{
+    thread_.quit();
+    thread_.wait();
+}
+
+void VolumePreviewWorker::submit(quint64 id, std::shared_ptr<const AnyVolume> volume, int slice,
+                                 const VolumeComputeConfig& config)
+{
+    {
+        const QMutexLocker lock(&mutex_);
+        pending_ = Request{id, std::move(volume), slice, config};
+    }
+
+    QMetaObject::invokeMethod(
+        this,
+        [this]
+        {
+            run();
+        },
+        Qt::QueuedConnection);
+}
+
+void VolumePreviewWorker::run()
+{
+    std::optional<Request> request;
+
+    {
+        const QMutexLocker lock(&mutex_);
+        request.swap(pending_);
+    }
+
+    // Already handled by a previous call: only the latest request is run.
+    if (!request)
+        return;
+
+    const auto& volume = request->volume;
+
+    if (!volume || volume->isEmpty())
+    {
+        emit previewReady(request->id, QImage(), QImage(), 0.0);
+        return;
+    }
+
+    const int depth = volume->depth();
+    const int slice = std::clamp(request->slice, 0, depth - 1);
+
+    const auto window = volume->defaultWindow();
+
+    const QImage source =
+        toQImageCopy(volume->sliceToGray8(fluvel_ip::VolumeAxis::Axial, slice, window));
+
+    const auto& config = request->config;
+
+    const int factor =
+        config.downscale.downscaleEnabled ? std::max(config.downscale.downscaleFactor, 1) : 1;
+
+    // The slab: the slice and what the filter reaches around it, in whole blocks of the
+    // downscale so that the blocks are the same as those of the whole volume.
+    const int reducedDepth = (depth + factor - 1) / factor;
+    const int reducedSlice = slice / factor;
+
+    const int reach = filterReach(config, volume->spacing().z * factor);
+
+    const int firstReduced = std::max(reducedSlice - reach, 0);
+    const int lastReduced = std::min(reducedSlice + reach, reducedDepth - 1);
+
+    const int firstSlice = firstReduced * factor;
+    const int lastSlice = std::min((lastReduced + 1) * factor, depth);
+
+    const auto slab = volume->axialSlab(firstSlice, lastSlice);
+
+    if (!slab)
+    {
+        emit previewReady(request->id, source, source, 0.0);
+        return;
+    }
+
+    fluvel_ip::ElapsedTimer timer;
+    timer.start();
+
+    // The strength of the noises comes from the whole volume.
+    const auto processed = preprocessVolume(slab, config, volume->noiseRange());
+
+    const double elapsedSec = timer.elapsedSec();
+
+    const int processedSlice = std::clamp(reducedSlice - firstReduced, 0, processed->depth() - 1);
+
+    // The window of the source volume, so the two images can be compared.
+    const QImage result =
+        toQImageCopy(processed->sliceToGray8(fluvel_ip::VolumeAxis::Axial, processedSlice, window));
+
+    emit previewReady(request->id, source, result, elapsedSec);
+}
+
+} // namespace fluvel

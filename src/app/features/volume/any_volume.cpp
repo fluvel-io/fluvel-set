@@ -448,17 +448,26 @@ std::shared_ptr<const AnyVolume> AnyVolume::downscaledByMean(int factor) const
     return std::make_shared<const AnyVolume>(std::move(reduced));
 }
 
+std::pair<double, double> AnyVolume::noiseRange() const noexcept
+{
+    // The range of the content; the whole range of the data if it is reduced to a point.
+    return displayRange_.second > displayRange_.first ? displayRange_ : range_;
+}
+
 std::shared_ptr<const AnyVolume>
 AnyVolume::withNoise(const fluvel_ip::VolumeNoiseParams& params) const
+{
+    return withNoise(params, noiseRange());
+}
+
+std::shared_ptr<const AnyVolume> AnyVolume::withNoise(const fluvel_ip::VolumeNoiseParams& params,
+                                                      std::pair<double, double> contentRange) const
 {
     if (isEmpty() || !params.isActive())
         return nullptr;
 
-    // The range of the content; the whole range of the data if it is reduced to a point.
-    const bool contentRange = displayRange_.second > displayRange_.first;
-
-    const double low = contentRange ? displayRange_.first : range_.first;
-    const double high = contentRange ? displayRange_.second : range_.second;
+    const double low = contentRange.first;
+    const double high = contentRange.second;
     const double range = high > low ? high - low : 1.0;
 
     auto noisy = visit(
@@ -490,6 +499,44 @@ AnyVolume::withNoise(const fluvel_ip::VolumeNoiseParams& params) const
         });
 
     return std::make_shared<const AnyVolume>(std::move(noisy));
+}
+
+std::shared_ptr<const AnyVolume> AnyVolume::axialSlab(int first, int last) const
+{
+    if (isEmpty())
+        return nullptr;
+
+    first = std::max(first, 0);
+    last = std::min(last, depth());
+
+    if (first >= last)
+        return nullptr;
+
+    auto slab = visit(
+        [&](const auto& owner)
+        {
+            using Voxel = std::decay_t<decltype(owner.at(0, 0, 0))>;
+
+            fluvel_ip::VolumeOwner<Voxel> out(owner.width(), owner.height(), last - first, Voxel{},
+                                              owner.spacing());
+
+            const auto in = owner.view();
+
+            const std::size_t planeSize =
+                static_cast<std::size_t>(owner.width()) * static_cast<std::size_t>(owner.height());
+
+            for (int z = first; z < last; ++z)
+            {
+                // An owner is contiguous: a slice follows the previous one.
+                const Voxel* from = in.data() + static_cast<std::size_t>(z) * planeSize;
+
+                std::copy(from, from + planeSize, out.sliceData(z - first));
+            }
+
+            return AnyVolume(std::move(out), orientation_);
+        });
+
+    return std::make_shared<const AnyVolume>(std::move(slab));
 }
 
 std::shared_ptr<const AnyVolume>

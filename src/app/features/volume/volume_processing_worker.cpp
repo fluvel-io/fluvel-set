@@ -7,6 +7,7 @@
 #include "elapsed_timer.hpp"
 #include "region_gray_speed_model.hpp"
 #include "speed_model.hpp"
+#include "volume_preprocess.hpp"
 
 #include <QMetaObject>
 #include <QMutexLocker>
@@ -161,7 +162,10 @@ void VolumeProcessingWorker::initializeImpl()
     config_ = request->config;
     generation_ = request->generation;
 
-    volume_ = preprocess(std::move(request->volume), config_);
+    // The noise is relative to the range of the source volume, not of the downscaled one.
+    const auto noiseRange = request->volume ? request->volume->noiseRange() : std::pair{0.0, 0.0};
+
+    volume_ = preprocessVolume(std::move(request->volume), config_, noiseRange);
 
     // The window shows it as soon as it is known, before the first level set.
     if (volume_)
@@ -175,29 +179,6 @@ void VolumeProcessingWorker::initializeImpl()
     publish();
 
     initialShown_ = true;
-}
-
-std::shared_ptr<const AnyVolume>
-VolumeProcessingWorker::preprocess(std::shared_ptr<const AnyVolume> volume,
-                                   const VolumeComputeConfig& config)
-{
-    if (!volume || volume->isEmpty())
-        return volume;
-
-    // The downscale comes first: the next steps work on the smaller volume.
-    if (config.downscale.downscaleEnabled && config.downscale.downscaleFactor > 1)
-    {
-        if (auto reduced = volume->downscaledByMean(config.downscale.downscaleFactor))
-            volume = std::move(reduced);
-    }
-
-    if (auto noisy = volume->withNoise(config.noise))
-        volume = std::move(noisy);
-
-    if (auto smoothed = volume->filtered(config.filter))
-        volume = std::move(smoothed);
-
-    return volume;
 }
 
 void VolumeProcessingWorker::initializeActiveContour()
