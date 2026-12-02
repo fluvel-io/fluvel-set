@@ -13,18 +13,18 @@ class QEvent;
 namespace fluvel
 {
 
-class VolumeSlider;
+class AudioVolumeSlider;
 class StyledToolButton;
 
 /**
  * @brief Provides a volume button and slider.
  *
- * VolumeController owns a volume button and a slider, emits user
+ * AudioVolumeController owns a volume button and a slider, emits user
  * interaction requests and updates their visual state.
  *
  * Layout is intentionally left to the caller.
  */
-class VolumeController : public QObject
+class AudioVolumeController : public QObject
 {
     Q_OBJECT
 
@@ -35,8 +35,8 @@ public:
      * @param parent Parent widget.
      * @param appearance Slider appearance.
      */
-    explicit VolumeController(QWidget* parent = nullptr,
-                              ui::Appearance appearance = ui::Appearance::Modern);
+    explicit AudioVolumeController(QWidget* parent = nullptr,
+                                   ui::Appearance appearance = ui::Appearance::Modern);
 
     /**
      * @brief Returns the current volume.
@@ -94,7 +94,7 @@ public:
      * @brief Returns the slider.
      */
     [[nodiscard]]
-    VolumeSlider* slider() const;
+    AudioVolumeSlider* slider() const;
 
 signals:
     /**
@@ -116,7 +116,7 @@ private:
     void updateIcon() const;
 
     StyledToolButton* button_{nullptr};
-    VolumeSlider* slider_{nullptr};
+    AudioVolumeSlider* slider_{nullptr};
 
     bool muted_{false};
 };

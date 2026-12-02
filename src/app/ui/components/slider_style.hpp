@@ -79,7 +79,7 @@ struct SliderStyle
     }
 
     /**
-     * @brief Creates the compact style used by VolumeSlider.
+     * @brief Creates the compact style used by AudioVolumeSlider.
      *
      * @return Volume slider style.
      */

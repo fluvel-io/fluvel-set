@@ -51,7 +51,7 @@ class ConfigurationActionsWidget;
 class DisplaySettingsWidget;
 class ImageViewerWidget;
 class TimelineSlider;
-class VolumeSlider;
+class AudioVolumeSlider;
 class FullscreenVideoControlBar;
 class ClickableLabel;
 class AnimatedPushButton;
@@ -484,7 +484,7 @@ private:
     // Audio
 
     QPushButton* volumeButton_{nullptr};
-    VolumeSlider* volumeSlider_{nullptr};
+    AudioVolumeSlider* volumeSlider_{nullptr};
     QLabel* volumeLabel_{nullptr};
     QMenu* volumeMenu_{nullptr};
 

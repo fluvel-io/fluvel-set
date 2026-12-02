@@ -19,7 +19,7 @@ namespace fluvel
 
 class TimelineSlider;
 class ClickableLabel;
-class VolumeController;
+class AudioVolumeController;
 
 /**
  * @brief Fullscreen media control bar.
@@ -65,7 +65,7 @@ public:
      *
      * @return Volume controller.
      */
-    VolumeController* volumeController() const;
+    AudioVolumeController* volumeController() const;
 
     /**
      * @brief Returns the play/pause button.
@@ -125,7 +125,7 @@ public:
 private:
     StyledToolButton* startStopButton_{nullptr};
     StyledToolButton* playPauseButton_{nullptr};
-    VolumeController* volumeController_{nullptr};
+    AudioVolumeController* volumeController_{nullptr};
 
     StyledToolButton* mirrorButton_{nullptr};
     StyledToolButton* smoothButton_{nullptr};

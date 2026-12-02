@@ -9,6 +9,8 @@ set(CORE_DIR ${APP_DIR}/core)
 set(INTEROP_DIR ${APP_DIR}/interop)
 set(MEDIA_DIR ${APP_DIR}/media)
 set(FFMPEG_DIR ${MEDIA_DIR}/ffmpeg)
+set(VOLUME_DIR ${APP_DIR}/features/volume)
+set(VIDEO_DIR ${APP_DIR}/features/video)
 
 set(app_src
 
@@ -33,25 +35,25 @@ set(app_src
     ${UI_COMP_DIR}/histogram_strip.cpp
     ${UI_COMP_DIR}/histogram_strip.hpp
 
-    ${UI_COMP_DIR}/volume_cursor.cpp
-    ${UI_COMP_DIR}/volume_cursor.hpp
+    ${VOLUME_DIR}/volume_cursor.cpp
+    ${VOLUME_DIR}/volume_cursor.hpp
     ${UI_COMP_DIR}/volume_plane_style.hpp
-    ${UI_COMP_DIR}/volume_projection_view.cpp
-    ${UI_COMP_DIR}/volume_projection_view.hpp
-    ${UI_COMP_DIR}/volume_slice_view.cpp
-    ${UI_COMP_DIR}/volume_slice_view.hpp
+    ${VOLUME_DIR}/volume_projection_view.cpp
+    ${VOLUME_DIR}/volume_projection_view.hpp
+    ${VOLUME_DIR}/volume_slice_view.cpp
+    ${VOLUME_DIR}/volume_slice_view.hpp
 
-    ${UI_WIN_DIR}/raw_volume_dialog.cpp
-    ${UI_WIN_DIR}/raw_volume_dialog.hpp
+    ${VOLUME_DIR}/raw_volume_dialog.cpp
+    ${VOLUME_DIR}/raw_volume_dialog.hpp
 
-    ${UI_WIN_DIR}/volume_window.cpp
-    ${UI_WIN_DIR}/volume_window.hpp
+    ${VOLUME_DIR}/volume_window.cpp
+    ${VOLUME_DIR}/volume_window.hpp
 
     ${UI_WIN_DIR}/settings_dialog.cpp
     ${UI_WIN_DIR}/settings_dialog.hpp
 
-    ${UI_WIN_DIR}/video_settings_dialog.cpp
-    ${UI_WIN_DIR}/video_settings_dialog.hpp
+    ${VIDEO_DIR}/video_settings_dialog.cpp
+    ${VIDEO_DIR}/video_settings_dialog.hpp
 
     ${UI_WIN_DIR}/preferences_dialog.cpp
     ${UI_WIN_DIR}/preferences_dialog.hpp
@@ -137,17 +139,17 @@ set(app_src
     ${UI_COMP_DIR}/styled_slider.cpp
     ${UI_COMP_DIR}/styled_slider.hpp
 
-    ${UI_COMP_DIR}/timeline_slider.cpp
-    ${UI_COMP_DIR}/timeline_slider.hpp
+    ${VIDEO_DIR}/timeline_slider.cpp
+    ${VIDEO_DIR}/timeline_slider.hpp
 
-    ${UI_COMP_DIR}/volume_slider.cpp
-    ${UI_COMP_DIR}/volume_slider.hpp
+    ${VIDEO_DIR}/audio_volume_slider.cpp
+    ${VIDEO_DIR}/audio_volume_slider.hpp
 
     ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
     ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
 
-    ${UI_COMP_DIR}/fullscreen_video_control_bar.cpp
-    ${UI_COMP_DIR}/fullscreen_video_control_bar.hpp
+    ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
+    ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
 
     ${UI_COMP_DIR}/image_viewer_listener.hpp
 
@@ -160,8 +162,8 @@ set(app_src
     ${UI_COMP_DIR}/qt_utils.cpp
     ${UI_COMP_DIR}/qt_utils.hpp
 
-    ${UI_COMP_DIR}/volume_controller.cpp
-    ${UI_COMP_DIR}/volume_controller.hpp
+    ${VIDEO_DIR}/audio_volume_controller.cpp
+    ${VIDEO_DIR}/audio_volume_controller.hpp
 
     ${UI_COMP_DIR}/styled_tool_button.cpp
     ${UI_COMP_DIR}/styled_tool_button.hpp
@@ -184,8 +186,8 @@ set(app_src
 
     ${UI_COMP_DIR}/animated_types.hpp
 
-    ${UI_COMP_DIR}/video_shortcut_manager.cpp
-    ${UI_COMP_DIR}/video_shortcut_manager.hpp
+    ${VIDEO_DIR}/video_shortcut_manager.cpp
+    ${VIDEO_DIR}/video_shortcut_manager.hpp
 
     ${UI_COMP_DIR}/hud_overlay_controller.cpp
     ${UI_COMP_DIR}/hud_overlay_controller.hpp
@@ -223,27 +225,27 @@ set(app_src
     ${CORE_DIR}/image_settings_controller.cpp
     ${CORE_DIR}/image_settings_controller.hpp
 
-    ${CORE_DIR}/video_controller.cpp
-    ${CORE_DIR}/video_controller.hpp
+    ${VIDEO_DIR}/video_controller.cpp
+    ${VIDEO_DIR}/video_controller.hpp
 
-    ${CORE_DIR}/stream_watchdog.cpp
-    ${CORE_DIR}/stream_watchdog.hpp
+    ${VIDEO_DIR}/stream_watchdog.cpp
+    ${VIDEO_DIR}/stream_watchdog.hpp
 
     ${CORE_DIR}/capture_controller.cpp
     ${CORE_DIR}/capture_controller.hpp
 
-    ${CORE_DIR}/video_types.cpp
-    ${CORE_DIR}/video_types.hpp
+    ${VIDEO_DIR}/video_types.cpp
+    ${VIDEO_DIR}/video_types.hpp
 
     ${CORE_DIR}/image_processing_worker.cpp
     ${CORE_DIR}/image_processing_worker.hpp
     ${CORE_DIR}/processing_worker_types.hpp
 
-    ${CORE_DIR}/volume_processing_worker.cpp
-    ${CORE_DIR}/volume_processing_worker.hpp
+    ${VOLUME_DIR}/volume_processing_worker.cpp
+    ${VOLUME_DIR}/volume_processing_worker.hpp
 
-    ${CORE_DIR}/video_processing_thread.cpp
-    ${CORE_DIR}/video_processing_thread.hpp
+    ${VIDEO_DIR}/video_processing_thread.cpp
+    ${VIDEO_DIR}/video_processing_thread.hpp
 
     ${CORE_DIR}/frame_pipeline.hpp
     ${CORE_DIR}/point_layer.hpp
@@ -254,8 +256,8 @@ set(app_src
     ${CORE_DIR}/frame_clock.cpp
     ${CORE_DIR}/frame_clock.hpp
 
-    ${CORE_DIR}/frame_stats_collector.cpp
-    ${CORE_DIR}/frame_stats_collector.hpp
+    ${VIDEO_DIR}/frame_stats_collector.cpp
+    ${VIDEO_DIR}/frame_stats_collector.hpp
 
     ${CORE_DIR}/application_settings.cpp
     ${CORE_DIR}/application_settings.hpp
@@ -287,11 +289,11 @@ set(app_src
 
     ${CORE_DIR}/device_id_utils.hpp
 
-    ${CORE_DIR}/camera_format_utils.cpp
-    ${CORE_DIR}/camera_format_utils.hpp
+    ${VIDEO_DIR}/camera_format_utils.cpp
+    ${VIDEO_DIR}/camera_format_utils.hpp
 
-    ${CORE_DIR}/video_format_utils.cpp
-    ${CORE_DIR}/video_format_utils.hpp
+    ${VIDEO_DIR}/video_format_utils.cpp
+    ${VIDEO_DIR}/video_format_utils.hpp
 
     ${CORE_DIR}/time_utils.cpp
     ${CORE_DIR}/time_utils.hpp
@@ -320,13 +322,13 @@ set(app_src
 
     ${CORE_DIR}/recording_buffer_settings.hpp
 
-    ${CORE_DIR}/any_volume.cpp
-    ${CORE_DIR}/any_volume.hpp
+    ${VOLUME_DIR}/any_volume.cpp
+    ${VOLUME_DIR}/any_volume.hpp
 
-    ${CORE_DIR}/volume_formats.cpp
-    ${CORE_DIR}/volume_formats.hpp
-    ${CORE_DIR}/volume_loader.cpp
-    ${CORE_DIR}/volume_loader.hpp
+    ${VOLUME_DIR}/volume_formats.cpp
+    ${VOLUME_DIR}/volume_formats.hpp
+    ${VOLUME_DIR}/volume_loader.cpp
+    ${VOLUME_DIR}/volume_loader.hpp
 
     ${MEDIA_DIR}/video_export_settings.hpp
     ${MEDIA_DIR}/video_exporter_backend.hpp
@@ -344,24 +346,24 @@ set(app_src
 
 if(FLUVEL_ENABLE_CAMERA_SOURCE)
     list(APPEND app_src
-        ${CORE_DIR}/camera_video_source.cpp
-        ${CORE_DIR}/camera_video_source.hpp
+        ${VIDEO_DIR}/camera_video_source.cpp
+        ${VIDEO_DIR}/camera_video_source.hpp
     )
 endif()
 
 if(FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
-        ${CORE_DIR}/media_resume_store.cpp
-        ${CORE_DIR}/media_resume_store.hpp
-        ${CORE_DIR}/media_video_source.cpp
-        ${CORE_DIR}/media_video_source.hpp
+        ${VIDEO_DIR}/media_resume_store.cpp
+        ${VIDEO_DIR}/media_resume_store.hpp
+        ${VIDEO_DIR}/media_video_source.cpp
+        ${VIDEO_DIR}/media_video_source.hpp
     )
 endif()
 
 if(FLUVEL_ENABLE_CAMERA_SOURCE AND FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
-        ${UI_WIN_DIR}/video_window.cpp
-        ${UI_WIN_DIR}/video_window.hpp
+        ${VIDEO_DIR}/video_window.cpp
+        ${VIDEO_DIR}/video_window.hpp
     )
 endif()
 
@@ -509,6 +511,8 @@ target_include_directories(${APP_TARGET_NAME} PRIVATE
     ${UI_WIN_DIR}
     ${INTEROP_DIR}
     ${MEDIA_DIR}
+    ${VOLUME_DIR}
+    ${VIDEO_DIR}
 )
 
 if(FLUVEL_USE_FFMPEG)
