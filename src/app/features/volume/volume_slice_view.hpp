@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "application_settings_types.hpp"
 #include "contour_types.hpp"
 
 #include <QPoint>
@@ -75,6 +76,9 @@ public:
      */
     void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
 
+    /// Sets the colors of the boundaries, and whether each of them is shown.
+    void setContourStyle(const ContourStyleConfig& style);
+
 signals:
     /// Emitted when the displayed slice changes.
     void sliceChanged(int index);
@@ -115,6 +119,7 @@ private:
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
+    ContourStyleConfig contourStyle_{};
 
     VolumeCursor* ownCursor_{nullptr};
     VolumeCursor* cursor_{nullptr};

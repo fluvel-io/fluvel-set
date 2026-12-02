@@ -3,6 +3,7 @@
 
 #include "volume_window.hpp"
 #include "animated_push_button.hpp"
+#include "application_settings.hpp"
 
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
@@ -349,6 +350,16 @@ void VolumeWindow::setupDocks()
     }
 
     projectionView_->setCursor(cursor_);
+
+    // The display settings of the volume session: the colors of the contour.
+    {
+        const auto& display = ApplicationSettings::instance().volumeSettings().display;
+
+        for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+            view->setContourStyle(display.contour);
+
+        projectionView_->setContourStyle(display.contour);
+    }
 
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
@@ -788,7 +799,8 @@ void VolumeWindow::initializeSegmentation()
         return;
 
     // The worker publishes the initial contour once ready: the slices show it.
-    requestedGeneration_ = worker_->initialize(volume_, VolumeComputeConfig{});
+    requestedGeneration_ =
+        worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
 
     statusBar()->showMessage(tr("Preparing the segmentation..."));
 }

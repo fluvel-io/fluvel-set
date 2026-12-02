@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "application_settings_types.hpp"
 #include "contour_types.hpp"
 
 #include <QWidget>
@@ -104,6 +105,9 @@ public:
      * the shell is made for the last one every few tenths of a second, the others are dropped.
      */
     void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+
+    /// Sets the color of the shell (the one of the outer boundary), and whether it is shown.
+    void setContourStyle(const ContourStyleConfig& style);
 
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;
@@ -244,6 +248,7 @@ private:
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
     std::vector<fluvel_ip::VoxelIndex> contourVoxels_;
     bool contourStale_{false};
+    ContourStyleConfig contourStyle_{};
 
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};

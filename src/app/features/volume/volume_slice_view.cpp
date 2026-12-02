@@ -403,6 +403,13 @@ void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscrete
     refreshContour();
 }
 
+void VolumeSliceView::setContourStyle(const ContourStyleConfig& style)
+{
+    contourStyle_ = style;
+
+    refreshContour();
+}
+
 void VolumeSliceView::refreshContour()
 {
     const bool matches = phi_ && volume_ && !volume_->isEmpty() && shownIndex_ >= 0 &&
@@ -445,9 +452,10 @@ void VolumeSliceView::refreshContour()
 
                 int layer = -1;
 
-                if (value == fluvel_ip::PhiValue::ExteriorBoundary)
+                if (value == fluvel_ip::PhiValue::ExteriorBoundary && contourStyle_.outerVisible)
                     layer = kOuter;
-                else if (value == fluvel_ip::PhiValue::InteriorBoundary)
+                else if (value == fluvel_ip::PhiValue::InteriorBoundary &&
+                         contourStyle_.innerVisible)
                     layer = kInner;
 
                 if (layer < 0)
@@ -462,10 +470,8 @@ void VolumeSliceView::refreshContour()
         }
     }
 
-    const ContourStyleConfig style;
-
-    layers[kOuter].color = toQColor(style.outerColor);
-    layers[kInner].color = toQColor(style.innerColor);
+    layers[kOuter].color = toQColor(contourStyle_.outerColor);
+    layers[kInner].color = toQColor(contourStyle_.innerColor);
 
     // A point is a voxel: as wide as the stretched image shows it, so that the boundary of a
     // slice is not a dotted line when the voxels are not cubic.

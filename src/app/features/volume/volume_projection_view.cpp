@@ -906,6 +906,13 @@ void VolumeProjectionView::setLevelSet(
         contourTimer_->start();
 }
 
+void VolumeProjectionView::setContourStyle(const ContourStyleConfig& style)
+{
+    contourStyle_ = style;
+
+    updateContour();
+}
+
 void VolumeProjectionView::collectContour()
 {
     if (!contourCheck_->isChecked() || !contourStale_)
@@ -951,8 +958,9 @@ void VolumeProjectionView::updateContour()
         contourItem_->hide();
     }
 
-    const bool visible = contourCheck_->isChecked() && !contourVoxels_.empty() && volume_ &&
-                         !volume_->isEmpty() && !projection_.isEmpty();
+    const bool visible = contourCheck_->isChecked() && contourStyle_.outerVisible &&
+                         !contourVoxels_.empty() && volume_ && !volume_->isEmpty() &&
+                         !projection_.isEmpty();
 
     contourItem_->setVisible(visible);
 
@@ -961,8 +969,7 @@ void VolumeProjectionView::updateContour()
 
     const auto geometry = imageGeometry(*volume_, kMaxImageSide);
 
-    const ContourStyleConfig style;
-    const QColor color = toQColor(style.outerColor);
+    const QColor color = toQColor(contourStyle_.outerColor);
 
     // With a surface (modes Surface and Local) the part of the shell that lies behind it is
     // fainter, so that the viewer can tell what is in front. Not needed on a black display.

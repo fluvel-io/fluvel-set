@@ -42,6 +42,15 @@ QSettings camSessionSettings()
     return QSettings(dir + "/video_session.ini", QSettings::IniFormat);
 }
 
+QSettings volumeSessionSettings()
+{
+    QSettings base;
+    QFileInfo info(base.fileName());
+    QString dir = info.dir().absolutePath();
+
+    return QSettings(dir + "/volume_session.ini", QSettings::IniFormat);
+}
+
 QSettings sessionSettings(fluvel::Session session)
 {
     switch (session)
@@ -50,6 +59,8 @@ QSettings sessionSettings(fluvel::Session session)
             return imgSessionSettings();
         case fluvel::Session::Video:
             return camSessionSettings();
+        case fluvel::Session::Volume:
+            return volumeSessionSettings();
     }
     Q_UNREACHABLE();
 }
@@ -96,6 +107,7 @@ ApplicationSettings::ApplicationSettings()
     loadUserPreferences();
     loadImageSessionSettings();
     loadVideoSessionSettings();
+    loadVolumeSessionSettings();
 }
 
 void ApplicationSettings::save()
@@ -103,6 +115,7 @@ void ApplicationSettings::save()
     saveUserPreferences();
     saveImageSessionSettings();
     saveVideoSessionSettings();
+    saveVolumeSessionSettings();
 }
 
 void ApplicationSettings::saveQuiet()
@@ -228,6 +241,70 @@ void ApplicationSettings::setVideoComputeSettings(const VideoComputeConfig& conf
     videoSettings_.compute = config;
 
     saveVideoSessionSettings();
+}
+
+void ApplicationSettings::loadVolumeSessionSettings()
+{
+    loadVolumeAlgo(volumeSettings_.compute);
+    loadDisplay(Session::Volume, volumeSettings_.display);
+}
+
+void ApplicationSettings::saveVolumeSessionSettings()
+{
+    saveVolumeAlgo(volumeSettings_.compute);
+    saveDisplay(Session::Volume, volumeSettings_.display);
+}
+
+void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
+{
+    QSettings settings = sessionSettings(Session::Volume);
+
+    const QString s = settings
+                          .value("algo/connectivity",
+                                 fluvel_ip::to_string(VolumeComputeConfig::kDefaultConnectivity))
+                          .toString();
+
+    const auto connectivity = fluvel_ip::connectivityFromString(s.toStdString());
+
+    // A 2D connectivity (a file edited by hand) cannot be used on a volume.
+    algoConfig.connectivity = (connectivity == fluvel_ip::Connectivity::Six ||
+                               connectivity == fluvel_ip::Connectivity::Eighteen ||
+                               connectivity == fluvel_ip::Connectivity::TwentySix)
+                                  ? connectivity
+                                  : VolumeComputeConfig::kDefaultConnectivity;
+
+    algoConfig.contourParams.Na =
+        settings.value("algo/cycle1_iterations", fluvel_ip::ActiveContourParams::kDefaultNa)
+            .toInt();
+    algoConfig.contourParams.cycle2Enabled =
+        settings
+            .value("algo/cycle2_smoothing_enabled",
+                   fluvel_ip::ActiveContourParams::kDefaultCycle2Enabled)
+            .toBool();
+    algoConfig.contourParams.Ns =
+        settings.value("algo/cycle2_iterations", fluvel_ip::ActiveContourParams::kDefaultNs)
+            .toInt();
+    algoConfig.contourParams.diskRadius =
+        settings.value("algo/disk_radius", fluvel_ip::ActiveContourParams::kDefaultDiskRadius)
+            .toInt();
+
+    algoConfig.regionParams.lambdaOut =
+        settings.value("algo/lambda_out", fluvel_ip::RegionParams::kDefaultLambdaOut).toInt();
+    algoConfig.regionParams.lambdaIn =
+        settings.value("algo/lambda_in", fluvel_ip::RegionParams::kDefaultLambdaIn).toInt();
+}
+
+void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
+{
+    QSettings settings = sessionSettings(Session::Volume);
+
+    settings.setValue("algo/connectivity", fluvel_ip::to_string(algoConfig.connectivity));
+    settings.setValue("algo/cycle1_iterations", algoConfig.contourParams.Na);
+    settings.setValue("algo/cycle2_smoothing_enabled", algoConfig.contourParams.cycle2Enabled);
+    settings.setValue("algo/cycle2_iterations", algoConfig.contourParams.Ns);
+    settings.setValue("algo/disk_radius", algoConfig.contourParams.diskRadius);
+    settings.setValue("algo/lambda_out", algoConfig.regionParams.lambdaOut);
+    settings.setValue("algo/lambda_in", algoConfig.regionParams.lambdaIn);
 }
 
 void ApplicationSettings::saveAlgo(Session session, const ActiveContourConfig& algoConfig)
@@ -639,6 +716,11 @@ const ImageSessionSettings& ApplicationSettings::imageSettings() const
 const VideoSessionSettings& ApplicationSettings::videoSettings() const
 {
     return videoSettings_;
+}
+
+const VolumeSessionSettings& ApplicationSettings::volumeSettings() const
+{
+    return volumeSettings_;
 }
 
 Language ApplicationSettings::appLanguage() const

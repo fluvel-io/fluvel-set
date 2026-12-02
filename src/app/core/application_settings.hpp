@@ -77,6 +77,11 @@ public:
     const VideoSessionSettings& videoSettings() const;
 
     /**
+     * @brief Get volume session settings.
+     */
+    const VolumeSessionSettings& volumeSettings() const;
+
+    /**
      * @brief Get current application language.
      */
     Language appLanguage() const;
@@ -245,6 +250,18 @@ private:
     /// Save video session settings to storage.
     void saveVideoSessionSettings();
 
+    /// Load volume session settings from storage.
+    void loadVolumeSessionSettings();
+
+    /// Save volume session settings to storage.
+    void saveVolumeSessionSettings();
+
+    /// Load the algorithm configuration of the volume session (3D connectivities, gray speed).
+    void loadVolumeAlgo(VolumeComputeConfig& algoConfig);
+
+    /// Save the algorithm configuration of the volume session.
+    void saveVolumeAlgo(const VolumeComputeConfig& algoConfig);
+
     /// Load algorithm configuration for a given session.
     void loadAlgo(Session session, ActiveContourConfig& algoConfig);
 
@@ -282,6 +299,9 @@ private:
 
     /// Current video session settings.
     VideoSessionSettings videoSettings_{};
+
+    /// Current volume session settings.
+    VolumeSessionSettings volumeSettings_{};
 
     /// Current application language.
     Language appLanguage_{Language::System};

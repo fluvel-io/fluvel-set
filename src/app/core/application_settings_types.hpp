@@ -199,7 +199,8 @@ inline Language languageFromString(std::string_view s)
 enum class Session
 {
     Image, ///< Static image processing
-    Video  ///< Dynamic video processing
+    Video, ///< Dynamic video processing
+    Volume ///< 3D volume processing
 };
 
 /**
@@ -397,6 +398,18 @@ struct VolumeComputeConfig
     fluvel_ip::Connectivity connectivity = kDefaultConnectivity;
     fluvel_ip::ActiveContourParams contourParams{};
     fluvel_ip::RegionParams regionParams{};
+};
+
+/**
+ * @brief Complete settings for a volume session.
+ *
+ * Includes both computation and display configuration. The display configuration is the one
+ * of the other sessions: the contour style is used by the slice views and the projection view.
+ */
+struct VolumeSessionSettings
+{
+    VolumeComputeConfig compute{};
+    DisplayConfig display{};
 };
 
 /**
