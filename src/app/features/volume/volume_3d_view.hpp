@@ -4,9 +4,13 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "application_settings_types.hpp"
+#include "contour_types.hpp"
 
 #include <QRhiWidget>
+#include <QTimer>
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <vector>
@@ -48,6 +52,19 @@ public:
     /// Sets the range of values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
+    /**
+     * @brief Gives the segmentation to show (null to remove it).
+     *
+     * The inside of the level set is a 3D texture, drawn as a lit surface over the MIP. The level
+     * sets of a running segmentation come faster than they can be sent to the graphics card: the
+     * last one is sent a few times per second, the others are dropped. It may be coarser than the
+     * volume (a downscaled segmentation): it covers the same box.
+     */
+    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+
+    /// Sets the color of the surface (the one of the outer contour), and whether it is shown.
+    void setContourStyle(const ContourStyleConfig& style);
+
     /// Puts the camera back in the oblique view, the one shown at start by the MIP.
     void resetCamera();
 
@@ -69,6 +86,13 @@ private:
     /// Creates the pipeline, once the texture exists.
     void createPipeline();
 
+    /// Makes the texture of the inside of the segmentation (a texel of 0 when there is none) and
+    /// sends it. Returns true if the texture is a new one (the bindings must be made again).
+    bool uploadLevelSet(QRhiResourceUpdateBatch* updates);
+
+    /// The bindings of the shader resources, with the current textures.
+    void setBindings();
+
     std::shared_ptr<const AnyVolume> volume_;
     fluvel_ip::VoxelWindow window_{0.0, 255.0};
     bool volumeDirty_{false};
@@ -87,10 +111,17 @@ private:
     float halfExtent_[3]{0.5f, 0.5f, 0.5f};
     int samples_{256};
 
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> levelSet_;
+    bool levelSetDirty_{false};
+    ContourStyleConfig contourStyle_;
+    QTimer levelSetTimer_;
+    std::array<int, 3> insideSize_{0, 0, 0};
+
     QRhi* rhi_{nullptr};
     std::unique_ptr<QRhiBuffer> vertexBuffer_;
     std::unique_ptr<QRhiBuffer> uniformBuffer_;
     std::unique_ptr<QRhiTexture> texture_;
+    std::unique_ptr<QRhiTexture> insideTexture_;
     std::unique_ptr<QRhiSampler> sampler_;
     std::unique_ptr<QRhiShaderResourceBindings> bindings_;
     std::unique_ptr<QRhiGraphicsPipeline> pipeline_;

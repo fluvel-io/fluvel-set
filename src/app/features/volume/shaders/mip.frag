@@ -18,12 +18,50 @@ layout(std140, binding = 0) uniform Params
     vec4 halfExtent; // xyz: half size of the box along X, V and D
     vec4 signs;      // xyz: sign of the index x, y and z of the voxels along X, D and V
     vec4 window;    // x: minimum shown as black, y: maximum shown as white (0 to 1)
+    vec4 shell;      // rgb: color of the segmentation surface, a: its opacity (0: not drawn)
     vec4 view;      // x: half height of the view, y: aspect ratio (w / h),
                     // z: sign of the vertical axis of the normalized device coordinates,
                     // w: number of samples along a ray
 } params;
 
 layout(binding = 1) uniform sampler3D volumeTex;
+
+// The inside of the segmentation: 1 inside, 0 outside, on a grid that may be coarser than the one
+// of the volume (the segmentation of a downscaled volume). The surface lies at 0.5.
+layout(binding = 2) uniform sampler3D insideTex;
+
+// Coordinates in a texture of a point of the display space.
+// The index x follows X, y follows D and z follows V.
+vec3 textureCoordinates(vec3 p)
+{
+    return vec3(0.5 + params.signs.x * p.x / (2.0 * params.halfExtent.x),
+                0.5 + params.signs.y * p.z / (2.0 * params.halfExtent.z),
+                0.5 + params.signs.z * p.y / (2.0 * params.halfExtent.y));
+}
+
+// Normal of the segmentation surface (pointing outside) in the display space.
+vec3 shellNormal(vec3 p)
+{
+    vec3 coordinates = textureCoordinates(p);
+    vec3 e = 1.5 / vec3(textureSize(insideTex, 0));
+
+    vec3 gradient = vec3(
+        textureLod(insideTex, coordinates + vec3(e.x, 0.0, 0.0), 0.0).r -
+            textureLod(insideTex, coordinates - vec3(e.x, 0.0, 0.0), 0.0).r,
+        textureLod(insideTex, coordinates + vec3(0.0, e.y, 0.0), 0.0).r -
+            textureLod(insideTex, coordinates - vec3(0.0, e.y, 0.0), 0.0).r,
+        textureLod(insideTex, coordinates + vec3(0.0, 0.0, e.z), 0.0).r -
+            textureLod(insideTex, coordinates - vec3(0.0, 0.0, e.z), 0.0).r);
+
+    // From the axes of the texture to the display axes (X, V, D), in the units of the box.
+    vec3 inDisplay = vec3(params.signs.x * gradient.x / (2.0 * params.halfExtent.x),
+                          params.signs.z * gradient.z / (2.0 * params.halfExtent.y),
+                          params.signs.y * gradient.y / (2.0 * params.halfExtent.z));
+
+    float length2 = dot(inDisplay, inDisplay);
+
+    return length2 > 1e-12 ? -inDisplay * inversesqrt(length2) : -params.forward.xyz;
+}
 
 void main()
 {
@@ -56,20 +94,50 @@ void main()
 
     float maximum = 0.0;
 
+    // First point of the segmentation met by the ray (the surface), if any.
+    bool shellHit = false;
+    float shellT = 0.0;
+    float previousInside = 0.0;
+
     for (int i = 0; i < count; ++i)
     {
-        vec3 p = origin + direction * (tNear + (float(i) + 0.5) * step);
-
-        // The index x follows X, y follows D and z follows V.
-        vec3 coordinates = vec3(0.5 + params.signs.x * p.x / (2.0 * params.halfExtent.x),
-                                0.5 + params.signs.y * p.z / (2.0 * params.halfExtent.z),
-                                0.5 + params.signs.z * p.y / (2.0 * params.halfExtent.y));
+        float t = tNear + (float(i) + 0.5) * step;
+        vec3 p = origin + direction * t;
+        vec3 coordinates = textureCoordinates(p);
 
         maximum = max(maximum, textureLod(volumeTex, coordinates, 0.0).r);
+
+        if (params.shell.a > 0.0 && !shellHit)
+        {
+            float inside = textureLod(insideTex, coordinates, 0.0).r;
+
+            if (inside >= 0.5)
+            {
+                // Where the value crosses 0.5 between the two last samples.
+                float along = (0.5 - previousInside) / max(inside - previousInside, 1e-4);
+
+                shellT = t - step * (1.0 - clamp(along, 0.0, 1.0));
+                shellHit = true;
+            }
+
+            previousInside = inside;
+        }
     }
 
     float level = clamp((maximum - params.window.x) / max(params.window.y - params.window.x, 1e-6),
                         0.0, 1.0);
 
-    fragColor = vec4(vec3(level), 1.0);
+    vec3 color = vec3(level);
+
+    if (shellHit)
+    {
+        vec3 normal = shellNormal(origin + direction * shellT);
+
+        // Light from the viewer, with some ambient light.
+        float lit = 0.25 + 0.75 * max(dot(normal, -direction), 0.0);
+
+        color = mix(color, params.shell.rgb * lit, params.shell.a);
+    }
+
+    fragColor = vec4(color, 1.0);
 }

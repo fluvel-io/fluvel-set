@@ -243,6 +243,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 coronalView_->setLevelSet(phi);
                 sagittalView_->setLevelSet(phi);
                 projectionView_->setLevelSet(phi);
+                view3d_->setLevelSet(phi);
 
                 // The worker computes the next frame once this one is shown.
                 worker_->acknowledgeFrame();
@@ -320,6 +321,7 @@ void VolumeWindow::applyContourStyle(const ContourStyleConfig& style)
         view->setContourStyle(style);
 
     projectionView_->setContourStyle(style);
+    view3d_->setContourStyle(style);
 }
 
 void VolumeWindow::setupDocks()
@@ -983,6 +985,7 @@ void VolumeWindow::clearSegmentation()
     coronalView_->setLevelSet(nullptr);
     sagittalView_->setLevelSet(nullptr);
     projectionView_->setLevelSet(nullptr);
+    view3d_->setLevelSet(nullptr);
 }
 
 void VolumeWindow::updateShownVolume(bool keepPosition)
@@ -1044,6 +1047,7 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
         coronalView_->setLevelSet(lastPhi_);
         sagittalView_->setLevelSet(lastPhi_);
         projectionView_->setLevelSet(lastPhi_);
+        view3d_->setLevelSet(lastPhi_);
     }
 }
 
