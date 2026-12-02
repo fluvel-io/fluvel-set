@@ -1,6 +1,8 @@
 #version 440
 
-// Maximum intensity projection of a volume (3D texture), orthographic camera.
+// Rendering of a volume (3D texture) by following the rays of an orthographic camera:
+// maximum intensity projection, with the voxels at the back darkened (depth), local maximum,
+// lit surface and transparent volume (composition from the front to the back).
 //
 // The space of the ray is the display space of the volume (the one of the CPU rendering): X goes to
 // the right of the screen, V to the bottom and D away from the viewer when the camera is at 0.
@@ -19,6 +21,9 @@ layout(std140, binding = 0) uniform Params
     vec4 signs;      // xyz: sign of the index x, y and z of the voxels along X, D and V
     vec4 window;    // x: minimum shown as black, y: maximum shown as white (0 to 1)
     vec4 shell;      // rgb: color of the segmentation surface, a: its opacity (0: not drawn)
+    vec4 render;     // x: mode (0 maximum, 1 depth, 2 local, 3 surface, 4 transparent),
+                     // y: threshold (local, surface; 0 to 1 like the values of the volume),
+                     // z: fade (depth) or opacity (transparent), from 0 to 1
     vec4 view;      // x: half height of the view, y: aspect ratio (w / h),
                     // z: sign of the vertical axis of the normalized device coordinates,
                     // w: number of samples along a ray
@@ -39,6 +44,28 @@ vec3 textureCoordinates(vec3 p)
                 0.5 + params.signs.z * p.y / (2.0 * params.halfExtent.y));
 }
 
+// From the axes of a texture to the display axes (X, V, D), in the units of the box.
+vec3 gradientInDisplay(vec3 gradient)
+{
+    return vec3(params.signs.x * gradient.x / (2.0 * params.halfExtent.x),
+                params.signs.z * gradient.z / (2.0 * params.halfExtent.y),
+                params.signs.y * gradient.y / (2.0 * params.halfExtent.z));
+}
+
+// Gradient of the values of the volume, in the display space (values per unit of the box).
+vec3 volumeGradient(vec3 coordinates)
+{
+    vec3 e = 1.0 / vec3(textureSize(volumeTex, 0));
+
+    return gradientInDisplay(vec3(
+        textureLod(volumeTex, coordinates + vec3(e.x, 0.0, 0.0), 0.0).r -
+            textureLod(volumeTex, coordinates - vec3(e.x, 0.0, 0.0), 0.0).r,
+        textureLod(volumeTex, coordinates + vec3(0.0, e.y, 0.0), 0.0).r -
+            textureLod(volumeTex, coordinates - vec3(0.0, e.y, 0.0), 0.0).r,
+        textureLod(volumeTex, coordinates + vec3(0.0, 0.0, e.z), 0.0).r -
+            textureLod(volumeTex, coordinates - vec3(0.0, 0.0, e.z), 0.0).r));
+}
+
 // Normal of the segmentation surface (pointing outside) in the display space.
 vec3 shellNormal(vec3 p)
 {
@@ -53,10 +80,7 @@ vec3 shellNormal(vec3 p)
         textureLod(insideTex, coordinates + vec3(0.0, 0.0, e.z), 0.0).r -
             textureLod(insideTex, coordinates - vec3(0.0, 0.0, e.z), 0.0).r);
 
-    // From the axes of the texture to the display axes (X, V, D), in the units of the box.
-    vec3 inDisplay = vec3(params.signs.x * gradient.x / (2.0 * params.halfExtent.x),
-                          params.signs.z * gradient.z / (2.0 * params.halfExtent.y),
-                          params.signs.y * gradient.y / (2.0 * params.halfExtent.z));
+    vec3 inDisplay = gradientInDisplay(gradient);
 
     float length2 = dot(inDisplay, inDisplay);
 
@@ -92,12 +116,39 @@ void main()
     int count = int(params.view.w);
     float step = (tFar - tNear) / float(count);
 
+    int mode = int(params.render.x + 0.5);
+    float threshold = params.render.y;
+    float strength = params.render.z;
+
+    // The window of the contrast control gives the black and the white of the values.
+    float low = params.window.x;
+    float range = max(params.window.y - params.window.x, 1e-6);
+
     float maximum = 0.0;
+
+    // Depth: the largest value, the farther voxels being darkened.
+    float faded = 0.0;
+
+    // Local: the top of the first structure above the threshold.
+    float top = 0.0;
+    bool inStructure = false;
+    bool structureEnded = false;
+
+    // Surface: the first voxel above the threshold.
+    bool surfaceHit = false;
+    float surfaceT = 0.0;
+    float previousValue = 0.0;
+
+    // Transparent: color and opacity gathered from the front to the back.
+    vec3 gathered = vec3(0.0);
+    float opacity = 0.0;
 
     // First point of the segmentation met by the ray (the surface), if any.
     bool shellHit = false;
     float shellT = 0.0;
     float previousInside = 0.0;
+
+    bool wantsShell = params.shell.a > 0.0;
 
     for (int i = 0; i < count; ++i)
     {
@@ -105,9 +156,63 @@ void main()
         vec3 p = origin + direction * t;
         vec3 coordinates = textureCoordinates(p);
 
-        maximum = max(maximum, textureLod(volumeTex, coordinates, 0.0).r);
+        float value = textureLod(volumeTex, coordinates, 0.0).r;
 
-        if (params.shell.a > 0.0 && !shellHit)
+        maximum = max(maximum, value);
+
+        if (mode == 1)
+        {
+            faded = max(faded, value * (1.0 - strength * (float(i) + 0.5) / float(count)));
+        }
+        else if (mode == 2)
+        {
+            if (!structureEnded)
+            {
+                if (value >= threshold)
+                {
+                    inStructure = true;
+                    top = max(top, value);
+                }
+                else if (inStructure)
+                {
+                    structureEnded = true;
+                }
+            }
+        }
+        else if (mode == 3)
+        {
+            if (!surfaceHit && value >= threshold)
+            {
+                float along = (threshold - previousValue) / max(value - previousValue, 1e-4);
+
+                surfaceT = t - step * (1.0 - clamp(along, 0.0, 1.0));
+                surfaceHit = true;
+            }
+
+            previousValue = value;
+        }
+        else if (mode == 4 && opacity < 0.98)
+        {
+            // The window is the transfer function: transparent below it, opaque above it.
+            float level = clamp((value - low) / range, 0.0, 1.0);
+
+            float alpha = 1.0 - exp(-strength * 24.0 * level * level * step);
+
+            if (alpha > 0.002)
+            {
+                // The edges are shaded with the slope of the volume, the flat parts are not.
+                vec3 slope = volumeGradient(coordinates);
+                float edge = clamp(length(slope) * 0.15, 0.0, 1.0);
+                float lit = 0.35 + 0.65 * abs(dot(normalize(slope + 1e-9), direction));
+
+                vec3 color = vec3(level) * mix(1.0, lit, edge);
+
+                gathered += (1.0 - opacity) * alpha * color;
+                opacity += (1.0 - opacity) * alpha;
+            }
+        }
+
+        if (wantsShell && !shellHit)
         {
             float inside = textureLod(insideTex, coordinates, 0.0).r;
 
@@ -122,12 +227,42 @@ void main()
 
             previousInside = inside;
         }
+
+        // Nothing more to find on the ray.
+        bool shellDone = !wantsShell || shellHit;
+
+        if (shellDone && ((mode == 3 && surfaceHit) || (mode == 4 && opacity >= 0.98)))
+            break;
     }
 
-    float level = clamp((maximum - params.window.x) / max(params.window.y - params.window.x, 1e-6),
-                        0.0, 1.0);
+    vec3 color = vec3(0.0);
 
-    vec3 color = vec3(level);
+    if (mode == 3)
+    {
+        if (surfaceHit)
+        {
+            vec3 position = origin + direction * surfaceT;
+            vec3 slope = volumeGradient(textureCoordinates(position));
+
+            // The surface faces the viewer where the values grow toward the inside.
+            vec3 normal = length(slope) > 1e-9 ? -normalize(slope) : -direction;
+
+            float lit = 0.25 + 0.75 * max(dot(normal, -direction), 0.0);
+            float fade = 1.0 - 0.3 * (surfaceT - tNear) / max(tFar - tNear, 1e-6);
+
+            color = vec3(lit * fade);
+        }
+    }
+    else if (mode == 4)
+    {
+        color = gathered;
+    }
+    else
+    {
+        float best = mode == 1 ? faded : ((mode == 2 && inStructure) ? top : maximum);
+
+        color = vec3(clamp((best - low) / range, 0.0, 1.0));
+    }
 
     if (shellHit)
     {

@@ -26,11 +26,23 @@ class QRhiTexture;
 namespace fluvel
 {
 
+/// What a pixel takes from the voxels met along its ray (see Volume3DView::setRenderMode()).
+enum class Render3DMode : int
+{
+    Maximum = 0,     ///< The largest value (maximum intensity projection).
+    Depth = 1,       ///< The largest value, the voxels at the back being darkened.
+    Local = 2,       ///< The top of the first structure above a threshold.
+    Surface = 3,     ///< The first surface above a threshold, lit as a solid.
+    Transparent = 4, ///< All the voxels, more or less transparent, composed from the front.
+};
+
 /**
- * @brief 3D view of a volume: maximum intensity projection (MIP) that can be turned around.
+ * @brief 3D view of a volume that can be turned around.
  *
  * The volume is a 3D texture on the graphics card. For each pixel, a fragment shader follows the
- * ray of the (orthographic) camera through the volume and keeps the largest value. The view is
+ * ray of the (orthographic) camera through the volume and takes the largest value (the modes
+ * Maximum, Depth and Local), the first surface above a threshold (Surface) or composes all the
+ * voxels from the front with an opacity that grows with their value (Transparent). The view is
  * turned by dragging with the left button, zoomed with the wheel, and reset by a double click. The
  * camera and the orientation of the volume (radiological display) are those of
  * VolumeProjectionView. The displayed range is the one of the contrast control (setWindow()).
@@ -49,8 +61,23 @@ public:
     /// Sets the volume to show (null to show nothing).
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 
-    /// Sets the range of values shown from black to white.
+    /// Sets the range of values shown from black to white (it is also the transfer function of
+    /// the Transparent mode).
     void setWindow(const fluvel_ip::VoxelWindow& window);
+
+    /**
+     * @brief Chooses how the rays are read.
+     *
+     * @param mode What a pixel takes from its ray.
+     * @param percent Strength, from 0 to 100 %. Depth: how much the voxels at the back are
+     *                darkened. Local and Surface: the threshold, as a share of the range
+     *                shown (see setWindow()). Transparent: the opacity of the voxels. It is
+     *                not used by the Maximum mode.
+     */
+    void setRenderMode(Render3DMode mode, int percent);
+
+    /// Sets the opacity of the surface of the segmentation, from 0 to 100 %.
+    void setShellOpacity(int percent);
 
     /**
      * @brief Gives the segmentation to show (null to remove it).
@@ -105,6 +132,10 @@ private:
     fluvel_ip::ProjectionCamera camera_;
     fluvel_ip::VolumeRenderFrame frame_;
     float zoom_{1.f};
+
+    Render3DMode mode_{Render3DMode::Maximum};
+    int strengthPercent_{50};
+    int shellPercent_{60};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).

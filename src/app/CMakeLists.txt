@@ -45,6 +45,8 @@ set(app_src
     ${VOLUME_DIR}/volume_display_widget.cpp
     ${VOLUME_DIR}/volume_display_widget.hpp
     ${UI_COMP_DIR}/volume_plane_style.hpp
+    ${VOLUME_DIR}/volume_3d_panel.cpp
+    ${VOLUME_DIR}/volume_3d_panel.hpp
     ${VOLUME_DIR}/volume_3d_view.cpp
     ${VOLUME_DIR}/volume_3d_view.hpp
     ${VOLUME_DIR}/volume_projection_view.cpp

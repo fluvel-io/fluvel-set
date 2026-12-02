@@ -58,10 +58,7 @@ constexpr float kViewHalfHeight = 0.9f;
 constexpr int kMinSamples = 64;
 constexpr int kMaxSamples = 768;
 
-/// Opacity of the surface of the segmentation: the volume stays visible through it.
-constexpr float kShellOpacity = 0.6f;
-
-/// Layout of the uniform block of mip.frag (std140): 8 vec4.
+/// Layout of the uniform block of mip.frag (std140): 9 vec4.
 struct Params
 {
     float right[4];
@@ -71,10 +68,11 @@ struct Params
     float signs[4];
     float window[4];
     float shell[4];
+    float render[4];
     float view[4];
 };
 
-static_assert(sizeof(Params) == 128);
+static_assert(sizeof(Params) == 144);
 
 QShader loadShader(const QString& resource)
 {
@@ -114,6 +112,21 @@ void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
     volume_ = std::move(volume);
     volumeDirty_ = true;
+
+    update();
+}
+
+void Volume3DView::setRenderMode(Render3DMode mode, int percent)
+{
+    mode_ = mode;
+    strengthPercent_ = std::clamp(percent, 0, 100);
+
+    update();
+}
+
+void Volume3DView::setShellOpacity(int percent)
+{
+    shellPercent_ = std::clamp(percent, 0, 100);
 
     update();
 }
@@ -441,7 +454,18 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.shell[0] = static_cast<float>(shell.redF());
         params.shell[1] = static_cast<float>(shell.greenF());
         params.shell[2] = static_cast<float>(shell.blueF());
-        params.shell[3] = contourStyle_.outerVisible && levelSet_ ? kShellOpacity : 0.f;
+        params.shell[3] = contourStyle_.outerVisible && levelSet_
+                              ? static_cast<float>(shellPercent_) / 100.f
+                              : 0.f;
+
+        // The threshold is a share of the window, as in the MIP view, and the values of the
+        // texture go from 0 to 1 over the whole range.
+        const double threshold =
+            window_.low + (strengthPercent_ / 100.0) * (window_.high - window_.low);
+
+        params.render[0] = static_cast<float>(mode_);
+        params.render[1] = static_cast<float>((threshold - lowest_) / span);
+        params.render[2] = static_cast<float>(strengthPercent_) / 100.f;
 
         params.view[0] = kViewHalfHeight / zoom_;
         params.view[1] = size.height() > 0 ? static_cast<float>(size.width()) / size.height() : 1.f;

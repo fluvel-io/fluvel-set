@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "volume_3d_view.hpp"
+
+#include <QWidget>
+
+#include <memory>
+
+class QComboBox;
+class QLabel;
+class QSlider;
+
+namespace fluvel
+{
+
+/**
+ * @brief The 3D view of a volume with its controls: the rendering mode, its strength and the
+ *        opacity of the segmentation.
+ *
+ * The strength has the meaning that goes with the mode (the fade of the Depth mode, the threshold
+ * of the Local and Surface modes, the opacity of the Transparent mode) and each keeps its own
+ * value, remembered between two runs. The functions of the view that are not about the controls
+ * are passed on to it.
+ */
+class Volume3DPanel final : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit Volume3DPanel(QWidget* parent = nullptr);
+
+    /// See Volume3DView::setVolume().
+    void setVolume(std::shared_ptr<const AnyVolume> volume);
+
+    /// See Volume3DView::setWindow().
+    void setWindow(const fluvel_ip::VoxelWindow& window);
+
+    /// See Volume3DView::setLevelSet().
+    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+
+    /// See Volume3DView::setContourStyle().
+    void setContourStyle(const ContourStyleConfig& style);
+
+private:
+    Render3DMode mode() const;
+
+    /// The strength of the current mode (its own value).
+    int& strength();
+
+    /// Shows the controls of the current mode and gives the view its rendering.
+    void applyMode();
+
+    Volume3DView* view_{nullptr};
+    QComboBox* modeCombo_{nullptr};
+    QSlider* strengthSlider_{nullptr};
+    QLabel* strengthLabel_{nullptr};
+    QSlider* shellSlider_{nullptr};
+    QLabel* shellLabel_{nullptr};
+
+    int depthPercent_{60};
+    int thresholdPercent_{50};
+    int opacityPercent_{30};
+};
+
+} // namespace fluvel

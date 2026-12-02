@@ -10,7 +10,7 @@
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
-#include "volume_3d_view.hpp"
+#include "volume_3d_panel.hpp"
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
@@ -344,7 +344,7 @@ void VolumeWindow::setupDocks()
     auto* viewer3dDock = new QDockWidget(tr("3D"), this);
     viewer3dDock->setObjectName("volume_dock_3d");
 
-    view3d_ = new Volume3DView(viewer3dDock);
+    view3d_ = new Volume3DPanel(viewer3dDock);
     viewer3dDock->setWidget(view3d_);
 
     contrastControl_ = new ContrastControl(this);
