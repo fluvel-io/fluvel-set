@@ -247,6 +247,8 @@ private:
     /// Last level set received, and its boundary once listed (collectContour()).
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
     std::vector<fluvel_ip::VoxelIndex> contourVoxels_;
+    /// Voxels of the volume per voxel of the level set (1 without downscale).
+    double contourVoxelScale_{1.0};
     bool contourStale_{false};
     ContourStyleConfig contourStyle_{};
 

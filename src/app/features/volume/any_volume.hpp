@@ -275,16 +275,30 @@ public:
      * @param surface The rendering with its depths (RenderOptions::recordDepth): the shell is
      *                fainter where it lies behind the surface that the rendering met; null to
      *                draw it over everything.
+     * @param voxelScale Size of a drawn voxel in voxels of this volume (see
+     *                   fluvel_ip::renderVoxelSurface()).
      * @return RGBA pixels with premultiplied colors, row by row (see renderVoxelSurface()).
      * @see renderProjection() for the other parameters.
      */
     [[nodiscard]]
-    std::vector<std::uint8_t>
-    renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
-                       double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
-                       const std::array<std::uint8_t, 3>& color, int layer = 0,
-                       double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1,
-                       const fluvel_ip::VoxelProjection* surface = nullptr) const;
+    std::vector<std::uint8_t> renderVoxelSurface(
+        const fluvel_ip::ProjectionCamera& camera, int width, int height, double pixelSize,
+        const std::vector<fluvel_ip::VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
+        int layer = 0, double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1,
+        const fluvel_ip::VoxelProjection* surface = nullptr, double voxelScale = 1.0) const;
+
+    /**
+     * @brief Copy with @p factor times fewer voxels along each axis, each voxel being the mean of
+     *        a block of the volume (the blocks at the far sides may be smaller).
+     *
+     * The spacing is multiplied by the factor, so the volume keeps its physical size, and the
+     * orientation is kept. Meant to run the segmentation on a smaller volume.
+     *
+     * @param factor Reduction factor along each axis (at least 2).
+     * @return The reduced volume; null when the volume is empty or the factor is lower than 2.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> downscaledByMean(int factor) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of

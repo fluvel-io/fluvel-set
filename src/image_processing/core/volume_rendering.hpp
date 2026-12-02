@@ -850,6 +850,10 @@ struct VoxelIndex
  *                the rendering met, it keeps only kVoxelHiddenShare of its opacity, as seen
  *                through a glass: it stays visible but the viewer can tell what is in front. The
  *                surface may have another size than the overlay.
+ * @param voxelScale Size of a drawn voxel, in voxels of the volume (1 = one voxel). A surface
+ *                   computed on a downscaled volume has voxels that cover several voxels of
+ *                   the volume: the voxel indices are then those of the volume (the center of
+ *                   the block), and this is the size of the block.
  *
  * @return width * height pixels of 4 bytes (red, green, blue, alpha), with the colors
  *         multiplied by the alpha, row by row; empty when an argument is not valid.
@@ -859,10 +863,10 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
                    const ProjectionCamera& camera, int width, int height, double pixelSize,
                    const std::vector<VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
                    int layer = 0, double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1,
-                   const VoxelProjection* surface = nullptr)
+                   const VoxelProjection* surface = nullptr, double voxelScale = 1.0)
 {
     if (w <= 0 || h <= 0 || d <= 0 || width <= 0 || height <= 0 || !(pixelSize > 0.0) ||
-        stride == 0)
+        stride == 0 || !(voxelScale > 0.0))
         return {};
 
     const double sx = spacing.x > 0.0 ? spacing.x : 1.0;
@@ -875,7 +879,7 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
     const auto m = cameraMatrix(camera);
 
     // Side of the square drawn for a voxel: wide enough to leave no hole between neighbors.
-    const double footprint = std::min({sx, sy, sz}) / pixelSize;
+    const double footprint = voxelScale * std::min({sx, sy, sz}) / pixelSize;
     const int splat = std::max(2, static_cast<int>(std::ceil(footprint)) + 1);
 
     // Two voxels of the same pixel closer than this belong to the same layer.

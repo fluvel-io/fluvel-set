@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "contour_types.hpp"
 #include "processing_worker_types.hpp"
 #include "volume_loader.hpp"
 
@@ -32,6 +33,7 @@ class AnimatedPushButton;
 class ConfigurationActionsWidget;
 class ContrastControl;
 class RecentFilesMenu;
+class VolumeDisplayWidget;
 class VolumeCursor;
 class VolumeProcessingWorker;
 class VolumeProjectionView;
@@ -115,6 +117,21 @@ private:
     /// Removes the contour shown on the slices.
     void clearSegmentation();
 
+    /// Builds the volume that the algorithm works on (the downscaled volume, if enabled).
+    void prepareProcessedVolume();
+
+    /**
+     * @brief Shows on the views the volume chosen by the display settings.
+     *
+     * It is the source volume or, when the volume is downscaled and the display asks for the
+     * preprocessed image, the volume that the algorithm works on. Nothing happens if the views
+     * already show it.
+     *
+     * @param keepPosition Put the cursor at the same place of the new volume (instead of its
+     *                     middle).
+     */
+    void updateShownVolume(bool keepPosition);
+
     /// Loads the files (with a progress dialog) and displays the volume.
     bool loadFiles(const QStringList& files, const QString& sourceName);
 
@@ -137,7 +154,20 @@ private:
     /// Gives the colors of the contour (and which boundaries are shown) to the views.
     void applyContourStyle(const ContourStyleConfig& style);
 
+    /// The volume as loaded.
     std::shared_ptr<const AnyVolume> volume_;
+
+    /// The volume that the algorithm works on: volume_ itself, or its downscaled version.
+    std::shared_ptr<const AnyVolume> processed_;
+    int processedFactor_{1};
+
+    /// The volume that the views show: volume_ or processed_.
+    std::shared_ptr<const AnyVolume> shown_;
+
+    /// Last level set received, given again to the views when the shown volume changes.
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
+
+    VolumeDisplayWidget* displayWidget_{nullptr};
 
     /// Veil shown over the window while a drop is possible.
     QWidget* dropOverlay_{nullptr};

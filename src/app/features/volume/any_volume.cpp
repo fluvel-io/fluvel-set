@@ -4,7 +4,9 @@
 #include "any_volume.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
+#include <type_traits>
 #include <utility>
 
 namespace fluvel
@@ -373,11 +375,77 @@ std::vector<std::uint8_t>
 AnyVolume::renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
                               double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
                               const std::array<std::uint8_t, 3>& color, int layer, double alpha,
-                              std::size_t stride, const fluvel_ip::VoxelProjection* surface) const
+                              std::size_t stride, const fluvel_ip::VoxelProjection* surface,
+                              double voxelScale) const
 {
     return fluvel_ip::renderVoxelSurface(radiologicalFrame(orientation_), spacing(), this->width(),
                                          this->height(), depth(), camera, width, height, pixelSize,
-                                         voxels, color, layer, alpha, stride, surface);
+                                         voxels, color, layer, alpha, stride, surface, voxelScale);
+}
+
+std::shared_ptr<const AnyVolume> AnyVolume::downscaledByMean(int factor) const
+{
+    if (factor < 2 || isEmpty())
+        return nullptr;
+
+    auto reduced = visit(
+        [&](const auto& owner)
+        {
+            using Voxel = std::decay_t<decltype(owner.at(0, 0, 0))>;
+
+            const int w = owner.width();
+            const int h = owner.height();
+            const int d = owner.depth();
+
+            const int rw = (w + factor - 1) / factor;
+            const int rh = (h + factor - 1) / factor;
+            const int rd = (d + factor - 1) / factor;
+
+            const fluvel_ip::VoxelSpacing& s = owner.spacing();
+
+            fluvel_ip::VolumeOwner<Voxel> out(
+                rw, rh, rd, Voxel{},
+                fluvel_ip::VoxelSpacing{s.x * factor, s.y * factor, s.z * factor});
+
+            const auto in = owner.view();
+
+            for (int rz = 0; rz < rd; ++rz)
+            {
+                const int z0 = rz * factor;
+                const int z1 = std::min(z0 + factor, d);
+
+                for (int ry = 0; ry < rh; ++ry)
+                {
+                    const int y0 = ry * factor;
+                    const int y1 = std::min(y0 + factor, h);
+
+                    for (int rx = 0; rx < rw; ++rx)
+                    {
+                        const int x0 = rx * factor;
+                        const int x1 = std::min(x0 + factor, w);
+
+                        double sum = 0.0;
+
+                        for (int z = z0; z < z1; ++z)
+                            for (int y = y0; y < y1; ++y)
+                                for (int x = x0; x < x1; ++x)
+                                    sum += static_cast<double>(in.at(x, y, z));
+
+                        const double count = static_cast<double>(z1 - z0) * (y1 - y0) * (x1 - x0);
+                        const double mean = sum / count;
+
+                        if constexpr (std::is_floating_point_v<Voxel>)
+                            out.at(rx, ry, rz) = static_cast<Voxel>(mean);
+                        else
+                            out.at(rx, ry, rz) = static_cast<Voxel>(std::lround(mean));
+                    }
+                }
+            }
+
+            return AnyVolume(std::move(out), orientation_);
+        });
+
+    return std::make_shared<const AnyVolume>(std::move(reduced));
 }
 
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,

@@ -921,9 +921,28 @@ void VolumeProjectionView::collectContour()
     contourStale_ = false;
     contourVoxels_.clear();
 
-    if (!phi_ || !volume_ || volume_->isEmpty() || phi_->width() != volume_->width() ||
-        phi_->height() != volume_->height() || phi_->depth() != volume_->depth())
+    contourVoxelScale_ = 1.0;
+
+    // The level set may come from a downscaled volume: it is then smaller than the volume shown,
+    // and each of its voxels stands for a block of voxels of the volume.
+    if (!phi_ || !volume_ || volume_->isEmpty() || phi_->width() <= 0 || phi_->height() <= 0 ||
+        phi_->depth() <= 0 || phi_->width() > volume_->width() ||
+        phi_->height() > volume_->height() || phi_->depth() > volume_->depth())
         return;
+
+    const double rx = static_cast<double>(volume_->width()) / phi_->width();
+    const double ry = static_cast<double>(volume_->height()) / phi_->height();
+    const double rz = static_cast<double>(volume_->depth()) / phi_->depth();
+
+    contourVoxelScale_ = std::max({rx, ry, rz});
+
+    const bool scaled = contourVoxelScale_ > 1.0;
+
+    // Index in the volume of the center of the block of a voxel of the level set.
+    const auto centerOf = [](int index, double ratio, int size)
+    {
+        return std::min(size - 1, static_cast<int>((index + 0.5) * ratio));
+    };
 
     for (int z = 0; z < phi_->depth(); ++z)
     {
@@ -935,7 +954,14 @@ void VolumeProjectionView::collectContour()
 
                 if (value == fluvel_ip::PhiValue::ExteriorBoundary ||
                     value == fluvel_ip::PhiValue::InteriorBoundary)
-                    contourVoxels_.push_back({x, y, z});
+                {
+                    if (scaled)
+                        contourVoxels_.push_back({centerOf(x, rx, volume_->width()),
+                                                  centerOf(y, ry, volume_->height()),
+                                                  centerOf(z, rz, volume_->depth())});
+                    else
+                        contourVoxels_.push_back({x, y, z});
+                }
             }
         }
     }
@@ -990,7 +1016,7 @@ void VolumeProjectionView::updateContour()
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},
         contourLayerCombo_->currentData().toInt(), alpha, stride,
-        hasSurface ? &projection_ : nullptr);
+        hasSurface ? &projection_ : nullptr, contourVoxelScale_);
 
     if (pixels.empty())
     {

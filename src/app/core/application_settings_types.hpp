@@ -398,6 +398,9 @@ struct VolumeComputeConfig
     fluvel_ip::Connectivity connectivity = kDefaultConnectivity;
     fluvel_ip::ActiveContourParams contourParams{};
     fluvel_ip::RegionParams regionParams{};
+
+    /// The segmentation runs on a smaller volume when enabled.
+    DownscaleParams downscale{};
 };
 
 /**

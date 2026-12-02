@@ -47,6 +47,7 @@
 #include <QWidget>
 
 #include <algorithm>
+#include <array>
 #include <utility>
 
 namespace
@@ -220,6 +221,8 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                     return;
                 }
 
+                lastPhi_ = phi;
+
                 axialView_->setLevelSet(phi);
                 coronalView_->setLevelSet(phi);
                 sagittalView_->setLevelSet(phi);
@@ -329,12 +332,12 @@ void VolumeWindow::setupDocks()
 
     contrastControl_ = new ContrastControl(this);
 
-    auto* displayWidget =
+    displayWidget_ =
         new VolumeDisplayWidget(ApplicationSettings::instance().volumeSettings().display, this);
 
     auto* displayDock = new QDockWidget(tr("Display"), this);
     displayDock->setObjectName("volume_dock_display");
-    displayDock->setWidget(displayWidget);
+    displayDock->setWidget(displayWidget_);
 
     auto* contrastDock = new QDockWidget(tr("Contrast"), this);
     contrastDock->setObjectName("volume_dock_contrast");
@@ -384,9 +387,12 @@ void VolumeWindow::setupDocks()
                 [this](const DisplayConfig& display)
                 {
                     applyContourStyle(display.contour);
+
+                    // The image behind the contour may have changed.
+                    updateShownVolume(true);
                 });
 
-        connect(displayWidget, &VolumeDisplayWidget::displayConfigChanged, &settings,
+        connect(displayWidget_, &VolumeDisplayWidget::displayConfigChanged, &settings,
                 &ApplicationSettings::setVolumeDisplayConfig);
     }
 
@@ -850,6 +856,11 @@ void VolumeWindow::setupControlBar()
                 worker_->cancel();
                 requestedGeneration_ = 0;
                 clearSegmentation();
+
+                // The downscale may have changed: so may the volume to segment and to show.
+                prepareProcessedVolume();
+                updateShownVolume(true);
+
                 initializeSegmentation();
             });
 
@@ -896,7 +907,8 @@ void VolumeWindow::initializeSegmentation()
 
     // The worker publishes the initial contour once ready: the slices show it.
     requestedGeneration_ =
-        worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
+        worker_->initialize(processed_ ? processed_ : volume_,
+                            ApplicationSettings::instance().volumeSettings().compute);
 
     statusBar()->showMessage(tr("Preparing the segmentation..."));
 }
@@ -949,10 +961,96 @@ void VolumeWindow::updateButtonIcons(WorkerState state)
 
 void VolumeWindow::clearSegmentation()
 {
+    lastPhi_.reset();
+
     axialView_->setLevelSet(nullptr);
     coronalView_->setLevelSet(nullptr);
     sagittalView_->setLevelSet(nullptr);
     projectionView_->setLevelSet(nullptr);
+}
+
+void VolumeWindow::prepareProcessedVolume()
+{
+    const auto& downscale = ApplicationSettings::instance().volumeSettings().compute.downscale;
+
+    const int factor = downscale.downscaleEnabled ? std::max(downscale.downscaleFactor, 1) : 1;
+
+    if (!volume_ || volume_->isEmpty())
+    {
+        processed_.reset();
+        processedFactor_ = 1;
+    }
+    else if (!processed_ || factor != processedFactor_)
+    {
+        // The mean of the blocks is computed here: a big volume may take a moment.
+        processed_ = factor > 1 ? volume_->downscaledByMean(factor) : nullptr;
+
+        if (!processed_)
+            processed_ = volume_;
+
+        processedFactor_ = processed_ == volume_ ? 1 : factor;
+    }
+
+    displayWidget_->setPreprocessingAvailable(processed_ && processed_ != volume_);
+}
+
+void VolumeWindow::updateShownVolume(bool keepPosition)
+{
+    const bool preprocessed = ApplicationSettings::instance().volumeSettings().display.background ==
+                              BackgroundImage::Preprocessed;
+
+    const auto& wanted = (preprocessed && processed_) ? processed_ : volume_;
+
+    if (wanted == shown_)
+        return;
+
+    // The place of the cursor, as a share of each side of the volume.
+    std::array<double, 3> share{0.5, 0.5, 0.5};
+    const bool hadVolume = shown_ && !shown_->isEmpty();
+
+    if (keepPosition && hadVolume)
+    {
+        const auto position = cursor_->position();
+
+        share = {(position[0] + 0.5) / shown_->width(), (position[1] + 0.5) / shown_->height(),
+                 (position[2] + 0.5) / shown_->depth()};
+    }
+
+    shown_ = wanted;
+
+    axialView_->setVolume(shown_);
+    coronalView_->setVolume(shown_);
+    sagittalView_->setVolume(shown_);
+    projectionView_->setVolume(shown_);
+
+    if (shown_ && !shown_->isEmpty())
+    {
+        cursor_->setShape(shown_->width(), shown_->height(), shown_->depth());
+
+        if (keepPosition && hadVolume)
+            cursor_->setPosition(static_cast<int>(share[0] * shown_->width()),
+                                 static_cast<int>(share[1] * shown_->height()),
+                                 static_cast<int>(share[2] * shown_->depth()));
+    }
+    else
+        cursor_->setShape(0, 0, 0);
+
+    // The views start with the default window of the volume: the control must show the same.
+    if (shown_ && !shown_->isEmpty())
+    {
+        const auto [lowest, highest] = shown_->displayRange();
+        contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
+                                    shown_->type() != VoxelType::Float32, shown_->histogram());
+    }
+
+    // The views forget the segmentation of the previous volume: they get the last one again.
+    if (lastPhi_)
+    {
+        axialView_->setLevelSet(lastPhi_);
+        coronalView_->setLevelSet(lastPhi_);
+        sagittalView_->setLevelSet(lastPhi_);
+        projectionView_->setLevelSet(lastPhi_);
+    }
 }
 
 void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
@@ -962,44 +1060,31 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     requestedGeneration_ = 0;
 
     volume_ = std::move(volume);
+    processed_.reset();
+    shown_.reset();
 
     clearSegmentation();
 
-    axialView_->setVolume(volume_);
-    coronalView_->setVolume(volume_);
-    sagittalView_->setVolume(volume_);
-    projectionView_->setVolume(volume_);
-
-    if (volume_ && !volume_->isEmpty())
-        cursor_->setShape(volume_->width(), volume_->height(), volume_->depth());
-    else
-        cursor_->setShape(0, 0, 0);
-
-    // The views start with the default window of the volume: the control must show the same.
-    if (volume_ && !volume_->isEmpty())
-    {
-        const auto [lowest, highest] = volume_->displayRange();
-        contrastControl_->setLimits(lowest, highest, volume_->defaultWindow(),
-                                    volume_->type() != VoxelType::Float32, volume_->histogram());
-    }
+    prepareProcessedVolume();
+    updateShownVolume(false);
 
     initializeSegmentation();
 }
 
 void VolumeWindow::updateProbe()
 {
-    if (!volume_ || volume_->isEmpty())
+    if (!shown_ || shown_->isEmpty())
     {
         probeLabel_->clear();
         return;
     }
 
     const auto [x, y, z] = cursor_->position();
-    const double value = volume_->valueAt(x, y, z);
+    const double value = shown_->valueAt(x, y, z);
 
     // Whole numbers for integer voxels, a few significant digits for floating point ones.
-    const QString text = volume_->type() == VoxelType::Float32 ? QString::number(value, 'g', 6)
-                                                               : QString::number(value, 'f', 0);
+    const QString text = shown_->type() == VoxelType::Float32 ? QString::number(value, 'g', 6)
+                                                              : QString::number(value, 'f', 0);
 
     probeLabel_->setText(tr("Voxel (%1, %2, %3)   Value: %4").arg(x).arg(y).arg(z).arg(text));
 }

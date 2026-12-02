@@ -246,12 +246,14 @@ void ApplicationSettings::setVideoComputeSettings(const VideoComputeConfig& conf
 void ApplicationSettings::loadVolumeSessionSettings()
 {
     loadVolumeAlgo(volumeSettings_.compute);
+    loadDownscale(Session::Volume, volumeSettings_.compute.downscale);
     loadDisplay(Session::Volume, volumeSettings_.display);
 }
 
 void ApplicationSettings::saveVolumeSessionSettings()
 {
     saveVolumeAlgo(volumeSettings_.compute);
+    saveDownscale(Session::Volume, volumeSettings_.compute.downscale);
     saveDisplay(Session::Volume, volumeSettings_.display);
 }
 
