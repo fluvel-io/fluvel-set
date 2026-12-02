@@ -786,7 +786,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="36"/>
         <source>Drag the tinted part to move the displayed range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seret bagian berwarna untuk menggeser rentang yang ditampilkan.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
@@ -2577,227 +2577,227 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
         <source>Maximum</source>
-        <translation type="unfinished">Maksimum</translation>
+        <translation>Maksimum</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
         <source>Depth</source>
-        <translation type="unfinished">Kedalaman</translation>
+        <translation>Kedalaman</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
         <source>Local</source>
-        <translation type="unfinished">Lokal</translation>
+        <translation>Lokal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
         <source>Surface</source>
-        <translation type="unfinished">Permukaan</translation>
+        <translation>Permukaan</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
         <source>Transparent</source>
-        <translation type="unfinished"></translation>
+        <translation>Transparan</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished">Nilai terbesar di sepanjang setiap garis voxel.</translation>
+        <translation>Nilai terbesar di sepanjang setiap garis voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished">Nilai terbesar, dengan voxel di belakang digelapkan: yang dekat tidak tertutup oleh benda yang lebih terang di belakangnya.</translation>
+        <translation>Nilai terbesar, dengan voxel di belakang digelapkan: yang dekat tidak tertutup oleh benda yang lebih terang di belakangnya.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished">Puncak struktur pertama di atas ambang: struktur terang di belakangnya tidak menutupinya.</translation>
+        <translation>Puncak struktur pertama di atas ambang: struktur terang di belakangnya tidak menutupinya.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished">Permukaan pertama di atas ambang, disinari seperti benda padat: kulit atau tulang pada hasil pindai.</translation>
+        <translation>Permukaan pertama di atas ambang, disinari seperti benda padat: kulit atau tulang pada hasil pindai.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
         <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
-        <translation type="unfinished"></translation>
+        <translation>Semua voxel, lebih atau kurang transparan: nilai jendela kontras bergerak dari transparan hingga buram, sehingga lapisan dapat dilihat menembus satu sama lain.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentasi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
         <source>Opacity of the surface of the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opasitas permukaan segmentasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Gray</source>
-        <translation type="unfinished">Abu-abu</translation>
+        <translation>Abu-abu</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
         <source>Anatomy</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
         <source>Anatomy CT</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomi CT</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
         <source>Anatomy MRI</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomi MRI</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
         <source>Fire</source>
-        <translation type="unfinished"></translation>
+        <translation>Api</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
         <source>Ice</source>
-        <translation type="unfinished"></translation>
+        <translation>Es</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Spektrum</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
         <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna gambar. Anatomi memeriksa nilai untuk memilih antara CT (warna mengikuti jaringan) dan MRI (warna mengikuti jendela kontras).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
         <source>Planes</source>
-        <translation type="unfinished">Bidang</translation>
+        <translation>Bidang</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished">Menampilkan bidang dari ketiga tampilan irisan.</translation>
+        <translation>Menampilkan bidang dari ketiga tampilan irisan.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
         <source>Image</source>
-        <translation type="unfinished">Gambar</translation>
+        <translation>Gambar</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan proyeksi volume. Sembunyikan untuk hanya melihat permukaan segmentasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontur</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan permukaan segmentasi, bahkan di dalam volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Miring</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pandangan tiga perempat dari atas.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
         <source>Axial</source>
-        <translation type="unfinished">Aksial</translation>
+        <translation>Aksial</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
         <source>Coronal</source>
-        <translation type="unfinished">Koronal</translation>
+        <translation>Koronal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
         <source>Sagittal</source>
-        <translation type="unfinished">Sagital</translation>
+        <translation>Sagital</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lapisan permukaan yang ditampilkan saat garis pandang melewati beberapa lapisan (kulit, tengkorak, otak...), dihitung dari pengamat atau dari belakang.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-2</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-3</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-6</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Kedua dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Ketiga dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Keempat dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished">Seberapa gelap voxel di belakang.</translation>
+        <translation>Seberapa gelap voxel di belakang.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opasitas voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished">Kecerahan, sebagai bagian dari jendela kontras, yang harus dicapai suatu struktur untuk menutupi apa yang ada di belakangnya.</translation>
+        <translation>Kecerahan, sebagai bagian dari jendela kontras, yang harus dicapai suatu struktur untuk menutupi apa yang ada di belakangnya.</translation>
     </message>
 </context>
 <context>
@@ -2805,7 +2805,7 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Proyeksi intensitas maksimum. Seret untuk memutar, gunakan roda untuk zoom, klik dua kali untuk memaksimalkan tampilan.</translation>
     </message>
 </context>
 <context>
@@ -2813,93 +2813,93 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
-        <translation type="unfinished"></translation>
+        <translation>6-terhubung (sisi)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
-        <translation type="unfinished"></translation>
+        <translation>18-terhubung (sisi dan rusuk)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
-        <translation type="unfinished"></translation>
+        <translation>26-terhubung (sisi, rusuk, dan sudut)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Menentukan lingkungan sebuah voxel yang digunakan untuk konektivitas kontur (6, 18, atau 26 tetangga).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
-        <translation type="unfinished">Konektivitas: </translation>
+        <translation>Konektivitas: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
-        <translation type="unfinished">Siklus 1 – Evolusi berbasis data</translation>
+        <translation>Siklus 1 – Evolusi berbasis data</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
-        <translation type="unfinished">Jumlah iterasi evolusi berbasis data (siklus 1).</translation>
+        <translation>Jumlah iterasi evolusi berbasis data (siklus 1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
-        <translation type="unfinished"> iterasi</translation>
+        <translation> iterasi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
-        <translation type="unfinished">Bobot kriteria homogenitas luar.</translation>
+        <translation>Bobot kriteria homogenitas luar.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
-        <translation type="unfinished">Bobot kriteria homogenitas dalam.</translation>
+        <translation>Bobot kriteria homogenitas dalam.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
-        <translation type="unfinished">Na: </translation>
+        <translation>Na: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
-        <translation type="unfinished">λout: </translation>
+        <translation>λout: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
-        <translation type="unfinished">λin: </translation>
+        <translation>λin: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
-        <translation type="unfinished">Siklus 2 - Penghalusan dalam</translation>
+        <translation>Siklus 2 - Penghalusan dalam</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
-        <translation type="unfinished">Jumlah iterasi penghalusan dalam (siklus 2).</translation>
+        <translation>Jumlah iterasi penghalusan dalam (siklus 2).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius lingkungan yang digunakan untuk pemungutan suara mayoritas selama penghalusan internal.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
-        <translation type="unfinished">Ns: </translation>
+        <translation>Ns: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
-        <translation type="unfinished">Radius: </translation>
+        <translation>Radius: </translation>
     </message>
 </context>
 <context>
@@ -2907,47 +2907,47 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer Contour</source>
-        <translation type="unfinished">Kontur luar</translation>
+        <translation>Kontur luar</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
         <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Batas tepat di luar wilayah tersegmentasi. Juga warna permukaan pada proyeksi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner Contour</source>
-        <translation type="unfinished">Kontur dalam</translation>
+        <translation>Kontur dalam</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Boundary just inside the segmented region.</source>
-        <translation type="unfinished"></translation>
+        <translation>Batas tepat di dalam wilayah tersegmentasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Source</source>
-        <translation type="unfinished">Asli</translation>
+        <translation>Asli</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Terproses awal</translation>
+        <translation>Terproses awal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
         <source>Show the volume as it was loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan volume seperti saat dimuat.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan volume yang dikerjakan algoritma (volume yang diperkecil).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Image:</source>
-        <translation type="unfinished">Gambar:</translation>
+        <translation>Gambar:</translation>
     </message>
 </context>
 <context>
@@ -2955,141 +2955,141 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="21"/>
         <source>Downscale</source>
-        <translation type="unfinished">Pengecilan ukuran</translation>
+        <translation>Pengecilan ukuran</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="23"/>
         <source>Segment a smaller volume (each voxel is the mean of a block of voxels) to reduce the computation time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mensegmentasi volume yang lebih kecil (setiap voxel adalah rata-rata blok voxel) untuk mengurangi waktu komputasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="34"/>
         <source>Factor: </source>
-        <translation type="unfinished">Faktor: </translation>
+        <translation>Faktor: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Gaussian noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Derau Gauss</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Adds a Gaussian noise to each voxel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menambahkan derau Gauss ke setiap voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="98"/>
         <source>Sigma: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sigma: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="85"/>
         <source> % of range</source>
-        <translation type="unfinished"></translation>
+        <translation> % dari rentang</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="42"/>
         <source>Salt-and-pepper noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Derau garam dan merica</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="43"/>
         <source>Replaces some voxels by the lowest or the highest intensity of the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengganti beberapa voxel dengan intensitas terendah atau tertinggi dari volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="44"/>
         <source>Probability: </source>
-        <translation type="unfinished"></translation>
+        <translation>Probabilitas: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Speckle noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Derau speckle</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Multiplies each voxel by a random factor around 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengalikan setiap voxel dengan faktor acak di sekitar 1.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="48"/>
         <source>Std. deviation: </source>
-        <translation type="unfinished"></translation>
+        <translation>Simpangan baku: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="51"/>
         <source>Rician noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Derau Rice</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="52"/>
         <source>Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its real and imaginary parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Derau MRI magnitudo: modulus sinyal dengan derau Gauss pada bagian riil dan imajinernya.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="56"/>
         <source>Median filter</source>
-        <translation type="unfinished">Filter median</translation>
+        <translation>Filter median</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="58"/>
         <source>Replaces each voxel by the median of the cube around it: removes the impulsive noise and keeps the edges. Applied first of the filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengganti setiap voxel dengan median kubus di sekitarnya: menghilangkan derau impulsif dan mempertahankan tepi. Diterapkan lebih dulu di antara filter.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="65"/>
         <source>Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, the longer the computation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Setengah lebar kubus, dalam voxel: 1 adalah 3x3x3 voxel, 2 adalah 5x5x5... Semakin besar, semakin lama komputasinya.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="69"/>
         <source>Radius: </source>
-        <translation type="unfinished">Radius: </translation>
+        <translation>Radius: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="72"/>
         <source>Anisotropic diffusion</source>
-        <translation type="unfinished"></translation>
+        <translation>Difusi anisotropik</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="74"/>
         <source>Perona-Malik diffusion: smooths the homogeneous regions and keeps the edges. Applied before the Gaussian filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Difusi Perona-Malik: menghaluskan wilayah homogen dan mempertahankan tepi. Diterapkan sebelum filter Gauss.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="79"/>
         <source>Number of iterations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah iterasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="86"/>
         <source>Conduction coefficient: the differences between neighbors much larger than it are kept as edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Koefisien konduksi: selisih antar tetangga yang jauh lebih besar darinya dipertahankan sebagai tepi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="90"/>
         <source>Iterations: </source>
-        <translation type="unfinished">Iterasi: </translation>
+        <translation>Iterasi: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="91"/>
         <source>Kappa: </source>
-        <translation type="unfinished"></translation>
+        <translation>Kappa: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="95"/>
         <source>Gaussian filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter Gauss</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="96"/>
         <source>Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a medical image): the smoothing is the same in millimeters along each axis.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menghaluskan volume. Ukurannya dalam satuan jarak voxel (milimeter untuk citra medis): penghalusan sama dalam milimeter di sepanjang setiap sumbu.</translation>
     </message>
 </context>
 <context>
@@ -3097,22 +3097,22 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
         <source>The volume is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume kosong.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
         <source>The connectivity is not valid for a volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Konektivitas tidak valid untuk sebuah volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
         <source>This voxel type is not supported by the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipe voxel ini tidak didukung oleh segmentasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
         <source>The volume is too small to be segmented.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume terlalu kecil untuk disegmentasi.</translation>
     </message>
 </context>
 <context>
@@ -3125,17 +3125,17 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klik dua kali untuk memaksimalkan tampilan.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Miring</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pandangan tiga perempat dari atas.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
@@ -3155,12 +3155,12 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Image</source>
-        <translation type="unfinished">Gambar</translation>
+        <translation>Gambar</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan proyeksi volume. Sembunyikan untuk hanya melihat permukaan segmentasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
@@ -3175,67 +3175,67 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontur</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menampilkan permukaan segmentasi, bahkan di dalam volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lapisan permukaan yang ditampilkan saat garis pandang melewati beberapa lapisan (kulit, tengkorak, otak...), dihitung dari pengamat atau dari belakang.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-2</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-3</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke-6</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Kedua dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Ketiga dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Keempat dari terakhir</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
@@ -3293,47 +3293,47 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
         <source>Volume session settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Pengaturan sesi volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
         <source>Preprocess</source>
-        <translation type="unfinished">Prapemrosesan</translation>
+        <translation>Prapemrosesan</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
         <source>Algorithm</source>
-        <translation type="unfinished">Algoritma</translation>
+        <translation>Algoritma</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
         <source>Source</source>
-        <translation type="unfinished">Asli</translation>
+        <translation>Asli</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Terproses awal</translation>
+        <translation>Terproses awal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Pratinjau</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Irisan aksial volume, sebelum dan sesudah praproses. Derau dibangkitkan ulang pada setiap perubahan.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
         <source>Computing...</source>
-        <translation type="unfinished">Menghitung...</translation>
+        <translation>Menghitung...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
         <source>Slice %1 – %2 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>Irisan %1 – %2 md</translation>
     </message>
 </context>
 <context>
@@ -3348,7 +3348,7 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_slice_view.cpp" line="85"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klik dua kali untuk memaksimalkan tampilan.</translation>
     </message>
 </context>
 <context>
@@ -3386,7 +3386,7 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="356"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilan</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
@@ -3396,7 +3396,7 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilan 3D tidak dapat menampilkan volume ini: MIP ditampilkan sebagai gantinya.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="509"/>
@@ -3446,7 +3446,7 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="567"/>
         <source>Clear recent files</source>
-        <translation type="unfinished">Hapus berkas terbaru</translation>
+        <translation>Hapus berkas terbaru</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
@@ -3461,92 +3461,92 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume dimuat: %1 x %2 x %3, %4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
         <source>MRHead (demo)</source>
-        <translation type="unfinished"></translation>
+        <translation>MRHead (demo)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="847"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="992"/>
         <source>Start</source>
-        <translation type="unfinished">Mulai</translation>
+        <translation>Mulai</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="848"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="993"/>
         <source>Run the active contour.</source>
-        <translation type="unfinished">Jalankan kontur aktif.</translation>
+        <translation>Jalankan kontur aktif.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="851"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1008"/>
         <source>Resume</source>
-        <translation type="unfinished">Lanjutkan</translation>
+        <translation>Lanjutkan</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
         <source>Resume the active contour execution.</source>
-        <translation type="unfinished">Lanjutkan eksekusi kontur aktif.</translation>
+        <translation>Lanjutkan eksekusi kontur aktif.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="857"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Step</source>
-        <translation type="unfinished">Langkah</translation>
+        <translation>Langkah</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Advance the active contour by one iteration.</source>
-        <translation type="unfinished">Majukan kontur aktif satu iterasi.</translation>
+        <translation>Majukan kontur aktif satu iterasi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="865"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Converge</source>
-        <translation type="unfinished">Konvergen</translation>
+        <translation>Konvergen</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="866"/>
         <source>Run until completion without displaying intermediate steps.</source>
-        <translation type="unfinished">Jalankan hingga selesai tanpa menampilkan langkah antara.</translation>
+        <translation>Jalankan hingga selesai tanpa menampilkan langkah antara.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
         <source>Restart</source>
-        <translation type="unfinished">Atur ulang</translation>
+        <translation>Atur ulang</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Pause</source>
-        <translation type="unfinished">Jeda</translation>
+        <translation>Jeda</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="897"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentasi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
         <source>Preparing the segmentation...</source>
-        <translation type="unfinished"></translation>
+        <translation>Menyiapkan segmentasi...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
         <source>Restart the active contour from its initial state.</source>
-        <translation type="unfinished">Atur ulang kontur aktif ke keadaan awal.</translation>
+        <translation>Atur ulang kontur aktif ke keadaan awal.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1004"/>
         <source>Suspend execution and display the current state.</source>
-        <translation type="unfinished">Tangguhkan eksekusi dan tampilkan keadaan saat ini.</translation>
+        <translation>Tangguhkan eksekusi dan tampilkan keadaan saat ini.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="545"/>
@@ -3556,22 +3556,22 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
         <source>Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="261"/>
         <source>Iteration %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Iterasi %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="266"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Iterasi %1 (%2), %3 dtk, rata-rata dalam %4, rata-rata luar %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="287"/>
         <source>Segmentation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentasi gagal: %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="547"/>

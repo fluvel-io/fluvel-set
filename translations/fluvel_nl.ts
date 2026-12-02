@@ -786,7 +786,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="36"/>
         <source>Drag the tinted part to move the displayed range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sleep het gekleurde deel om het weergegeven bereik te verplaatsen.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
@@ -2577,227 +2577,227 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
         <source>Maximum</source>
-        <translation type="unfinished">Maximum</translation>
+        <translation>Maximum</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
         <source>Depth</source>
-        <translation type="unfinished">Diepte</translation>
+        <translation>Diepte</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
         <source>Local</source>
-        <translation type="unfinished">Lokaal</translation>
+        <translation>Lokaal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
         <source>Surface</source>
-        <translation type="unfinished">Oppervlak</translation>
+        <translation>Oppervlak</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
         <source>Transparent</source>
-        <translation type="unfinished"></translation>
+        <translation>Transparant</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished">De grootste waarde langs elke lijn van voxels.</translation>
+        <translation>De grootste waarde langs elke lijn van voxels.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished">De grootste waarde, waarbij de voxels achteraan worden verdonkerd: wat dichtbij is, wordt niet verborgen door helderdere dingen erachter.</translation>
+        <translation>De grootste waarde, waarbij de voxels achteraan worden verdonkerd: wat dichtbij is, wordt niet verborgen door helderdere dingen erachter.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished">De top van de eerste structuur boven een drempel: een heldere structuur erachter verbergt haar niet.</translation>
+        <translation>De top van de eerste structuur boven een drempel: een heldere structuur erachter verbergt haar niet.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished">Het eerste oppervlak boven een drempel, belicht als een massief voorwerp: huid of bot van een scan.</translation>
+        <translation>Het eerste oppervlak boven een drempel, belicht als een massief voorwerp: huid of bot van een scan.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
         <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle voxels, min of meer transparant: de waarden van het contrastvenster gaan van transparant naar ondoorzichtig, zodat de lagen door elkaar heen te zien zijn.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentatie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
         <source>Opacity of the surface of the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekking van het oppervlak van de segmentatie.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Gray</source>
-        <translation type="unfinished">Grijs</translation>
+        <translation>Grijs</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
         <source>Anatomy</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
         <source>Anatomy CT</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomie CT</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
         <source>Anatomy MRI</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomie MRI</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
         <source>Fire</source>
-        <translation type="unfinished"></translation>
+        <translation>Vuur</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
         <source>Ice</source>
-        <translation type="unfinished"></translation>
+        <translation>IJs</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Spectrum</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
         <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleuren van het beeld. Anatomie bekijkt de waarden om te kiezen tussen CT (de kleuren volgen de weefsels) en MRI (de kleuren volgen het contrastvenster).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
         <source>Planes</source>
-        <translation type="unfinished">Vlakken</translation>
+        <translation>Vlakken</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished">Toont de vlakken van de drie doorsnedeweergaven.</translation>
+        <translation>Toont de vlakken van de drie doorsnedeweergaven.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
         <source>Image</source>
-        <translation type="unfinished">Afbeelding</translation>
+        <translation>Afbeelding</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Contour</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont het oppervlak van de segmentatie, ook binnen in het volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Schuin</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Driekwartaanzicht van boven.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
         <source>Axial</source>
-        <translation type="unfinished">Axiaal</translation>
+        <translation>Axiaal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
         <source>Coronal</source>
-        <translation type="unfinished">Coronaal</translation>
+        <translation>Coronaal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
         <source>Sagittal</source>
-        <translation type="unfinished">Sagittaal</translation>
+        <translation>Sagittaal</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laag van het oppervlak die wordt getoond wanneer een zichtlijn er meerdere doorkruist (de huid, de schedel, de hersenen...), geteld vanaf de kijker of vanaf de achterkant.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Laatste</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Op een na laatste</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>3e vanaf het einde</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>4e vanaf het einde</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished">Hoe sterk de voxels achteraan worden verdonkerd.</translation>
+        <translation>Hoe sterk de voxels achteraan worden verdonkerd.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekking van de voxels.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished">Helderheid, als deel van het contrastvenster, die een structuur moet bereiken om te verbergen wat erachter ligt.</translation>
+        <translation>Helderheid, als deel van het contrastvenster, die een structuur moet bereiken om te verbergen wat erachter ligt.</translation>
     </message>
 </context>
 <context>
@@ -2805,7 +2805,7 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximale-intensiteitsprojectie. Sleep om te draaien, gebruik het wiel om te zoomen, dubbelklik om de weergave te maximaliseren.</translation>
     </message>
 </context>
 <context>
@@ -2813,93 +2813,93 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
-        <translation type="unfinished"></translation>
+        <translation>6-verbonden (vlakken)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
-        <translation type="unfinished"></translation>
+        <translation>18-verbonden (vlakken en ribben)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
-        <translation type="unfinished"></translation>
+        <translation>26-verbonden (vlakken, ribben en hoeken)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt de omgeving van een voxel die voor de connectiviteit van de contour wordt gebruikt (6, 18 of 26 buren).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
-        <translation type="unfinished">Connectiviteit: </translation>
+        <translation>Connectiviteit: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
-        <translation type="unfinished">Cyclus 1 – Datagestuurde evolutie</translation>
+        <translation>Cyclus 1 – Datagestuurde evolutie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
-        <translation type="unfinished">Aantal iteraties van de datagestuurde evolutie (cyclus 1).</translation>
+        <translation>Aantal iteraties van de datagestuurde evolutie (cyclus 1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
-        <translation type="unfinished"> iteraties</translation>
+        <translation> iteraties</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
-        <translation type="unfinished">Gewicht van het criterium voor uitwendige homogeniteit.</translation>
+        <translation>Gewicht van het criterium voor uitwendige homogeniteit.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
-        <translation type="unfinished">Gewicht van het criterium voor inwendige homogeniteit.</translation>
+        <translation>Gewicht van het criterium voor inwendige homogeniteit.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
-        <translation type="unfinished">Na: </translation>
+        <translation>Na: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
-        <translation type="unfinished">λout: </translation>
+        <translation>λout: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
-        <translation type="unfinished">λin: </translation>
+        <translation>λin: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
-        <translation type="unfinished">Cyclus 2 - Interne gladstrijking</translation>
+        <translation>Cyclus 2 - Interne gladstrijking</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
-        <translation type="unfinished">Aantal iteraties van de interne gladstrijking (cyclus 2).</translation>
+        <translation>Aantal iteraties van de interne gladstrijking (cyclus 2).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Straal van de omgeving die voor de meerderheidsstemming tijdens de interne afvlakking wordt gebruikt.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
-        <translation type="unfinished">Ns: </translation>
+        <translation>Ns: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
-        <translation type="unfinished">Straal: </translation>
+        <translation>Straal: </translation>
     </message>
 </context>
 <context>
@@ -2907,47 +2907,47 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer Contour</source>
-        <translation type="unfinished">Buitenste contour</translation>
+        <translation>Buitenste contour</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
         <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Grens vlak buiten het gesegmenteerde gebied. Ook de kleur van het oppervlak in de projectie.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner Contour</source>
-        <translation type="unfinished">Binnenste contour</translation>
+        <translation>Binnenste contour</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Boundary just inside the segmented region.</source>
-        <translation type="unfinished"></translation>
+        <translation>Grens vlak binnen het gesegmenteerde gebied.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Source</source>
-        <translation type="unfinished">Origineel</translation>
+        <translation>Origineel</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Voorbewerkt</translation>
+        <translation>Voorbewerkt</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
         <source>Show the volume as it was loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont het volume zoals het is geladen.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont het volume waarmee het algoritme werkt (het verkleinde volume).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Image:</source>
-        <translation type="unfinished">Afbeelding:</translation>
+        <translation>Afbeelding:</translation>
     </message>
 </context>
 <context>
@@ -2955,141 +2955,141 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="21"/>
         <source>Downscale</source>
-        <translation type="unfinished">Verkleining</translation>
+        <translation>Verkleining</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="23"/>
         <source>Segment a smaller volume (each voxel is the mean of a block of voxels) to reduce the computation time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmenteert een kleiner volume (elke voxel is het gemiddelde van een blok voxels) om de rekentijd te verkorten.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="34"/>
         <source>Factor: </source>
-        <translation type="unfinished">Factor: </translation>
+        <translation>Factor: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Gaussian noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaussische ruis</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Adds a Gaussian noise to each voxel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Voegt Gaussische ruis toe aan elke voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="98"/>
         <source>Sigma: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sigma: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="85"/>
         <source> % of range</source>
-        <translation type="unfinished"></translation>
+        <translation> % van het bereik</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="42"/>
         <source>Salt-and-pepper noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Peper-en-zoutruis</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="43"/>
         <source>Replaces some voxels by the lowest or the highest intensity of the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vervangt sommige voxels door de laagste of de hoogste intensiteit van het volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="44"/>
         <source>Probability: </source>
-        <translation type="unfinished"></translation>
+        <translation>Waarschijnlijkheid: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Speckle noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Speckle-ruis</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Multiplies each voxel by a random factor around 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vermenigvuldigt elke voxel met een willekeurige factor rond 1.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="48"/>
         <source>Std. deviation: </source>
-        <translation type="unfinished"></translation>
+        <translation>Standaardafwijking: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="51"/>
         <source>Rician noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Rice-ruis</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="52"/>
         <source>Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its real and imaginary parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruis van een magnitude-MRI: modulus van het signaal met Gaussische ruis op zowel het reële als het imaginaire deel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="56"/>
         <source>Median filter</source>
-        <translation type="unfinished">Mediaanfilter</translation>
+        <translation>Mediaanfilter</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="58"/>
         <source>Replaces each voxel by the median of the cube around it: removes the impulsive noise and keeps the edges. Applied first of the filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vervangt elke voxel door de mediaan van de kubus eromheen: verwijdert impulsruis en behoudt de randen. Als eerste van de filters toegepast.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="65"/>
         <source>Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, the longer the computation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Halve breedte van de kubus, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... Hoe groter, hoe langer de berekening.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="69"/>
         <source>Radius: </source>
-        <translation type="unfinished">Straal: </translation>
+        <translation>Straal: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="72"/>
         <source>Anisotropic diffusion</source>
-        <translation type="unfinished"></translation>
+        <translation>Anisotrope diffusie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="74"/>
         <source>Perona-Malik diffusion: smooths the homogeneous regions and keeps the edges. Applied before the Gaussian filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Perona-Malik-diffusie: maakt homogene gebieden glad en behoudt de randen. Toegepast vóór het Gaussische filter.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="79"/>
         <source>Number of iterations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal iteraties.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="86"/>
         <source>Conduction coefficient: the differences between neighbors much larger than it are kept as edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geleidingscoëfficiënt: verschillen tussen buren die veel groter zijn, blijven als randen behouden.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="90"/>
         <source>Iterations: </source>
-        <translation type="unfinished">Iteraties: </translation>
+        <translation>Iteraties: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="91"/>
         <source>Kappa: </source>
-        <translation type="unfinished"></translation>
+        <translation>Kappa: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="95"/>
         <source>Gaussian filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaussisch filter</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="96"/>
         <source>Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a medical image): the smoothing is the same in millimeters along each axis.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maakt het volume glad. De grootte is in de eenheid van de voxelafstand (millimeters voor een medisch beeld): de afvlakking is langs elke as in millimeters gelijk.</translation>
     </message>
 </context>
 <context>
@@ -3097,22 +3097,22 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
         <source>The volume is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Het volume is leeg.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
         <source>The connectivity is not valid for a volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>De connectiviteit is niet geldig voor een volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
         <source>This voxel type is not supported by the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dit voxeltype wordt niet ondersteund door de segmentatie.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
         <source>The volume is too small to be segmented.</source>
-        <translation type="unfinished"></translation>
+        <translation>Het volume is te klein om gesegmenteerd te worden.</translation>
     </message>
 </context>
 <context>
@@ -3125,17 +3125,17 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dubbelklik om de weergave te maximaliseren.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Schuin</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Driekwartaanzicht van boven.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
@@ -3155,12 +3155,12 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Image</source>
-        <translation type="unfinished">Afbeelding</translation>
+        <translation>Afbeelding</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
@@ -3175,67 +3175,67 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Contour</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Toont het oppervlak van de segmentatie, ook binnen in het volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laag van het oppervlak die wordt getoond wanneer een zichtlijn er meerdere doorkruist (de huid, de schedel, de hersenen...), geteld vanaf de kijker of vanaf de achterkant.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6e</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Laatste</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Op een na laatste</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>3e vanaf het einde</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>4e vanaf het einde</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
@@ -3293,47 +3293,47 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
         <source>Volume session settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Instellingen van de volumesessie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
         <source>Preprocess</source>
-        <translation type="unfinished">Voorbewerking</translation>
+        <translation>Voorbewerking</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
         <source>Algorithm</source>
-        <translation type="unfinished">Algoritme</translation>
+        <translation>Algoritme</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
         <source>Source</source>
-        <translation type="unfinished">Origineel</translation>
+        <translation>Origineel</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Voorbewerkt</translation>
+        <translation>Voorbewerkt</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Voorbeeld</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Een axiale doorsnede van het volume, voor en na de voorbewerking. De ruis wordt bij elke wijziging opnieuw getrokken.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
         <source>Computing...</source>
-        <translation type="unfinished">Berekenen...</translation>
+        <translation>Berekenen...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
         <source>Slice %1 – %2 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>Doorsnede %1 – %2 ms</translation>
     </message>
 </context>
 <context>
@@ -3348,7 +3348,7 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_slice_view.cpp" line="85"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dubbelklik om de weergave te maximaliseren.</translation>
     </message>
 </context>
 <context>
@@ -3386,7 +3386,7 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="356"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Weergave</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
@@ -3396,7 +3396,7 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
-        <translation type="unfinished"></translation>
+        <translation>De 3D-weergave kan dit volume niet tonen: in plaats daarvan wordt de MIP getoond.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="509"/>
@@ -3446,7 +3446,7 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="567"/>
         <source>Clear recent files</source>
-        <translation type="unfinished">Recente bestanden wissen</translation>
+        <translation>Recente bestanden wissen</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
@@ -3461,92 +3461,92 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume geladen: %1 x %2 x %3, %4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
         <source>MRHead (demo)</source>
-        <translation type="unfinished"></translation>
+        <translation>MRHead (demo)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="847"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="992"/>
         <source>Start</source>
-        <translation type="unfinished">Starten</translation>
+        <translation>Starten</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="848"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="993"/>
         <source>Run the active contour.</source>
-        <translation type="unfinished">De actieve contour uitvoeren.</translation>
+        <translation>De actieve contour uitvoeren.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="851"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1008"/>
         <source>Resume</source>
-        <translation type="unfinished">Hervatten</translation>
+        <translation>Hervatten</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
         <source>Resume the active contour execution.</source>
-        <translation type="unfinished">De uitvoering van de actieve contour hervatten.</translation>
+        <translation>De uitvoering van de actieve contour hervatten.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="857"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Step</source>
-        <translation type="unfinished">Stap</translation>
+        <translation>Stap</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Advance the active contour by one iteration.</source>
-        <translation type="unfinished">De actieve contour één iteratie laten doorlopen.</translation>
+        <translation>De actieve contour één iteratie laten doorlopen.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="865"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Converge</source>
-        <translation type="unfinished">Convergeren</translation>
+        <translation>Convergeren</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="866"/>
         <source>Run until completion without displaying intermediate steps.</source>
-        <translation type="unfinished">Uitvoeren tot het einde zonder tussenstappen te tonen.</translation>
+        <translation>Uitvoeren tot het einde zonder tussenstappen te tonen.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
         <source>Restart</source>
-        <translation type="unfinished">Opnieuw instellen</translation>
+        <translation>Opnieuw instellen</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Pause</source>
-        <translation type="unfinished">Pauzeren</translation>
+        <translation>Pauzeren</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="897"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentatie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
         <source>Preparing the segmentation...</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentatie voorbereiden...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
         <source>Restart the active contour from its initial state.</source>
-        <translation type="unfinished">De actieve contour terugzetten naar de beginstatus.</translation>
+        <translation>De actieve contour terugzetten naar de beginstatus.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1004"/>
         <source>Suspend execution and display the current state.</source>
-        <translation type="unfinished">De uitvoering onderbreken en de huidige status tonen.</translation>
+        <translation>De uitvoering onderbreken en de huidige status tonen.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="545"/>
@@ -3556,22 +3556,22 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
         <source>Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="261"/>
         <source>Iteration %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Iteratie %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="266"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Iteratie %1 (%2), %3 s, gemiddelde binnen %4, gemiddelde buiten %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="287"/>
         <source>Segmentation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentatie mislukt: %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="547"/>

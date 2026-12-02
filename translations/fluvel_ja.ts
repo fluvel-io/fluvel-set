@@ -786,7 +786,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="36"/>
         <source>Drag the tinted part to move the displayed range.</source>
-        <translation type="unfinished"></translation>
+        <translation>色付きの部分をドラッグして、表示範囲を移動します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
@@ -2577,227 +2577,227 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
         <source>Maximum</source>
-        <translation type="unfinished">最大値</translation>
+        <translation>最大値</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
         <source>Depth</source>
-        <translation type="unfinished">深度</translation>
+        <translation>深度</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
         <source>Local</source>
-        <translation type="unfinished">ローカル</translation>
+        <translation>ローカル</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
         <source>Surface</source>
-        <translation type="unfinished">サーフェス</translation>
+        <translation>サーフェス</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
         <source>Transparent</source>
-        <translation type="unfinished"></translation>
+        <translation>透明</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished">各ボクセル列に沿った最大の値。</translation>
+        <translation>各ボクセル列に沿った最大の値。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished">最大の値。奥のボクセルは暗くなるため、手前にあるものが奥の明るいものに隠れません。</translation>
+        <translation>最大の値。奥のボクセルは暗くなるため、手前にあるものが奥の明るいものに隠れません。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished">しきい値を超える最初の構造の頂点。奥にある明るい構造に隠されません。</translation>
+        <translation>しきい値を超える最初の構造の頂点。奥にある明るい構造に隠されません。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished">しきい値を超える最初の表面を、立体のように照らして表示します。スキャンの皮膚や骨に向いています。</translation>
+        <translation>しきい値を超える最初の表面を、立体のように照らして表示します。スキャンの皮膚や骨に向いています。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
         <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
-        <translation type="unfinished"></translation>
+        <translation>すべてのボクセルを多少とも透明にして表示します。コントラストウィンドウの値は透明から不透明まで変化するため、層を重ねて透かして見ることができます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーション</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
         <source>Opacity of the surface of the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーション表面の不透明度。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Gray</source>
-        <translation type="unfinished">グレー</translation>
+        <translation>グレー</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
         <source>Anatomy</source>
-        <translation type="unfinished"></translation>
+        <translation>解剖</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
         <source>Anatomy CT</source>
-        <translation type="unfinished"></translation>
+        <translation>解剖 CT</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
         <source>Anatomy MRI</source>
-        <translation type="unfinished"></translation>
+        <translation>解剖 MRI</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
         <source>Fire</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイア</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
         <source>Ice</source>
-        <translation type="unfinished"></translation>
+        <translation>アイス</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>スペクトル</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
         <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
-        <translation type="unfinished"></translation>
+        <translation>画像の色。「解剖」は値を調べて、CT（色は組織に従う）と MRI（色はコントラストウィンドウに従う）を選びます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
         <source>Planes</source>
-        <translation type="unfinished">断面</translation>
+        <translation>断面</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished">3つのスライスビューの断面を表示します。</translation>
+        <translation>3つのスライスビューの断面を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
         <source>Image</source>
-        <translation type="unfinished">画像</translation>
+        <translation>画像</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームの投影を表示します。非表示にすると、セグメンテーションの表面だけが見えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>輪郭</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームの内部でも、セグメンテーションの表面を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>斜め</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>上からの斜め 3/4 ビュー。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
         <source>Axial</source>
-        <translation type="unfinished">アキシャル</translation>
+        <translation>アキシャル</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
         <source>Coronal</source>
-        <translation type="unfinished">コロナル</translation>
+        <translation>コロナル</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
         <source>Sagittal</source>
-        <translation type="unfinished">サジタル</translation>
+        <translation>サジタル</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>視線が複数の表面（皮膚、頭蓋骨、脳など）を横切るときに表示する表面の層。観察者側または奥から数えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 2 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 3 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 4 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished">奥のボクセルをどれだけ暗くするか。</translation>
+        <translation>奥のボクセルをどれだけ暗くするか。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボクセルの不透明度。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished">構造が奥にあるものを隠すために達する必要がある明るさ（コントラストウィンドウに対する割合）。</translation>
+        <translation>構造が奥にあるものを隠すために達する必要がある明るさ（コントラストウィンドウに対する割合）。</translation>
     </message>
 </context>
 <context>
@@ -2805,7 +2805,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>最大強度投影。ドラッグで回転、ホイールでズーム、ダブルクリックでビューを最大化します。</translation>
     </message>
 </context>
 <context>
@@ -2813,93 +2813,93 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
-        <translation type="unfinished"></translation>
+        <translation>6 連結（面）</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
-        <translation type="unfinished"></translation>
+        <translation>18 連結（面と辺）</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
-        <translation type="unfinished"></translation>
+        <translation>26 連結（面、辺、頂点）</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation type="unfinished"></translation>
+        <translation>輪郭の連結性に使うボクセルの近傍を定義します（6、18 または 26 近傍）。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
-        <translation type="unfinished">連結性：</translation>
+        <translation>連結性：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
-        <translation type="unfinished">サイクル 1 – データ駆動の発展</translation>
+        <translation>サイクル 1 – データ駆動の発展</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
-        <translation type="unfinished">データ駆動の発展の反復回数 (サイクル 1)。</translation>
+        <translation>データ駆動の発展の反復回数 (サイクル 1)。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
-        <translation type="unfinished"> 回の反復</translation>
+        <translation> 回の反復</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
-        <translation type="unfinished">外部の均一性基準の重み。</translation>
+        <translation>外部の均一性基準の重み。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
-        <translation type="unfinished">内部の均一性基準の重み。</translation>
+        <translation>内部の均一性基準の重み。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
-        <translation type="unfinished">Na：</translation>
+        <translation>Na：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
-        <translation type="unfinished">λout：</translation>
+        <translation>λout：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
-        <translation type="unfinished">λin：</translation>
+        <translation>λin：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
-        <translation type="unfinished">サイクル 2 - 内部平滑化</translation>
+        <translation>サイクル 2 - 内部平滑化</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
-        <translation type="unfinished">内部平滑化の反復回数 (サイクル 2)。</translation>
+        <translation>内部平滑化の反復回数 (サイクル 2)。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
-        <translation type="unfinished"></translation>
+        <translation>内部平滑化の多数決に使う近傍の半径。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
-        <translation type="unfinished">Ns：</translation>
+        <translation>Ns：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
-        <translation type="unfinished">半径：</translation>
+        <translation>半径：</translation>
     </message>
 </context>
 <context>
@@ -2907,47 +2907,47 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer Contour</source>
-        <translation type="unfinished">外側の輪郭</translation>
+        <translation>外側の輪郭</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
         <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーション領域のすぐ外側の境界。投影での表面の色でもあります。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner Contour</source>
-        <translation type="unfinished">内側の輪郭</translation>
+        <translation>内側の輪郭</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Boundary just inside the segmented region.</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーション領域のすぐ内側の境界。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Source</source>
-        <translation type="unfinished">元画像</translation>
+        <translation>元画像</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">前処理済み</translation>
+        <translation>前処理済み</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
         <source>Show the volume as it was loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>読み込んだままのボリュームを表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
-        <translation type="unfinished"></translation>
+        <translation>アルゴリズムが処理するボリューム（縮小したボリューム）を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Image:</source>
-        <translation type="unfinished">画像：</translation>
+        <translation>画像：</translation>
     </message>
 </context>
 <context>
@@ -2955,141 +2955,141 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="21"/>
         <source>Downscale</source>
-        <translation type="unfinished">サイズの縮小</translation>
+        <translation>サイズの縮小</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="23"/>
         <source>Segment a smaller volume (each voxel is the mean of a block of voxels) to reduce the computation time.</source>
-        <translation type="unfinished"></translation>
+        <translation>計算時間を減らすため、より小さいボリュームをセグメンテーションします（各ボクセルはボクセルのブロックの平均です）。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="34"/>
         <source>Factor: </source>
-        <translation type="unfinished">係数：</translation>
+        <translation>係数：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Gaussian noise</source>
-        <translation type="unfinished"></translation>
+        <translation>ガウスノイズ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Adds a Gaussian noise to each voxel.</source>
-        <translation type="unfinished"></translation>
+        <translation>各ボクセルにガウスノイズを加えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="98"/>
         <source>Sigma: </source>
-        <translation type="unfinished"></translation>
+        <translation>シグマ: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="85"/>
         <source> % of range</source>
-        <translation type="unfinished"></translation>
+        <translation> % （範囲に対して）</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="42"/>
         <source>Salt-and-pepper noise</source>
-        <translation type="unfinished"></translation>
+        <translation>ソルト＆ペッパーノイズ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="43"/>
         <source>Replaces some voxels by the lowest or the highest intensity of the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>一部のボクセルを、ボリュームの最小または最大の強度に置き換えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="44"/>
         <source>Probability: </source>
-        <translation type="unfinished"></translation>
+        <translation>確率: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Speckle noise</source>
-        <translation type="unfinished"></translation>
+        <translation>スペックルノイズ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Multiplies each voxel by a random factor around 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>各ボクセルに 1 前後のランダムな係数を掛けます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="48"/>
         <source>Std. deviation: </source>
-        <translation type="unfinished"></translation>
+        <translation>標準偏差: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="51"/>
         <source>Rician noise</source>
-        <translation type="unfinished"></translation>
+        <translation>ライスノイズ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="52"/>
         <source>Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its real and imaginary parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>振幅 MRI のノイズ: 実部と虚部にガウスノイズを加えた信号の絶対値。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="56"/>
         <source>Median filter</source>
-        <translation type="unfinished">メディアンフィルタ</translation>
+        <translation>メディアンフィルタ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="58"/>
         <source>Replaces each voxel by the median of the cube around it: removes the impulsive noise and keeps the edges. Applied first of the filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>各ボクセルを周囲の立方体の中央値に置き換えます。インパルスノイズを除去し、エッジを保ちます。フィルターの中で最初に適用されます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="65"/>
         <source>Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, the longer the computation.</source>
-        <translation type="unfinished"></translation>
+        <translation>立方体の半幅（ボクセル単位）: 1 は 3x3x3 ボクセル、2 は 5x5x5 ボクセルです。大きいほど計算に時間がかかります。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="69"/>
         <source>Radius: </source>
-        <translation type="unfinished">半径：</translation>
+        <translation>半径：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="72"/>
         <source>Anisotropic diffusion</source>
-        <translation type="unfinished"></translation>
+        <translation>異方性拡散</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="74"/>
         <source>Perona-Malik diffusion: smooths the homogeneous regions and keeps the edges. Applied before the Gaussian filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Perona-Malik 拡散: 均一な領域を平滑化し、エッジを保ちます。ガウシアンフィルターの前に適用されます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="79"/>
         <source>Number of iterations.</source>
-        <translation type="unfinished"></translation>
+        <translation>反復回数。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="86"/>
         <source>Conduction coefficient: the differences between neighbors much larger than it are kept as edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>伝導係数: これより大きく異なる隣接ボクセル間の差はエッジとして保たれます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="90"/>
         <source>Iterations: </source>
-        <translation type="unfinished">反復回数：</translation>
+        <translation>反復回数：</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="91"/>
         <source>Kappa: </source>
-        <translation type="unfinished"></translation>
+        <translation>カッパ: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="95"/>
         <source>Gaussian filter</source>
-        <translation type="unfinished"></translation>
+        <translation>ガウシアンフィルター</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="96"/>
         <source>Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a medical image): the smoothing is the same in millimeters along each axis.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームを平滑化します。サイズはボクセル間隔の単位（医用画像ではミリメートル）で、平滑化はどの軸でもミリメートルで同じです。</translation>
     </message>
 </context>
 <context>
@@ -3097,22 +3097,22 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
         <source>The volume is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームが空です。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
         <source>The connectivity is not valid for a volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>この連結性はボリュームでは無効です。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
         <source>This voxel type is not supported by the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>このボクセルタイプはセグメンテーションでサポートされていません。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
         <source>The volume is too small to be segmented.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームが小さすぎてセグメンテーションできません。</translation>
     </message>
 </context>
 <context>
@@ -3125,17 +3125,17 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルクリックでビューを最大化します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>斜め</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>上からの斜め 3/4 ビュー。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
@@ -3155,12 +3155,12 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Image</source>
-        <translation type="unfinished">画像</translation>
+        <translation>画像</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームの投影を表示します。非表示にすると、セグメンテーションの表面だけが見えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
@@ -3175,67 +3175,67 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>輪郭</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームの内部でも、セグメンテーションの表面を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>視線が複数の表面（皮膚、頭蓋骨、脳など）を横切るときに表示する表面の層。観察者側または奥から数えます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 2 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 3 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>最後から 4 番目</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
@@ -3293,47 +3293,47 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
         <source>Volume session settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームセッションの設定</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
         <source>Preprocess</source>
-        <translation type="unfinished">前処理</translation>
+        <translation>前処理</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
         <source>Algorithm</source>
-        <translation type="unfinished">アルゴリズム</translation>
+        <translation>アルゴリズム</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
         <source>Source</source>
-        <translation type="unfinished">元画像</translation>
+        <translation>元画像</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">前処理済み</translation>
+        <translation>前処理済み</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>プレビュー</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
-        <translation type="unfinished"></translation>
+        <translation>前処理前と前処理後のボリュームの軸位断面。ノイズは変更のたびに引き直されます。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
         <source>Computing...</source>
-        <translation type="unfinished">計算中...</translation>
+        <translation>計算中...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
         <source>Slice %1 – %2 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>スライス %1 – %2 ms</translation>
     </message>
 </context>
 <context>
@@ -3348,7 +3348,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_slice_view.cpp" line="85"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルクリックでビューを最大化します。</translation>
     </message>
 </context>
 <context>
@@ -3386,7 +3386,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="356"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>表示</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
@@ -3396,7 +3396,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
-        <translation type="unfinished"></translation>
+        <translation>3D ビューではこのボリュームを表示できません。代わりに MIP を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="509"/>
@@ -3446,7 +3446,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="567"/>
         <source>Clear recent files</source>
-        <translation type="unfinished">最近使ったファイルを消去</translation>
+        <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
@@ -3461,92 +3461,92 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリュームを読み込みました: %1 x %2 x %3, %4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
         <source>MRHead (demo)</source>
-        <translation type="unfinished"></translation>
+        <translation>MRHead（デモ）</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="847"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="992"/>
         <source>Start</source>
-        <translation type="unfinished">開始</translation>
+        <translation>開始</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="848"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="993"/>
         <source>Run the active contour.</source>
-        <translation type="unfinished">能動的輪郭を実行します。</translation>
+        <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="851"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1008"/>
         <source>Resume</source>
-        <translation type="unfinished">再開</translation>
+        <translation>再開</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
         <source>Resume the active contour execution.</source>
-        <translation type="unfinished">能動的輪郭の実行を再開します。</translation>
+        <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="857"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Step</source>
-        <translation type="unfinished">ステップ</translation>
+        <translation>ステップ</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Advance the active contour by one iteration.</source>
-        <translation type="unfinished">能動的輪郭を 1 回反復します。</translation>
+        <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="865"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Converge</source>
-        <translation type="unfinished">収束</translation>
+        <translation>収束</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="866"/>
         <source>Run until completion without displaying intermediate steps.</source>
-        <translation type="unfinished">途中経過を表示せずに最後まで実行します。</translation>
+        <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
         <source>Restart</source>
-        <translation type="unfinished">リセット</translation>
+        <translation>リセット</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Pause</source>
-        <translation type="unfinished">一時停止</translation>
+        <translation>一時停止</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="897"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーション</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
         <source>Preparing the segmentation...</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーションを準備しています...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
         <source>Restart the active contour from its initial state.</source>
-        <translation type="unfinished">能動的輪郭を初期状態にリセットします。</translation>
+        <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1004"/>
         <source>Suspend execution and display the current state.</source>
-        <translation type="unfinished">実行を一時停止して現在の状態を表示します。</translation>
+        <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="545"/>
@@ -3556,22 +3556,22 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
         <source>Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>ボリューム</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="261"/>
         <source>Iteration %1</source>
-        <translation type="unfinished"></translation>
+        <translation>反復 %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="266"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
-        <translation type="unfinished"></translation>
+        <translation>反復 %1 (%2)、%3 秒、内側の平均 %4、外側の平均 %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="287"/>
         <source>Segmentation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメンテーションに失敗しました: %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="547"/>

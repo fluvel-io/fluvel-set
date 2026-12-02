@@ -786,7 +786,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="36"/>
         <source>Drag the tinted part to move the displayed range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Trascina la parte colorata per spostare l’intervallo visualizzato.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
@@ -2577,227 +2577,227 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
         <source>Maximum</source>
-        <translation type="unfinished">Massimo</translation>
+        <translation>Massimo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
         <source>Depth</source>
-        <translation type="unfinished">Profondità</translation>
+        <translation>Profondità</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
         <source>Local</source>
-        <translation type="unfinished">Locale</translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
         <source>Surface</source>
-        <translation type="unfinished">Superficie</translation>
+        <translation>Superficie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
         <source>Transparent</source>
-        <translation type="unfinished"></translation>
+        <translation>Trasparente</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
         <source>The largest value along each line of voxels.</source>
-        <translation type="unfinished">Il valore più grande lungo ogni linea di voxel.</translation>
+        <translation>Il valore più grande lungo ogni linea di voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
-        <translation type="unfinished">Il valore più grande, con i voxel in fondo scuriti: ciò che è vicino non è nascosto da elementi più luminosi dietro.</translation>
+        <translation>Il valore più grande, con i voxel in fondo scuriti: ciò che è vicino non è nascosto da elementi più luminosi dietro.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
-        <translation type="unfinished">La sommità della prima struttura sopra una soglia: una struttura luminosa dietro non la nasconde.</translation>
+        <translation>La sommità della prima struttura sopra una soglia: una struttura luminosa dietro non la nasconde.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
-        <translation type="unfinished">La prima superficie sopra una soglia, illuminata come un solido: pelle o osso di una scansione.</translation>
+        <translation>La prima superficie sopra una soglia, illuminata come un solido: pelle o osso di una scansione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
         <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti i voxel, più o meno trasparenti: i valori della finestra di contrasto vanno dal trasparente all’opaco, così gli strati si vedono l’uno attraverso l’altro.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentazione</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
         <source>Opacity of the surface of the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opacità della superficie della segmentazione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Gray</source>
-        <translation type="unfinished">Grigio</translation>
+        <translation>Grigio</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
         <source>Anatomy</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomia</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
         <source>Anatomy CT</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomia TC</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
         <source>Anatomy MRI</source>
-        <translation type="unfinished"></translation>
+        <translation>Anatomia RM</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
         <source>Fire</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
         <source>Ice</source>
-        <translation type="unfinished"></translation>
+        <translation>Ghiaccio</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Spettro</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
         <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori dell’immagine. Anatomia esamina i valori per scegliere tra TC (i colori seguono i tessuti) e RM (i colori seguono la finestra di contrasto).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
         <source>Planes</source>
-        <translation type="unfinished">Piani</translation>
+        <translation>Piani</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
         <source>Show the planes of the three slice views.</source>
-        <translation type="unfinished">Mostra i piani delle tre viste a sezioni.</translation>
+        <translation>Mostra i piani delle tre viste a sezioni.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
         <source>Image</source>
-        <translation type="unfinished">Immagine</translation>
+        <translation>Immagine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la proiezione del volume. Nascondila per vedere solo la superficie della segmentazione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Contorno</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la superficie della segmentazione, anche all’interno del volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Obliqua</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista a tre quarti, dall’alto.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
         <source>Axial</source>
-        <translation type="unfinished">Assiale</translation>
+        <translation>Assiale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
         <source>Coronal</source>
-        <translation type="unfinished">Coronale</translation>
+        <translation>Coronale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
         <source>Sagittal</source>
-        <translation type="unfinished">Sagittale</translation>
+        <translation>Sagittale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Strato della superficie da mostrare quando una linea di vista ne attraversa diversi (la pelle, il cranio, il cervello...), contato dall’osservatore o dal fondo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Ultimo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Penultimo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>3° dalla fine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>4° dalla fine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
-        <translation type="unfinished">Quanto vengono scuriti i voxel in fondo.</translation>
+        <translation>Quanto vengono scuriti i voxel in fondo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opacità dei voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
-        <translation type="unfinished">Luminosità, come parte della finestra di contrasto, che una struttura deve raggiungere per nascondere ciò che sta dietro.</translation>
+        <translation>Luminosità, come parte della finestra di contrasto, che una struttura deve raggiungere per nascondere ciò che sta dietro.</translation>
     </message>
 </context>
 <context>
@@ -2805,7 +2805,7 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione di intensità massima. Trascina per ruotare, usa la rotellina per ingrandire, doppio clic per massimizzare la vista.</translation>
     </message>
 </context>
 <context>
@@ -2813,93 +2813,93 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
-        <translation type="unfinished"></translation>
+        <translation>6-connesso (facce)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
-        <translation type="unfinished"></translation>
+        <translation>18-connesso (facce e spigoli)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
-        <translation type="unfinished"></translation>
+        <translation>26-connesso (facce, spigoli e vertici)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il vicinato di un voxel usato per la connettività del contorno (6, 18 o 26 vicini).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
-        <translation type="unfinished">Connettività: </translation>
+        <translation>Connettività: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
-        <translation type="unfinished">Ciclo 1 – Evoluzione guidata dai dati</translation>
+        <translation>Ciclo 1 – Evoluzione guidata dai dati</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
-        <translation type="unfinished">Numero di iterazioni dell&apos;evoluzione guidata dai dati (ciclo 1).</translation>
+        <translation>Numero di iterazioni dell&apos;evoluzione guidata dai dati (ciclo 1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
-        <translation type="unfinished"> iterazioni</translation>
+        <translation> iterazioni</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
-        <translation type="unfinished">Peso del criterio di omogeneità esterna.</translation>
+        <translation>Peso del criterio di omogeneità esterna.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
-        <translation type="unfinished">Peso del criterio di omogeneità interna.</translation>
+        <translation>Peso del criterio di omogeneità interna.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
-        <translation type="unfinished">Na: </translation>
+        <translation>Na: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
-        <translation type="unfinished">λout: </translation>
+        <translation>λout: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
-        <translation type="unfinished">λin: </translation>
+        <translation>λin: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
-        <translation type="unfinished">Ciclo 2 - Lisciatura interna</translation>
+        <translation>Ciclo 2 - Lisciatura interna</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
-        <translation type="unfinished">Numero di iterazioni di lisciatura interna (ciclo 2).</translation>
+        <translation>Numero di iterazioni di lisciatura interna (ciclo 2).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio del vicinato usato per il voto di maggioranza durante il livellamento interno.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
-        <translation type="unfinished">Ns: </translation>
+        <translation>Ns: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
-        <translation type="unfinished">Raggio: </translation>
+        <translation>Raggio: </translation>
     </message>
 </context>
 <context>
@@ -2907,47 +2907,47 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer Contour</source>
-        <translation type="unfinished">Contorno esterno</translation>
+        <translation>Contorno esterno</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
         <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Confine appena fuori dalla regione segmentata. È anche il colore della superficie nella proiezione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner Contour</source>
-        <translation type="unfinished">Contorno interno</translation>
+        <translation>Contorno interno</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Boundary just inside the segmented region.</source>
-        <translation type="unfinished"></translation>
+        <translation>Confine appena dentro la regione segmentata.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Source</source>
-        <translation type="unfinished">Originale</translation>
+        <translation>Originale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Pre-elaborata</translation>
+        <translation>Pre-elaborata</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
         <source>Show the volume as it was loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il volume così come è stato caricato.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il volume su cui lavora l’algoritmo (il volume ridotto).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Image:</source>
-        <translation type="unfinished">Immagine:</translation>
+        <translation>Immagine:</translation>
     </message>
 </context>
 <context>
@@ -2955,141 +2955,141 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="21"/>
         <source>Downscale</source>
-        <translation type="unfinished">Riduzione delle dimensioni</translation>
+        <translation>Riduzione delle dimensioni</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="23"/>
         <source>Segment a smaller volume (each voxel is the mean of a block of voxels) to reduce the computation time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmenta un volume più piccolo (ogni voxel è la media di un blocco di voxel) per ridurre il tempo di calcolo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="34"/>
         <source>Factor: </source>
-        <translation type="unfinished">Fattore: </translation>
+        <translation>Fattore: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Gaussian noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Rumore gaussiano</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
         <source>Adds a Gaussian noise to each voxel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunge un rumore gaussiano a ogni voxel.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="98"/>
         <source>Sigma: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sigma: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="85"/>
         <source> % of range</source>
-        <translation type="unfinished"></translation>
+        <translation> % dell’intervallo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="42"/>
         <source>Salt-and-pepper noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Rumore sale e pepe</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="43"/>
         <source>Replaces some voxels by the lowest or the highest intensity of the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisce alcuni voxel con l’intensità più bassa o più alta del volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="44"/>
         <source>Probability: </source>
-        <translation type="unfinished"></translation>
+        <translation>Probabilità: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Speckle noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Rumore speckle</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
         <source>Multiplies each voxel by a random factor around 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Moltiplica ogni voxel per un fattore casuale vicino a 1.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="48"/>
         <source>Std. deviation: </source>
-        <translation type="unfinished"></translation>
+        <translation>Deviazione standard: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="51"/>
         <source>Rician noise</source>
-        <translation type="unfinished"></translation>
+        <translation>Rumore di Rice</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="52"/>
         <source>Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its real and imaginary parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rumore di una RM in modulo: modulo del segnale con un rumore gaussiano sulle parti reale e immaginaria.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="56"/>
         <source>Median filter</source>
-        <translation type="unfinished">Filtro mediano</translation>
+        <translation>Filtro mediano</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="58"/>
         <source>Replaces each voxel by the median of the cube around it: removes the impulsive noise and keeps the edges. Applied first of the filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisce ogni voxel con la mediana del cubo che lo circonda: elimina il rumore impulsivo e conserva i bordi. Applicato per primo tra i filtri.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="65"/>
         <source>Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, the longer the computation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Semilarghezza del cubo, in voxel: 1 è 3x3x3 voxel, 2 è 5x5x5... Più è grande, più il calcolo è lungo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="69"/>
         <source>Radius: </source>
-        <translation type="unfinished">Raggio: </translation>
+        <translation>Raggio: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="72"/>
         <source>Anisotropic diffusion</source>
-        <translation type="unfinished"></translation>
+        <translation>Diffusione anisotropa</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="74"/>
         <source>Perona-Malik diffusion: smooths the homogeneous regions and keeps the edges. Applied before the Gaussian filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diffusione di Perona-Malik: leviga le regioni omogenee e conserva i bordi. Applicata prima del filtro gaussiano.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="79"/>
         <source>Number of iterations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di iterazioni.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="86"/>
         <source>Conduction coefficient: the differences between neighbors much larger than it are kept as edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Coefficiente di conduzione: le differenze tra vicini molto maggiori di esso vengono conservate come bordi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="90"/>
         <source>Iterations: </source>
-        <translation type="unfinished">Iterazioni: </translation>
+        <translation>Iterazioni: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="91"/>
         <source>Kappa: </source>
-        <translation type="unfinished"></translation>
+        <translation>Kappa: </translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="95"/>
         <source>Gaussian filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtro gaussiano</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="96"/>
         <source>Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a medical image): the smoothing is the same in millimeters along each axis.</source>
-        <translation type="unfinished"></translation>
+        <translation>Leviga il volume. La dimensione è nell’unità della spaziatura dei voxel (millimetri per un’immagine medica): il livellamento è lo stesso in millimetri lungo ogni asse.</translation>
     </message>
 </context>
 <context>
@@ -3097,22 +3097,22 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
         <source>The volume is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il volume è vuoto.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
         <source>The connectivity is not valid for a volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>La connettività non è valida per un volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
         <source>This voxel type is not supported by the segmentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questo tipo di voxel non è supportato dalla segmentazione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
         <source>The volume is too small to be segmented.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il volume è troppo piccolo per essere segmentato.</translation>
     </message>
 </context>
 <context>
@@ -3125,17 +3125,17 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per massimizzare la vista.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
         <source>Oblique</source>
-        <translation type="unfinished"></translation>
+        <translation>Obliqua</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
         <source>Three-quarter view from above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista a tre quarti, dall’alto.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
@@ -3155,12 +3155,12 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Image</source>
-        <translation type="unfinished">Immagine</translation>
+        <translation>Immagine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la proiezione del volume. Nascondila per vedere solo la superficie della segmentazione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
@@ -3175,67 +3175,67 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
         <source>Contour</source>
-        <translation type="unfinished"></translation>
+        <translation>Contorno</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la superficie della segmentazione, anche all’interno del volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Strato della superficie da mostrare quando una linea di vista ne attraversa diversi (la pelle, il cranio, il cervello...), contato dall’osservatore o dal fondo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
         <source>1st</source>
-        <translation type="unfinished"></translation>
+        <translation>1°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
         <source>2nd</source>
-        <translation type="unfinished"></translation>
+        <translation>2°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>3rd</source>
-        <translation type="unfinished"></translation>
+        <translation>3°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>4th</source>
-        <translation type="unfinished"></translation>
+        <translation>4°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
         <source>5th</source>
-        <translation type="unfinished"></translation>
+        <translation>5°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
         <source>6th</source>
-        <translation type="unfinished"></translation>
+        <translation>6°</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Last</source>
-        <translation type="unfinished"></translation>
+        <translation>Ultimo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>2nd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>Penultimo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>3rd from last</source>
-        <translation type="unfinished"></translation>
+        <translation>3° dalla fine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
         <source>4th from last</source>
-        <translation type="unfinished"></translation>
+        <translation>4° dalla fine</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
@@ -3293,47 +3293,47 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
         <source>Volume session settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni della sessione volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
         <source>Preprocess</source>
-        <translation type="unfinished">Pre-elaborazione</translation>
+        <translation>Pre-elaborazione</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
         <source>Algorithm</source>
-        <translation type="unfinished">Algoritmo</translation>
+        <translation>Algoritmo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
         <source>Source</source>
-        <translation type="unfinished">Originale</translation>
+        <translation>Originale</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
         <source>Preprocessed</source>
-        <translation type="unfinished">Pre-elaborata</translation>
+        <translation>Pre-elaborata</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Anteprima</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Una sezione assiale del volume, prima e dopo il pre-processing. I rumori vengono generati di nuovo a ogni modifica.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
         <source>Computing...</source>
-        <translation type="unfinished">Calcolo in corso...</translation>
+        <translation>Calcolo in corso...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
         <source>Slice %1 – %2 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>Sezione %1 – %2 ms</translation>
     </message>
 </context>
 <context>
@@ -3348,7 +3348,7 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_slice_view.cpp" line="85"/>
         <source>Double-click to maximize the view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per massimizzare la vista.</translation>
     </message>
 </context>
 <context>
@@ -3386,7 +3386,7 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="356"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
@@ -3396,7 +3396,7 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
-        <translation type="unfinished"></translation>
+        <translation>La vista 3D non può mostrare questo volume: viene mostrata invece la MIP.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="509"/>
@@ -3446,7 +3446,7 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="567"/>
         <source>Clear recent files</source>
-        <translation type="unfinished">Cancella i file recenti</translation>
+        <translation>Cancella i file recenti</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
@@ -3461,92 +3461,92 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume caricato: %1 x %2 x %3, %4</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
         <source>MRHead (demo)</source>
-        <translation type="unfinished"></translation>
+        <translation>MRHead (demo)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="847"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="992"/>
         <source>Start</source>
-        <translation type="unfinished">Avvia</translation>
+        <translation>Avvia</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="848"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="993"/>
         <source>Run the active contour.</source>
-        <translation type="unfinished">Esegui il contorno attivo.</translation>
+        <translation>Esegui il contorno attivo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="851"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1008"/>
         <source>Resume</source>
-        <translation type="unfinished">Riprendi</translation>
+        <translation>Riprendi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
         <source>Resume the active contour execution.</source>
-        <translation type="unfinished">Riprendi l&apos;esecuzione del contorno attivo.</translation>
+        <translation>Riprendi l&apos;esecuzione del contorno attivo.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="857"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Step</source>
-        <translation type="unfinished">Passo</translation>
+        <translation>Passo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Advance the active contour by one iteration.</source>
-        <translation type="unfinished">Fai avanzare il contorno attivo di un&apos;iterazione.</translation>
+        <translation>Fai avanzare il contorno attivo di un&apos;iterazione.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="865"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <source>Converge</source>
-        <translation type="unfinished">Converge</translation>
+        <translation>Converge</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="866"/>
         <source>Run until completion without displaying intermediate steps.</source>
-        <translation type="unfinished">Esegui fino alla fine senza mostrare i passi intermedi.</translation>
+        <translation>Esegui fino alla fine senza mostrare i passi intermedi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
         <source>Restart</source>
-        <translation type="unfinished">Reimposta</translation>
+        <translation>Reimposta</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Pause</source>
-        <translation type="unfinished">Pausa</translation>
+        <translation>Pausa</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="897"/>
         <source>Segmentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentazione</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
         <source>Preparing the segmentation...</source>
-        <translation type="unfinished"></translation>
+        <translation>Preparazione della segmentazione...</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
         <source>Restart the active contour from its initial state.</source>
-        <translation type="unfinished">Reimposta il contorno attivo al suo stato iniziale.</translation>
+        <translation>Reimposta il contorno attivo al suo stato iniziale.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1004"/>
         <source>Suspend execution and display the current state.</source>
-        <translation type="unfinished">Sospendi l&apos;esecuzione e mostra lo stato corrente.</translation>
+        <translation>Sospendi l&apos;esecuzione e mostra lo stato corrente.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="545"/>
@@ -3556,22 +3556,22 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
         <source>Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="261"/>
         <source>Iteration %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Iterazione %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="266"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Iterazione %1 (%2), %3 s, media interna %4, media esterna %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="287"/>
         <source>Segmentation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentazione non riuscita: %1</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="547"/>
