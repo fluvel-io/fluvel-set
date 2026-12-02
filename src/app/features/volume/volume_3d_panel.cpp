@@ -35,6 +35,11 @@ constexpr auto kLayerKey = "volume/3d_contour_layer";
 
 constexpr int kDefaultShellPercent = 60;
 
+/// What the view shows the first time: the Surface mode (its threshold is 50 % by default) and the
+/// third layer of the segmentation (the brain under the skin and the skull).
+constexpr auto kDefaultMode = static_cast<int>(Render3DMode::Surface);
+constexpr int kDefaultLayer = 2;
+
 } // namespace
 
 Volume3DPanel::Volume3DPanel(QWidget* parent)
@@ -210,7 +215,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     view_->setShellOpacity(shellPercent);
 
     layerCombo_->setCurrentIndex(
-        std::max(0, layerCombo_->findData(settings.value(kLayerKey, 0).toInt())));
+        std::max(0, layerCombo_->findData(settings.value(kLayerKey, kDefaultLayer).toInt())));
     view_->setContourLayer(layerCombo_->currentData().toInt());
 
     planesCheck_->setChecked(settings.value(kPlanesKey, true).toBool());
@@ -222,7 +227,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     contourCheck_->setChecked(settings.value(kContourKey, true).toBool());
     view_->setContourVisible(contourCheck_->isChecked());
 
-    const int savedIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
+    const int savedIndex = modeCombo_->findData(settings.value(kModeKey, kDefaultMode).toInt());
 
     if (savedIndex >= 0)
         modeCombo_->setCurrentIndex(savedIndex);
