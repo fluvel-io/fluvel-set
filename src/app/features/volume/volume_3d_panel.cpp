@@ -33,7 +33,7 @@ constexpr auto kImageKey = "volume/3d_image";
 constexpr auto kContourKey = "volume/3d_contour";
 constexpr auto kLayerKey = "volume/3d_contour_layer";
 
-constexpr int kDefaultShellPercent = 60;
+constexpr int kDefaultShellPercent = 50;
 
 /// What the view shows the first time: the Surface mode (its threshold is 50 % by default) and the
 /// third layer of the segmentation (the brain under the skin and the skull).
