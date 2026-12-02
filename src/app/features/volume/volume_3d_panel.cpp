@@ -197,7 +197,6 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
     contourCheck_->setChecked(settings.value(kContourKey, true).toBool());
     view_->setContourVisible(contourCheck_->isChecked());
-    shellSlider_->setEnabled(contourCheck_->isChecked());
 
     const int savedIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
 
@@ -247,14 +246,15 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
             {
                 QSettings().setValue(kImageKey, checked);
                 view_->setImageVisible(checked);
+                applyMode();
             });
 
     connect(contourCheck_, &QCheckBox::toggled, this,
             [this](bool checked)
             {
                 QSettings().setValue(kContourKey, checked);
-                shellSlider_->setEnabled(checked);
                 view_->setContourVisible(checked);
+                applyMode();
             });
 
     applyMode();
@@ -310,7 +310,16 @@ void Volume3DPanel::applyMode()
         strengthSlider_->setValue(percent);
     }
 
-    strengthSlider_->setEnabled(!maximum);
+    // The mode only changes the image: the surface of the segmentation and the planes do not
+    // depend on it when the image is hidden.
+    const bool imageShown = imageCheck_->isChecked();
+
+    modeCombo_->setEnabled(imageShown);
+
+    // Without the image the surface is opaque, and without the contour there is none: the
+    // opacity of the segmentation only matters when both are shown.
+    shellSlider_->setEnabled(imageShown && contourCheck_->isChecked());
+    strengthSlider_->setEnabled(imageShown && !maximum);
     strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(percent));
 
     switch (mode())

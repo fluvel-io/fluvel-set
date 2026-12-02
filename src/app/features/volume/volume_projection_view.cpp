@@ -275,6 +275,8 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
             [this](bool shown)
             {
                 QSettings().setValue(kImageKey, shown);
+                updateModeControls();
+                updatePlanes();
                 updateCanvas();
             });
 
@@ -533,7 +535,12 @@ void VolumeProjectionView::updateModeControls()
         strengthSlider_->setValue(strength());
     }
 
-    strengthSlider_->setEnabled(!maximum);
+    // The mode only changes the image: the surface of the segmentation and the planes do not
+    // depend on it when the image is hidden.
+    const bool imageShown = imageCheck_->isChecked();
+
+    modeCombo_->setEnabled(imageShown);
+    strengthSlider_->setEnabled(imageShown && !maximum);
     strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(strength()));
 
     strengthSlider_->setToolTip(
@@ -801,7 +808,8 @@ void VolumeProjectionView::updatePlanes()
                          !projection_.isEmpty();
 
     // A surface (modes Surface and Local) hides the part of the planes that lies behind it.
-    const bool hasSurface = (projectionMode_ == fluvel_ip::RenderMode::Surface ||
+    const bool hasSurface = imageCheck_->isChecked() &&
+                            (projectionMode_ == fluvel_ip::RenderMode::Surface ||
                              projectionMode_ == fluvel_ip::RenderMode::Local) &&
                             !projection_.depths.empty();
 
