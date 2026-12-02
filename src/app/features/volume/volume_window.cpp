@@ -329,6 +329,14 @@ void VolumeWindow::setupMenus()
         tr("Load a raw file of voxels. Its sizes and voxel type are asked, since the "
            "file does not contain them."));
 
+    const QIcon openIcon =
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");
+
+    openSeriesAct_->setIcon(openIcon);
+    openVolumeFileAct_->setIcon(openIcon);
+    openRawAct_->setIcon(openIcon);
+    openFolderAct_->setIcon(il::loadIcon(":/icons/file/folder-symbolic.svg"));
+
     auto* fileMenu = menuBar()->addMenu(tr("&File"));
     fileMenu->addAction(openSeriesAct_);
     fileMenu->addAction(openFolderAct_);

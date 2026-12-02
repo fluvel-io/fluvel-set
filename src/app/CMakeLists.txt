@@ -473,6 +473,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-open-recent-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-open-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-save-as-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/file/folder-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/image-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/video-symbolic.svg
 
