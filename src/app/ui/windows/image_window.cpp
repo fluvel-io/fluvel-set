@@ -401,16 +401,37 @@ void ImageWindow::setupChildWindows()
 {
     const auto& config = ApplicationSettings::instance().imageSettings();
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
-    videoWindow_ = std::make_unique<VideoWindow>();
-#endif
-    volumeWindow_ = std::make_unique<VolumeWindow>();
+    // The video and volume windows are optional: they are created when first opened.
     hausdorffWindow_ = std::make_unique<HausdorffWindow>();
     histogramWindow_ = std::make_unique<HistogramWindow>();
 
     settingsDialog_ = new SettingsDialog(config.compute, this);
     aboutDialog_ = new AboutDialog(this);
 }
+
+void ImageWindow::createVolumeWindow()
+{
+    volumeWindow_ = std::make_unique<VolumeWindow>();
+
+    // Keep the volume session action synchronized with the window state.
+    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowShown, this,
+            &ImageWindow::onVolumeWindowShown);
+    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowClosed, this,
+            &ImageWindow::onVolumeWindowClosed);
+}
+
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+void ImageWindow::createVideoWindow()
+{
+    videoWindow_ = std::make_unique<VideoWindow>();
+
+    // Keep the video session action synchronized with the window state.
+    connect(videoWindow_.get(), &VideoWindow::videoWindowShown, this,
+            &ImageWindow::onVideoWindowShown);
+    connect(videoWindow_.get(), &VideoWindow::videoWindowClosed, this,
+            &ImageWindow::onVideoWindowClosed);
+}
+#endif
 
 void ImageWindow::applyInitialSettings()
 {
@@ -432,20 +453,6 @@ void ImageWindow::applyInitialSettings()
 void ImageWindow::setupConnections()
 {
     setupUserActionsConnections();
-
-    // Keep the video session action synchronized with the window state.
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
-    connect(videoWindow_.get(), &VideoWindow::videoWindowShown, this,
-            &ImageWindow::onVideoWindowShown);
-    connect(videoWindow_.get(), &VideoWindow::videoWindowClosed, this,
-            &ImageWindow::onVideoWindowClosed);
-#endif
-
-    // Same for the volume session action.
-    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowShown, this,
-            &ImageWindow::onVolumeWindowShown);
-    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowClosed, this,
-            &ImageWindow::onVolumeWindowClosed);
 
     setupFileEventConnections();
 
@@ -766,7 +773,8 @@ void ImageWindow::onImageSessionActionTriggered()
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::onStartVideoActionTriggered()
 {
-    assert(videoWindow_);
+    if (!videoWindow_)
+        createVideoWindow();
 
     if (!videoWindow_->isVisible())
         videoWindow_->show();
@@ -779,7 +787,8 @@ void ImageWindow::onStartVideoActionTriggered()
 
 void ImageWindow::onStartVolumeActionTriggered()
 {
-    assert(volumeWindow_);
+    if (!volumeWindow_)
+        createVolumeWindow();
 
     if (!volumeWindow_->isVisible())
         volumeWindow_->show();

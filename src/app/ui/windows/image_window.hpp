@@ -151,6 +151,12 @@ private:
     void setupControllers();
     void setupChildWindows();
 
+    /// Creates the optional session windows, the first time they are opened.
+    void createVolumeWindow();
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+    void createVideoWindow();
+#endif
+
     void applyInitialSettings();
 
     void setupConnections();
