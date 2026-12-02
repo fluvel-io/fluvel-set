@@ -53,6 +53,22 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
            "real and imaginary parts."),
         tr("Sigma: "), ricianSigmaSpin_, 0.1, 50.0, 0.5, 1, tr(" % of range"));
 
+    medianGb_ = new QGroupBox(tr("Median filter"));
+    medianGb_->setCheckable(true);
+    medianGb_->setToolTip(tr("Replaces each voxel by the median of the cube around it: removes "
+                             "the impulsive noise and keeps the edges. Applied first of the "
+                             "filters."));
+
+    medianRadiusSpin_ = new QSpinBox;
+    medianRadiusSpin_->setRange(1, fluvel_ip::filter::kMaxMedianRadius);
+    medianRadiusSpin_->setToolTip(
+        tr("Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, "
+           "the longer the computation."));
+
+    auto* medianLayout = new QFormLayout;
+    medianLayout->addRow(tr("Radius: "), medianRadiusSpin_);
+    medianGb_->setLayout(medianLayout);
+
     anisoGb_ = new QGroupBox(tr("Anisotropic diffusion"));
     anisoGb_->setCheckable(true);
     anisoGb_->setToolTip(tr("Perona-Malik diffusion: smooths the homogeneous regions and keeps "
@@ -88,6 +104,7 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     layout->addWidget(saltGb_);
     layout->addWidget(speckleGb_);
     layout->addWidget(ricianGb_);
+    layout->addWidget(medianGb_);
     layout->addWidget(anisoGb_);
     layout->addWidget(gaussianFilterGb_);
     layout->addStretch(1);
@@ -96,16 +113,16 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     reject();
 
     // Any change made by the user (the changes made by reject() do not signal).
-    for (QGroupBox* group :
-         {downscaleGb_, gaussianGb_, saltGb_, speckleGb_, ricianGb_, anisoGb_, gaussianFilterGb_})
+    for (QGroupBox* group : {downscaleGb_, gaussianGb_, saltGb_, speckleGb_, ricianGb_, medianGb_,
+                             anisoGb_, gaussianFilterGb_})
         connect(group, &QGroupBox::toggled, this, &VolumePreprocessWidget::configChanged);
 
     for (QDoubleSpinBox* spin : {gaussianSigmaSpin_, saltProbabilitySpin_, speckleStdSpin_,
                                  ricianSigmaSpin_, anisoKappaSpin_, gaussianFilterSigmaSpin_})
         connect(spin, &QDoubleSpinBox::valueChanged, this, &VolumePreprocessWidget::configChanged);
 
-    connect(anisoIterationsSpin_, &QSpinBox::valueChanged, this,
-            &VolumePreprocessWidget::configChanged);
+    for (QSpinBox* spin : {medianRadiusSpin_, anisoIterationsSpin_})
+        connect(spin, &QSpinBox::valueChanged, this, &VolumePreprocessWidget::configChanged);
 
     connect(downscaleFactorCb_, &QComboBox::currentIndexChanged, this,
             &VolumePreprocessWidget::configChanged);
@@ -152,6 +169,9 @@ void VolumePreprocessWidget::accept()
     noise.ricianEnabled = ricianGb_->isChecked();
     noise.ricianSigma = static_cast<float>(ricianSigmaSpin_->value());
 
+    config_.filter.medianEnabled = medianGb_->isChecked();
+    config_.filter.medianRadius = medianRadiusSpin_->value();
+
     config_.filter.anisoEnabled = anisoGb_->isChecked();
     config_.filter.anisoIterations = anisoIterationsSpin_->value();
     config_.filter.anisoKappaPercent = static_cast<float>(anisoKappaSpin_->value());
@@ -177,6 +197,8 @@ void VolumePreprocessWidget::reject()
     const QSignalBlocker b13(anisoGb_);
     const QSignalBlocker b14(anisoIterationsSpin_);
     const QSignalBlocker b15(anisoKappaSpin_);
+    const QSignalBlocker b16(medianGb_);
+    const QSignalBlocker b17(medianRadiusSpin_);
 
     downscaleGb_->setChecked(config_.downscale.downscaleEnabled);
 
@@ -198,6 +220,9 @@ void VolumePreprocessWidget::reject()
 
     ricianGb_->setChecked(noise.ricianEnabled);
     ricianSigmaSpin_->setValue(noise.ricianSigma);
+
+    medianGb_->setChecked(config_.filter.medianEnabled);
+    medianRadiusSpin_->setValue(config_.filter.medianRadius);
 
     anisoGb_->setChecked(config_.filter.anisoEnabled);
     anisoIterationsSpin_->setValue(config_.filter.anisoIterations);

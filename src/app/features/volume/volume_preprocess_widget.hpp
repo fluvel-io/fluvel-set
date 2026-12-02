@@ -74,6 +74,9 @@ private:
     QGroupBox* ricianGb_{nullptr};
     QDoubleSpinBox* ricianSigmaSpin_{nullptr};
 
+    QGroupBox* medianGb_{nullptr};
+    QSpinBox* medianRadiusSpin_{nullptr};
+
     QGroupBox* anisoGb_{nullptr};
     QSpinBox* anisoIterationsSpin_{nullptr};
     QDoubleSpinBox* anisoKappaSpin_{nullptr};

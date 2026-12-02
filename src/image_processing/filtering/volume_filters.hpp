@@ -23,6 +23,7 @@ struct VolumeFilterParams
 {
     static constexpr bool kDefaultDisabled{false};
     static constexpr float kDefaultGaussianSigma{1.f};
+    static constexpr int kDefaultMedianRadius{1};
     static constexpr int kDefaultAnisoIterations{5};
     static constexpr float kDefaultAnisoKappaPercent{5.f};
 
@@ -34,8 +35,15 @@ struct VolumeFilterParams
     /// smoothed more along z than along x and y.
     float gaussianSigma{kDefaultGaussianSigma};
 
+    /// Median of the cube of voxels around each voxel: removes the impulsive noise (salt and
+    /// pepper) and keeps the edges. It runs first of the filters.
+    bool medianEnabled{kDefaultDisabled};
+
+    /// Half-width of the cube, in voxels: 1 is a 3x3x3 cube, 2 a 5x5x5 cube...
+    int medianRadius{kDefaultMedianRadius};
+
     /// Perona-Malik anisotropic diffusion: smooths the homogeneous regions and keeps the edges.
-    /// It runs before the Gaussian smoothing.
+    /// It runs after the median and before the Gaussian smoothing.
     bool anisoEnabled{kDefaultDisabled};
 
     /// Number of iterations. Each one spreads the filter by one voxel on each side.
@@ -49,7 +57,7 @@ struct VolumeFilterParams
     [[nodiscard]]
     bool isActive() const noexcept
     {
-        return gaussianEnabled || anisoEnabled;
+        return medianEnabled || gaussianEnabled || anisoEnabled;
     }
 };
 
@@ -222,6 +230,84 @@ inline float anisoConduction(const std::vector<float>& table, float v) noexcept
 }
 
 } // namespace detail
+
+/// Largest half-width of the median cube, in voxels (the cost grows with its volume).
+constexpr int kMaxMedianRadius{3};
+
+/**
+ * @brief Median filter of a volume: each voxel becomes the median of the cube around it.
+ *
+ * The cube is the same in voxels along each axis, whatever the spacing. Near the border it is
+ * cut by the volume. The result is a voxel value of the input, so there is no rounding.
+ *
+ * @param volume Volume to filter, in place.
+ * @param radius Half-width of the cube, in voxels (limited to kMaxMedianRadius).
+ */
+template <typename T>
+void median(VolumeOwner<T>& volume, int radius)
+{
+    if (volume.isEmpty() || radius < 1)
+        return;
+
+    radius = std::min(radius, kMaxMedianRadius);
+
+    const int w = volume.width();
+    const int h = volume.height();
+    const int d = volume.depth();
+
+    const std::size_t planeSize = static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
+    const std::size_t count = planeSize * static_cast<std::size_t>(d);
+
+    T* voxels = volume.sliceData(0);
+
+    const std::vector<T> source(voxels, voxels + count);
+
+    const int side = 2 * radius + 1;
+
+    std::vector<T> window(static_cast<std::size_t>(side) * static_cast<std::size_t>(side) *
+                          static_cast<std::size_t>(side));
+
+    for (int z = 0; z < d; ++z)
+    {
+        const int z0 = std::max(z - radius, 0);
+        const int z1 = std::min(z + radius, d - 1);
+
+        for (int y = 0; y < h; ++y)
+        {
+            const int y0 = std::max(y - radius, 0);
+            const int y1 = std::min(y + radius, h - 1);
+
+            for (int x = 0; x < w; ++x)
+            {
+                const int x0 = std::max(x - radius, 0);
+                const int x1 = std::min(x + radius, w - 1);
+
+                std::size_t n = 0;
+
+                for (int k = z0; k <= z1; ++k)
+                {
+                    for (int j = y0; j <= y1; ++j)
+                    {
+                        const T* row = source.data() + static_cast<std::size_t>(k) * planeSize +
+                                       static_cast<std::size_t>(j) * static_cast<std::size_t>(w);
+
+                        for (int i = x0; i <= x1; ++i)
+                            window[n++] = row[i];
+                    }
+                }
+
+                auto middle = window.begin() + static_cast<std::ptrdiff_t>(n / 2);
+
+                std::nth_element(window.begin(), middle,
+                                 window.begin() + static_cast<std::ptrdiff_t>(n));
+
+                voxels[static_cast<std::size_t>(z) * planeSize +
+                       static_cast<std::size_t>(y) * static_cast<std::size_t>(w) +
+                       static_cast<std::size_t>(x)] = *middle;
+            }
+        }
+    }
+}
 
 /**
  * @brief Perona-Malik anisotropic diffusion of a volume (conduction exp(-(difference/kappa)^2)).

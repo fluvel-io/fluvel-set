@@ -550,6 +550,9 @@ std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilt
         {
             auto copy = owner;
 
+            if (params.medianEnabled)
+                fluvel_ip::filter::median(copy, params.medianRadius);
+
             if (params.anisoEnabled)
             {
                 const double kappa =

@@ -323,6 +323,10 @@ void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
         settings.value("preprocess/gaussian_filter_enabled", Filter::kDefaultDisabled).toBool();
     algoConfig.filter.gaussianSigma =
         settings.value("preprocess/gaussian_filter_sigma", Filter::kDefaultGaussianSigma).toFloat();
+    algoConfig.filter.medianEnabled =
+        settings.value("preprocess/median_filter_enabled", Filter::kDefaultDisabled).toBool();
+    algoConfig.filter.medianRadius =
+        settings.value("preprocess/median_filter_radius", Filter::kDefaultMedianRadius).toInt();
     algoConfig.filter.anisoEnabled =
         settings.value("preprocess/aniso_filter_enabled", Filter::kDefaultDisabled).toBool();
     algoConfig.filter.anisoIterations =
@@ -358,6 +362,8 @@ void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
 
     settings.setValue("preprocess/gaussian_filter_enabled", algoConfig.filter.gaussianEnabled);
     settings.setValue("preprocess/gaussian_filter_sigma", algoConfig.filter.gaussianSigma);
+    settings.setValue("preprocess/median_filter_enabled", algoConfig.filter.medianEnabled);
+    settings.setValue("preprocess/median_filter_radius", algoConfig.filter.medianRadius);
     settings.setValue("preprocess/aniso_filter_enabled", algoConfig.filter.anisoEnabled);
     settings.setValue("preprocess/aniso_filter_iterations", algoConfig.filter.anisoIterations);
     settings.setValue("preprocess/aniso_filter_kappa", algoConfig.filter.anisoKappaPercent);

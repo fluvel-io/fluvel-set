@@ -350,7 +350,7 @@ public:
      *
      * The sizes are in the unit of the spacing of the volume, so the smoothing is the same in
      * millimeters along each axis whatever the spacing. The filters run in this order:
-     * anisotropic diffusion, then Gaussian smoothing.
+     * median, anisotropic diffusion, then Gaussian smoothing.
      *
      * @param params Filters to apply.
      * @param contentRange Range of the intensities that gives the conduction coefficient of the

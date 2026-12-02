@@ -19,11 +19,15 @@ namespace fluvel
 namespace
 {
 
-/// Number of slices of the downscaled volume that the filters reach around a slice: one per
-/// iteration of the diffusion, then the half-width of the Gaussian kernel (see VolumeFilterParams).
+/// Number of slices of the downscaled volume that the filters reach around a slice: the radius of
+/// the median, one per iteration of the diffusion, then the half-width of the Gaussian kernel (see
+/// VolumeFilterParams).
 int filterReach(const VolumeComputeConfig& config, double sliceSpacing)
 {
     int reach = 0;
+
+    if (config.filter.medianEnabled)
+        reach += std::clamp(config.filter.medianRadius, 0, fluvel_ip::filter::kMaxMedianRadius);
 
     if (config.filter.anisoEnabled)
         reach += std::max(config.filter.anisoIterations, 0);
