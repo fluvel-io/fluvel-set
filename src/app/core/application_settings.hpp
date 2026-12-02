@@ -112,6 +112,11 @@ public:
     void setVideoDisplayConfig(const DisplayConfig& displayConfig);
 
     /**
+     * @brief Update volume display configuration only.
+     */
+    void setVolumeDisplayConfig(const DisplayConfig& displayConfig);
+
+    /**
      * @brief Factory snapshot preferences.
      *
      * The directory is the platform's standard pictures location, resolved
@@ -216,6 +221,11 @@ signals:
      * @brief Emitted when video display settings change.
      */
     void videoDisplaySettingsChanged(const fluvel::DisplayConfig& conf);
+
+    /**
+     * @brief Emitted when volume display settings change.
+     */
+    void volumeDisplaySettingsChanged(const fluvel::DisplayConfig& conf);
 
     /**
      * @brief Emitted when the snapshot preferences change.

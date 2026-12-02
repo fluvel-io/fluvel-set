@@ -26,6 +26,8 @@ class QShowEvent;
 namespace fluvel
 {
 
+struct ContourStyleConfig;
+
 class AnimatedPushButton;
 class ContrastControl;
 class RecentFilesMenu;
@@ -127,6 +129,9 @@ private:
     QDockWidget* addSliceDock(const QString& title, const QString& objectName,
                               fluvel_ip::VolumeAxis axis, VolumeSliceView*& view);
     void setupDocks();
+
+    /// Gives the colors of the contour (and which boundaries are shown) to the views.
+    void applyContourStyle(const ContourStyleConfig& style);
 
     std::shared_ptr<const AnyVolume> volume_;
 

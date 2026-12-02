@@ -355,6 +355,12 @@ void ApplicationSettings::setVideoDisplayConfig(const DisplayConfig& displayConf
     emit videoDisplaySettingsChanged(videoSettings_.display);
 }
 
+void ApplicationSettings::setVolumeDisplayConfig(const DisplayConfig& displayConfig)
+{
+    volumeSettings_.display = displayConfig;
+    emit volumeDisplaySettingsChanged(volumeSettings_.display);
+}
+
 void ApplicationSettings::saveDisplay(Session session, const DisplayConfig& displayConfig)
 {
     QSettings settings = sessionSettings(session);

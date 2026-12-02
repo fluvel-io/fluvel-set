@@ -9,6 +9,7 @@
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
 #include "volume_cursor.hpp"
+#include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
 #include "volume_processing_worker.hpp"
 #include "volume_projection_view.hpp"
@@ -288,6 +289,14 @@ QDockWidget* VolumeWindow::addSliceDock(const QString& title, const QString& obj
     return dock;
 }
 
+void VolumeWindow::applyContourStyle(const ContourStyleConfig& style)
+{
+    for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+        view->setContourStyle(style);
+
+    projectionView_->setContourStyle(style);
+}
+
 void VolumeWindow::setupDocks()
 {
     auto* axialDock =
@@ -313,6 +322,13 @@ void VolumeWindow::setupDocks()
     viewer3dDock->setWidget(placeholder);
 
     contrastControl_ = new ContrastControl(this);
+
+    auto* displayWidget =
+        new VolumeDisplayWidget(ApplicationSettings::instance().volumeSettings().display, this);
+
+    auto* displayDock = new QDockWidget(tr("Display"), this);
+    displayDock->setObjectName("volume_dock_display");
+    displayDock->setWidget(displayWidget);
 
     auto* contrastDock = new QDockWidget(tr("Contrast"), this);
     contrastDock->setObjectName("volume_dock_contrast");
@@ -351,14 +367,21 @@ void VolumeWindow::setupDocks()
 
     projectionView_->setCursor(cursor_);
 
-    // The display settings of the volume session: the colors of the contour.
+    // The display settings of the volume session: the colors of the contour. A change made in
+    // the display dock is applied at once.
     {
-        const auto& display = ApplicationSettings::instance().volumeSettings().display;
+        auto& settings = ApplicationSettings::instance();
 
-        for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
-            view->setContourStyle(display.contour);
+        applyContourStyle(settings.volumeSettings().display.contour);
 
-        projectionView_->setContourStyle(display.contour);
+        connect(&settings, &ApplicationSettings::volumeDisplaySettingsChanged, this,
+                [this](const DisplayConfig& display)
+                {
+                    applyContourStyle(display.contour);
+                });
+
+        connect(displayWidget, &VolumeDisplayWidget::displayConfigChanged, &settings,
+                &ApplicationSettings::setVolumeDisplayConfig);
     }
 
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
@@ -387,11 +410,15 @@ void VolumeWindow::setupDocks()
     // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
     splitDockWidget(mipDock, contrastDock, Qt::Vertical);
 
+    // The display settings share the tab of the contrast.
+    tabifyDockWidget(contrastDock, displayDock);
+    contrastDock->raise();
+
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
 
     for (QDockWidget* dock :
-         {axialDock, coronalDock, sagittalDock, mipDock, viewer3dDock, contrastDock})
+         {axialDock, coronalDock, sagittalDock, mipDock, viewer3dDock, contrastDock, displayDock})
         viewMenu->addAction(dock->toggleViewAction());
 
     viewMenu->addSeparator();
