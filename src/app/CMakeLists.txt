@@ -509,6 +509,17 @@ qt_add_resources(${APP_TARGET_NAME} app_resources
     FILES ${APP_RESOURCES}
 )
 
+# Demo volume of the volume window. Stored uncompressed (no zlib needed to read it) and
+# compressed by rcc: the default threshold of rcc is too strict for this file.
+set(DEMO_VOLUME ${FLUVEL_RESOURCES_DIR}/data/MRHead.nrrd)
+set_source_files_properties(${DEMO_VOLUME} PROPERTIES QT_RESOURCE_ALIAS data/MRHead.nrrd)
+
+qt_add_resources(${APP_TARGET_NAME} demo_resources
+    PREFIX "/"
+    OPTIONS --threshold 50
+    FILES ${DEMO_VOLUME}
+)
+
 target_include_directories(${APP_TARGET_NAME} PRIVATE
     ${CORE_DIR}
     ${UI_COMP_DIR}

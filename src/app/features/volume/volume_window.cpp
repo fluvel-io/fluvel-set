@@ -52,10 +52,13 @@ namespace fluvel
 namespace
 {
 
+/// Demo volume embedded in the application (see resources/data/MRHead.README.md).
+constexpr auto kDemoVolumePath = ":/data/MRHead.nrrd";
+
 /**
  * @brief Builds a synthetic volume (a sphere with a cavity and a box).
  *
- * Only meant for development, until real volumes can be loaded.
+ * Used when the embedded demo volume cannot be read.
  */
 fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
 {
@@ -172,7 +175,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     setupControlBar();
     setupDocks();
 
-    setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)));
+    loadDemoVolume();
 
     QSettings settings;
 
@@ -576,15 +579,10 @@ bool VolumeWindow::runLoad(
 
     setVolume(result.volume);
 
+    setTitleFor(sourceName);
+
     const QString typeName = QString::fromLatin1(voxelTypeName(result.volume->type()));
 
-    // The name of the application is added by Qt, as for the other sessions.
-    setWindowTitle(QString("%1 - %2 x %3 x %4, %5")
-                       .arg(sourceName)
-                       .arg(result.volume->width())
-                       .arg(result.volume->height())
-                       .arg(result.volume->depth())
-                       .arg(typeName));
     statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3, %4")
                                  .arg(result.volume->width())
                                  .arg(result.volume->height())
@@ -593,6 +591,32 @@ bool VolumeWindow::runLoad(
                              8000);
 
     return true;
+}
+
+void VolumeWindow::setTitleFor(const QString& sourceName)
+{
+    // The name of the application is added by Qt, as for the other sessions.
+    setWindowTitle(QString("%1 - %2 x %3 x %4, %5")
+                       .arg(sourceName)
+                       .arg(volume_->width())
+                       .arg(volume_->height())
+                       .arg(volume_->depth())
+                       .arg(QString::fromLatin1(voxelTypeName(volume_->type()))));
+}
+
+void VolumeWindow::loadDemoVolume()
+{
+    const auto result = volume_loader::loadVolumeFile(kDemoVolumePath);
+
+    if (result.ok())
+    {
+        setVolume(result.volume);
+        setTitleFor(tr("MRHead (demo)"));
+        return;
+    }
+
+    // The embedded volume cannot be read: start on a synthetic one instead.
+    setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)));
 }
 
 void VolumeWindow::setupControlBar()

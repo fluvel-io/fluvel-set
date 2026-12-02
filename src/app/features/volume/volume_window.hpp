@@ -105,6 +105,12 @@ private:
     runLoad(const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
             const QString& sourceName);
 
+    /// Loads the embedded demo volume (a synthetic one if it cannot be read).
+    void loadDemoVolume();
+
+    /// Sets the window title from the name of the source and the current volume.
+    void setTitleFor(const QString& sourceName);
+
     QDockWidget* addSliceDock(const QString& title, const QString& objectName,
                               fluvel_ip::VolumeAxis axis, VolumeSliceView*& view);
     void setupDocks();
