@@ -10,6 +10,7 @@
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
+#include "volume_3d_view.hpp"
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
@@ -341,9 +342,8 @@ void VolumeWindow::setupDocks()
     auto* viewer3dDock = new QDockWidget(tr("3D"), this);
     viewer3dDock->setObjectName("volume_dock_3d");
 
-    auto* placeholder = new QLabel(tr("3D view (work in progress)"), viewer3dDock);
-    placeholder->setAlignment(Qt::AlignCenter);
-    viewer3dDock->setWidget(placeholder);
+    view3d_ = new Volume3DView(viewer3dDock);
+    viewer3dDock->setWidget(view3d_);
 
     contrastControl_ = new ContrastControl(this);
 
@@ -421,6 +421,7 @@ void VolumeWindow::setupDocks()
                 coronalView_->setWindow(window);
                 sagittalView_->setWindow(window);
                 projectionView_->setWindow(window);
+                view3d_->setWindow(window);
             });
 
     // Default layout: 2 x 2.
@@ -430,7 +431,7 @@ void VolumeWindow::setupDocks()
     addDockWidget(Qt::BottomDockWidgetArea, sagittalDock);
     splitDockWidget(sagittalDock, mipDock, Qt::Horizontal);
 
-    // The 3D view shares the tab of the MIP, until it is written.
+    // The 3D view shares the tab of the MIP.
     tabifyDockWidget(mipDock, viewer3dDock);
     mipDock->raise();
 
@@ -1012,6 +1013,7 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
     coronalView_->setVolume(shown_);
     sagittalView_->setVolume(shown_);
     projectionView_->setVolume(shown_);
+    view3d_->setVolume(shown_);
 
     if (shown_ && !shown_->isEmpty())
     {
@@ -1031,6 +1033,8 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
         const auto [lowest, highest] = shown_->displayRange();
         contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
                                     shown_->type() != VoxelType::Float32, shown_->histogram());
+
+        view3d_->setWindow(shown_->defaultWindow());
     }
 
     // The views forget the segmentation of the previous volume: they get the last one again.

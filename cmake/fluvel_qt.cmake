@@ -12,10 +12,12 @@ endif()
 set(QT_COMPONENTS
     Core
     Gui
+    GuiPrivate
     Multimedia
     MultimediaWidgets
     Widgets
     Svg
+    ShaderTools
     LinguistTools
 )
 

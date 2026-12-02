@@ -539,6 +539,36 @@ std::shared_ptr<const AnyVolume> AnyVolume::axialSlab(int first, int last) const
     return std::make_shared<const AnyVolume>(std::move(slab));
 }
 
+std::vector<std::uint16_t> AnyVolume::toNormalizedU16(double low, double high) const
+{
+    if (isEmpty() || !(high > low))
+        return {};
+
+    return visit(
+        [&](const auto& owner)
+        {
+            const std::size_t count = static_cast<std::size_t>(owner.width()) *
+                                      static_cast<std::size_t>(owner.height()) *
+                                      static_cast<std::size_t>(owner.depth());
+
+            const auto* voxels = owner.view().data();
+
+            const double scale = 65535.0 / (high - low);
+
+            std::vector<std::uint16_t> result(count);
+
+            for (std::size_t i = 0; i < count; ++i)
+            {
+                const double normalized = (static_cast<double>(voxels[i]) - low) * scale;
+
+                result[i] =
+                    static_cast<std::uint16_t>(std::lround(std::clamp(normalized, 0.0, 65535.0)));
+            }
+
+            return result;
+        });
+}
+
 std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params,
                                                      std::pair<double, double> contentRange) const
 {

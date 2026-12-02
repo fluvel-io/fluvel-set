@@ -45,6 +45,8 @@ set(app_src
     ${VOLUME_DIR}/volume_display_widget.cpp
     ${VOLUME_DIR}/volume_display_widget.hpp
     ${UI_COMP_DIR}/volume_plane_style.hpp
+    ${VOLUME_DIR}/volume_3d_view.cpp
+    ${VOLUME_DIR}/volume_3d_view.hpp
     ${VOLUME_DIR}/volume_projection_view.cpp
     ${VOLUME_DIR}/volume_projection_view.hpp
     ${VOLUME_DIR}/volume_slice_view.cpp
@@ -579,6 +581,7 @@ set(APP_QT_LIBS
     Qt6::MultimediaWidgets
     Qt6::Widgets
     Qt6::Svg
+    Qt6::GuiPrivate # QRhi, for the 3D view of a volume
 )
 
 if(FLUVEL_USE_QML)
@@ -591,6 +594,18 @@ endif()
 target_link_libraries(${APP_TARGET_NAME} PRIVATE
     ${APP_QT_LIBS}
     fluvel::image_processing
+)
+
+# Shaders of the 3D view of a volume, compiled to the format of each graphics API of Qt (QRhi).
+qt_add_shaders(${APP_TARGET_NAME} "volume_shaders"
+    PREFIX "/shaders"
+    BASE ${VOLUME_DIR}/shaders
+    GLSL "300 es,330"
+    HLSL 50
+    MSL 12
+    FILES
+        ${VOLUME_DIR}/shaders/mip.vert
+        ${VOLUME_DIR}/shaders/mip.frag
 )
 
 include(${FLUVEL_ROOT_DIR}/cmake/fluvel_compile_definitions.cmake)

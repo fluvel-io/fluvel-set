@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "any_volume.hpp"
+
+#include <QQuaternion>
+#include <QRhiWidget>
+
+#include <cstdint>
+#include <memory>
+#include <vector>
+
+class QRhi;
+class QRhiBuffer;
+class QRhiGraphicsPipeline;
+class QRhiResourceUpdateBatch;
+class QRhiSampler;
+class QRhiShaderResourceBindings;
+class QRhiTexture;
+
+namespace fluvel
+{
+
+/**
+ * @brief 3D view of a volume: maximum intensity projection (MIP) that can be turned around.
+ *
+ * The volume is a 3D texture on the graphics card. For each pixel, a fragment shader follows the
+ * ray of the (orthographic) camera through the volume and keeps the largest value. The view is
+ * turned by dragging with the left button, zoomed with the wheel, and reset by a double click.
+ * The displayed range is the one of the contrast control (setWindow()).
+ *
+ * The volume is sent to the graphics card the first time the view is drawn, so a view that is not
+ * visible (a hidden tab) costs nothing.
+ */
+class Volume3DView final : public QRhiWidget
+{
+    Q_OBJECT
+
+public:
+    explicit Volume3DView(QWidget* parent = nullptr);
+    ~Volume3DView() override;
+
+    /// Sets the volume to show (null to show nothing).
+    void setVolume(std::shared_ptr<const AnyVolume> volume);
+
+    /// Sets the range of values shown from black to white.
+    void setWindow(const fluvel_ip::VoxelWindow& window);
+
+    /// Puts the camera back in front of the volume.
+    void resetCamera();
+
+protected:
+    void initialize(QRhiCommandBuffer* cb) override;
+    void render(QRhiCommandBuffer* cb) override;
+    void releaseResources() override;
+
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
+
+private:
+    /// Creates the 3D texture from volume_ and sends the voxels. Returns false if it is not
+    /// possible (no volume, 3D textures not supported).
+    bool uploadVolume(QRhiResourceUpdateBatch* updates);
+
+    /// Creates the pipeline, once the texture exists.
+    void createPipeline();
+
+    std::shared_ptr<const AnyVolume> volume_;
+    fluvel_ip::VoxelWindow window_{0.0, 255.0};
+    bool volumeDirty_{false};
+
+    // Values that the texture maps to 0 and 1.
+    double lowest_{0.0};
+    double highest_{1.0};
+
+    // The camera axes in the space of the volume are those of the front view, turned by this.
+    QQuaternion rotation_;
+    float zoom_{1.f};
+    QPoint lastMouse_;
+
+    // Box centered on the origin, half sizes (the longest side is 1).
+    float halfExtent_[3]{0.5f, 0.5f, 0.5f};
+    int samples_{256};
+
+    QRhi* rhi_{nullptr};
+    std::unique_ptr<QRhiBuffer> vertexBuffer_;
+    std::unique_ptr<QRhiBuffer> uniformBuffer_;
+    std::unique_ptr<QRhiTexture> texture_;
+    std::unique_ptr<QRhiSampler> sampler_;
+    std::unique_ptr<QRhiShaderResourceBindings> bindings_;
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline_;
+    bool vertexUploaded_{false};
+};
+
+} // namespace fluvel

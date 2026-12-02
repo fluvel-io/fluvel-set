@@ -346,6 +346,17 @@ public:
     std::shared_ptr<const AnyVolume> axialSlab(int first, int last) const;
 
     /**
+     * @brief Voxels as 16-bit numbers, for a 3D texture: @p low becomes 0 and @p high 65535.
+     *
+     * The voxels outside the range are clamped. The order is the one of the storage (x, then y,
+     * then z).
+     *
+     * @return One number per voxel; empty when the volume is empty or the range is empty.
+     */
+    [[nodiscard]]
+    std::vector<std::uint16_t> toNormalizedU16(double low, double high) const;
+
+    /**
      * @brief Copy with the filters of @p params applied (see fluvel_ip::VolumeFilterParams).
      *
      * The sizes are in the unit of the spacing of the volume, so the smoothing is the same in

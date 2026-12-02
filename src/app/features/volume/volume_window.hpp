@@ -37,6 +37,7 @@ class VolumeDisplayWidget;
 class VolumeCursor;
 class VolumeProcessingWorker;
 class VolumeProjectionView;
+class Volume3DView;
 class VolumeSliceView;
 
 /**
@@ -180,6 +181,7 @@ private:
     VolumeSliceView* coronalView_{nullptr};
     VolumeSliceView* sagittalView_{nullptr};
     VolumeProjectionView* projectionView_{nullptr};
+    Volume3DView* view3d_{nullptr};
     ContrastControl* contrastControl_{nullptr};
 
     QAction* openSeriesAct_{nullptr};
