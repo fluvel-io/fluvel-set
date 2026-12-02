@@ -132,6 +132,10 @@ signals:
     /// and coarse image.
     void imageShown(bool preview);
 
+protected:
+    /// Makes the image that was skipped while the view was hidden (see requestImage()).
+    void showEvent(QShowEvent* event) override;
+
 private:
     /// @param finalImage Also computes the full quality image after the fast one.
     void requestImage(bool finalImage);
@@ -209,6 +213,10 @@ private:
     std::shared_ptr<std::atomic<bool>> cancel_;
     quint64 generation_{0};
     bool busy_{false};
+
+    /// An image was asked for while the view was hidden (another tab, a closed dock): it is
+    /// made when the view is shown again.
+    bool imageStale_{false};
 
     /// True while the worker computes only a fast image (it is then left to finish).
     bool previewOnly_{false};

@@ -124,6 +124,8 @@ Volume3DView::Volume3DView(QWidget* parent)
                 update();
             });
 
+    connect(this, &QRhiWidget::renderFailed, this, &Volume3DView::unavailable);
+
     setToolTip(tr("Maximum intensity projection. Drag to turn, wheel to zoom, double click to "
                   "reset."));
 }
@@ -478,8 +480,13 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         updates->uploadStaticBuffer(vertexBuffer_.get(), kTriangle);
     }
 
-    if (volumeDirty_ && uploadVolume(updates))
-        createPipeline();
+    if (volumeDirty_)
+    {
+        if (uploadVolume(updates))
+            createPipeline();
+        else if (volume_ && !volume_->isEmpty())
+            QMetaObject::invokeMethod(this, &Volume3DView::unavailable, Qt::QueuedConnection);
+    }
 
     // The pipeline exists once the volume is on the graphics card: the segmentation follows it.
     if (pipeline_ && levelSetDirty_ && uploadLevelSet(updates))

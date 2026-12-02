@@ -434,9 +434,22 @@ void VolumeWindow::setupDocks()
     addDockWidget(Qt::BottomDockWidgetArea, sagittalDock);
     splitDockWidget(sagittalDock, mipDock, Qt::Horizontal);
 
-    // The 3D view shares the tab of the MIP.
+    // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
+    // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
+    // layout saved by the user is restored afterwards and keeps their choice.
     tabifyDockWidget(mipDock, viewer3dDock);
-    mipDock->raise();
+    viewer3dDock->raise();
+
+    connect(view3d_, &Volume3DPanel::unavailable, this,
+            [this, mipDock, viewer3dDock]
+            {
+                if (!viewer3dDock->isVisible())
+                    return;
+
+                mipDock->raise();
+                statusBar()->showMessage(
+                    tr("The 3D view cannot show this volume: the MIP is shown instead."), 8000);
+            });
 
     // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
     splitDockWidget(mipDock, contrastDock, Qt::Vertical);

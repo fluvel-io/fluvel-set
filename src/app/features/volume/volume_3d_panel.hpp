@@ -51,6 +51,10 @@ public:
     /// Makes the planes follow the cursor of the slice views.
     void setCursor(VolumeCursor* cursor);
 
+signals:
+    /// See Volume3DView::unavailable().
+    void unavailable();
+
 private:
     Render3DMode mode() const;
 

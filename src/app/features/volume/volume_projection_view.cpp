@@ -26,6 +26,7 @@
 #include <QMetaObject>
 #include <QRadioButton>
 #include <QSettings>
+#include <QShowEvent>
 #include <QSignalBlocker>
 #include <QSlider>
 #include <QTimer>
@@ -622,6 +623,14 @@ void VolumeProjectionView::updateButtons(std::optional<fluvel_ip::VolumeAxis> ch
         buttons_[i]->setChecked(checked && indexOf(*checked) == i);
 }
 
+void VolumeProjectionView::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+
+    if (imageStale_)
+        requestImage(true);
+}
+
 void VolumeProjectionView::requestImage(bool finalImage)
 {
     // The planes follow the camera at once, before the image is ready.
@@ -629,6 +638,15 @@ void VolumeProjectionView::requestImage(bool finalImage)
 
     if (!volume_ || volume_->isEmpty())
         return;
+
+    // A hidden view (the 3D view is on top of it, or its dock is closed) computes nothing.
+    if (!isVisible())
+    {
+        imageStale_ = true;
+        return;
+    }
+
+    imageStale_ = false;
 
     // While the volume is turned, a fast image in progress is left to finish, and the next one
     // is made for the latest direction. Waiting for it costs a few tens of milliseconds; a

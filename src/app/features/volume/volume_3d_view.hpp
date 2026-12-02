@@ -121,6 +121,10 @@ signals:
     /// A double click put the camera back in the oblique view.
     void cameraReset();
 
+    /// The volume cannot be shown by this view: the graphics API cannot make it work (no 3D
+    /// textures, rendering failed) or the volume is larger than a texture can be.
+    void unavailable();
+
 protected:
     void initialize(QRhiCommandBuffer* cb) override;
     void render(QRhiCommandBuffer* cb) override;

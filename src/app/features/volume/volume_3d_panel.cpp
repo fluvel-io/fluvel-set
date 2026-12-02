@@ -241,6 +241,8 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
                 view_->setPlanesVisible(checked);
             });
 
+    connect(view_, &Volume3DView::unavailable, this, &Volume3DPanel::unavailable);
+
     connect(imageCheck_, &QCheckBox::toggled, this,
             [this](bool checked)
             {
