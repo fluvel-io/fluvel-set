@@ -112,6 +112,14 @@ public:
     void setVideoDisplayConfig(const DisplayConfig& displayConfig);
 
     /**
+     * @brief Update volume compute settings (3D active contour).
+     *
+     * Persists the settings and emits volumeSettingsChanged(), which makes the volume window
+     * restart its segmentation.
+     */
+    void setVolumeComputeSettings(const VolumeComputeConfig& config);
+
+    /**
      * @brief Update volume display configuration only.
      */
     void setVolumeDisplayConfig(const DisplayConfig& displayConfig);
@@ -221,6 +229,11 @@ signals:
      * @brief Emitted when video display settings change.
      */
     void videoDisplaySettingsChanged(const fluvel::DisplayConfig& conf);
+
+    /**
+     * @brief Emitted when the volume compute settings are changed with setVolumeComputeSettings().
+     */
+    void volumeSettingsChanged(const fluvel::VolumeComputeConfig& conf);
 
     /**
      * @brief Emitted when volume display settings change.

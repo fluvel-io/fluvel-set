@@ -29,6 +29,7 @@ namespace fluvel
 struct ContourStyleConfig;
 
 class AnimatedPushButton;
+class ConfigurationActionsWidget;
 class ContrastControl;
 class RecentFilesMenu;
 class VolumeCursor;
@@ -99,6 +100,9 @@ private:
     /// Creates the toolbar that drives the segmentation (start, pause, step, converge).
     void setupControlBar();
 
+    /// Opens the dialog of the volume session settings.
+    void openSettingsDialog();
+
     /// Prepares the segmentation of the displayed volume (the initial contour is shown).
     void initializeSegmentation();
 
@@ -159,6 +163,7 @@ private:
     static constexpr qsizetype kMaxRecentVolumes{5};
     RecentFilesMenu* recentVolumes_{nullptr};
 
+    ConfigurationActionsWidget* configurationActions_{nullptr};
     AnimatedPushButton* restartButton_{nullptr};
     AnimatedPushButton* togglePauseButton_{nullptr};
     AnimatedPushButton* stepButton_{nullptr};

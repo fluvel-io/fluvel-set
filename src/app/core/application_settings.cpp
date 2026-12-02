@@ -355,6 +355,15 @@ void ApplicationSettings::setVideoDisplayConfig(const DisplayConfig& displayConf
     emit videoDisplaySettingsChanged(videoSettings_.display);
 }
 
+void ApplicationSettings::setVolumeComputeSettings(const VolumeComputeConfig& config)
+{
+    volumeSettings_.compute = config;
+
+    saveVolumeSessionSettings();
+
+    emit volumeSettingsChanged(volumeSettings_.compute);
+}
+
 void ApplicationSettings::setVolumeDisplayConfig(const DisplayConfig& displayConfig)
 {
     volumeSettings_.display = displayConfig;

@@ -5,18 +5,22 @@
 #include "animated_push_button.hpp"
 #include "application_settings.hpp"
 
+#include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
+#include "ui_theme.hpp"
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
 #include "volume_processing_worker.hpp"
 #include "volume_projection_view.hpp"
+#include "volume_settings_dialog.hpp"
 #include "volume_slice_view.hpp"
 
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
+#include "preferences_dialog.hpp"
 
 #include <QAction>
 #include <QCloseEvent>
@@ -28,6 +32,7 @@
 #include <QDropEvent>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QMenuBar>
 #include <QMessageBox>
@@ -39,6 +44,7 @@
 #include <QTimer>
 #include <QToolBar>
 #include <QUrl>
+#include <QWidget>
 
 #include <algorithm>
 #include <utility>
@@ -414,6 +420,21 @@ void VolumeWindow::setupDocks()
     tabifyDockWidget(contrastDock, displayDock);
     contrastDock->raise();
 
+    // The display button of the control bar shows or hides the display dock, and follows it.
+    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, displayDock,
+            [displayDock](bool shown)
+            {
+                displayDock->setVisible(shown);
+
+                if (shown)
+                    displayDock->raise();
+            });
+
+    connect(displayDock, &QDockWidget::visibilityChanged, configurationActions_,
+            &ConfigurationActionsWidget::setDisplayPanelChecked);
+
+    configurationActions_->setDisplayPanelChecked(displayDock->isVisible());
+
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
 
@@ -787,16 +808,50 @@ void VolumeWindow::setupControlBar()
         button->setEnabled(false); // until the worker is ready
     }
 
+    configurationActions_ = new ConfigurationActionsWidget(this);
+
+    // Same layout as the control bar of the image session: margins, spacing and a stretch that
+    // pushes the configuration buttons to the right.
+    auto* controlBar = new QWidget(this);
+    auto* controlLayout = new QHBoxLayout(controlBar);
+    controlLayout->setContentsMargins(8, 4, 8, 4);
+    controlLayout->setSpacing(ui::kControlSpacing);
+
+    controlLayout->addWidget(restartButton_);
+    controlLayout->addWidget(togglePauseButton_);
+    controlLayout->addWidget(stepButton_);
+    controlLayout->addWidget(convergeButton_);
+    controlLayout->addStretch();
+    controlLayout->addWidget(configurationActions_);
+
     auto* bar = new QToolBar(tr("Segmentation"), this);
     bar->setObjectName("volume_toolbar_segmentation"); // required by saveState()/restoreState()
     bar->setMovable(false);
-
-    bar->addWidget(restartButton_);
-    bar->addWidget(togglePauseButton_);
-    bar->addWidget(stepButton_);
-    bar->addWidget(convergeButton_);
+    bar->addWidget(controlBar);
 
     addToolBar(Qt::TopToolBarArea, bar);
+
+    connect(configurationActions_, &ConfigurationActionsWidget::sessionSettingsRequested, this,
+            &VolumeWindow::openSettingsDialog);
+
+    connect(configurationActions_, &ConfigurationActionsWidget::preferencesRequested, this,
+            []()
+            {
+                PreferencesDialog::showDialog();
+            });
+
+    // New algorithm settings are applied right away: the segmentation starts again.
+    connect(&ApplicationSettings::instance(), &ApplicationSettings::volumeSettingsChanged, this,
+            [this]
+            {
+                if (!volume_ || volume_->isEmpty())
+                    return;
+
+                worker_->cancel();
+                requestedGeneration_ = 0;
+                clearSegmentation();
+                initializeSegmentation();
+            });
 
     connect(restartButton_, &QPushButton::clicked, this,
             [this]
@@ -818,6 +873,20 @@ void VolumeWindow::setupControlBar()
             {
                 worker_->converge();
             });
+}
+
+void VolumeWindow::openSettingsDialog()
+{
+    // A fresh dialog each time: it always starts from the settings in force.
+    auto* dialog =
+        new VolumeSettingsDialog(ApplicationSettings::instance().volumeSettings().compute, this);
+
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+
+    connect(dialog, &VolumeSettingsDialog::volumeComputeSettingsAccepted,
+            &ApplicationSettings::instance(), &ApplicationSettings::setVolumeComputeSettings);
+
+    dialog->open();
 }
 
 void VolumeWindow::initializeSegmentation()

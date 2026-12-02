@@ -38,6 +38,8 @@ set(app_src
     ${UI_COMP_DIR}/histogram_strip.cpp
     ${UI_COMP_DIR}/histogram_strip.hpp
 
+    ${VOLUME_DIR}/volume_algo_settings_widget.cpp
+    ${VOLUME_DIR}/volume_algo_settings_widget.hpp
     ${VOLUME_DIR}/volume_cursor.cpp
     ${VOLUME_DIR}/volume_cursor.hpp
     ${VOLUME_DIR}/volume_display_widget.cpp
@@ -46,6 +48,8 @@ set(app_src
     ${VOLUME_DIR}/volume_projection_view.cpp
     ${VOLUME_DIR}/volume_projection_view.hpp
     ${VOLUME_DIR}/volume_slice_view.cpp
+    ${VOLUME_DIR}/volume_settings_dialog.cpp
+    ${VOLUME_DIR}/volume_settings_dialog.hpp
     ${VOLUME_DIR}/volume_slice_view.hpp
 
     ${VOLUME_DIR}/raw_volume_dialog.cpp

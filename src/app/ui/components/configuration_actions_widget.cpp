@@ -58,6 +58,12 @@ ConfigurationActionsWidget::ConfigurationActionsWidget(QWidget* parent)
             });
 }
 
+void ConfigurationActionsWidget::setDisplayPanelChecked(bool checked)
+{
+    if (displayPanelButton_->isChecked() != checked)
+        displayPanelButton_->setChecked(checked);
+}
+
 AnimatedPushButton* ConfigurationActionsWidget::createButton(const QString& iconName,
                                                              const QString& fallbackIcon,
                                                              const QString& toolTip)
