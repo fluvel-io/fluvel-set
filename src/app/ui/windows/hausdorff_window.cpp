@@ -16,7 +16,6 @@
 #include <QSettings>
 #include <QShowEvent>
 #include <QSpinBox>
-#include <QTimer>
 
 #include <utility>
 
@@ -315,13 +314,7 @@ void HausdorffWindow::checkLists()
 
 void HausdorffWindow::showEvent(QShowEvent* event)
 {
-    // Set once the window is shown: setting it earlier leaves a pixelated icon with
-    // Qt/KDE on Wayland (Plasma) until the window decorations are refreshed.
-    QTimer::singleShot(0, this,
-                       [this]()
-                       {
-                           setWindowIcon(il::appIcon());
-                       });
+    il::applyWindowIcon(this);
 
     QMainWindow::showEvent(event);
 }

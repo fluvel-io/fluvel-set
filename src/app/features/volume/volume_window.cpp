@@ -29,7 +29,6 @@
 #include <QSettings>
 #include <QShowEvent>
 #include <QStatusBar>
-#include <QTimer>
 #include <QToolBar>
 
 #include <algorithm>
@@ -783,13 +782,7 @@ void VolumeWindow::updateProbe()
 
 void VolumeWindow::showEvent(QShowEvent* event)
 {
-    // Called here (instead of the constructor) once the window is initialized: this avoids a
-    // pixelated icon with Qt/KDE on Wayland (Plasma) until the window decorations are refreshed.
-    QTimer::singleShot(0, this,
-                       [this]()
-                       {
-                           setWindowIcon(il::appIcon());
-                       });
+    il::applyWindowIcon(this);
 
     emit volumeWindowShown();
     QMainWindow::showEvent(event);

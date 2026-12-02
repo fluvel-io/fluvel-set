@@ -137,13 +137,7 @@ void HistogramWindow::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
 
-    // Set once the window is shown: setting it earlier leaves a pixelated icon with
-    // Qt/KDE on Wayland (Plasma) until the window decorations are refreshed.
-    QTimer::singleShot(0, this,
-                       [this]()
-                       {
-                           setWindowIcon(il::appIcon());
-                       });
+    il::applyWindowIcon(this);
 
     // The image may have changed while the window was hidden.
     if (dirty_)

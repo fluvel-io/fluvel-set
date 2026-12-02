@@ -933,15 +933,7 @@ void ImageWindow::showWarningMessage(const QString& msg)
 
 void ImageWindow::showEvent(QShowEvent* event)
 {
-    // Called here (instead of setupUI) to ensure the window is fully
-    // initialized before setting the icon. This avoids a pixelated icon rendering
-    // issue observed with Qt/KDE on Wayland (Plasma) until the window decorations
-    // are refreshed.
-    QTimer::singleShot(0, this,
-                       [this]()
-                       {
-                           setWindowIcon(il::appIcon());
-                       });
+    il::applyWindowIcon(this);
 
     QMainWindow::showEvent(event);
 }
