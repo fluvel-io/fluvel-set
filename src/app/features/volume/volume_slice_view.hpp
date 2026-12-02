@@ -143,6 +143,10 @@ private:
     /// True while this view moves the cursor itself (it must not scroll under the mouse).
     bool picking_{false};
 
+    /// The point of the cursor before the click in progress, and whether a click is in progress.
+    std::array<int, 3> positionBeforeClick_{0, 0, 0};
+    bool clicking_{false};
+
     /// True while a zoom coming from another view is applied (not to be sent back).
     bool applyingZoom_{false};
 

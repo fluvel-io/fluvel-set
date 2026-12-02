@@ -94,10 +94,21 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
                                                                 emit windowDragged(dx, dy);
                                                             }));
 
-    auto picker = std::make_unique<DragBehavior>(Qt::LeftButton, DragBehavior::DragCallback{});
+    // The point before a click is kept: a double click maximizes the view without moving it.
+    auto picker = std::make_unique<DragBehavior>(Qt::LeftButton, DragBehavior::DragCallback{},
+                                                 [this]
+                                                 {
+                                                     clicking_ = false;
+                                                 });
     picker->onPointer(
         [this](const QPoint& pos)
         {
+            if (!clicking_ && cursor_)
+            {
+                positionBeforeClick_ = cursor_->position();
+                clicking_ = true;
+            }
+
             pick(pos);
         });
     interaction->addBehavior(std::move(picker));
@@ -106,7 +117,17 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     viewer_->setInteraction(interaction);
 
     connect(viewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
-            &VolumeSliceView::toggleFullscreenRequested);
+            [this]
+            {
+                // The first click of the double click moved the point: it goes back.
+                if (cursor_)
+                {
+                    cursor_->setPosition(positionBeforeClick_[0], positionBeforeClick_[1],
+                                         positionBeforeClick_[2]);
+                }
+
+                emit toggleFullscreenRequested();
+            });
 
     connect(viewer_, &ImageViewerWidget::zoomChanged, this,
             [this]
