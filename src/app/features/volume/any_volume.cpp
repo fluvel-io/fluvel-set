@@ -373,11 +373,11 @@ std::vector<std::uint8_t>
 AnyVolume::renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
                               double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
                               const std::array<std::uint8_t, 3>& color, int layer, double alpha,
-                              std::size_t stride) const
+                              std::size_t stride, const fluvel_ip::VoxelProjection* surface) const
 {
     return fluvel_ip::renderVoxelSurface(radiologicalFrame(orientation_), spacing(), this->width(),
                                          this->height(), depth(), camera, width, height, pixelSize,
-                                         voxels, color, layer, alpha, stride);
+                                         voxels, color, layer, alpha, stride, surface);
 }
 
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,

@@ -964,6 +964,13 @@ void VolumeProjectionView::updateContour()
     const ContourStyleConfig style;
     const QColor color = toQColor(style.outerColor);
 
+    // With a surface (modes Surface and Local) the part of the shell that lies behind it is
+    // fainter, so that the viewer can tell what is in front. Not needed on a black display.
+    const bool hasSurface = imageCheck_->isChecked() &&
+                            (projectionMode_ == fluvel_ip::RenderMode::Surface ||
+                             projectionMode_ == fluvel_ip::RenderMode::Local) &&
+                            !projection_.depths.empty();
+
     // Alone on the black display, the shell is opaque: a translucent one would only be darker.
     const double alpha = imageCheck_->isChecked() ? fluvel_ip::kVoxelSurfaceAlpha : 1.0;
 
@@ -975,7 +982,8 @@ void VolumeProjectionView::updateContour()
         projectionCamera_, geometry.side, geometry.side, geometry.pixelSize, contourVoxels_,
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},
-        contourLayerCombo_->currentData().toInt(), alpha, stride);
+        contourLayerCombo_->currentData().toInt(), alpha, stride,
+        hasSurface ? &projection_ : nullptr);
 
     if (pixels.empty())
     {

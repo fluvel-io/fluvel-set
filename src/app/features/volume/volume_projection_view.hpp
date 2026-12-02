@@ -158,6 +158,10 @@ private:
      * skull, the brain...): the list next to the check box chooses the one that is drawn, counted
      * from the viewer (1st, 2nd...) or from the back (last, 2nd from last...).
      *
+     * In the modes with a surface (Surface and Local) the part of the shell that lies behind the
+     * surface of the rendering is fainter: it is seen through a glass, and what is in front stays
+     * clear.
+     *
      * Made in the thread of the widget from the camera of the image (the shell and the image
      * always agree), so it costs a few passes over the boundary voxels and one over the pixels.
      */

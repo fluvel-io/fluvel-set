@@ -801,6 +801,10 @@ renderPlaneOverlay(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
 /// surface drawn by renderVoxelSurface() (a boundary is two voxels thick).
 inline constexpr double kVoxelLayerGap{3.0};
 
+/// Share of its opacity that a shell keeps where it lies behind the surface of the rendering
+/// (see renderVoxelSurface()).
+inline constexpr double kVoxelHiddenShare{0.55};
+
 /// Opacity of the shell drawn by renderVoxelSurface() unless another one is asked.
 inline constexpr double kVoxelSurfaceAlpha{0.65};
 
@@ -841,6 +845,11 @@ struct VoxelIndex
  * @param alpha Opacity of the shell, from 0 to 1.
  * @param stride Only one voxel out of @p stride is drawn (1 = all), to bound the time of a
  *               very large surface.
+ * @param surface Result of the rendering with its depths (see VoxelProjection::depths), or null
+ *                to draw the shell over everything. Where the shell lies behind the surface that
+ *                the rendering met, it keeps only kVoxelHiddenShare of its opacity, as seen
+ *                through a glass: it stays visible but the viewer can tell what is in front. The
+ *                surface may have another size than the overlay.
  *
  * @return width * height pixels of 4 bytes (red, green, blue, alpha), with the colors
  *         multiplied by the alpha, row by row; empty when an argument is not valid.
@@ -849,7 +858,8 @@ inline std::vector<std::uint8_t>
 renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, int w, int h, int d,
                    const ProjectionCamera& camera, int width, int height, double pixelSize,
                    const std::vector<VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
-                   int layer = 0, double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1)
+                   int layer = 0, double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1,
+                   const VoxelProjection* surface = nullptr)
 {
     if (w <= 0 || h <= 0 || d <= 0 || width <= 0 || height <= 0 || !(pixelSize > 0.0) ||
         stride == 0)
@@ -937,6 +947,9 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
 
     std::vector<std::uint8_t> out(count * 4, 0);
 
+    const bool hasSurface = surface != nullptr && surface->width > 0 && surface->height > 0 &&
+                            surface->depths.size() == surface->values.size();
+
     // The depth of the viewer's point of view, whatever the direction of the layers.
     const auto depthAt = [&](int i, int j, double fallback)
     {
@@ -972,7 +985,19 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
                         std::isinf(depthBuffer[static_cast<std::size_t>(j + dj) * width + i + di]);
 
             constexpr double kRimBoost = 0.3;
-            const double a = std::min(1.0, rim ? alpha + kRimBoost : alpha);
+            double a = std::min(1.0, rim ? alpha + kRimBoost : alpha);
+
+            // Behind the surface that the rendering met: seen through a glass.
+            if (hasSurface)
+            {
+                const int si = std::min(i * surface->width / width, surface->width - 1);
+                const int sj = std::min(j * surface->height / height, surface->height - 1);
+                const double surfaceDepth =
+                    surface->depths[static_cast<std::size_t>(sj) * surface->width + si];
+
+                if (!std::isnan(surfaceDepth) && z > surfaceDepth + pixelSize)
+                    a *= kVoxelHiddenShare;
+            }
 
             std::uint8_t* px = out.data() + (static_cast<std::size_t>(j) * width + i) * 4;
 

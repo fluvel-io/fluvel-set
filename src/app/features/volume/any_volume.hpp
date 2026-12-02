@@ -272,6 +272,9 @@ public:
      *              one, and so on; -1 is the farthest one, -2 the one before it...
      * @param alpha Opacity of the shell, from 0 to 1.
      * @param stride Only one voxel out of @p stride is drawn (1 = all).
+     * @param surface The rendering with its depths (RenderOptions::recordDepth): the shell is
+     *                fainter where it lies behind the surface that the rendering met; null to
+     *                draw it over everything.
      * @return RGBA pixels with premultiplied colors, row by row (see renderVoxelSurface()).
      * @see renderProjection() for the other parameters.
      */
@@ -280,7 +283,8 @@ public:
     renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
                        double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
                        const std::array<std::uint8_t, 3>& color, int layer = 0,
-                       double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1) const;
+                       double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1,
+                       const fluvel_ip::VoxelProjection* surface = nullptr) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
