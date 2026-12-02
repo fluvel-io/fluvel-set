@@ -50,6 +50,7 @@ VolumeAlgoSettingsWidget::VolumeAlgoSettingsWidget(VolumeComputeConfig& config, 
                                    "connectivity (6, 18 or 26 neighbors)."));
 
     auto* connectLayout = new QFormLayout;
+    connectLayout->setFieldGrowthPolicy(QFormLayout::FieldsStayAtSizeHint);
     connectLayout->addRow(tr("Connectivity: "), connectivityCb_);
 
     auto* externalSpeedGroupbox = new QGroupBox(tr("Cycle 1 – Data-driven evolution"));
@@ -91,9 +92,7 @@ VolumeAlgoSettingsWidget::VolumeAlgoSettingsWidget(VolumeComputeConfig& config, 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addLayout(connectLayout);
-    layout->addSpacing(8);
     layout->addWidget(externalSpeedGroupbox);
-    layout->addSpacing(8);
     layout->addWidget(internalSpeedGroupbox_);
     layout->addStretch(1);
 

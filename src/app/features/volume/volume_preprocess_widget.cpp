@@ -29,6 +29,7 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     downscaleFactorCb_->addItem("16", 16);
 
     auto* downscaleLayout = new QFormLayout;
+    downscaleLayout->setFieldGrowthPolicy(QFormLayout::FieldsStayAtSizeHint);
     downscaleLayout->addRow(tr("Factor: "), downscaleFactorCb_);
     downscaleGb_->setLayout(downscaleLayout);
 
@@ -60,12 +61,10 @@ VolumePreprocessWidget::VolumePreprocessWidget(VolumeComputeConfig& config, QWid
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(downscaleGb_);
-    layout->addSpacing(8);
     layout->addWidget(gaussianGb_);
     layout->addWidget(saltGb_);
     layout->addWidget(speckleGb_);
     layout->addWidget(ricianGb_);
-    layout->addSpacing(8);
     layout->addWidget(gaussianFilterGb_);
     layout->addStretch(1);
 

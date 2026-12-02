@@ -3,6 +3,7 @@
 
 #include "volume_settings_dialog.hpp"
 
+#include "animated_tab_widget.hpp"
 #include "volume_algo_settings_widget.hpp"
 #include "volume_preprocess_widget.hpp"
 #include "volume_preview_worker.hpp"
@@ -17,7 +18,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
-#include <QTabWidget>
+#include <QTabBar>
 #include <QVBoxLayout>
 
 namespace fluvel
@@ -39,7 +40,7 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
     if (settings.contains("ui_geometry/volume_settings_dialog"))
         restoreGeometry(settings.value("ui_geometry/volume_settings_dialog").toByteArray());
     else
-        resize(420, 720);
+        resize(900, 560);
 
     dialogButtons_ = new QDialogButtonBox(this);
     dialogButtons_->addButton(QDialogButtonBox::Ok);
@@ -70,7 +71,17 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
     preprocessScroll->setFrameShape(QFrame::NoFrame);
     preprocessScroll->setWidget(preprocessWidget_);
 
-    auto* tabs = new QTabWidget;
+    // Same tabs as the image and video session dialogs.
+    auto* tabs = new AnimatedTabWidget(this);
+
+    tabs->setDocumentMode(true);
+    tabs->setUsesScrollButtons(false);
+
+    QTabBar* tabBar = tabs->tabBar();
+    tabBar->setExpanding(false);
+    tabBar->setUsesScrollButtons(false);
+    tabBar->setElideMode(Qt::ElideNone);
+
     tabs->addTab(preprocessScroll, tr("Preprocess"));
     tabs->addTab(algoWidget_, tr("Algorithm"));
 
@@ -107,21 +118,19 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
     previewGroup_->setToolTip(tr("An axial slice of the volume, before and after the "
                                  "preprocessing. The noises are drawn again at each change."));
     previewGroup_->setLayout(previewLayout);
+    previewGroup_->setFlat(true);
     previewGroup_->setVisible(volume_ != nullptr);
 
+    // Screens are wide: the preview is on the right of the tabs, as in the image session.
+    auto* contentLayout = new QHBoxLayout;
+    contentLayout->addWidget(tabs);
+    contentLayout->addWidget(previewGroup_, 1); // the preview takes the remaining space
+
     auto* layout = new QVBoxLayout;
-    layout->addWidget(tabs, 3);
-    layout->addWidget(previewGroup_, 2);
+    layout->addLayout(contentLayout);
     layout->addWidget(dialogButtons_);
 
     setLayout(layout);
-
-    // The preview shows the preprocessing: it has no use for the algorithm.
-    connect(tabs, &QTabWidget::currentChanged, this,
-            [this](int index)
-            {
-                previewGroup_->setVisible(volume_ != nullptr && index == 0);
-            });
 
     if (volume_)
     {
