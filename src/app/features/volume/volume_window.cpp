@@ -6,6 +6,7 @@
 
 #include "contrast_control.hpp"
 #include "raw_volume_dialog.hpp"
+#include "recent_files_menu.hpp"
 #include "volume_cursor.hpp"
 #include "volume_loader.hpp"
 #include "volume_processing_worker.hpp"
@@ -322,6 +323,20 @@ void VolumeWindow::setupMenus()
     fileMenu->addAction(openVolumeFileAct_);
     fileMenu->addAction(openRawAct_);
 
+    // A recent entry is its kind and its path: the kind tells how to open it again.
+    recentVolumes_ = new RecentFilesMenu(fileMenu, "history/recent_volumes", kMaxRecentVolumes,
+                                         tr("Clear recent files"), this);
+
+    recentVolumes_->setDescriber(
+        [](const QString& entry)
+        {
+            const QString path = entry.mid(entry.indexOf(':') + 1);
+
+            return RecentEntryView{QStringLiteral("&%1").arg(file_utils::strippedName(path)), path};
+        });
+
+    connect(recentVolumes_, &RecentFilesMenu::entryChosen, this, &VolumeWindow::openRecentEntry);
+
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
     connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
@@ -347,7 +362,14 @@ void VolumeWindow::openImageSeries()
     // A single file is a multi-page file: its pages are the slices.
     const QStringList ordered = files.size() == 1 ? files : volume_loader::sortedNaturally(files);
 
-    loadFiles(ordered, QFileInfo(ordered.first()).fileName());
+    if (!loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
+        return;
+
+    // A selection of several files cannot be stored as one path: its folder is kept instead.
+    if (ordered.size() == 1)
+        recentVolumes_->add("series:" + ordered.first());
+    else
+        recentVolumes_->add("folder:" + QFileInfo(ordered.first()).absolutePath());
 }
 
 void VolumeWindow::openFolder()
@@ -363,20 +385,26 @@ void VolumeWindow::openFolder()
 
     settings.setValue("history/last_volume_directory", folder);
 
+    if (loadFolderAt(folder))
+        recentVolumes_->add("folder:" + folder);
+}
+
+bool VolumeWindow::loadFolderAt(const QString& folder)
+{
     const QStringList files = volume_loader::imageFilesInFolder(folder);
 
     if (files.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), tr("No supported image found in this folder."));
-        return;
+        return false;
     }
 
-    loadFiles(files, QFileInfo(folder).fileName());
+    return loadFiles(files, QFileInfo(folder).fileName());
 }
 
-void VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
+bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
 {
-    runLoad(
+    return runLoad(
         [&files](const volume_loader::ProgressCallback& progress)
         {
             return volume_loader::loadImageSeries(files, progress);
@@ -400,13 +428,19 @@ void VolumeWindow::openVolumeFile()
 
     settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
 
+    if (loadVolumeFileAt(path))
+        recentVolumes_->add("volume:" + path);
+}
+
+bool VolumeWindow::loadVolumeFileAt(const QString& path)
+{
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), problem);
-        return;
+        return false;
     }
 
-    runLoad(
+    return runLoad(
         [&path](const volume_loader::ProgressCallback& progress)
         {
             return volume_loader::loadVolumeFile(path, progress);
@@ -429,18 +463,26 @@ void VolumeWindow::openRawVolume()
 
     settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
 
+    if (loadRawVolumeAt(path))
+        recentVolumes_->add("raw:" + path);
+}
+
+bool VolumeWindow::loadRawVolumeAt(const QString& path)
+{
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), problem);
-        return;
+        return false;
     }
 
+    // The sizes and the voxel type are always asked: nothing tells that a raw file was read as
+    // its author meant, so a wrong entry is never kept for the next time.
     const auto parameters = RawVolumeDialog::ask(path, this);
 
     if (!parameters.has_value())
-        return;
+        return false;
 
-    runLoad(
+    return runLoad(
         [&path, &parameters](const volume_loader::ProgressCallback& progress)
         {
             return volume_loader::loadRaw(path, *parameters, progress);
@@ -448,7 +490,38 @@ void VolumeWindow::openRawVolume()
         QFileInfo(path).fileName());
 }
 
-void VolumeWindow::runLoad(
+void VolumeWindow::openRecentEntry(const QString& entry)
+{
+    const qsizetype colon = entry.indexOf(':');
+
+    if (colon <= 0)
+        return;
+
+    const QString kind = entry.left(colon);
+    const QString path = entry.mid(colon + 1);
+
+    // The entry goes first in the list again when its loading succeeds.
+    bool loaded = false;
+
+    if (kind == "folder")
+        loaded = loadFolderAt(path);
+    else if (kind == "volume")
+        loaded = loadVolumeFileAt(path);
+    else if (kind == "raw")
+        loaded = loadRawVolumeAt(path);
+    else if (kind == "series")
+    {
+        if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+            QMessageBox::warning(this, tr("Error"), problem);
+        else
+            loaded = loadFiles({path}, QFileInfo(path).fileName());
+    }
+
+    if (loaded)
+        recentVolumes_->add(entry);
+}
+
+bool VolumeWindow::runLoad(
     const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
     const QString& sourceName)
 {
@@ -468,12 +541,12 @@ void VolumeWindow::runLoad(
     progress.close();
 
     if (result.cancelled)
-        return;
+        return false;
 
     if (!result.ok())
     {
         QMessageBox::warning(this, tr("Error"), result.error);
-        return;
+        return false;
     }
 
     setVolume(result.volume);
@@ -484,6 +557,8 @@ void VolumeWindow::runLoad(
                                  .arg(result.volume->height())
                                  .arg(result.volume->depth()),
                              8000);
+
+    return true;
 }
 
 void VolumeWindow::setupControlBar()

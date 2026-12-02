@@ -24,6 +24,7 @@ namespace fluvel
 
 class AnimatedPushButton;
 class ContrastControl;
+class RecentFilesMenu;
 class VolumeCursor;
 class VolumeProcessingWorker;
 class VolumeProjectionView;
@@ -72,6 +73,14 @@ private:
     void openVolumeFile();
     void openRawVolume();
 
+    /// Loads what the user asked in the dialogs, or what a recent entry describes.
+    bool loadFolderAt(const QString& folder);
+    bool loadVolumeFileAt(const QString& path);
+    bool loadRawVolumeAt(const QString& path);
+
+    /// Opens a recent entry: its kind (folder, series, volume, raw) then a colon and its path.
+    void openRecentEntry(const QString& entry);
+
     /// Creates the toolbar that drives the segmentation (start, pause, step, converge).
     void setupControlBar();
 
@@ -88,10 +97,11 @@ private:
     void clearSegmentation();
 
     /// Loads the files (with a progress dialog) and displays the volume.
-    void loadFiles(const QStringList& files, const QString& sourceName);
+    bool loadFiles(const QStringList& files, const QString& sourceName);
 
     /// Runs a loading job with a progress dialog, then displays the volume or the error.
-    void
+    /// @return true when the volume is displayed (not on error or cancel).
+    bool
     runLoad(const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
             const QString& sourceName);
 
@@ -115,6 +125,9 @@ private:
     QAction* openFolderAct_{nullptr};
     QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
+
+    static constexpr qsizetype kMaxRecentVolumes{5};
+    RecentFilesMenu* recentVolumes_{nullptr};
 
     AnimatedPushButton* restartButton_{nullptr};
     AnimatedPushButton* togglePauseButton_{nullptr};
