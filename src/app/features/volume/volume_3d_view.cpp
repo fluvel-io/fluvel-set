@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <numbers>
 
 namespace fluvel
 {
@@ -20,10 +21,30 @@ namespace fluvel
 namespace
 {
 
-/// Degrees of rotation for one pixel of mouse movement, and their direction.
-constexpr float kDegreesPerPixel = 0.4f;
-constexpr float kRotateSignX = 1.f;
-constexpr float kRotateSignY = 1.f;
+/// Angle added for each pixel of a drag, in radians (a drag over 300 pixels is a half turn), as
+/// in the MIP view.
+constexpr double kRadiansPerPixel = std::numbers::pi / 300.0;
+
+/// Camera at start: three quarters (45 degrees to the left), seen from above (30 degrees).
+fluvel_ip::ProjectionCamera obliqueCamera()
+{
+    constexpr double kDegree = std::numbers::pi / 180.0;
+
+    return {-45.0 * kDegree, 30.0 * kDegree};
+}
+
+/// Brings an angle back to [-pi, pi].
+double wrapped(double angle)
+{
+    constexpr double kTwoPi = 2.0 * std::numbers::pi;
+
+    angle = std::fmod(angle + std::numbers::pi, kTwoPi);
+
+    if (angle < 0.0)
+        angle += kTwoPi;
+
+    return angle - std::numbers::pi;
+}
 
 constexpr float kMinZoom = 0.25f;
 constexpr float kMaxZoom = 12.f;
@@ -35,18 +56,19 @@ constexpr float kViewHalfHeight = 0.9f;
 constexpr int kMinSamples = 64;
 constexpr int kMaxSamples = 768;
 
-/// Layout of the uniform block of mip.frag (std140): 6 vec4.
+/// Layout of the uniform block of mip.frag (std140): 7 vec4.
 struct Params
 {
     float right[4];
     float up[4];
     float forward[4];
     float halfExtent[4];
+    float signs[4];
     float window[4];
     float view[4];
 };
 
-static_assert(sizeof(Params) == 96);
+static_assert(sizeof(Params) == 112);
 
 QShader loadShader(const QString& resource)
 {
@@ -62,6 +84,7 @@ QShader loadShader(const QString& resource)
 
 Volume3DView::Volume3DView(QWidget* parent)
     : QRhiWidget(parent)
+    , camera_(obliqueCamera())
 {
     setMinimumSize(120, 120);
     setToolTip(tr("Maximum intensity projection. Drag to turn, wheel to zoom, double click to "
@@ -87,7 +110,7 @@ void Volume3DView::setWindow(const fluvel_ip::VoxelWindow& window)
 
 void Volume3DView::resetCamera()
 {
-    rotation_ = QQuaternion();
+    camera_ = obliqueCamera();
     zoom_ = 1.f;
 
     update();
@@ -190,9 +213,12 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     const double sizeZ = d * (spacing.z > 0.0 ? spacing.z : 1.0);
     const double longest = std::max({sizeX, sizeY, sizeZ});
 
+    // Along the display axes: X = x, V = z and D = y.
     halfExtent_[0] = static_cast<float>(0.5 * sizeX / longest);
-    halfExtent_[1] = static_cast<float>(0.5 * sizeY / longest);
-    halfExtent_[2] = static_cast<float>(0.5 * sizeZ / longest);
+    halfExtent_[1] = static_cast<float>(0.5 * sizeZ / longest);
+    halfExtent_[2] = static_cast<float>(0.5 * sizeY / longest);
+
+    frame_ = volume_->renderFrame();
 
     samples_ = std::clamp(std::max({w, h, d}), kMinSamples, kMaxSamples);
 
@@ -256,25 +282,23 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
 
     if (pipeline_)
     {
-        // The axes of the camera: those of the front view, turned.
-        const QVector3D right = rotation_.rotatedVector({1.f, 0.f, 0.f});
-        const QVector3D up = rotation_.rotatedVector({0.f, -1.f, 0.f});
-        const QVector3D forward = rotation_.rotatedVector({0.f, 0.f, 1.f});
+        // The axes of the screen in the display space of the volume (rows of the matrix).
+        const auto m = fluvel_ip::cameraMatrix(camera_);
 
         const double span = highest_ - lowest_;
 
         Params params{};
 
-        const auto set = [](float* to, const QVector3D& v)
+        for (int k = 0; k < 3; ++k)
         {
-            to[0] = v.x();
-            to[1] = v.y();
-            to[2] = v.z();
-        };
+            params.right[k] = static_cast<float>(m[0][k]);
+            params.up[k] = -static_cast<float>(m[1][k]); // the matrix gives the bottom
+            params.forward[k] = static_cast<float>(m[2][k]);
+        }
 
-        set(params.right, right);
-        set(params.up, up);
-        set(params.forward, forward);
+        params.signs[0] = static_cast<float>(frame_.signX);
+        params.signs[1] = static_cast<float>(frame_.signY);
+        params.signs[2] = static_cast<float>(frame_.signZ);
 
         std::memcpy(params.halfExtent, halfExtent_, sizeof(halfExtent_));
 
@@ -320,15 +344,9 @@ void Volume3DView::mouseMoveEvent(QMouseEvent* event)
     const QPoint delta = position - lastMouse_;
     lastMouse_ = position;
 
-    // The turns are around the axes of the screen, whatever the orientation of the volume.
-    const QVector3D up = rotation_.rotatedVector({0.f, -1.f, 0.f});
-    const QVector3D right = rotation_.rotatedVector({1.f, 0.f, 0.f});
-
-    rotation_ = QQuaternion::fromAxisAndAngle(up, kRotateSignX * kDegreesPerPixel * delta.x()) *
-                QQuaternion::fromAxisAndAngle(right, kRotateSignY * kDegreesPerPixel * delta.y()) *
-                rotation_;
-
-    rotation_.normalize();
+    // The same movement of the camera as in the MIP view.
+    camera_.yaw = wrapped(camera_.yaw + delta.x() * kRadiansPerPixel);
+    camera_.pitch = wrapped(camera_.pitch + delta.y() * kRadiansPerPixel);
 
     update();
 }

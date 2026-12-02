@@ -2,8 +2,10 @@
 
 // Maximum intensity projection of a volume (3D texture), orthographic camera.
 //
-// The volume is a box centered on the origin whose half sizes are in halfExtent (the longest side
-// is 1). The camera is described by its three axes expressed in the space of the volume.
+// The space of the ray is the display space of the volume (the one of the CPU rendering): X goes to
+// the right of the screen, V to the bottom and D away from the viewer when the camera is at 0.
+// The volume is a box centered on the origin whose half sizes along X, V and D are in halfExtent
+// (the longest side is 1). The camera is described by its three axes expressed in that space.
 
 layout(location = 0) in vec2 ndc;
 layout(location = 0) out vec4 fragColor;
@@ -13,7 +15,8 @@ layout(std140, binding = 0) uniform Params
     vec4 right;      // xyz: screen right axis
     vec4 up;         // xyz: screen up axis
     vec4 forward;    // xyz: viewing direction
-    vec4 halfExtent; // xyz: half size of the box
+    vec4 halfExtent; // xyz: half size of the box along X, V and D
+    vec4 signs;      // xyz: sign of the index x, y and z of the voxels along X, D and V
     vec4 window;    // x: minimum shown as black, y: maximum shown as white (0 to 1)
     vec4 view;      // x: half height of the view, y: aspect ratio (w / h),
                     // z: sign of the vertical axis of the normalized device coordinates,
@@ -56,7 +59,11 @@ void main()
     for (int i = 0; i < count; ++i)
     {
         vec3 p = origin + direction * (tNear + (float(i) + 0.5) * step);
-        vec3 coordinates = p / (2.0 * params.halfExtent.xyz) + 0.5;
+
+        // The index x follows X, y follows D and z follows V.
+        vec3 coordinates = vec3(0.5 + params.signs.x * p.x / (2.0 * params.halfExtent.x),
+                                0.5 + params.signs.y * p.z / (2.0 * params.halfExtent.z),
+                                0.5 + params.signs.z * p.y / (2.0 * params.halfExtent.y));
 
         maximum = max(maximum, textureLod(volumeTex, coordinates, 0.0).r);
     }

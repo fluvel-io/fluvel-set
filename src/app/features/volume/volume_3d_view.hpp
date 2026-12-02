@@ -5,7 +5,6 @@
 
 #include "any_volume.hpp"
 
-#include <QQuaternion>
 #include <QRhiWidget>
 
 #include <cstdint>
@@ -28,8 +27,9 @@ namespace fluvel
  *
  * The volume is a 3D texture on the graphics card. For each pixel, a fragment shader follows the
  * ray of the (orthographic) camera through the volume and keeps the largest value. The view is
- * turned by dragging with the left button, zoomed with the wheel, and reset by a double click.
- * The displayed range is the one of the contrast control (setWindow()).
+ * turned by dragging with the left button, zoomed with the wheel, and reset by a double click. The
+ * camera and the orientation of the volume (radiological display) are those of
+ * VolumeProjectionView. The displayed range is the one of the contrast control (setWindow()).
  *
  * The volume is sent to the graphics card the first time the view is drawn, so a view that is not
  * visible (a hidden tab) costs nothing.
@@ -48,7 +48,7 @@ public:
     /// Sets the range of values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
-    /// Puts the camera back in front of the volume.
+    /// Puts the camera back in the oblique view, the one shown at start by the MIP.
     void resetCamera();
 
 protected:
@@ -77,12 +77,13 @@ private:
     double lowest_{0.0};
     double highest_{1.0};
 
-    // The camera axes in the space of the volume are those of the front view, turned by this.
-    QQuaternion rotation_;
+    // Direction of the view, the same as the one of the MIP (see VolumeProjectionView).
+    fluvel_ip::ProjectionCamera camera_;
+    fluvel_ip::VolumeRenderFrame frame_;
     float zoom_{1.f};
     QPoint lastMouse_;
 
-    // Box centered on the origin, half sizes (the longest side is 1).
+    // Box centered on the origin, half sizes along X, V and D (the longest side is 1).
     float halfExtent_[3]{0.5f, 0.5f, 0.5f};
     int samples_{256};
 

@@ -345,6 +345,11 @@ public:
     [[nodiscard]]
     std::shared_ptr<const AnyVolume> axialSlab(int first, int last) const;
 
+    /// How the axes of the volume lie on the screen in the radiological display (the one of
+    /// renderProjection()).
+    [[nodiscard]]
+    fluvel_ip::VolumeRenderFrame renderFrame() const;
+
     /**
      * @brief Voxels as 16-bit numbers, for a 3D texture: @p low becomes 0 and @p high 65535.
      *

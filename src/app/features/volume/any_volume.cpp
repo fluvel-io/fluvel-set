@@ -335,6 +335,11 @@ fluvel_ip::VolumeRenderFrame radiologicalFrame(const fluvel::VolumeOrientation& 
 }
 } // namespace
 
+fluvel_ip::VolumeRenderFrame AnyVolume::renderFrame() const
+{
+    return radiologicalFrame(orientation_);
+}
+
 fluvel_ip::VoxelProjection
 AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width, int height,
                             double pixelSize, const fluvel_ip::RenderOptions& options) const
