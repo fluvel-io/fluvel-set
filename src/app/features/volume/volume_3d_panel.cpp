@@ -3,6 +3,7 @@
 
 #include "volume_3d_panel.hpp"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -10,6 +11,8 @@
 #include <QSignalBlocker>
 #include <QSlider>
 #include <QVBoxLayout>
+
+#include "volume_cursor.hpp"
 
 #include <algorithm>
 
@@ -24,6 +27,7 @@ constexpr auto kDepthKey = "volume/3d_depth";
 constexpr auto kThresholdKey = "volume/3d_threshold";
 constexpr auto kOpacityKey = "volume/3d_opacity";
 constexpr auto kShellKey = "volume/3d_shell";
+constexpr auto kPlanesKey = "volume/3d_planes";
 
 constexpr int kDefaultShellPercent = 60;
 
@@ -82,10 +86,14 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     modeRow->addWidget(strengthSlider_, 1);
     modeRow->addWidget(strengthLabel_);
 
+    planesCheck_ = new QCheckBox(tr("Planes"), this);
+    planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
+
     auto* shellRow = new QHBoxLayout;
     shellRow->addWidget(shellCaption);
     shellRow->addWidget(shellSlider_, 1);
     shellRow->addWidget(shellLabel_);
+    shellRow->addWidget(planesCheck_);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
@@ -110,6 +118,9 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
     shellLabel_->setText(QStringLiteral("%1 %").arg(shellPercent));
     view_->setShellOpacity(shellPercent);
+
+    planesCheck_->setChecked(settings.value(kPlanesKey, true).toBool());
+    view_->setPlanesVisible(planesCheck_->isChecked());
 
     const int savedIndex = modeCombo_->findData(settings.value(kModeKey, 0).toInt());
 
@@ -147,7 +158,28 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
                 view_->setShellOpacity(percent);
             });
 
+    connect(planesCheck_, &QCheckBox::toggled, this,
+            [this](bool checked)
+            {
+                QSettings().setValue(kPlanesKey, checked);
+                view_->setPlanesVisible(checked);
+            });
+
     applyMode();
+}
+
+void Volume3DPanel::setCursor(VolumeCursor* cursor)
+{
+    if (!cursor)
+        return;
+
+    const auto follow = [this, cursor]
+    {
+        view_->setPlanePosition(cursor->position());
+    };
+
+    connect(cursor, &VolumeCursor::positionChanged, this, follow);
+    follow();
 }
 
 Render3DMode Volume3DPanel::mode() const

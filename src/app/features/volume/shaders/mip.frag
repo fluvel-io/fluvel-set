@@ -24,6 +24,9 @@ layout(std140, binding = 0) uniform Params
     vec4 render;     // x: mode (0 maximum, 1 depth, 2 local, 3 surface, 4 transparent),
                      // y: threshold (local, surface; 0 to 1 like the values of the volume),
                      // z: fade (depth) or opacity (transparent), from 0 to 1
+    vec4 planeAt;    // xyz: position of the three planes of the slice views, in texture
+                     // coordinates (0 to 1) along x, y and z, w: 1 if they are drawn
+    vec4 planeColors[3]; // color of the plane perpendicular to x, y and z
     vec4 view;      // x: half height of the view, y: aspect ratio (w / h),
                     // z: sign of the vertical axis of the normalized device coordinates,
                     // w: number of samples along a ray
@@ -89,6 +92,9 @@ vec3 shellNormal(vec3 p)
 
 void main()
 {
+    // Size of a pixel in the units of the box, to draw lines of a given width.
+    float pixel = fwidth(ndc.y) * params.view.x;
+
     vec2 screen = vec2(ndc.x * params.view.y, ndc.y * params.view.z) * params.view.x;
 
     vec3 origin = params.right.xyz * screen.x + params.up.xyz * screen.y - params.forward.xyz * 2.0;
@@ -143,6 +149,16 @@ void main()
     vec3 gathered = vec3(0.0);
     float opacity = 0.0;
 
+    // The planes of the slice views, composed from the front like the voxels (the other modes
+    // draw them over the image).
+    vec3 planeGathered = vec3(0.0);
+    float planeOpacity = 0.0;
+    vec3 previousCoordinates = vec3(0.0);
+
+    // Width of the border of the planes (1.5 pixel) in the texture coordinates.
+    vec3 borderWidth = 1.5 * pixel /
+                       (2.0 * vec3(params.halfExtent.x, params.halfExtent.z, params.halfExtent.y));
+
     // First point of the segmentation met by the ray (the surface), if any.
     bool shellHit = false;
     float shellT = 0.0;
@@ -157,6 +173,46 @@ void main()
         vec3 coordinates = textureCoordinates(p);
 
         float value = textureLod(volumeTex, coordinates, 0.0).r;
+
+        // A plane is crossed between the previous sample and this one. The ones behind the
+        // surface (mode Surface) or the structure (mode Local) that stops the ray are hidden.
+        bool rayOpen = !((mode == 3 && surfaceHit) || (mode == 2 && structureEnded));
+
+        if (params.planeAt.w > 0.5 && i > 0 && rayOpen)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                float before = previousCoordinates[k] - params.planeAt[k];
+                float after = coordinates[k] - params.planeAt[k];
+
+                if (before * after <= 0.0 && before != after)
+                {
+                    vec3 crossing = mix(previousCoordinates, coordinates, before / (before - after));
+
+                    int a = (k + 1) % 3;
+                    int b = (k + 2) % 3;
+
+                    bool border = min(crossing[a], 1.0 - crossing[a]) < borderWidth[a] ||
+                                  min(crossing[b], 1.0 - crossing[b]) < borderWidth[b];
+
+                    float alpha = border ? 0.9 : 0.11;
+                    vec3 planeColor = params.planeColors[k].rgb;
+
+                    if (mode == 4)
+                    {
+                        gathered += (1.0 - opacity) * alpha * planeColor;
+                        opacity += (1.0 - opacity) * alpha;
+                    }
+                    else
+                    {
+                        planeGathered += (1.0 - planeOpacity) * alpha * planeColor;
+                        planeOpacity += (1.0 - planeOpacity) * alpha;
+                    }
+                }
+            }
+        }
+
+        previousCoordinates = coordinates;
 
         maximum = max(maximum, value);
 
@@ -231,7 +287,8 @@ void main()
         // Nothing more to find on the ray.
         bool shellDone = !wantsShell || shellHit;
 
-        if (shellDone && ((mode == 3 && surfaceHit) || (mode == 4 && opacity >= 0.98)))
+        if (shellDone && ((mode == 3 && surfaceHit) || (mode == 2 && structureEnded) ||
+                          (mode == 4 && opacity >= 0.98)))
             break;
     }
 
@@ -273,6 +330,9 @@ void main()
 
         color = mix(color, params.shell.rgb * lit, params.shell.a);
     }
+
+    // The planes are over the image.
+    color = planeGathered + (1.0 - planeOpacity) * color;
 
     fragColor = vec4(color, 1.0);
 }

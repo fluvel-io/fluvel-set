@@ -7,6 +7,7 @@
 #include <rhi/qshader.h>
 
 #include "color_adapters.hpp"
+#include "volume_plane_style.hpp"
 #include <QFile>
 
 #include <QMouseEvent>
@@ -58,7 +59,7 @@ constexpr float kViewHalfHeight = 0.9f;
 constexpr int kMinSamples = 64;
 constexpr int kMaxSamples = 768;
 
-/// Layout of the uniform block of mip.frag (std140): 9 vec4.
+/// Layout of the uniform block of mip.frag (std140): 13 vec4.
 struct Params
 {
     float right[4];
@@ -69,10 +70,12 @@ struct Params
     float window[4];
     float shell[4];
     float render[4];
+    float planeAt[4];
+    float planeColors[3][4];
     float view[4];
 };
 
-static_assert(sizeof(Params) == 144);
+static_assert(sizeof(Params) == 208);
 
 QShader loadShader(const QString& resource)
 {
@@ -112,6 +115,20 @@ void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume)
 {
     volume_ = std::move(volume);
     volumeDirty_ = true;
+
+    update();
+}
+
+void Volume3DView::setPlanePosition(const std::array<int, 3>& position)
+{
+    planePosition_ = position;
+
+    update();
+}
+
+void Volume3DView::setPlanesVisible(bool visible)
+{
+    planesVisible_ = visible;
 
     update();
 }
@@ -466,6 +483,34 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.render[0] = static_cast<float>(mode_);
         params.render[1] = static_cast<float>((threshold - lowest_) / span);
         params.render[2] = static_cast<float>(strengthPercent_) / 100.f;
+
+        // The planes of the slice views pass through the center of the voxel of the cursor. The
+        // texture coordinates go along x, y and z: the plane k is perpendicular to the axis k.
+        if (volume_ && planesVisible_)
+        {
+            const std::array<int, 3> sizes{volume_->width(), volume_->height(), volume_->depth()};
+
+            for (std::size_t k = 0; k < 3; ++k)
+                params.planeAt[k] = sizes[k] > 0 ? (static_cast<float>(planePosition_[k]) + 0.5f) /
+                                                       static_cast<float>(sizes[k])
+                                                 : 0.5f;
+
+            params.planeAt[3] = 1.f;
+        }
+
+        // Sagittal (x), coronal (y), axial (z).
+        const fluvel_ip::VolumeAxis axes[3] = {fluvel_ip::VolumeAxis::Sagittal,
+                                               fluvel_ip::VolumeAxis::Coronal,
+                                               fluvel_ip::VolumeAxis::Axial};
+
+        for (int k = 0; k < 3; ++k)
+        {
+            const QColor color = planeColor(axes[k]);
+
+            params.planeColors[k][0] = static_cast<float>(color.redF());
+            params.planeColors[k][1] = static_cast<float>(color.greenF());
+            params.planeColors[k][2] = static_cast<float>(color.blueF());
+        }
 
         params.view[0] = kViewHalfHeight / zoom_;
         params.view[1] = size.height() > 0 ? static_cast<float>(size.width()) / size.height() : 1.f;

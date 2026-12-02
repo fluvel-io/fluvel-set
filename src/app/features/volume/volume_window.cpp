@@ -392,6 +392,7 @@ void VolumeWindow::setupDocks()
     }
 
     projectionView_->setCursor(cursor_);
+    view3d_->setCursor(cursor_);
 
     // The display settings of the volume session: the colors of the contour. A change made in
     // the display dock is applied at once.

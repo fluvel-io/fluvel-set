@@ -76,6 +76,12 @@ public:
      */
     void setRenderMode(Render3DMode mode, int percent);
 
+    /// Sets the voxel that the three planes of the slice views pass through (the cursor).
+    void setPlanePosition(const std::array<int, 3>& position);
+
+    /// Shows or hides the three planes.
+    void setPlanesVisible(bool visible);
+
     /// Sets the opacity of the surface of the segmentation, from 0 to 100 %.
     void setShellOpacity(int percent);
 
@@ -136,6 +142,8 @@ private:
     Render3DMode mode_{Render3DMode::Maximum};
     int strengthPercent_{50};
     int shellPercent_{60};
+    std::array<int, 3> planePosition_{0, 0, 0};
+    bool planesVisible_{true};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).

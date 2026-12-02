@@ -9,12 +9,15 @@
 
 #include <memory>
 
+class QCheckBox;
 class QComboBox;
 class QLabel;
 class QSlider;
 
 namespace fluvel
 {
+
+class VolumeCursor;
 
 /**
  * @brief The 3D view of a volume with its controls: the rendering mode, its strength and the
@@ -44,6 +47,9 @@ public:
     /// See Volume3DView::setContourStyle().
     void setContourStyle(const ContourStyleConfig& style);
 
+    /// Makes the planes follow the cursor of the slice views.
+    void setCursor(VolumeCursor* cursor);
+
 private:
     Render3DMode mode() const;
 
@@ -59,6 +65,7 @@ private:
     QLabel* strengthLabel_{nullptr};
     QSlider* shellSlider_{nullptr};
     QLabel* shellLabel_{nullptr};
+    QCheckBox* planesCheck_{nullptr};
 
     int depthPercent_{60};
     int thresholdPercent_{50};
