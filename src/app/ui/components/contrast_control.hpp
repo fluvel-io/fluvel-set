@@ -76,6 +76,9 @@ protected:
     void showEvent(QShowEvent* event) override;
 
 private:
+    /// Moves the range to start at @p low, keeping its width, inside the limits.
+    void shiftWindow(double low);
+
     /// Puts the lines of the histogram above the handles of the slider.
     void alignHistogram();
 

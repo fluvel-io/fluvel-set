@@ -19,7 +19,8 @@ namespace fluvel
  * the number of voxels of a range of values. On a logarithmic scale (the default) small and large
  * counts are both visible: a volume has so many voxels of air that on a linear scale everything
  * else would be flat. Two vertical lines mark the minimum and the maximum of the displayed range,
- * and the part between them is tinted.
+ * and the part between them is tinted. That part can be grabbed with the mouse and moved: the
+ * strip then asks for the same range (same width) shifted, see windowShiftRequested().
  */
 class HistogramStrip final : public QWidget
 {
@@ -57,8 +58,20 @@ public:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
+signals:
+    /**
+     * @brief Emitted while the user drags the tinted part: the minimum asked for the range.
+     *
+     * The width of the range is kept by the receiver. The value is not limited to the values of
+     * the strip.
+     */
+    void windowShiftRequested(double low);
+
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
 
 private:
     /// Number of voxels of each column, one per pixel between the two ends.
@@ -69,6 +82,9 @@ private:
 
     int xOf(double value) const;
 
+    /// True if the pixel column @p x is in the tinted part.
+    bool inWindow(int x) const;
+
     fluvel_ip::VoxelHistogram histogram_;
     fluvel_ip::VoxelWindow window_;
     double lowest_{0.0};
@@ -76,6 +92,9 @@ private:
     int left_{0};
     int right_{0};
     bool logarithmic_{true};
+    bool dragging_{false};
+    int pressX_{0};
+    double pressLow_{0.0};
     std::vector<double> counts_;
     std::vector<double> columns_;
 };

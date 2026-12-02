@@ -32,7 +32,8 @@ ContrastControl::ContrastControl(QWidget* parent)
     : QWidget(parent)
 {
     histogram_ = new HistogramStrip(this);
-    histogram_->setToolTip(tr("Number of voxels for each value."));
+    histogram_->setToolTip(tr("Number of voxels for each value.") + QLatin1Char(' ') +
+                           tr("Drag the tinted part to move the displayed range."));
 
     logCheck_ = new QCheckBox(tr("Log scale"), this);
     logCheck_->setToolTip(tr("Draw the histogram on a logarithmic scale, which shows the small "
@@ -69,6 +70,8 @@ ContrastControl::ContrastControl(QWidget* parent)
     grid->addWidget(resetButton_, 4, 0, 1, 2);
     grid->addWidget(logCheck_, 5, 0, 1, 2);
     grid->setRowStretch(6, 1);
+
+    connect(histogram_, &HistogramStrip::windowShiftRequested, this, &ContrastControl::shiftWindow);
 
     connect(slider_, &RangeSlider::lowValueChanged, this,
             [this](int position)
@@ -249,6 +252,32 @@ void ContrastControl::dragWindow(int dx, int dy)
     {
         next.low = std::round(next.low);
         next.high = std::round(next.high);
+    }
+
+    if (next.low == current_.low && next.high == current_.high)
+        return;
+
+    current_ = next;
+    showWindow();
+    emit windowChanged(current_);
+}
+
+void ContrastControl::shiftWindow(double low)
+{
+    if (!isEnabled())
+        return;
+
+    const double width = current_.high - current_.low;
+
+    // The range slides until it meets a limit, its width does not change.
+    low = std::clamp(low, lowest_, std::max(lowest_, highest_ - width));
+
+    fluvel_ip::VoxelWindow next{low, low + width};
+
+    if (integerValues_)
+    {
+        next.low = std::round(next.low);
+        next.high = next.low + std::round(width);
     }
 
     if (next.low == current_.low && next.high == current_.high)

@@ -3,6 +3,7 @@
 
 #include "histogram_strip.hpp"
 
+#include <QMouseEvent>
 #include <QPainter>
 
 #include <algorithm>
@@ -16,6 +17,9 @@ HistogramStrip::HistogramStrip(QWidget* parent)
     : QWidget(parent)
 {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+
+    // To show the hand over the part that can be moved.
+    setMouseTracking(true);
 }
 
 void HistogramStrip::setHistogram(const fluvel_ip::VoxelHistogram& histogram, double lowest,
@@ -74,6 +78,55 @@ int HistogramStrip::xOf(double value) const
     const double t = span > 0.0 ? (value - lowest_) / span : 0.0;
 
     return left_ + static_cast<int>(std::lround(std::clamp(t, 0.0, 1.0) * (right_ - left_)));
+}
+
+bool HistogramStrip::inWindow(int x) const
+{
+    return right_ > left_ && x >= xOf(window_.low) && x <= xOf(window_.high);
+}
+
+void HistogramStrip::mousePressEvent(QMouseEvent* event)
+{
+    if (event->button() != Qt::LeftButton || !inWindow(event->position().toPoint().x()))
+    {
+        QWidget::mousePressEvent(event);
+        return;
+    }
+
+    dragging_ = true;
+    pressX_ = event->position().toPoint().x();
+    pressLow_ = window_.low;
+
+    setCursor(Qt::ClosedHandCursor);
+}
+
+void HistogramStrip::mouseMoveEvent(QMouseEvent* event)
+{
+    const int x = event->position().toPoint().x();
+
+    if (!dragging_)
+    {
+        setCursor(inWindow(x) ? Qt::OpenHandCursor : Qt::ArrowCursor);
+        return;
+    }
+
+    // Value of one pixel of the strip.
+    const double perPixel = (highest_ - lowest_) / static_cast<double>(right_ - left_);
+
+    emit windowShiftRequested(pressLow_ + (x - pressX_) * perPixel);
+}
+
+void HistogramStrip::mouseReleaseEvent(QMouseEvent* event)
+{
+    if (!dragging_)
+    {
+        QWidget::mouseReleaseEvent(event);
+        return;
+    }
+
+    dragging_ = false;
+
+    setCursor(inWindow(event->position().toPoint().x()) ? Qt::OpenHandCursor : Qt::ArrowCursor);
 }
 
 void HistogramStrip::computeColumns()
