@@ -102,7 +102,7 @@ fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
 VolumeWindow::VolumeWindow(QWidget* parent)
     : QMainWindow(parent)
 {
-    setWindowTitle(tr("Fluvel Set - Volume"));
+    setWindowTitle(tr("Volume"));
     resize(1000, 750);
 
     // The docks fill the whole window: the central widget is kept empty and collapsed.
@@ -568,7 +568,12 @@ bool VolumeWindow::runLoad(
 
     setVolume(result.volume);
 
-    setWindowTitle(tr("Fluvel Set - Volume - %1").arg(sourceName));
+    // The name of the application is added by Qt, as for the other sessions.
+    setWindowTitle(QString("%1 - %2 x %3 x %4")
+                       .arg(sourceName)
+                       .arg(result.volume->width())
+                       .arg(result.volume->height())
+                       .arg(result.volume->depth()));
     statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3")
                                  .arg(result.volume->width())
                                  .arg(result.volume->height())

@@ -283,6 +283,7 @@ void ImageWindow::setupActions()
 
     volumeSessionAct_ = new QAction(tr("Vo&lume"), this);
     volumeSessionAct_->setShortcut(tr("Ctrl+Shift+V"));
+    volumeSessionAct_->setIcon(il::loadIcon(":/icons/actions/volume-session-symbolic.svg"));
     volumeSessionAct_->setCheckable(true);
     volumeSessionAct_->setChecked(false);
     volumeSessionAct_->setStatusTip(tr("Open a volume session."));

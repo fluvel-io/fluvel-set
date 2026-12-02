@@ -451,6 +451,7 @@ set(APP_RESOURCES
 
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/image-session-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/volume-session-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/application-exit-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/edit-clear-history.svg
