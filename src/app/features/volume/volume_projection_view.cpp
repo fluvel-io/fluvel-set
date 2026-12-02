@@ -34,6 +34,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#include <utility>
 
 namespace fluvel
 {
@@ -43,6 +44,7 @@ namespace
 
 constexpr auto kPlanesKey = "volume/mip_planes";
 constexpr auto kContourKey = "volume/mip_contour";
+constexpr auto kContourLayerKey = "volume/mip_contour_layer";
 constexpr auto kModeKey = "volume/mip_mode";
 constexpr auto kDepthKey = "volume/mip_depth";
 constexpr auto kThresholdKey = "volume/mip_threshold";
@@ -278,6 +280,38 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     contourCheck_->setChecked(QSettings().value(kContourKey, true).toBool());
     buttonRow->addWidget(contourCheck_);
 
+    // The layers met along a ray, from the viewer (0, 1...) or from the back (-1, -2...).
+    contourLayerCombo_ = new QComboBox(this);
+    contourLayerCombo_->setToolTip(
+        tr("Layer of the surface to show when a line of sight crosses several of them (the skin, "
+           "the skull, the brain...), counted from the viewer or from the back."));
+
+    const std::pair<QString, int> layers[] = {{tr("1st"), 0},
+                                              {tr("2nd"), 1},
+                                              {tr("3rd"), 2},
+                                              {tr("4th"), 3},
+                                              {tr("5th"), 4},
+                                              {tr("6th"), 5},
+                                              {tr("Last"), -1},
+                                              {tr("2nd from last"), -2},
+                                              {tr("3rd from last"), -3},
+                                              {tr("4th from last"), -4}};
+
+    for (const auto& [text, layer] : layers)
+        contourLayerCombo_->addItem(text, layer);
+
+    contourLayerCombo_->setCurrentIndex(
+        std::max(0, contourLayerCombo_->findData(QSettings().value(kContourLayerKey, 0).toInt())));
+    contourLayerCombo_->setEnabled(contourCheck_->isChecked());
+    buttonRow->addWidget(contourLayerCombo_);
+
+    connect(contourLayerCombo_, &QComboBox::activated, this,
+            [this](int index)
+            {
+                QSettings().setValue(kContourLayerKey, contourLayerCombo_->itemData(index));
+                updateContour();
+            });
+
     contourTimer_ = new QTimer(this);
     contourTimer_->setSingleShot(true);
     contourTimer_->setInterval(kContourMilliseconds);
@@ -293,6 +327,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
             [this](bool shown)
             {
                 QSettings().setValue(kContourKey, shown);
+                contourLayerCombo_->setEnabled(shown);
                 collectContour();
                 updateContour();
             });
@@ -922,7 +957,7 @@ void VolumeProjectionView::updateContour()
         projectionCamera_, geometry.side, geometry.side, geometry.pixelSize, contourVoxels_,
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},
-        stride);
+        contourLayerCombo_->currentData().toInt(), stride);
 
     if (pixels.empty())
     {

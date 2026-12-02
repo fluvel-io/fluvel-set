@@ -268,15 +268,18 @@ public:
      *
      * @param voxels The voxels of the surface.
      * @param color Red, green and blue of the shell.
+     * @param layer The layer of the surface to draw: 0 is the nearest to the viewer, 1 the next
+     *              one, and so on; -1 is the farthest one, -2 the one before it...
      * @param stride Only one voxel out of @p stride is drawn (1 = all).
      * @return RGBA pixels with premultiplied colors, row by row (see renderVoxelSurface()).
      * @see renderProjection() for the other parameters.
      */
     [[nodiscard]]
-    std::vector<std::uint8_t>
-    renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
-                       double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
-                       const std::array<std::uint8_t, 3>& color, std::size_t stride = 1) const;
+    std::vector<std::uint8_t> renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera,
+                                                 int width, int height, double pixelSize,
+                                                 const std::vector<fluvel_ip::VoxelIndex>& voxels,
+                                                 const std::array<std::uint8_t, 3>& color,
+                                                 int layer = 0, std::size_t stride = 1) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of

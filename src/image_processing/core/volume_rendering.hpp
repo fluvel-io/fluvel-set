@@ -797,6 +797,10 @@ renderPlaneOverlay(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
     return out;
 }
 
+/// Distance, in voxels, under which two voxels met by the same ray belong to the same layer of a
+/// surface drawn by renderVoxelSurface() (a boundary is two voxels thick).
+inline constexpr double kVoxelLayerGap{3.0};
+
 /// Opacity of the shell drawn by renderVoxelSurface() unless another one is asked.
 inline constexpr double kVoxelSurfaceAlpha{0.65};
 
@@ -809,14 +813,16 @@ struct VoxelIndex
 };
 
 /**
- * @brief Draws a surface made of voxels (such as the boundary of a segmentation) as a lit,
- *        translucent shell over an image of renderMaximumProjection().
+ * @brief Draws one layer of a surface made of voxels (such as the boundary of a segmentation) as
+ *        a lit, translucent shell over an image of renderMaximumProjection().
  *
  * The voxels have their own depth buffer, so the shell is drawn whatever the rendering shows:
- * a segmentation lies inside the body, and a surface rendering would hide it. The nearest voxel
- * wins in each pixel, then the brightness comes from the slope of the depth (a light coming from
- * the viewer, a little from the upper left), as in RenderMode::Surface. The rim of the shell is
- * a little more opaque, so that its outline stays visible over a bright image.
+ * a segmentation lies inside the body, and a surface rendering would hide it. A ray may cross
+ * several layers of the surface (the skin, the skull, the brain...): the voxels met along it are
+ * grouped by depth into layers, and the layer asked for is the one drawn. In each pixel the
+ * nearest voxel of the layer wins, then the brightness comes from the slope of the depth (a light
+ * coming from the viewer, a little from the upper left), as in RenderMode::Surface. The rim of
+ * the shell is a little more opaque, so that its outline stays visible over a bright image.
  *
  * @param frame Same value as given to the rendering.
  * @param spacing Voxel spacing of the volume.
@@ -829,6 +835,9 @@ struct VoxelIndex
  * @param pixelSize Size of a pixel of the overlay, in the unit of the spacing.
  * @param voxels The voxels of the surface.
  * @param color Red, green and blue of the shell where it is lit the most.
+ * @param layer The layer to draw: 0 is the one nearest to the viewer, 1 the next one behind it,
+ *              and so on; -1 is the farthest one, -2 the one before it, and so on. A pixel
+ *              crossed by fewer layers is left empty.
  * @param alpha Opacity of the shell, from 0 to 1.
  * @param stride Only one voxel out of @p stride is drawn (1 = all), to bound the time of a
  *               very large surface.
@@ -840,7 +849,7 @@ inline std::vector<std::uint8_t>
 renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, int w, int h, int d,
                    const ProjectionCamera& camera, int width, int height, double pixelSize,
                    const std::vector<VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
-                   double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1)
+                   int layer = 0, double alpha = kVoxelSurfaceAlpha, std::size_t stride = 1)
 {
     if (w <= 0 || h <= 0 || d <= 0 || width <= 0 || height <= 0 || !(pixelSize > 0.0) ||
         stride == 0)
@@ -859,10 +868,22 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
     const double footprint = std::min({sx, sy, sz}) / pixelSize;
     const int splat = std::max(2, static_cast<int>(std::ceil(footprint)) + 1);
 
-    constexpr double kFar = std::numeric_limits<double>::infinity();
+    // Two voxels of the same pixel closer than this belong to the same layer.
+    const double gap = kVoxelLayerGap * std::max({sx, sy, sz});
 
-    const auto count = static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
-    std::vector<double> depthBuffer(count, kFar);
+    // The depth is counted from the viewer (layers 0, 1...) or from the back (layers -1, -2...).
+    const double direction = layer >= 0 ? 1.0 : -1.0;
+    const int passes = (layer >= 0 ? layer : -layer - 1) + 1;
+
+    struct Splat
+    {
+        int column;
+        int row;
+        double depth; ///< From the viewer, or from the back when direction is -1.
+    };
+
+    std::vector<Splat> splats;
+    splats.reserve(voxels.size() / stride + 1);
 
     for (std::size_t n = 0; n < voxels.size(); n += stride)
     {
@@ -877,36 +898,60 @@ renderVoxelSurface(const VolumeRenderFrame& frame, const VoxelSpacing& spacing, 
         const double v = m[1][0] * object[0] + m[1][1] * object[1] + m[1][2] * object[2];
         const double t = m[2][0] * object[0] + m[2][1] * object[1] + m[2][2] * object[2] + radius;
 
-        const int column =
-            static_cast<int>(std::floor(u / pixelSize + 0.5 * width)) - splat / 2 + 1;
-        const int row = static_cast<int>(std::floor(v / pixelSize + 0.5 * height)) - splat / 2 + 1;
+        splats.push_back(
+            {static_cast<int>(std::floor(u / pixelSize + 0.5 * width)) - splat / 2 + 1,
+             static_cast<int>(std::floor(v / pixelSize + 0.5 * height)) - splat / 2 + 1,
+             direction * t});
+    }
 
-        for (int j = std::max(row, 0); j < std::min(row + splat, height); ++j)
+    constexpr double kFar = std::numeric_limits<double>::infinity();
+
+    const auto count = static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
+
+    // Depth peeling: each pass keeps, in each pixel, the nearest voxel that lies behind the layer
+    // of the previous pass.
+    std::vector<double> previous(count, -kFar);
+    std::vector<double> depthBuffer(count, kFar);
+
+    for (int pass = 0; pass < passes; ++pass)
+    {
+        std::fill(depthBuffer.begin(), depthBuffer.end(), kFar);
+
+        for (const auto& s : splats)
         {
-            for (int i = std::max(column, 0); i < std::min(column + splat, width); ++i)
+            for (int j = std::max(s.row, 0); j < std::min(s.row + splat, height); ++j)
             {
-                double& z = depthBuffer[static_cast<std::size_t>(j) * width + i];
-                z = std::min(z, t);
+                for (int i = std::max(s.column, 0); i < std::min(s.column + splat, width); ++i)
+                {
+                    const auto k = static_cast<std::size_t>(j) * width + i;
+
+                    if (s.depth > previous[k] + gap && s.depth < depthBuffer[k])
+                        depthBuffer[k] = s.depth;
+                }
             }
         }
+
+        if (pass + 1 < passes)
+            previous = depthBuffer;
     }
 
     std::vector<std::uint8_t> out(count * 4, 0);
 
+    // The depth of the viewer's point of view, whatever the direction of the layers.
     const auto depthAt = [&](int i, int j, double fallback)
     {
         const double z = depthBuffer[static_cast<std::size_t>(j) * width + i];
-        return std::isinf(z) ? fallback : z;
+        return std::isinf(z) ? fallback : direction * z;
     };
 
     for (int j = 1; j < height - 1; ++j)
     {
         for (int i = 1; i < width - 1; ++i)
         {
-            const double z = depthBuffer[static_cast<std::size_t>(j) * width + i];
-
-            if (std::isinf(z))
+            if (std::isinf(depthBuffer[static_cast<std::size_t>(j) * width + i]))
                 continue;
+
+            const double z = depthAt(i, j, 0.0);
 
             // Normal from the slope of the depth (the depth grows away from the viewer).
             const double gx = (depthAt(i + 1, j, z) - depthAt(i - 1, j, z)) / (2.0 * pixelSize);

@@ -47,7 +47,8 @@ class VolumeCursor;
  * are remembered between two runs.
  *
  * The planes of the slice views and the surface of the segmentation (see setLevelSet()) are drawn
- * over the image; a check box hides each of them (the choice is remembered too).
+ * over the image; a check box hides each of them, and a list chooses the layer of the surface that
+ * is drawn (the choices are remembered too).
  *
  * The images are computed in a worker thread, so the window stays responsive. While the volume
  * is turned, a fast and coarse image is computed (from a reduced copy of a large volume); the
@@ -152,8 +153,12 @@ private:
     /**
      * @brief Draws the shell of the segmentation for the image shown.
      *
+     * A ray may cross several layers of the surface (a segmentation of a head has the skin, the
+     * skull, the brain...): the list next to the check box chooses the one that is drawn, counted
+     * from the viewer (1st, 2nd...) or from the back (last, 2nd from last...).
+     *
      * Made in the thread of the widget from the camera of the image (the shell and the image
-     * always agree), so it costs one pass over the boundary voxels and one over the pixels.
+     * always agree), so it costs a few passes over the boundary voxels and one over the pixels.
      */
     void updateContour();
 
@@ -212,6 +217,9 @@ private:
     CompassOverlay* compass_{nullptr};
     QCheckBox* planesCheck_{nullptr};
     QCheckBox* contourCheck_{nullptr};
+
+    /// Layer of the surface of the segmentation that is drawn (see updateContour()).
+    QComboBox* contourLayerCombo_{nullptr};
     VolumeCursor* cursor_{nullptr};
 
     /// Rectangles of the planes of the sagittal (x), coronal (y) and axial (z) views.
