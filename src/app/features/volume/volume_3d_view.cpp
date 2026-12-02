@@ -78,7 +78,7 @@ constexpr float kViewHalfHeight = 0.9f;
 constexpr int kMinSamples = 64;
 constexpr int kMaxSamples = 768;
 
-/// Layout of the uniform block of mip.frag (std140): 13 vec4.
+/// Layout of the uniform block of mip.frag (std140): 14 vec4.
 struct Params
 {
     float right[4];
@@ -92,9 +92,10 @@ struct Params
     float planeAt[4];
     float planeColors[3][4];
     float view[4];
+    float contour[4];
 };
 
-static_assert(sizeof(Params) == 208);
+static_assert(sizeof(Params) == 224);
 
 QShader loadShader(const QString& resource)
 {
@@ -221,6 +222,13 @@ void Volume3DView::setObliqueView()
 void Volume3DView::setImageVisible(bool visible)
 {
     imageVisible_ = visible;
+
+    update();
+}
+
+void Volume3DView::setContourLayer(int layer)
+{
+    contourLayer_ = std::clamp(layer, -4, 8);
 
     update();
 }
@@ -574,6 +582,8 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.view[1] = size.height() > 0 ? static_cast<float>(size.width()) / size.height() : 1.f;
         params.view[2] = rhi()->isYUpInNDC() ? 1.f : -1.f;
         params.view[3] = static_cast<float>(samples_);
+
+        params.contour[0] = static_cast<float>(contourLayer_);
 
         updates->updateDynamicBuffer(uniformBuffer_.get(), 0, sizeof(Params), &params);
     }

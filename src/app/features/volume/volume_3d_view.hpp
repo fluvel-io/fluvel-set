@@ -111,6 +111,11 @@ public:
     /// Shows or hides the image of the volume (hidden: the segmentation alone is seen).
     void setImageVisible(bool visible);
 
+    /// Chooses the layer of the surface of the segmentation that is shown when a line of sight
+    /// crosses several of them: 0 is the first one met, 1 the second..., -1 the last one, -2 the
+    /// one before... (the skin, the skull, the brain of a head).
+    void setContourLayer(int layer);
+
     /// Shows or hides the surface of the segmentation.
     void setContourVisible(bool visible);
 
@@ -170,6 +175,7 @@ private:
     bool planesVisible_{true};
     bool imageVisible_{true};
     bool contourVisible_{true};
+    int contourLayer_{0};
     QPoint lastMouse_;
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).

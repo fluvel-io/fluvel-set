@@ -31,6 +31,7 @@ constexpr auto kShellKey = "volume/3d_shell";
 constexpr auto kPlanesKey = "volume/3d_planes";
 constexpr auto kImageKey = "volume/3d_image";
 constexpr auto kContourKey = "volume/3d_contour";
+constexpr auto kLayerKey = "volume/3d_contour_layer";
 
 constexpr int kDefaultShellPercent = 60;
 
@@ -159,10 +160,31 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
     obliqueButton_->setChecked(true);
 
+    // The layers met along a line of sight, from the viewer (0, 1...) or from the back (-1, -2...).
+    layerCombo_ = new QComboBox(this);
+    layerCombo_->setToolTip(
+        tr("Layer of the surface to show when a line of sight crosses several of them (the skin, "
+           "the skull, the brain...), counted from the viewer or from the back."));
+
+    const std::pair<QString, int> layers[] = {{tr("1st"), 0},
+                                              {tr("2nd"), 1},
+                                              {tr("3rd"), 2},
+                                              {tr("4th"), 3},
+                                              {tr("5th"), 4},
+                                              {tr("6th"), 5},
+                                              {tr("Last"), -1},
+                                              {tr("2nd from last"), -2},
+                                              {tr("3rd from last"), -3},
+                                              {tr("4th from last"), -4}};
+
+    for (const auto& [text, layer] : layers)
+        layerCombo_->addItem(text, layer);
+
     auto* shellRow = new QHBoxLayout;
     shellRow->addWidget(shellCaption);
     shellRow->addWidget(shellSlider_, 1);
     shellRow->addWidget(shellLabel_);
+    shellRow->addWidget(layerCombo_);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
@@ -178,16 +200,12 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
         std::clamp(settings.value(kThresholdKey, thresholdPercent_).toInt(), 0, 100);
     opacityPercent_ = std::clamp(settings.value(kOpacityKey, opacityPercent_).toInt(), 0, 100);
 
-    const int shellPercent =
-        std::clamp(settings.value(kShellKey, kDefaultShellPercent).toInt(), 0, 100);
+    shellPercent_ = std::clamp(settings.value(kShellKey, kDefaultShellPercent).toInt(), 0, 100);
+    view_->setShellOpacity(shellPercent_);
 
-    {
-        const QSignalBlocker blocker(shellSlider_);
-        shellSlider_->setValue(shellPercent);
-    }
-
-    shellLabel_->setText(QStringLiteral("%1 %").arg(shellPercent));
-    view_->setShellOpacity(shellPercent);
+    layerCombo_->setCurrentIndex(
+        std::max(0, layerCombo_->findData(settings.value(kLayerKey, 0).toInt())));
+    view_->setContourLayer(layerCombo_->currentData().toInt());
 
     planesCheck_->setChecked(settings.value(kPlanesKey, true).toBool());
     view_->setPlanesVisible(planesCheck_->isChecked());
@@ -229,9 +247,17 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     connect(shellSlider_, &QSlider::valueChanged, this,
             [this](int percent)
             {
+                shellPercent_ = percent;
                 QSettings().setValue(kShellKey, percent);
                 shellLabel_->setText(QStringLiteral("%1 %").arg(percent));
                 view_->setShellOpacity(percent);
+            });
+
+    connect(layerCombo_, &QComboBox::activated, this,
+            [this](int index)
+            {
+                QSettings().setValue(kLayerKey, layerCombo_->itemData(index));
+                view_->setContourLayer(layerCombo_->itemData(index).toInt());
             });
 
     connect(planesCheck_, &QCheckBox::toggled, this,
@@ -318,9 +344,16 @@ void Volume3DPanel::applyMode()
 
     modeCombo_->setEnabled(imageShown);
 
-    // Without the image the surface is opaque, and without the contour there is none: the
-    // opacity of the segmentation only matters when both are shown.
+    // Without the image the surface is opaque (the slider shows 100 %, and the opacity of the
+    // user comes back with the image), and without the contour there is none.
+    {
+        const QSignalBlocker blocker(shellSlider_);
+        shellSlider_->setValue(imageShown ? shellPercent_ : 100);
+    }
+
+    shellLabel_->setText(QStringLiteral("%1 %").arg(imageShown ? shellPercent_ : 100));
     shellSlider_->setEnabled(imageShown && contourCheck_->isChecked());
+    layerCombo_->setEnabled(contourCheck_->isChecked());
     strengthSlider_->setEnabled(imageShown && !maximum);
     strengthLabel_->setText(maximum ? QString() : QStringLiteral("%1 %").arg(percent));
 
