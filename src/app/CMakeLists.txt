@@ -454,7 +454,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/actions/volume-session-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/application-exit-symbolic.svg
 
-    ${FLUVEL_RESOURCES_DIR}/icons/actions/edit-clear-history.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/edit-clear-history-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/measure-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/histogram-symbolic.svg
@@ -474,7 +474,6 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-open-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-save-as-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/folder-symbolic.svg
-    ${FLUVEL_RESOURCES_DIR}/icons/file/image-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/video-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/media/media-playback-pause-symbolic.svg

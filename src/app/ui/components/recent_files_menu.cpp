@@ -55,8 +55,8 @@ RecentFilesMenu::RecentFilesMenu(QMenu* menu, const QString& settingsKey, qsizet
     }
 
     clearAct_ = new QAction(clearText, this);
-    clearAct_->setIcon(
-        il::loadIcon(QIcon::ThemeIcon::EditClear, ":/icons/actions/edit-clear-history.svg"));
+    clearAct_->setIcon(il::loadIcon(QIcon::ThemeIcon::EditClear,
+                                    ":/icons/actions/edit-clear-history-symbolic.svg"));
 
     connect(clearAct_, &QAction::triggered, this, &RecentFilesMenu::clear);
 

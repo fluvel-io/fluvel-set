@@ -203,7 +203,8 @@ void VideoWindow::createUi()
     formatAvailableIcon_ = il::createEmpty();
 
     openFileButton_ = new AnimatedPushButton(tr("Open..."));
-    openFileButton_->setIcon(videoIcon);
+    openFileButton_->setIcon(
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg"));
     openFileButton_->setToolTip(tr("Select a local video file."));
 
     QIcon networkIcon = il::loadIcon(":/icons/actions/globe-symbolic.svg");
@@ -236,8 +237,8 @@ void VideoWindow::createUi()
 
     urlCombo_->lineEdit()->setContextMenuPolicy(Qt::CustomContextMenu);
 
-    clearHistoryIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::EditClear, ":/icons/actions/edit-clear-history.svg");
+    clearHistoryIcon_ = il::loadIcon(QIcon::ThemeIcon::EditClear,
+                                     ":/icons/actions/edit-clear-history-symbolic.svg");
 
     connect(urlCombo_->lineEdit(), &QWidget::customContextMenuRequested, this,
             &VideoWindow::onSourceContextMenuRequested);

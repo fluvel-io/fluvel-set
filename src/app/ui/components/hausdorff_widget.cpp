@@ -80,10 +80,11 @@ HausdorffWidget::HausdorffWidget(QWidget* parent)
 
     ///////////////////////////////////////
 
-    QIcon imageIcon = il::loadIcon("image-x-generic-symbolic", ":/icons/file/image-symbolic.svg");
+    QIcon openIcon =
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");
 
     openButton_ = new AnimatedPushButton(tr("Open..."));
-    openButton_->setIcon(imageIcon);
+    openButton_->setIcon(openIcon);
 
     QVBoxLayout* imgLayout = new QVBoxLayout;
     imgLayout->addWidget(nameLabel_);
