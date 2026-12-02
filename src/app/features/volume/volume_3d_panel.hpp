@@ -55,6 +55,9 @@ signals:
     /// See Volume3DView::unavailable().
     void unavailable();
 
+    /// See Volume3DView::toggleFullscreenRequested().
+    void toggleFullscreenRequested();
+
 private:
     Render3DMode mode() const;
 

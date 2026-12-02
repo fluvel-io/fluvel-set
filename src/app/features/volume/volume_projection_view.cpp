@@ -8,6 +8,7 @@
 #include "color_adapters.hpp"
 #include "compass_overlay.hpp"
 #include "drag_behavior.hpp"
+#include "fullscreen_behavior.hpp"
 #include "image_adapters.hpp"
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
@@ -205,7 +206,8 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     viewer_->setMinimumSize(120, 120);
     viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
     viewer_->setToolTip(tr("Left-drag to turn the volume, wheel to zoom, middle-drag to pan, "
-                           "right-drag to adjust the contrast."));
+                           "right-drag to adjust the contrast.") +
+                        QLatin1Char('\n') + tr("Double-click to maximize the view."));
 
     compass_ = new CompassOverlay(viewer_->viewport());
 
@@ -232,7 +234,11 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
         {
             requestImage(true);
         }));
+    interaction->addBehavior(std::make_unique<FullscreenBehavior>());
     viewer_->setInteraction(interaction);
+
+    connect(viewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
+            &VolumeProjectionView::toggleFullscreenRequested);
 
     obliqueButton_ = new QRadioButton(tr("Oblique"), this);
     obliqueButton_->setToolTip(tr("Three-quarter view from above."));

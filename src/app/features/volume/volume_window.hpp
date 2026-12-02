@@ -10,6 +10,7 @@
 
 #include <QIcon>
 #include <QMainWindow>
+#include <QPointer>
 
 #include <functional>
 #include <memory>
@@ -21,6 +22,7 @@ class QDragMoveEvent;
 class QDropEvent;
 class QAction;
 class QDockWidget;
+class QShortcut;
 class QLabel;
 class QShowEvent;
 
@@ -149,6 +151,16 @@ private:
                               fluvel_ip::VolumeAxis axis, VolumeSliceView*& view);
     void setupDocks();
 
+    /**
+     * @brief Maximizes the view that sent a double click, or puts the layout back.
+     *
+     * The window goes full screen with this view alone (the menu, the toolbars, the status bar
+     * and the other docks are hidden), as the other windows of the application do for their
+     * image. Another double click, or Escape, restores the layout that was there.
+     */
+    void toggleFocusedView(QWidget* source);
+    void leaveFocusedView();
+
     /// Gives the colors of the contour (and which boundaries are shown) to the views.
     void applyContourStyle(const ContourStyleConfig& style);
 
@@ -166,6 +178,12 @@ private:
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
 
     VolumeDisplayWidget* displayWidget_{nullptr};
+
+    /// State of the window before a view was maximized (see toggleFocusedView()).
+    QByteArray focusState_;
+    QPointer<QDockWidget> focusedDock_;
+    QShortcut* leaveFocusShortcut_{nullptr};
+    bool focusWasMaximized_{false};
 
     /// Veil shown over the window while a drop is possible.
     QWidget* dropOverlay_{nullptr};

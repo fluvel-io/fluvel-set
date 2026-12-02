@@ -119,7 +119,8 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     connect(obliqueButton_, &QRadioButton::clicked, this,
             [this]
             {
-                view_->setObliqueView();
+                // The direction and the zoom (a double click maximizes the view).
+                view_->resetCamera();
                 checkDirection(obliqueButton_);
             });
 
@@ -152,11 +153,8 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
             {
                 checkDirection(nullptr);
             });
-    connect(view_, &Volume3DView::cameraReset, this,
-            [this]
-            {
-                checkDirection(obliqueButton_);
-            });
+    connect(view_, &Volume3DView::toggleFullscreenRequested, this,
+            &Volume3DPanel::toggleFullscreenRequested);
 
     obliqueButton_->setChecked(true);
 

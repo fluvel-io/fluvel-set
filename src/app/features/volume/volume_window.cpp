@@ -40,6 +40,7 @@
 #include <QMimeData>
 #include <QProgressDialog>
 #include <QSettings>
+#include <QShortcut>
 #include <QShowEvent>
 #include <QStatusBar>
 #include <QTimer>
@@ -439,6 +440,37 @@ void VolumeWindow::setupDocks()
     // layout saved by the user is restored afterwards and keeps their choice.
     tabifyDockWidget(mipDock, viewer3dDock);
     viewer3dDock->raise();
+
+    // A double click on a view maximizes it, another one (or Escape) puts the layout back.
+    connect(axialView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(axialView_);
+            });
+    connect(coronalView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(coronalView_);
+            });
+    connect(sagittalView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(sagittalView_);
+            });
+    connect(projectionView_, &VolumeProjectionView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(projectionView_);
+            });
+    connect(view3d_, &Volume3DPanel::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(view3d_);
+            });
+
+    leaveFocusShortcut_ = new QShortcut(QKeySequence(Qt::Key_Escape), this);
+    leaveFocusShortcut_->setEnabled(false);
+    connect(leaveFocusShortcut_, &QShortcut::activated, this, &VolumeWindow::leaveFocusedView);
 
     connect(view3d_, &Volume3DPanel::unavailable, this,
             [this, mipDock, viewer3dDock]
@@ -1216,10 +1248,85 @@ void VolumeWindow::showEvent(QShowEvent* event)
     QMainWindow::showEvent(event);
 }
 
+void VolumeWindow::toggleFocusedView(QWidget* source)
+{
+    if (focusedDock_)
+    {
+        leaveFocusedView();
+        return;
+    }
+
+    // The dock that holds the view (a floating dock is already a window of its own).
+    QWidget* parent = source;
+
+    while (parent && !qobject_cast<QDockWidget*>(parent))
+        parent = parent->parentWidget();
+
+    auto* dock = qobject_cast<QDockWidget*>(parent);
+
+    if (!dock || dock->isFloating())
+        return;
+
+    focusState_ = saveState();
+    focusWasMaximized_ = isMaximized();
+    focusedDock_ = dock;
+
+    for (auto* other : findChildren<QDockWidget*>())
+    {
+        if (other != dock)
+            other->hide();
+    }
+
+    for (auto* bar : findChildren<QToolBar*>())
+        bar->hide();
+
+    menuBar()->hide();
+    statusBar()->hide();
+
+    // The whole window is for the view: no title bar.
+    dock->setTitleBarWidget(new QWidget(dock));
+
+    leaveFocusShortcut_->setEnabled(true);
+    showFullScreen();
+}
+
+void VolumeWindow::leaveFocusedView()
+{
+    if (!focusedDock_)
+        return;
+
+    QWidget* title = focusedDock_->titleBarWidget();
+
+    focusedDock_->setTitleBarWidget(nullptr);
+    delete title;
+    focusedDock_.clear();
+
+    leaveFocusShortcut_->setEnabled(false);
+
+    // The docks and the toolbars come back as they were, with the tab that was on top.
+    restoreState(focusState_);
+
+    menuBar()->show();
+    statusBar()->show();
+
+    if (focusWasMaximized_)
+        showMaximized();
+    else
+        showNormal();
+}
+
 void VolumeWindow::closeEvent(QCloseEvent* event)
 {
+    // The layout saved is the one of the user, not the maximized view.
+    const bool wasFocused = !focusedDock_.isNull();
+
+    leaveFocusedView();
+
     QSettings settings;
-    settings.setValue("ui_geometry/volume_window", saveGeometry());
+
+    if (!wasFocused)
+        settings.setValue("ui_geometry/volume_window", saveGeometry());
+
     settings.setValue("ui_geometry/volume_window_state", saveState());
 
     emit volumeWindowClosed();

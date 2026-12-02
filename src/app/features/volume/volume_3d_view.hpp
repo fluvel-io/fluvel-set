@@ -123,8 +123,8 @@ signals:
     /// The user turned the volume with the mouse: it no longer lies in a standard direction.
     void cameraTurned();
 
-    /// A double click put the camera back in the oblique view.
-    void cameraReset();
+    /// Emitted by a double click: the window maximizes this view (or restores it).
+    void toggleFullscreenRequested();
 
     /// The volume cannot be shown by this view: the graphics API cannot make it work (no 3D
     /// textures, rendering failed) or the volume is larger than a texture can be.

@@ -125,6 +125,9 @@ public:
     bool isBusy() const;
 
 signals:
+    /// Emitted by a double click on the image: the window maximizes this view (or restores it).
+    void toggleFullscreenRequested();
+
     /// Emitted while the right button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);
 

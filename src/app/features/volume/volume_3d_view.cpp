@@ -128,7 +128,7 @@ Volume3DView::Volume3DView(QWidget* parent)
     connect(this, &QRhiWidget::renderFailed, this, &Volume3DView::unavailable);
 
     setToolTip(tr("Maximum intensity projection. Drag to turn, wheel to zoom, double click to "
-                  "reset."));
+                  "maximize the view."));
 }
 
 Volume3DView::~Volume3DView() = default;
@@ -627,8 +627,7 @@ void Volume3DView::mouseMoveEvent(QMouseEvent* event)
 
 void Volume3DView::mouseDoubleClickEvent(QMouseEvent*)
 {
-    resetCamera();
-    emit cameraReset();
+    emit toggleFullscreenRequested();
 }
 
 void Volume3DView::wheelEvent(QWheelEvent* event)

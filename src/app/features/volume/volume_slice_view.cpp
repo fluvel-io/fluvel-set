@@ -7,6 +7,7 @@
 #include "autofit_behavior.hpp"
 #include "color_adapters.hpp"
 #include "drag_behavior.hpp"
+#include "fullscreen_behavior.hpp"
 #include "image_adapters.hpp"
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
@@ -80,7 +81,8 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
 
     viewer_->setToolTip(
         tr("Left-click or drag to move the point shown in the three views.\n"
-           "Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast."));
+           "Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.") +
+        QLatin1Char('\n') + tr("Double-click to maximize the view."));
 
     // The left button picks a point, the middle one pans and the right one sets the contrast.
     auto* interaction = new InteractionSet;
@@ -99,8 +101,12 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             pick(pos);
         });
     interaction->addBehavior(std::move(picker));
+    interaction->addBehavior(std::make_unique<FullscreenBehavior>());
 
     viewer_->setInteraction(interaction);
+
+    connect(viewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
+            &VolumeSliceView::toggleFullscreenRequested);
 
     connect(viewer_, &ImageViewerWidget::zoomChanged, this,
             [this]
