@@ -118,7 +118,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
         tr("Show the projection of the volume. Hide it to see the surface of the segmentation "
            "alone."));
 
-    contourCheck_ = new QCheckBox(tr("Contour"), this);
+    contourCheck_ = new QCheckBox(tr("Segmentation surface"), this);
     contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
 
     // Not exclusive by themselves, as in the MIP view: turning the volume by hand unchecks all

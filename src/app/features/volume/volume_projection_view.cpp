@@ -299,7 +299,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
                 updatePlanes();
             });
 
-    contourCheck_ = new QCheckBox(tr("Contour"), this);
+    contourCheck_ = new QCheckBox(tr("Segmentation surface"), this);
     contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
     contourCheck_->setChecked(QSettings().value(kContourKey, true).toBool());
     buttonRow->addWidget(contourCheck_);

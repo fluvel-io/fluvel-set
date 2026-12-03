@@ -836,8 +836,8 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
-        <source>Log scale</source>
-        <translation>対数スケール</translation>
+        <source>Log histogram</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="39"/>
@@ -855,12 +855,12 @@ R: %3  G: %4  B: %5</translation>
         <translation>最小値より小さい値は黒、最大値より大きい値は白で表示されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="66"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="67"/>
         <source>Minimum</source>
         <translation>最小値</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/contrast_control.cpp" line="68"/>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="69"/>
         <source>Maximum</source>
         <translation>最大値</translation>
     </message>
@@ -2704,8 +2704,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
-        <source>Contour</source>
-        <translation>輪郭</translation>
+        <source>Segmentation surface</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
@@ -2914,8 +2914,8 @@ The source stream may have stalled or become unavailable.</source>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
-        <source>Outer Contour</source>
-        <translation>外側の輪郭</translation>
+        <source>Outer boundary</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
@@ -2924,8 +2924,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Inner Contour</source>
-        <translation>内側の輪郭</translation>
+        <source>Inner boundary</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
@@ -2934,8 +2934,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
-        <source>Source</source>
-        <translation>元画像</translation>
+        <source>Original</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
@@ -2954,8 +2954,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
-        <source>Image:</source>
-        <translation>画像：</translation>
+        <source>Volume shown</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3182,8 +3182,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
-        <source>Contour</source>
-        <translation>輪郭</translation>
+        <source>Segmentation surface</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
@@ -3362,286 +3362,287 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="343"/>
         <source>Axial</source>
         <translation>アキシャル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="344"/>
         <source>Coronal</source>
         <translation>コロナル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="346"/>
         <source>Sagittal</source>
         <translation>サジタル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="345"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="351"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="353"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>最大値投影：各ボクセル列に沿った最大の値を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="352"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="358"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="364"/>
-        <source>Display</source>
-        <translation>表示</translation>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="387"/>
+        <source>Display panel</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="368"/>
-        <source>Contrast</source>
-        <translation>コントラスト</translation>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="373"/>
+        <source>Intensity window</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="500"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="523"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D ビューではこのボリュームを表示できません。代わりに MIP を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="527"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="542"/>
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="541"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="555"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>スライスのズームを連動(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="544"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="558"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>1つのスライスビューを拡大縮小すると、他の2つも同じように拡大縮小されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="556"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="570"/>
         <source>Open image &amp;series...</source>
         <translation>画像シリーズを開く(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="559"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="573"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>複数の画像（または複数ページの TIFF）をボリュームとして読み込みます。1 枚の画像が 1 スライスになります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="561"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="575"/>
         <source>Open &amp;folder...</source>
         <translation>フォルダーを開く(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="562"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="576"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>フォルダー内のすべての画像をボリュームとして読み込みます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="564"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="578"/>
         <source>Open &amp;volume file...</source>
         <translation>ボリュームファイルを開く(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="566"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="580"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>NRRD、MetaImage、または NIfTI ファイルとして保存されたボリュームを読み込みます。サイズとボクセル型はファイル自体に記述されています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="591"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="684"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="698"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>ボリューム: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="701"/>
         <source>Open volume file</source>
         <translation>ボリュームファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="826"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="840"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>ボリュームを読み込みました: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="868"/>
         <source>MRHead (demo)</source>
         <translation>MRHead（デモ）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="871"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1016"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="885"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1030"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1017"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="886"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1031"/>
         <source>Run the active contour.</source>
         <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="875"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1032"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="889"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1046"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="878"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="892"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1047"/>
         <source>Resume the active contour execution.</source>
         <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="881"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="895"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="882"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="889"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="903"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
         <source>Converge</source>
         <translation>収束</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="890"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="904"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1021"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1035"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1027"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1041"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="921"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="377"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="935"/>
         <source>Segmentation</source>
         <translation>セグメンテーション</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1001"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1015"/>
         <source>Preparing the segmentation...</source>
         <translation>セグメンテーションを準備しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1036"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1028"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1042"/>
         <source>Suspend execution and display the current state.</source>
         <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="569"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="583"/>
         <source>Open &amp;raw volume...</source>
         <translation>生ボリュームを開く(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="198"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="203"/>
         <source>Volume</source>
         <translation>ボリューム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="265"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="270"/>
         <source>Iteration %1</source>
         <translation>反復 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="270"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="275"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>反復 %1 (%2)、%3 秒、内側の平均 %4、外側の平均 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="291"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="296"/>
         <source>Segmentation failed: %1</source>
         <translation>セグメンテーションに失敗しました: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="571"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="585"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>ボクセルの生ファイルを読み込みます。ファイルにサイズとボクセル型が含まれていないため、入力が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="582"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="596"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="629"/>
         <source>Images (%1)</source>
         <translation>画像 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="632"/>
         <source>Open image series</source>
         <translation>画像シリーズを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="644"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="658"/>
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="778"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="675"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="716"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="751"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="792"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="675"/>
         <source>No supported image found in this folder.</source>
         <translation>このフォルダーにサポートされている画像が見つかりません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="734"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>生ボリューム (*.raw *.bin *.vol *.img *.dat);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="722"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="736"/>
         <source>Open raw volume</source>
         <translation>生ボリュームを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
         <source>Loading the volume...</source>
         <translation>ボリュームを読み込んでいます...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1167"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1181"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>ボクセル (%1, %2, %3)   値: %4</translation>
     </message>

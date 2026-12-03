@@ -45,16 +45,16 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     auto* innerSelector = new ColorSelectorWidget(this, toQColor(config_.contour.innerColor));
 
     auto* outerGroup = makeBoundaryGroup(
-        tr("Outer Contour"),
+        tr("Outer boundary"),
         tr("Boundary just outside the segmented region. Also the color of the surface in the "
            "projection."),
         config_.contour.outerVisible, outerSelector);
 
     auto* innerGroup =
-        makeBoundaryGroup(tr("Inner Contour"), tr("Boundary just inside the segmented region."),
+        makeBoundaryGroup(tr("Inner boundary"), tr("Boundary just inside the segmented region."),
                           config_.contour.innerVisible, innerSelector);
 
-    auto* sourceRadio = new QRadioButton(tr("Source"));
+    auto* sourceRadio = new QRadioButton(tr("Original"));
     auto* preprocessedRadio = new QRadioButton(tr("Preprocessed"));
 
     sourceRadio->setToolTip(tr("Show the volume as it was loaded."));
@@ -68,14 +68,14 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     backgroundLayout->addWidget(sourceRadio);
     backgroundLayout->addWidget(preprocessedRadio);
 
-    backgroundGroup_ = new QGroupBox(tr("Image:"));
+    backgroundGroup_ = new QGroupBox(tr("Volume shown"));
     backgroundGroup_->setLayout(backgroundLayout);
     backgroundGroup_->setEnabled(false); // until the window tells that the volume is downscaled
 
     auto* layout = new QVBoxLayout(this);
-    layout->addWidget(backgroundGroup_);
     layout->addWidget(outerGroup);
     layout->addWidget(innerGroup);
+    layout->addWidget(backgroundGroup_);
     layout->addStretch();
 
     connect(sourceRadio, &QRadioButton::toggled, this,

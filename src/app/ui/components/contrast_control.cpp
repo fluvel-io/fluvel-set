@@ -35,7 +35,7 @@ ContrastControl::ContrastControl(QWidget* parent)
     histogram_->setToolTip(tr("Number of voxels for each value.") + QLatin1Char(' ') +
                            tr("Drag the tinted part to move the displayed range."));
 
-    logCheck_ = new QCheckBox(tr("Log scale"), this);
+    logCheck_ = new QCheckBox(tr("Log histogram"), this);
     logCheck_->setToolTip(tr("Draw the histogram on a logarithmic scale, which shows the small "
                              "numbers of voxels next to the large ones."));
 
@@ -62,13 +62,13 @@ ContrastControl::ContrastControl(QWidget* parent)
 
     auto* grid = new QGridLayout(this);
     grid->addWidget(histogram_, 0, 0, 1, 2);
-    grid->addWidget(slider_, 1, 0, 1, 2);
-    grid->addWidget(new QLabel(tr("Minimum"), this), 2, 0);
-    grid->addWidget(lowSpin_, 2, 1);
-    grid->addWidget(new QLabel(tr("Maximum"), this), 3, 0);
-    grid->addWidget(highSpin_, 3, 1);
-    grid->addWidget(resetButton_, 4, 0, 1, 2);
-    grid->addWidget(logCheck_, 5, 0, 1, 2);
+    grid->addWidget(logCheck_, 1, 0, 1, 2);
+    grid->addWidget(slider_, 2, 0, 1, 2);
+    grid->addWidget(new QLabel(tr("Minimum"), this), 3, 0);
+    grid->addWidget(lowSpin_, 3, 1);
+    grid->addWidget(new QLabel(tr("Maximum"), this), 4, 0);
+    grid->addWidget(highSpin_, 4, 1);
+    grid->addWidget(resetButton_, 5, 0, 1, 2);
     grid->setRowStretch(6, 1);
 
     connect(histogram_, &HistogramStrip::windowShiftRequested, this, &ContrastControl::shiftWindow);

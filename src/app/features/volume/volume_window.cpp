@@ -35,6 +35,7 @@
 #include <QDropEvent>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenuBar>
@@ -48,6 +49,7 @@
 #include <QTimer>
 #include <QToolBar>
 #include <QUrl>
+#include <QVBoxLayout>
 #include <QWidget>
 
 #include <algorithm>
@@ -71,6 +73,9 @@ namespace fluvel
 
 namespace
 {
+
+/// Version of the saved layout of the docks: a layout of another version is not restored.
+constexpr int kLayoutVersion = 2;
 
 /// What a drop on the window contains, and so how it is opened.
 enum class DropKind
@@ -303,7 +308,8 @@ VolumeWindow::VolumeWindow(QWidget* parent)
         restoreGeometry(settings.value("ui_geometry/volume_window").toByteArray());
 
     if (settings.contains("ui_geometry/volume_window_state"))
-        restoreState(settings.value("ui_geometry/volume_window_state").toByteArray());
+        restoreState(settings.value("ui_geometry/volume_window_state").toByteArray(),
+                     kLayoutVersion);
 }
 
 VolumeWindow::~VolumeWindow() = default;
@@ -361,13 +367,30 @@ void VolumeWindow::setupDocks()
     displayWidget_ =
         new VolumeDisplayWidget(ApplicationSettings::instance().volumeSettings().display, this);
 
-    auto* displayDock = new QDockWidget(tr("Display"), this);
-    displayDock->setObjectName("volume_dock_display");
-    displayDock->setWidget(displayWidget_);
+    // The settings of the display form a panel on the right, as in the image and video windows:
+    // the intensity window of the images, then the display of the segmentation. The docks are
+    // for the views.
+    auto* intensityGroup = new QGroupBox(tr("Intensity window"));
+    auto* intensityLayout = new QVBoxLayout(intensityGroup);
+    intensityLayout->addWidget(contrastControl_);
 
-    auto* contrastDock = new QDockWidget(tr("Contrast"), this);
-    contrastDock->setObjectName("volume_dock_contrast");
-    contrastDock->setWidget(contrastControl_);
+    auto* segmentationGroup = new QGroupBox(tr("Segmentation"));
+    auto* segmentationLayout = new QVBoxLayout(segmentationGroup);
+    segmentationLayout->addWidget(displayWidget_);
+
+    auto* panel = new QWidget;
+    auto* panelLayout = new QVBoxLayout(panel);
+    panelLayout->addWidget(intensityGroup);
+    panelLayout->addWidget(segmentationGroup);
+    panelLayout->addStretch();
+
+    auto* panelDock = new QDockWidget(tr("Display panel"), this);
+    panelDock->setObjectName("volume_dock_panel");
+    panelDock->setWidget(panel);
+
+    // Fixed on the right, without title bar: it is shown or hidden, not moved.
+    panelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    panelDock->setTitleBarWidget(new QWidget(panelDock));
 
     // The three slice views look at the same point.
     cursor_ = new VolumeCursor(this);
@@ -501,27 +524,19 @@ void VolumeWindow::setupDocks()
             });
 #endif
 
-    // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
-    splitDockWidget(mipDock, contrastDock, Qt::Vertical);
+    // The panel takes the whole height of the right side, next to the 2 x 2 grid of the views.
+    addDockWidget(Qt::RightDockWidgetArea, panelDock);
+    setCorner(Qt::TopRightCorner, Qt::RightDockWidgetArea);
+    setCorner(Qt::BottomRightCorner, Qt::RightDockWidgetArea);
 
-    // The display settings share the tab of the contrast.
-    tabifyDockWidget(contrastDock, displayDock);
-    contrastDock->raise();
+    // The display button of the control bar shows or hides the panel, and follows it.
+    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, panelDock,
+            &QDockWidget::setVisible);
 
-    // The display button of the control bar shows or hides the display dock, and follows it.
-    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, displayDock,
-            [displayDock](bool shown)
-            {
-                displayDock->setVisible(shown);
-
-                if (shown)
-                    displayDock->raise();
-            });
-
-    connect(displayDock, &QDockWidget::visibilityChanged, configurationActions_,
+    connect(panelDock, &QDockWidget::visibilityChanged, configurationActions_,
             &ConfigurationActionsWidget::setDisplayPanelChecked);
 
-    configurationActions_->setDisplayPanelChecked(displayDock->isVisible());
+    configurationActions_->setDisplayPanelChecked(panelDock->isVisible());
 
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
@@ -530,8 +545,7 @@ void VolumeWindow::setupDocks()
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     docks.append(viewer3dDock);
 #endif
-    docks.append(contrastDock);
-    docks.append(displayDock);
+    docks.append(panelDock);
 
     for (QDockWidget* dock : docks)
         viewMenu->addAction(dock->toggleViewAction());
@@ -1359,7 +1373,7 @@ void VolumeWindow::closeEvent(QCloseEvent* event)
     if (!wasFocused)
         settings.setValue("ui_geometry/volume_window", saveGeometry());
 
-    settings.setValue("ui_geometry/volume_window_state", saveState());
+    settings.setValue("ui_geometry/volume_window_state", saveState(kLayoutVersion));
 
     emit volumeWindowClosed();
     QMainWindow::closeEvent(event);
