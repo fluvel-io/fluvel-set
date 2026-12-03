@@ -42,6 +42,9 @@ public:
     /// Widget that configures the source (page of the configuration stack).
     [[nodiscard]] virtual QWidget* configWidget() = 0;
 
+    /// Controls shown under the viewer for this source (timeline, volume...), or nullptr.
+    [[nodiscard]] virtual QWidget* controlsWidget() { return nullptr; }
+
     /// True when the current selection is enough to start the source.
     [[nodiscard]] virtual bool canStart() const = 0;
 
@@ -53,6 +56,9 @@ public:
 
     /// Message of the status bar when the source has started.
     [[nodiscard]] virtual QString startedMessage(const StreamingInfo& info) const = 0;
+
+    /// Frame rate announced by the source itself, when the stream does not report one (0 if unknown).
+    [[nodiscard]] virtual double frameRateHint() const { return 0.0; }
 
     /// Refreshes the widgets of the panel from the state of the controller.
     virtual void refresh()
@@ -87,6 +93,15 @@ signals:
 
     /// The user asked to apply the selection to the active source now, if it differs.
     void applyRequested();
+
+    /// The user asked to start this source now (a file was opened or dropped).
+    void startRequested();
+
+    /// The information that describes the active source changed: refresh the buttons and the title.
+    void infoChanged();
+
+    /// A short message to show on the viewer (volume, seek position, play/pause...).
+    void notificationRequested(const QString& message);
 };
 
 } // namespace fluvel

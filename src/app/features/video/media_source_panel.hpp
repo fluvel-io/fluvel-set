@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "video_source_panel.hpp"
+
+#include <QElapsedTimer>
+#include <QIcon>
+#include <QMediaPlayer>
+#include <QString>
+#include <QTimer>
+
+class QComboBox;
+class QCompleter;
+class QLabel;
+class QMenu;
+class QPoint;
+class QUrl;
+class QPushButton;
+class QStringListModel;
+class QWidget;
+
+namespace fluvel
+{
+
+class AnimatedPushButton;
+class AudioVolumeSlider;
+class ClickableLabel;
+class FullscreenVideoControlBar;
+class TimelineSlider;
+class VideoController;
+
+/**
+ * @brief Media source of the video window: file or URL, playback and audio.
+ *
+ * Owns the file/URL selection with its history, the playback controls shown under the viewer
+ * (play/pause, timeline, volume), and drives the matching controls of the fullscreen bar.
+ */
+class MediaSourcePanel : public VideoSourcePanel
+{
+    Q_OBJECT
+
+public:
+    explicit MediaSourcePanel(QObject* parent = nullptr);
+
+    /**
+     * @brief Connects the panel to the controller and to the fullscreen bar.
+     *
+     * Must be called once, before applyInitialAudioSettings() and connectController().
+     *
+     * @param dialogParent Parent of the dialogs opened by the panel.
+     */
+    void bind(VideoController* controller, FullscreenVideoControlBar* fullscreenBar,
+              QWidget* dialogParent);
+
+    /// Applies the saved volume and mute state to the widgets and to the controller.
+    void applyInitialAudioSettings();
+
+    /// Connects the signals of the controller (playback, audio, media information).
+    void connectController();
+
+    [[nodiscard]] SourceType type() const override;
+    [[nodiscard]] QString label() const override;
+    [[nodiscard]] QIcon icon() const override;
+    [[nodiscard]] QWidget* configWidget() override;
+    [[nodiscard]] QWidget* controlsWidget() override;
+    [[nodiscard]] bool canStart() const override;
+    [[nodiscard]] SourceConfig config() const override;
+    [[nodiscard]] QString title(const StreamingInfo& info) const override;
+    [[nodiscard]] QString startedMessage(const StreamingInfo& info) const override;
+    [[nodiscard]] double frameRateHint() const override;
+
+    void onStreamingStarted(const StreamingInfo& info) override;
+    void onStreamingStopped() override;
+    void onSourceFailed(const SourceInfo& info) override;
+    void save() override;
+
+    /// Opens a video file: checks it, puts it in the selector and asks to start it.
+    void openMediaFile(const QString& filename);
+
+    /// Forgets the information of the previous media.
+    void resetInfo();
+
+    /// Shows, hides and enables the playback controls (under the viewer and fullscreen).
+    void updateControls(bool mediaMode);
+
+    /// False when the same media error was just reported (the backend repeats some of them).
+    bool shouldShowError(const MediaPlayerErrorInfo& errorInfo);
+
+    // Actions of the shortcuts.
+    void togglePause();
+    void toggleMute();
+    void stepPlayback(qint64 deltaMs);
+    void stepVolume(int deltaPercent);
+
+private:
+    /// Defines how the media duration label is displayed.
+    enum class TimeDisplayMode
+    {
+        TotalDuration, ///< Show the total media duration.
+        RemainingTime  ///< Show the remaining playback time.
+    };
+
+    /// Last media error shown, to avoid repeating it.
+    struct LastReportedError
+    {
+        QString source;
+        QString message;
+        QElapsedTimer timer;
+    };
+
+    void openFile();
+
+    void updateSourceCompleter();
+    void onSourceContextMenuRequested(const QPoint& pos);
+    void addSourceToHistory(const QUrl& url);
+    void loadSourceHistory();
+    void saveSourceHistory();
+
+    QString lastVideoDirectory() const;
+    void saveLastVideoDirectory(const QString& directory);
+
+    void onMediaInfoChanged(const MediaInfo& info);
+    void onPlaybackStateChanged(QMediaPlayer::PlaybackState state);
+    void onResumeAvailable(qint64 positionMs);
+    void onPlaybackPositionChanged(qint64 pos);
+    void updatePlayPauseButton(bool paused);
+    void toggleTimeDisplayMode();
+    void updateDurationLabel();
+
+    void volumeRequested(int value);
+    void onVolumeChanged(float volume);
+    void onMutedChanged(bool muted);
+    void updateVolumeIcon(int volume, bool muted);
+    void saveAudioSettings();
+
+    VideoController* controller_{nullptr};
+    FullscreenVideoControlBar* fullscreenBar_{nullptr};
+    QWidget* dialogParent_{nullptr};
+
+    // Configuration widget: file and URL.
+    QWidget* configWidget_{nullptr};
+    AnimatedPushButton* openFileButton_{nullptr};
+    QComboBox* urlCombo_{nullptr};
+    QIcon clearHistoryIcon_;
+    QStringListModel* sourceCompleterModel_{nullptr};
+    QCompleter* sourceCompleter_{nullptr};
+
+    // Controls under the viewer.
+    QWidget* controlsWidget_{nullptr};
+
+    AnimatedPushButton* playPauseButton_{nullptr};
+    QIcon resumeIcon_;
+    QIcon pauseIcon_;
+    QIcon resumeIconLight_;
+    QIcon pauseIconLight_;
+
+    TimelineSlider* playbackSlider_{nullptr};
+    QLabel* playbackPositionLabel_{nullptr};
+    QLabel* playbackSeparatorLabel_{nullptr};
+    ClickableLabel* playbackDurationLabel_{nullptr};
+
+    QPushButton* volumeButton_{nullptr};
+    AudioVolumeSlider* volumeSlider_{nullptr};
+    QLabel* volumeLabel_{nullptr};
+    QMenu* volumeMenu_{nullptr};
+
+    QIcon volumeMuteIcon_;
+    QIcon volumeLowIcon_;
+    QIcon volumeMediumIcon_;
+    QIcon volumeHighIcon_;
+
+    QTimer saveAudioSettingsTimer_;
+
+    MediaInfo mediaInfo_{};
+    TimeDisplayMode timeDisplayMode_{TimeDisplayMode::TotalDuration};
+    LastReportedError lastReportedError_{};
+};
+
+} // namespace fluvel

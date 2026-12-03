@@ -47,6 +47,7 @@ struct StreamingInfo;
 struct DisplayFrame;
 class VideoController;
 class CameraSourcePanel;
+class MediaSourcePanel;
 class VideoSettingsDialog;
 class ConfigurationActionsWidget;
 class DisplaySettingsWidget;
@@ -76,34 +77,6 @@ struct SavedFormat
     {
         return resolution.isValid() && pixelFormat != QVideoFrameFormat::Format_Invalid;
     }
-};
-
-/**
- * @brief Stores information about the last reported error.
- *
- * This structure is used to suppress duplicate error notifications
- * occurring within a short time interval.
- *
- * Two errors are considered duplicates when they originate from the
- * same source and report the same message within the configured
- * deduplication window.
- */
-struct LastReportedError
-{
-    /**
-     * @brief Source associated with the error.
-     */
-    QString source;
-
-    /**
-     * @brief Error message used for duplicate detection.
-     */
-    QString message;
-
-    /**
-     * @brief Time elapsed since the error was last reported.
-     */
-    QElapsedTimer timer;
 };
 
 /**
@@ -157,15 +130,6 @@ protected:
     void closeEvent(QCloseEvent* event) override;
 
 private:
-    /**
-     * @brief Defines how the media duration label is displayed.
-     */
-    enum class TimeDisplayMode
-    {
-        TotalDuration, ///< Show the total media duration.
-        RemainingTime  ///< Show the remaining playback time.
-    };
-
     void onDownscaleChanged(const DownscaleParams& downscaleParams);
 
     void setupWindow();
@@ -190,8 +154,8 @@ private:
     void updateApplyButton();
     void refreshUi();
 
-    void openFile();
-    void openMediaFile(const QString& filename);
+    // Starts the media chosen in the media panel (restarts the source if one is running).
+    void onMediaStartRequested();
 
     void onToggleStreaming();
 #ifdef FLUVEL_USE_FFMPEG
@@ -228,52 +192,9 @@ private:
     void onCameraError(const CameraErrorInfo& errorInfo);
     void onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo);
 
-    bool shouldShowMediaError(const MediaPlayerErrorInfo& errorInfo);
-
     // Application-level errors
     void onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec);
     void onStreamingLost(const StreamingInfo& streamingInfo, double frameAgeSec);
-
-    void updateSourceCompleter();
-    void onSourceContextMenuRequested(const QPoint& pos);
-
-    void onMediaInfoChanged(const MediaInfo& info);
-
-    /**
-     * @brief Asks whether to resume an unfinished media.
-     *
-     * The question does not block playback: the media plays from the start
-     * until the user answers.
-     *
-     * @param positionMs Position at which playback can resume.
-     */
-    void onResumeAvailable(qint64 positionMs);
-
-    //
-    // Media playback
-    //
-
-    void togglePause();
-    void onPlaybackStateChanged(QMediaPlayer::PlaybackState state);
-    void updatePlayPauseButton(bool paused);
-
-    void onPlaybackPositionChanged(qint64 pos);
-
-    void toggleTimeDisplayMode();
-    void updateDurationLabel();
-
-    void updateMediaBar();
-
-    //
-    // Audio
-    //
-
-    void volumeRequested(int value);
-    void onVolumeChanged(float volume);
-    void updateVolumeIcon(int volume, bool muted);
-
-    void toggleMute();
-    void onMutedChanged(bool muted);
 
     //
     // Fullscreen
@@ -290,42 +211,11 @@ private:
     void updateFullscreenBar();
 
     //
-    // Shortcut actions
-    //
-
-    /**
-     * @brief Seeks the current media by a relative time offset.
-     *
-     * The target position is clamped to the valid playback range before
-     * requesting the seek. A HUD notification is displayed immediately
-     * using the requested position to provide responsive user feedback,
-     * while the actual playback position is updated asynchronously by
-     * the media backend.
-     *
-     * @param deltaMs Relative seek offset, in milliseconds.
-     */
-    void stepPlayback(qint64 deltaMs);
-
-    void stepVolume(int deltaPercent);
-
-    //
     // Persistent settings
     //
 
-
-    void addSourceToHistory(const QUrl& url);
-    void loadSourceHistory();
-    void saveSourceHistory();
-
     void loadLastSourceType();
     void saveLastSourceType();
-
-
-    QString lastVideoDirectory() const;
-    void saveLastVideoDirectory(const QString& directory);
-
-    void applyInitialAudioSettings();
-    void saveAudioSettings();
 
     //
     // Window title
@@ -335,9 +225,6 @@ private:
     QString buildSourceTitle() const;
     QString sourceTitle(const StreamingInfo& info) const;
     void appendStreamingInfo(QString& title, const StreamingInfo& info) const;
-
-    QStringListModel* sourceCompleterModel_{nullptr};
-    QCompleter* sourceCompleter_{nullptr};
 
     VideoSettingsDialog* videoSettingsDialog_{nullptr};
 
@@ -349,10 +236,7 @@ private:
 
     CameraSourcePanel* cameraPanel_{nullptr};
 
-    AnimatedPushButton* openFileButton_{nullptr};
-    QComboBox* urlCombo_{nullptr};
-    QIcon clearHistoryIcon_;
-    QWidget* fileUrlConfigWidget_{nullptr};
+    MediaSourcePanel* mediaPanel_{nullptr};
 
     QWidget* sourceConfigWidget_{nullptr};
     QStackedLayout* sourceConfigStack_{nullptr};
@@ -387,38 +271,7 @@ private:
 
     SourceConfig sourceConfig_{};
 
-    LastReportedError lastReportedError_{};
-
     StreamingInfo streamingInfo_{};
-    MediaInfo mediaInfo_{};
-
-    QWidget* mediaControlsWidget_{nullptr};
-
-    AnimatedPushButton* playPauseButton_{nullptr};
-    QIcon resumeIcon_;
-    QIcon pauseIcon_;
-
-    // Playback
-
-    TimelineSlider* playbackSlider_{nullptr};
-
-    QLabel* playbackPositionLabel_{nullptr};
-    ClickableLabel* playbackDurationLabel_{nullptr};
-
-    // Audio
-
-    QPushButton* volumeButton_{nullptr};
-    AudioVolumeSlider* volumeSlider_{nullptr};
-    QLabel* volumeLabel_{nullptr};
-    QMenu* volumeMenu_{nullptr};
-
-    QIcon volumeMuteIcon_;
-    QIcon volumeLowIcon_;
-    QIcon volumeMediumIcon_;
-    QIcon volumeHighIcon_;
-
-    QTimer saveAudioSettingsTimer_;
-
     QWidget* controlBar_{nullptr};
 
     // Fullscreen
@@ -433,12 +286,6 @@ private:
 
     QIcon startIconLight_;
     QIcon stopIconLight_;
-
-    QIcon resumeIconLight_;
-    QIcon pauseIconLight_;
-
-    TimeDisplayMode timeDisplayMode_{TimeDisplayMode::TotalDuration};
-    QLabel* playbackSeparatorLabel_{nullptr};
 
     VideoShortcutManager shortcutManager_;
 };

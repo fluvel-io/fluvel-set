@@ -375,6 +375,8 @@ if(FLUVEL_ENABLE_MEDIA_SOURCE)
         ${VIDEO_DIR}/media_resume_store.hpp
         ${VIDEO_DIR}/media_video_source.cpp
         ${VIDEO_DIR}/media_video_source.hpp
+        ${VIDEO_DIR}/media_source_panel.cpp
+        ${VIDEO_DIR}/media_source_panel.hpp
     )
 endif()
 

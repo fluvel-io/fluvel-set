@@ -6,29 +6,24 @@
 #include "application_settings.hpp"
 #include "autofit_behavior.hpp"
 #include "camera_source_panel.hpp"
-#include "clickable_label.hpp"
 #include "configuration_actions_widget.hpp"
 #include "display_settings_widget.hpp"
 #include "drag_drop_behavior.hpp"
-#include "file_utils.hpp"
 #include "frame_rendering_utils.hpp"
 #include "fullscreen_behavior.hpp"
 #include "fullscreen_video_control_bar.hpp"
 #include "icon_loader.hpp"
 #include "interaction_set.hpp"
+#include "media_source_panel.hpp"
 #include "pan_behavior.hpp"
 #include "pixel_info_behavior.hpp"
 #include "preferences_dialog.hpp"
 #include "qcolor_utils.hpp"
 #include "qimage_utils.hpp"
-#include "time_utils.hpp"
-#include "timeline_slider.hpp"
 #include "video_controller.hpp"
 #include "video_format_utils.hpp"
 #include "video_settings_dialog.hpp"
 #include "video_types.hpp"
-#include "audio_volume_controller.hpp"
-#include "audio_volume_slider.hpp"
 
 #include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
@@ -36,13 +31,8 @@
 
 #include <QAbstractItemView>
 #include <QComboBox>
-#include <QCompleter>
-#include <QFileDialog>
-#include <QFileInfo>
 #include <QGraphicsOpacityEffect>
 #include <QLabel>
-#include <QLineEdit>
-#include <QMenu>
 #include <QMessageBox>
 #include <QPropertyAnimation>
 #include <QPushButton>
@@ -50,25 +40,16 @@
 #include <QSlider>
 #include <QStackedLayout>
 #include <QStatusBar>
-#include <QStringListModel>
 #include <QToolButton>
 #include <QVBoxLayout>
-#include <QWidgetAction>
 
 #include <utility>
 
 namespace
 {
 constexpr auto kLastSourceTypeKey = "sources/last_type";
-constexpr auto kSourceHistoryKey = "sources/history";
-constexpr auto kLastVideoDirectory = "video/last_directory";
 
-constexpr auto kVolumeKey = "media/volume";
-constexpr auto kMutedKey = "media/muted";
 
-constexpr int kDefaultVolume{50};
-constexpr bool kDefaultMuted{false};
-constexpr int kSaveAudioSettingsDelayMs{3000};
 
 constexpr int kControlSpacing{6};
 constexpr int kSectionSpacing{12};
@@ -85,8 +66,6 @@ VideoWindow::VideoWindow(QWidget* parent)
     , shortcutManager_(this)
 
 {
-    saveAudioSettingsTimer_.setSingleShot(true);
-
     setupWindow();
     restoreSettings();
 
@@ -96,8 +75,7 @@ VideoWindow::VideoWindow(QWidget* parent)
     setupLayout();
 
     cameraPanel_->bind(videoController_, fullscreenBar_->cameraSelector());
-
-    loadSourceHistory();
+    mediaPanel_->bind(videoController_, fullscreenBar_, this);
 
     applyInitialSettings();
     setupConnections();
@@ -129,13 +107,14 @@ void VideoWindow::createUi()
 
     cameraPanel_ = new CameraSourcePanel(this);
 
-    QIcon videoIcon = il::loadIcon("video-x-generic-symbolic", ":/icons/file/video-symbolic.svg");
+    mediaPanel_ = new MediaSourcePanel(this);
 
     sourceTypeCombo_ = new QComboBox(this);
     sourceTypeCombo_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     sourceTypeCombo_->addItem(cameraPanel_->icon(), cameraPanel_->label(),
                               QVariant::fromValue(cameraPanel_->type()));
-    sourceTypeCombo_->addItem(videoIcon, tr("File / URL"), QVariant::fromValue(SourceType::Media));
+    sourceTypeCombo_->addItem(mediaPanel_->icon(), mediaPanel_->label(),
+                              QVariant::fromValue(mediaPanel_->type()));
     sourceTypeCombo_->setToolTip(tr("Select a camera, video file, or network stream."));
 
     auto* sourceTypeLayout = new QHBoxLayout;
@@ -145,69 +124,11 @@ void VideoWindow::createUi()
     sourceTypeWidget_ = new QWidget;
     sourceTypeWidget_->setLayout(sourceTypeLayout);
 
-    openFileButton_ = new AnimatedPushButton(tr("Open..."));
-    openFileButton_->setIcon(
-        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg"));
-    openFileButton_->setToolTip(tr("Select a local video file."));
-
-    QIcon networkIcon = il::loadIcon(":/icons/actions/globe-symbolic.svg");
-
-    urlCombo_ = new QComboBox(this);
-
-    urlCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    urlCombo_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-    urlCombo_->setMinimumContentsLength(30);
-
-    urlCombo_->setEditable(true);
-
-    urlCombo_->lineEdit()->addAction(networkIcon, QLineEdit::LeadingPosition);
-
-    urlCombo_->lineEdit()->setPlaceholderText(
-        "https://video.mp4  https://stream.m3u8  rtsp://camera/live");
-
-    urlCombo_->setToolTip(tr("Media URL examples:\n\n"
-                             "HTTP video:\n"
-                             "https://host/video.mp4\n\n"
-                             "HLS stream:\n"
-                             "https://host/stream.m3u8\n\n"
-                             "RTSP stream:\n"
-                             "rtsp://host/camera/live\n\n"
-                             "Local network camera:\n"
-                             "https://192.168.1.110:8080/video\n"
-                             "rtsp://192.168.1.110:1935/live"));
-
-    urlCombo_->lineEdit()->setClearButtonEnabled(true);
-
-    urlCombo_->lineEdit()->setContextMenuPolicy(Qt::CustomContextMenu);
-
-    clearHistoryIcon_ = il::loadIcon(QIcon::ThemeIcon::EditClear,
-                                     ":/icons/actions/edit-clear-history-symbolic.svg");
-
-    connect(urlCombo_->lineEdit(), &QWidget::customContextMenuRequested, this,
-            &VideoWindow::onSourceContextMenuRequested);
-
-    sourceCompleterModel_ = new QStringListModel(this);
-
-    sourceCompleter_ = new QCompleter(sourceCompleterModel_, urlCombo_);
-    sourceCompleter_->setCaseSensitivity(Qt::CaseInsensitive);
-    sourceCompleter_->setCompletionMode(QCompleter::PopupCompletion);
-
-    urlCombo_->setCompleter(sourceCompleter_);
-
-    auto* fileUrlConfigLayout = new QHBoxLayout;
-    fileUrlConfigLayout->setContentsMargins(0, 0, 0, 0);
-    fileUrlConfigLayout->setSpacing(kSectionSpacing);
-
-    fileUrlConfigLayout->addWidget(openFileButton_);
-    fileUrlConfigLayout->addWidget(urlCombo_, 1);
-    fileUrlConfigWidget_ = new QWidget;
-    fileUrlConfigWidget_->setLayout(fileUrlConfigLayout);
-
     sourceConfigStack_ = new QStackedLayout;
     sourceConfigStack_->setContentsMargins(0, 0, 0, 0);
 
     sourceConfigStack_->addWidget(cameraPanel_->configWidget());
-    sourceConfigStack_->addWidget(fileUrlConfigWidget_);
+    sourceConfigStack_->addWidget(mediaPanel_->configWidget());
 
     sourceConfigWidget_ = new QWidget;
     sourceConfigWidget_->setLayout(sourceConfigStack_);
@@ -274,105 +195,6 @@ void VideoWindow::createUi()
 
     videoSettingsDialog_ = new VideoSettingsDialog(config.compute, this);
 
-    // --- Play/Pause button ---
-
-    resumeIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackStart,
-                               ":/icons/media/media-playback-start-symbolic.svg");
-
-    pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
-                              ":/icons/media/media-playback-pause-symbolic.svg");
-
-    resumeIconLight_ =
-        il::loadIcon(":/icons/media/media-playback-start-symbolic.svg", il::IconMode::Light);
-
-    pauseIconLight_ =
-        il::loadIcon(":/icons/media/media-playback-pause-symbolic.svg", il::IconMode::Light);
-
-    playPauseButton_ = new AnimatedPushButton;
-    playPauseButton_->setTransitionEffect(TransitionEffect::Flip);
-    playPauseButton_->setClickAnimation(ClickAnimation::None);
-    playPauseButton_->setIcon(resumeIcon_);
-
-    // --- Playback widgets ---
-    playbackSlider_ = new TimelineSlider(this, ui::Appearance::Native);
-    playbackSlider_->setMinimumWidth(250);
-
-    const QString positionPlaceholder("0:00:00");
-    const QString durationPlaceholder("-0:00:00");
-
-    playbackPositionLabel_ = new QLabel(positionPlaceholder);
-    playbackDurationLabel_ = new ClickableLabel(durationPlaceholder);
-
-    QFontMetrics fm(font());
-
-    // Reserve enough space to avoid layout shifts when the
-    // displayed time format changes (e.g. when crossing one hour).
-    const int positionTextWidth = fm.horizontalAdvance(positionPlaceholder);
-    playbackPositionLabel_->setMinimumWidth(positionTextWidth);
-
-    const int durationTextWidth = fm.horizontalAdvance(durationPlaceholder);
-    playbackDurationLabel_->setMinimumWidth(durationTextWidth);
-
-    playbackPositionLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    playbackDurationLabel_->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-
-    playbackSeparatorLabel_ = new QLabel("/");
-
-    // --- Volume widgets ---
-    volumeMuteIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::AudioVolumeMuted, ":/icons/status/audio-volume-muted.svg");
-
-    volumeLowIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::AudioVolumeLow, ":/icons/status/audio-volume-low.svg");
-
-    volumeMediumIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::AudioVolumeMedium, ":/icons/status/audio-volume-medium.svg");
-
-    volumeHighIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::AudioVolumeHigh, ":/icons/status/audio-volume-high.svg");
-
-    volumeButton_ = new QPushButton(this);
-    volumeButton_->setContextMenuPolicy(Qt::CustomContextMenu);
-
-    volumeSlider_ = new AudioVolumeSlider(this, ui::Appearance::Native);
-    volumeSlider_->setRange(0, 100);
-    volumeSlider_->setFixedWidth(150);
-
-    volumeLabel_ = new QLabel("100%");
-    volumeLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    volumeLabel_->setFixedWidth(volumeLabel_->fontMetrics().horizontalAdvance("100%"));
-
-    volumeMenu_ = new QMenu(this);
-
-    auto* popupWidget = new QWidget;
-
-    auto* popupLayout = new QHBoxLayout(popupWidget);
-    popupLayout->addWidget(volumeSlider_);
-    popupLayout->addWidget(volumeLabel_);
-    popupLayout->setContentsMargins(8, 8, 8, 8);
-
-    auto* action = new QWidgetAction(volumeMenu_);
-    action->setDefaultWidget(popupWidget);
-
-    volumeMenu_->addAction(action);
-
-    mediaControlsWidget_ = new QWidget(this);
-
-    auto* mediaLayout = new QHBoxLayout(mediaControlsWidget_);
-    mediaLayout->setContentsMargins(6, 4, 0, 0);
-    mediaLayout->setSpacing(kControlSpacing);
-
-    mediaLayout->addWidget(playPauseButton_);
-    mediaLayout->addSpacing(kControlSpacing);
-    mediaLayout->addWidget(volumeButton_);
-
-    mediaLayout->addSpacing(2 * kControlSpacing);
-
-    mediaLayout->addWidget(playbackPositionLabel_);
-    mediaLayout->addWidget(playbackSeparatorLabel_);
-    mediaLayout->addWidget(playbackDurationLabel_);
-    mediaLayout->addWidget(playbackSlider_, 1);
-
     setStatusBar(new QStatusBar(this));
     statusBar()->setStyleSheet("border: none;");
 }
@@ -410,8 +232,6 @@ void VideoWindow::setupView()
     fullscreenBar_->hide();
 
     fullscreenBar_->startStopButton()->setIcon(startIconLight_);
-    fullscreenBar_->playPauseButton()->setIcon(resumeIconLight_);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
 
     fullscreenOpacity_ = new QGraphicsOpacityEffect(fullscreenBar_);
     fullscreenOpacity_->setOpacity(0.0);
@@ -525,7 +345,7 @@ void VideoWindow::setupLayout()
     imageLayout->setSpacing(0);
 
     imageLayout->addWidget(imageViewer_, 1);
-    imageLayout->addWidget(mediaControlsWidget_);
+    imageLayout->addWidget(mediaPanel_->controlsWidget());
 
     //
     // Content area
@@ -578,14 +398,24 @@ void VideoWindow::setupConnections()
                     onApplySelection();
             });
 
-    connect(urlCombo_->lineEdit(), &QLineEdit::textChanged, this,
-            [this]()
+    connect(mediaPanel_, &VideoSourcePanel::configChanged, this,
+            [this]
             {
                 updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
                 updateActionBar();
             });
 
-    connect(openFileButton_, &QPushButton::clicked, this, &VideoWindow::openFile);
+    connect(mediaPanel_, &VideoSourcePanel::startRequested, this, &VideoWindow::onMediaStartRequested);
+
+    connect(mediaPanel_, &VideoSourcePanel::infoChanged, this,
+            [this]
+            {
+                refreshUi();
+                updateWindowTitle();
+            });
+
+    connect(mediaPanel_, &VideoSourcePanel::notificationRequested, imageViewer_,
+            &ImageViewerWidget::showNotification);
 
     connect(toggleStreamingButton_, &QPushButton::clicked, this, &VideoWindow::onToggleStreaming);
 
@@ -604,7 +434,8 @@ void VideoWindow::setupConnections()
             });
 
     // Load a video dropped onto the viewer.
-    connect(imageViewer_, &ImageViewerWidget::imageDropped, this, &VideoWindow::openMediaFile);
+    connect(imageViewer_, &ImageViewerWidget::imageDropped, mediaPanel_,
+            &MediaSourcePanel::openMediaFile);
 
     // --- Streaming events ---
 
@@ -661,56 +492,7 @@ void VideoWindow::setupConnections()
     connect(videoController_, &VideoController::downscaleChanged, this,
             &VideoWindow::onDownscaleChanged);
 
-    connect(videoController_, &VideoController::playbackPositionChanged, this,
-            &VideoWindow::onPlaybackPositionChanged);
-
-    connect(playbackDurationLabel_, &ClickableLabel::clicked, this,
-            &VideoWindow::toggleTimeDisplayMode);
-
-    connect(fullscreenBar_->durationLabel(), &ClickableLabel::clicked, this,
-            &VideoWindow::toggleTimeDisplayMode);
-
-    connect(playbackSlider_, &QSlider::sliderReleased, this,
-            [this]
-            {
-                videoController_->seek(playbackSlider_->value());
-            });
-
-    connect(playbackSlider_, &QSlider::sliderMoved, this,
-            [this]
-            {
-                playbackPositionLabel_->setText(
-                    time_utils::formatDuration(playbackSlider_->value()));
-
-                updateDurationLabel();
-
-                videoController_->seek(playbackSlider_->value());
-            });
-
-    connect(videoController_, &VideoController::mediaInfoChanged, this,
-            &VideoWindow::onMediaInfoChanged);
-
-    connect(volumeSlider_, &QSlider::valueChanged, this, &VideoWindow::volumeRequested);
-
-    connect(volumeButton_, &QPushButton::clicked, this,
-            [this]()
-            {
-                const QPoint pos =
-                    volumeButton_->mapToGlobal(QPoint(0, -volumeMenu_->sizeHint().height()));
-
-                volumeMenu_->popup(pos);
-            });
-
-    connect(volumeButton_, &QWidget::customContextMenuRequested, this,
-            [this]()
-            {
-                toggleMute();
-            });
-
-    connect(playPauseButton_, &QPushButton::clicked, this, &VideoWindow::togglePause);
-
-    connect(videoController_, &VideoController::pausedChanged, this,
-            &VideoWindow::updatePlayPauseButton);
+    mediaPanel_->connectController();
 
     connect(imageViewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
             &VideoWindow::toggleFullscreen);
@@ -734,25 +516,6 @@ void VideoWindow::setupConnections()
     connect(fullscreenBar_->startStopButton(), &QPushButton::clicked, this,
             &VideoWindow::onToggleStreaming);
 
-    connect(fullscreenBar_->playPauseButton(), &QPushButton::clicked, this,
-            &VideoWindow::togglePause);
-
-    connect(fullscreenBar_->playbackSlider(), &QSlider::sliderReleased, this,
-            [this]
-            {
-                videoController_->seek(fullscreenBar_->playbackSlider()->value());
-            });
-
-    connect(fullscreenBar_->playbackSlider(), &QSlider::sliderMoved, this,
-            [this]
-            {
-                const auto value = fullscreenBar_->playbackSlider()->value();
-
-                fullscreenBar_->positionLabel()->setText(time_utils::formatDuration(value));
-
-                videoController_->seek(value);
-            });
-
     connect(fullscreenBar_->mirrorButton(), &QToolButton::toggled, displayBar_,
             &DisplaySettingsWidget::setMirrorModeEnabled);
 
@@ -762,38 +525,23 @@ void VideoWindow::setupConnections()
     connect(fullscreenBar_->overlayButton(), &QToolButton::toggled, displayBar_,
             &DisplaySettingsWidget::setAlgorithmOverlayEnabled);
 
-    connect(fullscreenBar_->volumeController(), &AudioVolumeController::volumeRequested, this,
-            &VideoWindow::volumeRequested);
+    connect(&shortcutManager_, &VideoShortcutManager::playPauseRequested, mediaPanel_,
+            &MediaSourcePanel::togglePause);
 
-    connect(fullscreenBar_->volumeController(), &AudioVolumeController::toggleMuteRequested, this,
-            &VideoWindow::toggleMute);
+    connect(&shortcutManager_, &VideoShortcutManager::toggleMuteRequested, mediaPanel_,
+            &MediaSourcePanel::toggleMute);
 
-    connect(&shortcutManager_, &VideoShortcutManager::playPauseRequested, this,
-            &VideoWindow::togglePause);
+    connect(&shortcutManager_, &VideoShortcutManager::seekRequested, mediaPanel_,
+            &MediaSourcePanel::stepPlayback);
 
-    connect(&shortcutManager_, &VideoShortcutManager::toggleMuteRequested, this,
-            &VideoWindow::toggleMute);
+    connect(&shortcutManager_, &VideoShortcutManager::volumeRequested, mediaPanel_,
+            &MediaSourcePanel::stepVolume);
 
     connect(&shortcutManager_, &VideoShortcutManager::toggleFullscreenRequested, this,
             &VideoWindow::toggleFullscreen);
 
     connect(&shortcutManager_, &VideoShortcutManager::escapeRequested, this,
             &VideoWindow::leaveFullscreen);
-
-    connect(&shortcutManager_, &VideoShortcutManager::seekRequested, this,
-            &VideoWindow::stepPlayback);
-
-    connect(&shortcutManager_, &VideoShortcutManager::volumeRequested, this,
-            &VideoWindow::stepVolume);
-
-    connect(videoController_, &VideoController::volumeChanged, this, &VideoWindow::onVolumeChanged);
-
-    connect(videoController_, &VideoController::mutedChanged, this, &VideoWindow::onMutedChanged);
-
-    connect(&saveAudioSettingsTimer_, &QTimer::timeout, this, &VideoWindow::saveAudioSettings);
-
-    connect(videoController_, &VideoController::playbackStateChanged, this,
-            &VideoWindow::onPlaybackStateChanged);
 
     connect(videoController_, &VideoController::streamingStarted, captureController_,
             [this]
@@ -854,7 +602,7 @@ void VideoWindow::applyInitialSettings()
 
     displayBar_->updateBackgroundAvailability(preprocessing);
 
-    applyInitialAudioSettings();
+    mediaPanel_->applyInitialAudioSettings();
 
     loadLastSourceType();
 
@@ -880,9 +628,6 @@ void VideoWindow::bindApplicationSettingsToController()
 
     connect(&app, &ApplicationSettings::mediaResumeModeChanged, videoController_,
             &VideoController::setMediaResumeMode);
-
-    connect(videoController_, &VideoController::resumeAvailable, this,
-            &VideoWindow::onResumeAvailable);
 
     // Restyled layers (contour colors or visibility changed).
     connect(videoController_, &VideoController::layersUpdated, imageViewer_,
@@ -918,12 +663,12 @@ void VideoWindow::bindUiToApplicationSettings()
 
 void VideoWindow::refreshSourceUi()
 {
-    assert(sourceTypeCombo_ && urlCombo_);
+    assert(sourceTypeCombo_);
 
     const bool cameraMode = (sourceConfig_.type == SourceType::Camera);
 
     sourceConfigStack_->setCurrentWidget(cameraMode ? cameraPanel_->configWidget()
-                                                    : fileUrlConfigWidget_);
+                                                    : mediaPanel_->configWidget());
 }
 
 void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
@@ -939,7 +684,7 @@ void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
             return;
 
         case SourceType::Media:
-            sourceConfig_.media.sourceUrl = QUrl::fromUserInput(urlCombo_->currentText().trimmed());
+            sourceConfig_ = mediaPanel_->config();
             return;
 
         case SourceType::None:
@@ -960,6 +705,24 @@ void VideoWindow::onToggleStreaming()
         stopSource();
     else
         startSource();
+}
+
+void VideoWindow::onMediaStartRequested()
+{
+    assert(videoController_ && sourceTypeCombo_);
+
+    const int index = sourceTypeCombo_->findData(QVariant::fromValue(SourceType::Media));
+    sourceTypeCombo_->setCurrentIndex(index);
+
+    if (videoController_->isStreaming())
+    {
+        restartPending_ = true;
+        stopSource();
+    }
+    else
+    {
+        startSource();
+    }
 }
 
 void VideoWindow::onApplySelection()
@@ -998,7 +761,7 @@ void VideoWindow::closeEvent(QCloseEvent* event)
     stopSource();
 
     cameraPanel_->save();
-    saveAudioSettings();
+    mediaPanel_->save();
 
     QSettings settings;
 
@@ -1050,7 +813,7 @@ void VideoWindow::startSource()
         return;
 
     streamingInfo_ = {};
-    mediaInfo_ = {};
+    mediaPanel_->resetInfo();
 
     videoController_->start(sourceConfig_);
 }
@@ -1075,10 +838,8 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
 
     if (info.source.type == SourceType::Camera)
         cameraPanel_->onStreamingStarted(info);
-    else if (info.source.media.sourceUrl.isLocalFile())
-    {
-        saveLastVideoDirectory(QFileInfo(info.source.media.sourceUrl.toLocalFile()).absolutePath());
-    }
+    else if (info.source.type == SourceType::Media)
+        mediaPanel_->onStreamingStarted(info);
 
     if (!restartPending_)
     {
@@ -1092,8 +853,6 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
 
     if (info.source.type == SourceType::Camera)
         cameraPanel_->save();
-    else
-        addSourceToHistory(info.source.media.sourceUrl);
 
     if (streamingInfo_.source.type == SourceType::Camera)
         imageViewer_->showNotification(tr("Started"));
@@ -1105,38 +864,14 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
             break;
 
         case SourceType::Media:
-        {
-            const QString source = info.source.media.sourceUrl.isLocalFile()
-                                       ? info.source.media.sourceUrl.toLocalFile()
-                                       : info.source.media.sourceUrl.toDisplayString();
-
-            statusBar()->showMessage(tr("Opened video: %1").arg(source), 5000);
-
+            statusBar()->showMessage(mediaPanel_->startedMessage(info), 5000);
             break;
-        }
 
         case SourceType::None:
             break;
     }
 
     restartPending_ = false;
-}
-
-QString VideoWindow::lastVideoDirectory() const
-{
-    QSettings settings;
-
-    return settings.value(kLastVideoDirectory).toString();
-}
-
-void VideoWindow::saveLastVideoDirectory(const QString& directory)
-{
-    if (directory.isEmpty())
-        return;
-
-    QSettings settings;
-
-    settings.setValue(kLastVideoDirectory, directory);
 }
 
 QString VideoWindow::sourceTitle(const StreamingInfo& info) const
@@ -1149,24 +884,7 @@ QString VideoWindow::sourceTitle(const StreamingInfo& info) const
     }
     else if (info.source.type == SourceType::Media)
     {
-        const QUrl& url = info.source.media.sourceUrl;
-
-        title = info.source.media.description;
-
-        if (title.isEmpty())
-        {
-            if (url.isLocalFile())
-            {
-                title = url.fileName();
-            }
-            else
-            {
-                title = url.host();
-
-                if (title.isEmpty())
-                    title = url.fileName();
-            }
-        }
+        title = mediaPanel_->title(info);
     }
 
     if (title.isEmpty())
@@ -1182,13 +900,9 @@ void VideoWindow::onStreamingStopped()
     assert(imageViewer_);
 
     streamingInfo_ = {};
-    mediaInfo_ = {};
-    updateDurationLabel();
-
-    volumeButton_->setEnabled(false);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
 
     cameraPanel_->onStreamingStopped();
+    mediaPanel_->onStreamingStopped();
 
     if (restartPending_)
     {
@@ -1229,7 +943,7 @@ void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
 {
     assert(imageViewer_ && fullscreenBar_);
 
-    if (!shouldShowMediaError(errorInfo))
+    if (!mediaPanel_->shouldShowError(errorInfo))
         return;
 
     restartPending_ = false;
@@ -1244,32 +958,7 @@ void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
 
     refreshUi();
 
-    volumeButton_->setEnabled(false);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
-}
-
-bool VideoWindow::shouldShowMediaError(const MediaPlayerErrorInfo& errorInfo)
-{
-    if (errorInfo.state != StreamingState::Streaming)
-        return true;
-
-    constexpr int kDeduplicationDelayMs{5000};
-
-    const bool sameSource = lastReportedError_.source == errorInfo.sourceInfo.media.description;
-
-    const bool sameMessage = lastReportedError_.message == errorInfo.errorString;
-
-    const bool recent = lastReportedError_.timer.isValid() &&
-                        lastReportedError_.timer.elapsed() < kDeduplicationDelayMs;
-
-    if (sameSource && sameMessage && recent)
-        return false;
-
-    lastReportedError_.source = errorInfo.sourceInfo.media.description;
-    lastReportedError_.message = errorInfo.errorString;
-    lastReportedError_.timer.restart();
-
-    return true;
+    mediaPanel_->onSourceFailed(errorInfo.sourceInfo);
 }
 
 void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec)
@@ -1317,22 +1006,7 @@ bool VideoWindow::canStartSource() const
             return cameraPanel_->canStart();
 
         case SourceType::Media:
-        {
-            const QString text = urlCombo_->currentText().trimmed();
-
-            if (text.isEmpty())
-                return false;
-
-            const QUrl url = QUrl::fromUserInput(text);
-
-            if (!url.isValid())
-                return false;
-
-            if (url.isLocalFile())
-                return file_utils::isSupportedVideoFile(url.toLocalFile());
-
-            return true;
-        }
+            return mediaPanel_->canStart();
 
         case SourceType::None:
             return false;
@@ -1390,25 +1064,7 @@ void VideoWindow::refreshUi()
 
     cameraPanel_->refresh();
     updateActionBar();
-    updateMediaBar();
     updateFullscreenBar();
-}
-
-void VideoWindow::applyInitialAudioSettings()
-{
-    QSettings settings;
-    int volume = settings.value(kVolumeKey, kDefaultVolume).toInt();
-    volume = std::clamp(volume, 0, 100);
-
-    const bool muted = settings.value(kMutedKey, kDefaultMuted).toBool();
-
-    // Reuse the runtime UI update handlers to initialize the audio widgets.
-    // Signal connections are established afterwards, so no feedback loop occurs.
-    onVolumeChanged(static_cast<float>(volume) / 100.f);
-    onMutedChanged(muted);
-
-    volumeRequested(volume);
-    videoController_->setMuted(muted);
 }
 
 void VideoWindow::loadLastSourceType()
@@ -1447,56 +1103,6 @@ void VideoWindow::saveLastSourceType()
     settings.setValue(kLastSourceTypeKey, static_cast<int>(sourceConfig_.type));
 }
 
-void VideoWindow::addSourceToHistory(const QUrl& url)
-{
-    QSignalBlocker blocker(urlCombo_);
-
-    QString value = url.toString();
-
-    if (value.isEmpty())
-        return;
-
-    int existing = urlCombo_->findText(value);
-
-    if (existing >= 0)
-        urlCombo_->removeItem(existing);
-
-    urlCombo_->insertItem(0, value);
-
-    urlCombo_->setCurrentIndex(0);
-
-    constexpr int kMaxHistory{20};
-
-    while (urlCombo_->count() > kMaxHistory)
-        urlCombo_->removeItem(urlCombo_->count() - 1);
-
-    saveSourceHistory();
-
-    updateSourceCompleter();
-}
-
-void VideoWindow::loadSourceHistory()
-{
-    QSettings settings;
-
-    QStringList values = settings.value(kSourceHistoryKey).toStringList();
-
-    urlCombo_->addItems(values);
-
-    updateSourceCompleter();
-}
-
-void VideoWindow::saveSourceHistory()
-{
-    QStringList values;
-
-    for (int i = 0; i < urlCombo_->count(); ++i)
-        values << urlCombo_->itemText(i);
-
-    QSettings settings;
-    settings.setValue(kSourceHistoryKey, values);
-}
-
 void VideoWindow::onDownscaleChanged(const DownscaleParams& downscaleParams)
 {
     assert(videoController_);
@@ -1525,202 +1131,9 @@ void VideoWindow::updateWindowTitle()
     setWindowTitle(sourceTitleStr_);
 }
 
-void VideoWindow::openFile()
-{
-    QString filename = QFileDialog::getOpenFileName(
-        this, tr("Open Video File"), lastVideoDirectory(), file_utils::buildVideoFilter());
-
-    openMediaFile(filename);
-}
-
-void VideoWindow::openMediaFile(const QString& filename)
-{
-    if (filename.isEmpty())
-        return;
-
-    if (const QString problem = file_utils::readableFileError(filename); !problem.isEmpty())
-    {
-        QMessageBox::warning(this, tr("Open Video File"), problem);
-        return;
-    }
-
-    if (!file_utils::isSupportedVideoFile(filename))
-    {
-        QMessageBox::warning(this, tr("Open Video File"),
-                             tr("Unsupported video format: %1").arg(QFileInfo(filename).fileName()));
-        return;
-    }
-
-    int index = sourceTypeCombo_->findData(QVariant::fromValue(SourceType::Media));
-    sourceTypeCombo_->setCurrentIndex(index);
-
-    urlCombo_->setCurrentText(QUrl::fromLocalFile(filename).toString());
-
-    if (videoController_->isStreaming())
-    {
-        restartPending_ = true;
-        stopSource();
-    }
-    else
-    {
-        startSource();
-    }
-}
-
-void VideoWindow::updateSourceCompleter()
-{
-    QStringList entries;
-
-    entries << "https://";
-    entries << "rtsp://";
-    entries << "file://";
-
-    for (int i = 0; i < urlCombo_->count(); ++i)
-        entries << urlCombo_->itemText(i);
-
-    entries.removeDuplicates();
-
-    sourceCompleterModel_->setStringList(entries);
-}
-
-void VideoWindow::onSourceContextMenuRequested(const QPoint& pos)
-{
-    QLineEdit* edit = urlCombo_->lineEdit();
-
-    QMenu* menu = edit->createStandardContextMenu();
-
-    menu->addSeparator();
-
-    QAction* clearHistoryAction = menu->addAction(clearHistoryIcon_, tr("Clear source history"));
-
-    const bool hasHistory = urlCombo_->count() > 0;
-    clearHistoryAction->setEnabled(hasHistory);
-
-    QAction* selected = menu->exec(edit->mapToGlobal(pos));
-
-    if (selected == clearHistoryAction)
-    {
-        urlCombo_->clear();
-        saveSourceHistory();
-        updateSourceCompleter();
-    }
-
-    delete menu;
-}
-
-void VideoWindow::toggleTimeDisplayMode()
-{
-    if (timeDisplayMode_ == TimeDisplayMode::TotalDuration)
-        timeDisplayMode_ = TimeDisplayMode::RemainingTime;
-    else
-        timeDisplayMode_ = TimeDisplayMode::TotalDuration;
-
-    updateDurationLabel();
-}
-
-void VideoWindow::updateDurationLabel()
-{
-    QString text;
-
-    if (timeDisplayMode_ == TimeDisplayMode::TotalDuration)
-    {
-        text = time_utils::formatDuration(mediaInfo_.durationMs);
-    }
-    else
-    {
-        const int pos = playbackSlider_->value();
-        const qint64 remaining = std::max<qint64>(0, mediaInfo_.durationMs - pos);
-
-        text = "-" + time_utils::formatDuration(remaining);
-    }
-
-    playbackDurationLabel_->setText(text);
-    fullscreenBar_->durationLabel()->setText(text);
-}
-
-void VideoWindow::onPlaybackPositionChanged(qint64 pos)
-{
-    assert(playbackSlider_ && playbackPositionLabel_ && playbackDurationLabel_ && fullscreenBar_);
-
-    if (playbackSlider_->isSliderDown() || fullscreenBar_->playbackSlider()->isSliderDown())
-        return;
-
-    const int posInt = static_cast<int>(pos);
-
-    playbackSlider_->setValue(posInt);
-    fullscreenBar_->playbackSlider()->setValue(posInt);
-
-    const auto position = time_utils::formatDuration(pos);
-
-    playbackPositionLabel_->setText(position);
-    fullscreenBar_->positionLabel()->setText(position);
-
-    updateDurationLabel();
-}
-
-void VideoWindow::onResumeAvailable(qint64 positionMs)
-{
-    assert(videoController_);
-
-    auto* box = new QMessageBox(QMessageBox::Question, tr("Resume playback"),
-                                tr("Resume from %1?").arg(time_utils::formatDuration(positionMs)),
-                                QMessageBox::NoButton, this);
-
-    box->setAttribute(Qt::WA_DeleteOnClose);
-
-    auto* resumeButton = box->addButton(tr("Resume"), QMessageBox::AcceptRole);
-    box->addButton(tr("Start over"), QMessageBox::RejectRole);
-    box->setDefaultButton(resumeButton);
-
-    connect(box, &QDialog::finished, this,
-            [this, box, resumeButton]
-            {
-                if (box->clickedButton() == resumeButton)
-                    videoController_->acceptResume();
-                else
-                    videoController_->declineResume();
-            });
-
-    // Window-modal and non-blocking: the media keeps playing meanwhile.
-    box->open();
-}
-
-void VideoWindow::onMediaInfoChanged(const MediaInfo& info)
-{
-    assert(playbackSlider_ && playbackDurationLabel_ && videoController_ && playPauseButton_ &&
-           volumeButton_ && fullscreenBar_);
-
-    mediaInfo_ = info;
-
-    const int durationInt = static_cast<int>(mediaInfo_.durationMs);
-
-    playbackSlider_->setRange(0, durationInt);
-    fullscreenBar_->playbackSlider()->setRange(0, durationInt);
-
-    updateDurationLabel();
-
-    updatePlayPauseButton(videoController_->isPaused());
-
-    refreshUi();
-
-    updateWindowTitle();
-}
-
 QString VideoWindow::buildSourceTitle() const
 {
-    QString title;
-
-    if (!mediaInfo_.title.isEmpty())
-    {
-        title = mediaInfo_.title;
-        appendStreamingInfo(title, streamingInfo_);
-    }
-    else
-    {
-        title = sourceTitle(streamingInfo_);
-    }
-
-    return title;
+    return sourceTitle(streamingInfo_);
 }
 
 void VideoWindow::appendStreamingInfo(QString& title, const StreamingInfo& info) const
@@ -1739,79 +1152,9 @@ void VideoWindow::appendStreamingInfo(QString& title, const StreamingInfo& info)
     {
         title += QString(" @%1").arg(info.sourceFrameRate, 0, 'f', 0);
     }
-    else if (mediaInfo_.frameRate > 0.0)
+    else if (mediaPanel_->frameRateHint() > 0.0)
     {
-        title += QString(" @%1").arg(mediaInfo_.frameRate, 0, 'f', 0);
-    }
-}
-
-void VideoWindow::volumeRequested(int value)
-{
-    value = std::clamp(value, 0, 100);
-
-    videoController_->setVolume(static_cast<float>(value) / 100.f);
-}
-
-void VideoWindow::toggleMute()
-{
-    if (!mediaInfo_.hasAudio)
-        return;
-
-    videoController_->setMuted(!videoController_->isMuted());
-}
-
-void VideoWindow::saveAudioSettings()
-{
-    QSettings settings;
-
-    settings.setValue(kVolumeKey, qRound(videoController_->volume() * 100.f));
-
-    settings.setValue(kMutedKey, videoController_->isMuted());
-}
-
-void VideoWindow::updateVolumeIcon(int volume, bool muted)
-{
-    volume = std::clamp(volume, 0, 100);
-
-    if (muted || volume == 0)
-    {
-        volumeButton_->setIcon(volumeMuteIcon_);
-    }
-    else if (volume < 33)
-    {
-        volumeButton_->setIcon(volumeLowIcon_);
-    }
-    else if (volume < 66)
-    {
-        volumeButton_->setIcon(volumeMediumIcon_);
-    }
-    else
-    {
-        volumeButton_->setIcon(volumeHighIcon_);
-    }
-
-    volumeButton_->setToolTip(tr("Volume: %1%").arg(volume));
-}
-
-void VideoWindow::updatePlayPauseButton(bool paused)
-{
-    playPauseButton_->setAnimatedIcon(paused ? resumeIcon_ : pauseIcon_);
-
-    fullscreenBar_->playPauseButton()->setAnimatedIcon(paused ? resumeIconLight_ : pauseIconLight_);
-}
-
-void VideoWindow::togglePause()
-{
-    if (!videoController_->isMediaActive())
-        return;
-
-    if (videoController_->isPaused())
-    {
-        videoController_->resume();
-    }
-    else
-    {
-        videoController_->pause();
+        title += QString(" @%1").arg(mediaPanel_->frameRateHint(), 0, 'f', 0);
     }
 }
 
@@ -1832,7 +1175,7 @@ void VideoWindow::enterFullscreen()
     imageViewer_->enterFullscreenMode();
 
     controlBar_->hide();
-    mediaControlsWidget_->hide();
+    mediaPanel_->controlsWidget()->hide();
     displayBar_->hide();
     statusBar()->hide();
 
@@ -1851,7 +1194,7 @@ void VideoWindow::leaveFullscreen()
     showNormal();
 
     controlBar_->show();
-    mediaControlsWidget_->show();
+    mediaPanel_->controlsWidget()->show();
     displayBar_->show();
     statusBar()->show();
 
@@ -1924,37 +1267,6 @@ void VideoWindow::onIdle()
     hideAnimation_->start();
 }
 
-void VideoWindow::updateMediaBar()
-{
-    const bool mediaMode =
-        streamingInfo_.source.type == SourceType::Media ||
-        (streamingInfo_.source.type == SourceType::None && sourceConfig_.type == SourceType::Media);
-
-    const bool hasPlayPause = videoController_->isMediaActive();
-    const bool hasSeek = mediaMode && mediaInfo_.seekable;
-    const bool hasAudio = mediaMode && mediaInfo_.hasAudio;
-
-    // Media playback controls are only available for media sources.
-    playPauseButton_->setVisible(mediaMode);
-    playbackPositionLabel_->setVisible(mediaMode);
-    playbackSeparatorLabel_->setVisible(mediaMode);
-    playbackDurationLabel_->setVisible(mediaMode);
-    playbackSlider_->setVisible(mediaMode);
-    volumeButton_->setVisible(mediaMode);
-
-    // Seeking controls remain visible but are disabled when seeking
-    // is not supported by the current media.
-    playPauseButton_->setEnabled(hasPlayPause);
-    playbackPositionLabel_->setEnabled(hasSeek);
-    playbackSeparatorLabel_->setEnabled(hasSeek);
-    playbackDurationLabel_->setEnabled(hasSeek);
-    playbackSlider_->setEnabled(hasSeek);
-
-    // Volume controls remain visible for media sources but are disabled
-    // when the current media has no audio track.
-    volumeButton_->setEnabled(hasAudio);
-}
-
 void VideoWindow::updateFullscreenBar()
 {
     assert(videoController_ && fullscreenBar_);
@@ -1967,127 +1279,11 @@ void VideoWindow::updateFullscreenBar()
                             (streamingInfo_.source.type == SourceType::None &&
                              sourceConfig_.type == SourceType::Camera);
 
-    const bool hasPlayPause = videoController_->isMediaActive();
-    const bool hasSeek = mediaMode && mediaInfo_.seekable;
-    const bool hasAudio = mediaMode && mediaInfo_.hasAudio;
-
     // Camera controls are only relevant for live camera sources.
     fullscreenBar_->cameraSelector()->setVisible(cameraMode);
 
-    // Media playback controls are only available for media sources.
-    fullscreenBar_->playPauseButton()->setVisible(mediaMode);
-    fullscreenBar_->positionLabel()->setVisible(mediaMode);
-    fullscreenBar_->durationLabel()->setVisible(mediaMode);
-    fullscreenBar_->playbackSlider()->setVisible(mediaMode);
-    fullscreenBar_->volumeController()->setControlsVisible(mediaMode);
-
-    // Seeking controls remain visible but are disabled when seeking
-    // is not supported by the current media.
-    fullscreenBar_->playPauseButton()->setEnabled(hasPlayPause);
-    fullscreenBar_->positionLabel()->setEnabled(hasSeek);
-    fullscreenBar_->durationLabel()->setEnabled(hasSeek);
-    fullscreenBar_->playbackSlider()->setEnabled(hasSeek);
-
-    // Volume controls remain visible for media sources but are disabled
-    // when the current media has no audio track.
-    fullscreenBar_->volumeController()->setControlsEnabled(hasAudio);
-}
-
-void VideoWindow::stepPlayback(qint64 deltaMs)
-{
-    assert(videoController_);
-
-    if (!videoController_->isMediaActive() || !mediaInfo_.seekable)
-        return;
-
-    const qint64 newPositionMs =
-        std::clamp(videoController_->positionMs() + deltaMs, 0LL, videoController_->durationMs());
-
-    videoController_->seek(newPositionMs);
-
-    // Display the requested seek position immediately to provide
-    // responsive user feedback. The actual playback position is
-    // updated asynchronously by the media backend.
-    imageViewer_->showNotification(
-        QStringLiteral("%1 / %2").arg(time_utils::formatDuration(newPositionMs),
-                                      time_utils::formatDuration(videoController_->durationMs())));
-}
-
-void VideoWindow::stepVolume(int deltaPercent)
-{
-    assert(videoController_);
-
-    if (!mediaInfo_.hasAudio)
-        return;
-
-    const int volumePercent = qRound(videoController_->volume() * 100.f);
-
-    const int newVolumePercent = std::clamp(volumePercent + deltaPercent, 0, 100);
-
-    if (newVolumePercent == volumePercent)
-    {
-        imageViewer_->showNotification(tr("Volume %1%").arg(volumePercent));
-        return;
-    }
-
-    videoController_->setVolume(static_cast<float>(newVolumePercent) / 100.f);
-}
-
-void VideoWindow::onVolumeChanged(float volume)
-{
-    assert(volumeSlider_ && fullscreenBar_ && volumeLabel_);
-    assert(volume >= 0.f && volume <= 1.f);
-
-    const int percent = qRound(volume * 100.f);
-
-    QSignalBlocker b1(volumeSlider_);
-    QSignalBlocker b2(fullscreenBar_->volumeController());
-
-    volumeSlider_->setValue(percent);
-    fullscreenBar_->volumeController()->setVolume(percent);
-
-    volumeLabel_->setText(QString("%1%").arg(percent));
-
-    updateVolumeIcon(percent, videoController_->isMuted());
-
-    if (!videoController_->isMuted())
-        imageViewer_->showNotification(tr("Volume %1%").arg(percent));
-
-    saveAudioSettingsTimer_.start(kSaveAudioSettingsDelayMs);
-}
-
-void VideoWindow::onMutedChanged(bool muted)
-{
-    assert(fullscreenBar_ && videoController_);
-
-    fullscreenBar_->volumeController()->setMuted(muted);
-
-    const int volume = qRound(videoController_->volume() * 100.f);
-
-    updateVolumeIcon(volume, muted);
-
-    imageViewer_->showNotification(muted ? tr("Muted") : tr("Unmuted"));
-
-    saveAudioSettingsTimer_.start(kSaveAudioSettingsDelayMs);
-}
-
-void VideoWindow::onPlaybackStateChanged(QMediaPlayer::PlaybackState state)
-{
-    assert(imageViewer_);
-
-    switch (state)
-    {
-        case QMediaPlayer::PlayingState:
-            imageViewer_->showNotification(tr("Play"));
-            break;
-
-        case QMediaPlayer::PausedState:
-            imageViewer_->showNotification(tr("Pause"));
-            break;
-
-        case QMediaPlayer::StoppedState:
-            break;
-    }
+    // Playback controls, under the viewer and in the fullscreen bar.
+    mediaPanel_->updateControls(mediaMode);
 }
 
 #ifdef FLUVEL_USE_FFMPEG
