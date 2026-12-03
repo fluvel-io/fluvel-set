@@ -27,7 +27,8 @@ namespace fluvel
 class AnimatedPushButton;
 class AudioVolumeSlider;
 class ClickableLabel;
-class FullscreenVideoControlBar;
+class StyledToolButton;
+class AudioVolumeController;
 class TimelineSlider;
 class VideoController;
 
@@ -45,14 +46,13 @@ public:
     explicit MediaSourcePanel(QObject* parent = nullptr);
 
     /**
-     * @brief Connects the panel to the controller and to the fullscreen bar.
+     * @brief Connects the panel to the controller.
      *
      * Must be called once, before applyInitialAudioSettings() and connectController().
      *
      * @param dialogParent Parent of the dialogs opened by the panel.
      */
-    void bind(VideoController* controller, FullscreenVideoControlBar* fullscreenBar,
-              QWidget* dialogParent);
+    void bind(VideoController* controller, QWidget* dialogParent);
 
     /// Applies the saved volume and mute state to the widgets and to the controller.
     void applyInitialAudioSettings();
@@ -65,6 +65,7 @@ public:
     [[nodiscard]] QIcon icon() const override;
     [[nodiscard]] QWidget* configWidget() override;
     [[nodiscard]] QWidget* controlsWidget() override;
+    [[nodiscard]] FullscreenControls fullscreenControls() override;
     [[nodiscard]] bool canStart() const override;
     [[nodiscard]] SourceConfig config() const override;
     [[nodiscard]] QString title(const StreamingInfo& info) const override;
@@ -80,7 +81,7 @@ public:
     /// Opens a video file: checks it, puts it in the selector and asks to start it.
     void openMediaFile(const QString& filename);
 
-    /// Shows, hides and enables the playback controls (under the viewer and fullscreen).
+    /// Shows, hides and enables the playback controls (under the viewer and in the fullscreen bar).
     void updateControls(bool mediaMode) override;
 
     /// False when the same media error was just reported (the backend repeats some of them).
@@ -108,6 +109,8 @@ private:
         QElapsedTimer timer;
     };
 
+    void createFullscreenControls();
+
     void openFile();
 
     void updateSourceCompleter();
@@ -134,7 +137,6 @@ private:
     void saveAudioSettings();
 
     VideoController* controller_{nullptr};
-    FullscreenVideoControlBar* fullscreenBar_{nullptr};
     QWidget* dialogParent_{nullptr};
 
     // Configuration widget: file and URL.
@@ -168,6 +170,15 @@ private:
     QIcon volumeLowIcon_;
     QIcon volumeMediumIcon_;
     QIcon volumeHighIcon_;
+
+    // Same controls in the fullscreen bar.
+    QWidget* fullscreenAfterStart_{nullptr};
+    QWidget* fullscreenBottom_{nullptr};
+    StyledToolButton* fullscreenPlayPause_{nullptr};
+    AudioVolumeController* fullscreenVolume_{nullptr};
+    TimelineSlider* fullscreenSlider_{nullptr};
+    QLabel* fullscreenPosition_{nullptr};
+    ClickableLabel* fullscreenDuration_{nullptr};
 
     QTimer saveAudioSettingsTimer_;
 

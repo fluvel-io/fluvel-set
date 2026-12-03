@@ -2,17 +2,12 @@
 
 #include "fullscreen_video_control_bar.hpp"
 
-#include "audio_volume_controller.hpp"
-#include "audio_volume_slider.hpp"
-#include "clickable_label.hpp"
 #include "icon_loader.hpp"
 #include "qcolor_utils.hpp"
-#include "timeline_slider.hpp"
 #include "ui_theme.hpp"
 
 #include <QColor>
 #include <QHBoxLayout>
-#include <QLabel>
 
 namespace fluvel
 {
@@ -111,12 +106,6 @@ QScrollBar:horizontal {
     startStopButton_->setTransitionEffect(TransitionEffect::Slide);
     startStopButton_->setClickAnimation(ClickAnimation::None);
 
-    playPauseButton_ = new StyledToolButton(this, ui::Appearance::Modern);
-    playPauseButton_->setTransitionEffect(TransitionEffect::Flip);
-    playPauseButton_->setClickAnimation(ClickAnimation::None);
-
-    volumeController_ = new AudioVolumeController(this, ui::Appearance::Modern);
-
     mirrorButton_ = new StyledToolButton(this, ui::Appearance::Modern);
     mirrorButton_->setCheckAnimation(CheckAnimation::Pop);
 
@@ -143,57 +132,18 @@ QScrollBar:horizontal {
     constexpr QSize kIconSize(ui::kButtonIconSize, ui::kButtonIconSize);
     constexpr QSize kButtonSize(ui::kButtonSize, ui::kButtonSize);
 
-    for (auto* b : {startStopButton_, playPauseButton_, volumeController_->button(), mirrorButton_,
-                    smoothButton_, overlayButton_})
+    for (auto* b : {startStopButton_, mirrorButton_, smoothButton_, overlayButton_})
     {
         b->setIconSize(kIconSize);
         b->setFixedSize(kButtonSize);
         b->setCursor(Qt::PointingHandCursor);
     }
 
-    const QString positionPlaceholder("0:00:00");
-    const QString durationPlaceholder("-0:00:00");
-
-    positionLabel_ = new QLabel(positionPlaceholder);
-    durationLabel_ = new ClickableLabel(durationPlaceholder);
-
-    QFont font = positionLabel_->font();
-    font.setBold(true);
-    font.setPointSize(14);
-
-    positionLabel_->setFont(font);
-    durationLabel_->setFont(font);
-
-    QFontMetrics fm(font);
-
-    // Reserve enough space to avoid layout shifts when the
-    // displayed time format changes (e.g. when crossing one hour).
-    const int positionTextWidth = fm.horizontalAdvance(positionPlaceholder);
-    positionLabel_->setMinimumWidth(positionTextWidth);
-
-    const int durationTextWidth = fm.horizontalAdvance(durationPlaceholder);
-    durationLabel_->setMinimumWidth(durationTextWidth);
-
-    positionLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    durationLabel_->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-
-    playbackSlider_ = new TimelineSlider(this, ui::Appearance::Modern);
-    playbackSlider_->setMinimumWidth(260);
-    playbackSlider_->setMaximumWidth(520);
-    playbackSlider_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-
-    auto* volumeLayout = new QHBoxLayout;
-    volumeLayout->setSpacing(2);
-    volumeLayout->addWidget(volumeController_->button());
-    volumeLayout->addWidget(volumeController_->slider());
-
     auto* topLayout = new QHBoxLayout;
     topLayout->setSpacing(ui::kControlSpacing);
     topLayout_ = topLayout;
 
     topLayout->addWidget(startStopButton_);
-    topLayout->addWidget(playPauseButton_);
-    topLayout->addLayout(volumeLayout);
 
     topLayout->addWidget(mirrorButton_);
     topLayout->addWidget(smoothButton_);
@@ -201,10 +151,7 @@ QScrollBar:horizontal {
 
     auto* bottomLayout = new QHBoxLayout;
     bottomLayout->setSpacing(ui::kControlSpacing);
-
-    bottomLayout->addWidget(positionLabel_);
-    bottomLayout->addWidget(playbackSlider_, 1);
-    bottomLayout->addWidget(durationLabel_);
+    bottomLayout_ = bottomLayout;
 
     auto* layout = new QVBoxLayout;
     layout->setContentsMargins(18, 8, 18, 8);
@@ -224,36 +171,18 @@ void FullscreenVideoControlBar::addSourceControls(const VideoSourcePanel::Fullsc
 {
     if (controls.beforeStart)
         topLayout_->insertWidget(beforeStartCount_++, controls.beforeStart);
+
+    // The start/stop button comes right after the widgets that go before it.
+    if (controls.afterStart)
+        topLayout_->insertWidget(beforeStartCount_ + 1 + afterStartCount_++, controls.afterStart);
+
+    if (controls.bottom)
+        bottomLayout_->addWidget(controls.bottom, 1);
 }
 
 StyledToolButton* FullscreenVideoControlBar::startStopButton() const
 {
     return startStopButton_;
-}
-
-AudioVolumeController* FullscreenVideoControlBar::volumeController() const
-{
-    return volumeController_;
-}
-
-StyledToolButton* FullscreenVideoControlBar::playPauseButton() const
-{
-    return playPauseButton_;
-}
-
-QLabel* FullscreenVideoControlBar::positionLabel() const
-{
-    return positionLabel_;
-}
-
-TimelineSlider* FullscreenVideoControlBar::playbackSlider() const
-{
-    return playbackSlider_;
-}
-
-ClickableLabel* FullscreenVideoControlBar::durationLabel() const
-{
-    return durationLabel_;
 }
 
 StyledToolButton* FullscreenVideoControlBar::mirrorButton() const

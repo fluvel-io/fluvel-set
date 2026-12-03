@@ -110,7 +110,7 @@ void VideoWindow::bindSourcePanels()
 #endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    mediaPanel_->bind(videoController_, fullscreenBar_, this);
+    mediaPanel_->bind(videoController_, this);
 #endif
 }
 
@@ -1318,14 +1318,6 @@ void VideoWindow::updateFullscreenBar()
 
     for (VideoSourcePanel* panel : panels_)
         panel->updateControls(panel->type() == activeType);
-
-#ifndef FLUVEL_ENABLE_MEDIA_SOURCE
-    fullscreenBar_->playPauseButton()->hide();
-    fullscreenBar_->positionLabel()->hide();
-    fullscreenBar_->durationLabel()->hide();
-    fullscreenBar_->playbackSlider()->hide();
-    fullscreenBar_->volumeController()->setControlsVisible(false);
-#endif
 }
 
 #ifdef FLUVEL_USE_FFMPEG

@@ -7,10 +7,11 @@
 #include "audio_volume_slider.hpp"
 #include "clickable_label.hpp"
 #include "file_utils.hpp"
-#include "fullscreen_video_control_bar.hpp"
 #include "icon_loader.hpp"
+#include "styled_tool_button.hpp"
 #include "time_utils.hpp"
 #include "timeline_slider.hpp"
+#include "ui_theme.hpp"
 #include "video_controller.hpp"
 
 #include <QAbstractItemView>
@@ -214,19 +215,93 @@ MediaSourcePanel::MediaSourcePanel(QObject* parent)
     mediaLayout->addWidget(playbackSeparatorLabel_);
     mediaLayout->addWidget(playbackDurationLabel_);
     mediaLayout->addWidget(playbackSlider_, 1);
+
+    createFullscreenControls();
 }
 
-void MediaSourcePanel::bind(VideoController* controller, FullscreenVideoControlBar* fullscreenBar,
-                            QWidget* dialogParent)
+void MediaSourcePanel::createFullscreenControls()
 {
-    assert(controller && fullscreenBar && dialogParent);
+    // The widgets are styled by the fullscreen bar, which takes their ownership.
+    fullscreenPlayPause_ = new StyledToolButton(nullptr, ui::Appearance::Modern);
+    fullscreenPlayPause_->setTransitionEffect(TransitionEffect::Flip);
+    fullscreenPlayPause_->setClickAnimation(ClickAnimation::None);
+
+    fullscreenVolume_ = new AudioVolumeController(nullptr, ui::Appearance::Modern);
+    fullscreenVolume_->setParent(this);
+
+    constexpr QSize kIconSize(ui::kButtonIconSize, ui::kButtonIconSize);
+    constexpr QSize kButtonSize(ui::kButtonSize, ui::kButtonSize);
+
+    for (auto* b : {fullscreenPlayPause_, fullscreenVolume_->button()})
+    {
+        b->setIconSize(kIconSize);
+        b->setFixedSize(kButtonSize);
+        b->setCursor(Qt::PointingHandCursor);
+    }
+
+    const QString positionPlaceholder("0:00:00");
+    const QString durationPlaceholder("-0:00:00");
+
+    fullscreenPosition_ = new QLabel(positionPlaceholder);
+    fullscreenDuration_ = new ClickableLabel(durationPlaceholder);
+
+    QFont font = fullscreenPosition_->font();
+    font.setBold(true);
+    font.setPointSize(14);
+
+    fullscreenPosition_->setFont(font);
+    fullscreenDuration_->setFont(font);
+
+    QFontMetrics fm(font);
+
+    // Reserve enough space to avoid layout shifts when the
+    // displayed time format changes (e.g. when crossing one hour).
+    fullscreenPosition_->setMinimumWidth(fm.horizontalAdvance(positionPlaceholder));
+    fullscreenDuration_->setMinimumWidth(fm.horizontalAdvance(durationPlaceholder));
+
+    fullscreenPosition_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    fullscreenDuration_->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+
+    fullscreenSlider_ = new TimelineSlider(nullptr, ui::Appearance::Modern);
+    fullscreenSlider_->setMinimumWidth(260);
+    fullscreenSlider_->setMaximumWidth(520);
+    fullscreenSlider_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+
+    auto* volumeLayout = new QHBoxLayout;
+    volumeLayout->setContentsMargins(0, 0, 0, 0);
+    volumeLayout->setSpacing(2);
+    volumeLayout->addWidget(fullscreenVolume_->button());
+    volumeLayout->addWidget(fullscreenVolume_->slider());
+
+    auto* afterStartLayout = new QHBoxLayout;
+    afterStartLayout->setContentsMargins(0, 0, 0, 0);
+    afterStartLayout->setSpacing(ui::kControlSpacing);
+    afterStartLayout->addWidget(fullscreenPlayPause_);
+    afterStartLayout->addLayout(volumeLayout);
+
+    fullscreenAfterStart_ = new QWidget;
+    fullscreenAfterStart_->setLayout(afterStartLayout);
+
+    auto* bottomLayout = new QHBoxLayout;
+    bottomLayout->setContentsMargins(0, 0, 0, 0);
+    bottomLayout->setSpacing(ui::kControlSpacing);
+    bottomLayout->addWidget(fullscreenPosition_);
+    bottomLayout->addWidget(fullscreenSlider_, 1);
+    bottomLayout->addWidget(fullscreenDuration_);
+
+    fullscreenBottom_ = new QWidget;
+    fullscreenBottom_->setLayout(bottomLayout);
+}
+
+void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
+{
+    assert(controller && dialogParent);
 
     controller_ = controller;
-    fullscreenBar_ = fullscreenBar;
     dialogParent_ = dialogParent;
 
-    fullscreenBar_->playPauseButton()->setIcon(resumeIconLight_);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
+    fullscreenPlayPause_->setIcon(resumeIconLight_);
+    fullscreenVolume_->setControlsEnabled(false);
 
     loadSourceHistory();
 
@@ -241,7 +316,7 @@ void MediaSourcePanel::bind(VideoController* controller, FullscreenVideoControlB
     connect(playbackDurationLabel_, &ClickableLabel::clicked, this,
             &MediaSourcePanel::toggleTimeDisplayMode);
 
-    connect(fullscreenBar_->durationLabel(), &ClickableLabel::clicked, this,
+    connect(fullscreenDuration_, &ClickableLabel::clicked, this,
             &MediaSourcePanel::toggleTimeDisplayMode);
 
     connect(playbackSlider_, &QSlider::sliderReleased, this,
@@ -280,29 +355,29 @@ void MediaSourcePanel::bind(VideoController* controller, FullscreenVideoControlB
 
     connect(playPauseButton_, &QPushButton::clicked, this, &MediaSourcePanel::togglePause);
 
-    connect(fullscreenBar_->playPauseButton(), &QPushButton::clicked, this,
+    connect(fullscreenPlayPause_, &QPushButton::clicked, this,
             &MediaSourcePanel::togglePause);
 
-    connect(fullscreenBar_->playbackSlider(), &QSlider::sliderReleased, this,
+    connect(fullscreenSlider_, &QSlider::sliderReleased, this,
             [this]
             {
-                controller_->seek(fullscreenBar_->playbackSlider()->value());
+                controller_->seek(fullscreenSlider_->value());
             });
 
-    connect(fullscreenBar_->playbackSlider(), &QSlider::sliderMoved, this,
+    connect(fullscreenSlider_, &QSlider::sliderMoved, this,
             [this]
             {
-                const auto value = fullscreenBar_->playbackSlider()->value();
+                const auto value = fullscreenSlider_->value();
 
-                fullscreenBar_->positionLabel()->setText(time_utils::formatDuration(value));
+                fullscreenPosition_->setText(time_utils::formatDuration(value));
 
                 controller_->seek(value);
             });
 
-    connect(fullscreenBar_->volumeController(), &AudioVolumeController::volumeRequested, this,
+    connect(fullscreenVolume_, &AudioVolumeController::volumeRequested, this,
             &MediaSourcePanel::volumeRequested);
 
-    connect(fullscreenBar_->volumeController(), &AudioVolumeController::toggleMuteRequested, this,
+    connect(fullscreenVolume_, &AudioVolumeController::toggleMuteRequested, this,
             &MediaSourcePanel::toggleMute);
 
     connect(&saveAudioSettingsTimer_, &QTimer::timeout, this, &MediaSourcePanel::saveAudioSettings);
@@ -372,6 +447,11 @@ QWidget* MediaSourcePanel::configWidget()
 QWidget* MediaSourcePanel::controlsWidget()
 {
     return controlsWidget_;
+}
+
+VideoSourcePanel::FullscreenControls MediaSourcePanel::fullscreenControls()
+{
+    return {.afterStart = fullscreenAfterStart_, .bottom = fullscreenBottom_};
 }
 
 bool MediaSourcePanel::canStart() const
@@ -459,7 +539,7 @@ void MediaSourcePanel::onStreamingStopped()
     updateDurationLabel();
 
     volumeButton_->setEnabled(false);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
+    fullscreenVolume_->setControlsEnabled(false);
 }
 
 void MediaSourcePanel::onSourceFailed(const SourceInfo& info)
@@ -467,7 +547,7 @@ void MediaSourcePanel::onSourceFailed(const SourceInfo& info)
     Q_UNUSED(info);
 
     volumeButton_->setEnabled(false);
-    fullscreenBar_->volumeController()->setControlsEnabled(false);
+    fullscreenVolume_->setControlsEnabled(false);
 }
 
 void MediaSourcePanel::save()
@@ -539,18 +619,20 @@ void MediaSourcePanel::updateControls(bool mediaMode)
     volumeButton_->setEnabled(hasAudio);
 
     // Same controls in the fullscreen bar.
-    fullscreenBar_->playPauseButton()->setVisible(mediaMode);
-    fullscreenBar_->positionLabel()->setVisible(mediaMode);
-    fullscreenBar_->durationLabel()->setVisible(mediaMode);
-    fullscreenBar_->playbackSlider()->setVisible(mediaMode);
-    fullscreenBar_->volumeController()->setControlsVisible(mediaMode);
+    fullscreenPlayPause_->setVisible(mediaMode);
+    fullscreenPosition_->setVisible(mediaMode);
+    fullscreenDuration_->setVisible(mediaMode);
+    fullscreenSlider_->setVisible(mediaMode);
+    fullscreenVolume_->setControlsVisible(mediaMode);
+    fullscreenAfterStart_->setVisible(mediaMode);
+    fullscreenBottom_->setVisible(mediaMode);
 
-    fullscreenBar_->playPauseButton()->setEnabled(hasPlayPause);
-    fullscreenBar_->positionLabel()->setEnabled(hasSeek);
-    fullscreenBar_->durationLabel()->setEnabled(hasSeek);
-    fullscreenBar_->playbackSlider()->setEnabled(hasSeek);
+    fullscreenPlayPause_->setEnabled(hasPlayPause);
+    fullscreenPosition_->setEnabled(hasSeek);
+    fullscreenDuration_->setEnabled(hasSeek);
+    fullscreenSlider_->setEnabled(hasSeek);
 
-    fullscreenBar_->volumeController()->setControlsEnabled(hasAudio);
+    fullscreenVolume_->setControlsEnabled(hasAudio);
 }
 
 bool MediaSourcePanel::shouldShowError(const MediaPlayerErrorInfo& errorInfo)
@@ -750,14 +832,14 @@ void MediaSourcePanel::saveLastVideoDirectory(const QString& directory)
 
 void MediaSourcePanel::onMediaInfoChanged(const MediaInfo& info)
 {
-    assert(controller_ && fullscreenBar_);
+    assert(controller_);
 
     mediaInfo_ = info;
 
     const int durationInt = static_cast<int>(mediaInfo_.durationMs);
 
     playbackSlider_->setRange(0, durationInt);
-    fullscreenBar_->playbackSlider()->setRange(0, durationInt);
+    fullscreenSlider_->setRange(0, durationInt);
 
     updateDurationLabel();
 
@@ -812,20 +894,18 @@ void MediaSourcePanel::onResumeAvailable(qint64 positionMs)
 
 void MediaSourcePanel::onPlaybackPositionChanged(qint64 pos)
 {
-    assert(fullscreenBar_);
-
-    if (playbackSlider_->isSliderDown() || fullscreenBar_->playbackSlider()->isSliderDown())
+        if (playbackSlider_->isSliderDown() || fullscreenSlider_->isSliderDown())
         return;
 
     const int posInt = static_cast<int>(pos);
 
     playbackSlider_->setValue(posInt);
-    fullscreenBar_->playbackSlider()->setValue(posInt);
+    fullscreenSlider_->setValue(posInt);
 
     const auto position = time_utils::formatDuration(pos);
 
     playbackPositionLabel_->setText(position);
-    fullscreenBar_->positionLabel()->setText(position);
+    fullscreenPosition_->setText(position);
 
     updateDurationLabel();
 }
@@ -834,7 +914,7 @@ void MediaSourcePanel::updatePlayPauseButton(bool paused)
 {
     playPauseButton_->setAnimatedIcon(paused ? resumeIcon_ : pauseIcon_);
 
-    fullscreenBar_->playPauseButton()->setAnimatedIcon(paused ? resumeIconLight_ : pauseIconLight_);
+    fullscreenPlayPause_->setAnimatedIcon(paused ? resumeIconLight_ : pauseIconLight_);
 }
 
 void MediaSourcePanel::toggleTimeDisplayMode()
@@ -864,7 +944,7 @@ void MediaSourcePanel::updateDurationLabel()
     }
 
     playbackDurationLabel_->setText(text);
-    fullscreenBar_->durationLabel()->setText(text);
+    fullscreenDuration_->setText(text);
 }
 
 void MediaSourcePanel::volumeRequested(int value)
@@ -876,16 +956,16 @@ void MediaSourcePanel::volumeRequested(int value)
 
 void MediaSourcePanel::onVolumeChanged(float volume)
 {
-    assert(volumeSlider_ && fullscreenBar_ && volumeLabel_);
+    assert(volumeSlider_ && volumeLabel_);
     assert(volume >= 0.f && volume <= 1.f);
 
     const int percent = qRound(volume * 100.f);
 
     QSignalBlocker b1(volumeSlider_);
-    QSignalBlocker b2(fullscreenBar_->volumeController());
+    QSignalBlocker b2(fullscreenVolume_);
 
     volumeSlider_->setValue(percent);
-    fullscreenBar_->volumeController()->setVolume(percent);
+    fullscreenVolume_->setVolume(percent);
 
     volumeLabel_->setText(QString("%1%").arg(percent));
 
@@ -899,9 +979,9 @@ void MediaSourcePanel::onVolumeChanged(float volume)
 
 void MediaSourcePanel::onMutedChanged(bool muted)
 {
-    assert(fullscreenBar_ && controller_);
+    assert(controller_);
 
-    fullscreenBar_->volumeController()->setMuted(muted);
+    fullscreenVolume_->setMuted(muted);
 
     const int volume = qRound(controller_->volume() * 100.f);
 

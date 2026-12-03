@@ -12,24 +12,16 @@
 
 #include <QWidget>
 
-class QLabel;
 class QHBoxLayout;
 
 namespace fluvel
 {
 
-class TimelineSlider;
-class ClickableLabel;
-class AudioVolumeController;
-
 /**
- * @brief Fullscreen media control bar.
+ * @brief Fullscreen control bar of the video window.
  *
- * Provides access to the main media playback controls displayed
- * when viewing videos in fullscreen mode.
- *
- * The bar contains playback controls, a timeline slider, time
- * indicators and volume controls.
+ * Holds the controls shared by every source (start/stop and display options) and hosts the
+ * controls that each source provides (device selector, playback, volume...).
  */
 class FullscreenVideoControlBar : public QWidget
 {
@@ -62,41 +54,6 @@ public:
     StyledToolButton* startStopButton() const;
 
     /**
-     * @brief Returns the volume controller.
-     *
-     * @return Volume controller.
-     */
-    AudioVolumeController* volumeController() const;
-
-    /**
-     * @brief Returns the play/pause button.
-     *
-     * @return Play/pause button.
-     */
-    StyledToolButton* playPauseButton() const;
-
-    /**
-     * @brief Returns the current playback position label.
-     *
-     * @return Position label.
-     */
-    QLabel* positionLabel() const;
-
-    /**
-     * @brief Returns the playback timeline slider.
-     *
-     * @return Playback slider.
-     */
-    TimelineSlider* playbackSlider() const;
-
-    /**
-     * @brief Returns the media duration label.
-     *
-     * @return Duration label.
-     */
-    ClickableLabel* durationLabel() const;
-
-    /**
      * @brief Returns the mirror mode toggle button.
      *
      * This checkable button enables or disables the selfie mirror effect.
@@ -125,20 +82,14 @@ public:
 
 private:
     StyledToolButton* startStopButton_{nullptr};
-    StyledToolButton* playPauseButton_{nullptr};
-    AudioVolumeController* volumeController_{nullptr};
-
     StyledToolButton* mirrorButton_{nullptr};
     StyledToolButton* smoothButton_{nullptr};
     StyledToolButton* overlayButton_{nullptr};
 
-    TimelineSlider* playbackSlider_{nullptr};
-
-    QLabel* positionLabel_{nullptr};
-    ClickableLabel* durationLabel_{nullptr};
-
     QHBoxLayout* topLayout_{nullptr};
+    QHBoxLayout* bottomLayout_{nullptr};
     int beforeStartCount_{0};
+    int afterStartCount_{0};
 };
 
 } // namespace fluvel

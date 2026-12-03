@@ -49,6 +49,8 @@ public:
     struct FullscreenControls
     {
         QWidget* beforeStart{nullptr}; ///< Top row, on the left of the start/stop button.
+        QWidget* afterStart{nullptr};  ///< Top row, on the right of the start/stop button.
+        QWidget* bottom{nullptr};      ///< Bottom row, below the top row.
     };
 
     /// The widgets this panel adds to the fullscreen bar; the bar takes their ownership.
