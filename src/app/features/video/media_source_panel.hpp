@@ -71,6 +71,7 @@ public:
     [[nodiscard]] QString startedMessage(const StreamingInfo& info) const override;
     [[nodiscard]] double frameRateHint() const override;
 
+    void onSourceStarting() override;
     void onStreamingStarted(const StreamingInfo& info) override;
     void onStreamingStopped() override;
     void onSourceFailed(const SourceInfo& info) override;
@@ -78,9 +79,6 @@ public:
 
     /// Opens a video file: checks it, puts it in the selector and asks to start it.
     void openMediaFile(const QString& filename);
-
-    /// Forgets the information of the previous media.
-    void resetInfo();
 
     /// Shows, hides and enables the playback controls (under the viewer and fullscreen).
     void updateControls(bool mediaMode);

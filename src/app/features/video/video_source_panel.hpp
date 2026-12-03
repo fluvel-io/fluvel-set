@@ -65,6 +65,11 @@ public:
     {
     }
 
+    /// The source of this panel is about to be started: forgets what is known of the previous run.
+    virtual void onSourceStarting()
+    {
+    }
+
     /// The source of this panel has started streaming.
     virtual void onStreamingStarted(const StreamingInfo& info)
     {

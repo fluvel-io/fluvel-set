@@ -159,7 +159,7 @@ private:
 #ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     void createVolumeWindow();
 #endif
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     void createVideoWindow();
 #endif
 
@@ -183,7 +183,7 @@ private:
     void onStartVolumeActionTriggered();
 #endif
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     void onStartVideoActionTriggered();
 #endif
 
@@ -198,7 +198,7 @@ private:
     void onIdle();
 
     // --- UI ---
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     std::unique_ptr<VideoWindow> videoWindow_;
 #endif
 #ifdef FLUVEL_ENABLE_VOLUME_SOURCE

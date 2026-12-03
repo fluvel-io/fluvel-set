@@ -507,7 +507,7 @@ void MediaSourcePanel::openMediaFile(const QString& filename)
     emit startRequested();
 }
 
-void MediaSourcePanel::resetInfo()
+void MediaSourcePanel::onSourceStarting()
 {
     mediaInfo_ = {};
 }

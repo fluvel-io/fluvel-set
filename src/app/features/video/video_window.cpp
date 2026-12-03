@@ -4,8 +4,9 @@
 #include "video_window.hpp"
 #include "animated_push_button.hpp"
 #include "application_settings.hpp"
+#include "audio_volume_controller.hpp"
 #include "autofit_behavior.hpp"
-#include "camera_source_panel.hpp"
+#include "clickable_label.hpp"
 #include "configuration_actions_widget.hpp"
 #include "display_settings_widget.hpp"
 #include "drag_drop_behavior.hpp"
@@ -14,20 +15,29 @@
 #include "fullscreen_video_control_bar.hpp"
 #include "icon_loader.hpp"
 #include "interaction_set.hpp"
-#include "media_source_panel.hpp"
 #include "pan_behavior.hpp"
 #include "pixel_info_behavior.hpp"
 #include "preferences_dialog.hpp"
 #include "qcolor_utils.hpp"
 #include "qimage_utils.hpp"
+#include "timeline_slider.hpp"
 #include "video_controller.hpp"
 #include "video_format_utils.hpp"
 #include "video_settings_dialog.hpp"
+#include "video_source_panel.hpp"
 #include "video_types.hpp"
 
 #include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
 #include "capture_status_presenter.hpp"
+
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+#include "camera_source_panel.hpp"
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+#include "media_source_panel.hpp"
+#endif
 
 #include <QAbstractItemView>
 #include <QComboBox>
@@ -74,11 +84,60 @@ VideoWindow::VideoWindow(QWidget* parent)
     setupController();
     setupLayout();
 
-    cameraPanel_->bind(videoController_, fullscreenBar_->cameraSelector());
-    mediaPanel_->bind(videoController_, fullscreenBar_, this);
+    bindSourcePanels();
 
     applyInitialSettings();
     setupConnections();
+}
+
+void VideoWindow::createSourcePanels()
+{
+    // The only place that knows which sources are built.
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+    cameraPanel_ = new CameraSourcePanel(this);
+    panels_.append(cameraPanel_);
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    mediaPanel_ = new MediaSourcePanel(this);
+    panels_.append(mediaPanel_);
+#endif
+}
+
+void VideoWindow::bindSourcePanels()
+{
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+    cameraPanel_->bind(videoController_, fullscreenBar_->cameraSelector());
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    mediaPanel_->bind(videoController_, fullscreenBar_, this);
+#endif
+}
+
+VideoSourcePanel* VideoWindow::panelFor(SourceType type) const
+{
+    for (VideoSourcePanel* panel : panels_)
+    {
+        if (panel->type() == type)
+            return panel;
+    }
+
+    return nullptr;
+}
+
+VideoSourcePanel* VideoWindow::activePanel() const
+{
+    return panelFor(sourceConfig_.type);
+}
+
+void VideoWindow::setPanelControlsVisible(bool visible)
+{
+    for (VideoSourcePanel* panel : panels_)
+    {
+        if (QWidget* controls = panel->controlsWidget())
+            controls->setVisible(visible);
+    }
 }
 
 void VideoWindow::setupWindow()
@@ -105,16 +164,14 @@ void VideoWindow::createUi()
 
     sourceTypeLabel_ = new QLabel(tr("Source: "));
 
-    cameraPanel_ = new CameraSourcePanel(this);
-
-    mediaPanel_ = new MediaSourcePanel(this);
+    createSourcePanels();
 
     sourceTypeCombo_ = new QComboBox(this);
     sourceTypeCombo_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    sourceTypeCombo_->addItem(cameraPanel_->icon(), cameraPanel_->label(),
-                              QVariant::fromValue(cameraPanel_->type()));
-    sourceTypeCombo_->addItem(mediaPanel_->icon(), mediaPanel_->label(),
-                              QVariant::fromValue(mediaPanel_->type()));
+    for (VideoSourcePanel* panel : panels_)
+        sourceTypeCombo_->addItem(panel->icon(), panel->label(),
+                                  QVariant::fromValue(panel->type()));
+
     sourceTypeCombo_->setToolTip(tr("Select a camera, video file, or network stream."));
 
     auto* sourceTypeLayout = new QHBoxLayout;
@@ -127,8 +184,8 @@ void VideoWindow::createUi()
     sourceConfigStack_ = new QStackedLayout;
     sourceConfigStack_->setContentsMargins(0, 0, 0, 0);
 
-    sourceConfigStack_->addWidget(cameraPanel_->configWidget());
-    sourceConfigStack_->addWidget(mediaPanel_->configWidget());
+    for (VideoSourcePanel* panel : panels_)
+        sourceConfigStack_->addWidget(panel->configWidget());
 
     sourceConfigWidget_ = new QWidget;
     sourceConfigWidget_->setLayout(sourceConfigStack_);
@@ -345,7 +402,11 @@ void VideoWindow::setupLayout()
     imageLayout->setSpacing(0);
 
     imageLayout->addWidget(imageViewer_, 1);
-    imageLayout->addWidget(mediaPanel_->controlsWidget());
+    for (VideoSourcePanel* panel : panels_)
+    {
+        if (QWidget* controls = panel->controlsWidget())
+            imageLayout->addWidget(controls);
+    }
 
     //
     // Content area
@@ -382,40 +443,40 @@ void VideoWindow::setupConnections()
                 refreshUi();
             });
 
-    connect(cameraPanel_, &VideoSourcePanel::configChanged, this,
-            [this]
-            {
-                updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
-                updateApplyButton();
-            });
+    for (VideoSourcePanel* panel : panels_)
+    {
+        connect(panel, &VideoSourcePanel::configChanged, this,
+                [this]
+                {
+                    updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
+                    updateActionBar();
+                });
 
-    connect(cameraPanel_, &VideoSourcePanel::applyRequested, this,
-            [this]
-            {
-                updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
+        connect(panel, &VideoSourcePanel::applyRequested, this,
+                [this]
+                {
+                    updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
 
-                if (hasPendingConfiguration())
-                    onApplySelection();
-            });
+                    if (hasPendingConfiguration())
+                        onApplySelection();
+                });
 
-    connect(mediaPanel_, &VideoSourcePanel::configChanged, this,
-            [this]
-            {
-                updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
-                updateActionBar();
-            });
+        connect(panel, &VideoSourcePanel::startRequested, this,
+                [this, panel]
+                {
+                    onSourceStartRequested(panel->type());
+                });
 
-    connect(mediaPanel_, &VideoSourcePanel::startRequested, this, &VideoWindow::onMediaStartRequested);
+        connect(panel, &VideoSourcePanel::infoChanged, this,
+                [this]
+                {
+                    refreshUi();
+                    updateWindowTitle();
+                });
 
-    connect(mediaPanel_, &VideoSourcePanel::infoChanged, this,
-            [this]
-            {
-                refreshUi();
-                updateWindowTitle();
-            });
-
-    connect(mediaPanel_, &VideoSourcePanel::notificationRequested, imageViewer_,
-            &ImageViewerWidget::showNotification);
+        connect(panel, &VideoSourcePanel::notificationRequested, imageViewer_,
+                &ImageViewerWidget::showNotification);
+    }
 
     connect(toggleStreamingButton_, &QPushButton::clicked, this, &VideoWindow::onToggleStreaming);
 
@@ -433,9 +494,11 @@ void VideoWindow::setupConnections()
                 PreferencesDialog::showDialog();
             });
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     // Load a video dropped onto the viewer.
     connect(imageViewer_, &ImageViewerWidget::imageDropped, mediaPanel_,
             &MediaSourcePanel::openMediaFile);
+#endif
 
     // --- Streaming events ---
 
@@ -448,9 +511,14 @@ void VideoWindow::setupConnections()
     connect(videoController_, &VideoController::streamingStopped, this,
             &VideoWindow::onStreamingStopped);
 
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
     connect(videoController_, &VideoController::cameraError, this, &VideoWindow::onCameraError);
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     connect(videoController_, &VideoController::mediaPlayerError, this,
             &VideoWindow::onMediaPlayerError);
+#endif
 
     connect(videoController_, &VideoController::streamingLost, this, &VideoWindow::onStreamingLost);
 
@@ -492,7 +560,9 @@ void VideoWindow::setupConnections()
     connect(videoController_, &VideoController::downscaleChanged, this,
             &VideoWindow::onDownscaleChanged);
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     mediaPanel_->connectController();
+#endif
 
     connect(imageViewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
             &VideoWindow::toggleFullscreen);
@@ -525,6 +595,7 @@ void VideoWindow::setupConnections()
     connect(fullscreenBar_->overlayButton(), &QToolButton::toggled, displayBar_,
             &DisplaySettingsWidget::setAlgorithmOverlayEnabled);
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     connect(&shortcutManager_, &VideoShortcutManager::playPauseRequested, mediaPanel_,
             &MediaSourcePanel::togglePause);
 
@@ -536,6 +607,7 @@ void VideoWindow::setupConnections()
 
     connect(&shortcutManager_, &VideoShortcutManager::volumeRequested, mediaPanel_,
             &MediaSourcePanel::stepVolume);
+#endif
 
     connect(&shortcutManager_, &VideoShortcutManager::toggleFullscreenRequested, this,
             &VideoWindow::toggleFullscreen);
@@ -602,7 +674,9 @@ void VideoWindow::applyInitialSettings()
 
     displayBar_->updateBackgroundAvailability(preprocessing);
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     mediaPanel_->applyInitialAudioSettings();
+#endif
 
     loadLastSourceType();
 
@@ -624,10 +698,12 @@ void VideoWindow::bindApplicationSettingsToController()
     connect(&app, &ApplicationSettings::videoDisplaySettingsChanged, videoController_,
             &VideoController::onVideoDisplaySettingsChanged);
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     videoController_->setMediaResumeMode(app.mediaResumeMode());
 
     connect(&app, &ApplicationSettings::mediaResumeModeChanged, videoController_,
             &VideoController::setMediaResumeMode);
+#endif
 
     // Restyled layers (contour colors or visibility changed).
     connect(videoController_, &VideoController::layersUpdated, imageViewer_,
@@ -665,10 +741,8 @@ void VideoWindow::refreshSourceUi()
 {
     assert(sourceTypeCombo_);
 
-    const bool cameraMode = (sourceConfig_.type == SourceType::Camera);
-
-    sourceConfigStack_->setCurrentWidget(cameraMode ? cameraPanel_->configWidget()
-                                                    : mediaPanel_->configWidget());
+    if (VideoSourcePanel* panel = activePanel())
+        sourceConfigStack_->setCurrentWidget(panel->configWidget());
 }
 
 void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
@@ -677,21 +751,8 @@ void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
 
     sourceConfig_.type = sourceTypeCombo_->itemData(sourceTypeComboIndex).value<SourceType>();
 
-    switch (sourceConfig_.type)
-    {
-        case SourceType::Camera:
-            sourceConfig_ = cameraPanel_->config();
-            return;
-
-        case SourceType::Media:
-            sourceConfig_ = mediaPanel_->config();
-            return;
-
-        case SourceType::None:
-            return;
-    }
-
-    std::unreachable();
+    if (const VideoSourcePanel* panel = activePanel())
+        sourceConfig_ = panel->config();
 }
 
 void VideoWindow::onToggleStreaming()
@@ -707,12 +768,11 @@ void VideoWindow::onToggleStreaming()
         startSource();
 }
 
-void VideoWindow::onMediaStartRequested()
+void VideoWindow::onSourceStartRequested(SourceType type)
 {
     assert(videoController_ && sourceTypeCombo_);
 
-    const int index = sourceTypeCombo_->findData(QVariant::fromValue(SourceType::Media));
-    sourceTypeCombo_->setCurrentIndex(index);
+    sourceTypeCombo_->setCurrentIndex(sourceTypeCombo_->findData(QVariant::fromValue(type)));
 
     if (videoController_->isStreaming())
     {
@@ -760,8 +820,8 @@ void VideoWindow::closeEvent(QCloseEvent* event)
 {
     stopSource();
 
-    cameraPanel_->save();
-    mediaPanel_->save();
+    for (VideoSourcePanel* panel : panels_)
+        panel->save();
 
     QSettings settings;
 
@@ -813,7 +873,9 @@ void VideoWindow::startSource()
         return;
 
     streamingInfo_ = {};
-    mediaPanel_->resetInfo();
+
+    if (VideoSourcePanel* panel = activePanel())
+        panel->onSourceStarting();
 
     videoController_->start(sourceConfig_);
 }
@@ -836,10 +898,10 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
 
     streamingInfo_ = info;
 
-    if (info.source.type == SourceType::Camera)
-        cameraPanel_->onStreamingStarted(info);
-    else if (info.source.type == SourceType::Media)
-        mediaPanel_->onStreamingStarted(info);
+    VideoSourcePanel* panel = panelFor(info.source.type);
+
+    if (panel)
+        panel->onStreamingStarted(info);
 
     if (!restartPending_)
     {
@@ -851,25 +913,14 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
 
     updateWindowTitle();
 
-    if (info.source.type == SourceType::Camera)
-        cameraPanel_->save();
+    if (panel)
+        panel->save();
 
     if (streamingInfo_.source.type == SourceType::Camera)
         imageViewer_->showNotification(tr("Started"));
 
-    switch (info.source.type)
-    {
-        case SourceType::Camera:
-            statusBar()->showMessage(cameraPanel_->startedMessage(info), 5000);
-            break;
-
-        case SourceType::Media:
-            statusBar()->showMessage(mediaPanel_->startedMessage(info), 5000);
-            break;
-
-        case SourceType::None:
-            break;
-    }
+    if (panel)
+        statusBar()->showMessage(panel->startedMessage(info), 5000);
 
     restartPending_ = false;
 }
@@ -878,14 +929,8 @@ QString VideoWindow::sourceTitle(const StreamingInfo& info) const
 {
     QString title;
 
-    if (info.source.type == SourceType::Camera)
-    {
-        title = cameraPanel_->title(info);
-    }
-    else if (info.source.type == SourceType::Media)
-    {
-        title = mediaPanel_->title(info);
-    }
+    if (const VideoSourcePanel* panel = panelFor(info.source.type))
+        title = panel->title(info);
 
     if (title.isEmpty())
         title = tr("Video");
@@ -901,8 +946,8 @@ void VideoWindow::onStreamingStopped()
 
     streamingInfo_ = {};
 
-    cameraPanel_->onStreamingStopped();
-    mediaPanel_->onStreamingStopped();
+    for (VideoSourcePanel* panel : panels_)
+        panel->onStreamingStopped();
 
     if (restartPending_)
     {
@@ -920,6 +965,7 @@ void VideoWindow::onStreamingStopped()
     }
 }
 
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
 void VideoWindow::onCameraError(const CameraErrorInfo& errorInfo)
 {
     assert(imageViewer_);
@@ -938,7 +984,9 @@ void VideoWindow::onCameraError(const CameraErrorInfo& errorInfo)
 
     refreshUi();
 }
+#endif
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
 void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
 {
     assert(imageViewer_ && fullscreenBar_);
@@ -960,6 +1008,7 @@ void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
 
     mediaPanel_->onSourceFailed(errorInfo.sourceInfo);
 }
+#endif
 
 void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec)
 {
@@ -968,8 +1017,8 @@ void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutS
                             "The source may be unavailable or not responding.")
                              .arg(timeoutSec, 0, 'f', 1));
 
-    if (sourceInfo.type == SourceType::Camera)
-        cameraPanel_->onSourceFailed(sourceInfo);
+    if (VideoSourcePanel* panel = panelFor(sourceInfo.type))
+        panel->onSourceFailed(sourceInfo);
 
     refreshUi();
 }
@@ -986,8 +1035,8 @@ void VideoWindow::onStreamingLost(const StreamingInfo& streamingInfo, double fra
                             "The source stream may have stalled or become unavailable.")
                              .arg(frameAgeSec, 0, 'f', 1));
 
-    if (streamingInfo.source.type == SourceType::Camera)
-        cameraPanel_->onSourceFailed(streamingInfo.source);
+    if (VideoSourcePanel* panel = panelFor(streamingInfo.source.type))
+        panel->onSourceFailed(streamingInfo.source);
 
     refreshUi();
 }
@@ -1000,19 +1049,9 @@ void VideoWindow::updateActionBar()
 
 bool VideoWindow::canStartSource() const
 {
-    switch (sourceConfig_.type)
-    {
-        case SourceType::Camera:
-            return cameraPanel_->canStart();
+    const VideoSourcePanel* panel = activePanel();
 
-        case SourceType::Media:
-            return mediaPanel_->canStart();
-
-        case SourceType::None:
-            return false;
-    }
-
-    return false;
+    return panel && panel->canStart();
 }
 
 void VideoWindow::updateStreamingButton()
@@ -1062,38 +1101,33 @@ void VideoWindow::refreshUi()
 {
     assert(videoController_);
 
-    cameraPanel_->refresh();
+    for (VideoSourcePanel* panel : panels_)
+        panel->refresh();
+
     updateActionBar();
     updateFullscreenBar();
 }
 
 void VideoWindow::loadLastSourceType()
 {
+    if (panels_.isEmpty())
+        return;
+
     QSettings settings;
 
-    int value = settings.value(kLastSourceTypeKey, static_cast<int>(SourceType::Camera)).toInt();
+    const int value = settings.value(kLastSourceTypeKey, static_cast<int>(SourceType::Camera)).toInt();
 
-    SourceType type = SourceType::Camera;
+    // A source that is not built in this configuration falls back to the first one.
+    int index = sourceTypeCombo_->findData(QVariant::fromValue(static_cast<SourceType>(value)));
 
-    switch (static_cast<SourceType>(value))
-    {
-        case SourceType::None:
-        case SourceType::Camera:
-        case SourceType::Media:
-            type = static_cast<SourceType>(value);
-            break;
-    }
+    if (index < 0)
+        index = 0;
 
-    int index = sourceTypeCombo_->findData(QVariant::fromValue(type));
+    QSignalBlocker blocker(sourceTypeCombo_);
 
-    if (index >= 0)
-    {
-        QSignalBlocker blocker(sourceTypeCombo_);
+    sourceTypeCombo_->setCurrentIndex(index);
 
-        sourceTypeCombo_->setCurrentIndex(index);
-
-        sourceConfig_.type = type;
-    }
+    sourceConfig_.type = sourceTypeCombo_->itemData(index).value<SourceType>();
 }
 
 void VideoWindow::saveLastSourceType()
@@ -1152,9 +1186,10 @@ void VideoWindow::appendStreamingInfo(QString& title, const StreamingInfo& info)
     {
         title += QString(" @%1").arg(info.sourceFrameRate, 0, 'f', 0);
     }
-    else if (mediaPanel_->frameRateHint() > 0.0)
+    else if (const VideoSourcePanel* panel = panelFor(info.source.type);
+             panel && panel->frameRateHint() > 0.0)
     {
-        title += QString(" @%1").arg(mediaPanel_->frameRateHint(), 0, 'f', 0);
+        title += QString(" @%1").arg(panel->frameRateHint(), 0, 'f', 0);
     }
 }
 
@@ -1175,7 +1210,7 @@ void VideoWindow::enterFullscreen()
     imageViewer_->enterFullscreenMode();
 
     controlBar_->hide();
-    mediaPanel_->controlsWidget()->hide();
+    setPanelControlsVisible(false);
     displayBar_->hide();
     statusBar()->hide();
 
@@ -1194,7 +1229,7 @@ void VideoWindow::leaveFullscreen()
     showNormal();
 
     controlBar_->show();
-    mediaPanel_->controlsWidget()->show();
+    setPanelControlsVisible(true);
     displayBar_->show();
     statusBar()->show();
 
@@ -1283,7 +1318,17 @@ void VideoWindow::updateFullscreenBar()
     fullscreenBar_->cameraSelector()->setVisible(cameraMode);
 
     // Playback controls, under the viewer and in the fullscreen bar.
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     mediaPanel_->updateControls(mediaMode);
+#else
+    Q_UNUSED(mediaMode);
+
+    fullscreenBar_->playPauseButton()->hide();
+    fullscreenBar_->positionLabel()->hide();
+    fullscreenBar_->durationLabel()->hide();
+    fullscreenBar_->playbackSlider()->hide();
+    fullscreenBar_->volumeController()->setControlsVisible(false);
+#endif
 }
 
 #ifdef FLUVEL_USE_FFMPEG

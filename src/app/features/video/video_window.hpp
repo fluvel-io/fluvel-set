@@ -17,6 +17,7 @@
 #include <QCamera>
 #include <QElapsedTimer>
 #include <QIcon>
+#include <QList>
 #include <QMediaPlayer>
 #include <QMetaObject>
 #include <QSet>
@@ -48,6 +49,7 @@ struct DisplayFrame;
 class VideoController;
 class CameraSourcePanel;
 class MediaSourcePanel;
+class VideoSourcePanel;
 class VideoSettingsDialog;
 class ConfigurationActionsWidget;
 class DisplaySettingsWidget;
@@ -154,8 +156,15 @@ private:
     void updateApplyButton();
     void refreshUi();
 
-    // Starts the media chosen in the media panel (restarts the source if one is running).
-    void onMediaStartRequested();
+    // Starts the source of the given type (restarts the source if one is running).
+    void onSourceStartRequested(SourceType type);
+
+    // Source panels: one per source built in this configuration.
+    void createSourcePanels();
+    void bindSourcePanels();
+    VideoSourcePanel* panelFor(SourceType type) const;
+    VideoSourcePanel* activePanel() const;
+    void setPanelControlsVisible(bool visible);
 
     void onToggleStreaming();
 #ifdef FLUVEL_USE_FFMPEG
@@ -189,8 +198,12 @@ private:
     //
 
     // Backend errors
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
     void onCameraError(const CameraErrorInfo& errorInfo);
+#endif
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     void onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo);
+#endif
 
     // Application-level errors
     void onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec);
@@ -234,6 +247,9 @@ private:
     QComboBox* sourceTypeCombo_{nullptr};
     QWidget* sourceTypeWidget_{nullptr};
 
+    // All the panels, then the typed pointers of the ones that need source-specific wiring
+    // (null when the source is not built).
+    QList<VideoSourcePanel*> panels_;
     CameraSourcePanel* cameraPanel_{nullptr};
 
     MediaSourcePanel* mediaPanel_{nullptr};

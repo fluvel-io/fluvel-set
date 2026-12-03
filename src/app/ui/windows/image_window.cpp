@@ -426,7 +426,7 @@ void ImageWindow::createVolumeWindow()
 }
 #endif
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::createVideoWindow()
 {
     videoWindow_ = std::make_unique<VideoWindow>();
@@ -662,7 +662,7 @@ void ImageWindow::setupUserActionsConnections()
     connect(imageSessionAct_, &QAction::triggered, this,
             &ImageWindow::onImageSessionActionTriggered);
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     connect(videoSessionAct_, &QAction::triggered, this, &ImageWindow::onStartVideoActionTriggered);
 #endif
 
@@ -778,7 +778,7 @@ void ImageWindow::onImageSessionActionTriggered()
     imageSessionAct_->setChecked(true);
 }
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::onStartVideoActionTriggered()
 {
     if (!videoWindow_)
