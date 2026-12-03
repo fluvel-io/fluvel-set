@@ -617,34 +617,47 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CameraSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="41"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="43"/>
         <source>Device: </source>
         <translation>Aygıt: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="62"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="64"/>
         <source>Format: </source>
         <translation>Biçim: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="68"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="70"/>
         <source>Camera resolution, frame rate and pixel format.</source>
         <translation>Kameranın çözünürlüğü, kare hızı ve piksel biçimi.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="120"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="133"/>
         <source>Camera</source>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="156"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="185"/>
         <source>Camera started: %1</source>
         <translation>Kamera başlatıldı: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="397"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="434"/>
         <source>Recommended format</source>
         <translation>Önerilen biçim</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="213"/>
+        <source>Camera error</source>
+        <translation>Kamera hatası</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::CameraVideoSource</name>
+    <message>
+        <location filename="../src/app/features/video/camera_video_source.cpp" line="34"/>
+        <source>Camera not found</source>
+        <translation>Kamera bulunamadı</translation>
     </message>
 </context>
 <context>
@@ -1573,17 +1586,17 @@ veya Dosya → Aç&apos;ı seçin</translation>
 <context>
     <name>fluvel::MediaSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="62"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
         <source>Open...</source>
         <translation>Aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
         <source>Select a local video file.</source>
         <translation>Yerel bir video dosyası seçin.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="82"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="85"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -1614,82 +1627,87 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="359"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="443"/>
         <source>File / URL</source>
         <translation>Dosya / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="438"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="527"/>
         <source>Opened video: %1</source>
         <translation>Video açıldı: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="481"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="493"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="500"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="578"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="590"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="597"/>
         <source>Open Video File</source>
         <translation>Video dosyası aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="501"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
         <source>Unsupported video format: %1</source>
         <translation>Desteklenmeyen video biçimi: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="636"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="741"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="998"/>
         <source>Volume %1%</source>
         <translation>Ses düzeyi: %%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="667"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="772"/>
         <source>Clear source history</source>
         <translation>Kaynak geçmişini temizle</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="879"/>
         <source>Play</source>
         <translation>Oynat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="778"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="883"/>
         <source>Pause</source>
         <translation>Duraklat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="790"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
         <source>Resume playback</source>
         <translation>Oynatmaya devam et</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="791"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="896"/>
         <source>Resume from %1?</source>
         <translation>%1 konumundan devam edilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="796"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="901"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="797"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="902"/>
         <source>Start over</source>
         <translation>Baştan başla</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
         <source>Muted</source>
         <translation>Sessize alındı</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
         <source>Unmuted</source>
         <translation>Ses açık</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="936"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1039"/>
         <source>Volume: %1%</source>
         <translation>Ses düzeyi: %%1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="556"/>
+        <source>Media error</source>
+        <translation>Multimedya hatası</translation>
     </message>
 </context>
 <context>
@@ -2361,12 +2379,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="384"/>
-        <source>Camera not found</source>
-        <translation>Kamera bulunamadı</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="303"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2459,27 +2472,27 @@ Kontur: %7 nokta</translation>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="214"/>
         <source>Apply</source>
         <translation>Uygula</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="162"/>
         <source>Source: </source>
         <translation>Kaynak: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="172"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Bir kamera, video dosyası veya ağ akışı seçin.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="215"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Etkin kaynağı seçilen ayarlarla yeniden başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="283"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="281"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2488,18 +2501,17 @@ or click Open...</source>
 veya Aç&apos;a tıklayın...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="919"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
         <source>Started</source>
         <translation>Başlatıldı</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="963"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
         <source>Stopped</source>
         <translation>Durduruldu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1002"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
         <source>Source: %1
 
 %2</source>
@@ -2508,72 +2520,62 @@ veya Aç&apos;a tıklayın...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
-        <source>Camera error</source>
-        <translation>Kamera hatası</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1004"/>
-        <source>Media error</source>
-        <translation>Multimedya hatası</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1066"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1067"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
         <source>Start selected source.</source>
         <translation>Seçilen kaynağı başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1078"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
         <source>Stop active source.</source>
         <translation>Etkin kaynağı durdur.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="935"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1155"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1014"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Source startup failed</source>
         <translation>Kaynak başlatma hatası</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1015"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Kaynak %1 saniye içinde geçerli bir kare üretmedi.
 Kaynak kullanılamıyor veya yanıt vermiyor olabilir.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
         <source>Source stream lost</source>
         <translation>Kaynak akışı kayboldu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1 saniyedir geçerli bir kare alınmadı.
 Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1077"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
         <source>Starting...</source>
         <translation>Başlatılıyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1088"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
         <source>Camera startup in progress.</source>
         <translation>Kamera başlatılıyor.</translation>
     </message>

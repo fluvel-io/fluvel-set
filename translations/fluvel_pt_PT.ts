@@ -617,34 +617,47 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CameraSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="41"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="43"/>
         <source>Device: </source>
         <translation>Dispositivo: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="62"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="64"/>
         <source>Format: </source>
         <translation>Formato: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="68"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="70"/>
         <source>Camera resolution, frame rate and pixel format.</source>
         <translation>Resolução, taxa de fotogramas e formato de pixel da câmara.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="120"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="133"/>
         <source>Camera</source>
         <translation>Câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="156"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="185"/>
         <source>Camera started: %1</source>
         <translation>Câmara iniciada: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/camera_source_panel.cpp" line="397"/>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="434"/>
         <source>Recommended format</source>
         <translation>Formato recomendado</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="213"/>
+        <source>Camera error</source>
+        <translation>Erro de câmara</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::CameraVideoSource</name>
+    <message>
+        <location filename="../src/app/features/video/camera_video_source.cpp" line="34"/>
+        <source>Camera not found</source>
+        <translation>Câmara não encontrada</translation>
     </message>
 </context>
 <context>
@@ -1573,17 +1586,17 @@ ou escolha Ficheiro → Abrir</translation>
 <context>
     <name>fluvel::MediaSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="62"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
         <source>Open...</source>
         <translation>Abrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
         <source>Select a local video file.</source>
         <translation>Selecione um ficheiro de vídeo local.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="82"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="85"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -1614,82 +1627,87 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="359"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="443"/>
         <source>File / URL</source>
         <translation>Ficheiro / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="438"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="527"/>
         <source>Opened video: %1</source>
         <translation>Vídeo aberto: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="481"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="493"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="500"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="578"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="590"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="597"/>
         <source>Open Video File</source>
         <translation>Abrir ficheiro de vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="501"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
         <source>Unsupported video format: %1</source>
         <translation>Formato de vídeo não suportado: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="636"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="741"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="998"/>
         <source>Volume %1%</source>
         <translation>Volume: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="667"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="772"/>
         <source>Clear source history</source>
         <translation>Limpar o histórico de fontes</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="879"/>
         <source>Play</source>
         <translation>Reproduzir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="778"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="883"/>
         <source>Pause</source>
         <translation>Pausar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="790"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
         <source>Resume playback</source>
         <translation>Retomar a reprodução</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="791"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="896"/>
         <source>Resume from %1?</source>
         <translation>Retomar a partir de %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="796"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="901"/>
         <source>Resume</source>
         <translation>Retomar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="797"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="902"/>
         <source>Start over</source>
         <translation>Recomeçar do início</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
         <source>Muted</source>
         <translation>Sem som</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
         <source>Unmuted</source>
         <translation>Som ativado</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="936"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1039"/>
         <source>Volume: %1%</source>
         <translation>Volume: %1%</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="556"/>
+        <source>Media error</source>
+        <translation>Erro de multimédia</translation>
     </message>
 </context>
 <context>
@@ -2361,12 +2379,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="384"/>
-        <source>Camera not found</source>
-        <translation>Câmara não encontrada</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="303"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2459,27 +2472,27 @@ Contorno: %7 pts</translation>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="214"/>
         <source>Apply</source>
         <translation>Aplicar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="162"/>
         <source>Source: </source>
         <translation>Origem: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="172"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Selecione uma câmara, um ficheiro de vídeo ou um fluxo de rede.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="215"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Reiniciar a fonte ativa com as configurações selecionadas.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="283"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="281"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2488,18 +2501,17 @@ or click Open...</source>
 ou clique em Abrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="919"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
         <source>Started</source>
         <translation>Iniciada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="963"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
         <source>Stopped</source>
         <translation>Parada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1002"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
         <source>Source: %1
 
 %2</source>
@@ -2508,72 +2520,62 @@ ou clique em Abrir...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
-        <source>Camera error</source>
-        <translation>Erro de câmara</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1004"/>
-        <source>Media error</source>
-        <translation>Erro de multimédia</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1066"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1067"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
         <source>Start selected source.</source>
         <translation>Iniciar a fonte selecionada.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1078"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
         <source>Stop active source.</source>
         <translation>Parar a fonte ativa.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="935"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1155"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
         <source>Video</source>
         <translation>Vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1014"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Source startup failed</source>
         <translation>Erro ao iniciar a fonte</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1015"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>A fonte não produziu nenhum fotograma válido em %1 segundos.
 A fonte pode estar indisponível ou sem resposta.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
         <source>Source stream lost</source>
         <translation>Fluxo da fonte perdido</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Nenhum fotograma válido foi recebido por %1 segundos.
 O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1077"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
         <source>Starting...</source>
         <translation>A iniciar...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1088"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
         <source>Camera startup in progress.</source>
         <translation>A câmara está a iniciar.</translation>
     </message>
