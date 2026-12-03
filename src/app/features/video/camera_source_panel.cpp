@@ -12,6 +12,7 @@
 #include <QComboBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QListView>
 #include <QSettings>
 #include <QSignalBlocker>
 
@@ -85,14 +86,24 @@ CameraSourcePanel::CameraSourcePanel(QObject* parent)
 
     formatActiveIcon_ = il::loadIcon(":/icons/status/check-symbolic.svg");
     formatAvailableIcon_ = il::createEmpty();
+
+    // Selector of the fullscreen bar. The bar styles it, since it takes the ownership.
+    fullscreenSelector_ = new QComboBox;
+    fullscreenSelector_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+
+    auto* view = new QListView(fullscreenSelector_);
+    view->setFrameShape(QFrame::NoFrame);
+    view->viewport()->setAutoFillBackground(false);
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    fullscreenSelector_->setView(view);
 }
 
-void CameraSourcePanel::bind(VideoController* controller, QComboBox* fullscreenSelector)
+void CameraSourcePanel::bind(VideoController* controller)
 {
-    assert(controller && fullscreenSelector);
+    assert(controller);
 
     controller_ = controller;
-    fullscreenSelector_ = fullscreenSelector;
 
     loadPreferredFormats();
 
@@ -128,6 +139,22 @@ QIcon CameraSourcePanel::icon() const
 QWidget* CameraSourcePanel::configWidget()
 {
     return configWidget_;
+}
+
+VideoSourcePanel::FullscreenControls CameraSourcePanel::fullscreenControls()
+{
+    return {.beforeStart = fullscreenSelector_};
+}
+
+bool CameraSourcePanel::hasOpenPopup() const
+{
+    return fullscreenSelector_->view()->isVisible();
+}
+
+void CameraSourcePanel::updateControls(bool active)
+{
+    // Camera controls are only relevant for live camera sources.
+    fullscreenSelector_->setVisible(active);
 }
 
 bool CameraSourcePanel::canStart() const

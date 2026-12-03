@@ -81,7 +81,7 @@ public:
     void openMediaFile(const QString& filename);
 
     /// Shows, hides and enables the playback controls (under the viewer and fullscreen).
-    void updateControls(bool mediaMode);
+    void updateControls(bool mediaMode) override;
 
     /// False when the same media error was just reported (the backend repeats some of them).
     bool shouldShowError(const MediaPlayerErrorInfo& errorInfo);

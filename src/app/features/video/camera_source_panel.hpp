@@ -70,22 +70,25 @@ public:
     explicit CameraSourcePanel(QObject* parent = nullptr);
 
     /**
-     * @brief Connects the panel to the controller and to the camera selector of the fullscreen bar.
+     * @brief Connects the panel to the controller.
      *
      * Must be called once, before the first refresh().
      */
-    void bind(VideoController* controller, QComboBox* fullscreenSelector);
+    void bind(VideoController* controller);
 
     [[nodiscard]] SourceType type() const override;
     [[nodiscard]] QString label() const override;
     [[nodiscard]] QIcon icon() const override;
     [[nodiscard]] QWidget* configWidget() override;
+    [[nodiscard]] FullscreenControls fullscreenControls() override;
+    [[nodiscard]] bool hasOpenPopup() const override;
     [[nodiscard]] bool canStart() const override;
     [[nodiscard]] SourceConfig config() const override;
     [[nodiscard]] QString title(const StreamingInfo& info) const override;
     [[nodiscard]] QString startedMessage(const StreamingInfo& info) const override;
 
     void refresh() override;
+    void updateControls(bool active) override;
     void onStreamingStarted(const StreamingInfo& info) override;
     void onStreamingStopped() override;
     void onSourceFailed(const SourceInfo& info) override;

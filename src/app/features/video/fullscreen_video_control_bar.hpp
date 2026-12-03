@@ -4,6 +4,7 @@
 #pragma once
 
 #include "styled_tool_button.hpp"
+#include "video_source_panel.hpp"
 
 #ifndef Q_MOC_RUN
 #include "application_settings_types.hpp"
@@ -12,7 +13,7 @@
 #include <QWidget>
 
 class QLabel;
-class QComboBox;
+class QHBoxLayout;
 
 namespace fluvel
 {
@@ -44,14 +45,14 @@ public:
     explicit FullscreenVideoControlBar(const DisplayConfig& config, QWidget* parent = nullptr);
 
     /**
-     * @brief Returns the camera selection combo box.
+     * @brief Adds the controls of a source to the bar.
      *
-     * The combo box lists the available camera devices and is intended for
-     * fullscreen camera mode.
+     * The bar takes the ownership of the widgets and keeps them in the order of the calls.
+     * Each source decides when its widgets are shown.
      *
-     * @return Pointer to the camera selector.
+     * @param controls Widgets of the source, one per slot of the bar.
      */
-    QComboBox* cameraSelector() const;
+    void addSourceControls(const VideoSourcePanel::FullscreenControls& controls);
 
     /**
      * @brief Returns the stream start/stop button.
@@ -136,7 +137,8 @@ private:
     QLabel* positionLabel_{nullptr};
     ClickableLabel* durationLabel_{nullptr};
 
-    QComboBox* cameraSelector_{nullptr};
+    QHBoxLayout* topLayout_{nullptr};
+    int beforeStartCount_{0};
 };
 
 } // namespace fluvel

@@ -11,10 +11,8 @@
 #include "ui_theme.hpp"
 
 #include <QColor>
-#include <QComboBox>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QListView>
 
 namespace fluvel
 {
@@ -109,16 +107,6 @@ QScrollBar:horizontal {
                       .arg(qcolor_utils::rgba(ui::kSelectionHover))
                       .arg(qcolor_utils::rgba(ui::kPopupBorderColor)));
 
-    cameraSelector_ = new QComboBox(this);
-    cameraSelector_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-
-    auto* view = new QListView(cameraSelector_);
-    view->setFrameShape(QFrame::NoFrame);
-    view->viewport()->setAutoFillBackground(false);
-    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-    cameraSelector_->setView(view);
-
     startStopButton_ = new StyledToolButton(this, ui::Appearance::Modern);
     startStopButton_->setTransitionEffect(TransitionEffect::Slide);
     startStopButton_->setClickAnimation(ClickAnimation::None);
@@ -201,8 +189,8 @@ QScrollBar:horizontal {
 
     auto* topLayout = new QHBoxLayout;
     topLayout->setSpacing(ui::kControlSpacing);
+    topLayout_ = topLayout;
 
-    topLayout->addWidget(cameraSelector_);
     topLayout->addWidget(startStopButton_);
     topLayout->addWidget(playPauseButton_);
     topLayout->addLayout(volumeLayout);
@@ -232,9 +220,10 @@ QScrollBar:horizontal {
     root->addWidget(background, 0, Qt::AlignCenter);
 }
 
-QComboBox* FullscreenVideoControlBar::cameraSelector() const
+void FullscreenVideoControlBar::addSourceControls(const VideoSourcePanel::FullscreenControls& controls)
 {
-    return cameraSelector_;
+    if (controls.beforeStart)
+        topLayout_->insertWidget(beforeStartCount_++, controls.beforeStart);
 }
 
 StyledToolButton* FullscreenVideoControlBar::startStopButton() const

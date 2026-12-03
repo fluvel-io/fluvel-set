@@ -106,7 +106,7 @@ void VideoWindow::createSourcePanels()
 void VideoWindow::bindSourcePanels()
 {
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    cameraPanel_->bind(videoController_, fullscreenBar_->cameraSelector());
+    cameraPanel_->bind(videoController_);
 #endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
@@ -286,6 +286,9 @@ void VideoWindow::setupView()
     const auto& config = ApplicationSettings::instance().videoSettings();
     fullscreenBar_ = new FullscreenVideoControlBar(config.display, imageViewer_);
     fullscreenBar_->hide();
+
+    for (VideoSourcePanel* panel : panels_)
+        fullscreenBar_->addSourceControls(panel->fullscreenControls());
 
     fullscreenBar_->startStopButton()->setIcon(startIconLight_);
 
@@ -1292,8 +1295,11 @@ void VideoWindow::onIdle()
     if (fullscreenBar_->underMouse())
         return;
 
-    if (fullscreenBar_->cameraSelector()->view()->isVisible())
-        return;
+    for (const VideoSourcePanel* panel : panels_)
+    {
+        if (panel->hasOpenPopup())
+            return;
+    }
 
     showAnimation_->stop();
     hideAnimation_->stop();
@@ -1305,23 +1311,15 @@ void VideoWindow::updateFullscreenBar()
 {
     assert(videoController_ && fullscreenBar_);
 
-    const bool mediaMode =
-        streamingInfo_.source.type == SourceType::Media ||
-        (streamingInfo_.source.type == SourceType::None && sourceConfig_.type == SourceType::Media);
+    // The panel of the streaming source, or of the selected one when nothing is streaming.
+    const SourceType activeType = streamingInfo_.source.type != SourceType::None
+                                      ? streamingInfo_.source.type
+                                      : sourceConfig_.type;
 
-    const bool cameraMode = streamingInfo_.source.type == SourceType::Camera ||
-                            (streamingInfo_.source.type == SourceType::None &&
-                             sourceConfig_.type == SourceType::Camera);
+    for (VideoSourcePanel* panel : panels_)
+        panel->updateControls(panel->type() == activeType);
 
-    // Camera controls are only relevant for live camera sources.
-    fullscreenBar_->cameraSelector()->setVisible(cameraMode);
-
-    // Playback controls, under the viewer and in the fullscreen bar.
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    mediaPanel_->updateControls(mediaMode);
-#else
-    Q_UNUSED(mediaMode);
-
+#ifndef FLUVEL_ENABLE_MEDIA_SOURCE
     fullscreenBar_->playPauseButton()->hide();
     fullscreenBar_->positionLabel()->hide();
     fullscreenBar_->durationLabel()->hide();

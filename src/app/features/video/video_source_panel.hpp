@@ -45,6 +45,31 @@ public:
     /// Controls shown under the viewer for this source (timeline, volume...), or nullptr.
     [[nodiscard]] virtual QWidget* controlsWidget() { return nullptr; }
 
+    /// Controls of the source shown in the fullscreen bar, or nullptr for the slots it does not use.
+    struct FullscreenControls
+    {
+        QWidget* beforeStart{nullptr}; ///< Top row, on the left of the start/stop button.
+    };
+
+    /// The widgets this panel adds to the fullscreen bar; the bar takes their ownership.
+    [[nodiscard]] virtual FullscreenControls fullscreenControls()
+    {
+        return {};
+    }
+
+    /// Shows or hides the controls of the panel, and refreshes them; \p active is true while this
+    /// source is the one selected or streaming.
+    virtual void updateControls(bool active)
+    {
+        Q_UNUSED(active);
+    }
+
+    /// True while a popup of the panel is open: the fullscreen bar must then stay visible.
+    [[nodiscard]] virtual bool hasOpenPopup() const
+    {
+        return false;
+    }
+
     /// True when the current selection is enough to start the source.
     [[nodiscard]] virtual bool canStart() const = 0;
 
