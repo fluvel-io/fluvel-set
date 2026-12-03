@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: CeCILL-2.1
+// SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "region_gray_speed_model.hpp"
@@ -25,21 +25,27 @@ static_assert(int64_t{RegionParams::kMaxWeight} * 255 * 255 <= std::numeric_limi
 namespace
 {
 
-/// Intensity of a pixel of a 2D image.
+/// Intensity of a pixel of a 2D image: an integer (8-bit pixels).
 inline int64_t intensityAt(const ImageView& image, const Offset<2>& p)
 {
     return static_cast<int64_t>(image.at(p[0], p[1]));
 }
 
-/// Intensity of a voxel of a volume.
-template <Voxel T>
-inline int64_t intensityAt(const VolumeView<T>& volume, const Offset<3>& p)
+/// A float voxel can be NaN or infinite: it counts as 0 so that the sums stay finite.
+inline double finiteOrZero(double value)
 {
-    return static_cast<int64_t>(volume.at(p[0], p[1], p[2]));
+    return std::isfinite(value) ? value : 0.0;
+}
+
+/// Intensity of a voxel of a volume: a real number, whatever the type of the voxels.
+template <Voxel T>
+inline double intensityAt(const VolumeView<T>& volume, const Offset<3>& p)
+{
+    return finiteOrZero(static_cast<double>(volume.at(p[0], p[1], p[2])));
 }
 
 /// Intensity at a position of any supported volume view.
-inline int64_t intensityAt(const AnyView<3>& volume, const Offset<3>& p)
+inline double intensityAt(const AnyView<3>& volume, const Offset<3>& p)
 {
     return std::visit(
         [&p](const auto& v)
@@ -48,52 +54,6 @@ inline int64_t intensityAt(const AnyView<3>& volume, const Offset<3>& p)
         },
         volume);
 }
-
-/// True for the views whose voxels are handled as real numbers: 32-bit integers and floats
-/// (squared differences of 32-bit integers overflow 64 bits, and floats have no integer scale).
-template <typename View>
-struct IsRealView : std::false_type
-{
-};
-
-template <Voxel T>
-struct IsRealView<VolumeView<T>> : std::bool_constant<(sizeof(T) > 2)>
-{
-};
-
-/// A float voxel can be NaN or infinite: it counts as 0 so that the sums stay finite.
-inline double finiteOrZero(double value)
-{
-    return std::isfinite(value) ? value : 0.0;
-}
-
-/// Intensity of a voxel of a volume, as a real number.
-template <Voxel T>
-inline double realIntensityAt(const VolumeView<T>& volume, const Offset<3>& p)
-{
-    return finiteOrZero(static_cast<double>(volume.at(p[0], p[1], p[2])));
-}
-
-/// Intensity at a position of any supported volume view, as a real number.
-inline double realIntensityAt(const AnyView<3>& volume, const Offset<3>& p)
-{
-    return std::visit(
-        [&p](const auto& v)
-        {
-            return realIntensityAt(v, p);
-        },
-        volume);
-}
-
-/// Never called: the 2D images are 8-bit, so their sums are integers. Keeps the code generic.
-inline double realIntensityAt(const ImageView& image, const Offset<2>& p)
-{
-    return static_cast<double>(image.at(p[0], p[1]));
-}
-
-/// Floating-point type of the means: float in 2D (8-bit sums), double for volumes (16-bit sums).
-template <int N>
-using MeanReal = std::conditional_t<N == 2, float, double>;
 
 } // namespace
 
@@ -108,33 +68,16 @@ template <int N>
 template <typename View>
 void BasicRegionGraySpeedModel<N>::accumulate(const View& image, const DiscreteLevelSetN& phi)
 {
-    constexpr bool real = IsRealView<View>::value;
-
     const auto add = [&](const Offset<N>& p, bool outside)
     {
-        if constexpr (real)
+        const Sum intensity = intensityAt(image, p);
+
+        sumTotal_ += intensity;
+
+        if (outside)
         {
-            const double intensity = realIntensityAt(image, p);
-
-            realSumTotal_ += intensity;
-
-            if (outside)
-            {
-                realSumOutside_ += intensity;
-                ++pixelCountOutside_;
-            }
-        }
-        else
-        {
-            const int64_t intensity = intensityAt(image, p);
-
-            sumTotal_ += intensity;
-
-            if (outside)
-            {
-                sumOutside_ += intensity;
-                ++pixelCountOutside_;
-            }
+            sumOutside_ += intensity;
+            ++pixelCountOutside_;
         }
     };
 
@@ -172,18 +115,7 @@ void BasicRegionGraySpeedModel<N>::onImageChanged(const AnyView<N>& image,
 
     sumTotal_ = 0;
     sumOutside_ = 0;
-    realSumTotal_ = 0.0;
-    realSumOutside_ = 0.0;
     pixelCountOutside_ = 0;
-
-    real_ = false;
-    if constexpr (N == 3)
-        real_ = std::visit(
-            [](const auto& v)
-            {
-                return IsRealView<std::decay_t<decltype(v)>>::value;
-            },
-            image_);
 
     if constexpr (N == 2)
         accumulate(image_, contour.phi());
@@ -197,21 +129,16 @@ void BasicRegionGraySpeedModel<N>::onImageChanged(const AnyView<N>& image,
 }
 
 template <int N>
-double BasicRegionGraySpeedModel<N>::regionMean(bool inside) const
+typename BasicRegionGraySpeedModel<N>::Mean BasicRegionGraySpeedModel<N>::regionMean(
+    bool inside) const
 {
-    using Real = MeanReal<N>;
-
     const int64_t count = inside ? pixelCountTotal_ - pixelCountOutside_ : pixelCountOutside_;
+    const Sum sum = inside ? sumTotal_ - sumOutside_ : sumOutside_;
 
-    if (real_)
-    {
-        const double sum = inside ? realSumTotal_ - realSumOutside_ : realSumOutside_;
+    if constexpr (N == 2)
+        return static_cast<Mean>(std::lround(static_cast<float>(sum) / count));
+    else
         return sum / static_cast<double>(count);
-    }
-
-    // Integer sums: the mean is rounded to an integer, as it always was.
-    const int64_t sum = inside ? sumTotal_ - sumOutside_ : sumOutside_;
-    return static_cast<double>(std::lround(static_cast<Real>(sum) / count));
 }
 
 template <int N>
@@ -259,11 +186,12 @@ void BasicRegionGraySpeedModel<N>::computeSpeed(ContourPointN& point, const Disc
 
         point.setSpeed(speed_value::getDiscreteSpeed(speed));
     }
-    else if (real_)
+    else
     {
-        // 32-bit integers and floats: only the sign of the speed matters, and it does not depend
-        // on the scale of the values, which is unknown.
-        const double pxl = realIntensityAt(image_, point.position());
+        // The voxels are real numbers, so a squared difference cannot overflow, whatever the type
+        // of the voxels (a 32-bit integer has squares of 2^64). Only the sign of the speed
+        // matters: it does not depend on the scale of the values, which is unknown.
+        const double pxl = intensityAt(image_, point.position());
 
         const double diffOut = pxl - meanOutside_;
         const double diffIn = pxl - meanInside_;
@@ -275,41 +203,23 @@ void BasicRegionGraySpeedModel<N>::computeSpeed(ContourPointN& point, const Disc
                        : speed < 0.0 ? SpeedValue::GoInward
                                      : SpeedValue::NoMove);
     }
-    else
-    {
-        // 16-bit voxels: a squared difference reaches 2^32, so the speed is computed on 64 bits.
-        const int64_t pxl = intensityAt(image_, point.position());
-
-        const int64_t diffOut = pxl - static_cast<int64_t>(meanOutside_);
-        const int64_t diffIn = pxl - static_cast<int64_t>(meanInside_);
-
-        const int64_t speed = int64_t{params_.lambdaOut} * math::square(diffOut) -
-                              int64_t{params_.lambdaIn} * math::square(diffIn);
-
-        point.setSpeed(speed_value::getDiscreteSpeed(speed));
-    }
 }
 
 template <int N>
 void BasicRegionGraySpeedModel<N>::onSwitch(const ContourPointN& point, SwitchDirection direction)
 {
-    if (direction != SwitchDirection::In && direction != SwitchDirection::Out)
-        return;
+    const Sum intensity = intensityAt(image_, point.position());
 
-    const int sign = direction == SwitchDirection::In ? -1 : 1;
-
-    if constexpr (N == 3)
+    if (direction == SwitchDirection::In)
     {
-        if (real_)
-        {
-            realSumOutside_ += sign * realIntensityAt(image_, point.position());
-            pixelCountOutside_ += sign;
-            return;
-        }
+        sumOutside_ -= intensity;
+        --pixelCountOutside_;
     }
-
-    sumOutside_ += sign * intensityAt(image_, point.position());
-    pixelCountOutside_ += sign;
+    else if (direction == SwitchDirection::Out)
+    {
+        sumOutside_ += intensity;
+        ++pixelCountOutside_;
+    }
 }
 
 template <int N>
@@ -318,8 +228,8 @@ void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
     // The sums follow every switch of the contour, whereas the means used by the speed are only
     // refreshed at the start of cycle 1: the means shown are recomputed from the current sums
     // (the means of the speed are left untouched).
-    double meanOut = meanOutside_;
-    double meanIn = meanInside_;
+    Mean meanOut = meanOutside_;
+    Mean meanIn = meanInside_;
 
     if (pixelCountOutside_ >= 1)
         meanOut = regionMean(false);
@@ -327,7 +237,7 @@ void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
     if (pixelCountTotal_ - pixelCountOutside_ >= 1)
         meanIn = regionMean(true);
 
-    // The diagnostics carry integers: real means are rounded for the display only.
+    // The diagnostics carry integers: the real means of a volume are rounded for the display only.
     d.meanInside = ChannelVector(static_cast<int>(std::lround(meanIn)));
     d.meanOutside = ChannelVector(static_cast<int>(std::lround(meanOut)));
 }

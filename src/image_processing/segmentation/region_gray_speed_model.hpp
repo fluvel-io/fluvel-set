@@ -7,15 +7,19 @@
 #include "speed_model.hpp"
 #include "speed_model_types.hpp"
 
+#include <cstdint>
+#include <type_traits>
+
 namespace fluvel_ip
 {
 
 /**
  * @brief Region-based grayscale speed model for active contours (Chan-Vese), in N dimensions.
  *
- * 2D images are 8-bit (Gray8). Volumes accept 8-bit and 16-bit voxels (signed or not), which are
- * handled in exact integer arithmetic, and 32-bit integer and float voxels, handled in floating
- * point (their values are not rounded, whatever their range).
+ * 2D images are 8-bit (Gray8), handled in exact integer arithmetic (sums, rounded means and
+ * speed), which is fast. Volumes accept the voxels of every type (8, 16 and 32-bit integers,
+ * signed or not, and floats): they are handled as real numbers (sums and means in double), which
+ * covers all their ranges, at a cost that is not measurable next to the memory accesses.
  *
  * This model computes the external speed Fd using intensity statistics
  * (mean gray level inside and outside the contour).
@@ -32,6 +36,12 @@ public:
     using ContourDataN = BasicContourData<N>;
     using ContourPointN = BasicContourPoint<N>;
     using DiscreteLevelSetN = BasicDiscreteLevelSet<N>;
+
+    /// Type of the sums of intensities: exact integers in 2D, real numbers in 3D.
+    using Sum = std::conditional_t<N == 2, int64_t, double>;
+
+    /// Type of the means: rounded integers in 2D, real numbers in 3D.
+    using Mean = std::conditional_t<N == 2, int, double>;
 
     /**
      * @brief Constructor.
@@ -92,7 +102,7 @@ public:
     /**
      * @brief Get mean intensity outside the contour.
      */
-    double meanOutside() const
+    Mean meanOutside() const
     {
         return meanOutside_;
     }
@@ -100,7 +110,7 @@ public:
     /**
      * @brief Get mean intensity inside the contour.
      */
-    double meanInside() const
+    Mean meanInside() const
     {
         return meanInside_;
     }
@@ -112,28 +122,20 @@ private:
     /// Configuration parameters for the region-based model.
     const RegionParams params_;
 
-    /// True when the voxels are 32-bit integers or floats: sums and means are then real numbers.
-    bool real_{false};
-
-    /// Mean intensity outside the contour (C_out in Chan-Vese). Integral values for integer
-    /// sums (rounded as before), unrounded for real ones.
-    double meanOutside_{0.0};
+    /// Mean intensity outside the contour (C_out in Chan-Vese).
+    Mean meanOutside_{0};
 
     /// Mean intensity inside the contour (C_in in Chan-Vese).
-    double meanInside_{0.0};
+    Mean meanInside_{0};
 
     /// Sum of intensities over the whole image.
-    int64_t sumTotal_{0};
+    Sum sumTotal_{0};
 
     /// Total number of pixels in the image.
     int64_t pixelCountTotal_{0};
 
     /// Sum of intensities outside the contour.
-    int64_t sumOutside_{0};
-
-    /// Sums of the real mode (see real_), same meaning as sumTotal_ and sumOutside_.
-    double realSumTotal_{0.0};
-    double realSumOutside_{0.0};
+    Sum sumOutside_{0};
 
     /// Number of pixels outside the contour.
     int64_t pixelCountOutside_{0};
@@ -142,7 +144,7 @@ private:
     bool initialMeansChecked_{false};
 
     /// Mean of the pixels outside (or inside) the contour, from the current sums.
-    double regionMean(bool inside) const;
+    Mean regionMean(bool inside) const;
 
     /// Sums the intensities over the image, and over the outside of the contour.
     template <typename View>
