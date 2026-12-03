@@ -35,6 +35,8 @@ Execution
 
 .. doxygenfile:: image_preview_worker.hpp
 
+.. doxygenfile:: volume_preview_worker.hpp
+
 .. doxygenfile:: hausdorff_worker.hpp
 
 .. doxygenfile:: video_processing_thread.hpp
@@ -66,6 +68,8 @@ under the cursor and the exported files are never modified.
 
 Video Sources
 -------------
+
+.. doxygenfile:: video_source.hpp
 
 .. doxygenfile:: camera_video_source.hpp
 
@@ -134,6 +138,8 @@ Volumes
 .. doxygenfile:: volume_formats.hpp
 
 .. doxygenfile:: volume_loader.hpp
+
+.. doxygenfile:: volume_preprocess.hpp
 
 
 Utilities

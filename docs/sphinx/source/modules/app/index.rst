@@ -90,6 +90,14 @@ video source delivers a frame, the processing thread keeps only the latest
 one, runs the filters and the active contour within a time budget, and the
 controller prepares the display data for the viewer.
 
+The video source is any implementation of the ``VideoSource`` interface (a
+camera, a media file or a stream today). The controller creates the sources
+that are built in the application and drives them only through that
+interface: it starts and stops them, and reacts to their errors, to the end of
+the media and to the interruptions of the frame flow without knowing which one
+is active. A new kind of source needs a ``VideoSource`` and a panel for the
+video window, and no change to the controller.
+
 The colored frames show where each component runs. The interface, the
 controller and the viewer live in the GUI thread. The video source belongs to
 the Qt Multimedia backend, which delivers frames from its own threads. The

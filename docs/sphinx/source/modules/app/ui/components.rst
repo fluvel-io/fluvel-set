@@ -27,6 +27,12 @@ Configuration
 
 .. doxygenfile:: configuration_actions_widget.hpp
 
+.. doxygenfile:: volume_algo_settings_widget.hpp
+
+.. doxygenfile:: volume_preprocess_widget.hpp
+
+.. doxygenfile:: volume_display_widget.hpp
+
 
 Image Viewer
 ------------
@@ -60,6 +66,21 @@ Image Viewer
 .. doxygenfile:: pixel_info_behavior.hpp
 
 .. doxygenfile:: drag_drop_behavior.hpp
+
+
+Video Source Panels
+-------------------
+
+The video window is built from a list of panels, one for each kind of video
+source built in the application. A panel owns everything that is specific to
+its source: its configuration widgets, its controls under the viewer and in
+the fullscreen bar, and its reactions to the life of the stream.
+
+.. doxygenfile:: video_source_panel.hpp
+
+.. doxygenfile:: camera_source_panel.hpp
+
+.. doxygenfile:: media_source_panel.hpp
 
 
 Overlays
@@ -160,6 +181,10 @@ Miscellaneous Widgets
 .. doxygenfile:: volume_plane_style.hpp
 
 .. doxygenfile:: volume_projection_view.hpp
+
+.. doxygenfile:: volume_3d_view.hpp
+
+.. doxygenfile:: volume_3d_panel.hpp
 
 .. doxygenfile:: range_slider.hpp
 

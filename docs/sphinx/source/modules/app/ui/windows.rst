@@ -30,6 +30,8 @@ Dialogs
 
 .. doxygenfile:: video_settings_dialog.hpp
 
+.. doxygenfile:: volume_settings_dialog.hpp
+
 .. doxygenfile:: preferences_dialog.hpp
 
 .. doxygenfile:: about_dialog.hpp
