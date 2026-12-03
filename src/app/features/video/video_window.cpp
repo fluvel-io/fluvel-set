@@ -6,7 +6,6 @@
 #include "application_settings.hpp"
 #include "audio_volume_controller.hpp"
 #include "autofit_behavior.hpp"
-#include "clickable_label.hpp"
 #include "configuration_actions_widget.hpp"
 #include "display_settings_widget.hpp"
 #include "drag_drop_behavior.hpp"
@@ -52,8 +51,6 @@
 #include <QStatusBar>
 #include <QToolButton>
 #include <QVBoxLayout>
-
-#include <utility>
 
 namespace
 {
