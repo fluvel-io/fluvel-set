@@ -1,0 +1,64 @@
+%%{init: {"theme": "base", "themeVariables": {
+  "primaryColor": "#f4f5ff", "primaryBorderColor": "#6b6fcf", "primaryTextColor": "#1d1d1f",
+  "lineColor": "#6b6fcf", "actorBkg": "#ffffff", "actorBorder": "#6b6fcf", "actorTextColor": "#1d1d1f",
+  "noteBkgColor": "#ffffff", "noteBorderColor": "#4fc98a", "noteTextColor": "#1d1d1f",
+  "signalColor": "#444444", "signalTextColor": "#1d1d1f", "labelBoxBkgColor": "#ffffff",
+  "labelBoxBorderColor": "#c8c8c8", "loopTextColor": "#444444", "sequenceNumberColor": "#ffffff"}}}%%
+sequenceDiagram
+    autonumber
+
+    box rgb(238,248,242) GUI thread
+        participant V as Slice views and<br/>3D view (passive)
+        participant R as VolumeProjectionView
+        participant W as VolumeWindow<br/>(wiring)
+    end
+    box rgb(244,245,255) Worker thread
+        participant P as VolumeProcessingWorker
+        participant A as ActiveContour (3D)
+    end
+    box rgb(255,246,236) Projection thread
+        participant T as Projection<br/>(one per image)
+    end
+
+    Note over W,P: Commands: from the window to the algorithm
+
+    W->>R: setVolume(volume)
+    W-)P: initialize(volume, config)
+    Note over W,P: queued command: only the latest one is run,<br/>numbered by a generation
+    P->>P: downscale, noise, default ellipsoid
+    P-->>W: processedVolumeReady(volume, generation)
+    Note over W: a result of an older generation is ignored
+    W->>V: setVolume(volume)
+    P-->>W: levelSetUpdated(phi, generation)
+    W->>V: setLevelSet(phi)
+    W->>R: setLevelSet(phi)
+    W-)P: acknowledgeFrame()
+
+    Note over P,V: Interactive mode: one level set every 16 ms
+
+    loop until the contour is stable
+        W-)P: restart, pause, step
+        P->>A: step(), up to 10 iterations per frame
+        P-->>W: levelSetUpdated(phi, generation)
+        P-->>W: diagnosticsUpdated(diagnostics, generation)
+        W->>V: setLevelSet(phi)
+        W->>R: setLevelSet(phi)
+        Note over R,V: slice contours: always updated.<br/>Shell of the 3D and projection views:<br/>one level set every 100 ms, the others are dropped
+        W-)P: acknowledgeFrame()
+        Note over P: the next frame waits for<br/>the acknowledgement
+    end
+
+    W-)P: converge()
+    Note over P: full speed, nothing is published<br/>until the end
+    P-->>W: levelSetUpdated(final phi, generation)
+    P-->>W: stateChanged(finished)
+    W-)P: acknowledgeFrame()
+
+    Note over R,T: Projection view: the image follows the camera
+
+    R->>T: fast image (reduced copy of a large volume)
+    T-->>R: result(generation, projection)
+    Note over R: shown if its direction is still current
+    R->>T: mouse released: full image
+    T-->>R: result(generation, projection)
+    Note over R,T: a new movement cancels the image in progress,<br/>except a fast one, which is left to finish

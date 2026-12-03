@@ -162,6 +162,15 @@ shell with its own depth buffer, in the GUI thread, from the last level set
 only: the ones that come in between are dropped, and nothing is computed while
 the shell is hidden.
 
+.. raw:: html
+
+   <div style="text-align:center;">
+     <a href="../../_static/volume_session_sequence.svg" target="_blank">
+       <img src="../../_static/volume_session_sequence.svg"
+            style="max-width:760px; width:100%; height:auto;">
+     </a>
+   </div>
+
 Settings preview
 ----------------
 
