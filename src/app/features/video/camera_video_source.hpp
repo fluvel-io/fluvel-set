@@ -3,13 +3,13 @@
 
 #pragma once
 
-#include "video_types.hpp"
+#include "video_source.hpp"
 
 #include <QCamera>
-#include <QCameraFormat>
-#include <QMediaCaptureSession>
 #include <QCameraDevice>
+#include <QCameraFormat>
 #include <QList>
+#include <QMediaCaptureSession>
 #include <QMediaDevices>
 #include <QObject>
 
@@ -30,11 +30,10 @@ namespace fluvel
  * It also tracks the camera devices of the system: it reports when the list
  * changes and when the active camera is unplugged.
  *
- * Camera-specific errors are reported through the error() signal. The caller
- * remains responsible for deciding how these errors affect the application
- * state.
+ * Backend errors are reported through errorOccurred(). The caller remains
+ * responsible for deciding how these errors affect the application state.
  */
-class CameraVideoSource : public QObject
+class CameraVideoSource : public VideoSource
 {
     Q_OBJECT
 
@@ -51,26 +50,31 @@ public:
      */
     ~CameraVideoSource() override;
 
+    [[nodiscard]] SourceType type() const override;
+
+    /// Message reported when no camera matches the configuration.
+    [[nodiscard]] QString startFailureMessage() const override;
+
     /**
      * @brief Starts the requested camera.
      *
      * The camera is selected and configured according to the specified
      * configuration. Starting is asynchronous; backend errors are reported
-     * through error().
+     * through errorOccurred().
      *
-     * @param config Camera source configuration.
+     * @param config Source configuration (its camera part is used).
      *
      * @return true if the requested camera was found and the start operation
      *         was initiated, false otherwise.
      */
-    bool start(const CameraConfig& config);
+    bool start(const SourceConfig& config) override;
 
     /**
      * @brief Stops the active camera.
      *
      * If no camera is currently active, this function has no effect.
      */
-    void stop();
+    void stop() override;
 
     /**
      * @brief Sets the video sink receiving frames from the camera.
@@ -80,22 +84,22 @@ public:
      *
      * @param sink Video sink to receive camera frames, or nullptr to detach it.
      */
-    void setVideoSink(QVideoSink* sink);
+    void setVideoSink(QVideoSink* sink) override;
 
     /**
      * @brief Returns information about the active camera.
      *
-     * @return Runtime camera information, or an empty CameraInfo if no
+     * @return Runtime camera information, or an empty SourceInfo if no
      *         camera is currently active.
      */
-    [[nodiscard]] CameraInfo cameraInfo() const;
+    [[nodiscard]] SourceInfo info() const override;
 
     /**
      * @brief Returns whether a camera is currently active.
      *
      * @return true if a camera instance is active, false otherwise.
      */
-    [[nodiscard]] bool isActive() const noexcept;
+    [[nodiscard]] bool isActive() const noexcept override;
 
     /**
      * @brief Returns the camera devices currently available.
@@ -104,30 +108,19 @@ public:
 
 signals:
     /**
-     * @brief Reports an error from the camera backend.
-     *
-     * @param error Error reported by Qt Multimedia.
-     * @param errorString Human-readable error description.
-     */
-    void error(QCamera::Error error, const QString& errorString);
-
-    /**
      * @brief Reports that the camera devices of the system changed.
+     *
+     * When the active camera is not in the list anymore, ended() is emitted first.
      *
      * @param devices Camera devices now available.
      */
     void devicesChanged(const QList<QCameraDevice>& devices);
 
-    /**
-     * @brief Reports that the active camera is no longer available.
-     *
-     * Emitted before devicesChanged(), when the list of devices changes and the active camera
-     * is not in it anymore.
-     */
-    void activeDeviceLost();
-
 private:
     void onVideoInputsChanged();
+
+    /// Forwards the errors of the camera backend.
+    void onCameraError(QCamera::Error error, const QString& errorString);
 
     QMediaDevices mediaDevices_;
     QCamera* camera_{nullptr};

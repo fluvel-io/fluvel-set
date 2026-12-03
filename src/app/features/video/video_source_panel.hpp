@@ -43,9 +43,13 @@ public:
     [[nodiscard]] virtual QWidget* configWidget() = 0;
 
     /// Controls shown under the viewer for this source (timeline, volume...), or nullptr.
-    [[nodiscard]] virtual QWidget* controlsWidget() { return nullptr; }
+    [[nodiscard]] virtual QWidget* controlsWidget()
+    {
+        return nullptr;
+    }
 
-    /// Controls of the source shown in the fullscreen bar, or nullptr for the slots it does not use.
+    /// Controls of the source shown in the fullscreen bar, or nullptr for the slots it does not
+    /// use.
     struct FullscreenControls
     {
         QWidget* beforeStart{nullptr}; ///< Top row, on the left of the start/stop button.
@@ -84,8 +88,12 @@ public:
     /// Message of the status bar when the source has started.
     [[nodiscard]] virtual QString startedMessage(const StreamingInfo& info) const = 0;
 
-    /// Frame rate announced by the source itself, when the stream does not report one (0 if unknown).
-    [[nodiscard]] virtual double frameRateHint() const { return 0.0; }
+    /// Frame rate announced by the source itself, when the stream does not report one (0 if
+    /// unknown).
+    [[nodiscard]] virtual double frameRateHint() const
+    {
+        return 0.0;
+    }
 
     /// Refreshes the widgets of the panel from the state of the controller.
     virtual void refresh()
@@ -106,6 +114,16 @@ public:
     /// The stream has stopped.
     virtual void onStreamingStopped()
     {
+    }
+
+    /// Title of the message reporting an error of the source of this panel.
+    [[nodiscard]] virtual QString errorTitle() const = 0;
+
+    /// Whether an error of the source has to be reported to the user (some backends repeat them).
+    [[nodiscard]] virtual bool shouldReportError(const SourceErrorInfo& errorInfo)
+    {
+        Q_UNUSED(errorInfo);
+        return true;
     }
 
     /// The source of this panel failed (error, startup timeout or lost stream).

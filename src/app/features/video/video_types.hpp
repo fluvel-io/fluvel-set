@@ -193,6 +193,26 @@ struct SourceInfo
      * @return true if both represent the same source configuration, false otherwise.
      */
     bool matches(const SourceConfig& config) const;
+
+    /**
+     * @brief Human-readable description of the source, or an empty string if it has none.
+     */
+    QString description() const
+    {
+        switch (type)
+        {
+            case SourceType::Camera:
+                return camera.description;
+
+            case SourceType::Media:
+                return media.description;
+
+            case SourceType::None:
+                break;
+        }
+
+        return {};
+    }
 };
 
 /**
@@ -270,55 +290,17 @@ struct MediaInfo
 };
 
 /**
- * @brief Information describing a camera error.
+ * @brief Information describing a source error.
  *
- * This structure captures the context of a camera-related error,
+ * This structure captures the context of an error reported by a source,
  * including the source that triggered the error and the controller
  * state at the time the error occurred.
  *
  * It is intended to be propagated through signals and used by the UI
  * or higher-level components to present diagnostics and error messages.
  */
-struct CameraErrorInfo
+struct SourceErrorInfo
 {
-    /**
-     * @brief Camera error reported by Qt Multimedia.
-     */
-    QCamera::Error error{QCamera::NoError};
-
-    /**
-     * @brief Human-readable error description.
-     */
-    QString errorString;
-
-    /**
-     * @brief Source associated with the error.
-     */
-    SourceInfo sourceInfo{};
-
-    /**
-     * @brief Controller state when the error occurred.
-     */
-    StreamingState state{StreamingState::Stopped};
-};
-
-/**
- * @brief Information describing a media player error.
- *
- * This structure captures the context of a media playback error,
- * including the source that triggered the error and the controller
- * state at the time the error occurred.
- *
- * It is intended to be propagated through signals and used by the UI
- * or higher-level components to present diagnostics and error messages.
- */
-struct MediaPlayerErrorInfo
-{
-    /**
-     * @brief Media player error reported by Qt Multimedia.
-     */
-    QMediaPlayer::Error error{QMediaPlayer::NoError};
-
     /**
      * @brief Human-readable error description.
      */

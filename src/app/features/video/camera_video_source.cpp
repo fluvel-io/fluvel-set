@@ -13,7 +13,7 @@ namespace fluvel
 {
 
 CameraVideoSource::CameraVideoSource(QObject* parent)
-    : QObject(parent)
+    : VideoSource(parent)
 {
     connect(&mediaDevices_, &QMediaDevices::videoInputsChanged, this,
             &CameraVideoSource::onVideoInputsChanged);
@@ -24,10 +24,22 @@ CameraVideoSource::~CameraVideoSource()
     stop();
 }
 
-bool CameraVideoSource::start(const CameraConfig& config)
+SourceType CameraVideoSource::type() const
+{
+    return SourceType::Camera;
+}
+
+QString CameraVideoSource::startFailureMessage() const
+{
+    return tr("Camera not found");
+}
+
+bool CameraVideoSource::start(const SourceConfig& sourceConfig)
 {
     if (camera_)
         return false;
+
+    const CameraConfig& config = sourceConfig.camera;
 
     const auto cameras = QMediaDevices::videoInputs();
 
@@ -56,7 +68,7 @@ bool CameraVideoSource::start(const CameraConfig& config)
         captureSession_.setVideoSink(videoSink_);
         captureSession_.setCamera(camera_);
 
-        connect(camera_, &QCamera::errorOccurred, this, &CameraVideoSource::error);
+        connect(camera_, &QCamera::errorOccurred, this, &CameraVideoSource::onCameraError);
 
         camera_->start();
 
@@ -71,7 +83,7 @@ void CameraVideoSource::stop()
     if (!camera_)
         return;
 
-    disconnect(camera_, &QCamera::errorOccurred, this, &CameraVideoSource::error);
+    disconnect(camera_, &QCamera::errorOccurred, this, &CameraVideoSource::onCameraError);
 
     camera_->stop();
 
@@ -88,16 +100,17 @@ void CameraVideoSource::setVideoSink(QVideoSink* sink)
     captureSession_.setVideoSink(sink);
 }
 
-CameraInfo CameraVideoSource::cameraInfo() const
+SourceInfo CameraVideoSource::info() const
 {
-    CameraInfo info;
+    SourceInfo info;
 
     if (!camera_)
         return info;
 
-    info.deviceId = camera_->cameraDevice().id();
-    info.deviceFormat = camera_->cameraFormat();
-    info.description = camera_->cameraDevice().description();
+    info.type = SourceType::Camera;
+    info.camera.deviceId = camera_->cameraDevice().id();
+    info.camera.deviceFormat = camera_->cameraFormat();
+    info.camera.description = camera_->cameraDevice().description();
 
     return info;
 }
@@ -110,6 +123,13 @@ bool CameraVideoSource::isActive() const noexcept
 QList<QCameraDevice> CameraVideoSource::videoInputs() const
 {
     return QMediaDevices::videoInputs();
+}
+
+void CameraVideoSource::onCameraError(QCamera::Error error, const QString& errorString)
+{
+    Q_UNUSED(error);
+
+    emit errorOccurred(errorString);
 }
 
 void CameraVideoSource::onVideoInputsChanged()
@@ -127,7 +147,7 @@ void CameraVideoSource::onVideoInputsChanged()
                                              });
 
         if (!stillExists)
-            emit activeDeviceLost();
+            emit ended();
     }
 
     emit devicesChanged(devices);

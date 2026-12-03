@@ -93,6 +93,8 @@ public:
     void onStreamingStarted(const StreamingInfo& info) override;
     void onStreamingStopped() override;
     void onSourceFailed(const SourceInfo& info) override;
+
+    [[nodiscard]] QString errorTitle() const override;
     void save() override;
 
 private:

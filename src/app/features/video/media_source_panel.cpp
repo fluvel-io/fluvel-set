@@ -9,6 +9,7 @@
 #include "clickable_label.hpp"
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
+#include "media_video_source.hpp"
 #include "styled_tool_button.hpp"
 #include "time_utils.hpp"
 #include "timeline_slider.hpp"
@@ -299,7 +300,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
     assert(controller && dialogParent);
 
     controller_ = controller;
-    media_ = controller->mediaSource();
+    media_ = controller->source<MediaVideoSource>();
     dialogParent_ = dialogParent;
 
     fullscreenPlayPause_->setIcon(resumeIconLight_);
@@ -357,8 +358,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
 
     connect(playPauseButton_, &QPushButton::clicked, this, &MediaSourcePanel::togglePause);
 
-    connect(fullscreenPlayPause_, &QPushButton::clicked, this,
-            &MediaSourcePanel::togglePause);
+    connect(fullscreenPlayPause_, &QPushButton::clicked, this, &MediaSourcePanel::togglePause);
 
     connect(fullscreenSlider_, &QSlider::sliderReleased, this,
             [this]
@@ -412,8 +412,7 @@ void MediaSourcePanel::connectController()
     connect(media_, &MediaVideoSource::mediaInfoChanged, this,
             &MediaSourcePanel::onMediaInfoChanged);
 
-    connect(media_, &MediaVideoSource::resumeAvailable, this,
-            &MediaSourcePanel::onResumeAvailable);
+    connect(media_, &MediaVideoSource::resumeAvailable, this, &MediaSourcePanel::onResumeAvailable);
 
     connect(media_, &MediaVideoSource::pausedChanged, this,
             &MediaSourcePanel::updatePlayPauseButton);
@@ -552,9 +551,17 @@ void MediaSourcePanel::onStreamingStopped()
     fullscreenVolume_->setControlsEnabled(false);
 }
 
+QString MediaSourcePanel::errorTitle() const
+{
+    return tr("Media error");
+}
+
 void MediaSourcePanel::onSourceFailed(const SourceInfo& info)
 {
     Q_UNUSED(info);
+
+    // The next refresh of the controls must not enable the volume again.
+    sourceFailed_ = true;
 
     volumeButton_->setEnabled(false);
     fullscreenVolume_->setControlsEnabled(false);
@@ -600,13 +607,14 @@ void MediaSourcePanel::openMediaFile(const QString& filename)
 void MediaSourcePanel::onSourceStarting()
 {
     mediaInfo_ = {};
+    sourceFailed_ = false;
 }
 
 void MediaSourcePanel::updateControls(bool mediaMode)
 {
     const bool hasPlayPause = isMediaActive();
     const bool hasSeek = mediaMode && mediaInfo_.seekable;
-    const bool hasAudio = mediaMode && mediaInfo_.hasAudio;
+    const bool hasAudio = mediaMode && mediaInfo_.hasAudio && !sourceFailed_;
 
     // Media playback controls are only available for media sources.
     playPauseButton_->setVisible(mediaMode);
@@ -650,14 +658,14 @@ bool MediaSourcePanel::isMediaActive() const
     return controller_->activeSource().type == SourceType::Media;
 }
 
-bool MediaSourcePanel::shouldShowError(const MediaPlayerErrorInfo& errorInfo)
+bool MediaSourcePanel::shouldReportError(const SourceErrorInfo& errorInfo)
 {
     if (errorInfo.state != StreamingState::Streaming)
         return true;
 
     constexpr int kDeduplicationDelayMs{5000};
 
-    const bool sameSource = lastReportedError_.source == errorInfo.sourceInfo.media.description;
+    const bool sameSource = lastReportedError_.source == errorInfo.sourceInfo.description();
 
     const bool sameMessage = lastReportedError_.message == errorInfo.errorString;
 
@@ -667,7 +675,7 @@ bool MediaSourcePanel::shouldShowError(const MediaPlayerErrorInfo& errorInfo)
     if (sameSource && sameMessage && recent)
         return false;
 
-    lastReportedError_.source = errorInfo.sourceInfo.media.description;
+    lastReportedError_.source = errorInfo.sourceInfo.description();
     lastReportedError_.message = errorInfo.errorString;
     lastReportedError_.timer.restart();
 
@@ -909,7 +917,7 @@ void MediaSourcePanel::onResumeAvailable(qint64 positionMs)
 
 void MediaSourcePanel::onPlaybackPositionChanged(qint64 pos)
 {
-        if (playbackSlider_->isSliderDown() || fullscreenSlider_->isSliderDown())
+    if (playbackSlider_->isSliderDown() || fullscreenSlider_->isSliderDown())
         return;
 
     const int posInt = static_cast<int>(pos);

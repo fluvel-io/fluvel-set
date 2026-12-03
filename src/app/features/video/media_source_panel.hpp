@@ -86,7 +86,9 @@ public:
     void updateControls(bool mediaMode) override;
 
     /// False when the same media error was just reported (the backend repeats some of them).
-    bool shouldShowError(const MediaPlayerErrorInfo& errorInfo);
+    bool shouldReportError(const SourceErrorInfo& errorInfo) override;
+
+    [[nodiscard]] QString errorTitle() const override;
 
     // Actions of the shortcuts.
     void togglePause();
@@ -190,6 +192,9 @@ private:
     MediaInfo mediaInfo_{};
     TimeDisplayMode timeDisplayMode_{TimeDisplayMode::TotalDuration};
     LastReportedError lastReportedError_{};
+
+    /// The source failed since it was started: its audio controls stay disabled.
+    bool sourceFailed_{false};
 };
 
 } // namespace fluvel

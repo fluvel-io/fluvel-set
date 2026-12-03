@@ -3,6 +3,7 @@
 
 #include "camera_source_panel.hpp"
 #include "camera_format_utils.hpp"
+#include "camera_video_source.hpp"
 #include "device_id_utils.hpp"
 #include "icon_loader.hpp"
 #include "qt_utils.hpp"
@@ -104,7 +105,7 @@ void CameraSourcePanel::bind(VideoController* controller)
     assert(controller);
 
     controller_ = controller;
-    camera_ = controller->cameraSource();
+    camera_ = controller->source<CameraVideoSource>();
 
     loadPreferredFormats();
 
@@ -205,6 +206,11 @@ void CameraSourcePanel::onStreamingStopped()
         if (state == DeviceStreamingStatus::Streaming)
             state = DeviceStreamingStatus::Idle;
     }
+}
+
+QString CameraSourcePanel::errorTitle() const
+{
+    return tr("Camera error");
 }
 
 void CameraSourcePanel::onSourceFailed(const SourceInfo& info)

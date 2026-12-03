@@ -58,8 +58,6 @@ namespace
 {
 constexpr auto kLastSourceTypeKey = "sources/last_type";
 
-
-
 constexpr int kControlSpacing{6};
 constexpr int kSectionSpacing{12};
 constexpr int kGroupSpacing{20};
@@ -235,8 +233,8 @@ void VideoWindow::createUi()
         connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged,
                 captureController_, &CaptureController::setVideoRecordingPreferences);
 
-        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged,
-                captureController_, &CaptureController::setRecordingBufferSettings);
+        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
+                &CaptureController::setRecordingBufferSettings);
 #endif
     }
     captureWidget_ = new CaptureControlsWidget(central_);
@@ -513,14 +511,7 @@ void VideoWindow::setupConnections()
     connect(videoController_, &VideoController::streamingStopped, this,
             &VideoWindow::onStreamingStopped);
 
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    connect(videoController_, &VideoController::cameraError, this, &VideoWindow::onCameraError);
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    connect(videoController_, &VideoController::mediaPlayerError, this,
-            &VideoWindow::onMediaPlayerError);
-#endif
+    connect(videoController_, &VideoController::sourceError, this, &VideoWindow::onSourceError);
 
     connect(videoController_, &VideoController::streamingLost, this, &VideoWindow::onStreamingLost);
 
@@ -960,33 +951,13 @@ void VideoWindow::onStreamingStopped()
     }
 }
 
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-void VideoWindow::onCameraError(const CameraErrorInfo& errorInfo)
+void VideoWindow::onSourceError(const SourceErrorInfo& errorInfo)
 {
     assert(imageViewer_);
 
-    restartPending_ = false;
+    VideoSourcePanel* panel = panelFor(errorInfo.sourceInfo.type);
 
-    framesToView_ = false;
-    showPlaceholder(true);
-
-    QString message =
-        tr("Source: %1\n\n%2").arg(errorInfo.sourceInfo.camera.description, errorInfo.errorString);
-
-    QMessageBox::warning(this, tr("Camera error"), message);
-
-    cameraPanel_->onSourceFailed(errorInfo.sourceInfo);
-
-    refreshUi();
-}
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
-{
-    assert(imageViewer_ && fullscreenBar_);
-
-    if (!mediaPanel_->shouldShowError(errorInfo))
+    if (!panel || !panel->shouldReportError(errorInfo))
         return;
 
     restartPending_ = false;
@@ -994,16 +965,15 @@ void VideoWindow::onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo)
     framesToView_ = false;
     showPlaceholder(true);
 
-    QString message =
-        tr("Source: %1\n\n%2").arg(errorInfo.sourceInfo.media.description, errorInfo.errorString);
+    const QString message =
+        tr("Source: %1\n\n%2").arg(errorInfo.sourceInfo.description(), errorInfo.errorString);
 
-    QMessageBox::warning(this, tr("Media error"), message);
+    QMessageBox::warning(this, panel->errorTitle(), message);
+
+    panel->onSourceFailed(errorInfo.sourceInfo);
 
     refreshUi();
-
-    mediaPanel_->onSourceFailed(errorInfo.sourceInfo);
 }
-#endif
 
 void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec)
 {
@@ -1110,7 +1080,8 @@ void VideoWindow::loadLastSourceType()
 
     QSettings settings;
 
-    const int value = settings.value(kLastSourceTypeKey, static_cast<int>(SourceType::Camera)).toInt();
+    const int value =
+        settings.value(kLastSourceTypeKey, static_cast<int>(SourceType::Camera)).toInt();
 
     // A source that is not built in this configuration falls back to the first one.
     int index = sourceTypeCombo_->findData(QVariant::fromValue(static_cast<SourceType>(value)));

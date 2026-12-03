@@ -7,21 +7,16 @@
 #include "application_settings_types.hpp"
 #endif
 
-#include "camera_video_source.hpp"
 #include "frame_pipeline.hpp"
 #include "frame_stats_collector.hpp"
-#include "media_video_source.hpp"
 #include "stream_watchdog.hpp"
 #include "video_processing_thread.hpp"
+#include "video_source.hpp"
 #include "video_types.hpp"
 
-#include <QByteArray>
-#include <QCamera>
-#include <QCameraFormat>
-#include <QMediaPlayer>
+#include <QList>
 #include <QObject>
 #include <QTimer>
-#include <QUrl>
 #include <QVideoSink>
 #include <QtCore/qglobal.h>
 
@@ -96,29 +91,31 @@ public:
     [[nodiscard]]
     SourceInfo activeSource() const;
 
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-
     /**
-     * @brief Returns the camera source: the available devices and their changes.
+     * @brief Returns the source of the given type, or nullptr if it is not built.
      *
      * The source belongs to the controller, which starts and stops it.
      */
     [[nodiscard]]
-    CameraVideoSource* cameraSource();
-
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    VideoSource* sourceFor(SourceType type) const;
 
     /**
-     * @brief Returns the media source: playback, audio and resume controls.
+     * @brief Returns the source of the given class, or nullptr if it is not built.
      *
-     * The source belongs to the controller, which starts and stops it.
+     * Gives access to what is specific to a source (camera devices, playback controls...).
      */
+    template <typename T>
     [[nodiscard]]
-    MediaVideoSource* mediaSource();
+    T* source() const
+    {
+        for (VideoSource* source : sources_)
+        {
+            if (auto* typed = qobject_cast<T*>(source))
+                return typed;
+        }
 
-#endif
+        return nullptr;
+    }
 
     /**
      * @brief Update processing configuration for video session.
@@ -136,7 +133,6 @@ public:
      * Used for timing/latency measurements.
      */
     void onFrameDisplayed(const FrameTimestamps& ts);
-
 
 signals:
 
@@ -182,19 +178,8 @@ signals:
     /// Emitted when downscale parameters change.
     void downscaleChanged(const fluvel::DownscaleParams& downscaleParams);
 
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-
-    /// Emitted on camera error.
-    void cameraError(const fluvel::CameraErrorInfo& errorInfo);
-
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-
-    /// Emitted on media player error.
-    void mediaPlayerError(const fluvel::MediaPlayerErrorInfo& errorInfo);
-
-#endif
+    /// Emitted when the active source reports an error, or cannot be started.
+    void sourceError(const fluvel::SourceErrorInfo& errorInfo);
 
 #ifdef FLUVEL_USE_FFMPEG
 
@@ -265,45 +250,17 @@ signals:
     void snapshotError(const QString& message);
 
 private:
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+    /// Creates the sources built in this configuration and connects them to the controller.
+    void createSources();
 
-    /**
-     * @brief Starts the requested camera.
-     *
-     * @param config Camera source configuration.
-     */
-    void start(const CameraConfig& config);
+    /// Reports an error of the active source, and stops it if it was still starting.
+    void onSourceError(const QString& errorString);
 
-    /// Handle camera error callback.
-    void onCameraError(QCamera::Error error, const QString& errorString);
+    /// Whether a source is started.
+    bool hasActiveSource() const;
 
-    /// Camera video source.
-    CameraVideoSource cameraSource_;
-
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    /**
-     * @brief Starts the requested media source.
-     *
-     * @param config Media source configuration.
-     */
-    void start(const MediaSourceConfig& config);
-
-    /**
-     * @brief Handles media source status changes.
-     *
-     * @param status New media status.
-     */
-    void onMediaStatusChanged(QMediaPlayer::MediaStatus status);
-
-    /// Handles media source errors.
-    void onMediaPlayerError(QMediaPlayer::Error error, const QString& errorString);
-
-    /// Media video source.
-    MediaVideoSource mediaSource_;
-
-#endif
+    /// Sources built in this configuration (owned by the controller).
+    QList<VideoSource*> sources_;
 
     /// Called when a new video frame is received from the active source.
     void onFrameReceived(const QVideoFrame& frame);
@@ -350,9 +307,6 @@ private:
 
 #endif
 
-    /// Whether to use an optimized camera format when available.
-    bool useOptimizedFormat_{true};
-
     /// Video sink receiving frames.
     QVideoSink videoSink_;
 
@@ -367,9 +321,9 @@ private:
 
     // --- Timing configuration ---
 
-    static constexpr int kStartupTimeoutMs{7'000};                // 7 sec
-    static constexpr int kWatchdogPeriodMs{200};                  // 0.2 sec
-    static constexpr int kDiagnosticsPeriodMs{500};               // 0.5 sec
+    static constexpr int kStartupTimeoutMs{7'000};  // 7 sec
+    static constexpr int kWatchdogPeriodMs{200};    // 0.2 sec
+    static constexpr int kDiagnosticsPeriodMs{500}; // 0.5 sec
 
     /// Timer used to detect startup timeout.
     QTimer startupTimer_;
@@ -415,7 +369,7 @@ private:
  * - detecting backend errors;
  * - deciding whether the source must be stopped;
  * - collecting error information;
- * - emitting cameraError() and mediaPlayerError().
+ * - emitting sourceError().
  *
  * VideoWindow is responsible for:
  * - displaying error messages to the user.

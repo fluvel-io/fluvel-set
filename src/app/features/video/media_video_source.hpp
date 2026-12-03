@@ -8,6 +8,7 @@
 #endif
 
 #include "media_resume_store.hpp"
+#include "video_source.hpp"
 #include "video_types.hpp"
 
 #include <QAudioOutput>
@@ -31,14 +32,14 @@ namespace fluvel
  * and the resume of an unfinished media. The video sink is supplied by the
  * caller and is not owned by this class.
  *
- * Media-specific errors and media status changes are reported through
- * signals. The caller remains responsible for deciding how these events
- * affect the application streaming state.
+ * Backend errors are reported through errorOccurred() and the end of the
+ * media through ended(). The caller remains responsible for deciding how
+ * these events affect the application streaming state.
  *
  * Starting is asynchronous; playback and backend errors are reported
  * through the corresponding signals.
  */
-class MediaVideoSource : public QObject
+class MediaVideoSource : public VideoSource
 {
     Q_OBJECT
 
@@ -55,16 +56,18 @@ public:
      */
     ~MediaVideoSource() override;
 
+    [[nodiscard]] SourceType type() const override;
+
     /**
      * @brief Starts the requested media source.
      *
      * Opens the specified source and starts playback.
      *
-     * @param config Media source configuration.
+     * @param config Source configuration (its media part is used).
      *
      * @return true if the source was accepted for playback.
      */
-    bool start(const MediaSourceConfig& config);
+    bool start(const SourceConfig& config) override;
 
     /**
      * @brief Stops the active media source.
@@ -72,7 +75,7 @@ public:
      * Remembers the playback position when it is worth it, then stops playback,
      * detaches the video sink and clears the current source.
      */
-    void stop();
+    void stop() override;
 
     /**
      * @brief Sets the video sink receiving frames from the media player.
@@ -81,12 +84,12 @@ public:
      *
      * @param sink Video sink to receive media frames, or nullptr to detach it.
      */
-    void setVideoSink(QVideoSink* sink);
+    void setVideoSink(QVideoSink* sink) override;
 
     /**
      * @brief Returns information about the active media source.
      */
-    [[nodiscard]] MediaSourceInfo sourceInfo() const;
+    [[nodiscard]] SourceInfo info() const override;
 
     /**
      * @brief Returns metadata about the current media.
@@ -153,12 +156,12 @@ public:
      *
      * Playback positions are only remembered from this moment, and a resume may be offered.
      */
-    void onStreamingStarted();
+    void onStreamingStarted() override;
 
     /**
      * @brief Returns whether a media source is currently active.
      */
-    [[nodiscard]] bool isActive() const noexcept;
+    [[nodiscard]] bool isActive() const noexcept override;
 
 signals:
     /**
@@ -193,23 +196,6 @@ signals:
      * @param positionMs Position at which playback can resume.
      */
     void resumeAvailable(qint64 positionMs);
-
-    /**
-     * @brief Reports that frames will stop for a while (pause, seek).
-     *
-     * The stream must not be considered lost during this interruption.
-     */
-    void frameFlowInterrupted();
-
-    /**
-     * @brief Reports an error from the media player backend.
-     */
-    void error(QMediaPlayer::Error error, const QString& errorString);
-
-    /**
-     * @brief Reports a media status change.
-     */
-    void mediaStatusChanged(QMediaPlayer::MediaStatus status);
 
     /**
      * @brief Reports updated media metadata.

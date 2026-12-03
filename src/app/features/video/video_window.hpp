@@ -198,12 +198,7 @@ private:
     //
 
     // Backend errors
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    void onCameraError(const CameraErrorInfo& errorInfo);
-#endif
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    void onMediaPlayerError(const MediaPlayerErrorInfo& errorInfo);
-#endif
+    void onSourceError(const SourceErrorInfo& errorInfo);
 
     // Application-level errors
     void onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec);

@@ -7,27 +7,19 @@
 #include "frame_clock.hpp"
 #include "streaming_stats.hpp"
 
-#include <QAudioOutput>
-#include <QDir>
-#include <QFileInfo>
-#include <QMediaPlayer>
-#include <QUrl>
+#include "camera_video_source.hpp"
+#include "media_video_source.hpp"
+
 #include <QVideoSink>
 #include <QtNumeric>
 
-#include <utility>
+#include <algorithm>
 
 namespace fluvel
 {
 
 VideoController::VideoController(const VideoSessionSettings& session, QObject* parent)
     : QObject(parent)
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    , cameraSource_(this)
-#endif
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    , mediaSource_(this)
-#endif
     , processingThread_(this)
 {
     onVideoSettingsChanged(session);
@@ -37,36 +29,7 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     watchdogTimer_.setInterval(kWatchdogPeriodMs);
     diagnosticsTimer_.setInterval(kDiagnosticsPeriodMs);
 
-    //
-    // Camera
-    //
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    cameraSource_.setVideoSink(&videoSink_);
-
-    connect(&cameraSource_, &CameraVideoSource::error, this, &VideoController::onCameraError);
-
-    // The camera in use was unplugged.
-    connect(&cameraSource_, &CameraVideoSource::activeDeviceLost, this, &VideoController::stop);
-#endif
-
-    //
-    // Media
-    //
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    mediaSource_.setVideoSink(&videoSink_);
-
-    connect(&mediaSource_, &MediaVideoSource::error, this, &VideoController::onMediaPlayerError);
-
-    connect(&mediaSource_, &MediaVideoSource::mediaStatusChanged, this,
-            &VideoController::onMediaStatusChanged);
-
-    // Paused or seeking media sends no frame for a while: this is not a lost stream.
-    connect(&mediaSource_, &MediaVideoSource::frameFlowInterrupted, this,
-            [this]
-            {
-                watchdog_.reset();
-            });
-#endif
+    createSources();
 
     //
     // Timers
@@ -103,25 +66,45 @@ VideoController::~VideoController()
 
 void VideoController::start(const SourceConfig& config)
 {
-    switch (config.type)
+    VideoSource* source = sourceFor(config.type);
+
+    if (!source || state_ != StreamingState::Stopped || hasActiveSource())
+        return;
+
+    state_ = StreamingState::Starting;
+    emit streamingStarting();
+
+    // Known before the source starts, so that an early error can describe it.
+    startupInfo_ = {};
+    startupInfo_.type = config.type;
+
+#ifdef FLUVEL_SIMULATE_STREAM_LOSS
+    testFrameCounter_ = 0;
+#endif
+
+    if (!source->start(config))
     {
-        case SourceType::Camera:
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-            start(config.camera);
-#endif
-            return;
+        state_ = StreamingState::Stopped;
 
-        case SourceType::Media:
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-            start(config.media);
-#endif
-            return;
+        const QString message = source->startFailureMessage();
 
-        case SourceType::None:
-            return;
+        if (!message.isEmpty())
+        {
+            SourceErrorInfo errorInfo;
+            errorInfo.errorString = message;
+            errorInfo.sourceInfo = startupInfo_;
+            errorInfo.state = StreamingState::Starting;
+
+            emit sourceError(errorInfo);
+        }
+
+        emit streamingStopped();
+        return;
     }
 
-    std::unreachable();
+    startupInfo_ = source->info();
+
+    startupTimer_.start(kStartupTimeoutMs);
 }
 
 void VideoController::stop()
@@ -135,13 +118,8 @@ void VideoController::stop()
     watchdogTimer_.stop();
     diagnosticsTimer_.stop();
 
-#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    cameraSource_.stop();
-#endif
-
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    mediaSource_.stop();
-#endif
+    for (VideoSource* source : sources_)
+        source->stop();
 
     state_ = StreamingState::Stopped;
     emit streamingStopped();
@@ -184,10 +162,8 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
 
         emit streamingStarted(streamingInfo_);
 
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-        if (startupInfo_.type == SourceType::Media)
-            mediaSource_.onStreamingStarted();
-#endif
+        if (VideoSource* source = sourceFor(startupInfo_.type))
+            source->onStreamingStarted();
     }
 
     frameStats_.frameReceived();
@@ -329,122 +305,71 @@ SourceInfo VideoController::activeSource() const
     return streamingInfo_.source;
 }
 
+VideoSource* VideoController::sourceFor(SourceType type) const
+{
+    for (VideoSource* source : sources_)
+    {
+        if (source->type() == type)
+            return source;
+    }
+
+    return nullptr;
+}
+
+bool VideoController::hasActiveSource() const
+{
+    return std::any_of(sources_.begin(), sources_.end(),
+                       [](const VideoSource* source)
+                       {
+                           return source->isActive();
+                       });
+}
+
+void VideoController::createSources()
+{
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-
-void VideoController::start(const CameraConfig& config)
-{
-    if (state_ != StreamingState::Stopped || cameraSource_.isActive())
-        return;
-
-    state_ = StreamingState::Starting;
-    emit streamingStarting();
-
-    if (!cameraSource_.start(config))
-    {
-        CameraErrorInfo err;
-        err.error = QCamera::NoError;
-        err.errorString = tr("Camera not found");
-        err.state = StreamingState::Starting;
-        err.sourceInfo.type = SourceType::Camera;
-        err.sourceInfo.camera.deviceId = config.deviceId;
-
-        emit cameraError(err);
-        return;
-    }
-
-    startupInfo_ = {};
-    startupInfo_.type = SourceType::Camera;
-    startupInfo_.camera = cameraSource_.cameraInfo();
-
-#ifdef FLUVEL_SIMULATE_STREAM_LOSS
-    testFrameCounter_ = 0;
-#endif
-
-    startupTimer_.start(kStartupTimeoutMs);
-}
-
-void VideoController::onCameraError(QCamera::Error error, const QString& errorString)
-{
-    const StreamingState state = state_;
-
-    CameraErrorInfo camError;
-    camError.error = error;
-    camError.errorString = errorString;
-    camError.sourceInfo = startupInfo_;
-    camError.state = state;
-
-    emit cameraError(camError);
-
-    if (state == StreamingState::Starting)
-    {
-        // stop() disconnects camera-related callbacks. Defer it to the next event
-        // loop iteration to avoid tearing down the camera pipeline while the
-        // current error callback is still executing.
-        QTimer::singleShot(0, this, &VideoController::stop);
-    }
-}
-
-CameraVideoSource* VideoController::cameraSource()
-{
-    return &cameraSource_;
-}
-
+    sources_.append(new CameraVideoSource(this));
 #endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-
-void VideoController::start(const MediaSourceConfig& config)
-{
-    if (state_ != StreamingState::Stopped || mediaSource_.isActive())
-        return;
-
-    state_ = StreamingState::Starting;
-    emit streamingStarting();
-
-    startupInfo_ = {};
-    startupInfo_.type = SourceType::Media;
-    startupInfo_.media.sourceUrl = config.sourceUrl;
-
-#ifdef FLUVEL_SIMULATE_STREAM_LOSS
-    testFrameCounter_ = 0;
+    sources_.append(new MediaVideoSource(this));
 #endif
 
-    startupTimer_.start(kStartupTimeoutMs);
-
-    if (!mediaSource_.start(config))
+    for (VideoSource* source : sources_)
     {
-        state_ = StreamingState::Stopped;
-        return;
+        source->setVideoSink(&videoSink_);
+
+        connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
+
+        // End of media, camera unplugged...
+        connect(source, &VideoSource::ended, this, &VideoController::stop);
+
+        // Paused or seeking media sends no frame for a while: this is not a lost stream.
+        connect(source, &VideoSource::frameFlowInterrupted, this,
+                [this]
+                {
+                    watchdog_.reset();
+                });
     }
 }
 
-void VideoController::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
-{
-    if (status == QMediaPlayer::EndOfMedia)
-        stop();
-}
-
-void VideoController::onMediaPlayerError(QMediaPlayer::Error error, const QString& errorString)
+void VideoController::onSourceError(const QString& errorString)
 {
     const StreamingState state = state_;
 
+    SourceErrorInfo errorInfo;
+    errorInfo.errorString = errorString;
+    errorInfo.sourceInfo = startupInfo_;
+    errorInfo.state = state;
+
+    emit sourceError(errorInfo);
+
     if (state == StreamingState::Starting)
-        stop();
-
-    MediaPlayerErrorInfo mediaError;
-    mediaError.error = error;
-    mediaError.errorString = errorString;
-    mediaError.sourceInfo = startupInfo_;
-    mediaError.state = state;
-
-    emit mediaPlayerError(mediaError);
+    {
+        // stop() tears the source down. Defer it to the next event loop iteration to
+        // avoid doing it while the error callback of the backend is still executing.
+        QTimer::singleShot(0, this, &VideoController::stop);
+    }
 }
-
-MediaVideoSource* VideoController::mediaSource()
-{
-    return &mediaSource_;
-}
-
-#endif
 
 } // namespace fluvel

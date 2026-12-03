@@ -13,7 +13,7 @@ namespace fluvel
 {
 
 MediaVideoSource::MediaVideoSource(QObject* parent)
-    : QObject(parent)
+    : VideoSource(parent)
 {
     mediaPlayer_.setAudioOutput(&audioOutput_);
 
@@ -23,13 +23,19 @@ MediaVideoSource::MediaVideoSource(QObject* parent)
     resumeSaveTimer_.setInterval(kResumeSavePeriodMs);
     connect(&resumeSaveTimer_, &QTimer::timeout, this, &MediaVideoSource::saveResumePosition);
 
-    connect(&mediaPlayer_, &QMediaPlayer::errorOccurred, this, &MediaVideoSource::error);
+    connect(&mediaPlayer_, &QMediaPlayer::errorOccurred, this,
+            [this](QMediaPlayer::Error, const QString& errorString)
+            {
+                emit errorOccurred(errorString);
+            });
 
     connect(&mediaPlayer_, &QMediaPlayer::mediaStatusChanged, this,
             [this](QMediaPlayer::MediaStatus status)
             {
                 updateMediaInfo();
-                emit mediaStatusChanged(status);
+
+                if (status == QMediaPlayer::EndOfMedia)
+                    emit ended();
             });
 
     connect(&mediaPlayer_, &QMediaPlayer::positionChanged, this,
@@ -54,18 +60,23 @@ MediaVideoSource::~MediaVideoSource()
     stop();
 }
 
-bool MediaVideoSource::start(const MediaSourceConfig& config)
+SourceType MediaVideoSource::type() const
+{
+    return SourceType::Media;
+}
+
+bool MediaVideoSource::start(const SourceConfig& config)
 {
     if (isActive())
         return false;
 
     sourceInfo_ = {};
-    sourceInfo_.sourceUrl = config.sourceUrl;
+    sourceInfo_.sourceUrl = config.media.sourceUrl;
 
     mediaInfo_ = {};
 
     mediaPlayer_.setVideoSink(videoSink_);
-    mediaPlayer_.setSource(config.sourceUrl);
+    mediaPlayer_.setSource(config.media.sourceUrl);
     mediaPlayer_.play();
 
     return true;
@@ -97,9 +108,17 @@ void MediaVideoSource::setVideoSink(QVideoSink* sink)
     mediaPlayer_.setVideoSink(sink);
 }
 
-MediaSourceInfo MediaVideoSource::sourceInfo() const
+SourceInfo MediaVideoSource::info() const
 {
-    return sourceInfo_;
+    SourceInfo info;
+
+    if (!isActive())
+        return info;
+
+    info.type = SourceType::Media;
+    info.media = sourceInfo_;
+
+    return info;
 }
 
 MediaInfo MediaVideoSource::mediaInfo() const
