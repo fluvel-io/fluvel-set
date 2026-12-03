@@ -57,7 +57,7 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2022_64'
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtshadertools'
 
       - name: Install Conan
         shell: pwsh
@@ -228,7 +228,7 @@ jobs:
           version: '6.11.3'
           host: 'mac'
           target: 'desktop'
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtshadertools'
 
       - name: Install FFmpeg
         run: brew install ffmpeg pkg-config ninja
