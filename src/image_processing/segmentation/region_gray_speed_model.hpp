@@ -3,7 +3,6 @@
 
 #pragma once
 
-#include "image_view.hpp"
 #include "speed_model.hpp"
 #include "speed_model_types.hpp"
 

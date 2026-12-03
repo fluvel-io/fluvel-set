@@ -48,6 +48,9 @@ public:
     /// See Volume3DView::setContourStyle().
     void setContourStyle(const ContourStyleConfig& style);
 
+    /// See Volume3DView::setPalette().
+    void setPalette(VolumePalette palette);
+
     /// Makes the planes follow the cursor of the slice views.
     void setCursor(VolumeCursor* cursor);
 
@@ -80,7 +83,6 @@ private:
     QCheckBox* imageCheck_{nullptr};
     QCheckBox* contourCheck_{nullptr};
     QComboBox* layerCombo_{nullptr};
-    QComboBox* paletteCombo_{nullptr};
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> axisButtons_{}; // axial, coronal, sagittal
 

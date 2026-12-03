@@ -334,6 +334,8 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_cursor.hpp
         ${VOLUME_DIR}/volume_display_widget.cpp
         ${VOLUME_DIR}/volume_display_widget.hpp
+        ${VOLUME_DIR}/volume_palette.cpp
+        ${VOLUME_DIR}/volume_palette.hpp
         ${VOLUME_DIR}/volume_projection_view.cpp
         ${VOLUME_DIR}/volume_projection_view.hpp
         ${VOLUME_DIR}/volume_slice_view.cpp

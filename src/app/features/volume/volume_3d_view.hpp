@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
+#include "volume_palette.hpp"
 
 #include <QRhiWidget>
 #include <QTimer>
@@ -26,6 +27,8 @@ class QRhiTexture;
 namespace fluvel
 {
 
+class CompassOverlay;
+
 /// What a pixel takes from the voxels met along its ray (see Volume3DView::setRenderMode()).
 enum class Render3DMode : int
 {
@@ -34,22 +37,6 @@ enum class Render3DMode : int
     Local = 2,       ///< The top of the first structure above a threshold.
     Surface = 3,     ///< The first surface above a threshold, lit as a solid.
     Transparent = 4, ///< All the voxels, more or less transparent, composed from the front.
-};
-
-/// Colors that the brightness of the image goes through, from black (the bottom of the contrast
-/// window) to white (its top). The palettes are relative to the window: they do not depend on the
-/// scale of the values (a CT in Hounsfield units, an MRI).
-enum class Palette3D : int
-{
-    Gray = 0, ///< No color.
-    Anatomy =
-        1,    ///< The tissues in the colors of an anatomy book: CT or MRI, found from the values.
-    Fire = 2, ///< Black, red, orange, yellow, white.
-    Ice = 3,  ///< Black, blue, cyan, white.
-    Spectrum = 4,  ///< Violet, blue, green, yellow, red.
-    AnatomyCt = 5, ///< Anatomy for a CT in Hounsfield units: the colors follow the tissues (air,
-                   ///< fat, soft tissue, vessels, bone) whatever the contrast window.
-    AnatomyMri = 6, ///< Anatomy for an MRI: dark red, rose, pink, ivory over the contrast window.
 };
 
 /**
@@ -99,7 +86,7 @@ public:
     void setPlanesVisible(bool visible);
 
     /// Sets the colors of the image (the surface of the segmentation keeps its own color).
-    void setPalette(Palette3D palette);
+    void setPalette(VolumePalette palette);
 
     /// Sets the opacity of the surface of the segmentation, from 0 to 100 %.
     void setShellOpacity(int percent);
@@ -160,6 +147,9 @@ protected:
     void wheelEvent(QWheelEvent* event) override;
 
 private:
+    /// Draws the compass again, from the direction of the camera (hides it without a volume).
+    void updateCompass();
+
     /// Creates the 3D texture from volume_ and sends the voxels. Returns false if it is not
     /// possible (no volume, 3D textures not supported).
     bool uploadVolume(QRhiResourceUpdateBatch* updates);
@@ -195,11 +185,12 @@ private:
     bool imageVisible_{true};
     bool contourVisible_{true};
     int contourLayer_{0};
-    Palette3D palette_{Palette3D::Gray};
+    VolumePalette palette_{VolumePalette::Gray};
 
-    /// True if the values look like a CT in Hounsfield units (see uploadVolume()).
-    bool looksLikeCt_{false};
     QPoint lastMouse_;
+
+    /// Small compass drawn over the view, as in the MIP view (child of this widget).
+    CompassOverlay* compass_{nullptr};
 
     // Box centered on the origin, half sizes along X, V and D (the longest side is 1).
     float halfExtent_[3]{0.5f, 0.5f, 0.5f};

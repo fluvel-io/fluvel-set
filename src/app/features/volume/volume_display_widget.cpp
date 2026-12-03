@@ -72,11 +72,13 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     backgroundGroup_->setLayout(backgroundLayout);
     backgroundGroup_->setEnabled(false); // until the window tells that the volume is downscaled
 
+    // The volume comes first, as the image in the image and video windows, then the contours that
+    // are drawn over it. The widget is a part of the display panel, which has its own margins.
     auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(backgroundGroup_);
     layout->addWidget(outerGroup);
     layout->addWidget(innerGroup);
-    layout->addWidget(backgroundGroup_);
-    layout->addStretch();
 
     connect(sourceRadio, &QRadioButton::toggled, this,
             [this](bool checked)

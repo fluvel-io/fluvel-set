@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
+#include "volume_palette.hpp"
 
 #include <QWidget>
 
@@ -75,6 +76,9 @@ public:
 
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
+
+    /// Sets the colors of the image (a surface keeps its gray levels: they are not values).
+    void setPalette(VolumePalette palette);
 
     /// Puts the volume back in the axial, coronal or sagittal view.
     void setView(fluvel_ip::VolumeAxis axis);
@@ -198,6 +202,7 @@ private:
 
     fluvel_ip::ProjectionCamera camera_;
     fluvel_ip::VoxelWindow window_;
+    VolumePalette palette_{VolumePalette::Gray};
     std::shared_ptr<const AnyVolume> volume_;
 
     /// Light copy of a large volume for the fast images (built by the worker, on demand).

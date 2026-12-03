@@ -108,78 +108,83 @@ R: %3  G: %4  B: %5</translation>
         <translation> · 丢弃帧：%1% (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="694"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="728"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>体数据的尺寸必须为正数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="639"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="700"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="826"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="905"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="677"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="734"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="860"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="939"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>体数据过大（%1 x %2 x %3 体素）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="268"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="274"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 比预期的短。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="356"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="362"/>
         <source>The compressed data of %1 is damaged.</source>
         <translation>%1 的压缩数据已损坏。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="653"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="708"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="754"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="770"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="786"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="691"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="742"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="788"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="804"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="820"/>
         <source>Cannot open %1: %2</source>
         <translation>无法打开 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="287"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="325"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="668"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="742"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="760"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="293"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="331"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="706"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="776"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="816"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="821"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="794"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="810"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="850"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="855"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="930"/>
         <source>Cannot read %1: %2</source>
         <translation>无法读取 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="684"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="801"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="589"/>
+        <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="835"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>%1 的数据已压缩，此版本无法读取。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="715"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="749"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>文件有 %1 字节，但 %3 x %4 x %5 个 %6 位体素需要 %2 字节。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="731"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="765"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>文件大小与 %1 位体素相符。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="862"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="896"/>
         <source>Unsupported volume format: %1</source>
         <translation>不支持的体数据格式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="868"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="902"/>
         <source>No image to load.</source>
         <translation>没有要加载的图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="915"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="949"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 的尺寸为 %2 x %3，而第一张图像为 %4 x %5。所有图像的尺寸必须相同。</translation>
     </message>
@@ -194,64 +199,64 @@ R: %3  G: %4  B: %5</translation>
         <translation>字段“%1”的值“%2”不受支持。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="393"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="416"/>
         <source>This is not a NRRD file.</source>
         <translation>这不是 NRRD 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="486"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="695"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="509"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="729"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
         <translation>体数据必须是 3 维的，此体数据为 %1 维。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="569"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="593"/>
         <source>The end of the header was not found.</source>
         <translation>未找到文件头的结尾。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="815"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="850"/>
         <source>The file is too short to be a NIfTI file.</source>
         <translation>文件太短，不是 NIfTI 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="823"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="858"/>
         <source>The NIfTI-2 format is not supported.</source>
         <translation>不支持 NIfTI-2 格式。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="826"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="837"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="861"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="872"/>
         <source>This is not a NIfTI-1 file.</source>
         <translation>这不是 NIfTI-1 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="834"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="869"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
         <translation>不支持由一对文件（.hdr 和 .img）组成的 NIfTI 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="848"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="883"/>
         <source>The number of dimensions (%1) is not valid.</source>
         <translation>维数（%1）无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="858"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="893"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
         <translation>第 %1 维的大小无效（%2）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="863"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="898"/>
         <source>The files of more than 3 dimensions are not supported.</source>
         <translation>不支持超过 3 维的文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="907"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="943"/>
         <source>The voxel type (code %1) is not supported.</source>
         <translation>不支持体素类型（代码 %1）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="928"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="964"/>
         <source>The position of the voxels (%1) is not valid.</source>
         <translation>体素的位置（%1）无效。</translation>
     </message>
@@ -1957,86 +1962,96 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
+        <source>8-bit signed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
         <source>16-bit unsigned</source>
         <translation>16 位无符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="58"/>
         <source>16-bit signed</source>
         <translation>16 位有符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="58"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
+        <source>32-bit unsigned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
         <source>32-bit signed</source>
         <translation>32 位有符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="61"/>
         <source>32-bit float</source>
         <translation>32 位浮点</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="62"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="64"/>
         <source>Little endian (most files)</source>
         <translation>小端序（大多数文件）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="63"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="65"/>
         <source>Big endian</source>
         <translation>大端序</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="64"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="66"/>
         <source>Order of the bytes of the voxels of 16 bits or more.</source>
         <translation>16 位及以上体素的字节顺序。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="67"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="69"/>
         <source>File:</source>
         <translation>文件：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="68"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="70"/>
         <source>Width:</source>
         <translation>宽度：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="69"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="71"/>
         <source>Height:</source>
         <translation>高度：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="70"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="72"/>
         <source>Depth (number of slices):</source>
         <translation>深度（切片数）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="71"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="73"/>
         <source>Header:</source>
         <translation>文件头：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="72"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="74"/>
         <source>Data type:</source>
         <translation>数据类型：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="73"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="75"/>
         <source>Byte order:</source>
         <translation>字节顺序：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="138"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="140"/>
         <source>The sizes match the file (%1 bytes).</source>
         <translation>尺寸与文件匹配（%1 字节）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="142"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="144"/>
         <source>The sizes do not match the file: %1 bytes expected, %2 bytes in the file.</source>
         <translation>尺寸与文件不匹配：应为 %1 字节，文件为 %2 字节。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="148"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="150"/>
         <source>The file name suggests a voxel type that is not supported.</source>
         <translation>文件名表明了不受支持的体素类型。</translation>
     </message>
@@ -2583,227 +2598,187 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::Volume3DPanel</name>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="51"/>
         <source>Maximum</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="52"/>
         <source>Depth</source>
         <translation>深度</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
         <source>Local</source>
         <translation>局部</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
         <source>Surface</source>
         <translation>表面</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
         <source>Transparent</source>
         <translation>透明</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
         <source>The largest value along each line of voxels.</source>
         <translation>沿每条体素线的最大值。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>最大值，同时将后方的体素变暗：近处的内容不会被后方更亮的内容遮挡。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="63"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>超过阈值的第一个结构的顶部：后方明亮的结构不会遮挡它。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="67"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>超过阈值的第一个表面，按实体方式打光：扫描中的皮肤或骨骼。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="71"/>
         <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
         <translation>所有体素，或多或少透明：对比窗口的值从透明变为不透明，因此可以透过各层看到其他层。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="83"/>
         <source>Segmentation</source>
         <translation>分割</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="87"/>
         <source>Opacity of the surface of the segmentation.</source>
         <translation>分割表面的不透明度。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
-        <source>Gray</source>
-        <translation>灰色</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
-        <source>Anatomy</source>
-        <translation>解剖</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
-        <source>Anatomy CT</source>
-        <translation>解剖 CT</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
-        <source>Anatomy MRI</source>
-        <translation>解剖 MRI</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
-        <source>Fire</source>
-        <translation>火焰</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Ice</source>
-        <translation>冰</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
-        <source>Spectrum</source>
-        <translation>光谱</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
-        <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
-        <translation>图像颜色。“解剖”会查看数值，在 CT（颜色跟随组织）和 MRI（颜色跟随对比窗口）之间选择。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
         <source>Planes</source>
         <translation>平面</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
         <source>Show the planes of the three slice views.</source>
         <translation>显示三个切片视图的平面。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>显示体数据的投影。隐藏后只能看到分割表面。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
         <source>Segmentation surface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>显示分割表面，即使在体数据内部也显示。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="111"/>
         <source>Oblique</source>
         <translation>斜视</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="112"/>
         <source>Three-quarter view from above.</source>
         <translation>从上方看的四分之三视图。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
         <source>Axial</source>
         <translation>轴位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="117"/>
         <source>Coronal</source>
         <translation>冠状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
         <source>Sagittal</source>
         <translation>矢状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="169"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>当视线穿过多个表面（皮肤、颅骨、大脑……）时要显示的表面层，从观察者一侧或从后方开始计数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="172"/>
         <source>1st</source>
         <translation>第 1 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="173"/>
         <source>2nd</source>
         <translation>第 2 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="174"/>
         <source>3rd</source>
         <translation>第 3 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="175"/>
         <source>4th</source>
         <translation>第 4 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="176"/>
         <source>5th</source>
         <translation>第 5 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="177"/>
         <source>6th</source>
         <translation>第 6 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="178"/>
         <source>Last</source>
         <translation>最后一层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="179"/>
         <source>2nd from last</source>
         <translation>倒数第 2 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="180"/>
         <source>3rd from last</source>
         <translation>倒数第 3 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="181"/>
         <source>4th from last</source>
         <translation>倒数第 4 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="367"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>后方体素变暗的程度。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="370"/>
         <source>Opacity of the voxels.</source>
         <translation>体素的不透明度。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="374"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>结构要遮挡其后方内容所需达到的亮度（占对比度窗口的比例）。</translation>
     </message>
@@ -2811,7 +2786,7 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::Volume3DView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
+        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="135"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
         <translation>最大强度投影。拖动旋转，滚轮缩放，双击最大化视图。</translation>
     </message>
@@ -3126,172 +3101,172 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="208"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="226"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>左键拖动可旋转体数据，滚轮缩放，中键拖动可平移图像，右键拖动可调整对比度。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="228"/>
         <source>Double-click to maximize the view.</source>
         <translation>双击以最大化视图。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="261"/>
         <source>Oblique</source>
         <translation>斜视</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="262"/>
         <source>Three-quarter view from above.</source>
         <translation>从上方看的四分之三视图。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="264"/>
         <source>Axial</source>
         <translation>轴位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="247"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="265"/>
         <source>Coronal</source>
         <translation>冠状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="248"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="266"/>
         <source>Sagittal</source>
         <translation>矢状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
         <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>显示体数据的投影。隐藏后只能看到分割表面。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
         <source>Planes</source>
         <translation>平面</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="291"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="309"/>
         <source>Show the planes of the three slice views.</source>
         <translation>显示三个切片视图的平面。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>Segmentation surface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>显示分割表面，即使在体数据内部也显示。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>当视线穿过多个表面（皮肤、颅骨、大脑……）时要显示的表面层，从观察者一侧或从后方开始计数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="331"/>
         <source>1st</source>
         <translation>第 1 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
         <source>2nd</source>
         <translation>第 2 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="333"/>
         <source>3rd</source>
         <translation>第 3 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="334"/>
         <source>4th</source>
         <translation>第 4 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
         <source>5th</source>
         <translation>第 5 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="336"/>
         <source>6th</source>
         <translation>第 6 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="337"/>
         <source>Last</source>
         <translation>最后一层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>2nd from last</source>
         <translation>倒数第 2 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
         <source>3rd from last</source>
         <translation>倒数第 3 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
         <source>4th from last</source>
         <translation>倒数第 4 层</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="378"/>
         <source>Maximum</source>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="361"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="379"/>
         <source>Depth</source>
         <translation>深度</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="362"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="380"/>
         <source>Local</source>
         <translation>局部</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="363"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="381"/>
         <source>Surface</source>
         <translation>表面</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="364"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="382"/>
         <source>The largest value along each line of voxels.</source>
         <translation>沿每条体素线的最大值。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="366"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="384"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>最大值，同时将后方的体素变暗：近处的内容不会被后方更亮的内容遮挡。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="370"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>超过阈值的第一个结构的顶部：后方明亮的结构不会遮挡它。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="374"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="392"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>超过阈值的第一个表面，按实体方式打光：扫描中的皮肤或骨骼。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="555"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="579"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>结构要遮挡其后方内容所需达到的亮度（占对比度窗口的比例）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="557"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="581"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>后方体素变暗的程度。</translation>
     </message>
@@ -3362,289 +3337,333 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="343"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="407"/>
         <source>Axial</source>
         <translation>轴位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="408"/>
         <source>Coronal</source>
         <translation>冠状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="346"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="410"/>
         <source>Sagittal</source>
         <translation>矢状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="351"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="415"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="417"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>最大强度投影：沿每条体素线取最大值。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="358"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="422"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="476"/>
         <source>Display panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="373"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="459"/>
         <source>Intensity window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="523"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="447"/>
+        <source>Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the intensity window).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="456"/>
+        <source>Colors:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="633"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D 视图无法显示此体数据：改为显示 MIP。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="542"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="652"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="555"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="665"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>联动切片缩放(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="558"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="668"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>缩放一个切片视图时，另外两个视图同步缩放。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="570"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="680"/>
         <source>Open image &amp;series...</source>
         <translation>打开图像序列(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="573"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="683"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>将多张图像（或一个多页 TIFF）加载为体数据，每张图像对应一个切片。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="575"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="685"/>
         <source>Open &amp;folder...</source>
         <translation>打开文件夹(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="576"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="686"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>将文件夹中的所有图像加载为体数据。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="578"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="688"/>
         <source>Open &amp;volume file...</source>
         <translation>打开体数据文件(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="580"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="690"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>加载保存为 NRRD、MetaImage 或 NIfTI 文件的体数据，其尺寸和体素类型由文件自身描述。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="715"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="698"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="808"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>体数据：NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="701"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="811"/>
         <source>Open volume file</source>
         <translation>打开体数据文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="840"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="950"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>已加载体数据：%1 x %2 x %3，%4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="868"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="982"/>
         <source>MRHead (demo)</source>
         <translation>MRHead（演示）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="885"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1030"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1144"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="886"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1031"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1000"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1145"/>
         <source>Run the active contour.</source>
         <translation>运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="889"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1046"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1160"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="892"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1047"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1161"/>
         <source>Resume the active contour execution.</source>
         <translation>继续运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="895"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1010"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>使主动轮廓前进一次迭代。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="903"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1017"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="904"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1018"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>运行至结束，不显示中间步骤。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1035"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1149"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="910"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1041"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1024"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1155"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="377"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="935"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1049"/>
         <source>Segmentation</source>
         <translation>分割</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1015"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1129"/>
         <source>Preparing the segmentation...</source>
         <translation>正在准备分割……</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1036"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1150"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>将主动轮廓重置为初始状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1042"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1156"/>
         <source>Suspend execution and display the current state.</source>
         <translation>暂停运行并显示当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="583"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="693"/>
         <source>Open &amp;raw volume...</source>
         <translation>打开原始体数据(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="203"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="213"/>
         <source>Volume</source>
         <translation>体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="270"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="280"/>
         <source>Iteration %1</source>
         <translation>迭代 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="285"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>迭代 %1（%2），%3 秒，内部均值 %4，外部均值 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="296"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="306"/>
         <source>Segmentation failed: %1</source>
         <translation>分割失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="585"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="695"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>加载体素原始文件。由于文件不包含尺寸和体素类型，需要手动输入。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="596"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="706"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="629"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="739"/>
         <source>Images (%1)</source>
         <translation>图像 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="632"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="742"/>
         <source>Open image series</source>
         <translation>打开图像序列</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="658"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="768"/>
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="675"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="716"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="751"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="792"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="785"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="826"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="861"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="902"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="675"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="785"/>
         <source>No supported image found in this folder.</source>
         <translation>此文件夹中未找到受支持的图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="734"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="844"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>原始体数据 (*.raw *.bin *.vol *.img *.dat);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="736"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="846"/>
         <source>Open raw volume</source>
         <translation>打开原始体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="920"/>
         <source>Loading the volume...</source>
         <translation>正在加载体数据...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="920"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1181"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1295"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>体素 (%1, %2, %3)   值：%4</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="439"/>
+        <source>Gray</source>
+        <translation>灰色</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="440"/>
+        <source>Anatomy</source>
+        <translation>解剖</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="441"/>
+        <source>Anatomy CT</source>
+        <translation>解剖 CT</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="442"/>
+        <source>Anatomy MRI</source>
+        <translation>解剖 MRI</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="443"/>
+        <source>Fire</source>
+        <translation>火焰</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="444"/>
+        <source>Ice</source>
+        <translation>冰</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="445"/>
+        <source>Spectrum</source>
+        <translation>光谱</translation>
     </message>
 </context>
 </TS>

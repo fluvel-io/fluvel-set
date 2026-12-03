@@ -21,10 +21,12 @@ class QDragLeaveEvent;
 class QDragMoveEvent;
 class QDropEvent;
 class QAction;
+class QComboBox;
 class QDockWidget;
 class QShortcut;
 class QLabel;
 class QShowEvent;
+class QVariantAnimation;
 
 namespace fluvel
 {
@@ -153,6 +155,9 @@ private:
                               fluvel_ip::VolumeAxis axis, VolumeSliceView*& view);
     void setupDocks();
 
+    /// Shows or hides the display panel with a short slide (the width goes from 0 to its own).
+    void setDisplayPanelVisible(bool visible);
+
     /**
      * @brief Maximizes the view that sent a double click, or puts the layout back.
      *
@@ -180,6 +185,13 @@ private:
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
 
     VolumeDisplayWidget* displayWidget_{nullptr};
+
+    /// Dock of the display settings (on the right), its content and the slide that shows it.
+    QPointer<QDockWidget> panelDock_;
+    QWidget* panelContent_{nullptr};
+    QComboBox* paletteCombo_{nullptr};
+    QVariantAnimation* panelAnimation_{nullptr};
+    int panelWidth_{0};
 
     /// State of the window before a view was maximized (see toggleFocusedView()).
     QByteArray focusState_;

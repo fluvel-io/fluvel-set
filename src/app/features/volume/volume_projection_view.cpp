@@ -14,6 +14,7 @@
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
 #include "volume_cursor.hpp"
+#include "volume_palette.hpp"
 #include "volume_plane_style.hpp"
 #include "volume_slice_view.hpp"
 
@@ -35,6 +36,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <numbers>
 #include <utility>
 
@@ -43,6 +45,22 @@ namespace fluvel
 
 namespace
 {
+
+/// The gray image seen through a table of 256 colors (the image itself when the table is empty).
+QImage coloredImage(const QImage& gray, const QVector<QRgb>& table)
+{
+    if (table.isEmpty() || gray.format() != QImage::Format_Grayscale8)
+        return gray;
+
+    QImage indexed(gray.width(), gray.height(), QImage::Format_Indexed8);
+    indexed.setColorTable(table);
+
+    for (int y = 0; y < gray.height(); ++y)
+        std::memcpy(indexed.scanLine(y), gray.constScanLine(y),
+                    static_cast<std::size_t>(gray.width()));
+
+    return indexed.convertToFormat(QImage::Format_RGB32);
+}
 
 constexpr auto kImageKey = "volume/mip_image";
 constexpr auto kPlanesKey = "volume/mip_planes";
@@ -481,6 +499,12 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
     // The threshold of these modes is a share of the window: the image must be computed again.
     if (usesThreshold())
         settingsChanged();
+}
+
+void VolumeProjectionView::setPalette(VolumePalette palette)
+{
+    palette_ = palette;
+    updateCanvas();
 }
 
 fluvel_ip::RenderMode VolumeProjectionView::mode() const
@@ -1091,6 +1115,14 @@ void VolumeProjectionView::updateCanvas()
     const int fullSide = imageGeometry(*volume_, kMaxImageSide).side;
     if (image.width() != fullSide)
         image = image.scaledToWidth(fullSide, Qt::SmoothTransformation);
+
+    // The colors follow the contrast window. A surface is made of brightnesses, not of values, and
+    // a hidden image is black: both stay gray.
+    if (projectionMode_ != fluvel_ip::RenderMode::Surface && imageCheck_->isChecked())
+    {
+        const VolumePalette palette = resolvedPalette(palette_, *volume_);
+        image = coloredImage(image, paletteColorTable(paletteStops(palette, window_)));
+    }
 
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));

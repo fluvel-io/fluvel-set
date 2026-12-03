@@ -32,7 +32,6 @@ constexpr auto kPlanesKey = "volume/3d_planes";
 constexpr auto kImageKey = "volume/3d_image";
 constexpr auto kContourKey = "volume/3d_contour";
 constexpr auto kLayerKey = "volume/3d_contour_layer";
-constexpr auto kPaletteKey = "volume/3d_palette";
 
 constexpr int kDefaultShellPercent = 50;
 
@@ -40,7 +39,6 @@ constexpr int kDefaultShellPercent = 50;
 /// third layer of the segmentation (the brain under the skin and the skull).
 constexpr auto kDefaultMode = static_cast<int>(Render3DMode::Surface);
 constexpr int kDefaultLayer = 2;
-constexpr auto kDefaultPalette = static_cast<int>(Palette3D::Anatomy);
 
 } // namespace
 
@@ -92,23 +90,10 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     shellLabel_->setMinimumWidth(40);
     shellLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
-    paletteCombo_ = new QComboBox(this);
-    paletteCombo_->addItem(tr("Gray"), static_cast<int>(Palette3D::Gray));
-    paletteCombo_->addItem(tr("Anatomy"), static_cast<int>(Palette3D::Anatomy));
-    paletteCombo_->addItem(tr("Anatomy CT"), static_cast<int>(Palette3D::AnatomyCt));
-    paletteCombo_->addItem(tr("Anatomy MRI"), static_cast<int>(Palette3D::AnatomyMri));
-    paletteCombo_->addItem(tr("Fire"), static_cast<int>(Palette3D::Fire));
-    paletteCombo_->addItem(tr("Ice"), static_cast<int>(Palette3D::Ice));
-    paletteCombo_->addItem(tr("Spectrum"), static_cast<int>(Palette3D::Spectrum));
-    paletteCombo_->setToolTip(
-        tr("Colors of the image. Anatomy looks at the values to choose between CT (the colors "
-           "follow the tissues) and MRI (the colors follow the contrast window)."));
-
     auto* modeRow = new QHBoxLayout;
     modeRow->addWidget(modeCombo_);
     modeRow->addWidget(strengthSlider_, 1);
     modeRow->addWidget(strengthLabel_);
-    modeRow->addWidget(paletteCombo_);
 
     planesCheck_ = new QCheckBox(tr("Planes"), this);
     planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
@@ -242,10 +227,6 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     contourCheck_->setChecked(settings.value(kContourKey, true).toBool());
     view_->setContourVisible(contourCheck_->isChecked());
 
-    paletteCombo_->setCurrentIndex(
-        std::max(0, paletteCombo_->findData(settings.value(kPaletteKey, kDefaultPalette).toInt())));
-    view_->setPalette(static_cast<Palette3D>(paletteCombo_->currentData().toInt()));
-
     const int savedIndex = modeCombo_->findData(settings.value(kModeKey, kDefaultMode).toInt());
 
     if (savedIndex >= 0)
@@ -280,13 +261,6 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
                 QSettings().setValue(kShellKey, percent);
                 shellLabel_->setText(QStringLiteral("%1 %").arg(percent));
                 view_->setShellOpacity(percent);
-            });
-
-    connect(paletteCombo_, &QComboBox::activated, this,
-            [this](int index)
-            {
-                QSettings().setValue(kPaletteKey, paletteCombo_->itemData(index));
-                view_->setPalette(static_cast<Palette3D>(paletteCombo_->itemData(index).toInt()));
             });
 
     connect(layerCombo_, &QComboBox::activated, this,
@@ -379,7 +353,6 @@ void Volume3DPanel::applyMode()
     const bool imageShown = imageCheck_->isChecked();
 
     modeCombo_->setEnabled(imageShown);
-    paletteCombo_->setEnabled(imageShown);
 
     // The segmentation does not depend on the image or on the mode: its opacity stays available
     // (translucent, the surfaces behind the first one are seen through it).
@@ -424,6 +397,11 @@ void Volume3DPanel::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLe
 void Volume3DPanel::setContourStyle(const ContourStyleConfig& style)
 {
     view_->setContourStyle(style);
+}
+
+void Volume3DPanel::setPalette(VolumePalette palette)
+{
+    view_->setPalette(palette);
 }
 
 } // namespace fluvel

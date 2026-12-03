@@ -16,6 +16,7 @@
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
+#include "volume_palette.hpp"
 #include "volume_processing_worker.hpp"
 #include "volume_projection_view.hpp"
 #include "volume_settings_dialog.hpp"
@@ -27,6 +28,7 @@
 
 #include <QAction>
 #include <QCloseEvent>
+#include <QComboBox>
 #include <QDir>
 #include <QDockWidget>
 #include <QDragEnterEvent>
@@ -50,6 +52,7 @@
 #include <QToolBar>
 #include <QUrl>
 #include <QVBoxLayout>
+#include <QVariantAnimation>
 #include <QWidget>
 
 #include <algorithm>
@@ -75,7 +78,14 @@ namespace
 {
 
 /// Version of the saved layout of the docks: a layout of another version is not restored.
-constexpr int kLayoutVersion = 2;
+constexpr int kLayoutVersion = 3;
+
+/// Width of the display panel: its own width, kept between these limits.
+constexpr int kPanelMinimumWidth = 240;
+constexpr int kPanelMaximumWidth = 380;
+
+/// Duration of the slide of the display panel, as in the image and video windows.
+constexpr int kPanelSlideMs = 200;
 
 /// What a drop on the window contains, and so how it is opened.
 enum class DropKind
@@ -314,6 +324,60 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 
 VolumeWindow::~VolumeWindow() = default;
 
+void VolumeWindow::setDisplayPanelVisible(bool visible)
+{
+    if (!panelDock_ || !panelContent_)
+        return;
+
+    // What the panel is going to be: the end of the slide when one is running.
+    const bool sliding = panelAnimation_ && panelAnimation_->state() == QAbstractAnimation::Running;
+    const bool wasShown =
+        sliding ? panelAnimation_->endValue().toInt() > 0 : panelDock_->isVisible();
+
+    if (wasShown == visible)
+        return;
+
+    if (!panelAnimation_)
+    {
+        panelAnimation_ = new QVariantAnimation(this);
+        panelAnimation_->setDuration(kPanelSlideMs);
+
+        connect(panelAnimation_, &QVariantAnimation::valueChanged, this,
+                [this](const QVariant& width)
+                {
+                    panelContent_->setFixedWidth(width.toInt());
+                });
+
+        connect(panelAnimation_, &QVariantAnimation::finished, this,
+                [this]
+                {
+                    const bool opened = panelAnimation_->endValue().toInt() > 0;
+
+                    panelContent_->setFixedWidth(panelWidth_);
+
+                    if (!opened)
+                        panelDock_->hide();
+                });
+    }
+
+    panelAnimation_->stop();
+
+    // Shown at width 0 and widened, or narrowed to 0 and hidden. A slide that was running goes on
+    // from where it stopped.
+    const int start = panelDock_->isVisible() ? panelContent_->width() : 0;
+    const int end = visible ? panelWidth_ : 0;
+
+    panelContent_->setFixedWidth(start);
+
+    if (visible)
+        panelDock_->show();
+
+    panelAnimation_->setStartValue(start);
+    panelAnimation_->setEndValue(end);
+    panelAnimation_->setEasingCurve(visible ? QEasingCurve::OutCubic : QEasingCurve::InCubic);
+    panelAnimation_->start();
+}
+
 QDockWidget* VolumeWindow::addSliceDock(const QString& title, const QString& objectName,
                                         fluvel_ip::VolumeAxis axis, VolumeSliceView*& view)
 {
@@ -367,26 +431,52 @@ void VolumeWindow::setupDocks()
     displayWidget_ =
         new VolumeDisplayWidget(ApplicationSettings::instance().volumeSettings().display, this);
 
-    // The settings of the display form a panel on the right, as in the image and video windows:
-    // the intensity window of the images, then the display of the segmentation. The docks are
-    // for the views.
+    // The settings of the display form a panel on the right, as in the image and video windows,
+    // from the first thing to set to the last: the intensity window (without it the image can be
+    // black or white, and nothing else can be checked), the colors, the volume shown, then the
+    // contours. The docks are for the views.
+    paletteCombo_ = new QComboBox(this);
+    paletteCombo_->addItem(tr("Gray"), static_cast<int>(VolumePalette::Gray));
+    paletteCombo_->addItem(tr("Anatomy"), static_cast<int>(VolumePalette::Anatomy));
+    paletteCombo_->addItem(tr("Anatomy CT"), static_cast<int>(VolumePalette::AnatomyCt));
+    paletteCombo_->addItem(tr("Anatomy MRI"), static_cast<int>(VolumePalette::AnatomyMri));
+    paletteCombo_->addItem(tr("Fire"), static_cast<int>(VolumePalette::Fire));
+    paletteCombo_->addItem(tr("Ice"), static_cast<int>(VolumePalette::Ice));
+    paletteCombo_->addItem(tr("Spectrum"), static_cast<int>(VolumePalette::Spectrum));
+    paletteCombo_->setToolTip(
+        tr("Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to "
+           "choose between CT (the colors follow the tissues) and MRI (the colors follow the "
+           "intensity window)."));
+
+    paletteCombo_->setCurrentIndex(
+        std::max(0, paletteCombo_->findData(QSettings().value(
+                        "volume/palette", static_cast<int>(VolumePalette::Anatomy)))));
+
+    auto* paletteRow = new QHBoxLayout;
+    paletteRow->addWidget(new QLabel(tr("Colors:")));
+    paletteRow->addWidget(paletteCombo_, 1);
+
     auto* intensityGroup = new QGroupBox(tr("Intensity window"));
     auto* intensityLayout = new QVBoxLayout(intensityGroup);
     intensityLayout->addWidget(contrastControl_);
+    intensityLayout->addLayout(paletteRow);
 
-    auto* segmentationGroup = new QGroupBox(tr("Segmentation"));
-    auto* segmentationLayout = new QVBoxLayout(segmentationGroup);
-    segmentationLayout->addWidget(displayWidget_);
-
+    // The display widget holds its own groups: the volume shown, the outer and the inner boundary.
     auto* panel = new QWidget;
     auto* panelLayout = new QVBoxLayout(panel);
     panelLayout->addWidget(intensityGroup);
-    panelLayout->addWidget(segmentationGroup);
+    panelLayout->addWidget(displayWidget_);
     panelLayout->addStretch();
+
+    // The panel keeps its own width (a dock would otherwise share the window with the views).
+    panelWidth_ = std::clamp(panel->sizeHint().width(), kPanelMinimumWidth, kPanelMaximumWidth);
+    panel->setFixedWidth(panelWidth_);
+    panelContent_ = panel;
 
     auto* panelDock = new QDockWidget(tr("Display panel"), this);
     panelDock->setObjectName("volume_dock_panel");
     panelDock->setWidget(panel);
+    panelDock_ = panelDock;
 
     // Fixed on the right, without title bar: it is shown or hidden, not moved.
     panelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
@@ -450,6 +540,26 @@ void VolumeWindow::setupDocks()
 
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
+
+    // The colors of the image, in the MIP and in the 3D view (the slices stay gray).
+    const auto applyPalette = [this](int index)
+    {
+        const auto palette = static_cast<VolumePalette>(paletteCombo_->itemData(index).toInt());
+
+        projectionView_->setPalette(palette);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+        view3d_->setPalette(palette);
+#endif
+    };
+
+    applyPalette(paletteCombo_->currentIndex());
+
+    connect(paletteCombo_, &QComboBox::activated, this,
+            [this, applyPalette](int index)
+            {
+                QSettings().setValue("volume/palette", paletteCombo_->itemData(index));
+                applyPalette(index);
+            });
 
     connect(contrastControl_, &ContrastControl::windowChanged, this,
             [this](const fluvel_ip::VoxelWindow& window)
@@ -530,8 +640,8 @@ void VolumeWindow::setupDocks()
     setCorner(Qt::BottomRightCorner, Qt::RightDockWidgetArea);
 
     // The display button of the control bar shows or hides the panel, and follows it.
-    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, panelDock,
-            &QDockWidget::setVisible);
+    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, this,
+            &VolumeWindow::setDisplayPanelVisible);
 
     connect(panelDock, &QDockWidget::visibilityChanged, configurationActions_,
             &ConfigurationActionsWidget::setDisplayPanelChecked);

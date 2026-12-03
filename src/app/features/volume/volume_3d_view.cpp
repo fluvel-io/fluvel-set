@@ -7,6 +7,8 @@
 #include <rhi/qshader.h>
 
 #include "color_adapters.hpp"
+#include "compass_overlay.hpp"
+#include "volume_palette.hpp"
 #include "volume_plane_style.hpp"
 #include <QFile>
 
@@ -53,85 +55,6 @@ fluvel_ip::ProjectionCamera cameraOf(fluvel_ip::VolumeAxis axis)
     }
 
     return {0.0, 0.0};
-}
-
-/// A color of a palette and its place from 0 (black) to 1 (white).
-struct PaletteStop
-{
-    float red;
-    float green;
-    float blue;
-    float place;
-};
-
-/// The colors of a palette (at most 8): a gray palette has none.
-std::vector<PaletteStop> paletteStops(Palette3D palette, const fluvel_ip::VoxelWindow& window)
-{
-    switch (palette)
-    {
-        case Palette3D::AnatomyCt:
-        {
-            // The tissues of a CT are at known values (Hounsfield units): air and lung, fat, soft
-            // tissue, vessels with contrast, bone. The places are those of the values in the
-            // contrast window, so the colors stay on their tissue when the window moves.
-            struct Tissue
-            {
-                double value;
-                float red;
-                float green;
-                float blue;
-            };
-
-            static constexpr Tissue kTissues[] = {
-                {-1000.0, 0.00f, 0.00f, 0.10f}, {-600.0, 0.30f, 0.35f, 0.60f},
-                {-100.0, 0.95f, 0.82f, 0.40f},  {30.0, 0.88f, 0.45f, 0.42f},
-                {200.0, 0.80f, 0.15f, 0.15f},   {350.0, 0.93f, 0.90f, 0.80f},
-                {1000.0, 1.00f, 1.00f, 1.00f}};
-
-            const double width = window.high - window.low;
-
-            if (!(width > 0.0))
-                return {};
-
-            std::vector<PaletteStop> stops;
-
-            for (const Tissue& tissue : kTissues)
-            {
-                stops.push_back({tissue.red, tissue.green, tissue.blue,
-                                 static_cast<float>((tissue.value - window.low) / width)});
-            }
-
-            return stops;
-        }
-        case Palette3D::Anatomy:
-        case Palette3D::AnatomyMri:
-            return {{0.00f, 0.00f, 0.00f, 0.00f},
-                    {0.35f, 0.12f, 0.14f, 0.20f},
-                    {0.78f, 0.43f, 0.43f, 0.45f},
-                    {0.92f, 0.69f, 0.63f, 0.70f},
-                    {1.00f, 0.98f, 0.94f, 1.00f}};
-        case Palette3D::Fire:
-            return {{0.00f, 0.00f, 0.00f, 0.00f},
-                    {0.51f, 0.00f, 0.00f, 0.30f},
-                    {1.00f, 0.47f, 0.00f, 0.60f},
-                    {1.00f, 0.86f, 0.16f, 0.85f},
-                    {1.00f, 1.00f, 1.00f, 1.00f}};
-        case Palette3D::Ice:
-            return {{0.00f, 0.00f, 0.00f, 0.00f},
-                    {0.00f, 0.16f, 0.55f, 0.35f},
-                    {0.00f, 0.63f, 0.86f, 0.70f},
-                    {1.00f, 1.00f, 1.00f, 1.00f}};
-        case Palette3D::Spectrum:
-            return {{0.08f, 0.00f, 0.24f, 0.00f},
-                    {0.00f, 0.31f, 1.00f, 0.25f},
-                    {0.00f, 0.86f, 0.47f, 0.50f},
-                    {1.00f, 0.86f, 0.00f, 0.75f},
-                    {1.00f, 0.24f, 0.24f, 1.00f}};
-        case Palette3D::Gray:
-            break;
-    }
-
-    return {};
 }
 
 /// Brings an angle back to [-pi, pi].
@@ -207,6 +130,8 @@ Volume3DView::Volume3DView(QWidget* parent)
 
     connect(this, &QRhiWidget::renderFailed, this, &Volume3DView::unavailable);
 
+    compass_ = new CompassOverlay(this);
+
     setToolTip(tr("Maximum intensity projection. Drag to turn, wheel to zoom, double click to "
                   "maximize the view."));
 }
@@ -218,7 +143,23 @@ void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume)
     volume_ = std::move(volume);
     volumeDirty_ = true;
 
+    updateCompass();
     update();
+}
+
+void Volume3DView::updateCompass()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        compass_->setAxes(std::nullopt);
+        return;
+    }
+
+    // The same axes as in the MIP view: the camera and the orientation are shared.
+    const auto m = fluvel_ip::cameraMatrix(camera_);
+
+    compass_->setAxes(std::array<QPointF, 3>{QPointF(m[0][0], m[1][0]), QPointF(m[0][1], m[1][1]),
+                                             QPointF(m[0][2], m[1][2])});
 }
 
 void Volume3DView::setPlanePosition(const std::array<int, 3>& position)
@@ -282,6 +223,7 @@ void Volume3DView::resetCamera()
     camera_ = obliqueCamera();
     zoom_ = 1.f;
 
+    updateCompass();
     update();
 }
 
@@ -289,6 +231,7 @@ void Volume3DView::setViewAxis(fluvel_ip::VolumeAxis axis)
 {
     camera_ = cameraOf(axis);
 
+    updateCompass();
     update();
 }
 
@@ -296,6 +239,7 @@ void Volume3DView::setObliqueView()
 {
     camera_ = obliqueCamera();
 
+    updateCompass();
     update();
 }
 
@@ -306,7 +250,7 @@ void Volume3DView::setImageVisible(bool visible)
     update();
 }
 
-void Volume3DView::setPalette(Palette3D palette)
+void Volume3DView::setPalette(VolumePalette palette)
 {
     palette_ = palette;
 
@@ -382,9 +326,6 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     // The same range as the contrast control: the values it can reach.
     const auto [lowest, highest] = volume_->displayRange();
     const fluvel_ip::VoxelWindow standard = volume_->defaultWindow();
-
-    // A CT in Hounsfield units has air near -1000 and bone above 300, an MRI has no such range.
-    looksLikeCt_ = lowest <= -300.0 && highest >= 400.0;
 
     lowest_ = std::min(lowest, standard.low);
     highest_ = std::max(highest, standard.high);
@@ -674,16 +615,14 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.contour[0] = static_cast<float>(contourLayer_);
 
         // "Anatomy" is the CT palette for what looks like a CT, the MRI one for the rest.
-        const Palette3D palette =
-            palette_ == Palette3D::Anatomy
-                ? (looksLikeCt_ ? Palette3D::AnatomyCt : Palette3D::AnatomyMri)
-                : palette_;
+        const VolumePalette palette =
+            volume_ ? resolvedPalette(palette_, *volume_) : VolumePalette::Gray;
 
         const std::vector<PaletteStop> stops = paletteStops(palette, window_);
 
         params.contour[1] = static_cast<float>(stops.size());
 
-        for (std::size_t i = 0; i < stops.size() && i < 8; ++i)
+        for (std::size_t i = 0; i < stops.size() && i < kMaxPaletteStops; ++i)
         {
             params.palette[i][0] = stops[i].red;
             params.palette[i][1] = stops[i].green;
@@ -728,6 +667,8 @@ void Volume3DView::mouseMoveEvent(QMouseEvent* event)
     // The same movement of the camera as in the MIP view.
     camera_.yaw = wrapped(camera_.yaw + delta.x() * kRadiansPerPixel);
     camera_.pitch = wrapped(camera_.pitch + delta.y() * kRadiansPerPixel);
+
+    updateCompass();
 
     emit cameraTurned();
     update();

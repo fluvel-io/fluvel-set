@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: CeCILL-2.1
+﻿// SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "region_gray_speed_model.hpp"
@@ -12,7 +12,6 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
-#include <type_traits>
 #include <variant>
 
 namespace fluvel_ip
