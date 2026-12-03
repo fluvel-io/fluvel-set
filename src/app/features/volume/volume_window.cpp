@@ -837,12 +837,16 @@ bool VolumeWindow::runLoad(
 
     const QString typeName = QString::fromLatin1(voxelTypeName(result.volume->type()));
 
-    statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3, %4")
-                                 .arg(result.volume->width())
-                                 .arg(result.volume->height())
-                                 .arg(result.volume->depth())
-                                 .arg(typeName),
-                             8000);
+    QString message = tr("Volume loaded: %1 x %2 x %3, %4")
+                          .arg(result.volume->width())
+                          .arg(result.volume->height())
+                          .arg(result.volume->depth())
+                          .arg(typeName);
+
+    if (!result.note.isEmpty())
+        message += QStringLiteral(" - ") + result.note;
+
+    statusBar()->showMessage(message, 12000);
 
     return true;
 }

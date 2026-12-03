@@ -44,8 +44,8 @@ using ProcessedVolume = std::shared_ptr<const AnyVolume>;
  * from any thread (typically the GUI thread), they only post a command to the worker thread and
  * return immediately. The results are sent back through Qt signals, queued to the receivers.
  *
- * The contour starts from the default ellipsoid of the volume. 8-bit and 16-bit voxels (signed
- * or not) are supported.
+ * The contour starts from the default ellipsoid of the volume. Every voxel type of the loaders is
+ * supported (8 and 16 bits, signed or not, 32-bit integers and floats).
  *
  * Execution is a chain of short ticks processed by the worker event loop, so commands (pause,
  * step, restart, ...) are handled between two ticks:

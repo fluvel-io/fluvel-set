@@ -30,7 +30,9 @@ enum class VoxelType
     UInt16,
     Int16,
     Int32,
-    Float32
+    Float32,
+    Int8,
+    UInt32
 };
 
 /**
@@ -54,7 +56,7 @@ struct VolumeOrientation
 [[nodiscard]]
 int bytesPerVoxel(VoxelType type) noexcept;
 
-/// Short name of a voxel type ("uint8", "uint16", "int16", "int32", "float32").
+/// Short name of a voxel type ("uint8", "int8", "uint16", "int16", "uint32", "int32", "float32").
 [[nodiscard]]
 const char* voxelTypeName(VoxelType type) noexcept;
 
@@ -71,7 +73,8 @@ public:
     using Storage =
         std::variant<fluvel_ip::VolumeOwner<std::uint8_t>, fluvel_ip::VolumeOwner<std::uint16_t>,
                      fluvel_ip::VolumeOwner<std::int16_t>, fluvel_ip::VolumeOwner<std::int32_t>,
-                     fluvel_ip::VolumeOwner<float>>;
+                     fluvel_ip::VolumeOwner<float>, fluvel_ip::VolumeOwner<std::int8_t>,
+                     fluvel_ip::VolumeOwner<std::uint32_t>>;
 
     /// Empty volume.
     AnyVolume() = default;

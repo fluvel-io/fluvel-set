@@ -126,12 +126,31 @@ bool isTrue(const QString& value)
 
 // ------------------------------------------------------------------------------- NRRD
 
-std::optional<VoxelType> nrrdType(const QString& name)
+/// Type of the voxels in a file: the type of the volume, and whether the file holds doubles.
+struct StoredType
+{
+    VoxelType type{VoxelType::UInt8};
+    bool asDouble{false};
+
+    StoredType(VoxelType t, bool isDouble = false)
+        : type(t)
+        , asDouble(isDouble)
+    {
+    }
+};
+
+std::optional<StoredType> nrrdType(const QString& name)
 {
     const QString t = name.simplified().toLower();
 
     if (t == "uchar" || t == "unsigned char" || t == "uint8" || t == "uint8_t")
         return VoxelType::UInt8;
+
+    if (t == "signed char" || t == "int8" || t == "int8_t")
+        return VoxelType::Int8;
+
+    if (t == "uint" || t == "unsigned int" || t == "uint32" || t == "uint32_t")
+        return VoxelType::UInt32;
 
     if (t == "short" || t == "short int" || t == "signed short" || t == "signed short int" ||
         t == "int16" || t == "int16_t")
@@ -146,6 +165,10 @@ std::optional<VoxelType> nrrdType(const QString& name)
 
     if (t == "float")
         return VoxelType::Float32;
+
+    // A volume holds no 64-bit floats: they are read as 32-bit ones.
+    if (t == "double")
+        return StoredType{VoxelType::Float32, true};
 
     return std::nullopt;
 }
@@ -501,7 +524,8 @@ Header parseNrrdHeader(const QByteArray& bytes)
     if (!voxelType)
         return failure(unsupportedValue("type", type));
 
-    h.type = *voxelType;
+    h.type = voxelType->type;
+    h.storedAsDouble = voxelType->asDouble;
 
     const QString enc = encoding.toLower();
 
@@ -578,12 +602,18 @@ Header parseNrrdHeader(const QByteArray& bytes)
 namespace
 {
 
-std::optional<VoxelType> metaType(const QString& name)
+std::optional<StoredType> metaType(const QString& name)
 {
     const QString t = name.trimmed().toUpper();
 
     if (t == "MET_UCHAR")
         return VoxelType::UInt8;
+
+    if (t == "MET_CHAR")
+        return VoxelType::Int8;
+
+    if (t == "MET_UINT")
+        return VoxelType::UInt32;
 
     if (t == "MET_SHORT")
         return VoxelType::Int16;
@@ -596,6 +626,10 @@ std::optional<VoxelType> metaType(const QString& name)
 
     if (t == "MET_FLOAT")
         return VoxelType::Float32;
+
+    // A volume holds no 64-bit floats: they are read as 32-bit ones.
+    if (t == "MET_DOUBLE")
+        return StoredType{VoxelType::Float32, true};
 
     return std::nullopt;
 }
@@ -710,7 +744,8 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     if (!voxelType)
         return failure(unsupportedValue("ElementType", elementType));
 
-    h.type = *voxelType;
+    h.type = voxelType->type;
+    h.storedAsDouble = voxelType->asDouble;
 
     if (!channels.isEmpty() && channels.toInt() > 1)
         return failure(unsupportedValue("ElementNumberOfChannels", channels));
@@ -876,7 +911,7 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
             break;
         case 256:
             h.storedType = NiftiStoredType::Int8;
-            h.type = VoxelType::Int16;
+            h.type = VoxelType::Int8;
             break;
         case 512:
             h.storedType = NiftiStoredType::UInt16;
@@ -888,7 +923,7 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
             break;
         case 768:
             h.storedType = NiftiStoredType::UInt32;
-            h.type = VoxelType::Float32;
+            h.type = VoxelType::UInt32;
             break;
         case 8:
             h.storedType = NiftiStoredType::Int32;
@@ -901,6 +936,7 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
         case 64:
             h.storedType = NiftiStoredType::Float64;
             h.type = VoxelType::Float32;
+            h.storedAsDouble = true;
             break;
         default:
             return niftiFailure(

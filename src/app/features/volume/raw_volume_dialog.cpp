@@ -53,8 +53,10 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
 
     typeCombo_ = new QComboBox(this);
     typeCombo_->addItem(tr("8-bit unsigned"), static_cast<int>(VoxelType::UInt8));
+    typeCombo_->addItem(tr("8-bit signed"), static_cast<int>(VoxelType::Int8));
     typeCombo_->addItem(tr("16-bit unsigned"), static_cast<int>(VoxelType::UInt16));
     typeCombo_->addItem(tr("16-bit signed"), static_cast<int>(VoxelType::Int16));
+    typeCombo_->addItem(tr("32-bit unsigned"), static_cast<int>(VoxelType::UInt32));
     typeCombo_->addItem(tr("32-bit signed"), static_cast<int>(VoxelType::Int32));
     typeCombo_->addItem(tr("32-bit float"), static_cast<int>(VoxelType::Float32));
 

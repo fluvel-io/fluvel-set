@@ -13,7 +13,9 @@ namespace fluvel_ip
 /**
  * @brief Region-based grayscale speed model for active contours (Chan-Vese), in N dimensions.
  *
- * 2D images are 8-bit (Gray8). Volumes accept 8-bit, unsigned and signed 16-bit voxels.
+ * 2D images are 8-bit (Gray8). Volumes accept 8-bit and 16-bit voxels (signed or not), which are
+ * handled in exact integer arithmetic, and 32-bit integer and float voxels, handled in floating
+ * point (their values are not rounded, whatever their range).
  *
  * This model computes the external speed Fd using intensity statistics
  * (mean gray level inside and outside the contour).
@@ -90,7 +92,7 @@ public:
     /**
      * @brief Get mean intensity outside the contour.
      */
-    int meanOutside() const
+    double meanOutside() const
     {
         return meanOutside_;
     }
@@ -98,7 +100,7 @@ public:
     /**
      * @brief Get mean intensity inside the contour.
      */
-    int meanInside() const
+    double meanInside() const
     {
         return meanInside_;
     }
@@ -110,11 +112,15 @@ private:
     /// Configuration parameters for the region-based model.
     const RegionParams params_;
 
-    /// Mean intensity outside the contour (C_out in Chan-Vese).
-    int meanOutside_{0};
+    /// True when the voxels are 32-bit integers or floats: sums and means are then real numbers.
+    bool real_{false};
+
+    /// Mean intensity outside the contour (C_out in Chan-Vese). Integral values for integer
+    /// sums (rounded as before), unrounded for real ones.
+    double meanOutside_{0.0};
 
     /// Mean intensity inside the contour (C_in in Chan-Vese).
-    int meanInside_{0};
+    double meanInside_{0.0};
 
     /// Sum of intensities over the whole image.
     int64_t sumTotal_{0};
@@ -125,11 +131,18 @@ private:
     /// Sum of intensities outside the contour.
     int64_t sumOutside_{0};
 
+    /// Sums of the real mode (see real_), same meaning as sumTotal_ and sumOutside_.
+    double realSumTotal_{0.0};
+    double realSumOutside_{0.0};
+
     /// Number of pixels outside the contour.
     int64_t pixelCountOutside_{0};
 
     /// Indicates whether initial means have been validated.
     bool initialMeansChecked_{false};
+
+    /// Mean of the pixels outside (or inside) the contour, from the current sums.
+    double regionMean(bool inside) const;
 
     /// Sums the intensities over the image, and over the outside of the contour.
     template <typename View>

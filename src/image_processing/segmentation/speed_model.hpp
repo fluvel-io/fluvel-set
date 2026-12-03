@@ -55,7 +55,9 @@ struct AnyViewOf<2>
 template <>
 struct AnyViewOf<3>
 {
-    using type = std::variant<VolumeView<uint8_t>, VolumeView<uint16_t>, VolumeView<int16_t>>;
+    using type = std::variant<VolumeView<uint8_t>, VolumeView<int8_t>, VolumeView<uint16_t>,
+                              VolumeView<int16_t>, VolumeView<uint32_t>, VolumeView<int32_t>,
+                              VolumeView<float>>;
 };
 
 template <int N>

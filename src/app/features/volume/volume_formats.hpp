@@ -51,6 +51,24 @@ struct Header
 
     VoxelType type{VoxelType::UInt8};
 
+    /**
+     * @brief True when the file holds 64-bit floats.
+     *
+     * A volume cannot hold them: it is made of 32-bit floats (@c type is Float32) and the
+     * values are converted when they are read.
+     */
+    bool storedAsDouble{false};
+
+    /// The value of a voxel is @c slope * stored value + @c intercept (when scaled()).
+    double slope{1.0};
+    double intercept{0.0};
+
+    /// True when the stored values are not the values of the volume (slope and intercept).
+    bool scaled() const
+    {
+        return slope != 1.0 || intercept != 0.0;
+    }
+
     /// Byte order of the voxels of 2 bytes or more (false = little endian).
     bool bigEndian{false};
 
@@ -119,9 +137,8 @@ enum class NiftiStoredType
  * @brief What the header of a NIfTI-1 file says about its voxels.
  *
  * @c type is the type of the volume that is made: the stored type when a volume can hold it,
- * otherwise a type that holds its values (8-bit signed integers become 16-bit ones; 32-bit
- * unsigned integers and 64-bit floats become 32-bit floats). When the file asks for a scaling
- * of the values (see scaled()) the volume is made of 32-bit floats.
+ * otherwise a type that holds its values (64-bit floats become 32-bit floats). When the file asks
+ * for a scaling of the values (see scaled()) the volume is made of 32-bit floats.
  *
  * @c bigEndian is the byte order of the file, @c headerLength is where the voxels start in the
  * data (decompressed when the file is). @c compression is always None: whether the file is
@@ -130,16 +147,6 @@ enum class NiftiStoredType
 struct NiftiHeader : Header
 {
     NiftiStoredType storedType{NiftiStoredType::UInt8};
-
-    /// The value of a voxel is @c slope * stored value + @c intercept (when scaled()).
-    double slope{1.0};
-    double intercept{0.0};
-
-    /// True when the stored values are not the values of the volume (slope and intercept).
-    bool scaled() const
-    {
-        return slope != 1.0 || intercept != 0.0;
-    }
 };
 
 /**

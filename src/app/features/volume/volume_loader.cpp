@@ -188,8 +188,8 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
     p.height = h;
     p.depth = d;
 
-    // "uint16" must be tested before "int16", which it contains. A name with "uint32" is not
-    // supported, so it never reaches the test of "int32".
+    // "uint16" must be tested before "int16", which it contains, and so on for the others. A name
+    // with "uint64" is not supported, so it never reaches the tests of the smaller types.
     if (!nameSuggestsUnsupportedVoxelType(name))
     {
         const auto has = [&name](const char* word)
@@ -197,10 +197,16 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
             return name.contains(QLatin1String(word), Qt::CaseInsensitive);
         };
 
-        if (has("uint16"))
+        if (has("uint8"))
+            p.type = VoxelType::UInt8;
+        else if (has("int8"))
+            p.type = VoxelType::Int8;
+        else if (has("uint16"))
             p.type = VoxelType::UInt16;
         else if (has("int16"))
             p.type = VoxelType::Int16;
+        else if (has("uint32"))
+            p.type = VoxelType::UInt32;
         else if (has("int32"))
             p.type = VoxelType::Int32;
         else if (has("float"))
@@ -212,7 +218,7 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName)
 
 bool nameSuggestsUnsupportedVoxelType(const QString& fileName)
 {
-    static const QRegularExpression re(QStringLiteral("uint(32|64)|int64|double|float64"),
+    static const QRegularExpression re(QStringLiteral("uint64|int64|double|float64"),
                                        QRegularExpression::CaseInsensitiveOption);
 
     return re.match(QFileInfo(fileName).fileName()).hasMatch();
@@ -489,6 +495,12 @@ Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int heigh
         case VoxelType::Int16:
             return readVoxels<std::int16_t>(source, width, height, depth, bigEndian, spacing,
                                             orientation, progress, axisOrder);
+        case VoxelType::Int8:
+            return readVoxels<std::int8_t>(source, width, height, depth, bigEndian, spacing,
+                                           orientation, progress, axisOrder);
+        case VoxelType::UInt32:
+            return readVoxels<std::uint32_t>(source, width, height, depth, bigEndian, spacing,
+                                             orientation, progress, axisOrder);
         case VoxelType::Int32:
             return readVoxels<std::int32_t>(source, width, height, depth, bigEndian, spacing,
                                             orientation, progress, axisOrder);
@@ -500,9 +512,14 @@ Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int heigh
     return {};
 }
 
-/// Reads the voxels of a NIfTI file, stored as @p Src, into a volume of @p Dst.
+/**
+ * @brief Reads voxels stored as @p Src into a volume of @p Dst, converting them.
+ *
+ * Used when the file holds a type that a volume cannot hold (64-bit floats), and for the NIfTI
+ * files that scale their values (slope and intercept).
+ */
 template <typename Src, fluvel_ip::Voxel Dst>
-Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& header,
+Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& header,
                        const ProgressCallback& progress)
 {
     const bool inPlace = isIdentity(header.axisOrder);
@@ -567,32 +584,40 @@ Result readNiftiVoxels(ByteSource& source, const volume_formats::NiftiHeader& he
 
     Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume), header.orientation);
+
+    if constexpr (std::is_same_v<Src, double>)
+        r.note = QObject::tr("The 64-bit floats of the file were converted to 32-bit floats.");
+
     return r;
 }
 
-/// Calls readNiftiVoxels() with the type of the volume that is made.
+/// Calls readConvertedVoxels() with the type of the volume that is made.
 template <typename Src>
-Result readNiftiAs(ByteSource& source, const volume_formats::NiftiHeader& header,
+Result readConvertedAs(ByteSource& source, const volume_formats::Header& header,
                    const ProgressCallback& progress)
 {
     switch (header.type)
     {
         case VoxelType::UInt8:
-            return readNiftiVoxels<Src, std::uint8_t>(source, header, progress);
+            return readConvertedVoxels<Src, std::uint8_t>(source, header, progress);
+        case VoxelType::Int8:
+            return readConvertedVoxels<Src, std::int8_t>(source, header, progress);
+        case VoxelType::UInt32:
+            return readConvertedVoxels<Src, std::uint32_t>(source, header, progress);
         case VoxelType::UInt16:
-            return readNiftiVoxels<Src, std::uint16_t>(source, header, progress);
+            return readConvertedVoxels<Src, std::uint16_t>(source, header, progress);
         case VoxelType::Int16:
-            return readNiftiVoxels<Src, std::int16_t>(source, header, progress);
+            return readConvertedVoxels<Src, std::int16_t>(source, header, progress);
         case VoxelType::Int32:
-            return readNiftiVoxels<Src, std::int32_t>(source, header, progress);
+            return readConvertedVoxels<Src, std::int32_t>(source, header, progress);
         case VoxelType::Float32:
-            return readNiftiVoxels<Src, float>(source, header, progress);
+            return readConvertedVoxels<Src, float>(source, header, progress);
     }
 
     return {};
 }
 
-/// Calls readNiftiAs() with the type in which the voxels are stored.
+/// Calls readConvertedAs() with the type in which the voxels are stored.
 Result readNiftiVoxelsOfType(ByteSource& source, const volume_formats::NiftiHeader& header,
                              const ProgressCallback& progress)
 {
@@ -601,21 +626,21 @@ Result readNiftiVoxelsOfType(ByteSource& source, const volume_formats::NiftiHead
     switch (header.storedType)
     {
         case NiftiStoredType::UInt8:
-            return readNiftiAs<std::uint8_t>(source, header, progress);
+            return readConvertedAs<std::uint8_t>(source, header, progress);
         case NiftiStoredType::Int8:
-            return readNiftiAs<std::int8_t>(source, header, progress);
+            return readConvertedAs<std::int8_t>(source, header, progress);
         case NiftiStoredType::UInt16:
-            return readNiftiAs<std::uint16_t>(source, header, progress);
+            return readConvertedAs<std::uint16_t>(source, header, progress);
         case NiftiStoredType::Int16:
-            return readNiftiAs<std::int16_t>(source, header, progress);
+            return readConvertedAs<std::int16_t>(source, header, progress);
         case NiftiStoredType::UInt32:
-            return readNiftiAs<std::uint32_t>(source, header, progress);
+            return readConvertedAs<std::uint32_t>(source, header, progress);
         case NiftiStoredType::Int32:
-            return readNiftiAs<std::int32_t>(source, header, progress);
+            return readConvertedAs<std::int32_t>(source, header, progress);
         case NiftiStoredType::Float32:
-            return readNiftiAs<float>(source, header, progress);
+            return readConvertedAs<float>(source, header, progress);
         case NiftiStoredType::Float64:
-            return readNiftiAs<double>(source, header, progress);
+            return readConvertedAs<double>(source, header, progress);
     }
 
     return {};
@@ -628,14 +653,27 @@ QByteArray readHeaderBytes(QFile& file)
     return file.read(kMaxHeaderBytes);
 }
 
+/// Reads the voxels described by a header (converting the 64-bit floats, which a volume cannot hold).
+Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header,
+                        const ProgressCallback& progress)
+{
+    if (header.storedAsDouble)
+        return readConvertedAs<double>(source, header, progress);
+
+    return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
+                            header.bigEndian, header.spacing, header.orientation, progress,
+                            header.axisOrder);
+}
+
 /// Loads the voxels described by a header, from the header file itself or a data file.
 Result loadWithHeader(const QString& headerPath, const volume_formats::Header& header,
                       const ProgressCallback& progress)
 {
     const qint64 voxels = static_cast<qint64>(header.width) * header.height * header.depth;
-    const qint64 expected = voxels * bytesPerVoxel(header.type);
+    const qint64 expected = voxels * (header.storedAsDouble ? 8 : bytesPerVoxel(header.type));
 
-    if (expected > kMaxVolumeBytes)
+    // The limit is the one of the volume in memory (the voxels converted from doubles are smaller).
+    if (voxels * bytesPerVoxel(header.type) > kMaxVolumeBytes)
         return failure(QObject::tr("The volume is too large (%1 x %2 x %3 voxels).")
                            .arg(header.width)
                            .arg(header.height)
@@ -670,16 +708,12 @@ Result loadWithHeader(const QString& headerPath, const volume_formats::Header& h
     if (header.compression == volume_formats::Compression::None)
     {
         FileSource source(file, dataPath);
-        return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                                header.bigEndian, header.spacing, header.orientation, progress,
-                                header.axisOrder);
+        return readHeaderVoxels(source, header, progress);
     }
 
 #ifdef FLUVEL_HAS_ZLIB
     InflateSource source(file, dataPath);
-    return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                            header.bigEndian, header.spacing, header.orientation, progress,
-                            header.axisOrder);
+    return readHeaderVoxels(source, header, progress);
 #else
     return failure(QObject::tr("The data of %1 is compressed, which this version cannot read.")
                        .arg(QFileInfo(dataPath).fileName()));

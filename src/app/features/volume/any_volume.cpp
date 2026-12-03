@@ -77,11 +77,13 @@ int bytesPerVoxel(VoxelType type) noexcept
     switch (type)
     {
         case VoxelType::UInt8:
+        case VoxelType::Int8:
             return 1;
         case VoxelType::UInt16:
         case VoxelType::Int16:
             return 2;
         case VoxelType::Int32:
+        case VoxelType::UInt32:
         case VoxelType::Float32:
             return 4;
     }
@@ -95,6 +97,10 @@ const char* voxelTypeName(VoxelType type) noexcept
     {
         case VoxelType::UInt8:
             return "uint8";
+        case VoxelType::Int8:
+            return "int8";
+        case VoxelType::UInt32:
+            return "uint32";
         case VoxelType::UInt16:
             return "uint16";
         case VoxelType::Int16:
@@ -121,8 +127,12 @@ VoxelType AnyVolume::type() const noexcept
             return VoxelType::Int16;
         case 3:
             return VoxelType::Int32;
-        default:
+        case 4:
             return VoxelType::Float32;
+        case 5:
+            return VoxelType::Int8;
+        default:
+            return VoxelType::UInt32;
     }
 }
 

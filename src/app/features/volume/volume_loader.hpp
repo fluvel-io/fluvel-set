@@ -25,6 +25,11 @@ struct Result
 {
     std::shared_ptr<const AnyVolume> volume;
     QString error;
+
+    /// What the user should know about the volume that was read (empty when nothing): for
+    /// example that the voxels were converted to another type.
+    QString note;
+
     bool cancelled{false};
 
     bool ok() const
@@ -89,8 +94,8 @@ struct RawParameters
  * @brief Guesses the sizes of a raw volume from its file name.
  *
  * Recognizes names like "tooth_103x94x161_uint8.raw" (width x height x depth). The voxel type
- * is also read from the name when it contains uint8, uint16, int16, int32 or float (uint8
- * otherwise).
+ * is also read from the name when it contains uint8, int8, uint16, int16, uint32, int32 or float
+ * (uint8 otherwise).
  *
  * @return The parameters found, with no header, or std::nullopt if the name does not contain
  *         the sizes.
@@ -99,7 +104,7 @@ std::optional<RawParameters> guessRawParameters(const QString& fileName);
 
 /**
  * @brief Tells whether the file name announces a voxel type that is not supported
- *        (unsigned 32-bit or 64-bit integers, double).
+ *        (64-bit integers, double).
  */
 bool nameSuggestsUnsupportedVoxelType(const QString& fileName);
 
@@ -119,8 +124,8 @@ Result loadRaw(const QString& path, const RawParameters& parameters,
 /**
  * @brief Loads a NRRD volume (".nrrd", or ".nhdr" with its data file).
  *
- * Supports 3D volumes of 8 or 16-bit integers (signed or not) and 32-bit floats, raw or
- * gzip-compressed (gzip needs zlib, see the CMake option), in both byte orders. The voxel
+ * Supports 3D volumes of 8, 16 or 32-bit integers (signed or not) and of 32 and 64-bit floats
+ * (read as 32-bit ones), raw or gzip-compressed (gzip needs zlib, see the CMake option), in both byte orders. The voxel
  * spacing is read from the header, and so is the orientation in space when each axis of the
  * array follows an axis of the patient: the axes are then put in the order of the patient (see
  * volume_formats::Header::axisOrder).
@@ -148,9 +153,8 @@ Result loadMetaImage(const QString& path, const ProgressCallback& progress = {})
  * Supports 3D volumes (or 2D: one slice) of 8, 16 and 32-bit integers (signed or not) and of
  * 32 and 64-bit floats, in both byte orders, with the gzip compression (which needs zlib, see
  * the CMake option; it is recognized from the content of the file). A volume is made of the same
- * type of voxels when it can hold it: 8-bit signed integers become 16-bit ones, 32-bit unsigned
- * integers and 64-bit floats become 32-bit floats, and so do the values that the file asks to
- * scale (scl_slope and scl_inter). The spacing is read in millimeters, and the orientation
+ * type of voxels when it can hold it: 64-bit floats become 32-bit floats (Result::note says
+ * so), and so do the values that the file asks to scale (scl_slope and scl_inter). The spacing is read in millimeters, and the orientation
  * from the sform or the qform when each axis of the voxels follows an axis of the patient: the
  * axes are put in the order of the patient, as for loadNrrd(). The files of
  * more than 3 dimensions, NIfTI-2 and the pairs ".hdr" and ".img" are not supported.

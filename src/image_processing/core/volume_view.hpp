@@ -16,15 +16,17 @@ namespace fluvel_ip
 {
 
 /**
- * @brief Types a voxel can have: 8 or 16 bits (signed or not) and 32-bit float.
+ * @brief Types a voxel can have: integers of 8, 16 or 32 bits (signed or not) and 32-bit float.
  *
  * A 12-bit scan is stored in a 16-bit voxel. CT scans in Hounsfield units need int16_t
- * (some files store them in int32_t).
+ * (some files store them in int32_t). 64-bit floats are not a voxel type: they are read as
+ * 32-bit floats.
  */
 template <typename T>
-concept Voxel =
-    std::same_as<T, std::uint8_t> || std::same_as<T, std::uint16_t> ||
-    std::same_as<T, std::int16_t> || std::same_as<T, std::int32_t> || std::same_as<T, float>;
+concept Voxel = std::same_as<T, std::uint8_t> || std::same_as<T, std::int8_t> ||
+                std::same_as<T, std::uint16_t> || std::same_as<T, std::int16_t> ||
+                std::same_as<T, std::uint32_t> || std::same_as<T, std::int32_t> ||
+                std::same_as<T, float>;
 
 /**
  * @brief Distance between two voxel centers along each axis (in millimeters when known).
