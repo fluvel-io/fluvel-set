@@ -36,6 +36,8 @@
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
 #include "media_source_panel.hpp"
+#else
+#include "clickable_label.hpp"
 #endif
 
 #include <QAbstractItemView>
