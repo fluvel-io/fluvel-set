@@ -700,13 +700,6 @@ void VideoWindow::bindApplicationSettingsToController()
     connect(&app, &ApplicationSettings::videoDisplaySettingsChanged, videoController_,
             &VideoController::onVideoDisplaySettingsChanged);
 
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    videoController_->setMediaResumeMode(app.mediaResumeMode());
-
-    connect(&app, &ApplicationSettings::mediaResumeModeChanged, videoController_,
-            &VideoController::setMediaResumeMode);
-#endif
-
     // Restyled layers (contour colors or visibility changed).
     connect(videoController_, &VideoController::layersUpdated, imageViewer_,
             &ImageViewerWidget::setLayers);

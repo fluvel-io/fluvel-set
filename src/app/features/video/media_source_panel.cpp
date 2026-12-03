@@ -3,6 +3,7 @@
 
 #include "media_source_panel.hpp"
 #include "animated_push_button.hpp"
+#include "application_settings.hpp"
 #include "audio_volume_controller.hpp"
 #include "audio_volume_slider.hpp"
 #include "clickable_label.hpp"
@@ -298,6 +299,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
     assert(controller && dialogParent);
 
     controller_ = controller;
+    media_ = controller->mediaSource();
     dialogParent_ = dialogParent;
 
     fullscreenPlayPause_->setIcon(resumeIconLight_);
@@ -322,7 +324,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
     connect(playbackSlider_, &QSlider::sliderReleased, this,
             [this]
             {
-                controller_->seek(playbackSlider_->value());
+                media_->seek(playbackSlider_->value());
             });
 
     connect(playbackSlider_, &QSlider::sliderMoved, this,
@@ -333,7 +335,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
 
                 updateDurationLabel();
 
-                controller_->seek(playbackSlider_->value());
+                media_->seek(playbackSlider_->value());
             });
 
     connect(volumeSlider_, &QSlider::valueChanged, this, &MediaSourcePanel::volumeRequested);
@@ -361,7 +363,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
     connect(fullscreenSlider_, &QSlider::sliderReleased, this,
             [this]
             {
-                controller_->seek(fullscreenSlider_->value());
+                media_->seek(fullscreenSlider_->value());
             });
 
     connect(fullscreenSlider_, &QSlider::sliderMoved, this,
@@ -371,7 +373,7 @@ void MediaSourcePanel::bind(VideoController* controller, QWidget* dialogParent)
 
                 fullscreenPosition_->setText(time_utils::formatDuration(value));
 
-                controller_->seek(value);
+                media_->seek(value);
             });
 
     connect(fullscreenVolume_, &AudioVolumeController::volumeRequested, this,
@@ -397,31 +399,39 @@ void MediaSourcePanel::applyInitialAudioSettings()
     onMutedChanged(muted);
 
     volumeRequested(volume);
-    controller_->setMuted(muted);
+    media_->setMuted(muted);
 }
 
 void MediaSourcePanel::connectController()
 {
-    assert(controller_);
+    assert(media_);
 
-    connect(controller_, &VideoController::playbackPositionChanged, this,
+    connect(media_, &MediaVideoSource::positionChanged, this,
             &MediaSourcePanel::onPlaybackPositionChanged);
 
-    connect(controller_, &VideoController::mediaInfoChanged, this,
+    connect(media_, &MediaVideoSource::mediaInfoChanged, this,
             &MediaSourcePanel::onMediaInfoChanged);
 
-    connect(controller_, &VideoController::resumeAvailable, this,
+    connect(media_, &MediaVideoSource::resumeAvailable, this,
             &MediaSourcePanel::onResumeAvailable);
 
-    connect(controller_, &VideoController::pausedChanged, this,
+    connect(media_, &MediaVideoSource::pausedChanged, this,
             &MediaSourcePanel::updatePlayPauseButton);
 
-    connect(controller_, &VideoController::volumeChanged, this, &MediaSourcePanel::onVolumeChanged);
+    connect(media_, &MediaVideoSource::volumeChanged, this, &MediaSourcePanel::onVolumeChanged);
 
-    connect(controller_, &VideoController::mutedChanged, this, &MediaSourcePanel::onMutedChanged);
+    connect(media_, &MediaVideoSource::mutedChanged, this, &MediaSourcePanel::onMutedChanged);
 
-    connect(controller_, &VideoController::playbackStateChanged, this,
+    connect(media_, &MediaVideoSource::playbackStateChanged, this,
             &MediaSourcePanel::onPlaybackStateChanged);
+
+    // What to do when an unfinished media is opened again.
+    const auto& settings = ApplicationSettings::instance();
+
+    media_->setResumeMode(settings.mediaResumeMode());
+
+    connect(&settings, &ApplicationSettings::mediaResumeModeChanged, media_,
+            &MediaVideoSource::setResumeMode);
 }
 
 SourceType MediaSourcePanel::type() const
@@ -594,7 +604,7 @@ void MediaSourcePanel::onSourceStarting()
 
 void MediaSourcePanel::updateControls(bool mediaMode)
 {
-    const bool hasPlayPause = controller_->isMediaActive();
+    const bool hasPlayPause = isMediaActive();
     const bool hasSeek = mediaMode && mediaInfo_.seekable;
     const bool hasAudio = mediaMode && mediaInfo_.hasAudio;
 
@@ -635,6 +645,11 @@ void MediaSourcePanel::updateControls(bool mediaMode)
     fullscreenVolume_->setControlsEnabled(hasAudio);
 }
 
+bool MediaSourcePanel::isMediaActive() const
+{
+    return controller_->activeSource().type == SourceType::Media;
+}
+
 bool MediaSourcePanel::shouldShowError(const MediaPlayerErrorInfo& errorInfo)
 {
     if (errorInfo.state != StreamingState::Streaming)
@@ -661,16 +676,16 @@ bool MediaSourcePanel::shouldShowError(const MediaPlayerErrorInfo& errorInfo)
 
 void MediaSourcePanel::togglePause()
 {
-    if (!controller_->isMediaActive())
+    if (!isMediaActive())
         return;
 
-    if (controller_->isPaused())
+    if (media_->isPaused())
     {
-        controller_->resume();
+        media_->resume();
     }
     else
     {
-        controller_->pause();
+        media_->pause();
     }
 }
 
@@ -679,27 +694,27 @@ void MediaSourcePanel::toggleMute()
     if (!mediaInfo_.hasAudio)
         return;
 
-    controller_->setMuted(!controller_->isMuted());
+    media_->setMuted(!media_->isMuted());
 }
 
 void MediaSourcePanel::stepPlayback(qint64 deltaMs)
 {
     assert(controller_);
 
-    if (!controller_->isMediaActive() || !mediaInfo_.seekable)
+    if (!isMediaActive() || !mediaInfo_.seekable)
         return;
 
     const qint64 newPositionMs =
-        std::clamp(controller_->positionMs() + deltaMs, 0LL, controller_->durationMs());
+        std::clamp(media_->positionMs() + deltaMs, 0LL, media_->durationMs());
 
-    controller_->seek(newPositionMs);
+    media_->seek(newPositionMs);
 
     // Display the requested seek position immediately to provide
     // responsive user feedback. The actual playback position is
     // updated asynchronously by the media backend.
     emit notificationRequested(
         QStringLiteral("%1 / %2").arg(time_utils::formatDuration(newPositionMs),
-                                      time_utils::formatDuration(controller_->durationMs())));
+                                      time_utils::formatDuration(media_->durationMs())));
 }
 
 void MediaSourcePanel::stepVolume(int deltaPercent)
@@ -709,7 +724,7 @@ void MediaSourcePanel::stepVolume(int deltaPercent)
     if (!mediaInfo_.hasAudio)
         return;
 
-    const int volumePercent = qRound(controller_->volume() * 100.f);
+    const int volumePercent = qRound(media_->volume() * 100.f);
 
     const int newVolumePercent = std::clamp(volumePercent + deltaPercent, 0, 100);
 
@@ -719,7 +734,7 @@ void MediaSourcePanel::stepVolume(int deltaPercent)
         return;
     }
 
-    controller_->setVolume(static_cast<float>(newVolumePercent) / 100.f);
+    media_->setVolume(static_cast<float>(newVolumePercent) / 100.f);
 }
 
 void MediaSourcePanel::updateSourceCompleter()
@@ -843,7 +858,7 @@ void MediaSourcePanel::onMediaInfoChanged(const MediaInfo& info)
 
     updateDurationLabel();
 
-    updatePlayPauseButton(controller_->isPaused());
+    updatePlayPauseButton(isMediaActive() && media_->isPaused());
 
     emit infoChanged();
 }
@@ -883,9 +898,9 @@ void MediaSourcePanel::onResumeAvailable(qint64 positionMs)
             [this, box, resumeButton]
             {
                 if (box->clickedButton() == resumeButton)
-                    controller_->acceptResume();
+                    media_->acceptResume();
                 else
-                    controller_->declineResume();
+                    media_->declineResume();
             });
 
     // Window-modal and non-blocking: the media keeps playing meanwhile.
@@ -951,7 +966,7 @@ void MediaSourcePanel::volumeRequested(int value)
 {
     value = std::clamp(value, 0, 100);
 
-    controller_->setVolume(static_cast<float>(value) / 100.f);
+    media_->setVolume(static_cast<float>(value) / 100.f);
 }
 
 void MediaSourcePanel::onVolumeChanged(float volume)
@@ -969,9 +984,9 @@ void MediaSourcePanel::onVolumeChanged(float volume)
 
     volumeLabel_->setText(QString("%1%").arg(percent));
 
-    updateVolumeIcon(percent, controller_->isMuted());
+    updateVolumeIcon(percent, media_->isMuted());
 
-    if (!controller_->isMuted())
+    if (!media_->isMuted())
         emit notificationRequested(tr("Volume %1%").arg(percent));
 
     saveAudioSettingsTimer_.start(kSaveAudioSettingsDelayMs);
@@ -983,7 +998,7 @@ void MediaSourcePanel::onMutedChanged(bool muted)
 
     fullscreenVolume_->setMuted(muted);
 
-    const int volume = qRound(controller_->volume() * 100.f);
+    const int volume = qRound(media_->volume() * 100.f);
 
     updateVolumeIcon(volume, muted);
 
@@ -1020,9 +1035,9 @@ void MediaSourcePanel::saveAudioSettings()
 {
     QSettings settings;
 
-    settings.setValue(kVolumeKey, qRound(controller_->volume() * 100.f));
+    settings.setValue(kVolumeKey, qRound(media_->volume() * 100.f));
 
-    settings.setValue(kMutedKey, controller_->isMuted());
+    settings.setValue(kMutedKey, media_->isMuted());
 }
 
 } // namespace fluvel

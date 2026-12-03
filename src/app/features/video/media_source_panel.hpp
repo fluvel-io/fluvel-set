@@ -30,6 +30,7 @@ class ClickableLabel;
 class StyledToolButton;
 class AudioVolumeController;
 class TimelineSlider;
+class MediaVideoSource;
 class VideoController;
 
 /**
@@ -111,6 +112,9 @@ private:
 
     void createFullscreenControls();
 
+    /// True while the media is streaming (not only while it loads).
+    bool isMediaActive() const;
+
     void openFile();
 
     void updateSourceCompleter();
@@ -137,6 +141,7 @@ private:
     void saveAudioSettings();
 
     VideoController* controller_{nullptr};
+    MediaVideoSource* media_{nullptr};
     QWidget* dialogParent_{nullptr};
 
     // Configuration widget: file and URL.

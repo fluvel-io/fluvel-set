@@ -10,13 +10,11 @@
 #include "camera_video_source.hpp"
 #include "frame_pipeline.hpp"
 #include "frame_stats_collector.hpp"
-#include "media_resume_store.hpp"
 #include "media_video_source.hpp"
 #include "stream_watchdog.hpp"
 #include "video_processing_thread.hpp"
 #include "video_types.hpp"
 
-#include <QAudioOutput>
 #include <QByteArray>
 #include <QCamera>
 #include <QCameraFormat>
@@ -104,6 +102,18 @@ public:
     [[nodiscard]]
     QList<QCameraDevice> videoInputs() const;
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+
+    /**
+     * @brief Returns the media source: playback, audio and resume controls.
+     *
+     * The source belongs to the controller, which starts and stops it.
+     */
+    [[nodiscard]]
+    MediaVideoSource* mediaSource();
+
+#endif
+
     /**
      * @brief Update processing configuration for video session.
      */
@@ -121,111 +131,6 @@ public:
      */
     void onFrameDisplayed(const FrameTimestamps& ts);
 
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-
-    /**
-     * @brief Returns the current playback position in the active media.
-     *
-     * @return Playback position, in milliseconds from the beginning of the media.
-     */
-    [[nodiscard]]
-    qint64 positionMs() const;
-
-    /**
-     * @brief Returns the total duration of the active media.
-     *
-     * @return Total media duration, in milliseconds.
-     */
-    [[nodiscard]]
-    qint64 durationMs() const;
-
-    /**
-     * @brief Seek to a position in the current media.
-     *
-     * @param positionMs Target position in milliseconds.
-     */
-    void seek(qint64 positionMs);
-
-    /**
-     * @brief Returns the current audio volume.
-     *
-     * @return Volume in the range [0.0, 1.0].
-     */
-    [[nodiscard]]
-    float volume() const;
-
-    /**
-     * @brief Sets the audio volume.
-     *
-     * @param volume Volume in the range [0.0, 1.0].
-     */
-    void setVolume(float volume);
-
-    /**
-     * @brief Returns whether the audio output is currently muted.
-     *
-     * @return @c true if the audio output is muted, @c false otherwise.
-     */
-    [[nodiscard]]
-    bool isMuted() const;
-
-    /**
-     * @brief Sets whether the audio output is muted.
-     *
-     * @param muted @c true to mute the audio output, @c false to unmute it.
-     */
-    void setMuted(bool muted);
-
-    /**
-     * @brief Check whether media playback is currently paused.
-     *
-     * @return True if playback is paused, false otherwise.
-     */
-    [[nodiscard]]
-    bool isPaused() const;
-
-    /**
-     * @brief Pause media playback.
-     */
-    void pause();
-
-    /**
-     * @brief Resume media playback.
-     */
-    void resume();
-
-    /**
-     * @brief Returns whether a media source is currently active.
-     *
-     * Media-specific operations such as pause(), resume() and seek()
-     * are only valid when this function returns @c true.
-     */
-    [[nodiscard]]
-    bool isMediaActive() const;
-
-    /**
-     * @brief Sets what to do when an unfinished media is opened again.
-     *
-     * Applies to the media opened from now on. With MediaResumeMode::Never,
-     * positions are not remembered anymore.
-     */
-    void setMediaResumeMode(MediaResumeMode mode);
-
-    /**
-     * @brief Accepts the resume offer made by resumeAvailable().
-     *
-     * Seeks to the offered position and starts remembering positions again.
-     */
-    void acceptResume();
-
-    /**
-     * @brief Declines the resume offer made by resumeAvailable().
-     *
-     * Playback goes on from where it is, and positions are remembered again.
-     */
-    void declineResume();
-
-#endif
 
 signals:
 
@@ -285,69 +190,6 @@ signals:
 
     /// Emitted on media player error.
     void mediaPlayerError(const fluvel::MediaPlayerErrorInfo& errorInfo);
-
-    /**
-     * @brief Emitted when the playback state changes.
-     *
-     * This signal is emitted whenever the underlying media player enters a new
-     * playback state (playing, paused or stopped).
-     *
-     * @param state New playback state.
-     */
-    void playbackStateChanged(QMediaPlayer::PlaybackState state);
-
-    /**
-     * @brief Emitted when the playback position changes.
-     *
-     * @param positionMs Current playback position in milliseconds.
-     */
-    void playbackPositionChanged(qint64 positionMs);
-
-    /**
-     * @brief Emitted when media information changes.
-     *
-     * @param info Updated media information.
-     */
-    void mediaInfoChanged(const fluvel::MediaInfo& info);
-
-    /**
-     * @brief Emitted when an unfinished media was opened and a resume is offered.
-     *
-     * The caller answers with acceptResume() or declineResume(). No position
-     * is saved until it does, so the offer is not overwritten.
-     *
-     * @param positionMs Position at which playback can resume.
-     */
-    void resumeAvailable(qint64 positionMs);
-
-    /**
-     * @brief Emitted when media playback is paused or resumed.
-     *
-     * @param paused Current pause state.
-     */
-    void pausedChanged(bool paused);
-
-    /**
-     * @brief Emitted when the playback volume changes.
-     *
-     * This signal is emitted whenever the output volume is modified,
-     * regardless of whether the change originates from the user interface,
-     * a keyboard shortcut, or another component.
-     *
-     * @param volume Playback volume in the range [0.0, 1.0].
-     */
-    void volumeChanged(float volume);
-
-    /**
-     * @brief Emitted when the muted state changes.
-     *
-     * This signal is emitted whenever the audio output is muted or unmuted,
-     * regardless of whether the change originates from the user interface,
-     * a keyboard shortcut, or another component.
-     *
-     * @param muted @c true if the audio output is muted, @c false otherwise.
-     */
-    void mutedChanged(bool muted);
 
 #endif
 
@@ -461,31 +303,8 @@ private:
     /// Handles media source errors.
     void onMediaPlayerError(QMediaPlayer::Error error, const QString& errorString);
 
-    /// Saves the playback position of the active media, if it is worth remembering.
-    void saveResumePosition();
-
-    /// Resumes or offers to resume the media that has just started streaming.
-    void handleResume();
-
-    /// Audio output used for media playback.
-    QAudioOutput audioOutput_;
-
     /// Media video source.
     MediaVideoSource mediaSource_;
-
-    /// Playback positions remembered between two sessions.
-    MediaResumeStore resumeStore_;
-
-    /// Saves the playback position periodically while a media plays.
-    QTimer resumeSaveTimer_;
-
-    /// What to do when an unfinished media is opened again.
-    MediaResumeMode resumeMode_{MediaResumeMode::Ask};
-
-    /// Position offered to the user, or -1 when no offer is waiting for an answer.
-    qint64 pendingResumeMs_{-1};
-
-    static constexpr int kResumeSavePeriodMs{15'000}; // 15 sec
 
 #endif
 

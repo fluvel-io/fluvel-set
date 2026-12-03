@@ -28,8 +28,7 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     , cameraSource_(this)
 #endif
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    , audioOutput_(this)
-    , mediaSource_(&audioOutput_, this)
+    , mediaSource_(this)
 #endif
     , processingThread_(this)
 {
@@ -62,40 +61,15 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
 
     connect(&mediaSource_, &MediaVideoSource::error, this, &VideoController::onMediaPlayerError);
 
-    connect(&audioOutput_, &QAudioOutput::volumeChanged, this,
-            [this](float volume)
-            {
-                emit volumeChanged(volume);
-            });
-
-    connect(&audioOutput_, &QAudioOutput::mutedChanged, this,
-            [this](bool muted)
-            {
-                emit mutedChanged(muted);
-            });
-
     connect(&mediaSource_, &MediaVideoSource::mediaStatusChanged, this,
             &VideoController::onMediaStatusChanged);
 
-    connect(&mediaSource_, &MediaVideoSource::positionChanged, this,
-            &VideoController::playbackPositionChanged);
-
-    connect(&mediaSource_, &MediaVideoSource::playbackStateChanged, this,
-            [this](QMediaPlayer::PlaybackState state)
+    // Paused or seeking media sends no frame for a while: this is not a lost stream.
+    connect(&mediaSource_, &MediaVideoSource::frameFlowInterrupted, this,
+            [this]
             {
-                emit playbackStateChanged(state);
-                emit pausedChanged(state == QMediaPlayer::PausedState);
-
-                if (state == QMediaPlayer::PausedState)
-                    saveResumePosition();
+                watchdog_.reset();
             });
-
-    resumeSaveTimer_.setInterval(kResumeSavePeriodMs);
-
-    connect(&resumeSaveTimer_, &QTimer::timeout, this, &VideoController::saveResumePosition);
-
-    connect(&mediaSource_, &MediaVideoSource::mediaInfoChanged, this,
-            &VideoController::mediaInfoChanged);
 #endif
 
     //
@@ -165,14 +139,6 @@ void VideoController::stop()
     watchdogTimer_.stop();
     diagnosticsTimer_.stop();
 
-#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    // Before the source is torn down: its position and URL are gone afterwards.
-    saveResumePosition();
-
-    resumeSaveTimer_.stop();
-    pendingResumeMs_ = -1;
-#endif
-
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
     cameraSource_.stop();
 #endif
@@ -224,7 +190,7 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
         if (startupInfo_.type == SourceType::Media)
-            handleResume();
+            mediaSource_.onStreamingStarted();
 #endif
     }
 
@@ -502,162 +468,9 @@ void VideoController::onMediaPlayerError(QMediaPlayer::Error error, const QStrin
     emit mediaPlayerError(mediaError);
 }
 
-bool VideoController::isMediaActive() const
+MediaVideoSource* VideoController::mediaSource()
 {
-    return activeSource().type == SourceType::Media;
-}
-
-qint64 VideoController::positionMs() const
-{
-    if (!isMediaActive())
-        return 0;
-
-    return mediaSource_.positionMs();
-}
-
-qint64 VideoController::durationMs() const
-{
-    if (!isMediaActive())
-        return 0;
-
-    return mediaSource_.durationMs();
-}
-
-void VideoController::seek(qint64 positionMs)
-{
-    if (!isMediaActive())
-        return;
-
-    positionMs = std::clamp(positionMs, 0LL, durationMs());
-
-    watchdog_.reset();
-
-    mediaSource_.setPosition(positionMs);
-}
-
-float VideoController::volume() const
-{
-    return audioOutput_.volume();
-}
-
-void VideoController::setVolume(float volume)
-{
-    volume = std::clamp(volume, 0.0f, 1.0f);
-
-    if (qFuzzyCompare(audioOutput_.volume(), volume))
-        return;
-
-    audioOutput_.setMuted(false);
-    audioOutput_.setVolume(volume);
-}
-
-bool VideoController::isMuted() const
-{
-    return audioOutput_.isMuted();
-}
-
-void VideoController::setMuted(bool muted)
-{
-    if (audioOutput_.isMuted() == muted)
-        return;
-
-    audioOutput_.setMuted(muted);
-}
-
-bool VideoController::isPaused() const
-{
-    return isMediaActive() && mediaSource_.isPaused();
-}
-
-void VideoController::pause()
-{
-    if (!isMediaActive())
-        return;
-
-    watchdog_.reset();
-
-    mediaSource_.pause();
-}
-
-void VideoController::resume()
-{
-    if (!isMediaActive())
-        return;
-
-    mediaSource_.resume();
-}
-
-void VideoController::setMediaResumeMode(MediaResumeMode mode)
-{
-    resumeMode_ = mode;
-
-    if (mode == MediaResumeMode::Never)
-    {
-        resumeSaveTimer_.stop();
-        pendingResumeMs_ = -1;
-    }
-    else if (isMediaActive() && !resumeSaveTimer_.isActive())
-    {
-        resumeSaveTimer_.start();
-    }
-}
-
-void VideoController::acceptResume()
-{
-    const qint64 position = std::exchange(pendingResumeMs_, -1);
-
-    if (position >= 0)
-        seek(position);
-}
-
-void VideoController::declineResume()
-{
-    pendingResumeMs_ = -1;
-}
-
-void VideoController::saveResumePosition()
-{
-    // While an offer waits for an answer, the position is the start of the
-    // media: saving it would erase what the user may still want to resume.
-    if (resumeMode_ == MediaResumeMode::Never || pendingResumeMs_ >= 0 || !isMediaActive())
-        return;
-
-    const MediaInfo info = mediaSource_.mediaInfo();
-
-    if (!info.seekable || info.durationMs <= 0)
-        return;
-
-    resumeStore_.save(mediaSource_.sourceInfo().sourceUrl, mediaSource_.positionMs(),
-                      info.durationMs);
-}
-
-void VideoController::handleResume()
-{
-    if (resumeMode_ == MediaResumeMode::Never)
-        return;
-
-    const MediaInfo info = mediaSource_.mediaInfo();
-
-    // Live streams and non-seekable media cannot be resumed.
-    if (!info.seekable || info.durationMs <= 0)
-        return;
-
-    resumeSaveTimer_.start();
-
-    const auto position =
-        resumeStore_.positionFor(mediaSource_.sourceInfo().sourceUrl, info.durationMs);
-
-    if (!position)
-        return;
-
-    if (resumeMode_ == MediaResumeMode::Always)
-    {
-        seek(*position);
-        return;
-    }
-
-    pendingResumeMs_ = *position;
-    emit resumeAvailable(*position);
+    return &mediaSource_;
 }
 
 #endif
