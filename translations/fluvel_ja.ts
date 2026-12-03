@@ -615,6 +615,39 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::CameraSourcePanel</name>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="41"/>
+        <source>Device: </source>
+        <translation>デバイス：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="62"/>
+        <source>Format: </source>
+        <translation>形式：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="68"/>
+        <source>Camera resolution, frame rate and pixel format.</source>
+        <translation>カメラの解像度、フレームレート、ピクセル形式。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="120"/>
+        <source>Camera</source>
+        <translation>カメラ</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="156"/>
+        <source>Camera started: %1</source>
+        <translation>カメラを開始しました：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="397"/>
+        <source>Recommended format</source>
+        <translation>推奨形式</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::CaptureController</name>
     <message>
         <location filename="../src/app/core/capture_controller.cpp" line="226"/>
@@ -1296,52 +1329,52 @@ Click on Compute again to apply the change.</source>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1049"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1061"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1051"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1063"/>
         <source>Run the active contour.</source>
         <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1066"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1078"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1068"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1080"/>
         <source>Resume the active contour execution.</source>
         <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1075"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1077"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1083"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
         <source>Converge</source>
         <translation>収束</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1086"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
@@ -1370,82 +1403,82 @@ or choose File → Open</source>
         <translation>画像セッションに切り替えます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="284"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="285"/>
         <source>Vo&amp;lume</source>
         <translation>ボリューム(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
         <source>Open a volume session.</source>
         <translation>ボリュームセッションを開きます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
         <source>&amp;Quit</source>
         <translation>終了(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="299"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
         <source>&amp;Open...</source>
         <translation>開く(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
         <source>Ha&amp;usdorff distance...</source>
         <translation>ハウスドルフ距離(&amp;U)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>&amp;Analysis</source>
         <translation>解析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="310"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>Compute the Hausdorff distance.</source>
         <translation>ハウスドルフ距離を計算します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
         <source>&amp;Histogram</source>
         <translation>ヒストグラム(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="317"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>表示中の画像のヒストグラムを表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
         <source>&amp;About</source>
         <translation>バージョン情報(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="396"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="400"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>処理の開始時に録画を自動的に開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="851"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="861"/>
         <source>Image</source>
         <translation>画像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="302"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
         <source>Supported image formats: %1</source>
         <translation>サポートされている画像形式：%1</translation>
     </message>
@@ -1465,76 +1498,198 @@ or choose File → Open</source>
         <translation>動画セッションを開きます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
         <source>Application information, license and home page.</source>
         <translation>アプリケーション情報、ライセンス、ホームページ。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="334"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
         <source>&amp;Session</source>
         <translation>セッション(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="675"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="683"/>
         <source>Open Image</source>
         <translation>画像を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="926"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="938"/>
         <source>Information</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="830"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="840"/>
         <source>Opened image: %1</source>
         <translation>画像を開きました：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="875"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="885"/>
         <source>Gray</source>
         <translation>グレー</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1043"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1055"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1045"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1057"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1060"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1072"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1062"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1074"/>
         <source>Suspend execution and display the current state.</source>
         <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="919"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="931"/>
         <source>Error</source>
         <translation>エラー</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::MediaSourcePanel</name>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="62"/>
+        <source>Open...</source>
+        <translation>開く...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <source>Select a local video file.</source>
+        <translation>ローカルの動画ファイルを選択します。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="82"/>
+        <source>Media URL examples:
+
+HTTP video:
+https://host/video.mp4
+
+HLS stream:
+https://host/stream.m3u8
+
+RTSP stream:
+rtsp://host/camera/live
+
+Local network camera:
+https://192.168.1.110:8080/video
+rtsp://192.168.1.110:1935/live</source>
+        <translation>メディア URL の例：
+
+HTTP 動画：
+https://host/video.mp4
+
+HLS ストリーム：
+https://host/stream.m3u8
+
+RTSP ストリーム：
+rtsp://host/camera/live
+
+ローカルネットワークカメラ：
+https://192.168.1.110:8080/video
+rtsp://192.168.1.110:1935/live</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="359"/>
+        <source>File / URL</source>
+        <translation>ファイル / URL</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="438"/>
+        <source>Opened video: %1</source>
+        <translation>動画を開きました：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="481"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="493"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="500"/>
+        <source>Open Video File</source>
+        <translation>動画ファイルを開く</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="501"/>
+        <source>Unsupported video format: %1</source>
+        <translation>サポートされていない動画形式です: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="636"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <source>Volume %1%</source>
+        <translation>音量：%1%</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="667"/>
+        <source>Clear source history</source>
+        <translation>ソースの履歴を消去</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
+        <source>Play</source>
+        <translation>再生</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="778"/>
+        <source>Pause</source>
+        <translation>一時停止</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="790"/>
+        <source>Resume playback</source>
+        <translation>再生の再開</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="791"/>
+        <source>Resume from %1?</source>
+        <translation>%1 から再開しますか？</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="796"/>
+        <source>Resume</source>
+        <translation>再開</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="797"/>
+        <source>Start over</source>
+        <translation>最初から再生</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <source>Muted</source>
+        <translation>ミュート</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="910"/>
+        <source>Unmuted</source>
+        <translation>サウンドオン</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="936"/>
+        <source>Volume: %1%</source>
+        <translation>音量：%1%</translation>
     </message>
 </context>
 <context>
@@ -2304,88 +2459,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="157"/>
-        <source>Device: </source>
-        <translation>デバイス：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="178"/>
-        <source>Format: </source>
-        <translation>形式：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="296"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
         <source>Apply</source>
         <translation>適用</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="138"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
         <source>Source: </source>
         <translation>ソース：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="147"/>
-        <source>File / URL</source>
-        <translation>ファイル / URL</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="148"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>カメラ、動画ファイル、またはネットワークストリームを選択します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="184"/>
-        <source>Camera resolution, frame rate and pixel format.</source>
-        <translation>カメラの解像度、フレームレート、ピクセル形式。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="205"/>
-        <source>Open...</source>
-        <translation>開く...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="208"/>
-        <source>Select a local video file.</source>
-        <translation>ローカルの動画ファイルを選択します。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="225"/>
-        <source>Media URL examples:
-
-HTTP video:
-https://host/video.mp4
-
-HLS stream:
-https://host/stream.m3u8
-
-RTSP stream:
-rtsp://host/camera/live
-
-Local network camera:
-https://192.168.1.110:8080/video
-rtsp://192.168.1.110:1935/live</source>
-        <translation>メディア URL の例：
-
-HTTP 動画：
-https://host/video.mp4
-
-HLS ストリーム：
-https://host/stream.m3u8
-
-RTSP ストリーム：
-rtsp://host/camera/live
-
-ローカルネットワークカメラ：
-https://192.168.1.110:8080/video
-rtsp://192.168.1.110:1935/live</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="297"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>選択した設定でアクティブなソースを再起動します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="462"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="283"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2394,33 +2488,18 @@ or click Open...</source>
 または [開く] をクリック...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1239"/>
-        <source>Recommended format</source>
-        <translation>推奨形式</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1440"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="919"/>
         <source>Started</source>
         <translation>開始しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1445"/>
-        <source>Camera started: %1</source>
-        <translation>カメラを開始しました：%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1455"/>
-        <source>Opened video: %1</source>
-        <translation>動画を開きました：%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1551"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="963"/>
         <source>Stopped</source>
         <translation>停止しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1565"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1587"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1002"/>
         <source>Source: %1
 
 %2</source>
@@ -2429,147 +2508,74 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1567"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Camera error</source>
         <translation>カメラエラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1589"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1004"/>
         <source>Media error</source>
         <translation>マルチメディアエラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1700"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1066"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1701"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1067"/>
         <source>Start selected source.</source>
         <translation>選択したソースを開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1712"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1078"/>
         <source>Stop active source.</source>
         <translation>アクティブなソースを停止します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1985"/>
-        <source>Unsupported video format: %1</source>
-        <translation>サポートされていない動画形式です: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2100"/>
-        <source>Resume playback</source>
-        <translation>再生の再開</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2101"/>
-        <source>Resume from %1?</source>
-        <translation>%1 から再開しますか？</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2106"/>
-        <source>Resume</source>
-        <translation>再開</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2107"/>
-        <source>Start over</source>
-        <translation>最初から再生</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2228"/>
-        <source>Volume: %1%</source>
-        <translation>音量：%1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2464"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="2489"/>
-        <source>Volume %1%</source>
-        <translation>音量：%1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2504"/>
-        <source>Muted</source>
-        <translation>ミュート</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2504"/>
-        <source>Unmuted</source>
-        <translation>サウンドオン</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2516"/>
-        <source>Play</source>
-        <translation>再生</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2520"/>
-        <source>Pause</source>
-        <translation>一時停止</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1515"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1951"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="935"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1155"/>
         <source>Video</source>
         <translation>動画</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1623"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1014"/>
         <source>Source startup failed</source>
         <translation>ソースの開始エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1624"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1015"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>ソースは %1 秒以内に有効なフレームを生成しませんでした。
 ソースが利用できないか、応答していない可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1641"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
         <source>Source stream lost</source>
         <translation>ソースのストリームが失われました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1642"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1 秒間、有効なフレームを受信していません。
 ソースのストリームが停止したか、利用できなくなった可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1966"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1978"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1984"/>
-        <source>Open Video File</source>
-        <translation>動画ファイルを開く</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="2029"/>
-        <source>Clear source history</source>
-        <translation>ソースの履歴を消去</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1711"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1077"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1721"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
         <source>Starting...</source>
         <translation>開始しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1722"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1088"/>
         <source>Camera startup in progress.</source>
         <translation>カメラを開始しています。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="146"/>
-        <source>Camera</source>
-        <translation>カメラ</translation>
     </message>
 </context>
 <context>
@@ -3354,286 +3360,286 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="331"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
         <source>Axial</source>
         <translation>アキシャル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="332"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="338"/>
         <source>Coronal</source>
         <translation>コロナル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="334"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="340"/>
         <source>Sagittal</source>
         <translation>サジタル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="345"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>最大値投影：各ボクセル列に沿った最大の値を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="345"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="352"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="356"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="364"/>
         <source>Display</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="368"/>
         <source>Contrast</source>
         <translation>コントラスト</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="500"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D ビューではこのボリュームを表示できません。代わりに MIP を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="509"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="527"/>
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="517"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="541"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>スライスのズームを連動(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="520"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="544"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>1つのスライスビューを拡大縮小すると、他の2つも同じように拡大縮小されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="532"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="556"/>
         <source>Open image &amp;series...</source>
         <translation>画像シリーズを開く(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="535"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="559"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>複数の画像（または複数ページの TIFF）をボリュームとして読み込みます。1 枚の画像が 1 スライスになります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="537"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="561"/>
         <source>Open &amp;folder...</source>
         <translation>フォルダーを開く(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="538"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="562"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>フォルダー内のすべての画像をボリュームとして読み込みます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="540"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="564"/>
         <source>Open &amp;volume file...</source>
         <translation>ボリュームファイルを開く(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="542"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="566"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>NRRD、MetaImage、または NIfTI ファイルとして保存されたボリュームを読み込みます。サイズとボクセル型はファイル自体に記述されています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="567"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="591"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="684"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>ボリューム: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="663"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
         <source>Open volume file</source>
         <translation>ボリュームファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="826"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>ボリュームを読み込みました: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
         <source>MRHead (demo)</source>
         <translation>MRHead（デモ）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="847"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="992"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="871"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1016"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="848"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="993"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1017"/>
         <source>Run the active contour.</source>
         <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="851"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1008"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="875"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1032"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1009"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="878"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
         <source>Resume the active contour execution.</source>
         <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="857"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="881"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="882"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="865"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="889"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
         <source>Converge</source>
         <translation>収束</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="866"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="890"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1021"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1027"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="897"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="921"/>
         <source>Segmentation</source>
         <translation>セグメンテーション</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1001"/>
         <source>Preparing the segmentation...</source>
         <translation>セグメンテーションを準備しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1004"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1028"/>
         <source>Suspend execution and display the current state.</source>
         <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="545"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="569"/>
         <source>Open &amp;raw volume...</source>
         <translation>生ボリュームを開く(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="198"/>
         <source>Volume</source>
         <translation>ボリューム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="261"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="265"/>
         <source>Iteration %1</source>
         <translation>反復 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="270"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>反復 %1 (%2)、%3 秒、内側の平均 %4、外側の平均 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="287"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="291"/>
         <source>Segmentation failed: %1</source>
         <translation>セグメンテーションに失敗しました: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="547"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="571"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>ボクセルの生ファイルを読み込みます。ファイルにサイズとボクセル型が含まれていないため、入力が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="558"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="582"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="591"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
         <source>Images (%1)</source>
         <translation>画像 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="594"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
         <source>Open image series</source>
         <translation>画像シリーズを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="644"/>
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="637"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="678"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="713"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="792"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="778"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="637"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
         <source>No supported image found in this folder.</source>
         <translation>このフォルダーにサポートされている画像が見つかりません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="696"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>生ボリューム (*.raw *.bin *.vol *.img *.dat);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="698"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="722"/>
         <source>Open raw volume</source>
         <translation>生ボリュームを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="772"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
         <source>Loading the volume...</source>
         <translation>ボリュームを読み込んでいます...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="772"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1135"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1167"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>ボクセル (%1, %2, %3)   値: %4</translation>
     </message>
