@@ -46,6 +46,7 @@ namespace fluvel
 struct StreamingInfo;
 struct DisplayFrame;
 class VideoController;
+class CameraSourcePanel;
 class VideoSettingsDialog;
 class ConfigurationActionsWidget;
 class DisplaySettingsWidget;
@@ -58,16 +59,6 @@ class AnimatedPushButton;
 class PreferencesDialog;
 class CaptureController;
 class CaptureControlsWidget;
-
-/**
- * @brief Streaming status for a camera device.
- */
-enum class DeviceStreamingStatus
-{
-    Idle,
-    Streaming,
-    Error
-};
 
 /**
  * @brief Stores a preferred camera format.
@@ -85,33 +76,6 @@ struct SavedFormat
     {
         return resolution.isValid() && pixelFormat != QVideoFrameFormat::Format_Invalid;
     }
-};
-
-/**
- * @brief RAII guard to temporarily disable UI updates.
- *
- * Sets the given flag to true on construction and restores it
- * to false on destruction.
- */
-class ScopedUiUpdateGuard
-{
-public:
-    explicit ScopedUiUpdateGuard(bool& flag)
-        : flag_(flag)
-    {
-        flag_ = true;
-    }
-
-    ~ScopedUiUpdateGuard()
-    {
-        flag_ = false;
-    }
-
-    ScopedUiUpdateGuard(const ScopedUiUpdateGuard&) = delete;
-    ScopedUiUpdateGuard& operator=(const ScopedUiUpdateGuard&) = delete;
-
-private:
-    bool& flag_;
 };
 
 /**
@@ -220,9 +184,6 @@ private:
     void refreshSourceUi();
     void updateSourceConfigFromUi(int sourceTypeComboIndex);
 
-    void updateDeviceList(const QList<QCameraDevice>& devices);
-    int computeBestDeviceIndex(const QByteArray& previousSelection, const QByteArray& newlyPlugged);
-    void setDeviceControlsEnabled(bool enabled);
     bool canStartSource() const;
     void updateActionBar();
     void updateStreamingButton();
@@ -238,13 +199,7 @@ private:
 #endif
     void onApplySelection();
 
-    void onWindowDeviceChanged(int index);
-    void onFullscreenDeviceChanged(int index);
-
-    void refreshFormatListFromSelection();
-    void updateFormatList(const QList<QCameraFormat>& formats);
     bool hasPendingConfiguration() const;
-    QCameraFormat getSelectedFormat() const;
 
     // Shows the source as stopped: darkened and blurred image, dimmed contours.
     void showPlaceholder(bool show);
@@ -278,10 +233,6 @@ private:
     // Application-level errors
     void onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec);
     void onStreamingLost(const StreamingInfo& streamingInfo, double frameAgeSec);
-
-#ifdef Q_OS_ANDROID
-    void ensureCameraPermission();
-#endif
 
     void updateSourceCompleter();
     void onSourceContextMenuRequested(const QPoint& pos);
@@ -361,8 +312,6 @@ private:
     // Persistent settings
     //
 
-    void loadPreferredFormats();
-    void savePreferredFormats();
 
     void addSourceToHistory(const QUrl& url);
     void loadSourceHistory();
@@ -371,8 +320,6 @@ private:
     void loadLastSourceType();
     void saveLastSourceType();
 
-    static QByteArray loadSelectedCameraId();
-    void saveSelectedCameraId();
 
     QString lastVideoDirectory() const;
     void saveLastVideoDirectory(const QString& directory);
@@ -400,15 +347,7 @@ private:
     QComboBox* sourceTypeCombo_{nullptr};
     QWidget* sourceTypeWidget_{nullptr};
 
-    QLabel* deviceLabel_{nullptr};
-    QComboBox* deviceSelector_{nullptr};
-    QWidget* deviceWidget_{nullptr};
-
-    QLabel* formatLabel_{nullptr};
-    QComboBox* formatSelector_{nullptr};
-    QWidget* formatWidget_{nullptr};
-
-    QWidget* cameraConfigWidget_{nullptr};
+    CameraSourcePanel* cameraPanel_{nullptr};
 
     AnimatedPushButton* openFileButton_{nullptr};
     QComboBox* urlCombo_{nullptr};
@@ -431,20 +370,9 @@ private:
 
     DisplaySettingsWidget* displayBar_{nullptr};
 
-    QSet<QByteArray> lastKnownDeviceIds_;
-
     ImageViewerWidget* imageViewer_{nullptr};
     VideoController* videoController_{nullptr};
     QMetaObject::Connection frameToCaptureConnection_;
-
-    QHash<QByteArray, DeviceStreamingStatus> deviceStreamingStatus_;
-
-    QIcon deviceActiveIcon_;
-    QIcon deviceIdleIcon_;
-    QIcon deviceErrorIcon_;
-
-    QIcon formatActiveIcon_;
-    QIcon formatAvailableIcon_;
 
     bool restartPending_{false};
 
@@ -453,10 +381,6 @@ private:
 
     // True while the placeholder is shown (see showPlaceholder()).
     bool placeholderVisible_{false};
-
-    QHash<QByteArray, QCameraFormat> preferredFormats_;
-
-    bool isUpdatingUi_{false};
 
     QString downscaleTitleStr_;
     QString sourceTitleStr_;

@@ -5,10 +5,9 @@
 #include "animated_push_button.hpp"
 #include "application_settings.hpp"
 #include "autofit_behavior.hpp"
-#include "camera_format_utils.hpp"
+#include "camera_source_panel.hpp"
 #include "clickable_label.hpp"
 #include "configuration_actions_widget.hpp"
-#include "device_id_utils.hpp"
 #include "display_settings_widget.hpp"
 #include "drag_drop_behavior.hpp"
 #include "file_utils.hpp"
@@ -22,7 +21,6 @@
 #include "preferences_dialog.hpp"
 #include "qcolor_utils.hpp"
 #include "qimage_utils.hpp"
-#include "qt_utils.hpp"
 #include "time_utils.hpp"
 #include "timeline_slider.hpp"
 #include "video_controller.hpp"
@@ -37,7 +35,6 @@
 #include "capture_status_presenter.hpp"
 
 #include <QAbstractItemView>
-#include <QCameraDevice>
 #include <QComboBox>
 #include <QCompleter>
 #include <QFileDialog>
@@ -60,17 +57,9 @@
 
 #include <utility>
 
-#ifdef Q_OS_ANDROID
-#include <QCoreApplication>
-#include <QPermission>
-#include <QtCore/qpermissions.h>
-#endif
-
 namespace
 {
 constexpr auto kLastSourceTypeKey = "sources/last_type";
-constexpr auto kCameraDeviceKey = "camera/device";
-constexpr auto kCameraFormatsKey = "camera/formats";
 constexpr auto kSourceHistoryKey = "sources/history";
 constexpr auto kLastVideoDirectory = "video/last_directory";
 
@@ -106,7 +95,8 @@ VideoWindow::VideoWindow(QWidget* parent)
     setupController();
     setupLayout();
 
-    loadPreferredFormats();
+    cameraPanel_->bind(videoController_, fullscreenBar_->cameraSelector());
+
     loadSourceHistory();
 
     applyInitialSettings();
@@ -137,13 +127,14 @@ void VideoWindow::createUi()
 
     sourceTypeLabel_ = new QLabel(tr("Source: "));
 
-    QIcon cameraIcon = il::loadIcon(":/icons/actions/camera-video-symbolic.svg");
+    cameraPanel_ = new CameraSourcePanel(this);
 
     QIcon videoIcon = il::loadIcon("video-x-generic-symbolic", ":/icons/file/video-symbolic.svg");
 
     sourceTypeCombo_ = new QComboBox(this);
     sourceTypeCombo_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    sourceTypeCombo_->addItem(cameraIcon, tr("Camera"), QVariant::fromValue(SourceType::Camera));
+    sourceTypeCombo_->addItem(cameraPanel_->icon(), cameraPanel_->label(),
+                              QVariant::fromValue(cameraPanel_->type()));
     sourceTypeCombo_->addItem(videoIcon, tr("File / URL"), QVariant::fromValue(SourceType::Media));
     sourceTypeCombo_->setToolTip(tr("Select a camera, video file, or network stream."));
 
@@ -153,54 +144,6 @@ void VideoWindow::createUi()
     sourceTypeLayout->addWidget(sourceTypeCombo_);
     sourceTypeWidget_ = new QWidget;
     sourceTypeWidget_->setLayout(sourceTypeLayout);
-
-    deviceLabel_ = new QLabel(tr("Device: "));
-
-    deviceSelector_ = new QComboBox(this);
-    deviceSelector_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    deviceSelector_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-    deviceSelector_->setMinimumContentsLength(15);
-
-    auto* deviceLayout = new QHBoxLayout;
-    deviceLayout->setContentsMargins(0, 0, 0, 0);
-    deviceLayout->addWidget(deviceLabel_);
-    deviceLayout->addWidget(deviceSelector_);
-    deviceWidget_ = new QWidget;
-    deviceWidget_->setLayout(deviceLayout);
-
-    const QColor greenActive = QColor::fromRgb(0x4FC98A);
-    const QColor orangeError = QColor::fromRgb(0xFF9F0A);
-
-    deviceActiveIcon_ = il::createDisk(greenActive);
-    deviceIdleIcon_ = il::createEmpty();
-    deviceErrorIcon_ = il::createDisk(orangeError);
-
-    formatLabel_ = new QLabel(tr("Format: "));
-
-    formatSelector_ = new QComboBox(this);
-    formatSelector_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    formatSelector_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-    formatSelector_->setMinimumContentsLength(15);
-    formatSelector_->setToolTip(tr("Camera resolution, frame rate and pixel format."));
-
-    auto* formatLayout = new QHBoxLayout;
-    formatLayout->setContentsMargins(0, 0, 0, 0);
-    formatLayout->addWidget(formatLabel_);
-    formatLayout->addWidget(formatSelector_);
-    formatWidget_ = new QWidget;
-    formatWidget_->setLayout(formatLayout);
-
-    auto* cameraConfigLayout = new QHBoxLayout;
-    cameraConfigLayout->setContentsMargins(0, 0, 0, 0);
-    cameraConfigLayout->setSpacing(kSectionSpacing);
-    cameraConfigLayout->addWidget(deviceWidget_);
-    cameraConfigLayout->addWidget(formatWidget_);
-    cameraConfigLayout->addStretch();
-    cameraConfigWidget_ = new QWidget;
-    cameraConfigWidget_->setLayout(cameraConfigLayout);
-
-    formatActiveIcon_ = createActiveFormatIcon();
-    formatAvailableIcon_ = il::createEmpty();
 
     openFileButton_ = new AnimatedPushButton(tr("Open..."));
     openFileButton_->setIcon(
@@ -263,7 +206,7 @@ void VideoWindow::createUi()
     sourceConfigStack_ = new QStackedLayout;
     sourceConfigStack_->setContentsMargins(0, 0, 0, 0);
 
-    sourceConfigStack_->addWidget(cameraConfigWidget_);
+    sourceConfigStack_->addWidget(cameraPanel_->configWidget());
     sourceConfigStack_->addWidget(fileUrlConfigWidget_);
 
     sourceConfigWidget_ = new QWidget;
@@ -619,25 +562,20 @@ void VideoWindow::setupConnections()
                 refreshUi();
             });
 
-    connect(deviceSelector_, &QComboBox::currentIndexChanged, this,
-            &VideoWindow::onWindowDeviceChanged);
-
-    connect(formatSelector_, &QComboBox::currentIndexChanged, this,
-            [this]()
+    connect(cameraPanel_, &VideoSourcePanel::configChanged, this,
+            [this]
             {
-                if (isUpdatingUi_)
-                    return;
-
-                const auto fmt = getSelectedFormat();
-
-                if (!fmt.isNull() && !sourceConfig_.camera.deviceId.isEmpty())
-                {
-                    sourceConfig_.camera.deviceFormat = fmt;
-                    preferredFormats_[sourceConfig_.camera.deviceId] = fmt;
-                    savePreferredFormats();
-                }
-
+                updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
                 updateApplyButton();
+            });
+
+    connect(cameraPanel_, &VideoSourcePanel::applyRequested, this,
+            [this]
+            {
+                updateSourceConfigFromUi(sourceTypeCombo_->currentIndex());
+
+                if (hasPendingConfiguration())
+                    onApplySelection();
             });
 
     connect(urlCombo_->lineEdit(), &QLineEdit::textChanged, this,
@@ -668,10 +606,7 @@ void VideoWindow::setupConnections()
     // Load a video dropped onto the viewer.
     connect(imageViewer_, &ImageViewerWidget::imageDropped, this, &VideoWindow::openMediaFile);
 
-    // --- Hardware events (camera devices) ---
-
-    connect(videoController_, &VideoController::videoInputsChanged, this,
-            &VideoWindow::updateDeviceList);
+    // --- Streaming events ---
 
     connect(videoController_, &VideoController::streamingStarting, this,
             &VideoWindow::onStreamingStarting);
@@ -686,8 +621,7 @@ void VideoWindow::setupConnections()
     connect(videoController_, &VideoController::mediaPlayerError, this,
             &VideoWindow::onMediaPlayerError);
 
-    connect(videoController_, &VideoController::streamingLost, this,
-            &VideoWindow::onStreamingLost);
+    connect(videoController_, &VideoController::streamingLost, this, &VideoWindow::onStreamingLost);
 
     connect(videoController_, &VideoController::startupTimeout, this,
             &VideoWindow::onStartupTimeout);
@@ -818,12 +752,6 @@ void VideoWindow::setupConnections()
 
                 videoController_->seek(value);
             });
-
-    connect(fullscreenBar_->cameraSelector(), &QComboBox::currentIndexChanged, this,
-            &VideoWindow::onFullscreenDeviceChanged);
-
-    connect(deviceSelector_, &QComboBox::currentIndexChanged, fullscreenBar_->cameraSelector(),
-            &QComboBox::setCurrentIndex);
 
     connect(fullscreenBar_->mirrorButton(), &QToolButton::toggled, displayBar_,
             &DisplaySettingsWidget::setMirrorModeEnabled);
@@ -994,7 +922,8 @@ void VideoWindow::refreshSourceUi()
 
     const bool cameraMode = (sourceConfig_.type == SourceType::Camera);
 
-    sourceConfigStack_->setCurrentWidget(cameraMode ? cameraConfigWidget_ : fileUrlConfigWidget_);
+    sourceConfigStack_->setCurrentWidget(cameraMode ? cameraPanel_->configWidget()
+                                                    : fileUrlConfigWidget_);
 }
 
 void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
@@ -1006,8 +935,7 @@ void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
     switch (sourceConfig_.type)
     {
         case SourceType::Camera:
-            sourceConfig_.camera.deviceId = deviceSelector_->currentData().toByteArray();
-            sourceConfig_.camera.deviceFormat = getSelectedFormat();
+            sourceConfig_ = cameraPanel_->config();
             return;
 
         case SourceType::Media:
@@ -1021,106 +949,9 @@ void VideoWindow::updateSourceConfigFromUi(int sourceTypeComboIndex)
     std::unreachable();
 }
 
-void VideoWindow::updateDeviceList(const QList<QCameraDevice>& devices)
-{
-    assert(deviceSelector_);
-
-    ScopedUiUpdateGuard guard(isUpdatingUi_);
-
-    QSignalBlocker blocker(deviceSelector_);
-
-    QByteArray newlyAddedCamera{};
-    QSet<QByteArray> currentIds;
-
-    const QByteArray previousSelection = deviceSelector_->currentData().toByteArray();
-    deviceSelector_->clear();
-
-    for (const auto& dev : devices)
-    {
-        const auto deviceId = dev.id();
-
-        currentIds.insert(deviceId);
-
-        if (!lastKnownDeviceIds_.isEmpty() && !lastKnownDeviceIds_.contains(deviceId))
-            newlyAddedCamera = deviceId;
-
-        QIcon icon = deviceIdleIcon_;
-
-        const auto state = deviceStreamingStatus_.value(deviceId, DeviceStreamingStatus::Idle);
-
-        if (state == DeviceStreamingStatus::Streaming)
-            icon = deviceActiveIcon_;
-        else if (state == DeviceStreamingStatus::Error)
-            icon = deviceErrorIcon_;
-
-        deviceSelector_->addItem(icon, dev.description(), deviceId);
-    }
-
-    lastKnownDeviceIds_ = currentIds;
-
-    const bool hasDevice = !devices.isEmpty();
-
-    if (!hasDevice)
-        formatSelector_->clear();
-
-    setDeviceControlsEnabled(hasDevice);
-
-    int currentIndex = -1;
-
-    if (hasDevice)
-        currentIndex = computeBestDeviceIndex(previousSelection, newlyAddedCamera);
-
-    deviceSelector_->setCurrentIndex(currentIndex);
-
-    qt_utils::copyComboBox(deviceSelector_, fullscreenBar_->cameraSelector());
-
-    if (currentIndex >= 0)
-        refreshFormatListFromSelection();
-}
-
-int VideoWindow::computeBestDeviceIndex(const QByteArray& previousSelection,
-                                        const QByteArray& newlyPlugged)
-{
-    assert(deviceSelector_ && videoController_);
-
-    const auto streamingDeviceId = videoController_->activeSource().camera.deviceId;
-
-    int index = -1;
-
-    // 1 newly plugged camera
-    if (index < 0 && !newlyPlugged.isEmpty())
-        index = deviceSelector_->findData(newlyPlugged);
-
-    // 2 user's previous selection
-    if (index < 0 && !previousSelection.isEmpty())
-        index = deviceSelector_->findData(previousSelection);
-
-    // 3 active camera
-    if (index < 0 && !streamingDeviceId.isEmpty())
-        index = deviceSelector_->findData(streamingDeviceId);
-
-    // 4 saved camera
-    if (index < 0)
-        index = deviceSelector_->findData(loadSelectedCameraId());
-
-    // 5 fallback
-    if (index < 0)
-        index = 0;
-
-    return index;
-}
-
-void VideoWindow::setDeviceControlsEnabled(bool enabled)
-{
-    assert(deviceSelector_ && toggleStreamingButton_);
-
-    deviceSelector_->setEnabled(enabled);
-    formatSelector_->setEnabled(enabled);
-}
-
 void VideoWindow::onToggleStreaming()
 {
-    assert(deviceSelector_ && videoController_);
+    assert(videoController_);
 
     if (restartPending_)
         return;
@@ -1145,130 +976,6 @@ void VideoWindow::onApplySelection()
     stopSource();
 }
 
-void VideoWindow::onWindowDeviceChanged(int index)
-{
-    QSignalBlocker blocker(fullscreenBar_->cameraSelector());
-
-    fullscreenBar_->cameraSelector()->setCurrentIndex(index);
-
-    refreshFormatListFromSelection();
-    updateApplyButton();
-}
-
-void VideoWindow::onFullscreenDeviceChanged(int index)
-{
-    QSignalBlocker blocker(deviceSelector_);
-
-    deviceSelector_->setCurrentIndex(index);
-
-    refreshFormatListFromSelection();
-
-    if (hasPendingConfiguration())
-        onApplySelection();
-}
-
-void VideoWindow::refreshFormatListFromSelection()
-{
-    assert(deviceSelector_ && formatSelector_ && videoController_);
-
-    ScopedUiUpdateGuard guard(isUpdatingUi_);
-
-    int index = deviceSelector_->currentIndex();
-    if (index < 0)
-    {
-        formatSelector_->clear();
-        return;
-    }
-
-    QByteArray deviceId = deviceSelector_->itemData(index).toByteArray();
-    sourceConfig_.camera.deviceId = deviceId;
-
-    // Retrieve the device directly from the current device list.
-    const auto devices = videoController_->videoInputs();
-
-    const QCameraDevice* device = nullptr;
-
-    for (const auto& d : devices)
-    {
-        if (d.id() == deviceId)
-        {
-            device = &d;
-            break;
-        }
-    }
-
-    if (!device)
-    {
-        formatSelector_->clear();
-        return;
-    }
-
-    updateFormatList(device->videoFormats());
-}
-
-void VideoWindow::updateFormatList(const QList<QCameraFormat>& formats)
-{
-    assert(formatSelector_ && videoController_);
-
-    ScopedUiUpdateGuard guard(isUpdatingUi_);
-    QSignalBlocker blocker(formatSelector_);
-
-    formatSelector_->clear();
-
-    int bestFormatIndex = camera_utils::findBestFormatIndex(formats);
-
-    int indexToSelect = -1;
-    const auto activeFormat = videoController_->activeSource().camera.deviceFormat;
-
-    for (int i = 0; i < formats.size(); ++i)
-    {
-        const auto& fmt = formats[i];
-
-        bool isActive = camera_utils::isSameCameraFormat(fmt, activeFormat);
-        bool isRecommended = (i == bestFormatIndex);
-
-        QString label = camera_utils::formatToString(fmt);
-
-        if (isRecommended)
-            label += "  *";
-
-        formatSelector_->addItem(isActive ? formatActiveIcon_ : formatAvailableIcon_, label,
-                                 QVariant::fromValue(fmt));
-
-        if (isRecommended)
-            formatSelector_->setItemData(i, tr("Recommended format"), Qt::ToolTipRole);
-    }
-
-    // 1. Highest priority: the preferred format for this device.
-    if (!sourceConfig_.camera.deviceId.isEmpty())
-    {
-        auto preferred = preferredFormats_.value(sourceConfig_.camera.deviceId);
-
-        if (!preferred.isNull())
-        {
-            for (int i = 0; i < formats.size(); ++i)
-            {
-                if (camera_utils::isSameCameraFormat(formats[i], preferred))
-                {
-                    indexToSelect = i;
-                    break;
-                }
-            }
-        }
-    }
-
-    // 2. Fall back to the recommended format.
-    if (indexToSelect < 0 && !formats.isEmpty())
-        indexToSelect = bestFormatIndex;
-
-    // application
-    if (indexToSelect < 0 && formatSelector_->count() > 0)
-        indexToSelect = 0;
-
-    if (indexToSelect >= 0)
-        formatSelector_->setCurrentIndex(indexToSelect);
-}
-
 bool VideoWindow::hasPendingConfiguration() const
 {
     if (!videoController_->isStreaming())
@@ -1290,8 +997,7 @@ void VideoWindow::closeEvent(QCloseEvent* event)
 {
     stopSource();
 
-    saveSelectedCameraId();
-    savePreferredFormats();
+    cameraPanel_->save();
     saveAudioSettings();
 
     QSettings settings;
@@ -1301,32 +1007,6 @@ void VideoWindow::closeEvent(QCloseEvent* event)
     emit videoWindowClosed();
     QMainWindow::closeEvent(event);
 }
-
-#ifdef Q_OS_ANDROID
-void VideoWindow::ensureCameraPermission()
-{
-    QCameraPermission permission;
-
-    switch (qApp->checkPermission(permission))
-    {
-        case Qt::PermissionStatus::Undetermined:
-            qApp->requestPermission(permission, this,
-                                    [](const QPermission& p)
-                                    {
-                                        if (p.status() != Qt::PermissionStatus::Granted)
-                                            qWarning() << "Camera permission denied";
-                                    });
-            break;
-
-        case Qt::PermissionStatus::Denied:
-            qWarning() << "Camera permission denied";
-            break;
-
-        case Qt::PermissionStatus::Granted:
-            break;
-    }
-}
-#endif
 
 void VideoWindow::showPlaceholder(bool show)
 {
@@ -1358,18 +1038,6 @@ void VideoWindow::onDisplayFrameReady(const DisplayFrame& frame)
     // the frames that could still arrive must not replace it.
     if (framesToView_)
         imageViewer_->setDisplayFrame(frame);
-}
-
-QCameraFormat VideoWindow::getSelectedFormat() const
-{
-    assert(formatSelector_);
-
-    int index = formatSelector_->currentIndex();
-
-    if (index < 0)
-        return QCameraFormat();
-
-    return formatSelector_->itemData(index).value<QCameraFormat>();
 }
 
 void VideoWindow::startSource()
@@ -1406,11 +1074,7 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
     streamingInfo_ = info;
 
     if (info.source.type == SourceType::Camera)
-    {
-        deviceStreamingStatus_[info.source.camera.deviceId] = DeviceStreamingStatus::Streaming;
-
-        preferredFormats_[info.source.camera.deviceId] = info.source.camera.deviceFormat;
-    }
+        cameraPanel_->onStreamingStarted(info);
     else if (info.source.media.sourceUrl.isLocalFile())
     {
         saveLastVideoDirectory(QFileInfo(info.source.media.sourceUrl.toLocalFile()).absolutePath());
@@ -1427,14 +1091,9 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
     updateWindowTitle();
 
     if (info.source.type == SourceType::Camera)
-    {
-        saveSelectedCameraId();
-        savePreferredFormats();
-    }
+        cameraPanel_->save();
     else
-    {
         addSourceToHistory(info.source.media.sourceUrl);
-    }
 
     if (streamingInfo_.source.type == SourceType::Camera)
         imageViewer_->showNotification(tr("Started"));
@@ -1442,8 +1101,7 @@ void VideoWindow::onStreamingStarted(const StreamingInfo& info)
     switch (info.source.type)
     {
         case SourceType::Camera:
-            statusBar()->showMessage(tr("Camera started: %1").arg(info.source.camera.description),
-                                     5000);
+            statusBar()->showMessage(cameraPanel_->startedMessage(info), 5000);
             break;
 
         case SourceType::Media:
@@ -1487,7 +1145,7 @@ QString VideoWindow::sourceTitle(const StreamingInfo& info) const
 
     if (info.source.type == SourceType::Camera)
     {
-        title = info.source.camera.description;
+        title = cameraPanel_->title(info);
     }
     else if (info.source.type == SourceType::Media)
     {
@@ -1530,11 +1188,7 @@ void VideoWindow::onStreamingStopped()
     volumeButton_->setEnabled(false);
     fullscreenBar_->volumeController()->setControlsEnabled(false);
 
-    for (auto& state : deviceStreamingStatus_)
-    {
-        if (state == DeviceStreamingStatus::Streaming)
-            state = DeviceStreamingStatus::Idle;
-    }
+    cameraPanel_->onStreamingStopped();
 
     if (restartPending_)
     {
@@ -1566,7 +1220,7 @@ void VideoWindow::onCameraError(const CameraErrorInfo& errorInfo)
 
     QMessageBox::warning(this, tr("Camera error"), message);
 
-    deviceStreamingStatus_[errorInfo.sourceInfo.camera.deviceId] = DeviceStreamingStatus::Error;
+    cameraPanel_->onSourceFailed(errorInfo.sourceInfo);
 
     refreshUi();
 }
@@ -1626,7 +1280,7 @@ void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutS
                              .arg(timeoutSec, 0, 'f', 1));
 
     if (sourceInfo.type == SourceType::Camera)
-        deviceStreamingStatus_[sourceInfo.camera.deviceId] = DeviceStreamingStatus::Error;
+        cameraPanel_->onSourceFailed(sourceInfo);
 
     refreshUi();
 }
@@ -1644,7 +1298,7 @@ void VideoWindow::onStreamingLost(const StreamingInfo& streamingInfo, double fra
                              .arg(frameAgeSec, 0, 'f', 1));
 
     if (streamingInfo.source.type == SourceType::Camera)
-        deviceStreamingStatus_[streamingInfo.source.camera.deviceId] = DeviceStreamingStatus::Error;
+        cameraPanel_->onSourceFailed(streamingInfo.source);
 
     refreshUi();
 }
@@ -1660,7 +1314,7 @@ bool VideoWindow::canStartSource() const
     switch (sourceConfig_.type)
     {
         case SourceType::Camera:
-            return deviceSelector_->count() > 0 && deviceSelector_->currentIndex() >= 0;
+            return cameraPanel_->canStart();
 
         case SourceType::Media:
         {
@@ -1689,7 +1343,7 @@ bool VideoWindow::canStartSource() const
 
 void VideoWindow::updateStreamingButton()
 {
-    assert(videoController_ && toggleStreamingButton_ && deviceSelector_);
+    assert(videoController_ && toggleStreamingButton_);
 
     const bool canStart = canStartSource();
 
@@ -1734,16 +1388,10 @@ void VideoWindow::refreshUi()
 {
     assert(videoController_);
 
-    updateDeviceList(videoController_->videoInputs());
+    cameraPanel_->refresh();
     updateActionBar();
     updateMediaBar();
     updateFullscreenBar();
-}
-
-QByteArray VideoWindow::loadSelectedCameraId()
-{
-    QSettings settings;
-    return settings.value(kCameraDeviceKey).toByteArray();
 }
 
 void VideoWindow::applyInitialAudioSettings()
@@ -1797,89 +1445,6 @@ void VideoWindow::saveLastSourceType()
     QSettings settings;
 
     settings.setValue(kLastSourceTypeKey, static_cast<int>(sourceConfig_.type));
-}
-
-void VideoWindow::saveSelectedCameraId()
-{
-    QSettings settings;
-    settings.setValue(kCameraDeviceKey, deviceSelector_->currentData().toByteArray());
-}
-
-void VideoWindow::savePreferredFormats()
-{
-    QSettings settings;
-
-    settings.beginGroup(kCameraFormatsKey);
-    settings.remove(""); // reset
-
-    for (auto it = preferredFormats_.begin(); it != preferredFormats_.end(); ++it)
-    {
-        if (it.value().isNull())
-            continue;
-
-        const QString key = device::encodeDeviceId(it.key());
-        const QCameraFormat& fmt = it.value();
-
-        settings.beginGroup(key);
-        settings.setValue("w", fmt.resolution().width());
-        settings.setValue("h", fmt.resolution().height());
-        settings.setValue("fps", fmt.maxFrameRate());
-        settings.setValue("pf", static_cast<int>(fmt.pixelFormat()));
-        settings.endGroup();
-    }
-
-    settings.endGroup();
-}
-
-void VideoWindow::loadPreferredFormats()
-{
-    assert(videoController_);
-
-    QSettings settings;
-
-    settings.beginGroup(kCameraFormatsKey);
-
-    const auto devices = settings.childGroups();
-
-    for (const QString& dev : devices)
-    {
-        settings.beginGroup(dev);
-
-        QSize res(settings.value("w").toInt(), settings.value("h").toInt());
-
-        float fps = settings.value("fps").toFloat();
-
-        auto pf = static_cast<QVideoFrameFormat::PixelFormat>(settings.value("pf").toInt());
-
-        settings.endGroup();
-
-        // A QCameraFormat cannot be reconstructed directly.
-        // Store the desired format parameters and match them later against the available formats.
-
-        const auto inputs = videoController_->videoInputs();
-
-        for (const auto& cam : inputs)
-        {
-            QByteArray deviceId = device::decodeDeviceId(dev);
-
-            if (cam.id() != deviceId)
-                continue;
-
-            const auto formats = cam.videoFormats();
-
-            for (const auto& fmt : formats)
-            {
-                if (fmt.resolution() == res && fmt.pixelFormat() == pf &&
-                    std::abs(fmt.maxFrameRate() - fps) < 2.0f)
-                {
-                    preferredFormats_[deviceId] = fmt;
-                    break;
-                }
-            }
-        }
-    }
-
-    settings.endGroup();
 }
 
 void VideoWindow::addSourceToHistory(const QUrl& url)

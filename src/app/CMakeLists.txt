@@ -227,6 +227,7 @@ set(app_src
 
     ${VIDEO_DIR}/video_types.cpp
     ${VIDEO_DIR}/video_types.hpp
+    ${VIDEO_DIR}/video_source_panel.hpp
 
     ${CORE_DIR}/image_processing_worker.cpp
     ${CORE_DIR}/image_processing_worker.hpp
@@ -363,6 +364,8 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE)
     list(APPEND app_src
         ${VIDEO_DIR}/camera_video_source.cpp
         ${VIDEO_DIR}/camera_video_source.hpp
+        ${VIDEO_DIR}/camera_source_panel.cpp
+        ${VIDEO_DIR}/camera_source_panel.hpp
     )
 endif()
 
