@@ -27,9 +27,15 @@ Controllers
 Execution
 ---------
 
+.. doxygenfile:: processing_worker_types.hpp
+
 .. doxygenfile:: image_processing_worker.hpp
 
+.. doxygenfile:: volume_processing_worker.hpp
+
 .. doxygenfile:: image_preview_worker.hpp
+
+.. doxygenfile:: volume_preview_worker.hpp
 
 .. doxygenfile:: hausdorff_worker.hpp
 
@@ -62,6 +68,8 @@ under the cursor and the exported files are never modified.
 
 Video Sources
 -------------
+
+.. doxygenfile:: video_source.hpp
 
 .. doxygenfile:: camera_video_source.hpp
 
@@ -120,6 +128,18 @@ Image Editing
 .. doxygenfile:: phi_editor.hpp
 
 .. doxygenfile:: shape_type.hpp
+
+
+Volumes
+-------
+
+.. doxygenfile:: any_volume.hpp
+
+.. doxygenfile:: volume_formats.hpp
+
+.. doxygenfile:: volume_loader.hpp
+
+.. doxygenfile:: volume_preprocess.hpp
 
 
 Utilities

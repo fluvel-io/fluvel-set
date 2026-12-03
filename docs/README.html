@@ -545,11 +545,13 @@ Qt is used only for visualization and interaction.</p>
 <li><p>Qt6 (Core, Gui, Widgets, Multimedia, MultimediaWidgets, Svg, LinguistTools),
 Qt 6.7 or later (required for <code class="docutils literal notranslate"><span class="pre">QIcon::ThemeIcon</span></code>), tested with Qt 6.9 and 6.11</p></li>
 </ul>
-<p>Optional:</p>
+<p>Optional (see <a class="reference internal" href="#build-options"><span class="xref myst">Build options</span></a>):</p>
 <ul class="simple">
+<li><p>Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
+On Linux, GuiPrivate also needs <code class="docutils literal notranslate"><span class="pre">libxkbcommon</span></code> development files.</p></li>
+<li><p>zlib, to read the compressed (gzip) NRRD and MetaImage volumes.</p></li>
 <li><p>FFmpeg development libraries (<code class="docutils literal notranslate"><span class="pre">libavformat</span></code>, <code class="docutils literal notranslate"><span class="pre">libavcodec</span></code>, <code class="docutils literal notranslate"><span class="pre">libavutil</span></code>,
-<code class="docutils literal notranslate"><span class="pre">libswscale</span></code>) to enable video recording and export.
-Off by default; enable it with <code class="docutils literal notranslate"><span class="pre">-DFLUVEL_ENABLE_FFMPEG=ON</span></code>.
+<code class="docutils literal notranslate"><span class="pre">libswscale</span></code>), to record and export videos.
 FFmpeg is found with pkg-config on Linux and macOS, and through Conan
 on Windows.</p></li>
 </ul>
@@ -577,6 +579,57 @@ on Windows.</p></li>
 
 cmake<span class="w"> </span>--build<span class="w"> </span>build
 ./build/src/app/fluvel-set
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="build-options">
+<h3>Build options<a class="headerlink" href="#build-options" title="Link to this heading">#</a></h3>
+<p>The features of the desktop application can be switched off to get a smaller application.
+They are all <code class="docutils literal notranslate"><span class="pre">ON</span></code> by default.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Feature when <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></th>
+<th class="head"><p>Needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_CAMERA_SOURCE</span></code></p></td>
+<td><p>Camera video source</p></td>
+<td><p>Qt Multimedia</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_MEDIA_SOURCE</span></code></p></td>
+<td><p>Video file source</p></td>
+<td><p>Qt Multimedia</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_SESSION</span></code></p></td>
+<td><p>Volume session (slices, projection)</p></td>
+<td><p>zlib (optional)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_RENDERING_3D</span></code></p></td>
+<td><p>3D rendering of a volume</p></td>
+<td><p>Qt GuiPrivate, Qt Shader Tools</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VIDEO_EXPORT</span></code></p></td>
+<td><p>Video recording and export</p></td>
+<td><p>FFmpeg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A feature that is switched <code class="docutils literal notranslate"><span class="pre">ON</span></code> but whose library is not found is <strong>disabled with a
+CMake warning</strong>, so that the project still builds on a minimal setup (for example in
+Qt Creator). The 3D rendering is only available with the volume session, and the video
+window needs both video sources.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES</span></code> turns this warning into a configuration error.
+It is <code class="docutils literal notranslate"><span class="pre">ON</span></code> when the <code class="docutils literal notranslate"><span class="pre">CI</span></code> environment variable is set, and is passed explicitly by the
+repository workflows, which always build the complete application: a missing library
+makes the build fail instead of silently removing a feature.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_BUILD_APP<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_ENABLE_VOLUME_RENDERING_3D<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_ENABLE_VIDEO_EXPORT<span class="o">=</span>OFF
 </pre></div>
 </div>
 </section>
@@ -698,6 +751,7 @@ widely used in research and academic software.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-desktop-application">Build desktop application</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">Build options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-python-bindings">Build Python bindings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-everything">Build everything</a></li>
 </ul>

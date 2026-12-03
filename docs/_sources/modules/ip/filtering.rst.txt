@@ -66,6 +66,16 @@ Morphology
 
 .. doxygenfile:: van_herk_morpho.hpp
 
+Processing Pipeline
+-------------------
+
+The parameters of the filters and the pipeline that applies them in sequence,
+with reusable buffers.
+
+.. doxygenfile:: processing_params.hpp
+
+.. doxygenfile:: image_pipeline.hpp
+
 Noise
 -----
 

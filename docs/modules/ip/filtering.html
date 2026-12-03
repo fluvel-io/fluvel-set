@@ -1637,6 +1637,303 @@ when many images are filtered.</p>
 </dd></dl>
 
 </section>
+<section id="processing-pipeline">
+<h2>Processing Pipeline<a class="headerlink" href="#processing-pipeline" title="Link to this heading">#</a></h2>
+<p>The parameters of the filters and the pipeline that applies them in sequence,
+with reusable buffers.</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel__ip"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel_ip</span></span></span><br /></dt>
+<dd><dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParamsE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParamsE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParamsE"></span><span id="fluvel_ip::ProcessingParams"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProcessingParams</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParamsE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;processing_params.hpp&gt;</em></div>
+<p>Parameters controlling the image processing pipeline. </p>
+<p>This structure groups all configurable options for preprocessing operations applied to an image.</p>
+<p>It includes:<ul class="simple">
+<li><p>Noise generation</p></li>
+<li><p>Linear and non-linear filtering</p></li>
+<li><p>Anisotropic diffusion</p></li>
+<li><p>Morphological operations</p></li>
+</ul>
+</p>
+<p>Each operation can be enabled independently. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv">
+<span id="_CPPv3NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv"></span><span id="_CPPv2NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv"></span><span id="fluvel_ip::ProcessingParams::hasActiveProcessingC"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1af4cc315a83c836d39ca1769d79c96af5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasActiveProcessing</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Check if any processing step is active. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true if processing is enabled and at least one operation is active. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17processingEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams17processingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17processingEnabledE"></span><span id="fluvel_ip::ProcessingParams::processingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aef9c03dc6b54ace13c49ba708b598247"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">processingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17processingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Global flag enabling or disabling all processing. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::gaussianNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a72b135b393e84c2d7bf67d2a8b28b7d8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gaussianNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable additive Gaussian noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams11noiseStdDevE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams11noiseStdDevE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams11noiseStdDevE"></span><span id="fluvel_ip::ProcessingParams::noiseStdDev__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a41744fd03cd2517dd0f47df211828ffb"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">noiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE" title="fluvel_ip::ProcessingParams::kDefaultStdNoise"><span class="n"><span class="pre">kDefaultStdNoise</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams11noiseStdDevE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard deviation of Gaussian noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16saltNoiseEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams16saltNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16saltNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::saltNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1accf21b90069cf467a9085de905ad40ee"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16saltNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable impulsive (salt-and-pepper) noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE"></span><span id="fluvel_ip::ProcessingParams::saltNoiseProbability__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae7df1911c3932980890386be75db73ae"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseProbability</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE" title="fluvel_ip::ProcessingParams::kDefaultSaltNoise"><span class="n"><span class="pre">kDefaultSaltNoise</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Probability of salt-and-pepper noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::speckleNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa82cecef67cf10e89d93505894833e4b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable multiplicative speckle noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE"></span><span id="fluvel_ip::ProcessingParams::speckleNoiseStdDev__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9fb5a810531da7268e1b8a646421f64c"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE" title="fluvel_ip::ProcessingParams::kDefaultSpeckleNoise"><span class="n"><span class="pre">kDefaultSpeckleNoise</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard deviation of speckle noise. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams19medianFilterEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams19medianFilterEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams19medianFilterEnabledE"></span><span id="fluvel_ip::ProcessingParams::medianFilterEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1abfd71bb57f2127d4d769cecadf62cc93"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams19medianFilterEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable median filter. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16medianKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams16medianKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16medianKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::medianKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1acf5cba0bc56debed7c8780d697f60f5d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16medianKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kernel size (radius-based) for median filter. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17meanFilterEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams17meanFilterEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17meanFilterEnabledE"></span><span id="fluvel_ip::ProcessingParams::meanFilterEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9e3fad4c32dbaeea013322bcba28b87c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17meanFilterEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable mean (box) filter. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14meanKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams14meanKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14meanKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::meanKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a34380302d8a4d952ac00e8b66518e5f8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14meanKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kernel size (radius-based) for mean filter. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE"></span><span id="fluvel_ip::ProcessingParams::anisotropicDiffusionEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa2a45bba99bb583459cf9a8367718b0f"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">anisotropicDiffusionEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable anisotropic diffusion. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams5anisoE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams5anisoE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams5anisoE"></span><span id="fluvel_ip::ProcessingParams::aniso__filter::AnisoParams"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae926c0a943feb92cf3257d3568164f00"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filterE" title="fluvel_ip::filter"><span class="n"><span class="pre">filter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filter11AnisoParamsE" title="fluvel_ip::filter::AnisoParams"><span class="n"><span class="pre">AnisoParams</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aniso</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams5anisoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Anistropic diffusion parameters. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14openingEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams14openingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14openingEnabledE"></span><span id="fluvel_ip::ProcessingParams::openingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a7728cb2fa8920d5dedb16bf4a4fbc6b1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14openingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable morphological opening. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17openingKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams17openingKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17openingKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::openingKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a732e9d6188df5b5acb233e88f4be8298"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17openingKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kernel size for opening. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14closingEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams14closingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14closingEnabledE"></span><span id="fluvel_ip::ProcessingParams::closingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9d84fa9292035ec617e503e79860d17a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14closingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable morphological closing. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17closingKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams17closingKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17closingKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::closingKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1acb08778c08bbc3e5ab5bdf98f77d90ca"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17closingKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kernel size for closing. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams13topHatEnabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams13topHatEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams13topHatEnabledE"></span><span id="fluvel_ip::ProcessingParams::topHatEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aaf40f4341964e7a1c6182c57a2f2e4fb"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams13topHatEnabledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable top-hat transform. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14useWhiteTopHatE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams14useWhiteTopHatE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14useWhiteTopHatE"></span><span id="fluvel_ip::ProcessingParams::useWhiteTopHat__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a85a68e7def111558408552aaa98f2e0c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">useWhiteTopHat</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE" title="fluvel_ip::ProcessingParams::kDefaultWhiteTopHat"><span class="n"><span class="pre">kDefaultWhiteTopHat</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14useWhiteTopHatE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Select white (true) or black (false) top-hat. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16topHatKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams16topHatKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16topHatKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::topHatKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a0eb48bcbc3e6b1bffe308b72c7fdd945"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16topHatKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kernel size for top-hat. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams16kDefaultDisabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16kDefaultDisabledE"></span><span id="fluvel_ip::ProcessingParams::kDefaultDisabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a29197dced44620ef6c680b4644b431e9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultDisabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE"></span><span id="fluvel_ip::ProcessingParams::kDefaultStdNoise__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae4845f3d9e16e5e386f2f778cd155ea2"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultStdNoise</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">20.f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE"></span><span id="fluvel_ip::ProcessingParams::kDefaultSaltNoise__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a55e62c5c20318cee653699904d52cb9a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultSaltNoise</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.05f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE"></span><span id="fluvel_ip::ProcessingParams::kDefaultSpeckleNoise__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a4b76683cbc38fc2c7fb977a7f0ab3cf3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultSpeckleNoise</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.16f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::kDefaultKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a4f59cc861be92ef43e2bbc85977728a3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE">
+<span id="_CPPv3N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE"></span><span id="fluvel_ip::ProcessingParams::kDefaultWhiteTopHat__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae31569f12f1e07ffa3d554cb92e435f5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultWhiteTopHat</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">true</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel__ip"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel_ip</span></span></span><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipelineE">
+<span id="_CPPv3N9fluvel_ip13ImagePipelineE"></span><span id="_CPPv2N9fluvel_ip13ImagePipelineE"></span><span id="fluvel_ip::ImagePipeline"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImagePipeline</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipelineE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;image_pipeline.hpp&gt;</em></div>
+<p>Image processing pipeline with reusable buffers. </p>
+<p>This class applies a sequence of image processing operations defined by ProcessingParams.</p>
+<p>It uses a double-buffer strategy to avoid unnecessary allocations and to efficiently chain multiple filters.</p>
+<p>Typical usage: <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ImagePipeline</span> <span class="n">pipeline</span><span class="p">;</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">params</span><span class="p">);</span>
+<span class="n">auto</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">outputView</span><span class="p">();</span>
+</pre></div>
+</div>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView">
+<span id="_CPPv3N9fluvel_ip13ImagePipeline5resetERK9ImageView"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline5resetERK9ImageView"></span><span id="fluvel_ip::ImagePipeline::reset__ImageViewCR"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1aa1180d1725b86499cfb43906cc91032f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView" title="Link to this definition">#</a><br /></dt>
+<dd><p>Initialize internal buffers based on input image. </p>
+<p>Allocates or resizes internal buffers to match the input layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Input image. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams">
+<span id="_CPPv3N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"></span><span id="fluvel_ip::ImagePipeline::apply__ImageViewCR.ProcessingParamsCR"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1ada1ce47b2c2c1669a4d2b08d841dacc9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParamsE" title="fluvel_ip::ProcessingParams"><span class="n"><span class="pre">ProcessingParams</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams" title="Link to this definition">#</a><br /></dt>
+<dd><p>Apply processing pipeline to an input image. </p>
+<p>The sequence of operations is controlled by <code class="docutils literal notranslate"><span class="pre">params</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input</strong> – Input image. </p></li>
+<li><p><strong>params</strong> – Processing parameters. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv">
+<span id="_CPPv3NK9fluvel_ip13ImagePipeline10outputViewEv"></span><span id="_CPPv2NK9fluvel_ip13ImagePipeline10outputViewEv"></span><span id="fluvel_ip::ImagePipeline::outputViewC"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a79b02e0bee60a1bc0c2bffff9745e317"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outputView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get a non-owning view of the output image. </p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The returned view is valid only while the pipeline object exists. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ip_core.html#classfluvel__ip_1_1ImageView"><span class="std std-ref">ImageView</span></a> referencing the internal buffer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip13ImagePipeline6outputEv">
+<span id="_CPPv3NK9fluvel_ip13ImagePipeline6outputEv"></span><span id="_CPPv2NK9fluvel_ip13ImagePipeline6outputEv"></span><span id="fluvel_ip::ImagePipeline::outputC"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a517a6e37abf0c8538ef8679315c54e08"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip13ImagePipeline6outputEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the output image with ownership. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reference to the internal <a class="reference internal" href="ip_core.html#classfluvel__ip_1_1ImageOwner"><span class="std std-ref">ImageOwner</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline8bufferA_E">
+<span id="_CPPv3N9fluvel_ip13ImagePipeline8bufferA_E"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline8bufferA_E"></span><span id="fluvel_ip::ImagePipeline::bufferA___ImageOwner"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a2ae343e7a56864374e70df1b5194f28a"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bufferA_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline8bufferA_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>First internal buffer. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline8bufferB_E">
+<span id="_CPPv3N9fluvel_ip13ImagePipeline8bufferB_E"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline8bufferB_E"></span><span id="fluvel_ip::ImagePipeline::bufferB___ImageOwner"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a7cdf914c755b3fcdcf73d5aed6ce0d59"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bufferB_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline8bufferB_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Second internal buffer. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline11currentPtr_E">
+<span id="_CPPv3N9fluvel_ip13ImagePipeline11currentPtr_E"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline11currentPtr_E"></span><span id="fluvel_ip::ImagePipeline::currentPtr___ImageOwnerP"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a3112c4c98041f39e7fd5aae00ba902c5"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">currentPtr_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline11currentPtr_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pointer to the current active buffer. </p>
+<p>This pointer alternates between bufferA_ and bufferB_ during pipeline execution (ping-pong buffering). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="noise">
 <h2>Noise<a class="headerlink" href="#noise" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
@@ -1796,6 +2093,69 @@ when many images are filtered.</p>
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9fluvel_ip5noise11addGaussianEvP1TNSt6size_tEd">
+<span id="_CPPv3I0EN9fluvel_ip5noise11addGaussianEP1TNSt6size_tEd"></span><span id="_CPPv2I0EN9fluvel_ip5noise11addGaussianEP1TNSt6size_tEd"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1_1noise_1aea85027a61e6f767dfdbdc83ea7c3bf5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addGaussian</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN9fluvel_ip5noise11addGaussianEvP1TNSt6size_tEd" title="fluvel_ip::noise::addGaussian::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sigma</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9fluvel_ip5noise11addGaussianEvP1TNSt6size_tEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Adds a Gaussian noise to each voxel. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Voxels. </p></li>
+<li><p><strong>count</strong> – Number of voxels. </p></li>
+<li><p><strong>sigma</strong> – Standard deviation, in the unit of the voxels. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9fluvel_ip5noise12addImpulsiveEvP1TNSt6size_tEddd">
+<span id="_CPPv3I0EN9fluvel_ip5noise12addImpulsiveEP1TNSt6size_tEddd"></span><span id="_CPPv2I0EN9fluvel_ip5noise12addImpulsiveEP1TNSt6size_tEddd"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1_1noise_1a6d7b9d5d45adf437a9bc05d6cc7fd5c0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addImpulsive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN9fluvel_ip5noise12addImpulsiveEvP1TNSt6size_tEddd" title="fluvel_ip::noise::addImpulsive::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">probability</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">low</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">high</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9fluvel_ip5noise12addImpulsiveEvP1TNSt6size_tEddd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Replaces some voxels by the lowest or the highest value (salt-and-pepper noise). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Voxels. </p></li>
+<li><p><strong>count</strong> – Number of voxels. </p></li>
+<li><p><strong>probability</strong> – Probability that a voxel is replaced. </p></li>
+<li><p><strong>low</strong> – Value of the pepper (the lowest intensity of the volume). </p></li>
+<li><p><strong>high</strong> – Value of the salt (the highest intensity of the volume). </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9fluvel_ip5noise10addSpeckleEvP1TNSt6size_tEd">
+<span id="_CPPv3I0EN9fluvel_ip5noise10addSpeckleEP1TNSt6size_tEd"></span><span id="_CPPv2I0EN9fluvel_ip5noise10addSpeckleEP1TNSt6size_tEd"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1_1noise_1a892fa4986601d4f99300436b4a7079c6"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addSpeckle</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN9fluvel_ip5noise10addSpeckleEvP1TNSt6size_tEd" title="fluvel_ip::noise::addSpeckle::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stdDev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9fluvel_ip5noise10addSpeckleEvP1TNSt6size_tEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Multiplies each voxel by a random factor around 1 (speckle noise). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Voxels. </p></li>
+<li><p><strong>count</strong> – Number of voxels. </p></li>
+<li><p><strong>stdDev</strong> – Standard deviation of the factor. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9fluvel_ip5noise9addRicianEvP1TNSt6size_tEd">
+<span id="_CPPv3I0EN9fluvel_ip5noise9addRicianEP1TNSt6size_tEd"></span><span id="_CPPv2I0EN9fluvel_ip5noise9addRicianEP1TNSt6size_tEd"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1_1noise_1a1ed00e7a20126e419c0667b0c2c959a5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addRician</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN9fluvel_ip5noise9addRicianEvP1TNSt6size_tEd" title="fluvel_ip::noise::addRician::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sigma</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9fluvel_ip5noise9addRicianEvP1TNSt6size_tEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Adds a Rician noise: the modulus of the voxel with a Gaussian noise on its real and on its imaginary part. </p>
+<p>It is the noise of a magnitude MRI. The result is never negative, and in the background (low signal) it does not average to zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Voxels. </p></li>
+<li><p><strong>count</strong> – Number of voxels. </p></li>
+<li><p><strong>sigma</strong> – Standard deviation of each part, in the unit of the voxels. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
@@ -1818,6 +2178,20 @@ when many images are filtered.</p>
 </dd></dl>
 
 </div>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip5noise6detailE">
+<span id="_CPPv3N9fluvel_ip5noise6detailE"></span><span id="_CPPv2N9fluvel_ip5noise6detailE"></span><span id="fluvel_ip::noise::detail"></span><span class="target" id="namespacefluvel__ip_1_1noise_1_1detail"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">detail</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip5noise6detailE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9fluvel_ip5noise6detail10fromDoubleE1Td">
+<span id="_CPPv3I0EN9fluvel_ip5noise6detail10fromDoubleEd"></span><span id="_CPPv2I0EN9fluvel_ip5noise6detail10fromDoubleEd"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1_1noise_1_1detail_1abee82754b06133cf403ffa95126ff7be"></span><a class="reference internal" href="#_CPPv4I0EN9fluvel_ip5noise6detail10fromDoubleE1Td" title="fluvel_ip::noise::detail::fromDouble::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fromDouble</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I0EN9fluvel_ip5noise6detail10fromDoubleE1Td" title="Link to this definition">#</a><br /></dt>
+<dd><p>Converts to the voxel type: rounded and clamped for integers, kept for floating point. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -1866,10 +2240,10 @@ when many images are filtered.</p>
 <section id="pipeline">
 <h2>Pipeline<a class="headerlink" href="#pipeline" title="Link to this heading">#</a></h2>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipelineE">
-<span id="_CPPv3N9fluvel_ip13ImagePipelineE"></span><span id="_CPPv2N9fluvel_ip13ImagePipelineE"></span><span id="fluvel_ip::ImagePipeline"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImagePipeline</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipelineE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="classfluvel__ip_1_1ImagePipeline"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImagePipeline</span></span></span><br /></dt>
 <dd><p>Image processing pipeline with reusable buffers. </p>
-<p>This class applies a sequence of image processing operations defined by <a class="reference internal" href="#structfluvel__ip_1_1ProcessingParams"><span class="std std-ref">ProcessingParams</span></a>.</p>
+<p>This class applies a sequence of image processing operations defined by ProcessingParams.</p>
 <p>It uses a double-buffer strategy to avoid unnecessary allocations and to efficiently chain multiple filters.</p>
 <p>Typical usage: <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ImagePipeline</span> <span class="n">pipeline</span><span class="p">;</span>
 <span class="n">pipeline</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
@@ -1881,8 +2255,8 @@ when many images are filtered.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView">
-<span id="_CPPv3N9fluvel_ip13ImagePipeline5resetERK9ImageView"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline5resetERK9ImageView"></span><span id="fluvel_ip::ImagePipeline::reset__ImageViewCR"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1aa1180d1725b86499cfb43906cc91032f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="classfluvel__ip_1_1ImagePipeline_1aa1180d1725b86499cfb43906cc91032f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>Initialize internal buffers based on input image. </p>
 <p>Allocates or resizes internal buffers to match the input layout.</p>
 <dl class="field-list simple">
@@ -1893,8 +2267,8 @@ when many images are filtered.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams">
-<span id="_CPPv3N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"></span><span id="_CPPv2N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"></span><span id="fluvel_ip::ImagePipeline::apply__ImageViewCR.ProcessingParamsCR"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1ada1ce47b2c2c1669a4d2b08d841dacc9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParamsE" title="fluvel_ip::ProcessingParams"><span class="n"><span class="pre">ProcessingParams</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="classfluvel__ip_1_1ImagePipeline_1ada1ce47b2c2c1669a4d2b08d841dacc9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParamsE" title="fluvel_ip::ProcessingParams"><span class="n"><span class="pre">ProcessingParams</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>Apply processing pipeline to an input image. </p>
 <p>The sequence of operations is controlled by <code class="docutils literal notranslate"><span class="pre">params</span></code>.</p>
 <dl class="field-list simple">
@@ -1908,8 +2282,8 @@ when many images are filtered.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv">
-<span id="_CPPv3NK9fluvel_ip13ImagePipeline10outputViewEv"></span><span id="_CPPv2NK9fluvel_ip13ImagePipeline10outputViewEv"></span><span id="fluvel_ip::ImagePipeline::outputViewC"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a79b02e0bee60a1bc0c2bffff9745e317"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outputView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="classfluvel__ip_1_1ImagePipeline_1a79b02e0bee60a1bc0c2bffff9745e317"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outputView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><br /></dt>
 <dd><p>Get a non-owning view of the output image. </p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -1923,8 +2297,8 @@ when many images are filtered.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip13ImagePipeline6outputEv">
-<span id="_CPPv3NK9fluvel_ip13ImagePipeline6outputEv"></span><span id="_CPPv2NK9fluvel_ip13ImagePipeline6outputEv"></span><span id="fluvel_ip::ImagePipeline::outputC"></span><span class="target" id="classfluvel__ip_1_1ImagePipeline_1a517a6e37abf0c8538ef8679315c54e08"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip13ImagePipeline6outputEv" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="classfluvel__ip_1_1ImagePipeline_1a517a6e37abf0c8538ef8679315c54e08"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><br /></dt>
 <dd><p>Get the output image with ownership. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1937,8 +2311,8 @@ when many images are filtered.</p>
 </dd></dl>
 
 <dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParamsE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParamsE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParamsE"></span><span id="fluvel_ip::ProcessingParams"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProcessingParams</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParamsE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProcessingParams</span></span></span><br /></dt>
 <dd><p>Parameters controlling the image processing pipeline. </p>
 <p>This structure groups all configurable options for preprocessing operations applied to an image.</p>
 <p>It includes:<ul class="simple">
@@ -1952,8 +2326,8 @@ when many images are filtered.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv">
-<span id="_CPPv3NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv"></span><span id="_CPPv2NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv"></span><span id="fluvel_ip::ProcessingParams::hasActiveProcessingC"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1af4cc315a83c836d39ca1769d79c96af5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasActiveProcessing</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1af4cc315a83c836d39ca1769d79c96af5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasActiveProcessing</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><br /></dt>
 <dd><p>Check if any processing step is active. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1966,122 +2340,122 @@ when many images are filtered.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17processingEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams17processingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17processingEnabledE"></span><span id="fluvel_ip::ProcessingParams::processingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aef9c03dc6b54ace13c49ba708b598247"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">processingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17processingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1aef9c03dc6b54ace13c49ba708b598247"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">processingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Global flag enabling or disabling all processing. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::gaussianNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a72b135b393e84c2d7bf67d2a8b28b7d8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gaussianNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams20gaussianNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a72b135b393e84c2d7bf67d2a8b28b7d8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gaussianNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable additive Gaussian noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams11noiseStdDevE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams11noiseStdDevE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams11noiseStdDevE"></span><span id="fluvel_ip::ProcessingParams::noiseStdDev__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a41744fd03cd2517dd0f47df211828ffb"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">noiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultStdNoise</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams11noiseStdDevE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a41744fd03cd2517dd0f47df211828ffb"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">noiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE" title="fluvel_ip::ProcessingParams::kDefaultStdNoise"><span class="n"><span class="pre">kDefaultStdNoise</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Standard deviation of Gaussian noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16saltNoiseEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams16saltNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16saltNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::saltNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1accf21b90069cf467a9085de905ad40ee"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16saltNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1accf21b90069cf467a9085de905ad40ee"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable impulsive (salt-and-pepper) noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE"></span><span id="fluvel_ip::ProcessingParams::saltNoiseProbability__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae7df1911c3932980890386be75db73ae"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseProbability</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultSaltNoise</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams20saltNoiseProbabilityE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae7df1911c3932980890386be75db73ae"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saltNoiseProbability</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE" title="fluvel_ip::ProcessingParams::kDefaultSaltNoise"><span class="n"><span class="pre">kDefaultSaltNoise</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Probability of salt-and-pepper noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE"></span><span id="fluvel_ip::ProcessingParams::speckleNoiseEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa82cecef67cf10e89d93505894833e4b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams19speckleNoiseEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa82cecef67cf10e89d93505894833e4b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable multiplicative speckle noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE"></span><span id="fluvel_ip::ProcessingParams::speckleNoiseStdDev__float"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9fb5a810531da7268e1b8a646421f64c"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultSpeckleNoise</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams18speckleNoiseStdDevE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9fb5a810531da7268e1b8a646421f64c"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speckleNoiseStdDev</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE" title="fluvel_ip::ProcessingParams::kDefaultSpeckleNoise"><span class="n"><span class="pre">kDefaultSpeckleNoise</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Standard deviation of speckle noise. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams19medianFilterEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams19medianFilterEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams19medianFilterEnabledE"></span><span id="fluvel_ip::ProcessingParams::medianFilterEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1abfd71bb57f2127d4d769cecadf62cc93"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams19medianFilterEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1abfd71bb57f2127d4d769cecadf62cc93"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable median filter. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16medianKernelSizeE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams16medianKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16medianKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::medianKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1acf5cba0bc56debed7c8780d697f60f5d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultKernelSize</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16medianKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1acf5cba0bc56debed7c8780d697f60f5d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">medianKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Kernel size (radius-based) for median filter. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17meanFilterEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams17meanFilterEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17meanFilterEnabledE"></span><span id="fluvel_ip::ProcessingParams::meanFilterEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9e3fad4c32dbaeea013322bcba28b87c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17meanFilterEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9e3fad4c32dbaeea013322bcba28b87c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanFilterEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable mean (box) filter. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14meanKernelSizeE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams14meanKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14meanKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::meanKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a34380302d8a4d952ac00e8b66518e5f8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultKernelSize</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14meanKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a34380302d8a4d952ac00e8b66518e5f8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Kernel size (radius-based) for mean filter. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE"></span><span id="fluvel_ip::ProcessingParams::anisotropicDiffusionEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa2a45bba99bb583459cf9a8367718b0f"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">anisotropicDiffusionEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams27anisotropicDiffusionEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1aa2a45bba99bb583459cf9a8367718b0f"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">anisotropicDiffusionEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable anisotropic diffusion. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams5anisoE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams5anisoE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams5anisoE"></span><span id="fluvel_ip::ProcessingParams::aniso__filter::AnisoParams"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae926c0a943feb92cf3257d3568164f00"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filterE" title="fluvel_ip::filter"><span class="n"><span class="pre">filter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filter11AnisoParamsE" title="fluvel_ip::filter::AnisoParams"><span class="n"><span class="pre">AnisoParams</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aniso</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams5anisoE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1ae926c0a943feb92cf3257d3568164f00"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filterE" title="fluvel_ip::filter"><span class="n"><span class="pre">filter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip6filter11AnisoParamsE" title="fluvel_ip::filter::AnisoParams"><span class="n"><span class="pre">AnisoParams</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aniso</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Anistropic diffusion parameters. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14openingEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams14openingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14openingEnabledE"></span><span id="fluvel_ip::ProcessingParams::openingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a7728cb2fa8920d5dedb16bf4a4fbc6b1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14openingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a7728cb2fa8920d5dedb16bf4a4fbc6b1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable morphological opening. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17openingKernelSizeE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams17openingKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17openingKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::openingKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a732e9d6188df5b5acb233e88f4be8298"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultKernelSize</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17openingKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a732e9d6188df5b5acb233e88f4be8298"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">openingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Kernel size for opening. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14closingEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams14closingEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14closingEnabledE"></span><span id="fluvel_ip::ProcessingParams::closingEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9d84fa9292035ec617e503e79860d17a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14closingEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a9d84fa9292035ec617e503e79860d17a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable morphological closing. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams17closingKernelSizeE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams17closingKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams17closingKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::closingKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1acb08778c08bbc3e5ab5bdf98f77d90ca"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultKernelSize</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams17closingKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1acb08778c08bbc3e5ab5bdf98f77d90ca"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">closingKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Kernel size for closing. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams13topHatEnabledE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams13topHatEnabledE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams13topHatEnabledE"></span><span id="fluvel_ip::ProcessingParams::topHatEnabled__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1aaf40f4341964e7a1c6182c57a2f2e4fb"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultDisabled</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams13topHatEnabledE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1aaf40f4341964e7a1c6182c57a2f2e4fb"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatEnabled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE" title="fluvel_ip::ProcessingParams::kDefaultDisabled"><span class="n"><span class="pre">kDefaultDisabled</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Enable top-hat transform. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams14useWhiteTopHatE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams14useWhiteTopHatE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams14useWhiteTopHatE"></span><span id="fluvel_ip::ProcessingParams::useWhiteTopHat__b"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a85a68e7def111558408552aaa98f2e0c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">useWhiteTopHat</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultWhiteTopHat</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams14useWhiteTopHatE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a85a68e7def111558408552aaa98f2e0c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">useWhiteTopHat</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE" title="fluvel_ip::ProcessingParams::kDefaultWhiteTopHat"><span class="n"><span class="pre">kDefaultWhiteTopHat</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Select white (true) or black (false) top-hat. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16ProcessingParams16topHatKernelSizeE">
-<span id="_CPPv3N9fluvel_ip16ProcessingParams16topHatKernelSizeE"></span><span id="_CPPv2N9fluvel_ip16ProcessingParams16topHatKernelSizeE"></span><span id="fluvel_ip::ProcessingParams::topHatKernelSize__i"></span><span class="target" id="structfluvel__ip_1_1ProcessingParams_1a0eb48bcbc3e6b1bffe308b72c7fdd945"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">kDefaultKernelSize</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16ProcessingParams16topHatKernelSizeE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp">
+<span class="target" id="structfluvel__ip_1_1ProcessingParams_1a0eb48bcbc3e6b1bffe308b72c7fdd945"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">topHatKernelSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE" title="fluvel_ip::ProcessingParams::kDefaultKernelSize"><span class="n"><span class="pre">kDefaultKernelSize</span></span></a><span class="p"><span class="pre">}</span></span><br /></dt>
 <dd><p>Kernel size for top-hat. </p>
 </dd></dl>
 
@@ -2273,39 +2647,7 @@ when many images are filtered.</p>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise">Noise</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noiseE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::noise</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise8gaussianERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">gaussian()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise8gaussianERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">gaussian()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise9impulsiveERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">impulsive()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise9impulsiveERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">impulsive()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise14speckleUniformERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">speckleUniform()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise14speckleUniformERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">speckleUniform()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise12speckleGammaERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">speckleGamma()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise12speckleGammaERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">speckleGamma()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise3rngEv"><code class="docutils literal notranslate"><span class="pre">rng()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise26kDefaultGaussianSigmaNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultGaussianSigmaNoise</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise22kDefaultImpulsiveNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultImpulsiveNoise</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise20kDefaultSpeckleNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultSpeckleNoise</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pixel-wise-operations">Pixel-wise Operations</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip9pixelwiseE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::pixelwise</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip9pixelwise8subtractERK9ImageViewRK9ImageViewR10ImageOwner"><code class="docutils literal notranslate"><span class="pre">subtract()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline">Pipeline</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipelineE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ImagePipeline</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv"><code class="docutils literal notranslate"><span class="pre">outputView()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip13ImagePipeline6outputEv"><code class="docutils literal notranslate"><span class="pre">output()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processing-pipeline">Processing Pipeline</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParamsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ProcessingParams</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip16ProcessingParams19hasActiveProcessingEv"><code class="docutils literal notranslate"><span class="pre">hasActiveProcessing()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams17processingEnabledE"><code class="docutils literal notranslate"><span class="pre">processingEnabled</span></code></a></li>
@@ -2328,10 +2670,60 @@ when many images are filtered.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams13topHatEnabledE"><code class="docutils literal notranslate"><span class="pre">topHatEnabled</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams14useWhiteTopHatE"><code class="docutils literal notranslate"><span class="pre">useWhiteTopHat</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams16topHatKernelSizeE"><code class="docutils literal notranslate"><span class="pre">topHatKernelSize</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultDisabledE"><code class="docutils literal notranslate"><span class="pre">kDefaultDisabled</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams16kDefaultStdNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultStdNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams17kDefaultSaltNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultSaltNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams20kDefaultSpeckleNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultSpeckleNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams18kDefaultKernelSizeE"><code class="docutils literal notranslate"><span class="pre">kDefaultKernelSize</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16ProcessingParams19kDefaultWhiteTopHatE"><code class="docutils literal notranslate"><span class="pre">kDefaultWhiteTopHat</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipelineE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ImagePipeline</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline5resetERK9ImageView"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline5applyERK9ImageViewRK16ProcessingParams"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip13ImagePipeline10outputViewEv"><code class="docutils literal notranslate"><span class="pre">outputView()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip13ImagePipeline6outputEv"><code class="docutils literal notranslate"><span class="pre">output()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline8bufferA_E"><code class="docutils literal notranslate"><span class="pre">bufferA_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline8bufferB_E"><code class="docutils literal notranslate"><span class="pre">bufferB_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip13ImagePipeline11currentPtr_E"><code class="docutils literal notranslate"><span class="pre">currentPtr_</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise">Noise</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noiseE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::noise</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise8gaussianERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">gaussian()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise8gaussianERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">gaussian()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise9impulsiveERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">impulsive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise9impulsiveERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">impulsive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise14speckleUniformERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">speckleUniform()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise14speckleUniformERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">speckleUniform()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise12speckleGammaERK9ImageViewf"><code class="docutils literal notranslate"><span class="pre">speckleGamma()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise12speckleGammaERK9ImageViewR10ImageOwnerf"><code class="docutils literal notranslate"><span class="pre">speckleGamma()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise3rngEv"><code class="docutils literal notranslate"><span class="pre">rng()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN9fluvel_ip5noise11addGaussianEvP1TNSt6size_tEd"><code class="docutils literal notranslate"><span class="pre">addGaussian()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN9fluvel_ip5noise12addImpulsiveEvP1TNSt6size_tEddd"><code class="docutils literal notranslate"><span class="pre">addImpulsive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN9fluvel_ip5noise10addSpeckleEvP1TNSt6size_tEd"><code class="docutils literal notranslate"><span class="pre">addSpeckle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN9fluvel_ip5noise9addRicianEvP1TNSt6size_tEd"><code class="docutils literal notranslate"><span class="pre">addRician()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise26kDefaultGaussianSigmaNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultGaussianSigmaNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise22kDefaultImpulsiveNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultImpulsiveNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise20kDefaultSpeckleNoiseE"><code class="docutils literal notranslate"><span class="pre">kDefaultSpeckleNoise</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5noise6detailE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::noise::detail</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN9fluvel_ip5noise6detail10fromDoubleE1Td"><code class="docutils literal notranslate"><span class="pre">fromDouble()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pixel-wise-operations">Pixel-wise Operations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip9pixelwiseE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::pixelwise</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip9pixelwise8subtractERK9ImageViewRK9ImageViewR10ImageOwner"><code class="docutils literal notranslate"><span class="pre">subtract()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline">Pipeline</a></li>
 </ul>
   </nav></div>
 

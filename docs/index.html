@@ -520,11 +520,13 @@ Qt is used only for visualization and interaction.</p>
 <li><p>Qt6 (Core, Gui, Widgets, Multimedia, MultimediaWidgets, Svg, LinguistTools),
 Qt 6.7 or later (required for <code class="docutils literal notranslate"><span class="pre">QIcon::ThemeIcon</span></code>), tested with Qt 6.9 and 6.11</p></li>
 </ul>
-<p>Optional:</p>
+<p>Optional (see <a class="reference internal" href="#build-options"><span class="xref myst">Build options</span></a>):</p>
 <ul class="simple">
+<li><p>Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
+On Linux, GuiPrivate also needs <code class="docutils literal notranslate"><span class="pre">libxkbcommon</span></code> development files.</p></li>
+<li><p>zlib, to read the compressed (gzip) NRRD and MetaImage volumes.</p></li>
 <li><p>FFmpeg development libraries (<code class="docutils literal notranslate"><span class="pre">libavformat</span></code>, <code class="docutils literal notranslate"><span class="pre">libavcodec</span></code>, <code class="docutils literal notranslate"><span class="pre">libavutil</span></code>,
-<code class="docutils literal notranslate"><span class="pre">libswscale</span></code>) to enable video recording and export.
-Off by default; enable it with <code class="docutils literal notranslate"><span class="pre">-DFLUVEL_ENABLE_FFMPEG=ON</span></code>.
+<code class="docutils literal notranslate"><span class="pre">libswscale</span></code>), to record and export videos.
 FFmpeg is found with pkg-config on Linux and macOS, and through Conan
 on Windows.</p></li>
 </ul>
@@ -552,6 +554,57 @@ on Windows.</p></li>
 
 cmake<span class="w"> </span>--build<span class="w"> </span>build
 ./build/src/app/fluvel-set
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="build-options">
+<h3>Build options<a class="headerlink" href="#build-options" title="Link to this heading">#</a></h3>
+<p>The features of the desktop application can be switched off to get a smaller application.
+They are all <code class="docutils literal notranslate"><span class="pre">ON</span></code> by default.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Feature when <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></th>
+<th class="head"><p>Needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_CAMERA_SOURCE</span></code></p></td>
+<td><p>Camera video source</p></td>
+<td><p>Qt Multimedia</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_MEDIA_SOURCE</span></code></p></td>
+<td><p>Video file source</p></td>
+<td><p>Qt Multimedia</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_SESSION</span></code></p></td>
+<td><p>Volume session (slices, projection)</p></td>
+<td><p>zlib (optional)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_RENDERING_3D</span></code></p></td>
+<td><p>3D rendering of a volume</p></td>
+<td><p>Qt GuiPrivate, Qt Shader Tools</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VIDEO_EXPORT</span></code></p></td>
+<td><p>Video recording and export</p></td>
+<td><p>FFmpeg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A feature that is switched <code class="docutils literal notranslate"><span class="pre">ON</span></code> but whose library is not found is <strong>disabled with a
+CMake warning</strong>, so that the project still builds on a minimal setup (for example in
+Qt Creator). The 3D rendering is only available with the volume session, and the video
+window needs both video sources.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES</span></code> turns this warning into a configuration error.
+It is <code class="docutils literal notranslate"><span class="pre">ON</span></code> when the <code class="docutils literal notranslate"><span class="pre">CI</span></code> environment variable is set, and is passed explicitly by the
+repository workflows, which always build the complete application: a missing library
+makes the build fail instead of silently removing a feature.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_BUILD_APP<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_ENABLE_VOLUME_RENDERING_3D<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DFLUVEL_ENABLE_VIDEO_EXPORT<span class="o">=</span>OFF
 </pre></div>
 </div>
 </section>
@@ -630,6 +683,7 @@ widely used in research and academic software.</p>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#threads-and-data-flow">Threads and data flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#video-session">Video session</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#image-session">Image session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#volume-session">Volume session</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#settings-preview">Settings preview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#hausdorff-comparison">Hausdorff comparison</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#recording">Recording</a></li>
@@ -647,6 +701,7 @@ widely used in research and academic software.</p>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#smoothing">Smoothing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#anisotropic-diffusion">Anisotropic Diffusion</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#morphology">Morphology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#processing-pipeline">Processing Pipeline</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#noise">Noise</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#pixel-wise-operations">Pixel-wise Operations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/filtering.html#pipeline">Pipeline</a></li>
@@ -671,6 +726,37 @@ widely used in research and academic software.</p>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip22formatFromChannelCountEi"><code class="docutils literal notranslate"><span class="pre">formatFromChannelCount()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip9ImageViewE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ImageView</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ImageOwner</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip10VolumeAxisE"><code class="docutils literal notranslate"><span class="pre">VolumeAxis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip10VolumeViewE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VolumeView</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip12VoxelSpacingE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VoxelSpacing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip11VolumeOwnerE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VolumeOwner</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip10valueRangeENSt4pairIddEERK10VolumeViewI1TE"><code class="docutils literal notranslate"><span class="pre">valueRange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip14voxelHistogramE14VoxelHistogramRK10VolumeViewI1TEddNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">voxelHistogram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip12sliceToGray8E10ImageOwnerRK10VolumeViewI1TE10VolumeAxisiRK11VoxelWindow"><code class="docutils literal notranslate"><span class="pre">sliceToGray8()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip16reduceProjectionERK15VoxelProjectionib"><code class="docutils literal notranslate"><span class="pre">reduceProjection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip17maximumProjectionE15VoxelProjectionRK10VolumeViewI1TE10VolumeAxis"><code class="docutils literal notranslate"><span class="pre">maximumProjection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip17projectionToGray8ERK15VoxelProjectionRK11VoxelWindow"><code class="docutils literal notranslate"><span class="pre">projectionToGray8()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip14VoxelHistogramE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VoxelHistogram</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip15VoxelProjectionE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VoxelProjection</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip11VoxelWindowE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VoxelWindow</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detailE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::detail</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip10RenderModeE"><code class="docutils literal notranslate"><span class="pre">RenderMode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip17projectIndexPointERK17VolumeRenderFrameRK12VoxelSpacingiiiRK16ProjectionCameraiidddd"><code class="docutils literal notranslate"><span class="pre">projectIndexPoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip12cameraMatrixERK16ProjectionCamera"><code class="docutils literal notranslate"><span class="pre">cameraMatrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip23renderMaximumProjectionE15VoxelProjectionRK10VolumeViewI1TERK17VolumeRenderFrameRK16ProjectionCameraiidRK13RenderOptions"><code class="docutils literal notranslate"><span class="pre">renderMaximumProjection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip18renderPlaneOverlayERK17VolumeRenderFrameRK12VoxelSpacingiiiRK16ProjectionCameraiidRKNSt5arrayIdXL3EEEERKNSt5arrayINSt5arrayINSt7uint8_tEXL3EEEEXL3EEEEPK15VoxelProjectiond"><code class="docutils literal notranslate"><span class="pre">renderPlaneOverlay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip18renderVoxelSurfaceERK17VolumeRenderFrameRK12VoxelSpacingiiiRK16ProjectionCameraiidRKNSt6vectorI10VoxelIndexEERKNSt5arrayINSt7uint8_tEXL3EEEEidNSt6size_tEPK15VoxelProjectiond"><code class="docutils literal notranslate"><span class="pre">renderVoxelSurface()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_5VoxelEN9fluvel_ip15reduceByMaximumE11VolumeOwnerI1TERK10VolumeViewI1TEPKNSt6atomicIbEEdd"><code class="docutils literal notranslate"><span class="pre">reduceByMaximum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip14kVoxelLayerGapE"><code class="docutils literal notranslate"><span class="pre">kVoxelLayerGap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip17kVoxelHiddenShareE"><code class="docutils literal notranslate"><span class="pre">kVoxelHiddenShare</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip18kVoxelSurfaceAlphaE"><code class="docutils literal notranslate"><span class="pre">kVoxelSurfaceAlpha</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip16ProjectionCameraE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ProjectionCamera</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip13RenderOptionsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::RenderOptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip11ScreenPointE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ScreenPoint</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip17VolumeRenderFrameE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VolumeRenderFrame</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip10VoxelIndexE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::VoxelIndex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detail10kLocalFallE"><code class="docutils literal notranslate"><span class="pre">kLocalFall</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detail4Vec3E"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::detail::Vec3</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip18convertRgbFToBgr32ERK6Grid2DI5Rgb_fER10ImageOwner"><code class="docutils literal notranslate"><span class="pre">convertRgbFToBgr32()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip9Point2D_iE"><code class="docutils literal notranslate"><span class="pre">Point2D_i</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip9Point2D_fE"><code class="docutils literal notranslate"><span class="pre">Point2D_f</span></code></a></li>
@@ -690,10 +776,22 @@ widely used in research and academic software.</p>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_10ArithmeticEN9fluvel_ip3RgbE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::Rgb</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip5Xyz_fE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::Xyz_f</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip5colorE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::color</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE"><code class="docutils literal notranslate"><span class="pre">Offset</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip12fullyInside8Eiiii"><code class="docutils literal notranslate"><span class="pre">fullyInside8()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_iEN9fluvel_ip11faceOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEmlL2E1NEEEv"><code class="docutils literal notranslate"><span class="pre">faceOffsets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_i_iEN9fluvel_ip15neighborOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEclN6detail13neighborCountE1N1MEEEEv"><code class="docutils literal notranslate"><span class="pre">neighborOffsets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_iEN9fluvel_ip11fullyInsideEbRK6OffsetI1NERK6OffsetI1NE"><code class="docutils literal notranslate"><span class="pre">fullyInside()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_iEN9fluvel_ip7shiftedE6OffsetI1NERK6OffsetI1NERK6OffsetI1NE"><code class="docutils literal notranslate"><span class="pre">shifted()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_iEN9fluvel_ip8inBoundsEbRK6OffsetI1NERK6OffsetI1NE"><code class="docutils literal notranslate"><span class="pre">inBounds()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip11kNeighbors4E"><code class="docutils literal notranslate"><span class="pre">kNeighbors4</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip15kNeighbors4DiagE"><code class="docutils literal notranslate"><span class="pre">kNeighbors4Diag</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip5Vec2iE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::Vec2i</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detail6power3Ei"><code class="docutils literal notranslate"><span class="pre">power3()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detail8binomialEii"><code class="docutils literal notranslate"><span class="pre">binomial()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip6detail13neighborCountEii"><code class="docutils literal notranslate"><span class="pre">neighborCount()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_NSt6size_tE_NSt6size_tEEN9fluvel_ip6detail8sameAs2DEbRKNSt5arrayI5Vec2i5CountEERKNSt5arrayI6OffsetIXL2EEE12GenericCountEENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">sameAs2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I_NSt6size_tE_NSt6size_tEEN9fluvel_ip6detail18distinctAndNonZeroEbRKNSt5arrayINSt5arrayIi3DimEE5CountEE"><code class="docutils literal notranslate"><span class="pre">distinctAndNonZero()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4I0_iEN9fluvel_ip9floodFillEvR4GridI1T1NERK6OffsetI1NERK1TRK1T"><code class="docutils literal notranslate"><span class="pre">floodFill()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules/ip/ip_core.html#_CPPv4N9fluvel_ip12ElapsedTimerE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::ElapsedTimer</span></code></a></li>
 </ul>
 </li>
@@ -768,6 +866,7 @@ widely used in research and academic software.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-desktop-application">Build desktop application</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">Build options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-python-bindings">Build Python bindings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-everything">Build everything</a></li>
 </ul>

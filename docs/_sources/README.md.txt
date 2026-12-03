@@ -215,11 +215,13 @@ Additional dependencies:
 - Qt6 (Core, Gui, Widgets, Multimedia, MultimediaWidgets, Svg, LinguistTools),
   Qt 6.7 or later (required for `QIcon::ThemeIcon`), tested with Qt 6.9 and 6.11
 
-Optional:
+Optional (see [Build options](#build-options)):
 
+- Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
+  On Linux, GuiPrivate also needs `libxkbcommon` development files.
+- zlib, to read the compressed (gzip) NRRD and MetaImage volumes.
 - FFmpeg development libraries (`libavformat`, `libavcodec`, `libavutil`,
-  `libswscale`) to enable video recording and export.
-  Off by default; enable it with `-DFLUVEL_ENABLE_FFMPEG=ON`.
+  `libswscale`), to record and export videos.
   FFmpeg is found with pkg-config on Linux and macOS, and through Conan
   on Windows.
 
@@ -246,6 +248,38 @@ cmake -S . -B build \
 
 cmake --build build
 ./build/src/app/fluvel-set
+```
+
+---
+
+### Build options
+
+The features of the desktop application can be switched off to get a smaller application.
+They are all `ON` by default.
+
+| Option | Feature when `ON` | Needs |
+|---|---|---|
+| `FLUVEL_ENABLE_CAMERA_SOURCE` | Camera video source | Qt Multimedia |
+| `FLUVEL_ENABLE_MEDIA_SOURCE` | Video file source | Qt Multimedia |
+| `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib (optional) |
+| `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools |
+| `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
+
+A feature that is switched `ON` but whose library is not found is **disabled with a
+CMake warning**, so that the project still builds on a minimal setup (for example in
+Qt Creator). The 3D rendering is only available with the volume session, and the video
+window needs both video sources.
+
+`FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES` turns this warning into a configuration error.
+It is `ON` when the `CI` environment variable is set, and is passed explicitly by the
+repository workflows, which always build the complete application: a missing library
+makes the build fail instead of silently removing a feature.
+
+```bash
+cmake -S . -B build \
+    -DFLUVEL_BUILD_APP=ON \
+    -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=OFF \
+    -DFLUVEL_ENABLE_VIDEO_EXPORT=OFF
 ```
 
 ---

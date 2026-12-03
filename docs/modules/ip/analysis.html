@@ -512,8 +512,8 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>gridWidth</strong> – Grid width. </p></li>
-<li><p><strong>gridHeight</strong> – Grid height. </p></li>
+<li><p><strong>gridWidth</strong> – <a class="reference internal" href="ip_core.html#classfluvel__ip_1_1Grid"><span class="std std-ref">Grid</span></a> width. </p></li>
+<li><p><strong>gridHeight</strong> – <a class="reference internal" href="ip_core.html#classfluvel__ip_1_1Grid"><span class="std std-ref">Grid</span></a> height. </p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -673,6 +673,105 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <p>When false (default), distances are measured in absolute pixel coordinates, which is the usual definition (MONAI, MedPy, SimpleITK…): a translation between the shapes increases the distance.</p>
 <p>When true, every point is expressed relatively to the centroid of its own shape, so only the difference of shape is measured. The translation is available through <a class="reference internal" href="#classfluvel__ip_1_1HausdorffDistance_1a9e8dee6140b3737fbdb501d846645104"><span class="std std-ref">HausdorffDistance::centroidsDistance()</span></a>. </p>
 </dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel__ip"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel_ip</span></span></span><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE">
+<span id="_CPPv3I_iEN9fluvel_ip16BoundedHausdorffE"></span><span id="_CPPv2I_iEN9fluvel_ip16BoundedHausdorffE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classfluvel__ip_1_1BoundedHausdorff"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BoundedHausdorff</span></span></span><a class="headerlink" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;bounded_hausdorff.hpp&gt;</em></div>
+<p>Hausdorff distance between two sets of points of a grid, capped at a maximum distance. </p>
+<p>The stopping condition of the active contour only needs to know whether the distance is below a small threshold, so the distance is not computed beyond <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>. This keeps the cost proportional to the number of points, whatever the size of the sets: an exact Hausdorff distance between two surfaces of tens of thousands of voxels would compare every pair.</p>
+<p>The points of one set are marked in a grid. The nearest marked point of every point of the other set is searched among the offsets of a ball, by increasing distance, so a nearby point is found after a few tests. The distances are Euclidean, in grid units.</p>
+<p>The object keeps its buffers (the mark grid and the offsets of the ball) between two calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid. </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff8distanceERK18BasicContourPointsI1NERK18BasicContourPointsI1NERK6OffsetI1NEf">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff8distanceERK18BasicContourPointsI1NERK18BasicContourPointsI1NERK6OffsetI1NEf"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff8distanceERK18BasicContourPointsI1NERK18BasicContourPointsI1NERK6OffsetI1NEf"></span><span id="fluvel_ip::BoundedHausdorff::distance__BasicContourPoints:N:CR.BasicContourPoints:N:CR.Offset:N:CR.float"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a909220c73393cc157c1c701176442412"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distance</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="segmentation.html#_CPPv4I_iEN9fluvel_ip18BasicContourPointsE" title="fluvel_ip::BasicContourPoints"><span class="n"><span class="pre">BasicContourPoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="segmentation.html#_CPPv4I_iEN9fluvel_ip18BasicContourPointsE" title="fluvel_ip::BasicContourPoints"><span class="n"><span class="pre">BasicContourPoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">b</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">extents</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxDistance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff8distanceERK18BasicContourPointsI1NERK18BasicContourPointsI1NERK6OffsetI1NEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hausdorff distance between two sets of points, capped at <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> – First set of points, inside the grid. </p></li>
+<li><p><strong>b</strong> – Second set of points, inside the grid. </p></li>
+<li><p><strong>extents</strong> – Size of the grid. </p></li>
+<li><p><strong>maxDistance</strong> – Distance from which the result is no longer computed. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The distance when it is below <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>, else <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>. NaN when a set is empty. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff7prepareERK6OffsetI1NEf">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff7prepareERK6OffsetI1NEf"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff7prepareERK6OffsetI1NEf"></span><span id="fluvel_ip::BoundedHausdorff::prepare__Offset:N:CR.float"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1aa80da6455d6d06abb431a7ada49a2da8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">prepare</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">extents</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxDistance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff7prepareERK6OffsetI1NEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sizes the mark grid and builds the offsets of the ball of radius <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff9buildBallEf">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff9buildBallEf"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff9buildBallEf"></span><span id="fluvel_ip::BoundedHausdorff::buildBall__float"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a589b9133325e6aadfa6f0a0146f9a044"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">buildBall</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">radius</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff9buildBallEf" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff4markERK18BasicContourPointsI1NENSt7uint8_tE">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff4markERK18BasicContourPointsI1NENSt7uint8_tE"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff4markERK18BasicContourPointsI1NENSt7uint8_tE"></span><span id="fluvel_ip::BoundedHausdorff::mark__BasicContourPoints:N:CR.std::uint8_t"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a317608454d2a4d318a5873ebfa44c987"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="segmentation.html#_CPPv4I_iEN9fluvel_ip18BasicContourPointsE" title="fluvel_ip::BasicContourPoints"><span class="n"><span class="pre">BasicContourPoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">points</span></span>, <a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff4markERK18BasicContourPointsI1NENSt7uint8_tE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip16BoundedHausdorff16directedDistanceERK18BasicContourPointsI1NEf">
+<span id="_CPPv3NK9fluvel_ip16BoundedHausdorff16directedDistanceERK18BasicContourPointsI1NEf"></span><span id="_CPPv2NK9fluvel_ip16BoundedHausdorff16directedDistanceERK18BasicContourPointsI1NEf"></span><span id="fluvel_ip::BoundedHausdorff::directedDistance__BasicContourPoints:N:CR.floatC"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a61e86fff4126c62d8fe93e3c2ac4ffd2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">directedDistance</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="segmentation.html#_CPPv4I_iEN9fluvel_ip18BasicContourPointsE" title="fluvel_ip::BasicContourPoints"><span class="n"><span class="pre">BasicContourPoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">from</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxDistance</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip16BoundedHausdorff16directedDistanceERK18BasicContourPointsI1NEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>Largest distance from a point of <code class="docutils literal notranslate"><span class="pre">from</span></code> to the marked points (capped at <code class="docutils literal notranslate"><span class="pre">maxDistance</span></code>). </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff6marks_E">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff6marks_E"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff6marks_E"></span><span id="fluvel_ip::BoundedHausdorff::marks___Grid:std::uint8_t.N:"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a987f698196b6311023d576611e3b4f90"></span><a class="reference internal" href="ip_core.html#_CPPv4I0_iEN9fluvel_ip4GridE" title="fluvel_ip::Grid"><span class="n"><span class="pre">Grid</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">marks_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff6marks_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff5ball_E">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff5ball_E"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff5ball_E"></span><span id="fluvel_ip::BoundedHausdorff::ball___std::vector:Offset:N::"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a29e6a27d2a806bfb64b097414c36e8dc"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ball_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff5ball_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff10ballNorms_E">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff10ballNorms_E"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff10ballNorms_E"></span><span id="fluvel_ip::BoundedHausdorff::ballNorms___std::vector:float:"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1ae3143bf5bb7ce7ebcb548cdbdea3a3af"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ballNorms_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff10ballNorms_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff11ballRadius_E">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff11ballRadius_E"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff11ballRadius_E"></span><span id="fluvel_ip::BoundedHausdorff::ballRadius___float"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a8e0a68e68673eedbf98eb42974a9ab62"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ballRadius_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff11ballRadius_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-static-functions">Private Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE">
+<span id="_CPPv3N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE"></span><span id="_CPPv2N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE"></span><span id="fluvel_ip::BoundedHausdorff::norm2__Offset:N:CR"></span><span class="target" id="classfluvel__ip_1_1BoundedHausdorff_1a84d50b5c6de202871dc60fe1e574f50f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">norm2</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE" title="fluvel_ip::BoundedHausdorff::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
 
 </div>
 </dd></dl>
@@ -931,6 +1030,19 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::HausdorffOptions</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16HausdorffOptions14alignCentroidsE"><code class="docutils literal notranslate"><span class="pre">alignCentroids</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::BoundedHausdorff</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff8distanceERK18BasicContourPointsI1NERK18BasicContourPointsI1NERK6OffsetI1NEf"><code class="docutils literal notranslate"><span class="pre">distance()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff7prepareERK6OffsetI1NEf"><code class="docutils literal notranslate"><span class="pre">prepare()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff9buildBallEf"><code class="docutils literal notranslate"><span class="pre">buildBall()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff4markERK18BasicContourPointsI1NENSt7uint8_tE"><code class="docutils literal notranslate"><span class="pre">mark()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip16BoundedHausdorff16directedDistanceERK18BasicContourPointsI1NEf"><code class="docutils literal notranslate"><span class="pre">directedDistance()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff6marks_E"><code class="docutils literal notranslate"><span class="pre">marks_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff5ball_E"><code class="docutils literal notranslate"><span class="pre">ball_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff10ballNorms_E"><code class="docutils literal notranslate"><span class="pre">ballNorms_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff11ballRadius_E"><code class="docutils literal notranslate"><span class="pre">ballRadius_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE"><code class="docutils literal notranslate"><span class="pre">norm2()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatisticsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::HausdorffStatistics</span></code></a><ul class="nav section-nav flex-column">
