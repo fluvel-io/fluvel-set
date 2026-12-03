@@ -48,7 +48,7 @@ option(FLUVEL_ENABLE_MEDIA_SOURCE
        "Enable media video source"
        ON)
 
-option(FLUVEL_ENABLE_VOLUME_SOURCE
+option(FLUVEL_ENABLE_VOLUME_SESSION
        "Enable the volume session (3D images such as MRI or CT: slices, projection)"
        ON)
 

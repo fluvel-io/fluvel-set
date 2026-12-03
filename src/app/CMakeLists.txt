@@ -326,7 +326,7 @@ set(app_src
     ${INTEROP_DIR}/contour_adapters.hpp
 )
 
-if(FLUVEL_ENABLE_VOLUME_SOURCE)
+if(FLUVEL_ENABLE_VOLUME_SESSION)
     list(APPEND app_src
         ${VOLUME_DIR}/volume_algo_settings_widget.cpp
         ${VOLUME_DIR}/volume_algo_settings_widget.hpp
@@ -527,7 +527,7 @@ qt_add_resources(${APP_TARGET_NAME} app_resources
     FILES ${APP_RESOURCES}
 )
 
-if(FLUVEL_ENABLE_VOLUME_SOURCE)
+if(FLUVEL_ENABLE_VOLUME_SESSION)
     # Demo volume of the volume window. Stored uncompressed (no zlib needed to read it) and
     # compressed by rcc: the default threshold of rcc is too strict for this file.
     set(DEMO_VOLUME ${FLUVEL_RESOURCES_DIR}/data/MRHead.nrrd)
@@ -568,7 +568,7 @@ if(FLUVEL_USE_FFMPEG)
 
 endif()
 
-if(FLUVEL_ENABLE_VOLUME_SOURCE)
+if(FLUVEL_ENABLE_VOLUME_SESSION)
     # zlib is optional: it is only needed to read the compressed (gzip) NRRD and MetaImage volumes.
     find_package(ZLIB QUIET)
 

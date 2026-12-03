@@ -7,7 +7,7 @@
 #include "hausdorff_window.hpp"
 #include "histogram_window.hpp"
 #include "video_window.hpp"
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
 #include "volume_window.hpp"
 #endif
 
@@ -143,7 +143,7 @@ private:
     void onStateChanged(fluvel::WorkerState state);
     void onVideoWindowShown();
     void onVideoWindowClosed();
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     void onVolumeWindowShown();
     void onVolumeWindowClosed();
 #endif
@@ -156,7 +156,7 @@ private:
     void setupChildWindows();
 
     /// Creates the optional session windows, the first time they are opened.
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     void createVolumeWindow();
 #endif
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
@@ -179,7 +179,7 @@ private:
     void showWarningMessage(const QString& msg);
 
     void onImageSessionActionTriggered();
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     void onStartVolumeActionTriggered();
 #endif
 
@@ -201,7 +201,7 @@ private:
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     std::unique_ptr<VideoWindow> videoWindow_;
 #endif
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     std::unique_ptr<VolumeWindow> volumeWindow_;
 #endif
     std::unique_ptr<HausdorffWindow> hausdorffWindow_;
@@ -245,7 +245,7 @@ private:
 
     QAction* imageSessionAct_{nullptr};
     QAction* videoSessionAct_{nullptr};
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     QAction* volumeSessionAct_{nullptr};
 #endif
     QAction* hausdorffAct_{nullptr};

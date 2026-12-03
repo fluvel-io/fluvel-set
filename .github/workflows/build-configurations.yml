@@ -36,7 +36,7 @@ jobs:
           - name: no-video-sources
             options: "-DFLUVEL_ENABLE_CAMERA_SOURCE=OFF -DFLUVEL_ENABLE_MEDIA_SOURCE=OFF"
           - name: no-volume
-            options: "-DFLUVEL_ENABLE_VOLUME_SOURCE=OFF"
+            options: "-DFLUVEL_ENABLE_VOLUME_SESSION=OFF"
           - name: no-volume-3d
             options: "-DFLUVEL_ENABLE_VOLUME_RENDERING_3D=OFF"
           - name: no-video-export
@@ -45,7 +45,7 @@ jobs:
             options: >-
               -DFLUVEL_ENABLE_CAMERA_SOURCE=OFF
               -DFLUVEL_ENABLE_MEDIA_SOURCE=OFF
-              -DFLUVEL_ENABLE_VOLUME_SOURCE=OFF
+              -DFLUVEL_ENABLE_VOLUME_SESSION=OFF
               -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=OFF
               -DFLUVEL_ENABLE_VIDEO_EXPORT=OFF
 

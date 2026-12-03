@@ -33,7 +33,7 @@ find_package(Qt6 6.7 REQUIRED COMPONENTS ${QT_COMPONENTS})
 # the rendering is switched off instead of failing the configuration.
 set(FLUVEL_USE_VOLUME_RENDERING_3D OFF)
 
-if(FLUVEL_ENABLE_VOLUME_SOURCE AND FLUVEL_ENABLE_VOLUME_RENDERING_3D)
+if(FLUVEL_ENABLE_VOLUME_SESSION AND FLUVEL_ENABLE_VOLUME_RENDERING_3D)
     find_package(Qt6 6.7 QUIET OPTIONAL_COMPONENTS GuiPrivate ShaderTools)
 
     if(TARGET Qt6::GuiPrivate AND TARGET Qt6::ShaderTools AND COMMAND qt_add_shaders)
@@ -45,7 +45,7 @@ if(FLUVEL_ENABLE_VOLUME_SOURCE AND FLUVEL_ENABLE_VOLUME_RENDERING_3D)
     endif()
 endif()
 
-message(STATUS "Volume session: ${FLUVEL_ENABLE_VOLUME_SOURCE}")
+message(STATUS "Volume session: ${FLUVEL_ENABLE_VOLUME_SESSION}")
 message(STATUS "Volume 3D rendering: ${FLUVEL_USE_VOLUME_RENDERING_3D}")
 
 if(COMMAND qt_policy)

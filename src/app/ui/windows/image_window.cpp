@@ -281,7 +281,7 @@ void ImageWindow::setupActions()
     videoSessionAct_->setChecked(false);
     videoSessionAct_->setStatusTip(tr("Open a video session."));
 
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     volumeSessionAct_ = new QAction(tr("Vo&lume"), this);
     volumeSessionAct_->setShortcut(tr("Ctrl+Shift+V"));
     volumeSessionAct_->setIcon(il::loadIcon(":/icons/actions/volume-session-symbolic.svg"));
@@ -336,7 +336,7 @@ void ImageWindow::setupMenus()
     sessionMenu_ = new QMenu(tr("&Session"), this);
     sessionMenu_->addAction(imageSessionAct_);
     sessionMenu_->addAction(videoSessionAct_);
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     sessionMenu_->addAction(volumeSessionAct_);
 #endif
     sessionMenu_->addSeparator();
@@ -413,7 +413,7 @@ void ImageWindow::setupChildWindows()
     aboutDialog_ = new AboutDialog(this);
 }
 
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
 void ImageWindow::createVolumeWindow()
 {
     volumeWindow_ = std::make_unique<VolumeWindow>();
@@ -666,7 +666,7 @@ void ImageWindow::setupUserActionsConnections()
     connect(videoSessionAct_, &QAction::triggered, this, &ImageWindow::onStartVideoActionTriggered);
 #endif
 
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
     connect(volumeSessionAct_, &QAction::triggered, this,
             &ImageWindow::onStartVolumeActionTriggered);
 #endif
@@ -793,7 +793,7 @@ void ImageWindow::onStartVideoActionTriggered()
 }
 #endif
 
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
 void ImageWindow::onStartVolumeActionTriggered()
 {
     if (!volumeWindow_)
@@ -914,7 +914,7 @@ void ImageWindow::onVideoWindowClosed()
     videoSessionAct_->setChecked(false);
 }
 
-#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
 void ImageWindow::onVolumeWindowShown()
 {
     volumeSessionAct_->setChecked(true);

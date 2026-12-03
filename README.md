@@ -261,7 +261,7 @@ They are all `ON` by default.
 |---|---|---|
 | `FLUVEL_ENABLE_CAMERA_SOURCE` | Camera video source | Qt Multimedia |
 | `FLUVEL_ENABLE_MEDIA_SOURCE` | Video file source | Qt Multimedia |
-| `FLUVEL_ENABLE_VOLUME_SOURCE` | Volume session (slices, projection) | zlib (optional) |
+| `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib (optional) |
 | `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools |
 | `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
 
