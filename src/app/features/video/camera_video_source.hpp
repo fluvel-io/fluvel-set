@@ -8,6 +8,9 @@
 #include <QCamera>
 #include <QCameraFormat>
 #include <QMediaCaptureSession>
+#include <QCameraDevice>
+#include <QList>
+#include <QMediaDevices>
 #include <QObject>
 
 class QVideoSink;
@@ -23,6 +26,9 @@ namespace fluvel
  *
  * The class owns the camera instance and the capture session, while the
  * video sink is supplied by the caller and is not owned by this class.
+ *
+ * It also tracks the camera devices of the system: it reports when the list
+ * changes and when the active camera is unplugged.
  *
  * Camera-specific errors are reported through the error() signal. The caller
  * remains responsible for deciding how these errors affect the application
@@ -91,6 +97,11 @@ public:
      */
     [[nodiscard]] bool isActive() const noexcept;
 
+    /**
+     * @brief Returns the camera devices currently available.
+     */
+    [[nodiscard]] QList<QCameraDevice> videoInputs() const;
+
 signals:
     /**
      * @brief Reports an error from the camera backend.
@@ -100,7 +111,25 @@ signals:
      */
     void error(QCamera::Error error, const QString& errorString);
 
+    /**
+     * @brief Reports that the camera devices of the system changed.
+     *
+     * @param devices Camera devices now available.
+     */
+    void devicesChanged(const QList<QCameraDevice>& devices);
+
+    /**
+     * @brief Reports that the active camera is no longer available.
+     *
+     * Emitted before devicesChanged(), when the list of devices changes and the active camera
+     * is not in it anymore.
+     */
+    void activeDeviceLost();
+
 private:
+    void onVideoInputsChanged();
+
+    QMediaDevices mediaDevices_;
     QCamera* camera_{nullptr};
     QMediaCaptureSession captureSession_;
     QVideoSink* videoSink_{nullptr};

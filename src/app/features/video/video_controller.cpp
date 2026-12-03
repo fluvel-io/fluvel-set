@@ -5,13 +5,11 @@
 #include "contour_adapters.hpp"
 #include "contour_layers.hpp"
 #include "frame_clock.hpp"
-#include "frame_rendering_utils.hpp"
 #include "streaming_stats.hpp"
 
 #include <QAudioOutput>
 #include <QDir>
 #include <QFileInfo>
-#include <QMediaDevices>
 #include <QMediaPlayer>
 #include <QUrl>
 #include <QVideoSink>
@@ -43,14 +41,12 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     // Camera
     //
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    auto mediaDevices = new QMediaDevices(this);
-
     cameraSource_.setVideoSink(&videoSink_);
 
     connect(&cameraSource_, &CameraVideoSource::error, this, &VideoController::onCameraError);
 
-    connect(mediaDevices, &QMediaDevices::videoInputsChanged, this,
-            &VideoController::onVideoInputsChanged);
+    // The camera in use was unplugged.
+    connect(&cameraSource_, &CameraVideoSource::activeDeviceLost, this, &VideoController::stop);
 #endif
 
     //
@@ -367,30 +363,6 @@ void VideoController::start(const CameraConfig& config)
     startupTimer_.start(kStartupTimeoutMs);
 }
 
-void VideoController::onVideoInputsChanged()
-{
-    const auto devices = QMediaDevices::videoInputs();
-
-    handleActiveDeviceUnplug(devices);
-
-    emit videoInputsChanged(devices);
-}
-
-void VideoController::handleActiveDeviceUnplug(const QList<QCameraDevice>& devices)
-{
-    if (state_ == StreamingState::Stopped || startupInfo_.type != SourceType::Camera)
-        return;
-
-    const bool cameraStillExists = std::any_of(devices.begin(), devices.end(),
-                                               [&](const QCameraDevice& dev)
-                                               {
-                                                   return dev.id() == startupInfo_.camera.deviceId;
-                                               });
-
-    if (!cameraStillExists)
-        stop();
-}
-
 void VideoController::onCameraError(QCamera::Error error, const QString& errorString)
 {
     const StreamingState state = state_;
@@ -412,9 +384,9 @@ void VideoController::onCameraError(QCamera::Error error, const QString& errorSt
     }
 }
 
-QList<QCameraDevice> VideoController::videoInputs() const
+CameraVideoSource* VideoController::cameraSource()
 {
-    return QMediaDevices::videoInputs();
+    return &cameraSource_;
 }
 
 #endif

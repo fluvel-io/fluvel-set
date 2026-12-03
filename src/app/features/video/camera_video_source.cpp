@@ -15,6 +15,8 @@ namespace fluvel
 CameraVideoSource::CameraVideoSource(QObject* parent)
     : QObject(parent)
 {
+    connect(&mediaDevices_, &QMediaDevices::videoInputsChanged, this,
+            &CameraVideoSource::onVideoInputsChanged);
 }
 
 CameraVideoSource::~CameraVideoSource()
@@ -103,6 +105,32 @@ CameraInfo CameraVideoSource::cameraInfo() const
 bool CameraVideoSource::isActive() const noexcept
 {
     return camera_ != nullptr;
+}
+
+QList<QCameraDevice> CameraVideoSource::videoInputs() const
+{
+    return QMediaDevices::videoInputs();
+}
+
+void CameraVideoSource::onVideoInputsChanged()
+{
+    const auto devices = QMediaDevices::videoInputs();
+
+    if (camera_)
+    {
+        const QByteArray activeId = camera_->cameraDevice().id();
+
+        const bool stillExists = std::any_of(devices.begin(), devices.end(),
+                                             [&](const QCameraDevice& device)
+                                             {
+                                                 return device.id() == activeId;
+                                             });
+
+        if (!stillExists)
+            emit activeDeviceLost();
+    }
+
+    emit devicesChanged(devices);
 }
 
 } // namespace fluvel

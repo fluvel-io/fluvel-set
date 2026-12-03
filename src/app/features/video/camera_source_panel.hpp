@@ -20,6 +20,7 @@ class QWidget;
 namespace fluvel
 {
 
+class CameraVideoSource;
 class VideoController;
 
 /**
@@ -117,6 +118,7 @@ private:
 #endif
 
     VideoController* controller_{nullptr};
+    CameraVideoSource* camera_{nullptr};
     QComboBox* fullscreenSelector_{nullptr};
 
     QWidget* configWidget_{nullptr};

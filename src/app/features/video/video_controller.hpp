@@ -96,11 +96,17 @@ public:
     [[nodiscard]]
     SourceInfo activeSource() const;
 
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+
     /**
-     * @brief List available video input devices.
+     * @brief Returns the camera source: the available devices and their changes.
+     *
+     * The source belongs to the controller, which starts and stops it.
      */
     [[nodiscard]]
-    QList<QCameraDevice> videoInputs() const;
+    CameraVideoSource* cameraSource();
+
+#endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
 
@@ -177,9 +183,6 @@ signals:
     void downscaleChanged(const fluvel::DownscaleParams& downscaleParams);
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-
-    /// Emitted when available video inputs change.
-    void videoInputsChanged(const QList<QCameraDevice>& devices);
 
     /// Emitted on camera error.
     void cameraError(const fluvel::CameraErrorInfo& errorInfo);
@@ -270,12 +273,6 @@ private:
      * @param config Camera source configuration.
      */
     void start(const CameraConfig& config);
-
-    /// Handle updates in available video inputs.
-    void onVideoInputsChanged();
-
-    /// Handle unplug of the currently active device.
-    void handleActiveDeviceUnplug(const QList<QCameraDevice>& devices);
 
     /// Handle camera error callback.
     void onCameraError(QCamera::Error error, const QString& errorString);

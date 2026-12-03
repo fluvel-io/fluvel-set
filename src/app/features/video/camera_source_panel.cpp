@@ -104,6 +104,7 @@ void CameraSourcePanel::bind(VideoController* controller)
     assert(controller);
 
     controller_ = controller;
+    camera_ = controller->cameraSource();
 
     loadPreferredFormats();
 
@@ -117,7 +118,7 @@ void CameraSourcePanel::bind(VideoController* controller)
             &CameraSourcePanel::onFullscreenDeviceChanged);
 
     // Hardware events: cameras plugged or unplugged.
-    connect(controller_, &VideoController::videoInputsChanged, this,
+    connect(camera_, &CameraVideoSource::devicesChanged, this,
             &CameraSourcePanel::updateDeviceList);
 }
 
@@ -187,7 +188,7 @@ void CameraSourcePanel::refresh()
 {
     assert(controller_);
 
-    updateDeviceList(controller_->videoInputs());
+    updateDeviceList(camera_->videoInputs());
 }
 
 void CameraSourcePanel::onStreamingStarted(const StreamingInfo& info)
@@ -272,6 +273,9 @@ void CameraSourcePanel::updateDeviceList(const QList<QCameraDevice>& devices)
 
     if (currentIndex >= 0)
         refreshFormatListFromSelection();
+
+    // The selection may have changed (new camera plugged): refresh the Start and Apply buttons.
+    emit configChanged();
 }
 
 int CameraSourcePanel::computeBestDeviceIndex(const QByteArray& previousSelection,
@@ -369,7 +373,7 @@ void CameraSourcePanel::refreshFormatListFromSelection()
     QByteArray deviceId = deviceSelector_->itemData(index).toByteArray();
 
     // Retrieve the device directly from the current device list.
-    const auto devices = controller_->videoInputs();
+    const auto devices = camera_->videoInputs();
 
     const QCameraDevice* device = nullptr;
 
@@ -531,7 +535,7 @@ void CameraSourcePanel::loadPreferredFormats()
         // A QCameraFormat cannot be reconstructed directly.
         // Store the desired format parameters and match them later against the available formats.
 
-        const auto inputs = controller_->videoInputs();
+        const auto inputs = camera_->videoInputs();
 
         for (const auto& cam : inputs)
         {
