@@ -50,9 +50,23 @@ option(FLUVEL_ENABLE_MEDIA_SOURCE
        "Enable media video source"
        ON)
 
+option(FLUVEL_ENABLE_VOLUME_SOURCE
+       "Enable the volume session (3D images such as MRI or CT: slices, projection)"
+       ON)
+
+option(FLUVEL_ENABLE_VOLUME_RENDERING_3D
+       "Enable the 3D rendering of a volume (needs Qt GuiPrivate and Qt Shader Tools, \
+disabled automatically when they are not found)"
+       ON)
+
 option(FLUVEL_ENABLE_FFMPEG
        "Enable FFmpeg video export"
        ${FLUVEL_LOCAL_DEFAULT_FFMPEG})
+
+option(FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES
+       "Fail the configuration when a wanted optional dependency (FFmpeg, QRhi, zlib) is missing, \
+instead of disabling its feature with a warning (used by the CI and the releases)"
+       OFF)
 
 # =========================
 # Experimental UI options
@@ -98,6 +112,8 @@ set(PYTHON_TARGET_NAME fluvel_py)
 add_subdirectory(src/image_processing)
 
 if(FLUVEL_BUILD_APP)
+
+    include(cmake/fluvel_optional.cmake)
 
     set(FLUVEL_USE_FFMPEG OFF)
 

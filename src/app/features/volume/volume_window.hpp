@@ -39,7 +39,9 @@ class VolumeDisplayWidget;
 class VolumeCursor;
 class VolumeProcessingWorker;
 class VolumeProjectionView;
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
 class Volume3DPanel;
+#endif
 class VolumeSliceView;
 
 /**
@@ -199,7 +201,9 @@ private:
     VolumeSliceView* coronalView_{nullptr};
     VolumeSliceView* sagittalView_{nullptr};
     VolumeProjectionView* projectionView_{nullptr};
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     Volume3DPanel* view3d_{nullptr};
+#endif
     ContrastControl* contrastControl_{nullptr};
 
     QAction* openSeriesAct_{nullptr};

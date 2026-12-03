@@ -281,12 +281,14 @@ void ImageWindow::setupActions()
     videoSessionAct_->setChecked(false);
     videoSessionAct_->setStatusTip(tr("Open a video session."));
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     volumeSessionAct_ = new QAction(tr("Vo&lume"), this);
     volumeSessionAct_->setShortcut(tr("Ctrl+Shift+V"));
     volumeSessionAct_->setIcon(il::loadIcon(":/icons/actions/volume-session-symbolic.svg"));
     volumeSessionAct_->setCheckable(true);
     volumeSessionAct_->setChecked(false);
     volumeSessionAct_->setStatusTip(tr("Open a volume session."));
+#endif
 
     quitAct_ = new QAction(tr("&Quit"), this);
     quitAct_->setShortcut(QKeySequence::Quit);
@@ -334,7 +336,9 @@ void ImageWindow::setupMenus()
     sessionMenu_ = new QMenu(tr("&Session"), this);
     sessionMenu_->addAction(imageSessionAct_);
     sessionMenu_->addAction(videoSessionAct_);
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     sessionMenu_->addAction(volumeSessionAct_);
+#endif
     sessionMenu_->addSeparator();
     sessionMenu_->addAction(quitAct_);
 
@@ -409,6 +413,7 @@ void ImageWindow::setupChildWindows()
     aboutDialog_ = new AboutDialog(this);
 }
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
 void ImageWindow::createVolumeWindow()
 {
     volumeWindow_ = std::make_unique<VolumeWindow>();
@@ -419,6 +424,7 @@ void ImageWindow::createVolumeWindow()
     connect(volumeWindow_.get(), &VolumeWindow::volumeWindowClosed, this,
             &ImageWindow::onVolumeWindowClosed);
 }
+#endif
 
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::createVideoWindow()
@@ -660,8 +666,10 @@ void ImageWindow::setupUserActionsConnections()
     connect(videoSessionAct_, &QAction::triggered, this, &ImageWindow::onStartVideoActionTriggered);
 #endif
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     connect(volumeSessionAct_, &QAction::triggered, this,
             &ImageWindow::onStartVolumeActionTriggered);
+#endif
 
     connect(quitAct_, &QAction::triggered, this, &ImageWindow::close);
 
@@ -785,6 +793,7 @@ void ImageWindow::onStartVideoActionTriggered()
 }
 #endif
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
 void ImageWindow::onStartVolumeActionTriggered()
 {
     if (!volumeWindow_)
@@ -797,6 +806,7 @@ void ImageWindow::onStartVolumeActionTriggered()
 
     volumeSessionAct_->setChecked(volumeWindow_->isVisible());
 }
+#endif
 
 void ImageWindow::closeEvent(QCloseEvent* event)
 {
@@ -904,6 +914,7 @@ void ImageWindow::onVideoWindowClosed()
     videoSessionAct_->setChecked(false);
 }
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
 void ImageWindow::onVolumeWindowShown()
 {
     volumeSessionAct_->setChecked(true);
@@ -913,6 +924,7 @@ void ImageWindow::onVolumeWindowClosed()
 {
     volumeSessionAct_->setChecked(false);
 }
+#endif
 
 void ImageWindow::showErrorMessage(const QString& msg)
 {

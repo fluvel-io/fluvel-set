@@ -45,6 +45,16 @@ if(FLUVEL_ENABLE_MEDIA_SOURCE)
         FLUVEL_ENABLE_MEDIA_SOURCE)
 endif()
 
+if(FLUVEL_ENABLE_VOLUME_SOURCE)
+    target_compile_definitions(${APP_TARGET_NAME} PRIVATE
+        FLUVEL_ENABLE_VOLUME_SOURCE)
+endif()
+
+if(FLUVEL_USE_VOLUME_RENDERING_3D)
+    target_compile_definitions(${APP_TARGET_NAME} PRIVATE
+        FLUVEL_ENABLE_VOLUME_RENDERING_3D)
+endif()
+
 if(FLUVEL_USE_FFMPEG)
     target_compile_definitions(${APP_TARGET_NAME} PRIVATE
         FLUVEL_USE_FFMPEG)

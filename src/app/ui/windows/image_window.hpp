@@ -7,7 +7,9 @@
 #include "hausdorff_window.hpp"
 #include "histogram_window.hpp"
 #include "video_window.hpp"
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
 #include "volume_window.hpp"
+#endif
 
 #include <QIcon>
 #include <QImage>
@@ -141,8 +143,10 @@ private:
     void onStateChanged(fluvel::WorkerState state);
     void onVideoWindowShown();
     void onVideoWindowClosed();
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     void onVolumeWindowShown();
     void onVolumeWindowClosed();
+#endif
 
     // --- Setup ---
     void setupUi();
@@ -152,7 +156,9 @@ private:
     void setupChildWindows();
 
     /// Creates the optional session windows, the first time they are opened.
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     void createVolumeWindow();
+#endif
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     void createVideoWindow();
 #endif
@@ -173,7 +179,9 @@ private:
     void showWarningMessage(const QString& msg);
 
     void onImageSessionActionTriggered();
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     void onStartVolumeActionTriggered();
+#endif
 
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     void onStartVideoActionTriggered();
@@ -193,7 +201,9 @@ private:
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     std::unique_ptr<VideoWindow> videoWindow_;
 #endif
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     std::unique_ptr<VolumeWindow> volumeWindow_;
+#endif
     std::unique_ptr<HausdorffWindow> hausdorffWindow_;
     std::unique_ptr<HistogramWindow> histogramWindow_;
     SettingsDialog* settingsDialog_{nullptr};
@@ -235,7 +245,9 @@ private:
 
     QAction* imageSessionAct_{nullptr};
     QAction* videoSessionAct_{nullptr};
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
     QAction* volumeSessionAct_{nullptr};
+#endif
     QAction* hausdorffAct_{nullptr};
     QAction* histogramAct_{nullptr};
 

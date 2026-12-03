@@ -38,33 +38,7 @@ set(app_src
     ${UI_COMP_DIR}/histogram_strip.cpp
     ${UI_COMP_DIR}/histogram_strip.hpp
 
-    ${VOLUME_DIR}/volume_algo_settings_widget.cpp
-    ${VOLUME_DIR}/volume_algo_settings_widget.hpp
-    ${VOLUME_DIR}/volume_cursor.cpp
-    ${VOLUME_DIR}/volume_cursor.hpp
-    ${VOLUME_DIR}/volume_display_widget.cpp
-    ${VOLUME_DIR}/volume_display_widget.hpp
     ${UI_COMP_DIR}/volume_plane_style.hpp
-    ${VOLUME_DIR}/volume_3d_panel.cpp
-    ${VOLUME_DIR}/volume_3d_panel.hpp
-    ${VOLUME_DIR}/volume_3d_view.cpp
-    ${VOLUME_DIR}/volume_3d_view.hpp
-    ${VOLUME_DIR}/volume_projection_view.cpp
-    ${VOLUME_DIR}/volume_projection_view.hpp
-    ${VOLUME_DIR}/volume_slice_view.cpp
-    ${VOLUME_DIR}/volume_preprocess.cpp
-    ${VOLUME_DIR}/volume_preprocess.hpp
-    ${VOLUME_DIR}/volume_preprocess_widget.cpp
-    ${VOLUME_DIR}/volume_preprocess_widget.hpp
-    ${VOLUME_DIR}/volume_settings_dialog.cpp
-    ${VOLUME_DIR}/volume_settings_dialog.hpp
-    ${VOLUME_DIR}/volume_slice_view.hpp
-
-    ${VOLUME_DIR}/raw_volume_dialog.cpp
-    ${VOLUME_DIR}/raw_volume_dialog.hpp
-
-    ${VOLUME_DIR}/volume_window.cpp
-    ${VOLUME_DIR}/volume_window.hpp
 
     ${UI_WIN_DIR}/settings_dialog.cpp
     ${UI_WIN_DIR}/settings_dialog.hpp
@@ -258,11 +232,6 @@ set(app_src
     ${CORE_DIR}/image_processing_worker.hpp
     ${CORE_DIR}/processing_worker_types.hpp
 
-    ${VOLUME_DIR}/volume_preview_worker.cpp
-    ${VOLUME_DIR}/volume_preview_worker.hpp
-    ${VOLUME_DIR}/volume_processing_worker.cpp
-    ${VOLUME_DIR}/volume_processing_worker.hpp
-
     ${VIDEO_DIR}/video_processing_thread.cpp
     ${VIDEO_DIR}/video_processing_thread.hpp
 
@@ -341,14 +310,6 @@ set(app_src
 
     ${CORE_DIR}/recording_buffer_settings.hpp
 
-    ${VOLUME_DIR}/any_volume.cpp
-    ${VOLUME_DIR}/any_volume.hpp
-
-    ${VOLUME_DIR}/volume_formats.cpp
-    ${VOLUME_DIR}/volume_formats.hpp
-    ${VOLUME_DIR}/volume_loader.cpp
-    ${VOLUME_DIR}/volume_loader.hpp
-
     ${MEDIA_DIR}/video_export_settings.hpp
     ${MEDIA_DIR}/video_exporter_backend.hpp
 
@@ -362,6 +323,41 @@ set(app_src
     ${INTEROP_DIR}/color_adapters.hpp
     ${INTEROP_DIR}/contour_adapters.hpp
 )
+
+if(FLUVEL_ENABLE_VOLUME_SOURCE)
+    list(APPEND app_src
+        ${VOLUME_DIR}/volume_algo_settings_widget.cpp
+        ${VOLUME_DIR}/volume_algo_settings_widget.hpp
+        ${VOLUME_DIR}/volume_cursor.cpp
+        ${VOLUME_DIR}/volume_cursor.hpp
+        ${VOLUME_DIR}/volume_display_widget.cpp
+        ${VOLUME_DIR}/volume_display_widget.hpp
+        ${VOLUME_DIR}/volume_projection_view.cpp
+        ${VOLUME_DIR}/volume_projection_view.hpp
+        ${VOLUME_DIR}/volume_slice_view.cpp
+        ${VOLUME_DIR}/volume_preprocess.cpp
+        ${VOLUME_DIR}/volume_preprocess.hpp
+        ${VOLUME_DIR}/volume_preprocess_widget.cpp
+        ${VOLUME_DIR}/volume_preprocess_widget.hpp
+        ${VOLUME_DIR}/volume_settings_dialog.cpp
+        ${VOLUME_DIR}/volume_settings_dialog.hpp
+        ${VOLUME_DIR}/volume_slice_view.hpp
+        ${VOLUME_DIR}/raw_volume_dialog.cpp
+        ${VOLUME_DIR}/raw_volume_dialog.hpp
+        ${VOLUME_DIR}/volume_window.cpp
+        ${VOLUME_DIR}/volume_window.hpp
+        ${VOLUME_DIR}/volume_preview_worker.cpp
+        ${VOLUME_DIR}/volume_preview_worker.hpp
+        ${VOLUME_DIR}/volume_processing_worker.cpp
+        ${VOLUME_DIR}/volume_processing_worker.hpp
+        ${VOLUME_DIR}/any_volume.cpp
+        ${VOLUME_DIR}/any_volume.hpp
+        ${VOLUME_DIR}/volume_formats.cpp
+        ${VOLUME_DIR}/volume_formats.hpp
+        ${VOLUME_DIR}/volume_loader.cpp
+        ${VOLUME_DIR}/volume_loader.hpp
+    )
+endif()
 
 if(FLUVEL_ENABLE_CAMERA_SOURCE)
     list(APPEND app_src
@@ -525,16 +521,18 @@ qt_add_resources(${APP_TARGET_NAME} app_resources
     FILES ${APP_RESOURCES}
 )
 
-# Demo volume of the volume window. Stored uncompressed (no zlib needed to read it) and
-# compressed by rcc: the default threshold of rcc is too strict for this file.
-set(DEMO_VOLUME ${FLUVEL_RESOURCES_DIR}/data/MRHead.nrrd)
-set_source_files_properties(${DEMO_VOLUME} PROPERTIES QT_RESOURCE_ALIAS data/MRHead.nrrd)
+if(FLUVEL_ENABLE_VOLUME_SOURCE)
+    # Demo volume of the volume window. Stored uncompressed (no zlib needed to read it) and
+    # compressed by rcc: the default threshold of rcc is too strict for this file.
+    set(DEMO_VOLUME ${FLUVEL_RESOURCES_DIR}/data/MRHead.nrrd)
+    set_source_files_properties(${DEMO_VOLUME} PROPERTIES QT_RESOURCE_ALIAS data/MRHead.nrrd)
 
-qt_add_resources(${APP_TARGET_NAME} demo_resources
-    PREFIX "/"
-    OPTIONS --threshold 50
-    FILES ${DEMO_VOLUME}
-)
+    qt_add_resources(${APP_TARGET_NAME} demo_resources
+        PREFIX "/"
+        OPTIONS --threshold 50
+        FILES ${DEMO_VOLUME}
+    )
+endif()
 
 target_include_directories(${APP_TARGET_NAME} PRIVATE
     ${CORE_DIR}
@@ -564,15 +562,20 @@ if(FLUVEL_USE_FFMPEG)
 
 endif()
 
-# zlib is optional: it is only needed to read the compressed (gzip) NRRD and MetaImage volumes.
-find_package(ZLIB QUIET)
+if(FLUVEL_ENABLE_VOLUME_SOURCE)
+    # zlib is optional: it is only needed to read the compressed (gzip) NRRD and MetaImage volumes.
+    find_package(ZLIB QUIET)
 
-if(ZLIB_FOUND)
-    target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_ZLIB)
-    target_link_libraries(${APP_TARGET_NAME} PRIVATE ZLIB::ZLIB)
+    if(ZLIB_FOUND)
+        target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_ZLIB)
+        target_link_libraries(${APP_TARGET_NAME} PRIVATE ZLIB::ZLIB)
+    else()
+        fluvel_optional_missing(
+            "zlib was not found: the compressed (gzip) NRRD and MetaImage volumes cannot be read.")
+    endif()
+
+    message(STATUS "zlib (compressed NRRD and MetaImage volumes): ${ZLIB_FOUND}")
 endif()
-
-message(STATUS "zlib (compressed NRRD and MetaImage volumes): ${ZLIB_FOUND}")
 
 fluvel_configure_target(${APP_TARGET_NAME})
 
@@ -583,7 +586,6 @@ set(APP_QT_LIBS
     Qt6::MultimediaWidgets
     Qt6::Widgets
     Qt6::Svg
-    Qt6::GuiPrivate # QRhi, for the 3D view of a volume
 )
 
 if(FLUVEL_USE_QML)
@@ -598,17 +600,29 @@ target_link_libraries(${APP_TARGET_NAME} PRIVATE
     fluvel::image_processing
 )
 
-# Shaders of the 3D view of a volume, compiled to the format of each graphics API of Qt (QRhi).
-qt_add_shaders(${APP_TARGET_NAME} "volume_shaders"
-    PREFIX "/shaders"
-    BASE ${VOLUME_DIR}/shaders
-    GLSL "300 es,330"
-    HLSL 50
-    MSL 12
-    FILES
-        ${VOLUME_DIR}/shaders/mip.vert
-        ${VOLUME_DIR}/shaders/mip.frag
-)
+# 3D view of a volume: QRhi (Qt GuiPrivate) and shaders compiled to the format of each graphics
+# API of Qt. Only built when FLUVEL_USE_VOLUME_RENDERING_3D is ON (see cmake/fluvel_qt.cmake).
+if(FLUVEL_USE_VOLUME_RENDERING_3D)
+    target_sources(${APP_TARGET_NAME} PRIVATE
+        ${VOLUME_DIR}/volume_3d_panel.cpp
+        ${VOLUME_DIR}/volume_3d_panel.hpp
+        ${VOLUME_DIR}/volume_3d_view.cpp
+        ${VOLUME_DIR}/volume_3d_view.hpp
+    )
+
+    target_link_libraries(${APP_TARGET_NAME} PRIVATE Qt6::GuiPrivate)
+
+    qt_add_shaders(${APP_TARGET_NAME} "volume_shaders"
+        PREFIX "/shaders"
+        BASE ${VOLUME_DIR}/shaders
+        GLSL "300 es,330"
+        HLSL 50
+        MSL 12
+        FILES
+            ${VOLUME_DIR}/shaders/mip.vert
+            ${VOLUME_DIR}/shaders/mip.frag
+    )
+endif()
 
 include(${FLUVEL_ROOT_DIR}/cmake/fluvel_compile_definitions.cmake)
 include(${FLUVEL_ROOT_DIR}/cmake/fluvel_build_info.cmake)

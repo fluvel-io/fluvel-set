@@ -10,7 +10,9 @@
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
 #include "volume_3d_panel.hpp"
+#endif
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
@@ -244,7 +246,9 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 coronalView_->setLevelSet(phi);
                 sagittalView_->setLevelSet(phi);
                 projectionView_->setLevelSet(phi);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
                 view3d_->setLevelSet(phi);
+#endif
 
                 // The worker computes the next frame once this one is shown.
                 worker_->acknowledgeFrame();
@@ -322,7 +326,9 @@ void VolumeWindow::applyContourStyle(const ContourStyleConfig& style)
         view->setContourStyle(style);
 
     projectionView_->setContourStyle(style);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     view3d_->setContourStyle(style);
+#endif
 }
 
 void VolumeWindow::setupDocks()
@@ -342,11 +348,13 @@ void VolumeWindow::setupDocks()
                            "voxels."));
     mipDock->setWidget(projectionView_);
 
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     auto* viewer3dDock = new QDockWidget(tr("3D"), this);
     viewer3dDock->setObjectName("volume_dock_3d");
 
     view3d_ = new Volume3DPanel(viewer3dDock);
     viewer3dDock->setWidget(view3d_);
+#endif
 
     contrastControl_ = new ContrastControl(this);
 
@@ -393,7 +401,9 @@ void VolumeWindow::setupDocks()
     }
 
     projectionView_->setCursor(cursor_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     view3d_->setCursor(cursor_);
+#endif
 
     // The display settings of the volume session: the colors of the contour. A change made in
     // the display dock is applied at once.
@@ -425,7 +435,9 @@ void VolumeWindow::setupDocks()
                 coronalView_->setWindow(window);
                 sagittalView_->setWindow(window);
                 projectionView_->setWindow(window);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
                 view3d_->setWindow(window);
+#endif
             });
 
     // Default layout: 2 x 2.
@@ -438,8 +450,10 @@ void VolumeWindow::setupDocks()
     // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
     // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
     // layout saved by the user is restored afterwards and keeps their choice.
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     tabifyDockWidget(mipDock, viewer3dDock);
     viewer3dDock->raise();
+#endif
 
     // A double click on a view maximizes it, another one (or Escape) puts the layout back.
     connect(axialView_, &VolumeSliceView::toggleFullscreenRequested, this,
@@ -462,16 +476,19 @@ void VolumeWindow::setupDocks()
             {
                 toggleFocusedView(projectionView_);
             });
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     connect(view3d_, &Volume3DPanel::toggleFullscreenRequested, this,
             [this]
             {
                 toggleFocusedView(view3d_);
             });
+#endif
 
     leaveFocusShortcut_ = new QShortcut(QKeySequence(Qt::Key_Escape), this);
     leaveFocusShortcut_->setEnabled(false);
     connect(leaveFocusShortcut_, &QShortcut::activated, this, &VolumeWindow::leaveFocusedView);
 
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     connect(view3d_, &Volume3DPanel::unavailable, this,
             [this, mipDock, viewer3dDock]
             {
@@ -482,6 +499,7 @@ void VolumeWindow::setupDocks()
                 statusBar()->showMessage(
                     tr("The 3D view cannot show this volume: the MIP is shown instead."), 8000);
             });
+#endif
 
     // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
     splitDockWidget(mipDock, contrastDock, Qt::Vertical);
@@ -508,8 +526,14 @@ void VolumeWindow::setupDocks()
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
 
-    for (QDockWidget* dock :
-         {axialDock, coronalDock, sagittalDock, mipDock, viewer3dDock, contrastDock, displayDock})
+    QList<QDockWidget*> docks{axialDock, coronalDock, sagittalDock, mipDock};
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    docks.append(viewer3dDock);
+#endif
+    docks.append(contrastDock);
+    docks.append(displayDock);
+
+    for (QDockWidget* dock : docks)
         viewMenu->addAction(dock->toggleViewAction());
 
     viewMenu->addSeparator();
@@ -1031,7 +1055,9 @@ void VolumeWindow::clearSegmentation()
     coronalView_->setLevelSet(nullptr);
     sagittalView_->setLevelSet(nullptr);
     projectionView_->setLevelSet(nullptr);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     view3d_->setLevelSet(nullptr);
+#endif
 }
 
 void VolumeWindow::updateShownVolume(bool keepPosition)
@@ -1062,7 +1088,9 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
     coronalView_->setVolume(shown_);
     sagittalView_->setVolume(shown_);
     projectionView_->setVolume(shown_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     view3d_->setVolume(shown_);
+#endif
 
     if (shown_ && !shown_->isEmpty())
     {
@@ -1083,7 +1111,9 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
         contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
                                     shown_->type() != VoxelType::Float32, shown_->histogram());
 
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
         view3d_->setWindow(shown_->defaultWindow());
+#endif
     }
 
     // The views forget the segmentation of the previous volume: they get the last one again.
@@ -1093,7 +1123,9 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
         coronalView_->setLevelSet(lastPhi_);
         sagittalView_->setLevelSet(lastPhi_);
         projectionView_->setLevelSet(lastPhi_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
         view3d_->setLevelSet(lastPhi_);
+#endif
     }
 }
 
