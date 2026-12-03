@@ -1,0 +1,561 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_slice_view.hpp"
+
+#include "application_settings_types.hpp"
+#include "autofit_behavior.hpp"
+#include "color_adapters.hpp"
+#include "drag_behavior.hpp"
+#include "fullscreen_behavior.hpp"
+#include "image_adapters.hpp"
+#include "image_viewer_widget.hpp"
+#include "interaction_set.hpp"
+#include "pan_behavior.hpp"
+#include "point_layer.hpp"
+#include "volume_cursor.hpp"
+#include "volume_plane_style.hpp"
+
+#include <QGraphicsLineItem>
+#include <QGraphicsScene>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPen>
+#include <QSlider>
+#include <QVBoxLayout>
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <utility>
+
+namespace fluvel
+{
+
+QString windowDescription(const fluvel_ip::VoxelWindow& window)
+{
+    const double width = window.high - window.low;
+    const double level = (window.high + window.low) / 2.0;
+
+    return QStringLiteral("W: %1  L: %2").arg(width, 0, 'g', 6).arg(level, 0, 'g', 6);
+}
+
+double pixelAspectOf(const fluvel_ip::VoxelSpacing& s, fluvel_ip::VolumeAxis axis)
+{
+    // Columns and rows of the image: x/y (axial), x/z (coronal), y/z (sagittal).
+    switch (axis)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return s.x / s.y;
+        case fluvel_ip::VolumeAxis::Coronal:
+            return s.x / s.z;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return s.y / s.z;
+    }
+
+    return 1.0;
+}
+
+VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
+    : QWidget(parent)
+    , axis_(axis)
+{
+    // The overlay carries the window ("W: L:"); the minimap helps once the image is zoomed.
+    ViewConfig view;
+    view.algorithmOverlayEnabled = true;
+    view.miniMapEnabled = true;
+    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
+
+    viewer_ = new ImageViewerWidget(view, this);
+    // The volume window takes the drops, wherever they fall on it.
+    viewer_->setAcceptDrops(false);
+    viewer_->setBackgroundBrush(Qt::black);
+    viewer_->setMinimumSize(120, 120);
+    viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
+
+    // A frame in the color that marks this plane in the other views tells which line is which.
+    viewer_->setStyleSheet(
+        QStringLiteral("QGraphicsView { border: 2px solid %1; }").arg(planeColor(axis_).name()));
+
+    viewer_->setToolTip(
+        tr("Left-click or drag to move the point shown in the three views.\n"
+           "Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.") +
+        QLatin1Char('\n') + tr("Double-click to maximize the view."));
+
+    // The left button picks a point, the middle one pans and the right one sets the contrast.
+    auto* interaction = new InteractionSet;
+    interaction->addBehavior(std::make_unique<AutoFitBehavior>());
+    interaction->addBehavior(std::make_unique<PanBehavior>(Qt::MiddleButton));
+    interaction->addBehavior(std::make_unique<DragBehavior>(Qt::RightButton,
+                                                            [this](int dx, int dy)
+                                                            {
+                                                                emit windowDragged(dx, dy);
+                                                            }));
+
+    // The point before a click is kept: a double click maximizes the view without moving it.
+    auto picker = std::make_unique<DragBehavior>(Qt::LeftButton, DragBehavior::DragCallback{},
+                                                 [this]
+                                                 {
+                                                     clicking_ = false;
+                                                 });
+    picker->onPointer(
+        [this](const QPoint& pos)
+        {
+            if (!clicking_ && cursor_)
+            {
+                positionBeforeClick_ = cursor_->position();
+                clicking_ = true;
+            }
+
+            pick(pos);
+        });
+    interaction->addBehavior(std::move(picker));
+    interaction->addBehavior(std::make_unique<FullscreenBehavior>());
+
+    viewer_->setInteraction(interaction);
+
+    connect(viewer_, &ImageViewerWidget::toggleFullscreenRequested, this,
+            [this]
+            {
+                // The first click of the double click moved the point: it goes back.
+                if (cursor_)
+                {
+                    cursor_->setPosition(positionBeforeClick_[0], positionBeforeClick_[1],
+                                         positionBeforeClick_[2]);
+                }
+
+                emit toggleFullscreenRequested();
+            });
+
+    connect(viewer_, &ImageViewerWidget::zoomChanged, this,
+            [this]
+            {
+                if (!applyingZoom_)
+                    emit zoomChanged(zoomRatio());
+            });
+
+    slider_ = new QSlider(Qt::Horizontal, this);
+    slider_->setEnabled(false);
+
+    indexLabel_ = new QLabel(this);
+    indexLabel_->setMinimumWidth(70);
+    indexLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+
+    auto* sliderRow = new QHBoxLayout;
+    sliderRow->addWidget(slider_, 1);
+    sliderRow->addWidget(indexLabel_);
+
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(2, 2, 2, 2);
+    layout->addWidget(viewer_, 1);
+    layout->addLayout(sliderRow);
+
+    ownCursor_ = new VolumeCursor(this);
+    setCursor(ownCursor_);
+
+    connect(slider_, &QSlider::valueChanged, this,
+            [this](int index)
+            {
+                cursor_->setSliceIndex(axis_, index);
+            });
+}
+
+void VolumeSliceView::setCursor(VolumeCursor* cursor)
+{
+    if (!cursor || cursor == cursor_)
+        return;
+
+    if (cursor_)
+        disconnect(cursor_, &VolumeCursor::positionChanged, this, nullptr);
+
+    cursor_ = cursor;
+    connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeSliceView::onCursorMoved);
+
+    onCursorMoved();
+}
+
+void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume)
+{
+    volume_ = std::move(volume);
+    shownIndex_ = -1;
+    lastPixel_ = {-1, -1};
+
+    const int count = volume_ ? volume_->sliceCount(axis_) : 0;
+    window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
+
+    // Block the signals so the display is refreshed only once, after the new range is set.
+    slider_->blockSignals(true);
+    slider_->setRange(0, count > 0 ? count - 1 : 0);
+    slider_->setEnabled(count > 1);
+    slider_->blockSignals(false);
+
+    // A view that has no shared cursor puts its own in the middle of the volume.
+    if (cursor_ == ownCursor_ && volume_)
+        ownCursor_->setShape(volume_->width(), volume_->height(), volume_->depth());
+
+    onCursorMoved();
+}
+
+void VolumeSliceView::onCursorMoved()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        refresh();
+        return;
+    }
+
+    const int index = std::clamp(cursor_->sliceIndex(axis_), 0, volume_->sliceCount(axis_) - 1);
+
+    if (slider_->value() != index)
+    {
+        const QSignalBlocker blocker(slider_);
+        slider_->setValue(index);
+    }
+
+    if (index != shownIndex_)
+    {
+        refresh();
+        emit sliceChanged(index);
+    }
+
+    updateCrosshair();
+    keepCursorVisible();
+}
+
+void VolumeSliceView::setWindow(const fluvel_ip::VoxelWindow& window)
+{
+    window_ = window;
+    refresh();
+}
+
+double VolumeSliceView::pixelAspect() const
+{
+    return volume_ ? pixelAspectOf(volume_->spacing(), axis_) : 1.0;
+}
+
+int VolumeSliceView::sliceIndex() const
+{
+    return slider_->value();
+}
+
+void VolumeSliceView::pick(const QPoint& pos)
+{
+    if (!volume_ || volume_->isEmpty() || shownIndex_ < 0)
+        return;
+
+    const QPointF scenePos = viewer_->mapToScene(pos);
+    const int column = static_cast<int>(std::floor(scenePos.x() / columnScale_));
+    const int row = static_cast<int>(std::floor(scenePos.y()));
+
+    // A click beside the image does not move anything.
+    if (column < 0 || column >= columns_ || row < 0 || row >= rows_)
+        return;
+
+    const auto voxel = volume_->voxelAt(axis_, shownIndex_, column, row);
+
+    picking_ = true;
+    cursor_->setPosition(voxel[0], voxel[1], voxel[2]);
+    picking_ = false;
+}
+
+namespace
+{
+/// Planes that cut a slice of @p axis along its columns (a vertical line) and its rows.
+std::pair<fluvel_ip::VolumeAxis, fluvel_ip::VolumeAxis> cuttingPlanes(fluvel_ip::VolumeAxis axis)
+{
+    using fluvel_ip::VolumeAxis;
+
+    switch (axis)
+    {
+        case VolumeAxis::Axial:
+            return {VolumeAxis::Sagittal, VolumeAxis::Coronal};
+        case VolumeAxis::Coronal:
+            return {VolumeAxis::Sagittal, VolumeAxis::Axial};
+        case VolumeAxis::Sagittal:
+            return {VolumeAxis::Coronal, VolumeAxis::Axial};
+    }
+
+    return {VolumeAxis::Sagittal, VolumeAxis::Coronal};
+}
+} // namespace
+
+double VolumeSliceView::zoomRatio() const
+{
+    if (viewer_->isAutoFitEnabled() || columns_ <= 0 || rows_ <= 0)
+        return 1.0;
+
+    // fitInView() keeps a margin of 2 pixels around the image.
+    const double fit = std::min((viewer_->viewport()->width() - 4.0) / (columns_ * columnScale_),
+                                (viewer_->viewport()->height() - 4.0) / rows_);
+
+    return fit > 0.0 ? viewer_->transform().m11() / fit : 1.0;
+}
+
+void VolumeSliceView::setZoomRatio(double ratio)
+{
+    if (!volume_ || volume_->isEmpty() || columns_ <= 0)
+        return;
+
+    applyingZoom_ = true;
+
+    viewer_->applyAutoFit();
+
+    if (ratio > 1.001)
+    {
+        viewer_->scaleView(ratio, ratio);
+        viewer_->userInteracted();
+        viewer_->centerOn(cursorScenePos());
+    }
+
+    applyingZoom_ = false;
+}
+
+QPointF VolumeSliceView::cursorScenePos() const
+{
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    return {(pixel[0] + 0.5) * columnScale_, pixel[1] + 0.5};
+}
+
+void VolumeSliceView::keepCursorVisible()
+{
+    if (!volume_ || volume_->isEmpty() || shownIndex_ < 0)
+        return;
+
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    // Only a move of the point inside this slice can take it out of the view.
+    const bool moved = pixel != lastPixel_;
+    lastPixel_ = pixel;
+
+    if (!moved || picking_ || viewer_->isAutoFitEnabled())
+        return;
+
+    const QPoint where = viewer_->mapFromScene(cursorScenePos());
+
+    if (!viewer_->viewport()->rect().adjusted(16, 16, -16, -16).contains(where))
+        viewer_->centerOn(cursorScenePos());
+}
+
+void VolumeSliceView::updateCrosshair()
+{
+    QGraphicsScene* scene = viewer_->scene();
+
+    if (!verticalLine_ && scene)
+    {
+        const auto [vertical, horizontal] = cuttingPlanes(axis_);
+
+        const auto make = [scene](fluvel_ip::VolumeAxis plane)
+        {
+            QPen pen(planeColor(plane), 1.0);
+            pen.setCosmetic(true);
+
+            auto* line = scene->addLine(QLineF(), pen);
+            line->setZValue(50.0);
+            line->setAcceptedMouseButtons(Qt::NoButton);
+            return line;
+        };
+
+        verticalLine_ = make(vertical);
+        horizontalLine_ = make(horizontal);
+    }
+
+    if (!verticalLine_)
+        return;
+
+    const bool visible = volume_ && !volume_->isEmpty() && shownIndex_ >= 0;
+    verticalLine_->setVisible(visible);
+    horizontalLine_->setVisible(visible);
+
+    if (!visible)
+        return;
+
+    const auto [x, y, z] = cursor_->position();
+    const auto pixel = volume_->pixelOf(axis_, x, y, z);
+
+    const double width = columns_ * columnScale_;
+    const double height = rows_;
+
+    const double px = (pixel[0] + 0.5) * columnScale_;
+    const double py = pixel[1] + 0.5;
+
+    verticalLine_->setLine(px, 0.0, px, height);
+    horizontalLine_->setLine(0.0, py, width, py);
+}
+
+void VolumeSliceView::refresh()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        shownIndex_ = -1;
+        viewer_->setImage({});
+        viewer_->setText({});
+        viewer_->setLayers({});
+        indexLabel_->clear();
+        updateCrosshair();
+        return;
+    }
+
+    shownIndex_ = std::clamp(cursor_->sliceIndex(axis_), 0, volume_->sliceCount(axis_) - 1);
+
+    QImage image = toQImageCopy(volume_->sliceToGray8(axis_, shownIndex_, window_));
+    columns_ = image.width();
+    rows_ = image.height();
+
+    // The viewer draws square pixels: stretch the slice so that the body keeps its proportions
+    // when the voxels are not cubic.
+    const double aspect = pixelAspect();
+    if (std::abs(aspect - 1.0) > 1e-3)
+        image = image.scaled(qRound(image.width() * aspect), image.height(), Qt::IgnoreAspectRatio,
+                             Qt::SmoothTransformation);
+
+    columnScale_ = static_cast<double>(image.width()) / columns_;
+
+    viewer_->setImage(image);
+    viewer_->setText(windowDescription(window_));
+
+    indexLabel_->setText(
+        QStringLiteral("%1 / %2").arg(shownIndex_ + 1).arg(slider_->maximum() + 1));
+
+    refreshContour();
+}
+
+void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+{
+    phi_ = std::move(phi);
+
+    refreshContour();
+}
+
+void VolumeSliceView::setContourStyle(const ContourStyleConfig& style)
+{
+    contourStyle_ = style;
+
+    refreshContour();
+}
+
+void VolumeSliceView::refreshContour()
+{
+    // The level set may come from a downscaled volume: it is then smaller than the volume shown,
+    // and each of its voxels covers a block of voxels of the volume.
+    const bool matches = phi_ && volume_ && !volume_->isEmpty() && shownIndex_ >= 0 &&
+                         phi_->width() > 0 && phi_->height() > 0 && phi_->depth() > 0 &&
+                         phi_->width() <= volume_->width() && phi_->height() <= volume_->height() &&
+                         phi_->depth() <= volume_->depth();
+
+    if (!matches)
+    {
+        viewer_->setLayers({});
+        return;
+    }
+
+    constexpr int kOuter = 0;
+    constexpr int kInner = 1;
+
+    QVector<PointLayer> layers(2);
+
+    // Same drawing as the 2D contour: a point at the center of each pixel of the boundary.
+    constexpr qreal kPixelCenterOffset{0.5};
+
+    const std::array<int, 3> volumeSize{volume_->width(), volume_->height(), volume_->depth()};
+    const std::array<int, 3> phiSize{phi_->width(), phi_->height(), phi_->depth()};
+
+    // Voxels of the volume per voxel of the level set, along each axis (1 without downscale).
+    const std::array<double, 3> ratio{static_cast<double>(volumeSize[0]) / phiSize[0],
+                                      static_cast<double>(volumeSize[1]) / phiSize[1],
+                                      static_cast<double>(volumeSize[2]) / phiSize[2]};
+
+    // The axis fixed by the slice, and the axes along the columns and the rows of the image.
+    int cutAxis = 2;
+    int columnAxis = 0;
+    int rowAxis = 1;
+
+    switch (axis_)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            cutAxis = 2;
+            columnAxis = 0;
+            rowAxis = 1;
+            break;
+        case fluvel_ip::VolumeAxis::Coronal:
+            cutAxis = 1;
+            columnAxis = 0;
+            rowAxis = 2;
+            break;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            cutAxis = 0;
+            columnAxis = 1;
+            rowAxis = 2;
+            break;
+    }
+
+    // The voxels of the level set under the displayed slice (the cutting axis is fixed, the two
+    // others are scanned).
+    const int cutIndex =
+        std::min(phiSize[cutAxis] - 1, static_cast<int>(shownIndex_ / ratio[cutAxis]));
+
+    std::array<int, 3> begin{0, 0, 0};
+    std::array<int, 3> end = phiSize;
+    begin[cutAxis] = cutIndex;
+    end[cutAxis] = cutIndex + 1;
+
+    // Index in the volume of the center of the block of a voxel of the level set.
+    const auto centerOf = [&](int axis, int index)
+    {
+        return std::min(volumeSize[axis] - 1, static_cast<int>((index + 0.5) * ratio[axis]));
+    };
+
+    for (int z = begin[2]; z < end[2]; ++z)
+    {
+        for (int y = begin[1]; y < end[1]; ++y)
+        {
+            for (int x = begin[0]; x < end[0]; ++x)
+            {
+                const fluvel_ip::PhiValue value = phi_->at(x, y, z);
+
+                int layer = -1;
+
+                if (value == fluvel_ip::PhiValue::ExteriorBoundary && contourStyle_.outerVisible)
+                    layer = kOuter;
+                else if (value == fluvel_ip::PhiValue::InteriorBoundary &&
+                         contourStyle_.innerVisible)
+                    layer = kInner;
+
+                if (layer < 0)
+                    continue;
+
+                // The displayed slice is the one of the cursor, not the center of the block.
+                const int vx =
+                    axis_ == fluvel_ip::VolumeAxis::Sagittal ? shownIndex_ : centerOf(0, x);
+                const int vy =
+                    axis_ == fluvel_ip::VolumeAxis::Coronal ? shownIndex_ : centerOf(1, y);
+                const int vz = axis_ == fluvel_ip::VolumeAxis::Axial ? shownIndex_ : centerOf(2, z);
+
+                const auto [column, row] = volume_->pixelOf(axis_, vx, vy, vz);
+
+                // The image is stretched along x when the voxels are not cubic.
+                layers[layer].points.emplace_back((column + kPixelCenterOffset) * columnScale_,
+                                                  row + kPixelCenterOffset);
+            }
+        }
+    }
+
+    layers[kOuter].color = toQColor(contourStyle_.outerColor);
+    layers[kInner].color = toQColor(contourStyle_.innerColor);
+
+    // A point is a voxel of the level set: as wide as the stretched image shows it, so that the
+    // boundary of a slice is not a dotted line when the voxels are not cubic. After a downscale
+    // it covers a whole block.
+    const QSizeF pointSize{columnScale_ * ratio[columnAxis], ratio[rowAxis]};
+
+    layers[kOuter].pointSize = pointSize;
+    layers[kInner].pointSize = pointSize;
+
+    viewer_->setLayers(layers);
+}
+
+} // namespace fluvel

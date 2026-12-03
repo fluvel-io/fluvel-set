@@ -34,6 +34,8 @@ RUN apt update && apt install -y \
     libglu1-mesa-dev \
     libglib2.0-0 \
     libxkbcommon0 \
+    libxkbcommon-dev \
+    zlib1g-dev \
     libxkbcommon-x11-0 \
     libxcb1 \
     libxcb-util1 \

@@ -4,19 +4,20 @@
 #pragma once
 
 #include "active_contour_types.hpp"
+#include "bounded_hausdorff.hpp"
 #include "contour_data.hpp"
 #include "contour_diagnostics.hpp"
 #include "majority_internal_speed.hpp"
 #include "point_containers.hpp"
 #include "shape.hpp"
+#include "speed_model.hpp"
 
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 
 namespace fluvel_ip
 {
-
-class ISpeedModel;
 
 /**
  * @brief Initial allocation size for speed arrays.
@@ -31,15 +32,16 @@ constexpr size_t kInitialSpeedArrayAllocSize{10000u};
  * This structure encapsulates all required parameters to perform
  * either a "switch in" or "switch out" operation on contour boundaries.
  */
-struct BoundarySwitchMapping
+template <int N>
+struct BasicBoundarySwitchMapping
 {
-    ContourPoints& fromBoundary;    //!< Source boundary (points to remove from).
-    ContourPoints& toBoundary;      //!< Destination boundary (points to add to).
-    SpeedValue requiredSpeedSign;   //!< Required speed sign to trigger the switch.
-    PhiValue currentToAdjacentVal;  //!< Phi value for adjacent transition.
-    PhiValue neighborFromRegionVal; //!< Phi value for neighbor in source region.
-    PhiValue neighborToBoundaryVal; //!< Phi value for neighbor in destination boundary.
-    PhiValue redundantToRegionVal;  //!< Phi value for redundant region update.
+    BasicContourPoints<N>& fromBoundary; //!< Source boundary (points to remove from).
+    BasicContourPoints<N>& toBoundary;   //!< Destination boundary (points to add to).
+    SpeedValue requiredSpeedSign;        //!< Required speed sign to trigger the switch.
+    PhiValue currentToAdjacentVal;       //!< Phi value for adjacent transition.
+    PhiValue neighborFromRegionVal;      //!< Phi value for neighbor in source region.
+    PhiValue neighborToBoundaryVal;      //!< Phi value for neighbor in destination boundary.
+    PhiValue redundantToRegionVal;       //!< Phi value for redundant region update.
 
     /**
      * @brief Creates a mapping for a "switch in" operation.
@@ -47,7 +49,7 @@ struct BoundarySwitchMapping
      * @param cd Contour data.
      * @return Mapping configured for inward switching.
      */
-    static BoundarySwitchMapping makeSwitchIn(ContourData& cd)
+    static BasicBoundarySwitchMapping makeSwitchIn(BasicContourData<N>& cd)
     {
         return {cd.outerBoundary(),         cd.innerBoundary(),      SpeedValue::GoOutward,
                 PhiValue::InteriorBoundary, PhiValue::OutsideRegion, PhiValue::ExteriorBoundary,
@@ -60,13 +62,16 @@ struct BoundarySwitchMapping
      * @param cd Contour data.
      * @return Mapping configured for outward switching.
      */
-    static BoundarySwitchMapping makeSwitchOut(ContourData& cd)
+    static BasicBoundarySwitchMapping makeSwitchOut(BasicContourData<N>& cd)
     {
         return {cd.innerBoundary(),         cd.outerBoundary(),     SpeedValue::GoInward,
                 PhiValue::ExteriorBoundary, PhiValue::InsideRegion, PhiValue::InteriorBoundary,
                 PhiValue::OutsideRegion};
     }
 };
+
+/// Boundary switch mapping of a 2D contour.
+using BoundarySwitchMapping = BasicBoundarySwitchMapping<2>;
 
 /**
  * @brief Stores runtime evolution data of the active contour.
@@ -82,7 +87,7 @@ struct EvolutionData
 
     bool didMove{true}; //!< Indicates if the contour moved during Cycle1.
 
-    Shape lOutShape;   //!< Outer boundary shape at the end of the current Cycle2.
+    Shape lOutShape;     //!< Outer boundary shape at the end of the current Cycle2.
     Shape previousShape; //!< Outer boundary shape at the end of the previous Cycle2.
 
     int previousStepCount{0}; //!< Step count at the previous Cycle2.
@@ -94,6 +99,9 @@ struct EvolutionData
 
     PointSet intersection; //!< Intersection between current and previous shapes.
 
+    BasicContourPoints<3> previousBoundary3D; //!< 3D: outer boundary at the previous check.
+    BoundedHausdorff<3> boundaryDistance3D;   //!< 3D: distance between two successive boundaries.
+
     StoppingStatus stoppingStatus{StoppingStatus::None}; //!< Current stopping condition.
 
     /**
@@ -104,12 +112,17 @@ struct EvolutionData
      *
      * @param cd Contour data.
      */
-    EvolutionData(const ContourData& cd)
-        : maxStepCount(5 * std::max(cd.phi().width(), cd.phi().height()))
+    template <int N>
+    EvolutionData(const BasicContourData<N>& cd)
+        : maxStepCount(5 * *std::max_element(cd.phi().extents().begin(), cd.phi().extents().end()))
     {
-        lOutShape.reserve(cd.outerBoundary().capacity());
-        previousShape.reserve(cd.outerBoundary().capacity());
-        intersection.reserve(cd.outerBoundary().capacity());
+        // The shapes are only used by the 2D Hausdorff stopping condition.
+        if constexpr (N == 2)
+        {
+            lOutShape.reserve(cd.outerBoundary().capacity());
+            previousShape.reserve(cd.outerBoundary().capacity());
+            intersection.reserve(cd.outerBoundary().capacity());
+        }
     }
 
     /**
@@ -136,7 +149,8 @@ struct EvolutionData
  *
  * It supports both image segmentation and video tracking scenarios.
  */
-class ActiveContour
+template <int N>
+class BasicActiveContour
 {
 public:
     /**
@@ -147,8 +161,9 @@ public:
      * @param params Algorithm parameters (optional).
      *        Defaults to ActiveContourParams{}.
      */
-    ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
-                  const ActiveContourParams& params = {});
+    BasicActiveContour(BasicContourData<N> initialContour,
+                       std::unique_ptr<BasicSpeedModel<N>> speedModel,
+                       const ActiveContourParams& params = {});
 
     /**
      * @brief Updates the contour with a new input image.
@@ -165,7 +180,7 @@ public:
      *
      * @param image Input image.
      */
-    void update(const ImageView& image);
+    void update(const AnyView<N>& image);
 
     /**
      * @brief Runs the contour evolution until a stopping condition is reached.
@@ -192,6 +207,7 @@ public:
      * @return Copy of the outer boundary.
      */
     Contour exportOuterBoundary() const
+        requires(N == 2)
     {
         return cd_.exportOuterBoundary();
     }
@@ -202,6 +218,7 @@ public:
      * @return Copy of the inner boundary.
      */
     Contour exportInnerBoundary() const
+        requires(N == 2)
     {
         return cd_.exportInnerBoundary();
     }
@@ -209,7 +226,7 @@ public:
     /**
      * @brief Returns the discrete level-set function.
      */
-    const DiscreteLevelSet& phi() const
+    const BasicDiscreteLevelSet<N>& phi() const
     {
         return cd_.phi();
     }
@@ -217,7 +234,7 @@ public:
     /**
      * @brief Returns the outer boundary.
      */
-    const ContourPoints& outerBoundary() const
+    const BasicContourPoints<N>& outerBoundary() const
     {
         return cd_.outerBoundary();
     }
@@ -225,7 +242,7 @@ public:
     /**
      * @brief Returns the inner boundary.
      */
-    const ContourPoints& innerBoundary() const
+    const BasicContourPoints<N>& innerBoundary() const
     {
         return cd_.innerBoundary();
     }
@@ -287,7 +304,7 @@ private:
     /**
      * @brief Returns the currently selected mapping.
      */
-    const BoundarySwitchMapping& currentMapping() const
+    const BasicBoundarySwitchMapping<N>& currentMapping() const
     {
         return *currentMapping_;
     }
@@ -302,13 +319,13 @@ private:
     /**
      * @brief Updates speeds for all points in a boundary.
      */
-    void updateSpeeds(ContourPoints& boundary);
+    void updateSpeeds(BasicContourPoints<N>& boundary);
 
     /**
      * @brief Generic speed computation loop.
      */
     template <typename SpeedModel>
-    void computeSpeeds(ContourPoints& boundary, SpeedModel&& model)
+    void computeSpeeds(BasicContourPoints<N>& boundary, SpeedModel&& model)
     {
         for (auto& point : boundary)
         {
@@ -319,12 +336,12 @@ private:
     /**
      * @brief Switches a boundary point between inner and outer lists.
      */
-    void switchBoundaryPoint(ContourPoint& point);
+    void switchBoundaryPoint(BasicContourPoint<N>& point);
 
     /**
      * @brief Promotes a region point to a boundary point.
      */
-    void promoteRegionToBoundary(int nx, int ny);
+    void promoteRegionToBoundary(const Offset<N>& neighbor);
 
     /**
      * @brief Stops the contour evolution.
@@ -349,27 +366,38 @@ private:
     /**
      * @brief Checks Hausdorff-based stopping condition.
      */
-    void checkHausdorffStoppingCondition();
+    void checkHausdorffStoppingCondition()
+        requires(N == 2);
+
+    /**
+     * @brief Checks the 3D equivalent of the Hausdorff stopping condition.
+     *
+     * Same rule as in 2D, on the outer boundary: the distance (as a percentage of the diagonal
+     * of the grid) is computed up to 2 %, which is all the rule needs.
+     */
+    void checkBoundaryStoppingCondition()
+        requires(N == 3);
 
     /**
      * @brief Computes intersection between current and previous shapes.
      */
-    void calculateShapesIntersection();
+    void calculateShapesIntersection()
+        requires(N == 2);
 
-    ContourData cd_; //!< Core contour representation.
+    BasicContourData<N> cd_; //!< Core contour representation.
 
-    std::unique_ptr<ISpeedModel> externalSpeedModel_; //!< External speed model.
+    std::unique_ptr<BasicSpeedModel<N>> externalSpeedModel_; //!< External speed model.
 
     const ActiveContourParams params_; //!< Algorithm parameters.
 
-    MajorityInternalSpeed internalSpeedModel_; //!< Internal smoothing speed model.
+    BasicMajorityInternalSpeed<N> internalSpeedModel_; //!< Internal smoothing speed model.
 
-    const BoundarySwitchMapping switchInMapping_;  //!< Mapping for inward switch.
-    const BoundarySwitchMapping switchOutMapping_; //!< Mapping for outward switch.
+    const BasicBoundarySwitchMapping<N> switchInMapping_;  //!< Mapping for inward switch.
+    const BasicBoundarySwitchMapping<N> switchOutMapping_; //!< Mapping for outward switch.
 
-    const BoundarySwitchMapping* currentMapping_; //!< Currently selected mapping.
+    const BasicBoundarySwitchMapping<N>* currentMapping_; //!< Currently selected mapping.
 
-    ContourPoints pendingBoundaryPoints_; //!< Temporary storage for boundary updates.
+    BasicContourPoints<N> pendingBoundaryPoints_; //!< Temporary storage for boundary updates.
 
     int stepsPerCycle_{0}; //!< Number of steps per full cycle.
 
@@ -377,5 +405,8 @@ private:
 
     EvolutionData ed_; //!< Evolution tracking data.
 };
+
+/// Active contour on a 2D image.
+using ActiveContour = BasicActiveContour<2>;
 
 } // namespace fluvel_ip

@@ -2,13 +2,13 @@
 
 #include "fullscreen_video_control_bar.hpp"
 
+#include "audio_volume_controller.hpp"
+#include "audio_volume_slider.hpp"
 #include "clickable_label.hpp"
 #include "icon_loader.hpp"
 #include "qcolor_utils.hpp"
 #include "timeline_slider.hpp"
 #include "ui_theme.hpp"
-#include "volume_controller.hpp"
-#include "volume_slider.hpp"
 
 #include <QColor>
 #include <QComboBox>
@@ -127,7 +127,7 @@ QScrollBar:horizontal {
     playPauseButton_->setTransitionEffect(TransitionEffect::Flip);
     playPauseButton_->setClickAnimation(ClickAnimation::None);
 
-    volumeController_ = new VolumeController(this, ui::Appearance::Modern);
+    volumeController_ = new AudioVolumeController(this, ui::Appearance::Modern);
 
     mirrorButton_ = new StyledToolButton(this, ui::Appearance::Modern);
     mirrorButton_->setCheckAnimation(CheckAnimation::Pop);
@@ -242,7 +242,7 @@ StyledToolButton* FullscreenVideoControlBar::startStopButton() const
     return startStopButton_;
 }
 
-VolumeController* FullscreenVideoControlBar::volumeController() const
+AudioVolumeController* FullscreenVideoControlBar::volumeController() const
 {
     return volumeController_;
 }

@@ -5,6 +5,7 @@
 
 #include "histogram.hpp"
 #include "histogram_widget.hpp"
+#include "icon_loader.hpp"
 #include "image_adapters.hpp"
 
 #include <QCheckBox>
@@ -135,6 +136,8 @@ void HistogramWindow::refresh()
 void HistogramWindow::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
+
+    il::applyWindowIcon(this);
 
     // The image may have changed while the window was hidden.
     if (dirty_)

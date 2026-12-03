@@ -38,6 +38,17 @@ public:
      */
     explicit ConfigurationActionsWidget(QWidget* parent = nullptr);
 
+    /**
+     * @brief Sets the state of the display panel button.
+     *
+     * Lets a window that can hide the panel by other means (a dock closed from its own title
+     * bar, for example) keep the button in sync. The state change is signaled by
+     * displayPanelToggled() only if the state actually changes.
+     *
+     * @param checked True if the panel is shown.
+     */
+    void setDisplayPanelChecked(bool checked);
+
 signals:
 
     /**

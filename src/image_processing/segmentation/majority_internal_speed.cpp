@@ -6,45 +6,15 @@
 namespace fluvel_ip
 {
 
-MajorityInternalSpeed::MajorityInternalSpeed(int diskRadius, int gridWidth)
-    : kernel_(makeInternalKernelOffsets(diskRadius, gridWidth))
+template <int N>
+BasicMajorityInternalSpeed<N>::BasicMajorityInternalSpeed(int radius, const Offset<N>& extents)
+    : kernel_(makeInternalKernel<N>(radius, extents))
 {
 }
 
-InternalKernel MajorityInternalSpeed::makeInternalKernelOffsets(int diskRadius, int gridWidth)
-{
-    const int r = diskRadius;
-    const int w = gridWidth;
-
-    InternalKernel kernel;
-    kernel.offsets.reserve(static_cast<std::size_t>(2 * r + 1) *
-                           static_cast<std::size_t>(2 * r + 1));
-
-    kernel.support.minDx = r;
-    kernel.support.maxDx = -r;
-    kernel.support.minDy = r;
-    kernel.support.maxDy = -r;
-
-    for (int dy = -r; dy <= r; ++dy)
-    {
-        for (int dx = -r; dx <= r; ++dx)
-        {
-            if (dx * dx + dy * dy <= r * r)
-            {
-                kernel.offsets.push_back(dy * w + dx);
-
-                kernel.support.minDx = std::min(kernel.support.minDx, dx);
-                kernel.support.maxDx = std::max(kernel.support.maxDx, dx);
-                kernel.support.minDy = std::min(kernel.support.minDy, dy);
-                kernel.support.maxDy = std::max(kernel.support.maxDy, dy);
-            }
-        }
-    }
-
-    return kernel;
-}
-
-void MajorityInternalSpeed::computeSpeed(ContourPoint& point, const DiscreteLevelSet& phi)
+template <int N>
+void BasicMajorityInternalSpeed<N>::computeSpeed(BasicContourPoint<N>& point,
+                                                 const BasicDiscreteLevelSet<N>& phi)
 {
     // Internal speed Fint is computed using a local majority vote
     // on the interior/exterior labeling of neighboring pixels.
@@ -55,14 +25,15 @@ void MajorityInternalSpeed::computeSpeed(ContourPoint& point, const DiscreteLeve
     // If the neighborhood is mostly inside, the boundary locally
     // protrudes outward and must be pushed outward to smooth curvature.
 
-    const int base = phi.offset(point.x(), point.y());
+    const Offset<N>& position = point.position();
+    const int base = static_cast<int>(phi.offset(position));
 
     int neighborOffset;
 
     int inside = 0;
     int outside = 0;
 
-    if (kernel_.fullyInside(point.x(), point.y(), phi.width(), phi.height()))
+    if (kernel_.fullyInside(position, phi.extents()))
     {
         // fast path without all neighbors existence checks
 
@@ -80,13 +51,14 @@ void MajorityInternalSpeed::computeSpeed(ContourPoint& point, const DiscreteLeve
     }
     else
     {
-        for (int delta : kernel_.offsets)
+        // Near the borders, only the neighbors that exist take part in the vote.
+        // The test is made on the coordinates: a linear offset that stays inside
+        // the array can still belong to another row (wrap-around).
+        for (std::size_t i = 0; i < kernel_.offsets.size(); ++i)
         {
-            neighborOffset = base + delta;
-
-            if (phi.valid(neighborOffset) /* all checks */)
+            if (phi.valid(shifted<N>(position, kernel_.displacements[i])))
             {
-                PhiValue v = phi[neighborOffset];
+                PhiValue v = phi[base + kernel_.offsets[i]];
 
                 if (phi_value::isInside(v))
                     ++inside;
@@ -104,5 +76,9 @@ void MajorityInternalSpeed::computeSpeed(ContourPoint& point, const DiscreteLeve
     else
         point.setSpeed(SpeedValue::NoMove);
 }
+
+// Only the 2D case exists for now; other dimensions fail at link time.
+template class BasicMajorityInternalSpeed<2>;
+template class BasicMajorityInternalSpeed<3>;
 
 } // namespace fluvel_ip

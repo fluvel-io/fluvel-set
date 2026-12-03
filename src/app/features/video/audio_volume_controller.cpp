@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
-#include "volume_controller.hpp"
+#include "audio_volume_controller.hpp"
 
+#include "audio_volume_slider.hpp"
 #include "icon_loader.hpp"
 #include "styled_tool_button.hpp"
-#include "volume_slider.hpp"
 
 #include <QMouseEvent>
 #include <QToolButton>
@@ -15,13 +15,13 @@
 namespace fluvel
 {
 
-VolumeController::VolumeController(QWidget* parent, ui::Appearance appearance)
+AudioVolumeController::AudioVolumeController(QWidget* parent, ui::Appearance appearance)
     : QObject(parent)
 {
     button_ = new StyledToolButton(parent, appearance);
     button_->installEventFilter(this);
 
-    slider_ = new VolumeSlider(parent, appearance);
+    slider_ = new AudioVolumeSlider(parent, appearance);
 
     slider_->setRange(0, 100);
     slider_->setValue(50);
@@ -41,12 +41,12 @@ VolumeController::VolumeController(QWidget* parent, ui::Appearance appearance)
             });
 }
 
-int VolumeController::volume() const
+int AudioVolumeController::volume() const
 {
     return slider_->value();
 }
 
-void VolumeController::setVolume(int volume)
+void AudioVolumeController::setVolume(int volume)
 {
     QSignalBlocker blocker(slider_);
 
@@ -57,7 +57,7 @@ void VolumeController::setVolume(int volume)
     updateIcon();
 }
 
-void VolumeController::setMuted(bool muted)
+void AudioVolumeController::setMuted(bool muted)
 {
     if (muted_ == muted)
         return;
@@ -67,29 +67,29 @@ void VolumeController::setMuted(bool muted)
     updateIcon();
 }
 
-StyledToolButton* VolumeController::button() const
+StyledToolButton* AudioVolumeController::button() const
 {
     return button_;
 }
 
-VolumeSlider* VolumeController::slider() const
+AudioVolumeSlider* AudioVolumeController::slider() const
 {
     return slider_;
 }
 
-void VolumeController::setControlsEnabled(bool enabled)
+void AudioVolumeController::setControlsEnabled(bool enabled)
 {
     button_->setEnabled(enabled);
     slider_->setEnabled(enabled);
 }
 
-void VolumeController::setControlsVisible(bool visible)
+void AudioVolumeController::setControlsVisible(bool visible)
 {
     button_->setVisible(visible);
     slider_->setVisible(visible);
 }
 
-void VolumeController::updateIcon() const
+void AudioVolumeController::updateIcon() const
 {
     QIcon icon;
 
@@ -115,7 +115,7 @@ void VolumeController::updateIcon() const
     button_->setIcon(icon);
 }
 
-bool VolumeController::eventFilter(QObject* watched, QEvent* event)
+bool AudioVolumeController::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched == button_ && event->type() == QEvent::MouseButtonRelease)
     {

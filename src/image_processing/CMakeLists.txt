@@ -18,6 +18,8 @@ set(ip_src
 
     ${FILTERING_DIR}/noise.cpp
     ${FILTERING_DIR}/noise.hpp
+    ${FILTERING_DIR}/volume_filters.hpp
+    ${FILTERING_DIR}/volume_noise.hpp
 
     ${FILTERING_DIR}/mean_filter.cpp
     ${FILTERING_DIR}/mean_filter.hpp
@@ -59,6 +61,7 @@ set(ip_src
 
     ${SEGMENTATION_DIR}/active_contour.cpp
     ${SEGMENTATION_DIR}/active_contour.hpp
+    ${SEGMENTATION_DIR}/bounded_hausdorff.hpp
 
     ${SEGMENTATION_DIR}/speed_model.hpp
 
@@ -89,10 +92,15 @@ set(ip_src
     ${ANALYSIS_DIR}/histogram.hpp
 
 
-    ${CORE_DIR}/grid2d.hpp
+    ${CORE_DIR}/flood_fill.hpp
+    ${CORE_DIR}/grid.hpp
     ${CORE_DIR}/image_format.hpp
     ${CORE_DIR}/image_view.hpp
     ${CORE_DIR}/image_owner.hpp
+    ${CORE_DIR}/volume_view.hpp
+    ${CORE_DIR}/volume_owner.hpp
+    ${CORE_DIR}/volume_display.hpp
+    ${CORE_DIR}/volume_rendering.hpp
     ${CORE_DIR}/image_conversions.hpp
     ${CORE_DIR}/point.hpp
     ${CORE_DIR}/point_hash.hpp

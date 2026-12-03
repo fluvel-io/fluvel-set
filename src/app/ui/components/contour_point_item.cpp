@@ -20,6 +20,10 @@ constexpr qreal kSmoothMinScreenWidth{2.0};
 // Zoom out factor up to which the bounding rectangle contains the whole
 // stroke of a smooth line (its width in image pixels grows when zooming out).
 constexpr qreal kSmoothMaxZoomOut{16.0};
+
+// Smallest size on the screen of a point drawn as a rectangle, in screen pixels
+// (a smaller rectangle may not be drawn at all).
+constexpr qreal kMinRectScreenSize{1.5};
 } // namespace
 
 namespace fluvel
@@ -50,6 +54,17 @@ void ContourPointsItem::setSmooth(bool smooth)
 
     prepareGeometryChange();
     smooth_ = smooth;
+    boundingRect_ = computeBoundingRect();
+    update();
+}
+
+void ContourPointsItem::setPointSize(const QSizeF& size)
+{
+    if (pointSize_ == size)
+        return;
+
+    prepareGeometryChange();
+    pointSize_ = size;
     boundingRect_ = computeBoundingRect();
     update();
 }
@@ -94,8 +109,15 @@ QRectF ContourPointsItem::computeBoundingRect() const
     // The bounding rectangle must also contain the whole stroke of the
     // outermost points: half of the pen width goes beyond the pixel.
 
-    const qreal strokeWidth =
+    const bool drawsRects = pointSize_ != QSizeF(1.0, 1.0);
+
+    qreal strokeWidth =
         smooth_ ? std::max(kPenWidth, kSmoothMinScreenWidth * kSmoothMaxZoomOut) : kPenWidth;
+
+    if (drawsRects)
+        strokeWidth = std::max(
+            {pointSize_.width(), pointSize_.height(), kMinRectScreenSize * kSmoothMaxZoomOut});
+
     const qreal margin = 0.5 + strokeWidth;
     rf.adjust(-margin, -margin, margin, margin);
 
@@ -104,6 +126,12 @@ QRectF ContourPointsItem::computeBoundingRect() const
 
 void ContourPointsItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget*)
 {
+    if (pointSize_ != QSizeF(1.0, 1.0))
+    {
+        paintRects(painter);
+        return;
+    }
+
     painter->setRenderHint(QPainter::Antialiasing, smooth_);
     painter->setRenderHint(QPainter::SmoothPixmapTransform, false);
     painter->setRenderHint(QPainter::TextAntialiasing, false);
@@ -131,6 +159,35 @@ void ContourPointsItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*
     painter->setBrush(Qt::NoBrush);
 
     painter->drawPoints(points_.data(), static_cast<int>(points_.size()));
+}
+
+void ContourPointsItem::paintRects(QPainter* painter) const
+{
+    painter->setRenderHint(QPainter::Antialiasing, false);
+
+    // Scale from image pixels to screen pixels (zoom and layer scale).
+    const QTransform& t = painter->worldTransform();
+    const qreal zoom = std::hypot(t.m11(), t.m12());
+
+    qreal width = pointSize_.width();
+    qreal height = pointSize_.height();
+
+    // A rectangle smaller than a screen pixel could vanish: keep it visible when zooming out.
+    if (zoom > 0.0)
+    {
+        width = std::max(width, kMinRectScreenSize / zoom);
+        height = std::max(height, kMinRectScreenSize / zoom);
+    }
+
+    QVector<QRectF> rects;
+    rects.reserve(points_.size());
+
+    for (const QPointF& p : points_)
+        rects.push_back(QRectF(p.x() - 0.5 * width, p.y() - 0.5 * height, width, height));
+
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(color_);
+    painter->drawRects(rects.constData(), static_cast<int>(rects.size()));
 }
 
 } // namespace fluvel

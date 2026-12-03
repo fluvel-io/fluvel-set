@@ -16,7 +16,7 @@ namespace fluvel
  * slider groove and displays the corresponding volume percentage while
  * hovering over the control.
  */
-class VolumeSlider : public StyledSlider
+class AudioVolumeSlider : public StyledSlider
 {
     Q_OBJECT
 
@@ -27,8 +27,8 @@ public:
      * @param parent Parent widget.
      * @param appearance Slider appearance.
      */
-    explicit VolumeSlider(QWidget* parent = nullptr,
-                          ui::Appearance appearance = ui::Appearance::Modern);
+    explicit AudioVolumeSlider(QWidget* parent = nullptr,
+                               ui::Appearance appearance = ui::Appearance::Modern);
 
 protected:
     /**

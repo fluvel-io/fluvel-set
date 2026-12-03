@@ -10,14 +10,14 @@
 
 #include "contour_point_item.hpp"
 #include "frame_pipeline.hpp"
-#include "point_layer.hpp"
 #include "image_viewer_listener.hpp"
 #include "overlay_text_item.hpp"
+#include "point_layer.hpp"
 
 #include <QGraphicsBlurEffect>
 #include <QGraphicsPathItem>
-#include <QGraphicsRectItem>
 #include <QGraphicsPixmapItem>
+#include <QGraphicsRectItem>
 #include <QGraphicsView>
 #include <QImage>
 #include <QTimer>
@@ -324,6 +324,13 @@ public:
     /** @} */
 
 signals:
+    /**
+     * @brief Emitted when the user zooms with the wheel or goes back to the fitted view.
+     *
+     * It lets an owner that shows several viewers keep their zoom together.
+     */
+    void zoomChanged();
+
     /**
      * @brief Emitted when the image is clicked.
      */

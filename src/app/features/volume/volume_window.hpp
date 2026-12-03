@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "any_volume.hpp"
+#include "contour_types.hpp"
+#include "processing_worker_types.hpp"
+#include "volume_loader.hpp"
+
+#include <QIcon>
+#include <QMainWindow>
+#include <QPointer>
+
+#include <functional>
+#include <memory>
+
+class QCloseEvent;
+class QDragEnterEvent;
+class QDragLeaveEvent;
+class QDragMoveEvent;
+class QDropEvent;
+class QAction;
+class QDockWidget;
+class QShortcut;
+class QLabel;
+class QShowEvent;
+
+namespace fluvel
+{
+
+struct ContourStyleConfig;
+
+class AnimatedPushButton;
+class ConfigurationActionsWidget;
+class ContrastControl;
+class RecentFilesMenu;
+class VolumeDisplayWidget;
+class VolumeCursor;
+class VolumeProcessingWorker;
+class VolumeProjectionView;
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+class Volume3DPanel;
+#endif
+class VolumeSliceView;
+
+/**
+ * @brief Window of the volume session.
+ *
+ * Shows a volume through three orthogonal slice views (axial, coronal, sagittal), each with
+ * its own slider, a maximum intensity projection (MIP) of the volume, a dock to choose the
+ * range of values shown, and a dock reserved for the future 3D view. The views are dock
+ * widgets: they can be moved, floated or closed, and the layout is saved with the window.
+ *
+ * Until volumes can be loaded, the window displays a synthetic test volume.
+ */
+class VolumeWindow final : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit VolumeWindow(QWidget* parent = nullptr);
+
+    ~VolumeWindow() override;
+
+    /// Replaces the displayed volume.
+    void setVolume(std::shared_ptr<const AnyVolume> volume);
+
+signals:
+    /// Emitted each time the window is shown.
+    void volumeWindowShown();
+
+    /// Emitted when the window is closed by the user.
+    void volumeWindowClosed();
+
+protected:
+    void showEvent(QShowEvent* event) override;
+    void closeEvent(QCloseEvent* event) override;
+
+    /// Files, a folder or a series of images dropped on the window are opened as a volume.
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragMoveEvent(QDragMoveEvent* event) override;
+    void dragLeaveEvent(QDragLeaveEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
+
+private:
+    void setupMenus();
+    void openImageSeries();
+    void openFolder();
+
+    /// Shows the place and the value of the voxel under the cursor in the status bar.
+    void updateProbe();
+    void openVolumeFile();
+    void openRawVolume();
+
+    /// Loads what the user asked in the dialogs, or what a recent entry describes.
+    bool loadFolderAt(const QString& folder);
+    bool loadVolumeFileAt(const QString& path);
+    bool loadRawVolumeAt(const QString& path);
+
+    /// Opens a recent entry: its kind (folder, series, volume, raw) then a colon and its path.
+    void openRecentEntry(const QString& entry);
+
+    /// Shows (or hides) a light veil over the window while something is dragged over it.
+    void showDropOverlay(bool shown);
+
+    /// Creates the toolbar that drives the segmentation (start, pause, step, converge).
+    void setupControlBar();
+
+    /// Opens the dialog of the volume session settings.
+    void openSettingsDialog();
+
+    /// Prepares the segmentation of the displayed volume (the initial contour is shown).
+    void initializeSegmentation();
+
+    /// Enables the buttons and sets their texts and tooltips according to the worker state.
+    void updateButtonState(WorkerState state);
+
+    /// Sets the icons of the buttons according to the worker state.
+    void updateButtonIcons(WorkerState state);
+
+    /// Removes the contour shown on the slices.
+    void clearSegmentation();
+
+    /**
+     * @brief Shows on the views the volume chosen by the display settings.
+     *
+     * It is the source volume or, when the volume is downscaled and the display asks for the
+     * preprocessed image, the volume that the algorithm works on. Nothing happens if the views
+     * already show it.
+     *
+     * @param keepPosition Put the cursor at the same place of the new volume (instead of its
+     *                     middle).
+     */
+    void updateShownVolume(bool keepPosition);
+
+    /// Loads the files (with a progress dialog) and displays the volume.
+    bool loadFiles(const QStringList& files, const QString& sourceName);
+
+    /// Runs a loading job with a progress dialog, then displays the volume or the error.
+    /// @return true when the volume is displayed (not on error or cancel).
+    bool
+    runLoad(const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
+            const QString& sourceName);
+
+    /// Loads the embedded demo volume (a synthetic one if it cannot be read).
+    void loadDemoVolume();
+
+    /// Sets the window title from the name of the source and the current volume.
+    void setTitleFor(const QString& sourceName);
+
+    QDockWidget* addSliceDock(const QString& title, const QString& objectName,
+                              fluvel_ip::VolumeAxis axis, VolumeSliceView*& view);
+    void setupDocks();
+
+    /**
+     * @brief Maximizes the view that sent a double click, or puts the layout back.
+     *
+     * The window goes full screen with this view alone (the menu, the toolbars, the status bar
+     * and the other docks are hidden), as the other windows of the application do for their
+     * image. Another double click, or Escape, restores the layout that was there.
+     */
+    void toggleFocusedView(QWidget* source);
+    void leaveFocusedView();
+
+    /// Gives the colors of the contour (and which boundaries are shown) to the views.
+    void applyContourStyle(const ContourStyleConfig& style);
+
+    /// The volume as loaded.
+    std::shared_ptr<const AnyVolume> volume_;
+
+    /// The volume that the algorithm works on, sent by the worker: volume_ itself, or the volume
+    /// after the downscale and the noise.
+    std::shared_ptr<const AnyVolume> processed_;
+
+    /// The volume that the views show: volume_ or processed_.
+    std::shared_ptr<const AnyVolume> shown_;
+
+    /// Last level set received, given again to the views when the shown volume changes.
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
+
+    VolumeDisplayWidget* displayWidget_{nullptr};
+
+    /// State of the window before a view was maximized (see toggleFocusedView()).
+    QByteArray focusState_;
+    QPointer<QDockWidget> focusedDock_;
+    QShortcut* leaveFocusShortcut_{nullptr};
+    bool focusWasMaximized_{false};
+
+    /// Veil shown over the window while a drop is possible.
+    QWidget* dropOverlay_{nullptr};
+
+    /// True while what is dragged over the window can be opened (checked when it enters).
+    bool dropPossible_{false};
+
+    VolumeCursor* cursor_{nullptr};
+    QLabel* probeLabel_{nullptr};
+    QAction* linkZoomAct_{nullptr};
+
+    VolumeSliceView* axialView_{nullptr};
+    VolumeSliceView* coronalView_{nullptr};
+    VolumeSliceView* sagittalView_{nullptr};
+    VolumeProjectionView* projectionView_{nullptr};
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    Volume3DPanel* view3d_{nullptr};
+#endif
+    ContrastControl* contrastControl_{nullptr};
+
+    QAction* openSeriesAct_{nullptr};
+    QAction* openFolderAct_{nullptr};
+    QAction* openVolumeFileAct_{nullptr};
+    QAction* openRawAct_{nullptr};
+
+    static constexpr qsizetype kMaxRecentVolumes{5};
+    RecentFilesMenu* recentVolumes_{nullptr};
+
+    ConfigurationActionsWidget* configurationActions_{nullptr};
+    AnimatedPushButton* restartButton_{nullptr};
+    AnimatedPushButton* togglePauseButton_{nullptr};
+    AnimatedPushButton* stepButton_{nullptr};
+    AnimatedPushButton* convergeButton_{nullptr};
+
+    QIcon startResumeIcon_;
+    QIcon restartIcon_;
+    QIcon pauseIcon_;
+
+    /// Runs the segmentation in its own thread.
+    std::unique_ptr<VolumeProcessingWorker> worker_;
+
+    /// Generation of the segmentation requested last (0 when none is wanted).
+    quint64 requestedGeneration_{0};
+};
+
+} // namespace fluvel

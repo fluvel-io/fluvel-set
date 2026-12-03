@@ -27,7 +27,11 @@ Controllers
 Execution
 ---------
 
+.. doxygenfile:: processing_worker_types.hpp
+
 .. doxygenfile:: image_processing_worker.hpp
+
+.. doxygenfile:: volume_processing_worker.hpp
 
 .. doxygenfile:: image_preview_worker.hpp
 
@@ -120,6 +124,16 @@ Image Editing
 .. doxygenfile:: phi_editor.hpp
 
 .. doxygenfile:: shape_type.hpp
+
+
+Volumes
+-------
+
+.. doxygenfile:: any_volume.hpp
+
+.. doxygenfile:: volume_formats.hpp
+
+.. doxygenfile:: volume_loader.hpp
 
 
 Utilities

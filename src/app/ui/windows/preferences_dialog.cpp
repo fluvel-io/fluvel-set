@@ -5,6 +5,7 @@
 
 #include "application_settings.hpp"
 #include "file_utils.hpp"
+#include "icon_loader.hpp"
 #include "recording_buffer_settings.hpp"
 #include "video_exporter.hpp"
 #include "video_exporter_utils.hpp"
@@ -89,6 +90,10 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)
 {
     setWindowTitle(tr("Preferences"));
 
+    // Same vector icon as the other windows (the application-wide PNG icon looks pixelated in
+    // the taskbar).
+    il::applyWindowIcon(this);
+
     QSettings settings;
 
     const auto geometry = settings.value("ui_geometry/preferences_dialog").toByteArray();
@@ -145,16 +150,19 @@ QWidget* PreferencesDialog::createLanguageSection()
                             QVariant::fromValue(int(Language::PortugueseBrazil)));
     languageCombo_->addItem(QStringLiteral("Português (Portugal)"),
                             QVariant::fromValue(int(Language::PortuguesePortugal)));
-    languageCombo_->addItem(QStringLiteral("Italiano"), QVariant::fromValue(int(Language::Italian)));
+    languageCombo_->addItem(QStringLiteral("Italiano"),
+                            QVariant::fromValue(int(Language::Italian)));
     languageCombo_->addItem(QStringLiteral("Русский"), QVariant::fromValue(int(Language::Russian)));
     languageCombo_->addItem(QStringLiteral("日本語"), QVariant::fromValue(int(Language::Japanese)));
     languageCombo_->addItem(QStringLiteral("한국어"), QVariant::fromValue(int(Language::Korean)));
     languageCombo_->addItem(QStringLiteral("Polski"), QVariant::fromValue(int(Language::Polish)));
-    languageCombo_->addItem(QStringLiteral("Nederlands"), QVariant::fromValue(int(Language::Dutch)));
+    languageCombo_->addItem(QStringLiteral("Nederlands"),
+                            QVariant::fromValue(int(Language::Dutch)));
     languageCombo_->addItem(QStringLiteral("Türkçe"), QVariant::fromValue(int(Language::Turkish)));
     languageCombo_->addItem(QStringLiteral("Bahasa Indonesia"),
                             QVariant::fromValue(int(Language::Indonesian)));
-    languageCombo_->addItem(QStringLiteral("Tiếng Việt"), QVariant::fromValue(int(Language::Vietnamese)));
+    languageCombo_->addItem(QStringLiteral("Tiếng Việt"),
+                            QVariant::fromValue(int(Language::Vietnamese)));
 
     auto* restartLabel = new QLabel(
         tr("The language change will take effect after restarting the application."), group);

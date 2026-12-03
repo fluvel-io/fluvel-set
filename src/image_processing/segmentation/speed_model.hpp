@@ -5,12 +5,20 @@
 
 #include "contour_types.hpp"
 #include "image_view.hpp"
+#include "volume_view.hpp"
+
+#include <cstdint>
+#include <variant>
 
 namespace fluvel_ip
 {
 
-class ContourPoint;
-class ContourData;
+template <int N>
+class BasicContourPoint;
+using ContourPoint = BasicContourPoint<2>;
+template <int N>
+class BasicContourData;
+using ContourData = BasicContourData<2>;
 struct ContourDiagnostics;
 enum class SwitchDirection;
 
@@ -27,6 +35,60 @@ enum class SpeedModelStatus
 };
 
 /**
+ * @brief Image view type received by the speed models of N-dimensional images.
+ *
+ * It names the view the speed models receive: ImageView for 2D images.
+ * Further dimensions specialize AnyViewOf, e.g. as a std::variant of the
+ * supported volume views, so that a single virtual function covers every
+ * supported pixel type.
+ */
+template <int N>
+struct AnyViewOf;
+
+template <>
+struct AnyViewOf<2>
+{
+    using type = ImageView;
+};
+
+/// Volumes: one alternative per supported voxel type.
+template <>
+struct AnyViewOf<3>
+{
+    using type = std::variant<VolumeView<uint8_t>, VolumeView<uint16_t>, VolumeView<int16_t>>;
+};
+
+template <int N>
+using AnyView = typename AnyViewOf<N>::type;
+
+/// Size of a 2D view along each axis.
+[[nodiscard]]
+inline Offset<2> viewExtents(const ImageView& image) noexcept
+{
+    return {image.width(), image.height()};
+}
+
+/// Size of a volume view along each axis.
+template <Voxel T>
+[[nodiscard]]
+inline Offset<3> viewExtents(const VolumeView<T>& volume) noexcept
+{
+    return {volume.width(), volume.height(), volume.depth()};
+}
+
+/// Size of any supported volume view along each axis.
+[[nodiscard]]
+inline Offset<3> viewExtents(const AnyView<3>& volume) noexcept
+{
+    return std::visit(
+        [](const auto& v)
+        {
+            return viewExtents(v);
+        },
+        volume);
+}
+
+/**
  * @brief Interface for speed models used in active contour evolution.
  *
  * A speed model defines how the contour evolves by computing a speed value
@@ -36,17 +98,20 @@ enum class SpeedModelStatus
  * - topology changes (switch in/out)
  *
  * This interface enables interchangeable models (e.g. grayscale, color, texture).
+ *
+ * @tparam N Number of dimensions of the image.
  */
-class ISpeedModel
+template <int N>
+class BasicSpeedModel
 {
 public:
     /// Virtual destructor.
-    virtual ~ISpeedModel() = default;
+    virtual ~BasicSpeedModel() = default;
 
     /// Interface: not copyable, to avoid slicing.
-    ISpeedModel() = default;
-    ISpeedModel(const ISpeedModel&) = delete;
-    ISpeedModel& operator=(const ISpeedModel&) = delete;
+    BasicSpeedModel() = default;
+    BasicSpeedModel(const BasicSpeedModel&) = delete;
+    BasicSpeedModel& operator=(const BasicSpeedModel&) = delete;
 
     /**
      * @brief Called when a new input image is provided.
@@ -55,17 +120,17 @@ public:
      * (e.g. region statistics, histograms, precomputed terms).
      *
      * ⚠️ Lifetime requirement:
-     * The provided ImageView may be stored and reused by the implementation.
+     * The provided view may be stored and reused by the implementation.
      * The underlying image data MUST remain valid for the entire duration
      * of its usage (typically until the next call to onImageChanged()).
      *
-     * Passing a temporary or short-lived ImageView may lead to undefined behavior.
+     * Passing a temporary or short-lived view may lead to undefined behavior.
      * Use an ImageOwner to guarantee safe lifetime when needed.
      *
      * @param image Input image.
      * @param contour Current contour data.
      */
-    virtual void onImageChanged(const ImageView&, const ContourData&)
+    virtual void onImageChanged(const AnyView<N>&, const BasicContourData<N>&)
     {
     }
 
@@ -86,7 +151,7 @@ public:
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    virtual void computeSpeed(ContourPoint&, const DiscreteLevelSet& phi) = 0;
+    virtual void computeSpeed(BasicContourPoint<N>&, const BasicDiscreteLevelSet<N>& phi) = 0;
 
     /**
      * @brief Called when a point switches region (in/out).
@@ -96,7 +161,7 @@ public:
      * @param point Contour point involved in the switch.
      * @param direction Direction of the switch.
      */
-    virtual void onSwitch(const ContourPoint&, SwitchDirection)
+    virtual void onSwitch(const BasicContourPoint<N>&, SwitchDirection)
     {
     }
 
@@ -123,5 +188,8 @@ protected:
     /// Internal status of the model.
     SpeedModelStatus status_{SpeedModelStatus::Ok};
 };
+
+/// Speed model of 2D images.
+using ISpeedModel = BasicSpeedModel<2>;
 
 } // namespace fluvel_ip

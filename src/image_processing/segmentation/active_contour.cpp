@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: CeCILL-2.1
+// SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "active_contour.hpp"
@@ -8,8 +8,9 @@
 #include "shape_conversion.hpp"
 #include "speed_model.hpp"
 
+#include <algorithm>
 #include <cassert>
-#include <cstddef>
+#include <cmath>
 #include <cstdlib>
 #include <utility>
 
@@ -17,14 +18,16 @@ namespace fluvel_ip
 {
 
 // Definitions
-ActiveContour::ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedModel> speedModel,
-                             const ActiveContourParams& params)
+template <int N>
+BasicActiveContour<N>::BasicActiveContour(BasicContourData<N> initialContour,
+                                          std::unique_ptr<BasicSpeedModel<N>> speedModel,
+                                          const ActiveContourParams& params)
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
     , params_(params)
-    , internalSpeedModel_(params_.diskRadius, cd_.phi_.width())
-    , switchInMapping_(BoundarySwitchMapping::makeSwitchIn(cd_))
-    , switchOutMapping_(BoundarySwitchMapping::makeSwitchOut(cd_))
+    , internalSpeedModel_(params_.diskRadius, cd_.phi_.extents())
+    , switchInMapping_(BasicBoundarySwitchMapping<N>::makeSwitchIn(cd_))
+    , switchOutMapping_(BasicBoundarySwitchMapping<N>::makeSwitchOut(cd_))
     , currentMapping_(&switchInMapping_)
     , ed_(cd_)
 {
@@ -53,7 +56,8 @@ ActiveContour::ActiveContour(ContourData initialContour, std::unique_ptr<ISpeedM
     }
 }
 
-void ActiveContour::checkContourFailure()
+template <int N>
+void BasicActiveContour<N>::checkContourFailure()
 {
     if (!cd_.empty())
         return;
@@ -67,7 +71,8 @@ void ActiveContour::checkContourFailure()
         cd_.defineFromEllipse();
 }
 
-void ActiveContour::checkSpeedModelFailure()
+template <int N>
+void BasicActiveContour<N>::checkSpeedModelFailure()
 {
     if (externalSpeedModel_->status() == SpeedModelStatus::Ok)
         return;
@@ -81,7 +86,8 @@ void ActiveContour::checkSpeedModelFailure()
         cd_.defineFromEllipse();
 }
 
-void ActiveContour::enforceIterationLimit()
+template <int N>
+void BasicActiveContour<N>::enforceIterationLimit()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -102,7 +108,8 @@ void ActiveContour::enforceIterationLimit()
     }
 }
 
-void ActiveContour::converge()
+template <int N>
+void BasicActiveContour<N>::converge()
 {
     // Fast Two Cycle algorithm
 
@@ -120,7 +127,8 @@ void ActiveContour::converge()
     }
 }
 
-void ActiveContour::runSteps(int nSteps)
+template <int N>
+void BasicActiveContour<N>::runSteps(int nSteps)
 {
     if (nSteps < 1)
     {
@@ -143,12 +151,14 @@ void ActiveContour::runSteps(int nSteps)
     }
 }
 
-void ActiveContour::step()
+template <int N>
+void BasicActiveContour<N>::step()
 {
     runSteps(1);
 }
 
-void ActiveContour::runCycles(int nCycles)
+template <int N>
+void BasicActiveContour<N>::runCycles(int nCycles)
 {
     if (nCycles < 1)
     {
@@ -160,7 +170,8 @@ void ActiveContour::runCycles(int nCycles)
     runSteps(nSteps);
 }
 
-void ActiveContour::stepCycle1()
+template <int N>
+void BasicActiveContour<N>::stepCycle1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -189,7 +200,8 @@ void ActiveContour::stepCycle1()
     checkStateStep1();
 }
 
-void ActiveContour::stepCycle2()
+template <int N>
+void BasicActiveContour<N>::stepCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -206,7 +218,8 @@ void ActiveContour::stepCycle2()
     updateStateCycle2();
 }
 
-void ActiveContour::selectCurrentMapping(SwitchDirection direction)
+template <int N>
+void BasicActiveContour<N>::selectCurrentMapping(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -216,7 +229,8 @@ void ActiveContour::selectCurrentMapping(SwitchDirection direction)
         currentMapping_ = &switchOutMapping_;
 }
 
-bool ActiveContour::directionalSubstep(SwitchDirection direction)
+template <int N>
+bool BasicActiveContour<N>::directionalSubstep(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -259,84 +273,62 @@ bool ActiveContour::directionalSubstep(SwitchDirection direction)
     return didMove;
 }
 
-void ActiveContour::switchBoundaryPoint(ContourPoint& point)
+namespace
+{
+} // namespace
+
+template <int N>
+void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
 {
     assert(!isStopped());
 
-    const int x = point.x();
-    const int y = point.y();
+    const Offset<N> position = point.position();
 
-    const int w = cd_.phi().width();
-    const int h = cd_.phi().height();
+    // Face neighbors first, then the others: the first neighborCount() entries
+    // are the neighbors of the connectivity.
+    static constexpr auto kOffsets = neighborOffsets<N, N>();
+    const std::size_t count = neighborCount<N>(cd_.connectivity());
 
-    const auto connected = cd_.connectivity();
-
-    // ---------- FAST PATH ----------
-    if (x > 0 && x + 1 < w && y > 0 && y + 1 < h)
+    if (fullyInside<N>(position, cd_.phi().extents()))
     {
-        // 4-connected neighbors
-        for (const auto& d : kNeighbors4)
-        {
-            promoteRegionToBoundary(x + d.dx, y + d.dy);
-        }
-
-        // diagonal extension
-        if (connected == Connectivity::Eight)
-        {
-            for (const auto& d : kNeighbors4Diag)
-            {
-                promoteRegionToBoundary(x + d.dx, y + d.dy);
-            }
-        }
+        // ---------- FAST PATH: no neighbor can leave the domain ----------
+        for (std::size_t i = 0; i < count; ++i)
+            promoteRegionToBoundary(shifted<N>(position, kOffsets[i]));
     }
     else
     {
         // ---------- SLOW PATH (borders) ----------
-        for (const auto& d : kNeighbors4)
+        for (std::size_t i = 0; i < count; ++i)
         {
-            const int nx = x + d.dx;
-            const int ny = y + d.dy;
+            const Offset<N> neighbor = shifted<N>(position, kOffsets[i]);
 
-            if (nx < 0 || nx >= w || ny < 0 || ny >= h)
+            if (!inBounds<N>(neighbor, cd_.phi().extents()))
                 continue;
 
-            promoteRegionToBoundary(nx, ny);
-        }
-
-        if (connected == Connectivity::Eight)
-        {
-            for (const auto& d : kNeighbors4Diag)
-            {
-                const int nx = x + d.dx;
-                const int ny = y + d.dy;
-
-                if (nx < 0 || nx >= w || ny < 0 || ny >= h)
-                    continue;
-
-                promoteRegionToBoundary(nx, ny);
-            }
+            promoteRegionToBoundary(neighbor);
         }
     }
 
     const auto& cm = currentMapping();
 
     // switch the current point
-    cd_.phi().at(x, y) = cm.currentToAdjacentVal;
+    cd_.phi().at(position) = cm.currentToAdjacentVal;
 
     // move into the adjacent boundary
-    cm.toBoundary.emplace_back(x, y);
+    cm.toBoundary.emplace_back(position);
 
     point = cm.fromBoundary.back();
     cm.fromBoundary.pop_back();
 }
 
-void ActiveContour::promoteRegionToBoundary(int nx, int ny)
+template <int N>
+void BasicActiveContour<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
 {
     assert(!isStopped());
 
     const auto& cm = currentMapping();
 
-    auto& phiNeighbor = cd_.phi().at(nx, ny);
+    auto& phiNeighbor = cd_.phi().at(neighbor);
 
     // neighbor ∈ region ?
     if (phiNeighbor == cm.neighborFromRegionVal)
@@ -344,11 +336,12 @@ void ActiveContour::promoteRegionToBoundary(int nx, int ny)
         phiNeighbor = cm.neighborToBoundaryVal;
 
         // neighbor pending to the scanned boundary
-        pendingBoundaryPoints_.emplace_back(nx, ny);
+        pendingBoundaryPoints_.emplace_back(neighbor);
     }
 }
 
-void ActiveContour::updateSpeeds(ContourPoints& boundary)
+template <int N>
+void BasicActiveContour<N>::updateSpeeds(BasicContourPoints<N>& boundary)
 {
     assert(!isStopped());
 
@@ -358,14 +351,16 @@ void ActiveContour::updateSpeeds(ContourPoints& boundary)
         computeSpeeds(boundary, internalSpeedModel_);
 }
 
-void ActiveContour::stop()
+template <int N>
+void BasicActiveContour<N>::stop()
 {
     assert(state_ != PhaseState::Stopped);
 
     state_ = PhaseState::Stopped;
 }
 
-void ActiveContour::checkStateStep1()
+template <int N>
+void BasicActiveContour<N>::checkStateStep1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -390,7 +385,8 @@ void ActiveContour::checkStateStep1()
     }
 }
 
-void ActiveContour::updateStateCycle2()
+template <int N>
+void BasicActiveContour<N>::updateStateCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -404,7 +400,12 @@ void ActiveContour::updateStateCycle2()
         else if (state_ == PhaseState::Cycle2 &&
                  params_.failureMode == FailureHandlingMode::StopOnFailure)
         {
-            checkHausdorffStoppingCondition();
+            // The distance between two successive contours is the Hausdorff distance in 2D,
+            // and its capped version in 3D.
+            if constexpr (N == 2)
+                checkHausdorffStoppingCondition();
+            else if constexpr (N == 3)
+                checkBoundaryStoppingCondition();
         }
 
         if (!isStopped())
@@ -415,7 +416,9 @@ void ActiveContour::updateStateCycle2()
     }
 }
 
-void ActiveContour::checkHausdorffStoppingCondition()
+template <int N>
+void BasicActiveContour<N>::checkHausdorffStoppingCondition()
+    requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2 &&
            params_.failureMode == FailureHandlingMode::StopOnFailure);
@@ -457,7 +460,58 @@ void ActiveContour::checkHausdorffStoppingCondition()
     }
 }
 
-void ActiveContour::calculateShapesIntersection()
+template <int N>
+void BasicActiveContour<N>::checkBoundaryStoppingCondition()
+    requires(N == 3)
+{
+    assert(state_ == PhaseState::Cycle2 &&
+           params_.failureMode == FailureHandlingMode::StopOnFailure);
+
+    const float stepDelta = float(ed_.stepCount - ed_.previousStepCount);
+
+    const Offset<3>& extents = cd_.phi().extents();
+
+    // Diagonal of the grid, between the first and the last voxel (as in 2D).
+    const float dx = float(extents[0] - 1);
+    const float dy = float(extents[1] - 1);
+    const float dz = float(extents[2] - 1);
+    const float diagonal = std::sqrt(dx * dx + dy * dy + dz * dz);
+
+    // Same cadence and thresholds as the 2D condition, relative to the size of the grid.
+    if (stepDelta >= diagonal / 20.f)
+    {
+        constexpr float kMaxNormalizedDistance = 2.f;
+
+        const float sizeFactor = 100.f / diagonal;
+
+        // The first check only records the boundary: there is nothing to compare it to.
+        if (!ed_.previousBoundary3D.empty())
+        {
+            const float maxDistance = kMaxNormalizedDistance / sizeFactor;
+
+            const float distance = ed_.boundaryDistance3D.distance(
+                cd_.outerBoundary(), ed_.previousBoundary3D, extents, maxDistance);
+
+            ed_.hausdorffDistance = sizeFactor * distance;
+            const float deltaHausdorff = ed_.previousHausdorff - ed_.hausdorffDistance;
+
+            if (ed_.hausdorffDistance < 1.f ||
+                (ed_.hausdorffDistance < 2.f && deltaHausdorff < 0.f))
+            {
+                ed_.stoppingStatus = StoppingStatus::Hausdorff;
+                stop();
+            }
+        }
+
+        ed_.previousBoundary3D = cd_.outerBoundary();
+        ed_.previousStepCount = ed_.stepCount;
+        ed_.previousHausdorff = ed_.hausdorffDistance;
+    }
+}
+
+template <int N>
+void BasicActiveContour<N>::calculateShapesIntersection()
+    requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2);
 
@@ -471,9 +525,10 @@ void ActiveContour::calculateShapesIntersection()
     }
 }
 
-void ActiveContour::update(const ImageView& image)
+template <int N>
+void BasicActiveContour<N>::update(const AnyView<N>& image)
 {
-    assert(image.width() == cd_.phi().width() && image.height() == cd_.phi().height());
+    assert(viewExtents(image) == cd_.phi().extents());
 
     state_ = PhaseState::Cycle1;
     ed_.resetExecutionState();
@@ -482,7 +537,8 @@ void ActiveContour::update(const ImageView& image)
     externalSpeedModel_->onStepCycle1();
 }
 
-void ActiveContour::fillDiagnostics(ContourDiagnostics& d) const
+template <int N>
+void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
     d.stepCount = ed_.stepCount;
     d.state = state_;
@@ -494,5 +550,9 @@ void ActiveContour::fillDiagnostics(ContourDiagnostics& d) const
 
     externalSpeedModel_->fillDiagnostics(d);
 }
+
+// The 2D and 3D cases are instantiated; other dimensions fail at link time.
+template class BasicActiveContour<2>;
+template class BasicActiveContour<3>;
 
 } // namespace fluvel_ip

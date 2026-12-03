@@ -21,6 +21,7 @@
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
 #include "pixel_info_behavior.hpp"
+#include "recent_files_menu.hpp"
 
 #include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
@@ -280,6 +281,15 @@ void ImageWindow::setupActions()
     videoSessionAct_->setChecked(false);
     videoSessionAct_->setStatusTip(tr("Open a video session."));
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+    volumeSessionAct_ = new QAction(tr("Vo&lume"), this);
+    volumeSessionAct_->setShortcut(tr("Ctrl+Shift+V"));
+    volumeSessionAct_->setIcon(il::loadIcon(":/icons/actions/volume-session-symbolic.svg"));
+    volumeSessionAct_->setCheckable(true);
+    volumeSessionAct_->setChecked(false);
+    volumeSessionAct_->setStatusTip(tr("Open a volume session."));
+#endif
+
     quitAct_ = new QAction(tr("&Quit"), this);
     quitAct_->setShortcut(QKeySequence::Quit);
 
@@ -297,24 +307,6 @@ void ImageWindow::setupActions()
         il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");
 
     openAct_->setIcon(openIcon);
-
-    clearAct_ = new QAction(tr("Clear recent files"), this);
-
-    QIcon deleteIcon =
-        il::loadIcon(QIcon::ThemeIcon::EditClear, ":/icons/actions/edit-clear-history.svg");
-
-    clearAct_->setIcon(deleteIcon);
-
-    QIcon recentIcon = il::loadIcon(QIcon::ThemeIcon::DocumentOpenRecent,
-                                    ":/icons/file/document-open-recent-symbolic.svg");
-
-    for (auto& act : recentFileActs_)
-    {
-        act = new QAction(this);
-        act->setVisible(false);
-
-        act->setIcon(recentIcon);
-    }
 
     hausdorffAct_ = new QAction(tr("Ha&usdorff distance..."), this);
     hausdorffAct_->setStatusTip(tr("Compute the Hausdorff distance."));
@@ -344,19 +336,17 @@ void ImageWindow::setupMenus()
     sessionMenu_ = new QMenu(tr("&Session"), this);
     sessionMenu_->addAction(imageSessionAct_);
     sessionMenu_->addAction(videoSessionAct_);
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+    sessionMenu_->addAction(volumeSessionAct_);
+#endif
     sessionMenu_->addSeparator();
     sessionMenu_->addAction(quitAct_);
 
     fileMenu_ = new QMenu(tr("&File"), this);
     fileMenu_->addAction(openAct_);
 
-    separatorAct_ = fileMenu_->addSeparator();
-    for (auto& act : recentFileActs_)
-    {
-        fileMenu_->addAction(act);
-    }
-
-    fileMenu_->addAction(clearAct_);
+    recentFiles_ = new RecentFilesMenu(fileMenu_, "history/recent_files", kMaxRecentFiles,
+                                       tr("Clear recent files"), this);
 
     analysisMenu_ = new QMenu(tr("&Analysis"), this);
     analysisMenu_->addAction(hausdorffAct_);
@@ -415,15 +405,39 @@ void ImageWindow::setupChildWindows()
 {
     const auto& config = ApplicationSettings::instance().imageSettings();
 
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
-    videoWindow_ = std::make_unique<VideoWindow>();
-#endif
+    // The video and volume windows are optional: they are created when first opened.
     hausdorffWindow_ = std::make_unique<HausdorffWindow>();
     histogramWindow_ = std::make_unique<HistogramWindow>();
 
     settingsDialog_ = new SettingsDialog(config.compute, this);
     aboutDialog_ = new AboutDialog(this);
 }
+
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+void ImageWindow::createVolumeWindow()
+{
+    volumeWindow_ = std::make_unique<VolumeWindow>();
+
+    // Keep the volume session action synchronized with the window state.
+    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowShown, this,
+            &ImageWindow::onVolumeWindowShown);
+    connect(volumeWindow_.get(), &VolumeWindow::volumeWindowClosed, this,
+            &ImageWindow::onVolumeWindowClosed);
+}
+#endif
+
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
+void ImageWindow::createVideoWindow()
+{
+    videoWindow_ = std::make_unique<VideoWindow>();
+
+    // Keep the video session action synchronized with the window state.
+    connect(videoWindow_.get(), &VideoWindow::videoWindowShown, this,
+            &ImageWindow::onVideoWindowShown);
+    connect(videoWindow_.get(), &VideoWindow::videoWindowClosed, this,
+            &ImageWindow::onVideoWindowClosed);
+}
+#endif
 
 void ImageWindow::applyInitialSettings()
 {
@@ -440,21 +454,11 @@ void ImageWindow::applyInitialSettings()
         config.compute.downscale.downscaleEnabled || config.compute.processing.hasActiveProcessing();
 
     displayBar_->updateBackgroundAvailability(preprocessing);
-
-    updateRecentFileActions();
 }
 
 void ImageWindow::setupConnections()
 {
     setupUserActionsConnections();
-
-    // Keep the video session action synchronized with the window state.
-#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
-    connect(videoWindow_.get(), &VideoWindow::videoWindowShown, this,
-            &ImageWindow::onVideoWindowShown);
-    connect(videoWindow_.get(), &VideoWindow::videoWindowClosed, this,
-            &ImageWindow::onVideoWindowClosed);
-#endif
 
     setupFileEventConnections();
 
@@ -662,6 +666,11 @@ void ImageWindow::setupUserActionsConnections()
     connect(videoSessionAct_, &QAction::triggered, this, &ImageWindow::onStartVideoActionTriggered);
 #endif
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+    connect(volumeSessionAct_, &QAction::triggered, this,
+            &ImageWindow::onStartVolumeActionTriggered);
+#endif
+
     connect(quitAct_, &QAction::triggered, this, &ImageWindow::close);
 
     // ---   2nd menu   ---
@@ -693,18 +702,7 @@ void ImageWindow::setupUserActionsConnections()
                 emit fileSelected(fileName);
             });
 
-    for (auto* act : recentFileActs_)
-    {
-        connect(act, &QAction::triggered, this,
-                [this, act]()
-                {
-                    const QString fileName = act->data().toString();
-                    if (!fileName.isEmpty())
-                        emit fileSelected(fileName);
-                });
-    }
-
-    connect(clearAct_, &QAction::triggered, this, &ImageWindow::clearRecentFiles);
+    connect(recentFiles_, &RecentFilesMenu::entryChosen, this, &ImageWindow::fileSelected);
 
     // ---   3rd menu   ---
 
@@ -770,60 +768,6 @@ void ImageWindow::setupFileEventConnections()
     connect(imageController_, &ImageController::imageOpened, this, &ImageWindow::onFileOpened);
 }
 
-void ImageWindow::setCurrentFile(const QString& fileName)
-{
-    QSettings settings;
-    QStringList files = settings.value("history/recent_files").toStringList();
-    files.removeAll(fileName);
-    files.prepend(fileName);
-    while (files.size() > kMaxRecentFiles)
-    {
-        files.removeLast();
-    }
-
-    settings.setValue("history/recent_files", files);
-    updateRecentFileActions();
-}
-
-void ImageWindow::updateRecentFileActions()
-{
-    QSettings settings;
-    const auto files = settings.value("history/recent_files").toStringList();
-
-    const std::size_t numRecentFiles =
-        std::min<std::size_t>(static_cast<std::size_t>(files.size()), kMaxRecentFiles);
-
-    // Hide all recent file actions.
-    for (auto& act : recentFileActs_)
-    {
-        act->setVisible(false);
-    }
-
-    // Show only the available recent files.
-    for (std::size_t i = 0; i < numRecentFiles; ++i)
-    {
-        const QString& file = files[static_cast<qsizetype>(i)];
-
-        QString text = tr("&%1").arg(file_utils::strippedName(file));
-
-        recentFileActs_[i]->setText(text);
-        recentFileActs_[i]->setData(file);
-        recentFileActs_[i]->setVisible(true);
-        recentFileActs_[i]->setStatusTip(file);
-    }
-
-    separatorAct_->setVisible(numRecentFiles > 0);
-    clearAct_->setVisible(!files.isEmpty());
-}
-
-void ImageWindow::clearRecentFiles()
-{
-    QSettings settings;
-    settings.setValue("history/recent_files", QStringList());
-
-    updateRecentFileActions();
-}
-
 void ImageWindow::onImageSessionActionTriggered()
 {
     assert(imageSessionAct_);
@@ -837,7 +781,8 @@ void ImageWindow::onImageSessionActionTriggered()
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) && defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::onStartVideoActionTriggered()
 {
-    assert(videoWindow_);
+    if (!videoWindow_)
+        createVideoWindow();
 
     if (!videoWindow_->isVisible())
         videoWindow_->show();
@@ -845,6 +790,21 @@ void ImageWindow::onStartVideoActionTriggered()
         videoWindow_->activateWindow();
 
     videoSessionAct_->setChecked(videoWindow_->isVisible());
+}
+#endif
+
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+void ImageWindow::onStartVolumeActionTriggered()
+{
+    if (!volumeWindow_)
+        createVolumeWindow();
+
+    if (!volumeWindow_->isVisible())
+        volumeWindow_->show();
+    else
+        volumeWindow_->activateWindow();
+
+    volumeSessionAct_->setChecked(volumeWindow_->isVisible());
 }
 #endif
 
@@ -868,7 +828,7 @@ void ImageWindow::onFileOpened(const QString& path)
     if (path.isEmpty())
         return;
 
-    setCurrentFile(path); // for recent file
+    recentFiles_->add(path);
 
     lastDirectoryUsed_ = QFileInfo(path).absolutePath();
 
@@ -954,6 +914,18 @@ void ImageWindow::onVideoWindowClosed()
     videoSessionAct_->setChecked(false);
 }
 
+#ifdef FLUVEL_ENABLE_VOLUME_SOURCE
+void ImageWindow::onVolumeWindowShown()
+{
+    volumeSessionAct_->setChecked(true);
+}
+
+void ImageWindow::onVolumeWindowClosed()
+{
+    volumeSessionAct_->setChecked(false);
+}
+#endif
+
 void ImageWindow::showErrorMessage(const QString& msg)
 {
     QMessageBox::warning(this, tr("Error"), msg);
@@ -982,15 +954,7 @@ void ImageWindow::showWarningMessage(const QString& msg)
 
 void ImageWindow::showEvent(QShowEvent* event)
 {
-    // Called here (instead of setupUI) to ensure the window is fully
-    // initialized before setting the icon. This avoids a pixelated icon rendering
-    // issue observed with Qt/KDE on Wayland (Plasma) until the window decorations
-    // are refreshed.
-    QTimer::singleShot(0, this,
-                       [this]()
-                       {
-                           setWindowIcon(il::appIcon());
-                       });
+    il::applyWindowIcon(this);
 
     QMainWindow::showEvent(event);
 }

@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: CeCILL-2.1
 // Copyright (C) 2010-2026 Fabien Bessy
 
-#include "volume_slider.hpp"
+#include "audio_volume_slider.hpp"
 
 namespace fluvel
 {
 
-VolumeSlider::VolumeSlider(QWidget* parent, ui::Appearance appearance)
+AudioVolumeSlider::AudioVolumeSlider(QWidget* parent, ui::Appearance appearance)
     : StyledSlider(parent, appearance, SliderStyle::volume())
 {
 }
 
-QString VolumeSlider::hoverText(double ratio) const
+QString AudioVolumeSlider::hoverText(double ratio) const
 {
     const int volume = minimum() + ratio * (maximum() - minimum());
 

@@ -29,8 +29,8 @@
 #include "video_format_utils.hpp"
 #include "video_settings_dialog.hpp"
 #include "video_types.hpp"
-#include "volume_controller.hpp"
-#include "volume_slider.hpp"
+#include "audio_volume_controller.hpp"
+#include "audio_volume_slider.hpp"
 
 #include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
@@ -203,7 +203,8 @@ void VideoWindow::createUi()
     formatAvailableIcon_ = il::createEmpty();
 
     openFileButton_ = new AnimatedPushButton(tr("Open..."));
-    openFileButton_->setIcon(videoIcon);
+    openFileButton_->setIcon(
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg"));
     openFileButton_->setToolTip(tr("Select a local video file."));
 
     QIcon networkIcon = il::loadIcon(":/icons/actions/globe-symbolic.svg");
@@ -236,8 +237,8 @@ void VideoWindow::createUi()
 
     urlCombo_->lineEdit()->setContextMenuPolicy(Qt::CustomContextMenu);
 
-    clearHistoryIcon_ =
-        il::loadIcon(QIcon::ThemeIcon::EditClear, ":/icons/actions/edit-clear-history.svg");
+    clearHistoryIcon_ = il::loadIcon(QIcon::ThemeIcon::EditClear,
+                                     ":/icons/actions/edit-clear-history-symbolic.svg");
 
     connect(urlCombo_->lineEdit(), &QWidget::customContextMenuRequested, this,
             &VideoWindow::onSourceContextMenuRequested);
@@ -390,7 +391,7 @@ void VideoWindow::createUi()
     volumeButton_ = new QPushButton(this);
     volumeButton_->setContextMenuPolicy(Qt::CustomContextMenu);
 
-    volumeSlider_ = new VolumeSlider(this, ui::Appearance::Native);
+    volumeSlider_ = new AudioVolumeSlider(this, ui::Appearance::Native);
     volumeSlider_->setRange(0, 100);
     volumeSlider_->setFixedWidth(150);
 
@@ -833,10 +834,10 @@ void VideoWindow::setupConnections()
     connect(fullscreenBar_->overlayButton(), &QToolButton::toggled, displayBar_,
             &DisplaySettingsWidget::setAlgorithmOverlayEnabled);
 
-    connect(fullscreenBar_->volumeController(), &VolumeController::volumeRequested, this,
+    connect(fullscreenBar_->volumeController(), &AudioVolumeController::volumeRequested, this,
             &VideoWindow::volumeRequested);
 
-    connect(fullscreenBar_->volumeController(), &VolumeController::toggleMuteRequested, this,
+    connect(fullscreenBar_->volumeController(), &AudioVolumeController::toggleMuteRequested, this,
             &VideoWindow::toggleMute);
 
     connect(&shortcutManager_, &VideoShortcutManager::playPauseRequested, this,

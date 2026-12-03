@@ -49,6 +49,10 @@ Image Viewer
 
 .. doxygenfile:: autofit_behavior.hpp
 
+.. doxygenfile:: compass_overlay.hpp
+
+.. doxygenfile:: drag_behavior.hpp
+
 .. doxygenfile:: pan_behavior.hpp
 
 .. doxygenfile:: color_picker_behavior.hpp
@@ -83,9 +87,9 @@ Video Playback
 
 .. doxygenfile:: styled_slider.hpp
 
-.. doxygenfile:: volume_slider.hpp
+.. doxygenfile:: audio_volume_slider.hpp
 
-.. doxygenfile:: volume_controller.hpp
+.. doxygenfile:: audio_volume_controller.hpp
 
 .. doxygenfile:: video_shortcut_manager.hpp
 
@@ -148,6 +152,22 @@ Miscellaneous Widgets
 .. doxygenfile:: clickable_label.hpp
 
 .. doxygenfile:: histogram_widget.hpp
+
+.. doxygenfile:: volume_slice_view.hpp
+
+.. doxygenfile:: volume_cursor.hpp
+
+.. doxygenfile:: volume_plane_style.hpp
+
+.. doxygenfile:: volume_projection_view.hpp
+
+.. doxygenfile:: range_slider.hpp
+
+.. doxygenfile:: contrast_control.hpp
+
+.. doxygenfile:: recent_files_menu.hpp
+
+.. doxygenfile:: histogram_strip.hpp
 
 
 UI Infrastructure

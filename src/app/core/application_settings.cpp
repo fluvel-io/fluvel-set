@@ -42,6 +42,15 @@ QSettings camSessionSettings()
     return QSettings(dir + "/video_session.ini", QSettings::IniFormat);
 }
 
+QSettings volumeSessionSettings()
+{
+    QSettings base;
+    QFileInfo info(base.fileName());
+    QString dir = info.dir().absolutePath();
+
+    return QSettings(dir + "/volume_session.ini", QSettings::IniFormat);
+}
+
 QSettings sessionSettings(fluvel::Session session)
 {
     switch (session)
@@ -50,6 +59,8 @@ QSettings sessionSettings(fluvel::Session session)
             return imgSessionSettings();
         case fluvel::Session::Video:
             return camSessionSettings();
+        case fluvel::Session::Volume:
+            return volumeSessionSettings();
     }
     Q_UNREACHABLE();
 }
@@ -96,6 +107,7 @@ ApplicationSettings::ApplicationSettings()
     loadUserPreferences();
     loadImageSessionSettings();
     loadVideoSessionSettings();
+    loadVolumeSessionSettings();
 }
 
 void ApplicationSettings::save()
@@ -103,6 +115,7 @@ void ApplicationSettings::save()
     saveUserPreferences();
     saveImageSessionSettings();
     saveVideoSessionSettings();
+    saveVolumeSessionSettings();
 }
 
 void ApplicationSettings::saveQuiet()
@@ -230,6 +243,132 @@ void ApplicationSettings::setVideoComputeSettings(const VideoComputeConfig& conf
     saveVideoSessionSettings();
 }
 
+void ApplicationSettings::loadVolumeSessionSettings()
+{
+    loadVolumeAlgo(volumeSettings_.compute);
+    loadDownscale(Session::Volume, volumeSettings_.compute.downscale);
+    loadDisplay(Session::Volume, volumeSettings_.display);
+}
+
+void ApplicationSettings::saveVolumeSessionSettings()
+{
+    saveVolumeAlgo(volumeSettings_.compute);
+    saveDownscale(Session::Volume, volumeSettings_.compute.downscale);
+    saveDisplay(Session::Volume, volumeSettings_.display);
+}
+
+void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
+{
+    QSettings settings = sessionSettings(Session::Volume);
+
+    const QString s = settings
+                          .value("algo/connectivity",
+                                 fluvel_ip::to_string(VolumeComputeConfig::kDefaultConnectivity))
+                          .toString();
+
+    const auto connectivity = fluvel_ip::connectivityFromString(s.toStdString());
+
+    // A 2D connectivity (a file edited by hand) cannot be used on a volume.
+    algoConfig.connectivity = (connectivity == fluvel_ip::Connectivity::Six ||
+                               connectivity == fluvel_ip::Connectivity::Eighteen ||
+                               connectivity == fluvel_ip::Connectivity::TwentySix)
+                                  ? connectivity
+                                  : VolumeComputeConfig::kDefaultConnectivity;
+
+    algoConfig.contourParams.Na =
+        settings.value("algo/cycle1_iterations", fluvel_ip::ActiveContourParams::kDefaultNa)
+            .toInt();
+    algoConfig.contourParams.cycle2Enabled =
+        settings
+            .value("algo/cycle2_smoothing_enabled",
+                   fluvel_ip::ActiveContourParams::kDefaultCycle2Enabled)
+            .toBool();
+    algoConfig.contourParams.Ns =
+        settings.value("algo/cycle2_iterations", fluvel_ip::ActiveContourParams::kDefaultNs)
+            .toInt();
+    algoConfig.contourParams.diskRadius =
+        settings.value("algo/disk_radius", fluvel_ip::ActiveContourParams::kDefaultDiskRadius)
+            .toInt();
+
+    algoConfig.regionParams.lambdaOut =
+        settings.value("algo/lambda_out", fluvel_ip::RegionParams::kDefaultLambdaOut).toInt();
+    algoConfig.regionParams.lambdaIn =
+        settings.value("algo/lambda_in", fluvel_ip::RegionParams::kDefaultLambdaIn).toInt();
+
+    using Noise = fluvel_ip::VolumeNoiseParams;
+
+    auto& noise = algoConfig.noise;
+
+    noise.gaussianEnabled =
+        settings.value("preprocess/gaussian_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.gaussianSigma =
+        settings.value("preprocess/gaussian_noise_sigma", Noise::kDefaultSigmaPercent).toFloat();
+    noise.saltEnabled =
+        settings.value("preprocess/salt_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.saltProbability =
+        settings.value("preprocess/salt_noise_probability", Noise::kDefaultSaltProbability)
+            .toFloat();
+    noise.speckleEnabled =
+        settings.value("preprocess/speckle_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.speckleStdDev =
+        settings.value("preprocess/speckle_noise_std", Noise::kDefaultSpeckleStdDev).toFloat();
+    noise.ricianEnabled =
+        settings.value("preprocess/rician_noise_enabled", Noise::kDefaultDisabled).toBool();
+    noise.ricianSigma =
+        settings.value("preprocess/rician_noise_sigma", Noise::kDefaultSigmaPercent).toFloat();
+
+    using Filter = fluvel_ip::VolumeFilterParams;
+
+    algoConfig.filter.gaussianEnabled =
+        settings.value("preprocess/gaussian_filter_enabled", Filter::kDefaultDisabled).toBool();
+    algoConfig.filter.gaussianSigma =
+        settings.value("preprocess/gaussian_filter_sigma", Filter::kDefaultGaussianSigma).toFloat();
+    algoConfig.filter.medianEnabled =
+        settings.value("preprocess/median_filter_enabled", Filter::kDefaultDisabled).toBool();
+    algoConfig.filter.medianRadius =
+        settings.value("preprocess/median_filter_radius", Filter::kDefaultMedianRadius).toInt();
+    algoConfig.filter.anisoEnabled =
+        settings.value("preprocess/aniso_filter_enabled", Filter::kDefaultDisabled).toBool();
+    algoConfig.filter.anisoIterations =
+        settings.value("preprocess/aniso_filter_iterations", Filter::kDefaultAnisoIterations)
+            .toInt();
+    algoConfig.filter.anisoKappaPercent =
+        settings.value("preprocess/aniso_filter_kappa", Filter::kDefaultAnisoKappaPercent)
+            .toFloat();
+}
+
+void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
+{
+    QSettings settings = sessionSettings(Session::Volume);
+
+    settings.setValue("algo/connectivity", fluvel_ip::to_string(algoConfig.connectivity));
+    settings.setValue("algo/cycle1_iterations", algoConfig.contourParams.Na);
+    settings.setValue("algo/cycle2_smoothing_enabled", algoConfig.contourParams.cycle2Enabled);
+    settings.setValue("algo/cycle2_iterations", algoConfig.contourParams.Ns);
+    settings.setValue("algo/disk_radius", algoConfig.contourParams.diskRadius);
+    settings.setValue("algo/lambda_out", algoConfig.regionParams.lambdaOut);
+    settings.setValue("algo/lambda_in", algoConfig.regionParams.lambdaIn);
+
+    const auto& noise = algoConfig.noise;
+
+    settings.setValue("preprocess/gaussian_noise_enabled", noise.gaussianEnabled);
+    settings.setValue("preprocess/gaussian_noise_sigma", noise.gaussianSigma);
+    settings.setValue("preprocess/salt_noise_enabled", noise.saltEnabled);
+    settings.setValue("preprocess/salt_noise_probability", noise.saltProbability);
+    settings.setValue("preprocess/speckle_noise_enabled", noise.speckleEnabled);
+    settings.setValue("preprocess/speckle_noise_std", noise.speckleStdDev);
+    settings.setValue("preprocess/rician_noise_enabled", noise.ricianEnabled);
+    settings.setValue("preprocess/rician_noise_sigma", noise.ricianSigma);
+
+    settings.setValue("preprocess/gaussian_filter_enabled", algoConfig.filter.gaussianEnabled);
+    settings.setValue("preprocess/gaussian_filter_sigma", algoConfig.filter.gaussianSigma);
+    settings.setValue("preprocess/median_filter_enabled", algoConfig.filter.medianEnabled);
+    settings.setValue("preprocess/median_filter_radius", algoConfig.filter.medianRadius);
+    settings.setValue("preprocess/aniso_filter_enabled", algoConfig.filter.anisoEnabled);
+    settings.setValue("preprocess/aniso_filter_iterations", algoConfig.filter.anisoIterations);
+    settings.setValue("preprocess/aniso_filter_kappa", algoConfig.filter.anisoKappaPercent);
+}
+
 void ApplicationSettings::saveAlgo(Session session, const ActiveContourConfig& algoConfig)
 {
     QSettings settings = sessionSettings(session);
@@ -276,6 +415,21 @@ void ApplicationSettings::setVideoDisplayConfig(const DisplayConfig& displayConf
 {
     videoSettings_.display = displayConfig;
     emit videoDisplaySettingsChanged(videoSettings_.display);
+}
+
+void ApplicationSettings::setVolumeComputeSettings(const VolumeComputeConfig& config)
+{
+    volumeSettings_.compute = config;
+
+    saveVolumeSessionSettings();
+
+    emit volumeSettingsChanged(volumeSettings_.compute);
+}
+
+void ApplicationSettings::setVolumeDisplayConfig(const DisplayConfig& displayConfig)
+{
+    volumeSettings_.display = displayConfig;
+    emit volumeDisplaySettingsChanged(volumeSettings_.display);
 }
 
 void ApplicationSettings::saveDisplay(Session session, const DisplayConfig& displayConfig)
@@ -639,6 +793,11 @@ const ImageSessionSettings& ApplicationSettings::imageSettings() const
 const VideoSessionSettings& ApplicationSettings::videoSettings() const
 {
     return videoSettings_;
+}
+
+const VolumeSessionSettings& ApplicationSettings::volumeSettings() const
+{
+    return volumeSettings_;
 }
 
 Language ApplicationSettings::appLanguage() const

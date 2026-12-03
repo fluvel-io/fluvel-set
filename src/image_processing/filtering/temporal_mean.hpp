@@ -4,7 +4,7 @@
 #pragma once
 
 #include "color.hpp"
-#include "grid2d.hpp"
+#include "grid.hpp"
 #include "image_owner.hpp"
 #include "image_view.hpp"
 
