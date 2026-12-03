@@ -54,18 +54,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select Docker image
+        run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"
+
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Pull Docker image
-        run: docker pull ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10
+        run: docker pull ${{ env.QT_BUILDER_IMAGE }}
 
       - name: Configure and build (${{ matrix.name }})
         run: |
           docker run --rm \
             -e OPTIONS="${{ matrix.options }}" \
             -v ${{ github.workspace }}:/workspace \
-            ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10 \
+            ${{ env.QT_BUILDER_IMAGE }} \
             bash -c '
               set -e
               cd /workspace

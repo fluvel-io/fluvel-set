@@ -39,11 +39,14 @@ jobs:
           echo "APP_VERSION=$VERSION" >> $GITHUB_ENV
           echo "COMMIT_SHORT=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
+      - name: Select Docker image
+        run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"
+
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Pull Docker image
-        run: docker pull ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10
+        run: docker pull ${{ env.QT_BUILDER_IMAGE }}
 
       # 📦 Build Flatpak in Docker
       - name: Build Flatpak
@@ -51,7 +54,7 @@ jobs:
           docker run --rm \
             --privileged \
             -v ${{ github.workspace }}:/workspace \
-            ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10 \
+            ${{ env.QT_BUILDER_IMAGE }} \
             bash -c "
               cd /workspace
               git config --global --add safe.directory /workspace
@@ -128,18 +131,21 @@ jobs:
           echo "APP_VERSION=$VERSION" >> $GITHUB_ENV
           echo "COMMIT_SHORT=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
+      - name: Select Docker image
+        run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"
+
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Pull Docker image
-        run: docker pull ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10
+        run: docker pull ${{ env.QT_BUILDER_IMAGE }}
 
       # 📦 Build AppImage in Docker
       - name: Build AppImage
         run: |
           docker run --rm \
             -v ${{ github.workspace }}:/workspace \
-            ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10 \
+            ${{ env.QT_BUILDER_IMAGE }} \
             bash -c "
               cd /workspace
 
