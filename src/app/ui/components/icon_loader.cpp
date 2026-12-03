@@ -9,6 +9,8 @@
 #include <QPalette>
 #include <QPixmap>
 #include <QSvgRenderer>
+#include <QTimer>
+#include <QWidget>
 
 // to check fallbacks icons
 // #define FLUVEL_FORCE_EMBEDDED_ICONS
@@ -177,6 +179,15 @@ const QIcon& appIcon()
 {
     static QIcon icon(":/icons/app/fluvel.svg");
     return icon;
+}
+
+void applyWindowIcon(QWidget* window)
+{
+    QTimer::singleShot(0, window,
+                       [window]()
+                       {
+                           window->setWindowIcon(appIcon());
+                       });
 }
 
 QIcon desktopAppIcon()

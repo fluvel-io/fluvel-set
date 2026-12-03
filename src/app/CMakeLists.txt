@@ -9,6 +9,8 @@ set(CORE_DIR ${APP_DIR}/core)
 set(INTEROP_DIR ${APP_DIR}/interop)
 set(MEDIA_DIR ${APP_DIR}/media)
 set(FFMPEG_DIR ${MEDIA_DIR}/ffmpeg)
+set(VOLUME_DIR ${APP_DIR}/features/volume)
+set(VIDEO_DIR ${APP_DIR}/features/video)
 
 set(app_src
 
@@ -26,11 +28,23 @@ set(app_src
     ${UI_WIN_DIR}/histogram_window.cpp
     ${UI_WIN_DIR}/histogram_window.hpp
 
+    ${UI_COMP_DIR}/range_slider.cpp
+    ${UI_COMP_DIR}/range_slider.hpp
+
+    ${UI_COMP_DIR}/recent_files_menu.cpp
+    ${UI_COMP_DIR}/recent_files_menu.hpp
+    ${UI_COMP_DIR}/contrast_control.cpp
+    ${UI_COMP_DIR}/contrast_control.hpp
+    ${UI_COMP_DIR}/histogram_strip.cpp
+    ${UI_COMP_DIR}/histogram_strip.hpp
+
+    ${UI_COMP_DIR}/volume_plane_style.hpp
+
     ${UI_WIN_DIR}/settings_dialog.cpp
     ${UI_WIN_DIR}/settings_dialog.hpp
 
-    ${UI_WIN_DIR}/video_settings_dialog.cpp
-    ${UI_WIN_DIR}/video_settings_dialog.hpp
+    ${VIDEO_DIR}/video_settings_dialog.cpp
+    ${VIDEO_DIR}/video_settings_dialog.hpp
 
     ${UI_WIN_DIR}/preferences_dialog.cpp
     ${UI_WIN_DIR}/preferences_dialog.hpp
@@ -77,6 +91,9 @@ set(app_src
     ${UI_COMP_DIR}/autofit_behavior.cpp
     ${UI_COMP_DIR}/autofit_behavior.hpp
 
+    ${UI_COMP_DIR}/compass_overlay.cpp
+    ${UI_COMP_DIR}/compass_overlay.hpp
+    ${UI_COMP_DIR}/drag_behavior.hpp
     ${UI_COMP_DIR}/pan_behavior.cpp
     ${UI_COMP_DIR}/pan_behavior.hpp
 
@@ -113,17 +130,17 @@ set(app_src
     ${UI_COMP_DIR}/styled_slider.cpp
     ${UI_COMP_DIR}/styled_slider.hpp
 
-    ${UI_COMP_DIR}/timeline_slider.cpp
-    ${UI_COMP_DIR}/timeline_slider.hpp
+    ${VIDEO_DIR}/timeline_slider.cpp
+    ${VIDEO_DIR}/timeline_slider.hpp
 
-    ${UI_COMP_DIR}/volume_slider.cpp
-    ${UI_COMP_DIR}/volume_slider.hpp
+    ${VIDEO_DIR}/audio_volume_slider.cpp
+    ${VIDEO_DIR}/audio_volume_slider.hpp
 
     ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
     ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
 
-    ${UI_COMP_DIR}/fullscreen_video_control_bar.cpp
-    ${UI_COMP_DIR}/fullscreen_video_control_bar.hpp
+    ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
+    ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
 
     ${UI_COMP_DIR}/image_viewer_listener.hpp
 
@@ -136,8 +153,8 @@ set(app_src
     ${UI_COMP_DIR}/qt_utils.cpp
     ${UI_COMP_DIR}/qt_utils.hpp
 
-    ${UI_COMP_DIR}/volume_controller.cpp
-    ${UI_COMP_DIR}/volume_controller.hpp
+    ${VIDEO_DIR}/audio_volume_controller.cpp
+    ${VIDEO_DIR}/audio_volume_controller.hpp
 
     ${UI_COMP_DIR}/styled_tool_button.cpp
     ${UI_COMP_DIR}/styled_tool_button.hpp
@@ -160,8 +177,8 @@ set(app_src
 
     ${UI_COMP_DIR}/animated_types.hpp
 
-    ${UI_COMP_DIR}/video_shortcut_manager.cpp
-    ${UI_COMP_DIR}/video_shortcut_manager.hpp
+    ${VIDEO_DIR}/video_shortcut_manager.cpp
+    ${VIDEO_DIR}/video_shortcut_manager.hpp
 
     ${UI_COMP_DIR}/hud_overlay_controller.cpp
     ${UI_COMP_DIR}/hud_overlay_controller.hpp
@@ -199,23 +216,26 @@ set(app_src
     ${CORE_DIR}/image_settings_controller.cpp
     ${CORE_DIR}/image_settings_controller.hpp
 
-    ${CORE_DIR}/video_controller.cpp
-    ${CORE_DIR}/video_controller.hpp
+    ${VIDEO_DIR}/video_controller.cpp
+    ${VIDEO_DIR}/video_controller.hpp
 
-    ${CORE_DIR}/stream_watchdog.cpp
-    ${CORE_DIR}/stream_watchdog.hpp
+    ${VIDEO_DIR}/stream_watchdog.cpp
+    ${VIDEO_DIR}/stream_watchdog.hpp
 
     ${CORE_DIR}/capture_controller.cpp
     ${CORE_DIR}/capture_controller.hpp
 
-    ${CORE_DIR}/video_types.cpp
-    ${CORE_DIR}/video_types.hpp
+    ${VIDEO_DIR}/video_types.cpp
+    ${VIDEO_DIR}/video_types.hpp
+    ${VIDEO_DIR}/video_source.hpp
+    ${VIDEO_DIR}/video_source_panel.hpp
 
     ${CORE_DIR}/image_processing_worker.cpp
     ${CORE_DIR}/image_processing_worker.hpp
+    ${CORE_DIR}/processing_worker_types.hpp
 
-    ${CORE_DIR}/video_processing_thread.cpp
-    ${CORE_DIR}/video_processing_thread.hpp
+    ${VIDEO_DIR}/video_processing_thread.cpp
+    ${VIDEO_DIR}/video_processing_thread.hpp
 
     ${CORE_DIR}/frame_pipeline.hpp
     ${CORE_DIR}/point_layer.hpp
@@ -226,8 +246,8 @@ set(app_src
     ${CORE_DIR}/frame_clock.cpp
     ${CORE_DIR}/frame_clock.hpp
 
-    ${CORE_DIR}/frame_stats_collector.cpp
-    ${CORE_DIR}/frame_stats_collector.hpp
+    ${VIDEO_DIR}/frame_stats_collector.cpp
+    ${VIDEO_DIR}/frame_stats_collector.hpp
 
     ${CORE_DIR}/application_settings.cpp
     ${CORE_DIR}/application_settings.hpp
@@ -259,11 +279,11 @@ set(app_src
 
     ${CORE_DIR}/device_id_utils.hpp
 
-    ${CORE_DIR}/camera_format_utils.cpp
-    ${CORE_DIR}/camera_format_utils.hpp
+    ${VIDEO_DIR}/camera_format_utils.cpp
+    ${VIDEO_DIR}/camera_format_utils.hpp
 
-    ${CORE_DIR}/video_format_utils.cpp
-    ${CORE_DIR}/video_format_utils.hpp
+    ${VIDEO_DIR}/video_format_utils.cpp
+    ${VIDEO_DIR}/video_format_utils.hpp
 
     ${CORE_DIR}/time_utils.cpp
     ${CORE_DIR}/time_utils.hpp
@@ -306,26 +326,65 @@ set(app_src
     ${INTEROP_DIR}/contour_adapters.hpp
 )
 
+if(FLUVEL_ENABLE_VOLUME_SESSION)
+    list(APPEND app_src
+        ${VOLUME_DIR}/volume_algo_settings_widget.cpp
+        ${VOLUME_DIR}/volume_algo_settings_widget.hpp
+        ${VOLUME_DIR}/volume_cursor.cpp
+        ${VOLUME_DIR}/volume_cursor.hpp
+        ${VOLUME_DIR}/volume_display_widget.cpp
+        ${VOLUME_DIR}/volume_display_widget.hpp
+        ${VOLUME_DIR}/volume_projection_view.cpp
+        ${VOLUME_DIR}/volume_projection_view.hpp
+        ${VOLUME_DIR}/volume_slice_view.cpp
+        ${VOLUME_DIR}/volume_preprocess.cpp
+        ${VOLUME_DIR}/volume_preprocess.hpp
+        ${VOLUME_DIR}/volume_preprocess_widget.cpp
+        ${VOLUME_DIR}/volume_preprocess_widget.hpp
+        ${VOLUME_DIR}/volume_settings_dialog.cpp
+        ${VOLUME_DIR}/volume_settings_dialog.hpp
+        ${VOLUME_DIR}/volume_slice_view.hpp
+        ${VOLUME_DIR}/raw_volume_dialog.cpp
+        ${VOLUME_DIR}/raw_volume_dialog.hpp
+        ${VOLUME_DIR}/volume_window.cpp
+        ${VOLUME_DIR}/volume_window.hpp
+        ${VOLUME_DIR}/volume_preview_worker.cpp
+        ${VOLUME_DIR}/volume_preview_worker.hpp
+        ${VOLUME_DIR}/volume_processing_worker.cpp
+        ${VOLUME_DIR}/volume_processing_worker.hpp
+        ${VOLUME_DIR}/any_volume.cpp
+        ${VOLUME_DIR}/any_volume.hpp
+        ${VOLUME_DIR}/volume_formats.cpp
+        ${VOLUME_DIR}/volume_formats.hpp
+        ${VOLUME_DIR}/volume_loader.cpp
+        ${VOLUME_DIR}/volume_loader.hpp
+    )
+endif()
+
 if(FLUVEL_ENABLE_CAMERA_SOURCE)
     list(APPEND app_src
-        ${CORE_DIR}/camera_video_source.cpp
-        ${CORE_DIR}/camera_video_source.hpp
+        ${VIDEO_DIR}/camera_video_source.cpp
+        ${VIDEO_DIR}/camera_video_source.hpp
+        ${VIDEO_DIR}/camera_source_panel.cpp
+        ${VIDEO_DIR}/camera_source_panel.hpp
     )
 endif()
 
 if(FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
-        ${CORE_DIR}/media_resume_store.cpp
-        ${CORE_DIR}/media_resume_store.hpp
-        ${CORE_DIR}/media_video_source.cpp
-        ${CORE_DIR}/media_video_source.hpp
+        ${VIDEO_DIR}/media_resume_store.cpp
+        ${VIDEO_DIR}/media_resume_store.hpp
+        ${VIDEO_DIR}/media_video_source.cpp
+        ${VIDEO_DIR}/media_video_source.hpp
+        ${VIDEO_DIR}/media_source_panel.cpp
+        ${VIDEO_DIR}/media_source_panel.hpp
     )
 endif()
 
-if(FLUVEL_ENABLE_CAMERA_SOURCE AND FLUVEL_ENABLE_MEDIA_SOURCE)
+if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
-        ${UI_WIN_DIR}/video_window.cpp
-        ${UI_WIN_DIR}/video_window.hpp
+        ${VIDEO_DIR}/video_window.cpp
+        ${VIDEO_DIR}/video_window.hpp
     )
 endif()
 
@@ -410,9 +469,10 @@ set(APP_RESOURCES
 
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/image-session-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/volume-session-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/application-exit-symbolic.svg
 
-    ${FLUVEL_RESOURCES_DIR}/icons/actions/edit-clear-history.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/edit-clear-history-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/measure-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/histogram-symbolic.svg
@@ -431,7 +491,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-open-recent-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-open-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/document-save-as-symbolic.svg
-    ${FLUVEL_RESOURCES_DIR}/icons/file/image-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/file/folder-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/file/video-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/media/media-playback-pause-symbolic.svg
@@ -467,12 +527,27 @@ qt_add_resources(${APP_TARGET_NAME} app_resources
     FILES ${APP_RESOURCES}
 )
 
+if(FLUVEL_ENABLE_VOLUME_SESSION)
+    # Demo volume of the volume window. Stored uncompressed (no zlib needed to read it) and
+    # compressed by rcc: the default threshold of rcc is too strict for this file.
+    set(DEMO_VOLUME ${FLUVEL_RESOURCES_DIR}/data/MRHead.nrrd)
+    set_source_files_properties(${DEMO_VOLUME} PROPERTIES QT_RESOURCE_ALIAS data/MRHead.nrrd)
+
+    qt_add_resources(${APP_TARGET_NAME} demo_resources
+        PREFIX "/"
+        OPTIONS --threshold 50
+        FILES ${DEMO_VOLUME}
+    )
+endif()
+
 target_include_directories(${APP_TARGET_NAME} PRIVATE
     ${CORE_DIR}
     ${UI_COMP_DIR}
     ${UI_WIN_DIR}
     ${INTEROP_DIR}
     ${MEDIA_DIR}
+    ${VOLUME_DIR}
+    ${VIDEO_DIR}
 )
 
 if(FLUVEL_USE_FFMPEG)
@@ -491,6 +566,21 @@ if(FLUVEL_USE_FFMPEG)
             )
         endif()
 
+endif()
+
+if(FLUVEL_ENABLE_VOLUME_SESSION)
+    # zlib is optional: it is only needed to read the compressed (gzip) NRRD and MetaImage volumes.
+    find_package(ZLIB QUIET)
+
+    if(ZLIB_FOUND)
+        target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_ZLIB)
+        target_link_libraries(${APP_TARGET_NAME} PRIVATE ZLIB::ZLIB)
+    else()
+        fluvel_optional_missing(
+            "zlib was not found: the compressed (gzip) NRRD and MetaImage volumes cannot be read.")
+    endif()
+
+    message(STATUS "zlib (compressed NRRD and MetaImage volumes): ${ZLIB_FOUND}")
 endif()
 
 fluvel_configure_target(${APP_TARGET_NAME})
@@ -515,6 +605,30 @@ target_link_libraries(${APP_TARGET_NAME} PRIVATE
     ${APP_QT_LIBS}
     fluvel::image_processing
 )
+
+# 3D view of a volume: QRhi (Qt GuiPrivate) and shaders compiled to the format of each graphics
+# API of Qt. Only built when FLUVEL_USE_VOLUME_RENDERING_3D is ON (see cmake/fluvel_qt.cmake).
+if(FLUVEL_USE_VOLUME_RENDERING_3D)
+    target_sources(${APP_TARGET_NAME} PRIVATE
+        ${VOLUME_DIR}/volume_3d_panel.cpp
+        ${VOLUME_DIR}/volume_3d_panel.hpp
+        ${VOLUME_DIR}/volume_3d_view.cpp
+        ${VOLUME_DIR}/volume_3d_view.hpp
+    )
+
+    target_link_libraries(${APP_TARGET_NAME} PRIVATE Qt6::GuiPrivate)
+
+    qt_add_shaders(${APP_TARGET_NAME} "volume_shaders"
+        PREFIX "/shaders"
+        BASE ${VOLUME_DIR}/shaders
+        GLSL "300 es,330"
+        HLSL 50
+        MSL 12
+        FILES
+            ${VOLUME_DIR}/shaders/mip.vert
+            ${VOLUME_DIR}/shaders/mip.frag
+    )
+endif()
 
 include(${FLUVEL_ROOT_DIR}/cmake/fluvel_compile_definitions.cmake)
 include(${FLUVEL_ROOT_DIR}/cmake/fluvel_build_info.cmake)

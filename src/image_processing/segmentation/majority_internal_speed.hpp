@@ -3,7 +3,12 @@
 
 #pragma once
 
+#include "neighborhood.hpp"
 #include "speed_model.hpp"
+
+#include <algorithm>
+#include <cstddef>
+#include <vector>
 
 namespace fluvel_ip
 {
@@ -12,96 +17,177 @@ namespace fluvel_ip
  * @brief Defines the spatial extent of a kernel.
  *
  * This structure describes the bounding box of a kernel in terms of
- * relative offsets along x and y axes.
+ * relative offsets along each axis.
  *
  * It is mainly used to quickly check whether a kernel centered at a given
  * position lies entirely inside an image domain.
  */
+template <int N>
 struct KernelSupport
 {
-    int minDx{0}; ///< Minimum horizontal offset (left extent).
-    int maxDx{0}; ///< Maximum horizontal offset (right extent).
-    int minDy{0}; ///< Minimum vertical offset (top extent).
-    int maxDy{0}; ///< Maximum vertical offset (bottom extent).
+    Offset<N> minimum{}; ///< Minimum offset along each axis (negative side).
+    Offset<N> maximum{}; ///< Maximum offset along each axis (positive side).
 };
 
 /**
- * @brief Precomputed disk-shaped kernel for internal smoothing.
+ * @brief Precomputed ball-shaped kernel for internal smoothing.
  *
- * This structure stores the offsets of a disk-shaped kernel used for
- * internal speed computation (Fint).
+ * This structure stores the offsets of a ball-shaped kernel (a disk in 2D)
+ * used for internal speed computation (Fint).
  *
- * Offsets are stored in a linearized form (typically for fast iteration),
+ * Offsets are stored in a linearized form (for fast iteration), together with
+ * the same offsets per axis (to test that a neighbor exists near the borders),
  * and the bounding box is provided via KernelSupport.
  */
+template <int N>
 struct InternalKernel
 {
-    std::vector<int> offsets; ///< Linearized offsets of the kernel.
-    KernelSupport support;    ///< Bounding box of the kernel.
+    std::vector<int> offsets;              ///< Linearized offsets of the kernel.
+    std::vector<Offset<N>> displacements;  ///< The same offsets per axis, in the same order.
+    KernelSupport<N> support;              ///< Bounding box of the kernel.
 
     /**
      * @brief Check if the kernel is fully inside the image domain.
      *
      * This allows avoiding boundary checks when applying the kernel.
      *
-     * @param x Center x-coordinate.
-     * @param y Center y-coordinate.
-     * @param width Image width.
-     * @param height Image height.
-     * @return true if the kernel is entirely inside the image.
+     * @param center Coordinates of the center.
+     * @param size Size of the domain along each axis.
+     * @return true if the kernel is entirely inside the domain.
      */
-    bool fullyInside(int x, int y, int width, int height) const
+    constexpr bool fullyInside(const Offset<N>& center, const Offset<N>& size) const
     {
-        return x + support.minDx >= 0 && x + support.maxDx < width && y + support.minDy >= 0 &&
-               y + support.maxDy < height;
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            if (center[axis] + support.minimum[axis] < 0 ||
+                center[axis] + support.maximum[axis] >= size[axis])
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 };
+
+/**
+ * @brief Build the ball-shaped kernel of a given radius.
+ *
+ * The offsets are those whose squared norm is at most radius squared, visited
+ * with the first axis varying fastest. The linear offsets follow the layout of
+ * Grid: axis 0 is contiguous, then axis 1, and so on.
+ *
+ * @param radius Radius of the kernel.
+ * @param extents Size of the grid along each axis (used for linear indexing).
+ * @return Precomputed InternalKernel.
+ */
+template <int N>
+[[nodiscard]]
+constexpr InternalKernel<N> makeInternalKernel(int radius, const Offset<N>& extents)
+{
+    const int side = 2 * radius + 1;
+
+    std::size_t total = 1;
+    for (int axis = 0; axis < N; ++axis)
+        total *= static_cast<std::size_t>(side);
+
+    InternalKernel<N> kernel;
+    kernel.offsets.reserve(total);
+    kernel.displacements.reserve(total);
+
+    kernel.support.minimum.fill(radius);
+    kernel.support.maximum.fill(-radius);
+
+    for (std::size_t index = 0; index < total; ++index)
+    {
+        Offset<N> delta{};
+        std::size_t rest = index;
+        int squaredNorm = 0;
+
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            delta[axis] = static_cast<int>(rest % static_cast<std::size_t>(side)) - radius;
+            rest /= static_cast<std::size_t>(side);
+            squaredNorm += delta[axis] * delta[axis];
+        }
+
+        if (squaredNorm > radius * radius)
+            continue;
+
+        int linear = 0;
+        int stride = 1;
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            linear += delta[axis] * stride;
+            stride *= extents[axis];
+        }
+
+        kernel.offsets.push_back(linear);
+        kernel.displacements.push_back(delta);
+
+        for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
+        {
+            kernel.support.minimum[axis] = std::min(kernel.support.minimum[axis], delta[axis]);
+            kernel.support.maximum[axis] = std::max(kernel.support.maximum[axis], delta[axis]);
+        }
+    }
+
+    return kernel;
+}
+
+// The kernel of the 2D disk and of the 3D ball (number of offsets, bounding box).
+static_assert(makeInternalKernel<2>(1, {5, 5}).offsets.size() == 5);
+static_assert(makeInternalKernel<2>(2, {9, 9}).offsets.size() == 13);
+static_assert(makeInternalKernel<3>(1, {5, 5, 5}).offsets.size() == 7);
+static_assert(makeInternalKernel<3>(2, {9, 9, 9}).offsets.size() == 33);
+static_assert(makeInternalKernel<3>(3, {9, 9, 9}).offsets.size() == 123);
+static_assert(makeInternalKernel<3>(2, {9, 9, 9}).support.minimum == Offset<3>{-2, -2, -2});
+static_assert(makeInternalKernel<3>(2, {9, 9, 9}).support.maximum == Offset<3>{2, 2, 2});
 
 /**
  * @brief Internal speed model based on majority voting.
  *
  * This class implements an internal smoothing speed (Fint) using
- * a disk-shaped neighborhood. The speed is determined by the majority
- * of neighboring points (inside vs outside region).
+ * a ball-shaped neighborhood (a disk in 2D). The speed is determined by the
+ * majority of neighboring points (inside vs outside region).
  *
  * It is typically used in Cycle2 of the active contour algorithm to
  * regularize the contour and enforce smoothness.
+ *
+ * It does not depend on the image, only on the dimension of the grid.
  */
-class MajorityInternalSpeed : public ISpeedModel
+template <int N>
+class BasicMajorityInternalSpeed : public BasicSpeedModel<N>
 {
 public:
     /**
      * @brief Construct the internal speed model.
      *
-     * @param diskRadius Radius of the disk-shaped kernel.
-     * @param gridWidth Width of the level-set grid (used for offset computation).
+     * @param radius Radius of the ball-shaped kernel.
+     * @param extents Size of the level-set grid (used for offset computation).
      */
-    MajorityInternalSpeed(int diskRadius, int gridWidth);
+    BasicMajorityInternalSpeed(int radius, const Offset<N>& extents);
 
     /**
      * @brief Compute internal speed for a contour point.
      *
-     * This method evaluates the majority of neighboring pixels within
-     * the disk kernel and assigns a speed accordingly.
+     * This method evaluates the majority of neighboring points within
+     * the kernel and assigns a speed accordingly. Near the borders, only the
+     * neighbors that exist take part in the vote.
      *
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    void computeSpeed(ContourPoint& point, const DiscreteLevelSet&) override;
+    void computeSpeed(BasicContourPoint<N>& point, const BasicDiscreteLevelSet<N>& phi) override;
 
 private:
-    /**
-     * @brief Build disk-shaped kernel offsets.
-     *
-     * Precomputes all offsets corresponding to a disk of given radius.
-     *
-     * @param diskRadius Radius of the kernel.
-     * @param gridWidth Width of the grid (used for linear indexing).
-     * @return Precomputed InternalKernel.
-     */
-    static InternalKernel makeInternalKernelOffsets(int diskRadius, int gridWidth);
-
-    const InternalKernel kernel_; ///< Precomputed disk kernel.
+    const InternalKernel<N> kernel_; ///< Precomputed kernel.
 };
+
+/// Internal speed model of 2D images.
+using MajorityInternalSpeed = BasicMajorityInternalSpeed<2>;
+
+extern template class BasicMajorityInternalSpeed<2>;
+extern template class BasicMajorityInternalSpeed<3>;
 
 } // namespace fluvel_ip

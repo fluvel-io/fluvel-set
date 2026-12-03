@@ -35,3 +35,7 @@ if(NOT FLUVEL_USE_FFMPEG)
     endif()
 
 endif()
+
+if(NOT FLUVEL_USE_FFMPEG)
+    fluvel_optional_missing("FFmpeg was not found: the video export is disabled.")
+endif()

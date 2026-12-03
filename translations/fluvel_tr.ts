@@ -9,13 +9,28 @@
         <translation>Görüntü dosyaları (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="158"/>
+        <location filename="../src/app/core/file_utils.cpp" line="103"/>
+        <source>File not found: %1</source>
+        <translation>Dosya bulunamadı: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/file_utils.cpp" line="106"/>
+        <source>%1 is not a file.</source>
+        <translation>%1 bir dosya değil.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/file_utils.cpp" line="109"/>
+        <source>Cannot read %1: permission denied.</source>
+        <translation>%1 okunamıyor: erişim reddedildi.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/file_utils.cpp" line="175"/>
         <source>Video Files (%1)</source>
         <translation>Video dosyaları (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="237"/>
-        <location filename="../src/app/core/file_utils.cpp" line="299"/>
+        <location filename="../src/app/core/file_utils.cpp" line="254"/>
+        <location filename="../src/app/core/file_utils.cpp" line="316"/>
         <source>Unspecified</source>
         <translation>Belirtilmedi</translation>
     </message>
@@ -48,12 +63,12 @@ R: %3  G: %4  B: %5</source>
 R: %3  G: %4  B: %5</translation>
     </message>
     <message>
-        <location filename="../src/app/core/video_format_utils.cpp" line="111"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="111"/>
         <source>Unknown(%1)</source>
         <translation>Bilinmeyen(%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/video_format_utils.cpp" line="129"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="129"/>
         <source>Other</source>
         <translation>Diğer</translation>
     </message>
@@ -91,6 +106,154 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/components/capture_stats_utils.cpp" line="67"/>
         <source> · Discarded frames: %1% (%2)</source>
         <translation> · Atılan kareler: %%1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="694"/>
+        <source>The sizes of the volume must be strictly positive.</source>
+        <translation>Hacmin boyutları kesinlikle pozitif olmalıdır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="639"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="700"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="826"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="905"/>
+        <source>The volume is too large (%1 x %2 x %3 voxels).</source>
+        <translation>Hacim çok büyük (%1 x %2 x %3 vokseller).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="268"/>
+        <source>%1 is shorter than expected.</source>
+        <translation>%1 beklenenden kısa.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="356"/>
+        <source>The compressed data of %1 is damaged.</source>
+        <translation>%1 dosyasının sıkıştırılmış verileri bozuk.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="653"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="708"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="754"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="770"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="786"/>
+        <source>Cannot open %1: %2</source>
+        <translation>%1 açılamıyor: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="287"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="325"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="668"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="742"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="760"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="776"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="816"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="821"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="896"/>
+        <source>Cannot read %1: %2</source>
+        <translation>%1 okunamıyor: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="684"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="801"/>
+        <source>The data of %1 is compressed, which this version cannot read.</source>
+        <translation>%1 dosyasının verileri sıkıştırılmış ve bu sürüm onları okuyamıyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="715"/>
+        <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
+        <translation>Dosya %1 bayt, ancak %3 x %4 x %5 adet %6 bitlik voksel için %2 bayt bekleniyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="731"/>
+        <source>The size of the file matches voxels of %1 bits.</source>
+        <translation>Dosya boyutu %1 bitlik voksellerle eşleşiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="862"/>
+        <source>Unsupported volume format: %1</source>
+        <translation>Desteklenmeyen hacim biçimi: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="868"/>
+        <source>No image to load.</source>
+        <translation>Yüklenecek görüntü yok.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="915"/>
+        <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
+        <translation>%1 boyutu %2 x %3, ancak ilk görüntü %4 x %5. Tüm görüntülerin boyutu aynı olmalıdır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="34"/>
+        <source>The header has no &quot;%1&quot; field.</source>
+        <translation>Başlıkta “%1” alanı yok.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="39"/>
+        <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
+        <translation>“%1” alanının “%2” değeri desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="393"/>
+        <source>This is not a NRRD file.</source>
+        <translation>Bu bir NRRD dosyası değil.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="486"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="695"/>
+        <source>The volume must have 3 dimensions, this one has %1.</source>
+        <translation>Hacim 3 boyutlu olmalıdır, bunun %1 boyutu var.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="569"/>
+        <source>The end of the header was not found.</source>
+        <translation>Başlığın sonu bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="815"/>
+        <source>The file is too short to be a NIfTI file.</source>
+        <translation>Dosya bir NIfTI dosyası olamayacak kadar kısa.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="823"/>
+        <source>The NIfTI-2 format is not supported.</source>
+        <translation>NIfTI-2 biçimi desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="826"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="837"/>
+        <source>This is not a NIfTI-1 file.</source>
+        <translation>Bu bir NIfTI-1 dosyası değil.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="834"/>
+        <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
+        <translation>Bir çiftten (.hdr ve .img) oluşan NIfTI dosyaları desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="848"/>
+        <source>The number of dimensions (%1) is not valid.</source>
+        <translation>Boyut sayısı (%1) geçerli değil.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="858"/>
+        <source>The size along the dimension %1 is not valid (%2).</source>
+        <translation>%1. boyuttaki büyüklük geçerli değil (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="863"/>
+        <source>The files of more than 3 dimensions are not supported.</source>
+        <translation>3&apos;ten fazla boyutlu dosyalar desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="907"/>
+        <source>The voxel type (code %1) is not supported.</source>
+        <translation>Voksel türü (kod %1) desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="928"/>
+        <source>The position of the voxels (%1) is not valid.</source>
+        <translation>Vokselların konumu (%1) geçerli değil.</translation>
     </message>
 </context>
 <context>
@@ -452,6 +615,52 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::CameraSourcePanel</name>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="43"/>
+        <source>Device: </source>
+        <translation>Aygıt: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="64"/>
+        <source>Format: </source>
+        <translation>Biçim: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="70"/>
+        <source>Camera resolution, frame rate and pixel format.</source>
+        <translation>Kameranın çözünürlüğü, kare hızı ve piksel biçimi.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="133"/>
+        <source>Camera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="185"/>
+        <source>Camera started: %1</source>
+        <translation>Kamera başlatıldı: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="434"/>
+        <source>Recommended format</source>
+        <translation>Önerilen biçim</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/camera_source_panel.cpp" line="213"/>
+        <source>Camera error</source>
+        <translation>Kamera hatası</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::CameraVideoSource</name>
+    <message>
+        <location filename="../src/app/features/video/camera_video_source.cpp" line="34"/>
+        <source>Camera not found</source>
+        <translation>Kamera bulunamadı</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::CaptureController</name>
     <message>
         <location filename="../src/app/core/capture_controller.cpp" line="226"/>
@@ -614,6 +823,49 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ContrastControl</name>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="35"/>
+        <source>Number of voxels for each value.</source>
+        <translation>Her değer için voksel sayısı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="36"/>
+        <source>Drag the tinted part to move the displayed range.</source>
+        <translation>Görüntülenen aralığı kaydırmak için renkli bölümü sürükleyin.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
+        <source>Log scale</source>
+        <translation>Logaritmik ölçek</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="39"/>
+        <source>Draw the histogram on a logarithmic scale, which shows the small numbers of voxels next to the large ones.</source>
+        <translation>Histogramı logaritmik ölçekte çizer; küçük voksel sayılarını büyük olanların yanında görünür kılar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="59"/>
+        <source>Reset</source>
+        <translation>Sıfırla</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="61"/>
+        <source>Values below the minimum are shown black, values above the maximum white.</source>
+        <translation>Minimumun altındaki değerler siyah, maksimumun üstündeki değerler beyaz gösterilir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="66"/>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/contrast_control.cpp" line="68"/>
+        <source>Maximum</source>
+        <translation>Maksimum</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::DisplaySettingsWidget</name>
     <message>
         <location filename="../src/app/ui/components/display_settings_widget.cpp" line="29"/>
@@ -692,29 +944,37 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::DragDropBehavior</name>
+    <message>
+        <location filename="../src/app/ui/components/drag_drop_behavior.cpp" line="80"/>
+        <source>Several files dropped: only the first one is opened.</source>
+        <translation>Birden fazla dosya bırakıldı: yalnızca ilki açılır.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::HausdorffWidget</name>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="64"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="61"/>
         <source>Title - Size</source>
         <translation>Başlık - Boyut</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="92"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="90"/>
         <source>Image</source>
         <translation>Görüntü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="110"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="108"/>
         <source>Color</source>
         <translation>Renk</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="108"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="106"/>
         <source>Color: </source>
         <translation>Renk: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="76"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="73"/>
         <source>Drop an image here
 
 or click Open...</source>
@@ -723,44 +983,44 @@ or click Open...</source>
 veya Aç&apos;a tıklayın...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="85"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="83"/>
         <source>Open...</source>
         <translation>Aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="122"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="120"/>
         <source>Noise</source>
         <translation>Gürültü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="127"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="125"/>
         <source>Amount:</source>
         <translation>Miktar:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="136"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="270"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="134"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="268"/>
         <source>Shape 1 size: %1 pts</source>
         <translation>Şekil 1 boyutu: %1 nokta</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="141"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="274"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="139"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="272"/>
         <source>Shape 2 size: %1 pts</source>
         <translation>Şekil 2 boyutu: %1 nokta</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="189"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="187"/>
         <source>Open Image</source>
         <translation>Görüntü aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="220"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="218"/>
         <source>Cannot Open Image</source>
         <translation>Görüntü açılamıyor</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="221"/>
+        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="219"/>
         <source>Failed to load image: %1</source>
         <translation>Görüntü yüklenemedi: %1</translation>
     </message>
@@ -768,65 +1028,65 @@ veya Aç&apos;a tıklayın...</translation>
 <context>
     <name>fluvel::HausdorffWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="101"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="102"/>
         <source>Hausdorff measure</source>
         <translation>Hausdorff ölçüsü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="111"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="112"/>
         <source>Percentile: </source>
         <translation>Yüzdelik: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="132"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="133"/>
         <source>Hausdorff quantile measure</source>
         <translation>Kantil Hausdorff ölçüsü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="157"/>
         <source>Time</source>
         <translation>Süre</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="177"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="178"/>
         <source>Results</source>
         <translation>Sonuçlar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="266"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="267"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="298"/>
         <source>Computation time: %1 s</source>
         <translation>Hesaplama süresi: %1 sn</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="236"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="237"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="291"/>
         <source>Hausdorff distance: %1 px</source>
         <translation>Hausdorff uzaklığı: %1 px</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="54"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="209"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="55"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="210"/>
         <source>Compute Hausdorff Distance</source>
         <translation>Hausdorff uzaklığını hesapla</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="201"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="202"/>
         <source>Computing...</source>
         <translation>Hesaplanıyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="58"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="59"/>
         <source>Align centroids</source>
         <translation>Ağırlık merkezlerini hizala</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="30"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="31"/>
         <source>Hausdorff distance</source>
         <translation>Hausdorff uzaklığı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="62"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="63"/>
         <source>Unchecked: distances are measured between the shapes as they are positioned in the images, so a shift between them increases the distance.
 Checked: the centroids of both shapes are superimposed first, so only the difference of shape is measured (the shift is given by the distance between centroids).
 Click on Compute again to apply the change.</source>
@@ -835,64 +1095,64 @@ Click on Compute again to apply the change.</source>
 Değişikliği uygulamak için Hesapla&apos;ya yeniden tıklayın.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="90"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="91"/>
         <source>Maximum of the minimum distances between the two shapes.</source>
         <translation>İki şekil arasındaki en küçük uzaklıkların en büyüğü.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="96"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="97"/>
         <source>Hausdorff distance normalized by the largest image diagonal.</source>
         <translation>Görüntülerin büyük köşegenine göre normalleştirilmiş Hausdorff uzaklığı.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="120"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="121"/>
         <source>Uses a percentile of the minimum distances instead of the maximum minimum distance.</source>
         <translation>En küçük uzaklıkların en büyüğü yerine, en küçük uzaklıkların bir yüzdeliğini kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="142"/>
         <source>Distance between centroids normalized by the largest image diagonal.</source>
         <translation>Görüntülerin büyük köşegenine göre normalleştirilmiş ağırlık merkezleri arası uzaklık.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="148"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="149"/>
         <source>Shape distances</source>
         <translation>Şekiller arası uzaklıklar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="239"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="240"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="292"/>
         <source>Normalized Hausdorff distance: %1 %</source>
         <translation>Normalleştirilmiş Hausdorff uzaklığı: %%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="249"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="282"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="283"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="294"/>
         <source>Normalized Hausdorff quantile: %1 %</source>
         <translation>Normalleştirilmiş Hausdorff kantili: %%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="256"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="257"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="295"/>
         <source>Distance between centroids: %1 px</source>
         <translation>Ağırlık merkezleri arası uzaklık: %1 px</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="259"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="296"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="260"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="297"/>
         <source>Normalized distance between centroids: %1 %</source>
         <translation>Normalleştirilmiş ağırlık merkezleri arası uzaklık: %%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="126"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="127"/>
         <source>Quantile-based Hausdorff distance normalized by the largest image diagonal.</source>
         <translation>Görüntülerin büyük köşegenine göre normalleştirilmiş, kantil tabanlı Hausdorff uzaklığı.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="246"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="279"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="280"/>
+        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="293"/>
         <source>Hausdorff quantile: %1 px</source>
         <translation>Hausdorff kantili: %1 px</translation>
     </message>
@@ -920,32 +1180,32 @@ Değişikliği uygulamak için Hesapla&apos;ya yeniden tıklayın.</translation>
 <context>
     <name>fluvel::HistogramWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="49"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="50"/>
         <source>Histogram</source>
         <translation>Histogram</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="63"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="64"/>
         <source>Logarithmic scale</source>
         <translation>Logaritmik ölçek</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="64"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="65"/>
         <source>Makes the small values visible when a few levels dominate.</source>
         <translation>Birkaç düzey baskın olduğunda küçük değerleri görünür kılar.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="130"/>
         <source>%1 × %2 px, %3</source>
         <translation>%1 × %2 px, %3</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="132"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="133"/>
         <source>color</source>
         <translation>renkli</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/histogram_window.cpp" line="132"/>
+        <location filename="../src/app/ui/windows/histogram_window.cpp" line="133"/>
         <source>grayscale</source>
         <translation>gri tonlama</translation>
     </message>
@@ -953,93 +1213,98 @@ Değişikliği uygulamak için Hesapla&apos;ya yeniden tıklayın.</translation>
 <context>
     <name>fluvel::ImageController</name>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="47"/>
+        <location filename="../src/app/core/image_controller.cpp" line="78"/>
         <source>Unsupported image format.</source>
         <translation>Desteklenmeyen görüntü biçimi.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="60"/>
+        <location filename="../src/app/core/image_controller.cpp" line="91"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>Görüntü dosyası uzantısı algılanan biçimden farklı: .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="68"/>
+        <location filename="../src/app/core/image_controller.cpp" line="99"/>
         <source>Failed to load image: %1</source>
         <translation>Görüntü yüklenemedi: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="263"/>
+        <location filename="../src/app/core/image_controller.cpp" line="105"/>
+        <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
+        <translation>Görüntü kanal başına 8 bitten fazla bit içeriyor: 8 bite dönüştürülür.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/image_controller.cpp" line="299"/>
         <source>n/a</source>
         <translation>yok</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="281"/>
+        <location filename="../src/app/core/image_controller.cpp" line="317"/>
         <source>Step: %1
 </source>
         <translation>Adım: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="282"/>
+        <location filename="../src/app/core/image_controller.cpp" line="318"/>
         <source>State: %1
 </source>
         <translation>Durum: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="285"/>
+        <location filename="../src/app/core/image_controller.cpp" line="321"/>
         <source>Reason: %1
 </source>
         <translation>Neden: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="287"/>
+        <location filename="../src/app/core/image_controller.cpp" line="323"/>
         <source>Reason: 
 </source>
         <translation>Neden: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="291"/>
+        <location filename="../src/app/core/image_controller.cpp" line="327"/>
         <source>Mean in: %1
 </source>
         <translation>İç ortalama: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="293"/>
+        <location filename="../src/app/core/image_controller.cpp" line="329"/>
         <source>Mean out: %1
 </source>
         <translation>Dış ortalama: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="299"/>
+        <location filename="../src/app/core/image_controller.cpp" line="335"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="302"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>Compute time: %1 s
 </source>
         <translation>Hesaplama süresi: %1 sn
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="349"/>
-        <location filename="../src/app/core/image_controller.cpp" line="363"/>
-        <location filename="../src/app/core/image_controller.cpp" line="365"/>
+        <location filename="../src/app/core/image_controller.cpp" line="385"/>
+        <location filename="../src/app/core/image_controller.cpp" line="399"/>
+        <location filename="../src/app/core/image_controller.cpp" line="401"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Hız: %1 yin/sn
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="350"/>
-        <location filename="../src/app/core/image_controller.cpp" line="367"/>
+        <location filename="../src/app/core/image_controller.cpp" line="386"/>
+        <location filename="../src/app/core/image_controller.cpp" line="403"/>
         <source>Contour: %1 pts</source>
         <translation>Kontur: %1 nokta</translation>
     </message>
@@ -1047,27 +1312,27 @@ Değişikliği uygulamak için Hesapla&apos;ya yeniden tıklayın.</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="497"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="498"/>
         <source>Auto Fit</source>
         <translation>Otomatik sığdır</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1086"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1095"/>
         <source>Mirror On</source>
         <translation>Ayna etkin</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1086"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1095"/>
         <source>Mirror Off</source>
         <translation>Ayna devre dışı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1091"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1100"/>
         <source>Smooth Display On</source>
         <translation>Yumuşatılmış görüntü etkin</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1092"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1101"/>
         <source>Smooth Display Off</source>
         <translation>Yumuşatılmış görüntü devre dışı</translation>
     </message>
@@ -1075,59 +1340,59 @@ Değişikliği uygulamak için Hesapla&apos;ya yeniden tıklayın.</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="105"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1097"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1061"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1099"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1063"/>
         <source>Run the active contour.</source>
         <translation>Aktif konturu çalıştır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1114"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1078"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1116"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1080"/>
         <source>Resume the active contour execution.</source>
         <translation>Aktif konturun çalışmasını sürdür.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="116"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1123"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Step</source>
         <translation>Adım</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Aktif konturu bir yineleme ilerlet.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="128"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1131"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
         <source>Converge</source>
         <translation>Yakınsa</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1134"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Ara adımları göstermeden sonuna kadar çalıştır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="199"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="200"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -1136,399 +1401,644 @@ or choose File → Open</source>
 veya Dosya → Aç&apos;ı seçin</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
         <source>&amp;Image</source>
         <translation>&amp;Görüntü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="262"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="269"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="270"/>
         <source>Switch to the image session.</source>
         <translation>Görüntü oturumuna geç.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="283"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="285"/>
+        <source>Vo&amp;lume</source>
+        <translation>&amp;Hacim</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <source>Ctrl+Shift+V</source>
+        <translation>Ctrl+Shift+V</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <source>Open a volume session.</source>
+        <translation>Bir hacim oturumu aç.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
         <source>&amp;Quit</source>
         <translation>&amp;Çıkış</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
         <source>&amp;Open...</source>
         <translation>&amp;Aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
         <source>Ha&amp;usdorff distance...</source>
         <translation>Ha&amp;usdorff uzaklığı...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analiz</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>Compute the Hausdorff distance.</source>
         <translation>Hausdorff uzaklığını hesapla.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
         <source>&amp;Histogram</source>
         <translation>&amp;Histogram</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>Görüntülenen görüntünün histogramını göster.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
         <source>&amp;About</source>
         <translation>&amp;Hakkında</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="410"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="400"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>İşleme başladığında kaydı otomatik olarak başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="901"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="861"/>
         <source>Image</source>
         <translation>Görüntü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
         <source>Supported image formats: %1</source>
         <translation>Desteklenen görüntü biçimleri: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="271"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="272"/>
         <source>&amp;Video</source>
         <translation>&amp;Video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="273"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="274"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="281"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="282"/>
         <source>Open a video session.</source>
         <translation>Bir video oturumu aç.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
         <source>Clear recent files</source>
         <translation>Son dosyaları temizle</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="334"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
         <source>Application information, license and home page.</source>
         <translation>Uygulama bilgileri, lisans ve ana sayfa.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="344"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
         <source>&amp;Session</source>
         <translation>&amp;Oturum</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="365"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
         <source>&amp;Help</source>
         <translation>&amp;Yardım</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="674"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="683"/>
         <source>Open Image</source>
         <translation>Görüntü aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="807"/>
-        <source>&amp;%1</source>
-        <translation>&amp;%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="966"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="938"/>
         <source>Information</source>
         <translation>Bilgi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="880"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="840"/>
         <source>Opened image: %1</source>
         <translation>Görüntü açıldı: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="925"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="885"/>
         <source>Gray</source>
         <translation>Gri</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1055"/>
         <source>Restart</source>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1057"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Aktif konturu başlangıç durumuna sıfırla.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1072"/>
         <source>Pause</source>
         <translation>Duraklat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1074"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Çalışmayı askıya al ve geçerli durumu göster.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="959"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="931"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::MediaSourcePanel</name>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <source>Open...</source>
+        <translation>Aç...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
+        <source>Select a local video file.</source>
+        <translation>Yerel bir video dosyası seçin.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="85"/>
+        <source>Media URL examples:
+
+HTTP video:
+https://host/video.mp4
+
+HLS stream:
+https://host/stream.m3u8
+
+RTSP stream:
+rtsp://host/camera/live
+
+Local network camera:
+https://192.168.1.110:8080/video
+rtsp://192.168.1.110:1935/live</source>
+        <translation>Medya URL örnekleri:
+
+HTTP video:
+https://host/video.mp4
+
+HLS akışı:
+https://host/stream.m3u8
+
+RTSP akışı:
+rtsp://host/camera/live
+
+Yerel ağ kamerası:
+https://192.168.1.110:8080/video
+rtsp://192.168.1.110:1935/live</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="443"/>
+        <source>File / URL</source>
+        <translation>Dosya / URL</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="527"/>
+        <source>Opened video: %1</source>
+        <translation>Video açıldı: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="578"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="590"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="597"/>
+        <source>Open Video File</source>
+        <translation>Video dosyası aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <source>Unsupported video format: %1</source>
+        <translation>Desteklenmeyen video biçimi: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="741"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="998"/>
+        <source>Volume %1%</source>
+        <translation>Ses düzeyi: %%1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="772"/>
+        <source>Clear source history</source>
+        <translation>Kaynak geçmişini temizle</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="879"/>
+        <source>Play</source>
+        <translation>Oynat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="883"/>
+        <source>Pause</source>
+        <translation>Duraklat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <source>Resume playback</source>
+        <translation>Oynatmaya devam et</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="896"/>
+        <source>Resume from %1?</source>
+        <translation>%1 konumundan devam edilsin mi?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="901"/>
+        <source>Resume</source>
+        <translation>Sürdür</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="902"/>
+        <source>Start over</source>
+        <translation>Baştan başla</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <source>Muted</source>
+        <translation>Sessize alındı</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <source>Unmuted</source>
+        <translation>Ses açık</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1039"/>
+        <source>Volume: %1%</source>
+        <translation>Ses düzeyi: %%1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="556"/>
+        <source>Media error</source>
+        <translation>Multimedya hatası</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::PreferencesDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="90"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="91"/>
         <source>Preferences</source>
         <translation>Tercihler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="126"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="131"/>
         <source>Language</source>
         <translation>Dil</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="133"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="138"/>
         <source>System (%1)</source>
         <translation>Sistem (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="136"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="141"/>
         <source>English</source>
         <translation>İngilizce</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="137"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="142"/>
         <source>French</source>
         <translation>Fransızca</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="160"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="168"/>
         <source>The language change will take effect after restarting the application.</source>
         <translation>Dil değişikliği, uygulama yeniden başlatıldıktan sonra geçerli olur.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="172"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="180"/>
         <source>Snapshots</source>
         <translation>Ekran görüntüleri</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="179"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="242"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="250"/>
         <source>Append timestamp</source>
         <translation>Zaman damgası ekle</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="260"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="268"/>
         <source>Convert to standard MP4 when recording ends</source>
         <translation>Kayıt bittiğinde standart MP4&apos;e dönüştür</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="262"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="270"/>
         <source>MP4 files are recorded in a fragmented form so they stay playable after a crash. This option rewrites them as standard MP4 files when the recording ends, which improves compatibility with some players and editors. The conversion does not re-encode the video, but it rewrites the whole file: it takes extra time and extra disk writes, especially for long recordings.</source>
         <translation>MP4 dosyaları, bir çökmeden sonra da oynatılabilir kalmaları için parçalı biçimde kaydedilir. Bu seçenek, kayıt bittiğinde bunları standart MP4 dosyaları olarak yeniden yazar ve bazı oynatıcılar ve düzenleyicilerle uyumluluğu artırır. Dönüştürme videoyu yeniden kodlamaz, ancak dosyanın tamamını yeniden yazar: özellikle uzun kayıtlarda ek süre ve daha fazla disk yazımı gerektirir.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="182"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="245"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="253"/>
         <source>Browse...</source>
         <translation>Gözat...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="195"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="284"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="203"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="292"/>
         <source>Directory:</source>
         <translation>Dizin: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="196"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="204"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
         <source>Base name:</source>
         <translation>Temel ad: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="205"/>
         <source>Format:</source>
         <translation>Biçim: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="199"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="207"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="296"/>
         <source>Preview:</source>
         <translation>Önizleme: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="217"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="225"/>
         <source>Media playback</source>
         <translation>Medya oynatma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="220"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="228"/>
         <source>Ask</source>
         <translation>Sor</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="221"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="229"/>
         <source>Always resume</source>
         <translation>Her zaman devam et</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="230"/>
         <source>Never</source>
         <translation>Asla</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="224"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="232"/>
         <source>What to do when a media file that was left unfinished is opened again. With &quot;Never&quot;, playback positions are not remembered.</source>
         <translation>Yarım bırakılmış bir medya dosyası yeniden açıldığında ne yapılacağını belirler. “Asla” seçildiğinde oynatma konumları hatırlanmaz.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="228"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
         <source>Resume playback:</source>
         <translation>Oynatmaya devam et:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="235"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="243"/>
         <source>Video recording</source>
         <translation>Video kaydı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="269"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="277"/>
         <source>Single file</source>
         <translation>Tek dosya</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
         <source>Circular</source>
         <translation>Döngüsel</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="272"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="280"/>
         <source>Retention time:</source>
         <translation>Saklama süresi: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="275"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="283"/>
         <source> min</source>
         <translation> dk</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="277"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
         <source>Segments:</source>
         <translation>Bölümler: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="281"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="289"/>
         <source>Segment duration:</source>
         <translation>Bölüm süresi: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="294"/>
         <source>Codec:</source>
         <translation>Kodek: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
         <source>Recording mode:</source>
         <translation>Kayıt modu: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="334"/>
         <source>Recording buffer</source>
         <translation>Kayıt arabelleği</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="332"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="340"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="344"/>
         <source> GiB</source>
         <translation> GiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="339"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="347"/>
         <source>Stop recording</source>
         <translation>Kaydı durdur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="342"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="350"/>
         <source>Discard oldest frames</source>
         <translation>En eski kareleri at</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="345"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="353"/>
         <source>Maximum RAM usage:</source>
         <translation>En fazla RAM kullanımı: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="354"/>
         <source>Maximum temporary storage usage:</source>
         <translation>En fazla geçici depolama kullanımı: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
         <source>When buffer is full:</source>
         <translation>Arabellek dolduğunda: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="464"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="472"/>
         <source>Select snapshot directory</source>
         <translation>Ekran görüntüsü dizinini seç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="473"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
         <source>Select video recording directory</source>
         <translation>Video kaydı dizinini seç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="591"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="599"/>
         <source>%1 min</source>
         <translation>%1 dk</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="594"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="602"/>
         <source> %1 s</source>
         <translation> %1 sn</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="598"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="606"/>
         <source>%1 s</source>
         <translation>%1 sn</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::RawVolumeDialog</name>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="36"/>
+        <source>Open raw volume</source>
+        <translation>Ham hacmi aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="51"/>
+        <source> bytes</source>
+        <translation> bayt</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="52"/>
+        <source>Number of bytes to skip at the beginning of the file.</source>
+        <translation>Dosyanın başında atlanacak bayt sayısı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="55"/>
+        <source>8-bit unsigned</source>
+        <translation>8 bit işaretsiz</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
+        <source>16-bit unsigned</source>
+        <translation>16 bit işaretsiz</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
+        <source>16-bit signed</source>
+        <translation>16 bit işaretli</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="58"/>
+        <source>32-bit signed</source>
+        <translation>32 bit işaretli</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
+        <source>32-bit float</source>
+        <translation>32 bit kayan nokta</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="62"/>
+        <source>Little endian (most files)</source>
+        <translation>Little endian (çoğu dosya)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="63"/>
+        <source>Big endian</source>
+        <translation>Big endian</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="64"/>
+        <source>Order of the bytes of the voxels of 16 bits or more.</source>
+        <translation>16 bit veya daha büyük voksellerin bayt sırası.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="67"/>
+        <source>File:</source>
+        <translation>Dosya:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="68"/>
+        <source>Width:</source>
+        <translation>Genişlik:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="69"/>
+        <source>Height:</source>
+        <translation>Yükseklik:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="70"/>
+        <source>Depth (number of slices):</source>
+        <translation>Derinlik (kesit sayısı):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="71"/>
+        <source>Header:</source>
+        <translation>Başlık:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="72"/>
+        <source>Data type:</source>
+        <translation>Veri türü:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="73"/>
+        <source>Byte order:</source>
+        <translation>Bayt sırası:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="138"/>
+        <source>The sizes match the file (%1 bytes).</source>
+        <translation>Boyutlar dosyayla eşleşiyor (%1 bayt).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="142"/>
+        <source>The sizes do not match the file: %1 bytes expected, %2 bytes in the file.</source>
+        <translation>Boyutlar dosyayla eşleşmiyor: %1 bayt bekleniyor, dosyada %2 bayt var.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="148"/>
+        <source>The file name suggests a voxel type that is not supported.</source>
+        <translation>Dosya adı, desteklenmeyen bir voksel türüne işaret ediyor.</translation>
     </message>
 </context>
 <context>
@@ -1869,12 +2379,7 @@ veya Dosya → Aç&apos;ı seçin</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/core/video_controller.cpp" line="384"/>
-        <source>Camera not found</source>
-        <translation>Kamera bulunamadı</translation>
-    </message>
-    <message>
-        <location filename="../src/app/core/video_controller.cpp" line="303"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -1929,37 +2434,37 @@ Kontur: %7 nokta</translation>
 <context>
     <name>fluvel::VideoSettingsDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="29"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="29"/>
         <source>Video session settings</source>
         <translation>Video oturumu ayarları</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="77"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="77"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>Uzamsal yumuşatma (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="78"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="78"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>Harekete uyarlanabilir yumuşatma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="97"/>
         <source>Preprocess</source>
         <translation>Ön işleme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="98"/>
         <source>Algorithm</source>
         <translation>Algoritma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="118"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="118"/>
         <source>Downscale</source>
         <translation>Boyut küçültme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="128"/>
         <source>Factor: </source>
         <translation>Çarpan: </translation>
     </message>
@@ -1967,88 +2472,27 @@ Kontur: %7 nokta</translation>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="157"/>
-        <source>Device: </source>
-        <translation>Aygıt: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="178"/>
-        <source>Format: </source>
-        <translation>Biçim: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="295"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="214"/>
         <source>Apply</source>
         <translation>Uygula</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="138"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="162"/>
         <source>Source: </source>
         <translation>Kaynak: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="147"/>
-        <source>File / URL</source>
-        <translation>Dosya / URL</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="148"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="172"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Bir kamera, video dosyası veya ağ akışı seçin.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="184"/>
-        <source>Camera resolution, frame rate and pixel format.</source>
-        <translation>Kameranın çözünürlüğü, kare hızı ve piksel biçimi.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="205"/>
-        <source>Open...</source>
-        <translation>Aç...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="207"/>
-        <source>Select a local video file.</source>
-        <translation>Yerel bir video dosyası seçin.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="224"/>
-        <source>Media URL examples:
-
-HTTP video:
-https://host/video.mp4
-
-HLS stream:
-https://host/stream.m3u8
-
-RTSP stream:
-rtsp://host/camera/live
-
-Local network camera:
-https://192.168.1.110:8080/video
-rtsp://192.168.1.110:1935/live</source>
-        <translation>Medya URL örnekleri:
-
-HTTP video:
-https://host/video.mp4
-
-HLS akışı:
-https://host/stream.m3u8
-
-RTSP akışı:
-rtsp://host/camera/live
-
-Yerel ağ kamerası:
-https://192.168.1.110:8080/video
-rtsp://192.168.1.110:1935/live</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="296"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="215"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Etkin kaynağı seçilen ayarlarla yeniden başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="461"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="281"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2057,33 +2501,17 @@ or click Open...</source>
 veya Aç&apos;a tıklayın...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1238"/>
-        <source>Recommended format</source>
-        <translation>Önerilen biçim</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1439"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
         <source>Started</source>
         <translation>Başlatıldı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1444"/>
-        <source>Camera started: %1</source>
-        <translation>Kamera başlatıldı: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1454"/>
-        <source>Opened video: %1</source>
-        <translation>Video açıldı: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1550"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
         <source>Stopped</source>
         <translation>Durduruldu</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1564"/>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1586"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
         <source>Source: %1
 
 %2</source>
@@ -2092,140 +2520,1130 @@ veya Aç&apos;a tıklayın...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1566"/>
-        <source>Camera error</source>
-        <translation>Kamera hatası</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1588"/>
-        <source>Media error</source>
-        <translation>Multimedya hatası</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1699"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1700"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
         <source>Start selected source.</source>
         <translation>Seçilen kaynağı başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1711"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
         <source>Stop active source.</source>
         <translation>Etkin kaynağı durdur.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2089"/>
-        <source>Resume playback</source>
-        <translation>Oynatmaya devam et</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2090"/>
-        <source>Resume from %1?</source>
-        <translation>%1 konumundan devam edilsin mi?</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2095"/>
-        <source>Resume</source>
-        <translation type="unfinished">Sürdür</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2096"/>
-        <source>Start over</source>
-        <translation>Baştan başla</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2217"/>
-        <source>Volume: %1%</source>
-        <translation>Ses düzeyi: %%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2453"/>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2478"/>
-        <source>Volume %1%</source>
-        <translation>Ses düzeyi: %%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2493"/>
-        <source>Muted</source>
-        <translation>Sessize alındı</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2493"/>
-        <source>Unmuted</source>
-        <translation>Ses açık</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2505"/>
-        <source>Play</source>
-        <translation>Oynat</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2509"/>
-        <source>Pause</source>
-        <translation>Duraklat</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1514"/>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1950"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1622"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Source startup failed</source>
         <translation>Kaynak başlatma hatası</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1623"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Kaynak %1 saniye içinde geçerli bir kare üretmedi.
 Kaynak kullanılamıyor veya yanıt vermiyor olabilir.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1640"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
         <source>Source stream lost</source>
         <translation>Kaynak akışı kayboldu</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1641"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1 saniyedir geçerli bir kare alınmadı.
 Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1965"/>
-        <source>Open Video File</source>
-        <translation>Video dosyası aç</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="2018"/>
-        <source>Clear source history</source>
-        <translation>Kaynak geçmişini temizle</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1710"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1720"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
         <source>Starting...</source>
         <translation>Başlatılıyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="1721"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
         <source>Camera startup in progress.</source>
         <translation>Kamera başlatılıyor.</translation>
     </message>
+</context>
+<context>
+    <name>fluvel::Volume3DPanel</name>
     <message>
-        <location filename="../src/app/ui/windows/video_window.cpp" line="146"/>
-        <source>Camera</source>
-        <translation>Kamera</translation>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="53"/>
+        <source>Maximum</source>
+        <translation>Maksimum</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="54"/>
+        <source>Depth</source>
+        <translation>Derinlik</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="55"/>
+        <source>Local</source>
+        <translation>Yerel</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="56"/>
+        <source>Surface</source>
+        <translation>Yüzey</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="57"/>
+        <source>Transparent</source>
+        <translation>Saydam</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="59"/>
+        <source>The largest value along each line of voxels.</source>
+        <translation>Her voksel hattı boyunca en büyük değer.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="61"/>
+        <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
+        <translation>En büyük değer; arkadaki vokseller karartılır: yakındaki şeyler, arkadaki daha parlak şeyler tarafından gizlenmez.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="65"/>
+        <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
+        <translation>Bir eşiğin üzerindeki ilk yapının tepesi: arkadaki parlak bir yapı onu gizlemez.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="69"/>
+        <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
+        <translation>Bir eşiğin üzerindeki ilk yüzey, katı bir cisim gibi aydınlatılır: bir taramadaki deri veya kemik.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="73"/>
+        <source>All the voxels, more or less transparent: the values of the contrast window go from transparent to opaque, so the layers can be seen through each other.</source>
+        <translation>Tüm vokseller, az çok saydam: kontrast penceresinin değerleri saydamdan opağa gider, böylece katmanlar birbirinin içinden görülebilir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="85"/>
+        <source>Segmentation</source>
+        <translation>Bölütleme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="89"/>
+        <source>Opacity of the surface of the segmentation.</source>
+        <translation>Bölütleme yüzeyinin opaklığı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
+        <source>Gray</source>
+        <translation>Gri</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="97"/>
+        <source>Anatomy</source>
+        <translation>Anatomi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="98"/>
+        <source>Anatomy CT</source>
+        <translation>Anatomi BT</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
+        <source>Anatomy MRI</source>
+        <translation>Anatomi MR</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="100"/>
+        <source>Fire</source>
+        <translation>Ateş</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
+        <source>Ice</source>
+        <translation>Buz</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="102"/>
+        <source>Spectrum</source>
+        <translation>Spektrum</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="104"/>
+        <source>Colors of the image. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the contrast window).</source>
+        <translation>Görüntünün renkleri. Anatomi, BT (renkler dokuları izler) ile MR (renkler kontrast penceresini izler) arasında seçim yapmak için değerlere bakar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="113"/>
+        <source>Planes</source>
+        <translation>Düzlemler</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="114"/>
+        <source>Show the planes of the three slice views.</source>
+        <translation>Üç kesit görünümünün düzlemlerini gösterir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="116"/>
+        <source>Image</source>
+        <translation>Görüntü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="118"/>
+        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation>Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="121"/>
+        <source>Contour</source>
+        <translation>Kontur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="122"/>
+        <source>Show the surface of the segmentation, even inside the volume.</source>
+        <translation>Bölütleme yüzeyini, hacmin içinde bile gösterir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="126"/>
+        <source>Oblique</source>
+        <translation>Eğik</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="127"/>
+        <source>Three-quarter view from above.</source>
+        <translation>Üstten üç çeyrek görünüm.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="131"/>
+        <source>Axial</source>
+        <translation>Aksiyal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="132"/>
+        <source>Coronal</source>
+        <translation>Koronal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="133"/>
+        <source>Sagittal</source>
+        <translation>Sagital</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="184"/>
+        <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
+        <translation>Bir görüş hattı birkaç yüzeyi kestiğinde gösterilecek yüzey katmanı (cilt, kafatası, beyin...), gözlemciden veya arkadan sayılır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="187"/>
+        <source>1st</source>
+        <translation>1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="188"/>
+        <source>2nd</source>
+        <translation>2.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="189"/>
+        <source>3rd</source>
+        <translation>3.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="190"/>
+        <source>4th</source>
+        <translation>4.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="191"/>
+        <source>5th</source>
+        <translation>5.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="192"/>
+        <source>6th</source>
+        <translation>6.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="193"/>
+        <source>Last</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="194"/>
+        <source>2nd from last</source>
+        <translation>Sondan bir önceki</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="195"/>
+        <source>3rd from last</source>
+        <translation>Sondan 3.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="196"/>
+        <source>4th from last</source>
+        <translation>Sondan 4.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <source>How much the voxels at the back are darkened.</source>
+        <translation>Arkadaki voksellerin ne kadar karartılacağı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
+        <source>Opacity of the voxels.</source>
+        <translation>Voksellerin opaklığı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
+        <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
+        <translation>Bir yapının arkasındakini gizlemek için ulaşması gereken parlaklık, kontrast penceresinin bir oranı olarak.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::Volume3DView</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="210"/>
+        <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
+        <translation>Maksimum yoğunluk izdüşümü. Döndürmek için sürükleyin, yakınlaştırmak için tekerleği kullanın, görünümü büyütmek için çift tıklayın.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeAlgoSettingsWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
+        <source>6-connected (faces)</source>
+        <translation>6-bağlantılı (yüzler)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
+        <source>18-connected (faces and edges)</source>
+        <translation>18-bağlantılı (yüzler ve kenarlar)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
+        <source>26-connected (faces, edges and corners)</source>
+        <translation>26-bağlantılı (yüzler, kenarlar ve köşeler)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Kontur bağlantısı için kullanılan bir voksel komşuluğunu tanımlar (6, 18 veya 26 komşu).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
+        <source>Connectivity: </source>
+        <translation>Bağlantılılık: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
+        <source>Cycle 1 – Data-driven evolution</source>
+        <translation>Döngü 1 – Veri güdümlü evrim</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
+        <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
+        <translation>Veri güdümlü evrimin yineleme sayısı (döngü 1).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
+        <source> iterations</source>
+        <translation> yineleme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
+        <source>Weight of the outside homogeneity criterion.</source>
+        <translation>Dış homojenlik ölçütünün ağırlığı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
+        <source>Weight of the inside homogeneity criterion.</source>
+        <translation>İç homojenlik ölçütünün ağırlığı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
+        <source>Na: </source>
+        <translation>Na: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
+        <source>λout: </source>
+        <translation>λout: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
+        <source>λin: </source>
+        <translation>λin: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
+        <source>Cycle 2 - Internal smoothing</source>
+        <translation>Döngü 2 - İç yumuşatma</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
+        <source>Number of internal smoothing iterations (Cycle 2).</source>
+        <translation>İç yumuşatmanın yineleme sayısı (döngü 2).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
+        <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
+        <translation>İç düzleştirme sırasında çoğunluk oyu için kullanılan komşuluğun yarıçapı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
+        <source>Ns: </source>
+        <translation>Ns: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
+        <source>Radius: </source>
+        <translation>Yarıçap: </translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeDisplayWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
+        <source>Outer Contour</source>
+        <translation>Dış kontur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
+        <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
+        <translation>Bölütlenen bölgenin hemen dışındaki sınır. Aynı zamanda izdüşümdeki yüzeyin rengidir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
+        <source>Inner Contour</source>
+        <translation>İç kontur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
+        <source>Boundary just inside the segmented region.</source>
+        <translation>Bölütlenen bölgenin hemen içindeki sınır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
+        <source>Source</source>
+        <translation>Orijinal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
+        <source>Preprocessed</source>
+        <translation>Ön işlenmiş</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
+        <source>Show the volume as it was loaded.</source>
+        <translation>Hacmi yüklendiği haliyle gösterir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
+        <source>Show the volume that the algorithm works on (the downscaled volume).</source>
+        <translation>Algoritmanın üzerinde çalıştığı hacmi gösterir (küçültülmüş hacim).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
+        <source>Image:</source>
+        <translation>Görüntü:</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumePreprocessWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="21"/>
+        <source>Downscale</source>
+        <translation>Boyut küçültme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="23"/>
+        <source>Segment a smaller volume (each voxel is the mean of a block of voxels) to reduce the computation time.</source>
+        <translation>Hesaplama süresini azaltmak için daha küçük bir hacmi bölütler (her voksel bir voksel bloğunun ortalamasıdır).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="34"/>
+        <source>Factor: </source>
+        <translation>Çarpan: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
+        <source>Gaussian noise</source>
+        <translation>Gauss gürültüsü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="38"/>
+        <source>Adds a Gaussian noise to each voxel.</source>
+        <translation>Her vokseye Gauss gürültüsü ekler.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="98"/>
+        <source>Sigma: </source>
+        <translation>Sigma: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="39"/>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="54"/>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="85"/>
+        <source> % of range</source>
+        <translation> % aralık</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="42"/>
+        <source>Salt-and-pepper noise</source>
+        <translation>Tuz ve biber gürültüsü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="43"/>
+        <source>Replaces some voxels by the lowest or the highest intensity of the volume.</source>
+        <translation>Bazı vokselleri hacmin en düşük veya en yüksek yoğunluğuyla değiştirir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="44"/>
+        <source>Probability: </source>
+        <translation>Olasılık: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
+        <source>Speckle noise</source>
+        <translation>Benek (speckle) gürültüsü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="47"/>
+        <source>Multiplies each voxel by a random factor around 1.</source>
+        <translation>Her vokseli 1 civarında rastgele bir çarpanla çarpar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="48"/>
+        <source>Std. deviation: </source>
+        <translation>Standart sapma: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="51"/>
+        <source>Rician noise</source>
+        <translation>Rice gürültüsü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="52"/>
+        <source>Noise of a magnitude MRI: modulus of the signal with a Gaussian noise on both its real and imaginary parts.</source>
+        <translation>Genlik MR gürültüsü: gerçek ve sanal kısımlarında Gauss gürültüsü olan sinyalin modülü.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="56"/>
+        <source>Median filter</source>
+        <translation>Ortanca filtresi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="58"/>
+        <source>Replaces each voxel by the median of the cube around it: removes the impulsive noise and keeps the edges. Applied first of the filters.</source>
+        <translation>Her vokseli etrafındaki küpün medyanıyla değiştirir: dürtü gürültüsünü giderir ve kenarları korur. Filtrelerin ilki olarak uygulanır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="65"/>
+        <source>Half-width of the cube, in voxels: 1 is 3x3x3 voxels, 2 is 5x5x5... The larger it is, the longer the computation.</source>
+        <translation>Küpün yarı genişliği, voksel cinsinden: 1, 3x3x3 vokseldir, 2, 5x5x5... Ne kadar büyükse hesaplama o kadar uzun sürer.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="69"/>
+        <source>Radius: </source>
+        <translation>Yarıçap: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="72"/>
+        <source>Anisotropic diffusion</source>
+        <translation>Anizotropik difüzyon</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="74"/>
+        <source>Perona-Malik diffusion: smooths the homogeneous regions and keeps the edges. Applied before the Gaussian filter.</source>
+        <translation>Perona-Malik difüzyonu: homojen bölgeleri düzleştirir ve kenarları korur. Gauss filtresinden önce uygulanır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="79"/>
+        <source>Number of iterations.</source>
+        <translation>Yineleme sayısı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="86"/>
+        <source>Conduction coefficient: the differences between neighbors much larger than it are kept as edges.</source>
+        <translation>İletim katsayısı: komşular arasında bundan çok daha büyük farklar kenar olarak korunur.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="90"/>
+        <source>Iterations: </source>
+        <translation>Yinelemeler: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="91"/>
+        <source>Kappa: </source>
+        <translation>Kappa: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="95"/>
+        <source>Gaussian filter</source>
+        <translation>Gauss filtresi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_preprocess_widget.cpp" line="96"/>
+        <source>Smooths the volume. The size is in the unit of the voxel spacing (millimeters for a medical image): the smoothing is the same in millimeters along each axis.</source>
+        <translation>Hacmi düzleştirir. Boyut, voksel aralığı biriminde verilir (tıbbi görüntüde milimetre): düzleştirme her eksen boyunca milimetre cinsinden aynıdır.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeProcessingWorker</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
+        <source>The volume is empty.</source>
+        <translation>Hacim boş.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
+        <source>The connectivity is not valid for a volume.</source>
+        <translation>Bağlantı bir hacim için geçerli değil.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
+        <source>This voxel type is not supported by the segmentation.</source>
+        <translation>Bu voksel türü bölütleme tarafından desteklenmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
+        <source>The volume is too small to be segmented.</source>
+        <translation>Hacim bölütlenemeyecek kadar küçük.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeProjectionView</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="208"/>
+        <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
+        <translation>Sol tuşla sürükleyerek hacmi döndürün, tekerlekle yakınlaştırın, orta tuşla sürükleyerek görüntüyü kaydırın, sağ tuşla sürükleyerek kontrastı ayarlayın.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="210"/>
+        <source>Double-click to maximize the view.</source>
+        <translation>Görünümü büyütmek için çift tıklayın.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="243"/>
+        <source>Oblique</source>
+        <translation>Eğik</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="244"/>
+        <source>Three-quarter view from above.</source>
+        <translation>Üstten üç çeyrek görünüm.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="246"/>
+        <source>Axial</source>
+        <translation>Aksiyal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="247"/>
+        <source>Coronal</source>
+        <translation>Koronal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="248"/>
+        <source>Sagittal</source>
+        <translation>Sagital</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
+        <source>Image</source>
+        <translation>Görüntü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
+        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation>Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="290"/>
+        <source>Planes</source>
+        <translation>Düzlemler</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="291"/>
+        <source>Show the planes of the three slice views.</source>
+        <translation>Üç kesit görünümünün düzlemlerini gösterir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
+        <source>Contour</source>
+        <translation>Kontur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
+        <source>Show the surface of the segmentation, even inside the volume.</source>
+        <translation>Bölütleme yüzeyini, hacmin içinde bile gösterir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
+        <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
+        <translation>Bir görüş hattı birkaç yüzeyi kestiğinde gösterilecek yüzey katmanı (cilt, kafatası, beyin...), gözlemciden veya arkadan sayılır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="313"/>
+        <source>1st</source>
+        <translation>1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="314"/>
+        <source>2nd</source>
+        <translation>2.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
+        <source>3rd</source>
+        <translation>3.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
+        <source>4th</source>
+        <translation>4.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
+        <source>5th</source>
+        <translation>5.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="318"/>
+        <source>6th</source>
+        <translation>6.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
+        <source>Last</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
+        <source>2nd from last</source>
+        <translation>Sondan bir önceki</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
+        <source>3rd from last</source>
+        <translation>Sondan 3.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
+        <source>4th from last</source>
+        <translation>Sondan 4.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="360"/>
+        <source>Maximum</source>
+        <translation>Maksimum</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="361"/>
+        <source>Depth</source>
+        <translation>Derinlik</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="362"/>
+        <source>Local</source>
+        <translation>Yerel</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="363"/>
+        <source>Surface</source>
+        <translation>Yüzey</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="364"/>
+        <source>The largest value along each line of voxels.</source>
+        <translation>Her voksel hattı boyunca en büyük değer.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="366"/>
+        <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
+        <translation>En büyük değer; arkadaki vokseller karartılır: yakındaki şeyler, arkadaki daha parlak şeyler tarafından gizlenmez.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="370"/>
+        <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
+        <translation>Bir eşiğin üzerindeki ilk yapının tepesi: arkadaki parlak bir yapı onu gizlemez.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="374"/>
+        <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
+        <translation>Bir eşiğin üzerindeki ilk yüzey, katı bir cisim gibi aydınlatılır: bir taramadaki deri veya kemik.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="555"/>
+        <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
+        <translation>Bir yapının arkasındakini gizlemek için ulaşması gereken parlaklık, kontrast penceresinin bir oranı olarak.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="557"/>
+        <source>How much the voxels at the back are darkened.</source>
+        <translation>Arkadaki voksellerin ne kadar karartılacağı.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeSettingsDialog</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
+        <source>Volume session settings</source>
+        <translation>Hacim oturumu ayarları</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
+        <source>Preprocess</source>
+        <translation>Ön işleme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
+        <source>Algorithm</source>
+        <translation>Algoritma</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
+        <source>Source</source>
+        <translation>Orijinal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
+        <source>Preprocessed</source>
+        <translation>Ön işlenmiş</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
+        <source>Preview</source>
+        <translation>Önizleme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
+        <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
+        <translation>Hacmin ön işlemeden önceki ve sonraki bir aksiyel kesiti. Gürültüler her değişiklikte yeniden üretilir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
+        <source>Computing...</source>
+        <translation>Hesaplanıyor...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
+        <source>Slice %1 – %2 ms</source>
+        <translation>Kesit %1 – %2 ms</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeSliceView</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="83"/>
+        <source>Left-click or drag to move the point shown in the three views.
+Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
+        <translation>Sol tıklama veya sürükleme, üç görünümde gösterilen noktayı taşır.
+Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sürükleme kontrastı ayarlar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="85"/>
+        <source>Double-click to maximize the view.</source>
+        <translation>Görünümü büyütmek için çift tıklayın.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeWindow</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <source>Axial</source>
+        <translation>Aksiyal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="338"/>
+        <source>Coronal</source>
+        <translation>Koronal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="340"/>
+        <source>Sagittal</source>
+        <translation>Sagital</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="345"/>
+        <source>MIP</source>
+        <translation>MIP</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
+        <source>Maximum intensity projection: the largest value along each line of voxels.</source>
+        <translation>Maksimum yoğunluk projeksiyonu: her voksel hattı boyunca en büyük değer.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="352"/>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="364"/>
+        <source>Display</source>
+        <translation>Görüntü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="368"/>
+        <source>Contrast</source>
+        <translation>Kontrast</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="500"/>
+        <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
+        <translation>3B görünüm bu hacmi gösteremiyor: bunun yerine MIP gösteriliyor.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="527"/>
+        <source>&amp;View</source>
+        <translation>&amp;Görünüm</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="541"/>
+        <source>&amp;Link the zoom of the slices</source>
+        <translation>Kesitlerin yakınlaştırmasını &amp;bağla</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="544"/>
+        <source>Zooming one slice view zooms the other two the same way.</source>
+        <translation>Bir kesit görünümünü yakınlaştırmak diğer ikisini de aynı şekilde yakınlaştırır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="556"/>
+        <source>Open image &amp;series...</source>
+        <translation>Görüntü &amp;serisini aç...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="559"/>
+        <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
+        <translation>Birden çok görüntüyü (veya çok sayfalı bir TIFF’i) hacim olarak yükle; her görüntü bir kesittir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="561"/>
+        <source>Open &amp;folder...</source>
+        <translation>&amp;Klasörü aç...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="562"/>
+        <source>Load all the images of a folder as a volume.</source>
+        <translation>Bir klasördeki tüm görüntüleri hacim olarak yükle.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="564"/>
+        <source>Open &amp;volume file...</source>
+        <translation>&amp;Hacim dosyasını aç...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="566"/>
+        <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
+        <translation>NRRD, MetaImage veya NIfTI dosyası olarak kaydedilmiş, boyutlarını ve voksel türünü kendisi tanımlayan bir hacmi yükler.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="591"/>
+        <source>Clear recent files</source>
+        <translation>Son dosyaları temizle</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="684"/>
+        <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
+        <translation>Hacimler: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
+        <source>Open volume file</source>
+        <translation>Hacim dosyasını aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="826"/>
+        <source>Volume loaded: %1 x %2 x %3, %4</source>
+        <translation>Hacim yüklendi: %1 x %2 x %3, %4</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="854"/>
+        <source>MRHead (demo)</source>
+        <translation>MRHead (demo)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="871"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1016"/>
+        <source>Start</source>
+        <translation>Başlat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1017"/>
+        <source>Run the active contour.</source>
+        <translation>Aktif konturu çalıştır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="875"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1032"/>
+        <source>Resume</source>
+        <translation>Sürdür</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="878"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
+        <source>Resume the active contour execution.</source>
+        <translation>Aktif konturun çalışmasını sürdür.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="881"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <source>Step</source>
+        <translation>Adım</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="882"/>
+        <source>Advance the active contour by one iteration.</source>
+        <translation>Aktif konturu bir yineleme ilerlet.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="889"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <source>Converge</source>
+        <translation>Yakınsa</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="890"/>
+        <source>Run until completion without displaying intermediate steps.</source>
+        <translation>Ara adımları göstermeden sonuna kadar çalıştır.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1021"/>
+        <source>Restart</source>
+        <translation>Sıfırla</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1027"/>
+        <source>Pause</source>
+        <translation>Duraklat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="921"/>
+        <source>Segmentation</source>
+        <translation>Bölütleme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1001"/>
+        <source>Preparing the segmentation...</source>
+        <translation>Bölütleme hazırlanıyor...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
+        <source>Restart the active contour from its initial state.</source>
+        <translation>Aktif konturu başlangıç durumuna sıfırla.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1028"/>
+        <source>Suspend execution and display the current state.</source>
+        <translation>Çalışmayı askıya al ve geçerli durumu göster.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="569"/>
+        <source>Open &amp;raw volume...</source>
+        <translation>&amp;Ham hacmi aç...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="198"/>
+        <source>Volume</source>
+        <translation>Hacim</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="265"/>
+        <source>Iteration %1</source>
+        <translation>Yineleme %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="270"/>
+        <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
+        <translation>Yineleme %1 (%2), %3 sn, iç ortalama %4, dış ortalama %5</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="291"/>
+        <source>Segmentation failed: %1</source>
+        <translation>Bölütleme başarısız: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="571"/>
+        <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
+        <translation>Ham voksel dosyası yükler. Dosya boyutları ve voksel türünü içermediği için bunlar sorulur.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="582"/>
+        <source>&amp;File</source>
+        <translation>&amp;Dosya</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
+        <source>Images (%1)</source>
+        <translation>Görüntüler (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
+        <source>Open image series</source>
+        <translation>Görüntü serisini aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="644"/>
+        <source>Open folder</source>
+        <translation>Klasörü aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="778"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
+        <source>No supported image found in this folder.</source>
+        <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
+        <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
+        <translation>Ham hacimler (*.raw *.bin *.vol *.img *.dat);;Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="722"/>
+        <source>Open raw volume</source>
+        <translation>Ham hacmi aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
+        <source>Loading the volume...</source>
+        <translation>Hacim yükleniyor...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="796"/>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1167"/>
+        <source>Voxel (%1, %2, %3)   Value: %4</source>
+        <translation>Voksel (%1, %2, %3)   Değer: %4</translation>
     </message>
 </context>
 </TS>

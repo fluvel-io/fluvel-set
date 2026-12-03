@@ -8,7 +8,7 @@ It provides image abstractions, geometric primitives, memory views,
 mathematical utilities and common infrastructure shared by filtering,
 segmentation and analysis algorithms.
 
-.. doxygenfile:: grid2d.hpp
+.. doxygenfile:: grid.hpp
 
 
 .. doxygenfile:: image_format.hpp
@@ -18,6 +18,17 @@ segmentation and analysis algorithms.
 
 
 .. doxygenfile:: image_owner.hpp
+
+
+.. doxygenfile:: volume_view.hpp
+
+
+.. doxygenfile:: volume_owner.hpp
+
+
+.. doxygenfile:: volume_display.hpp
+
+.. doxygenfile:: volume_rendering.hpp
 
 
 .. doxygenfile:: image_conversions.hpp
@@ -41,6 +52,9 @@ segmentation and analysis algorithms.
 
 
 .. doxygenfile:: neighborhood.hpp
+
+
+.. doxygenfile:: flood_fill.hpp
 
 
 .. doxygenfile:: elapsed_timer.hpp

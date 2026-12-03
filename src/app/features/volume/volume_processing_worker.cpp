@@ -1,0 +1,564 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_processing_worker.hpp"
+
+#include "contour_data.hpp"
+#include "elapsed_timer.hpp"
+#include "region_gray_speed_model.hpp"
+#include "speed_model.hpp"
+#include "volume_preprocess.hpp"
+
+#include <QMetaObject>
+#include <QMutexLocker>
+
+#include <algorithm>
+#include <cassert>
+#include <type_traits>
+#include <utility>
+
+namespace fluvel
+{
+
+VolumeProcessingWorker::VolumeProcessingWorker()
+    : QObject(nullptr)
+{
+    // Needed to queue these types across threads.
+    qRegisterMetaType<fluvel::VolumeLevelSet>("fluvel::VolumeLevelSet");
+    qRegisterMetaType<fluvel::ProcessedVolume>("fluvel::ProcessedVolume");
+    qRegisterMetaType<fluvel_ip::ContourDiagnostics>("fluvel_ip::ContourDiagnostics");
+    qRegisterMetaType<fluvel::WorkerState>("fluvel::WorkerState");
+
+    // Child of this: moved to the worker thread with it.
+    tickTimer_ = new QTimer(this);
+    tickTimer_->setSingleShot(true);
+    tickTimer_->setTimerType(Qt::PreciseTimer);
+    connect(tickTimer_, &QTimer::timeout, this, &VolumeProcessingWorker::onTick);
+
+    moveToThread(&thread_);
+    thread_.start();
+}
+
+VolumeProcessingWorker::~VolumeProcessingWorker()
+{
+    // No new tick from now on, then stop the timer from its own thread.
+    shuttingDown_.store(true, std::memory_order_release);
+
+    if (thread_.isRunning())
+    {
+        QMetaObject::invokeMethod(
+            this,
+            [this]
+            {
+                tickTimer_->stop();
+            },
+            Qt::BlockingQueuedConnection);
+    }
+
+    // Pending events are discarded when the event loop exits.
+    thread_.quit();
+    thread_.wait();
+}
+
+template <typename F>
+void VolumeProcessingWorker::post(F&& f)
+{
+    QMetaObject::invokeMethod(this, std::forward<F>(f), Qt::QueuedConnection);
+}
+
+void VolumeProcessingWorker::acknowledgeFrame() noexcept
+{
+    frameInFlight_.store(false, std::memory_order_release);
+}
+
+void VolumeProcessingWorker::restart()
+{
+    post(
+        [this]
+        {
+            restartImpl();
+        });
+}
+
+void VolumeProcessingWorker::togglePause()
+{
+    post(
+        [this]
+        {
+            togglePauseImpl();
+        });
+}
+
+void VolumeProcessingWorker::step()
+{
+    post(
+        [this]
+        {
+            stepImpl();
+        });
+}
+
+void VolumeProcessingWorker::converge()
+{
+    post(
+        [this]
+        {
+            convergeImpl();
+        });
+}
+
+void VolumeProcessingWorker::cancel()
+{
+    // A request already posted is ignored as well.
+    {
+        const QMutexLocker lock(&requestMutex_);
+        pendingInit_.reset();
+    }
+
+    post(
+        [this]
+        {
+            cancelImpl();
+        });
+}
+
+quint64 VolumeProcessingWorker::initialize(std::shared_ptr<const AnyVolume> volume,
+                                           const VolumeComputeConfig& config)
+{
+    const quint64 generation = ++initCount_;
+
+    {
+        const QMutexLocker lock(&requestMutex_);
+        pendingInit_ = InitRequest{std::move(volume), config, generation};
+    }
+
+    post(
+        [this]
+        {
+            initializeImpl();
+        });
+
+    return generation;
+}
+
+void VolumeProcessingWorker::initializeImpl()
+{
+    std::optional<InitRequest> request;
+
+    {
+        const QMutexLocker lock(&requestMutex_);
+        request.swap(pendingInit_);
+    }
+
+    // Already handled by a previous call: only the latest request is run.
+    if (!request)
+        return;
+
+    setState(WorkerState::Initializing);
+
+    activeContour_.reset();
+    resetMeasurement();
+
+    config_ = request->config;
+    generation_ = request->generation;
+
+    // The noise is relative to the range of the source volume, not of the downscaled one.
+    const auto noiseRange = request->volume ? request->volume->noiseRange() : std::pair{0.0, 0.0};
+
+    volume_ = preprocessVolume(std::move(request->volume), config_, noiseRange);
+
+    // The window shows it as soon as it is known, before the first level set.
+    if (volume_)
+        emit processedVolumeReady(volume_, generation_);
+
+    initializeActiveContour();
+
+    if (state_ != WorkerState::Ready)
+        return;
+
+    publish();
+
+    initialShown_ = true;
+}
+
+void VolumeProcessingWorker::initializeActiveContour()
+{
+    if (!volume_ || volume_->isEmpty())
+    {
+        setState(WorkerState::Uninitialized);
+        emit initializationFailed(generation_, tr("The volume is empty."));
+        return;
+    }
+
+    setState(WorkerState::Initializing);
+
+    activeContour_.reset();
+    resetMeasurement();
+
+    if (!fluvel_ip::isValidConnectivity<3>(config_.connectivity))
+    {
+        setState(WorkerState::Uninitialized);
+        emit initializationFailed(generation_, tr("The connectivity is not valid for a volume."));
+        return;
+    }
+
+    bool supported = false;
+
+    volume_->visit(
+        [&](const auto& owner)
+        {
+            const auto view = owner.view();
+
+            // Only the voxel types of the 3D speed model are accepted.
+            if constexpr (std::is_constructible_v<fluvel_ip::AnyView<3>, decltype(view)>)
+            {
+                supported = true;
+
+                fluvel_ip::BasicContourData<3> initialCD(fluvel_ip::viewExtents(view),
+                                                         config_.connectivity);
+
+                if (initialCD.empty())
+                    return;
+
+                activeContour_ = std::make_unique<fluvel_ip::BasicActiveContour<3>>(
+                    std::move(initialCD),
+                    std::make_unique<fluvel_ip::BasicRegionGraySpeedModel<3>>(config_.regionParams),
+                    config_.contourParams);
+
+                activeContour_->update(fluvel_ip::AnyView<3>{view});
+            }
+        });
+
+    if (!supported)
+    {
+        setState(WorkerState::Uninitialized);
+        emit initializationFailed(generation_,
+                                  tr("This voxel type is not supported by the segmentation."));
+        return;
+    }
+
+    if (!activeContour_)
+    {
+        setState(WorkerState::Uninitialized);
+        emit initializationFailed(generation_, tr("The volume is too small to be segmented."));
+        return;
+    }
+
+    setState(WorkerState::Ready);
+    initialShown_ = false;
+}
+
+void VolumeProcessingWorker::cancelImpl()
+{
+    // A request made after cancel() is not concerned: it is handled by its own command.
+    {
+        const QMutexLocker lock(&requestMutex_);
+        if (pendingInit_)
+            return;
+    }
+
+    activeContour_.reset();
+    volume_.reset();
+    resetMeasurement();
+    initialShown_ = false;
+
+    frameInFlight_.store(false, std::memory_order_release);
+
+    if (state_ != WorkerState::Uninitialized)
+        setState(WorkerState::Uninitialized);
+}
+
+void VolumeProcessingWorker::restartImpl()
+{
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
+        return;
+
+    setMode(RunMode::Interactive);
+
+    initializeActiveContour();
+
+    if (state_ != WorkerState::Ready)
+        return;
+
+    publish();
+
+    initialShown_ = true;
+
+    start();
+}
+
+void VolumeProcessingWorker::start()
+{
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
+        return;
+
+    setState(WorkerState::Running);
+    scheduleTick();
+}
+
+void VolumeProcessingWorker::togglePauseImpl()
+{
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
+        return;
+
+    setMode(RunMode::Interactive);
+
+    if (state_ == WorkerState::Running)
+    {
+        suspend();
+    }
+    else if (state_ == WorkerState::Suspended)
+    {
+        resume();
+    }
+    else if (state_ == WorkerState::Ready)
+    {
+        if (!initialShown_)
+        {
+            publish();
+
+            initialShown_ = true;
+        }
+        else
+        {
+            resume();
+        }
+    }
+}
+
+void VolumeProcessingWorker::stepImpl()
+{
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
+        return;
+
+    setMode(RunMode::Interactive);
+
+    if (state_ == WorkerState::Running)
+    {
+        suspend();
+    }
+    else if (state_ == WorkerState::Suspended)
+    {
+        performStep();
+    }
+    else if (state_ == WorkerState::Ready)
+    {
+        if (!initialShown_)
+        {
+            publish();
+
+            initialShown_ = true;
+        }
+        else
+        {
+            performStep();
+            setState(WorkerState::Suspended);
+        }
+    }
+}
+
+void VolumeProcessingWorker::performStep()
+{
+    if (!stepOnceAlgo())
+        finalizeAndPrepareNextRun();
+    else
+        publish();
+}
+
+void VolumeProcessingWorker::convergeImpl()
+{
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing)
+        return;
+
+    if (state_ == WorkerState::Ready)
+    {
+        publish();
+
+        initialShown_ = true;
+    }
+
+    setMode(RunMode::Converge);
+
+    if (state_ != WorkerState::Running)
+        start();
+}
+
+bool VolumeProcessingWorker::stepOnceAlgo()
+{
+    assert(activeContour_ != nullptr);
+
+    if (activeContour_->isStopped())
+    {
+        initializeActiveContour();
+    }
+    else
+    {
+        if (activeContour_->isFirstIteration())
+        {
+            isMeasuring_ = true;
+            computeSec_ = 0.0;
+        }
+
+        fluvel_ip::ElapsedTimer iterationTimer;
+        iterationTimer.start();
+
+        activeContour_->step();
+
+        computeSec_ += iterationTimer.elapsedSec();
+    }
+
+    return activeContour_ && !activeContour_->isStopped();
+}
+
+void VolumeProcessingWorker::finalizeAndPrepareNextRun()
+{
+    setState(WorkerState::Finished);
+
+    publish();
+
+    initializeActiveContour();
+}
+
+void VolumeProcessingWorker::suspend()
+{
+    if (state_ == WorkerState::Running)
+    {
+        setState(WorkerState::Suspended);
+
+        publish();
+    }
+}
+
+void VolumeProcessingWorker::resume()
+{
+    if (state_ == WorkerState::Suspended || state_ == WorkerState::Ready)
+        start();
+}
+
+void VolumeProcessingWorker::scheduleTick(std::chrono::milliseconds delay)
+{
+    if (tickScheduled_ || shuttingDown_.load(std::memory_order_acquire))
+        return;
+
+    tickScheduled_ = true;
+
+    if (delay.count() > 0)
+        tickTimer_->start(delay);
+    else
+        post(
+            [this]
+            {
+                onTick();
+            });
+}
+
+void VolumeProcessingWorker::onTick()
+{
+    tickScheduled_ = false;
+
+    // A tick may still be pending after a pause or a new initialization.
+    if (shuttingDown_.load(std::memory_order_acquire) || state_ != WorkerState::Running ||
+        !activeContour_)
+        return;
+
+    if (mode_ == RunMode::Converge)
+    {
+        // Full speed: no pacing, no intermediate publication.
+        fluvel_ip::ElapsedTimer budget;
+        budget.start();
+
+        while (budget.elapsedLessThan(kTimeSliceConvergeMs))
+        {
+            if (!stepOnceAlgo())
+            {
+                finalizeAndPrepareNextRun();
+                return;
+            }
+        }
+
+        // Yield to the event loop so that pending commands are handled.
+        scheduleTick();
+        return;
+    }
+
+    // Interactive: one frame every kFrameIntervalMs, at most kMaxIterationsPerFrame iterations
+    // per frame, within kFrameComputeBudgetMs.
+    const auto now = Clock::now();
+    const auto sinceLast = now - lastPublish_;
+
+    // Frames are paced from start to start: the computation time is part of the frame interval.
+    if (now < nextFrameDue_)
+    {
+        scheduleTick(std::chrono::duration_cast<std::chrono::milliseconds>(nextFrameDue_ - now) +
+                     std::chrono::milliseconds{1});
+        return;
+    }
+
+    // Never compute ahead of the consumer.
+    if (frameInFlight_.load(std::memory_order_acquire) && sinceLast < kAckTimeoutMs)
+    {
+        scheduleTick(kAckPollMs);
+        return;
+    }
+
+    // If a frame took longer than the interval, do not try to catch up.
+    nextFrameDue_ = std::max(nextFrameDue_ + kFrameIntervalMs, now);
+
+    fluvel_ip::ElapsedTimer frameBudget;
+    frameBudget.start();
+
+    for (int i = 0; i < kMaxIterationsPerFrame; ++i)
+    {
+        if (!stepOnceAlgo())
+        {
+            finalizeAndPrepareNextRun();
+            return;
+        }
+
+        if (!frameBudget.elapsedLessThan(kFrameComputeBudgetMs))
+            break;
+    }
+
+    publish(true);
+    scheduleTick();
+}
+
+void VolumeProcessingWorker::publish(bool streaming)
+{
+    if (!activeContour_)
+        return;
+
+    lastPublish_ = Clock::now();
+    frameInFlight_.store(true, std::memory_order_release);
+
+    fluvel_ip::ContourDiagnostics diag;
+
+    diag.elapsedSec = isMeasuring_ ? computeSec_ : 0.0;
+    activeContour_->fillDiagnostics(diag);
+
+    emit diagnosticsUpdated(diag, streaming, generation_);
+
+    // The receivers share this copy, which nobody modifies.
+    emit levelSetUpdated(
+        std::make_shared<const fluvel_ip::BasicDiscreteLevelSet<3>>(activeContour_->phi()),
+        generation_);
+}
+
+void VolumeProcessingWorker::setMode(RunMode mode)
+{
+    mode_ = mode;
+}
+
+void VolumeProcessingWorker::setState(WorkerState state)
+{
+    state_ = state;
+    emit stateChanged(state);
+}
+
+void VolumeProcessingWorker::resetMeasurement()
+{
+    isMeasuring_ = false;
+    computeSec_ = 0.0;
+}
+
+} // namespace fluvel

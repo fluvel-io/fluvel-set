@@ -60,6 +60,11 @@ data can be stored.
      - worker -> display
      - **Wait**: the worker does not compute a new frame until the controller
        has acknowledged the previous one (back-pressure).
+   * - Volume session
+     - worker -> display
+     - **Wait** as in the image session. In the projection view, the images are
+       **latest wins** and the shell of the segmentation is **dropped** to one
+       every 100 ms.
    * - Settings preview and Hausdorff
      - window -> worker
      - **Latest wins**: only the latest request is computed. Each request has
@@ -84,6 +89,14 @@ Commands go from the window to the algorithm. Frames go the other way: the
 video source delivers a frame, the processing thread keeps only the latest
 one, runs the filters and the active contour within a time budget, and the
 controller prepares the display data for the viewer.
+
+The video source is any implementation of the ``VideoSource`` interface (a
+camera, a media file or a stream today). The controller creates the sources
+that are built in the application and drives them only through that
+interface: it starts and stops them, and reacts to their errors, to the end of
+the media and to the interruptions of the frame flow without knowing which one
+is active. A new kind of source needs a ``VideoSource`` and a panel for the
+video window, and no change to the controller.
 
 The colored frames show where each component runs. The interface, the
 controller and the viewer live in the GUI thread. The video source belongs to
@@ -124,6 +137,37 @@ ignored, so it can never replace the current image.
      <a href="../../_static/image_session_sequence.svg" target="_blank">
        <img src="../../_static/image_session_sequence.svg"
             style="max-width:700px; width:100%; height:auto;">
+     </a>
+   </div>
+
+Volume session
+--------------
+
+The volume worker follows the same principle as the image worker. It lives in
+its own thread, the window only posts commands to it, and the 3D active
+contour starts from the default ellipsoid of the volume. In interactive mode it
+publishes at most one level set every 16 ms and never computes ahead of the
+display: the window acknowledges each level set after showing it. In converge
+mode it runs at full speed and publishes only the final result. Each
+initialization has a number, so a level set that belongs to a previous volume
+is acknowledged and ignored.
+
+The window gives the level set to the three slice views and to the projection
+view. The projection (maximum intensity, depth, local maximum or surface) is
+computed in a thread of its own, so the window stays responsive while the
+volume is turned: a fast and coarse image is shown during the movement and the
+full one when the mouse is released, and the image of a direction that is no
+longer current is cancelled. The segmentation is drawn over the projection as a
+shell with its own depth buffer, in the GUI thread, from the last level set
+only: the ones that come in between are dropped, and nothing is computed while
+the shell is hidden.
+
+.. raw:: html
+
+   <div style="text-align:center;">
+     <a href="../../_static/volume_session_sequence.svg" target="_blank">
+       <img src="../../_static/volume_session_sequence.svg"
+            style="max-width:760px; width:100%; height:auto;">
      </a>
    </div>
 

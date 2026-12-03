@@ -57,7 +57,7 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2022_64'
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtshadertools'
 
       - name: Install Conan
         shell: pwsh
@@ -99,7 +99,12 @@ jobs:
             \
             -DFLUVEL_BUILD_APP=ON \
             -DFLUVEL_BUILD_BIND=OFF \
-            -DFLUVEL_ENABLE_FFMPEG=ON \
+            -DFLUVEL_ENABLE_VIDEO_EXPORT=ON \
+            -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
+            -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
+            -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+            -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
+            -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
             \
             -DFLUVEL_BUILD_VERSION=${{ env.VERSION }} \
             -DFLUVEL_GIT_COMMIT=${{ github.sha }} \
@@ -223,7 +228,7 @@ jobs:
           version: '6.11.3'
           host: 'mac'
           target: 'desktop'
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtshadertools'
 
       - name: Install FFmpeg
         run: brew install ffmpeg pkg-config ninja
@@ -239,7 +244,12 @@ jobs:
             \
             -DFLUVEL_BUILD_APP=ON \
             -DFLUVEL_BUILD_BIND=OFF \
-            -DFLUVEL_ENABLE_FFMPEG=ON \
+            -DFLUVEL_ENABLE_VIDEO_EXPORT=ON \
+            -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
+            -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
+            -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+            -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
+            -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
             \
             -DFLUVEL_BUILD_VERSION=${{ env.VERSION }} \
             -DFLUVEL_GIT_COMMIT=${{ github.sha }} \

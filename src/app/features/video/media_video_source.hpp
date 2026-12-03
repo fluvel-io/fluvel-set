@@ -1,0 +1,241 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#ifndef Q_MOC_RUN
+#include "application_settings_types.hpp"
+#endif
+
+#include "media_resume_store.hpp"
+#include "video_source.hpp"
+#include "video_types.hpp"
+
+#include <QAudioOutput>
+#include <QMediaPlayer>
+#include <QObject>
+#include <QTimer>
+
+class QVideoSink;
+
+namespace fluvel
+{
+
+/**
+ * @brief Manages a media video source.
+ *
+ * MediaVideoSource encapsulates the Qt Multimedia media player used to
+ * open and play a media source.
+ *
+ * The class owns the media player, the audio output and the remembered
+ * playback positions: it offers the playback controls (pause, seek, volume)
+ * and the resume of an unfinished media. The video sink is supplied by the
+ * caller and is not owned by this class.
+ *
+ * Backend errors are reported through errorOccurred() and the end of the
+ * media through ended(). The caller remains responsible for deciding how
+ * these events affect the application streaming state.
+ *
+ * Starting is asynchronous; playback and backend errors are reported
+ * through the corresponding signals.
+ */
+class MediaVideoSource : public VideoSource
+{
+    Q_OBJECT
+
+public:
+    /**
+     * @brief Constructs a media video source.
+     *
+     * @param parent Optional QObject parent.
+     */
+    explicit MediaVideoSource(QObject* parent = nullptr);
+
+    /**
+     * @brief Destroys the media video source.
+     */
+    ~MediaVideoSource() override;
+
+    [[nodiscard]] SourceType type() const override;
+
+    /**
+     * @brief Starts the requested media source.
+     *
+     * Opens the specified source and starts playback.
+     *
+     * @param config Source configuration (its media part is used).
+     *
+     * @return true if the source was accepted for playback.
+     */
+    bool start(const SourceConfig& config) override;
+
+    /**
+     * @brief Stops the active media source.
+     *
+     * Remembers the playback position when it is worth it, then stops playback,
+     * detaches the video sink and clears the current source.
+     */
+    void stop() override;
+
+    /**
+     * @brief Sets the video sink receiving frames from the media player.
+     *
+     * The sink is not owned by MediaVideoSource.
+     *
+     * @param sink Video sink to receive media frames, or nullptr to detach it.
+     */
+    void setVideoSink(QVideoSink* sink) override;
+
+    /**
+     * @brief Returns information about the active media source.
+     */
+    [[nodiscard]] SourceInfo info() const override;
+
+    /**
+     * @brief Returns metadata about the current media.
+     */
+    [[nodiscard]] MediaInfo mediaInfo() const;
+
+    /**
+     * @brief Returns the current playback position.
+     */
+    [[nodiscard]] qint64 positionMs() const;
+
+    /**
+     * @brief Returns the current media duration.
+     */
+    [[nodiscard]] qint64 durationMs() const;
+
+    /**
+     * @brief Changes the playback position.
+     *
+     * The position is clamped to the media duration. Does nothing when no media is active.
+     *
+     * @param positionMs Requested position in milliseconds.
+     */
+    void seek(qint64 positionMs);
+
+    /**
+     * @brief Returns whether the media is currently paused.
+     */
+    [[nodiscard]] bool isPaused() const;
+
+    /**
+     * @brief Pauses playback.
+     */
+    void pause();
+
+    /**
+     * @brief Resumes playback.
+     */
+    void resume();
+
+    /// Returns the playback volume, in the range [0.0, 1.0].
+    [[nodiscard]] float volume() const;
+
+    /// Sets the playback volume, in the range [0.0, 1.0]; unmutes the audio.
+    void setVolume(float volume);
+
+    /// Returns whether the audio is muted.
+    [[nodiscard]] bool isMuted() const;
+
+    /// Mutes or unmutes the audio.
+    void setMuted(bool muted);
+
+    /// Sets what to do when an unfinished media is opened again.
+    void setResumeMode(MediaResumeMode mode);
+
+    /// Accepts the resume offered by resumeAvailable(): seeks to the offered position.
+    void acceptResume();
+
+    /// Declines the resume offered by resumeAvailable().
+    void declineResume();
+
+    /**
+     * @brief Tells the source that its first frame has arrived.
+     *
+     * Playback positions are only remembered from this moment, and a resume may be offered.
+     */
+    void onStreamingStarted() override;
+
+    /**
+     * @brief Returns whether a media source is currently active.
+     */
+    [[nodiscard]] bool isActive() const noexcept override;
+
+signals:
+    /**
+     * @brief Reports a playback position change.
+     *
+     * @param position Position in milliseconds.
+     */
+    void positionChanged(qint64 position);
+
+    /**
+     * @brief Reports a playback state change.
+     *
+     * @param state Current playback state.
+     */
+    void playbackStateChanged(QMediaPlayer::PlaybackState state);
+
+    /// Reports that the media was paused or resumed.
+    void pausedChanged(bool paused);
+
+    /// Reports a volume change, whatever its origin (range [0.0, 1.0]).
+    void volumeChanged(float volume);
+
+    /// Reports that the audio was muted or unmuted.
+    void mutedChanged(bool muted);
+
+    /**
+     * @brief Reports that an unfinished media was opened and a resume is offered.
+     *
+     * The caller answers with acceptResume() or declineResume(). No position is saved until it
+     * does, so the offer is not overwritten.
+     *
+     * @param positionMs Position at which playback can resume.
+     */
+    void resumeAvailable(qint64 positionMs);
+
+    /**
+     * @brief Reports updated media metadata.
+     */
+    void mediaInfoChanged(const fluvel::MediaInfo& info);
+
+private:
+    void updateMediaInfo();
+
+    /// Saves the playback position of the active media, if it is worth remembering.
+    void saveResumePosition();
+
+    /// Resumes or offers to resume the media that has just started streaming.
+    void handleResume();
+
+    static bool isUsefulMediaTitle(const QString& title);
+
+    QAudioOutput audioOutput_;
+    QMediaPlayer mediaPlayer_;
+    QVideoSink* videoSink_{nullptr};
+
+    MediaSourceInfo sourceInfo_{};
+    MediaInfo mediaInfo_{};
+
+    /// True from the first frame to the stop: only then are positions remembered.
+    bool streaming_{false};
+
+    /// Playback positions remembered between two sessions.
+    MediaResumeStore resumeStore_;
+
+    /// Saves the playback position periodically while a media plays.
+    QTimer resumeSaveTimer_;
+
+    /// What to do when an unfinished media is opened again.
+    MediaResumeMode resumeMode_{MediaResumeMode::Ask};
+
+    /// Position offered to the user, or -1 when no offer is waiting for an answer.
+    qint64 pendingResumeMs_{-1};
+
+    static constexpr int kResumeSavePeriodMs{15'000}; // 15 sec
+};
+
+} // namespace fluvel

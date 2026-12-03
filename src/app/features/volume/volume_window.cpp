@@ -1,0 +1,1368 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_window.hpp"
+#include "animated_push_button.hpp"
+#include "application_settings.hpp"
+
+#include "configuration_actions_widget.hpp"
+#include "contrast_control.hpp"
+#include "raw_volume_dialog.hpp"
+#include "recent_files_menu.hpp"
+#include "ui_theme.hpp"
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+#include "volume_3d_panel.hpp"
+#endif
+#include "volume_cursor.hpp"
+#include "volume_display_widget.hpp"
+#include "volume_loader.hpp"
+#include "volume_processing_worker.hpp"
+#include "volume_projection_view.hpp"
+#include "volume_settings_dialog.hpp"
+#include "volume_slice_view.hpp"
+
+#include "file_utils.hpp"
+#include "icon_loader.hpp"
+#include "preferences_dialog.hpp"
+
+#include <QAction>
+#include <QCloseEvent>
+#include <QDir>
+#include <QDockWidget>
+#include <QDragEnterEvent>
+#include <QDragLeaveEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMenuBar>
+#include <QMessageBox>
+#include <QMimeData>
+#include <QProgressDialog>
+#include <QSettings>
+#include <QShortcut>
+#include <QShowEvent>
+#include <QStatusBar>
+#include <QTimer>
+#include <QToolBar>
+#include <QUrl>
+#include <QWidget>
+
+#include <algorithm>
+#include <array>
+#include <utility>
+
+namespace
+{
+// Directory in which the next file dialog opens: the folder of a file, and the parent of a
+// folder (the next folder looked for is more likely a neighbor than one of its sub-folders).
+QString startDirectoryAfter(const QString& path, bool isFolder)
+{
+    const QString cleaned = QDir::cleanPath(path);
+
+    return isFolder ? QFileInfo(cleaned).absolutePath() : QFileInfo(path).absolutePath();
+}
+} // namespace
+
+namespace fluvel
+{
+
+namespace
+{
+
+/// What a drop on the window contains, and so how it is opened.
+enum class DropKind
+{
+    None,       ///< Nothing that can be opened.
+    Folder,     ///< A folder of images (a series).
+    VolumeFile, ///< A NRRD, MetaImage or NIfTI file.
+    RawFile,    ///< A raw volume: its sizes are asked.
+    Images      ///< One image (maybe multi-page) or several (the slices).
+};
+
+struct Drop
+{
+    DropKind kind{DropKind::None};
+    QStringList paths;
+};
+
+bool endsWithOneOf(const QString& name, std::initializer_list<const char*> suffixes)
+{
+    return std::any_of(suffixes.begin(), suffixes.end(),
+                       [&name](const char* suffix)
+                       {
+                           return name.endsWith(QLatin1String(suffix));
+                       });
+}
+
+/// Tells what the dropped URLs are. Mixed or unknown files are refused.
+Drop classifyDrop(const QList<QUrl>& urls)
+{
+    QStringList paths;
+
+    for (const QUrl& url : urls)
+    {
+        if (!url.isLocalFile())
+            return {};
+
+        paths << url.toLocalFile();
+    }
+
+    if (paths.isEmpty())
+        return {};
+
+    if (paths.size() == 1)
+    {
+        const QFileInfo info(paths.first());
+        const QString name = info.fileName().toLower();
+
+        if (info.isDir())
+            return {DropKind::Folder, paths};
+
+        if (endsWithOneOf(name, {".nrrd", ".nhdr", ".mha", ".mhd", ".nii", ".nii.gz"}))
+            return {DropKind::VolumeFile, paths};
+
+        if (endsWithOneOf(name, {".raw", ".bin", ".vol", ".img", ".dat"}))
+            return {DropKind::RawFile, paths};
+    }
+
+    // Reading every file of a long series to check it would be slow: the first one is checked
+    // and the loader reports a file that cannot be read.
+    const bool onlyFiles = std::all_of(paths.begin(), paths.end(),
+                                       [](const QString& path)
+                                       {
+                                           return QFileInfo(path).isFile();
+                                       });
+
+    if (onlyFiles && file_utils::isSupportedImage(paths.first()))
+        return {DropKind::Images, paths};
+
+    return {};
+}
+
+/// Demo volume embedded in the application (see resources/data/MRHead.README.md).
+constexpr auto kDemoVolumePath = ":/data/MRHead.nrrd";
+
+/**
+ * @brief Builds a synthetic volume (a sphere with a cavity and a box).
+ *
+ * Used when the embedded demo volume cannot be read.
+ */
+fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
+{
+    size = std::max(size, 8);
+
+    fluvel_ip::VolumeOwner<std::uint8_t> volume(size, size, size, 20);
+
+    const double c = (size - 1) / 2.0;
+    const double outer = size * 0.36;
+    const double inner = size * 0.20;
+
+    for (int z = 0; z < size; ++z)
+    {
+        for (int y = 0; y < size; ++y)
+        {
+            for (int x = 0; x < size; ++x)
+            {
+                const double dx = x - c;
+                const double dy = y - c;
+                const double dz = z - c;
+                const double r2 = dx * dx + dy * dy + dz * dz;
+
+                std::uint8_t value = 20;
+
+                if (r2 <= inner * inner)
+                    value = 90; // cavity
+                else if (r2 <= outer * outer)
+                    value = 220; // shell
+
+                // Off-center box, to tell the three orientations apart.
+                if (x > size * 0.70 && y < size * 0.35 && z > size * 0.15 && z < size * 0.45)
+                    value = 160;
+
+                volume.at(x, y, z) = value;
+            }
+        }
+    }
+
+    return volume;
+}
+
+} // namespace
+
+VolumeWindow::VolumeWindow(QWidget* parent)
+    : QMainWindow(parent)
+{
+    setWindowTitle(tr("Volume"));
+    resize(1000, 750);
+
+    // The docks fill the whole window: the central widget is kept empty and collapsed.
+    auto* central = new QWidget(this);
+    central->setMaximumSize(0, 0);
+    setCentralWidget(central);
+    setDockNestingEnabled(true);
+
+    // A drop anywhere on the window opens a volume. The viewers do not take drops themselves.
+    setAcceptDrops(true);
+
+    dropOverlay_ = new QWidget(this);
+    dropOverlay_->setAttribute(Qt::WA_TransparentForMouseEvents);
+    dropOverlay_->setAttribute(Qt::WA_StyledBackground);
+    dropOverlay_->setStyleSheet("background-color: rgba(100, 150, 255, 40);");
+    dropOverlay_->hide();
+
+    worker_ = std::make_unique<VolumeProcessingWorker>();
+
+    connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
+            [this](const ProcessedVolume& volume, quint64 generation)
+            {
+                // The volume may have been replaced since the request.
+                if (generation != requestedGeneration_)
+                    return;
+
+                processed_ = volume;
+
+                // The choice of the image only matters when the volume has been changed.
+                displayWidget_->setPreprocessingAvailable(processed_ && processed_ != volume_);
+
+                updateShownVolume(true);
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
+            [this](const VolumeLevelSet& phi, quint64 generation)
+            {
+                // The volume may have been replaced since the request.
+                if (generation != requestedGeneration_)
+                {
+                    worker_->acknowledgeFrame();
+                    return;
+                }
+
+                lastPhi_ = phi;
+
+                axialView_->setLevelSet(phi);
+                coronalView_->setLevelSet(phi);
+                sagittalView_->setLevelSet(phi);
+                projectionView_->setLevelSet(phi);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+                view3d_->setLevelSet(phi);
+#endif
+
+                // The worker computes the next frame once this one is shown.
+                worker_->acknowledgeFrame();
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::diagnosticsUpdated, this,
+            [this](const fluvel_ip::ContourDiagnostics& d, bool streaming, quint64 generation)
+            {
+                if (generation != requestedGeneration_)
+                    return;
+
+                if (streaming)
+                {
+                    statusBar()->showMessage(tr("Iteration %1").arg(d.stepCount));
+                    return;
+                }
+
+                statusBar()->showMessage(
+                    tr("Iteration %1 (%2), %3 s, inside mean %4, outside mean %5")
+                        .arg(d.stepCount)
+                        .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
+                        .arg(d.elapsedSec, 0, 'f', 2)
+                        .arg(d.meanInside.values().front())
+                        .arg(d.meanOutside.values().front()));
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
+            [this](WorkerState state)
+            {
+                updateButtonState(state);
+                updateButtonIcons(state);
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
+            [this](quint64 generation, const QString& message)
+            {
+                if (generation != requestedGeneration_)
+                    return;
+
+                statusBar()->showMessage(tr("Segmentation failed: %1").arg(message));
+            });
+
+    setupMenus();
+    setupControlBar();
+    setupDocks();
+
+    loadDemoVolume();
+
+    QSettings settings;
+
+    if (settings.contains("ui_geometry/volume_window"))
+        restoreGeometry(settings.value("ui_geometry/volume_window").toByteArray());
+
+    if (settings.contains("ui_geometry/volume_window_state"))
+        restoreState(settings.value("ui_geometry/volume_window_state").toByteArray());
+}
+
+VolumeWindow::~VolumeWindow() = default;
+
+QDockWidget* VolumeWindow::addSliceDock(const QString& title, const QString& objectName,
+                                        fluvel_ip::VolumeAxis axis, VolumeSliceView*& view)
+{
+    view = new VolumeSliceView(axis, this);
+
+    auto* dock = new QDockWidget(title, this);
+    dock->setObjectName(objectName); // required by saveState()/restoreState()
+    dock->setWidget(view);
+
+    return dock;
+}
+
+void VolumeWindow::applyContourStyle(const ContourStyleConfig& style)
+{
+    for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+        view->setContourStyle(style);
+
+    projectionView_->setContourStyle(style);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setContourStyle(style);
+#endif
+}
+
+void VolumeWindow::setupDocks()
+{
+    auto* axialDock =
+        addSliceDock(tr("Axial"), "volume_dock_axial", fluvel_ip::VolumeAxis::Axial, axialView_);
+    auto* coronalDock = addSliceDock(tr("Coronal"), "volume_dock_coronal",
+                                     fluvel_ip::VolumeAxis::Coronal, coronalView_);
+    auto* sagittalDock = addSliceDock(tr("Sagittal"), "volume_dock_sagittal",
+                                      fluvel_ip::VolumeAxis::Sagittal, sagittalView_);
+
+    projectionView_ = new VolumeProjectionView(this);
+
+    auto* mipDock = new QDockWidget(tr("MIP"), this);
+    mipDock->setObjectName("volume_dock_mip");
+    mipDock->setToolTip(tr("Maximum intensity projection: the largest value along each line of "
+                           "voxels."));
+    mipDock->setWidget(projectionView_);
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    auto* viewer3dDock = new QDockWidget(tr("3D"), this);
+    viewer3dDock->setObjectName("volume_dock_3d");
+
+    view3d_ = new Volume3DPanel(viewer3dDock);
+    viewer3dDock->setWidget(view3d_);
+#endif
+
+    contrastControl_ = new ContrastControl(this);
+
+    displayWidget_ =
+        new VolumeDisplayWidget(ApplicationSettings::instance().volumeSettings().display, this);
+
+    auto* displayDock = new QDockWidget(tr("Display"), this);
+    displayDock->setObjectName("volume_dock_display");
+    displayDock->setWidget(displayWidget_);
+
+    auto* contrastDock = new QDockWidget(tr("Contrast"), this);
+    contrastDock->setObjectName("volume_dock_contrast");
+    contrastDock->setWidget(contrastControl_);
+
+    // The three slice views look at the same point.
+    cursor_ = new VolumeCursor(this);
+
+    probeLabel_ = new QLabel(this);
+    statusBar()->addPermanentWidget(probeLabel_);
+    connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeWindow::updateProbe);
+
+    for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+    {
+        view->setCursor(cursor_);
+        connect(view, &VolumeSliceView::windowDragged, contrastControl_,
+                &ContrastControl::dragWindow);
+    }
+
+    // The zoom of a slice view goes to the other two (unless the user unlinks them).
+    for (VolumeSliceView* source : {axialView_, coronalView_, sagittalView_})
+    {
+        connect(source, &VolumeSliceView::zoomChanged, this,
+                [this, source](double ratio)
+                {
+                    if (!linkZoomAct_->isChecked())
+                        return;
+
+                    for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+                    {
+                        if (view != source)
+                            view->setZoomRatio(ratio);
+                    }
+                });
+    }
+
+    projectionView_->setCursor(cursor_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setCursor(cursor_);
+#endif
+
+    // The display settings of the volume session: the colors of the contour. A change made in
+    // the display dock is applied at once.
+    {
+        auto& settings = ApplicationSettings::instance();
+
+        applyContourStyle(settings.volumeSettings().display.contour);
+
+        connect(&settings, &ApplicationSettings::volumeDisplaySettingsChanged, this,
+                [this](const DisplayConfig& display)
+                {
+                    applyContourStyle(display.contour);
+
+                    // The image behind the contour may have changed.
+                    updateShownVolume(true);
+                });
+
+        connect(displayWidget_, &VolumeDisplayWidget::displayConfigChanged, &settings,
+                &ApplicationSettings::setVolumeDisplayConfig);
+    }
+
+    connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
+            &ContrastControl::dragWindow);
+
+    connect(contrastControl_, &ContrastControl::windowChanged, this,
+            [this](const fluvel_ip::VoxelWindow& window)
+            {
+                axialView_->setWindow(window);
+                coronalView_->setWindow(window);
+                sagittalView_->setWindow(window);
+                projectionView_->setWindow(window);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+                view3d_->setWindow(window);
+#endif
+            });
+
+    // Default layout: 2 x 2.
+    addDockWidget(Qt::TopDockWidgetArea, axialDock);
+    splitDockWidget(axialDock, coronalDock, Qt::Horizontal);
+
+    addDockWidget(Qt::BottomDockWidgetArea, sagittalDock);
+    splitDockWidget(sagittalDock, mipDock, Qt::Horizontal);
+
+    // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
+    // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
+    // layout saved by the user is restored afterwards and keeps their choice.
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    tabifyDockWidget(mipDock, viewer3dDock);
+    viewer3dDock->raise();
+#endif
+
+    // A double click on a view maximizes it, another one (or Escape) puts the layout back.
+    connect(axialView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(axialView_);
+            });
+    connect(coronalView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(coronalView_);
+            });
+    connect(sagittalView_, &VolumeSliceView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(sagittalView_);
+            });
+    connect(projectionView_, &VolumeProjectionView::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(projectionView_);
+            });
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    connect(view3d_, &Volume3DPanel::toggleFullscreenRequested, this,
+            [this]
+            {
+                toggleFocusedView(view3d_);
+            });
+#endif
+
+    leaveFocusShortcut_ = new QShortcut(QKeySequence(Qt::Key_Escape), this);
+    leaveFocusShortcut_->setEnabled(false);
+    connect(leaveFocusShortcut_, &QShortcut::activated, this, &VolumeWindow::leaveFocusedView);
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    connect(view3d_, &Volume3DPanel::unavailable, this,
+            [this, mipDock, viewer3dDock]
+            {
+                if (!viewer3dDock->isVisible())
+                    return;
+
+                mipDock->raise();
+                statusBar()->showMessage(
+                    tr("The 3D view cannot show this volume: the MIP is shown instead."), 8000);
+            });
+#endif
+
+    // The contrast sits under the MIP, in the bottom right cell of the 2 x 2 grid.
+    splitDockWidget(mipDock, contrastDock, Qt::Vertical);
+
+    // The display settings share the tab of the contrast.
+    tabifyDockWidget(contrastDock, displayDock);
+    contrastDock->raise();
+
+    // The display button of the control bar shows or hides the display dock, and follows it.
+    connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, displayDock,
+            [displayDock](bool shown)
+            {
+                displayDock->setVisible(shown);
+
+                if (shown)
+                    displayDock->raise();
+            });
+
+    connect(displayDock, &QDockWidget::visibilityChanged, configurationActions_,
+            &ConfigurationActionsWidget::setDisplayPanelChecked);
+
+    configurationActions_->setDisplayPanelChecked(displayDock->isVisible());
+
+    // The View menu shows or hides each dock, so a closed dock can always be brought back.
+    auto* viewMenu = menuBar()->addMenu(tr("&View"));
+
+    QList<QDockWidget*> docks{axialDock, coronalDock, sagittalDock, mipDock};
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    docks.append(viewer3dDock);
+#endif
+    docks.append(contrastDock);
+    docks.append(displayDock);
+
+    for (QDockWidget* dock : docks)
+        viewMenu->addAction(dock->toggleViewAction());
+
+    viewMenu->addSeparator();
+
+    linkZoomAct_ = new QAction(tr("&Link the zoom of the slices"), this);
+    linkZoomAct_->setCheckable(true);
+    linkZoomAct_->setChecked(QSettings().value("volume/link_zoom", true).toBool());
+    linkZoomAct_->setStatusTip(tr("Zooming one slice view zooms the other two the same way."));
+    viewMenu->addAction(linkZoomAct_);
+
+    connect(linkZoomAct_, &QAction::toggled, this,
+            [](bool linked)
+            {
+                QSettings().setValue("volume/link_zoom", linked);
+            });
+}
+
+void VolumeWindow::setupMenus()
+{
+    openSeriesAct_ = new QAction(tr("Open image &series..."), this);
+    openSeriesAct_->setShortcut(QKeySequence::Open);
+    openSeriesAct_->setStatusTip(
+        tr("Load several images (or one multi-page TIFF) as a volume, one image per slice."));
+
+    openFolderAct_ = new QAction(tr("Open &folder..."), this);
+    openFolderAct_->setStatusTip(tr("Load all the images of a folder as a volume."));
+
+    openVolumeFileAct_ = new QAction(tr("Open &volume file..."), this);
+    openVolumeFileAct_->setStatusTip(
+        tr("Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own "
+           "sizes and voxel type."));
+
+    openRawAct_ = new QAction(tr("Open &raw volume..."), this);
+    openRawAct_->setStatusTip(
+        tr("Load a raw file of voxels. Its sizes and voxel type are asked, since the "
+           "file does not contain them."));
+
+    const QIcon openIcon =
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");
+
+    openSeriesAct_->setIcon(openIcon);
+    openVolumeFileAct_->setIcon(openIcon);
+    openRawAct_->setIcon(openIcon);
+    openFolderAct_->setIcon(il::loadIcon(":/icons/file/folder-symbolic.svg"));
+
+    auto* fileMenu = menuBar()->addMenu(tr("&File"));
+    fileMenu->addAction(openSeriesAct_);
+    fileMenu->addAction(openFolderAct_);
+    fileMenu->addSeparator();
+    fileMenu->addAction(openVolumeFileAct_);
+    fileMenu->addAction(openRawAct_);
+
+    // A recent entry is its kind and its path: the kind tells how to open it again.
+    recentVolumes_ = new RecentFilesMenu(fileMenu, "history/recent_volumes", kMaxRecentVolumes,
+                                         tr("Clear recent files"), this);
+
+    recentVolumes_->setDescriber(
+        [](const QString& entry)
+        {
+            const QString path = entry.mid(entry.indexOf(':') + 1);
+
+            return RecentEntryView{QStringLiteral("&%1").arg(file_utils::strippedName(path)), path};
+        });
+
+    connect(recentVolumes_, &RecentFilesMenu::entryChosen, this, &VolumeWindow::openRecentEntry);
+
+    connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
+    connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
+    connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
+    connect(openRawAct_, &QAction::triggered, this, &VolumeWindow::openRawVolume);
+}
+
+void VolumeWindow::openImageSeries()
+{
+    QSettings settings;
+    const QString start =
+        settings.value("history/last_volume_directory", QDir::homePath()).toString();
+
+    const QString filter = tr("Images (%1)").arg(file_utils::supportedImageExtensions());
+
+    const QStringList files =
+        QFileDialog::getOpenFileNames(this, tr("Open image series"), start, filter);
+
+    if (files.isEmpty())
+        return;
+
+    settings.setValue("history/last_volume_directory", QFileInfo(files.first()).absolutePath());
+
+    // A single file is a multi-page file: its pages are the slices.
+    const QStringList ordered = files.size() == 1 ? files : volume_loader::sortedNaturally(files);
+
+    if (!loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
+        return;
+
+    // A selection of several files cannot be stored as one path: its folder is kept instead.
+    if (ordered.size() == 1)
+        recentVolumes_->add("series:" + ordered.first());
+    else
+        recentVolumes_->add("folder:" + QFileInfo(ordered.first()).absolutePath());
+}
+
+void VolumeWindow::openFolder()
+{
+    QSettings settings;
+    const QString start =
+        settings.value("history/last_volume_directory", QDir::homePath()).toString();
+
+    const QString folder = QFileDialog::getExistingDirectory(this, tr("Open folder"), start);
+
+    if (folder.isEmpty())
+        return;
+
+    settings.setValue("history/last_volume_directory", startDirectoryAfter(folder, true));
+
+    if (loadFolderAt(folder))
+        recentVolumes_->add("folder:" + folder);
+}
+
+bool VolumeWindow::loadFolderAt(const QString& folder)
+{
+    const QStringList files = volume_loader::imageFilesInFolder(folder);
+
+    if (files.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), tr("No supported image found in this folder."));
+        return false;
+    }
+
+    return loadFiles(files, QFileInfo(folder).fileName());
+}
+
+bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
+{
+    return runLoad(
+        [&files](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadImageSeries(files, progress);
+        },
+        sourceName);
+}
+
+void VolumeWindow::openVolumeFile()
+{
+    QSettings settings;
+    const QString start =
+        settings.value("history/last_volume_directory", QDir::homePath()).toString();
+
+    const QString filter = tr("Volumes: NRRD, MetaImage, NIfTI "
+                              "(*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)");
+
+    const QString path = QFileDialog::getOpenFileName(this, tr("Open volume file"), start, filter);
+
+    if (path.isEmpty())
+        return;
+
+    settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
+
+    if (loadVolumeFileAt(path))
+        recentVolumes_->add("volume:" + path);
+}
+
+bool VolumeWindow::loadVolumeFileAt(const QString& path)
+{
+    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), problem);
+        return false;
+    }
+
+    return runLoad(
+        [&path](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadVolumeFile(path, progress);
+        },
+        QFileInfo(path).fileName());
+}
+
+void VolumeWindow::openRawVolume()
+{
+    QSettings settings;
+    const QString start =
+        settings.value("history/last_volume_directory", QDir::homePath()).toString();
+
+    const QString filter = tr("Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)");
+
+    const QString path = QFileDialog::getOpenFileName(this, tr("Open raw volume"), start, filter);
+
+    if (path.isEmpty())
+        return;
+
+    settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
+
+    if (loadRawVolumeAt(path))
+        recentVolumes_->add("raw:" + path);
+}
+
+bool VolumeWindow::loadRawVolumeAt(const QString& path)
+{
+    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), problem);
+        return false;
+    }
+
+    // The sizes and the voxel type are always asked: nothing tells that a raw file was read as
+    // its author meant, so a wrong entry is never kept for the next time.
+    const auto parameters = RawVolumeDialog::ask(path, this);
+
+    if (!parameters.has_value())
+        return false;
+
+    return runLoad(
+        [&path, &parameters](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadRaw(path, *parameters, progress);
+        },
+        QFileInfo(path).fileName());
+}
+
+void VolumeWindow::openRecentEntry(const QString& entry)
+{
+    const qsizetype colon = entry.indexOf(':');
+
+    if (colon <= 0)
+        return;
+
+    const QString kind = entry.left(colon);
+    const QString path = entry.mid(colon + 1);
+
+    // On success, the next file dialog opens next to the entry and the entry goes first again.
+    bool loaded = false;
+
+    if (kind == "folder")
+        loaded = loadFolderAt(path);
+    else if (kind == "volume")
+        loaded = loadVolumeFileAt(path);
+    else if (kind == "raw")
+        loaded = loadRawVolumeAt(path);
+    else if (kind == "series")
+    {
+        if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+            QMessageBox::warning(this, tr("Error"), problem);
+        else
+            loaded = loadFiles({path}, QFileInfo(path).fileName());
+    }
+
+    if (!loaded)
+        return;
+
+    QSettings().setValue("history/last_volume_directory",
+                         startDirectoryAfter(path, kind == "folder"));
+
+    recentVolumes_->add(entry);
+}
+
+bool VolumeWindow::runLoad(
+    const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
+    const QString& sourceName)
+{
+    QProgressDialog progress(tr("Loading the volume..."), tr("Cancel"), 0, 100, this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(400);
+
+    const auto result = job(
+        [&progress](int done, int total)
+        {
+            progress.setMaximum(total);
+            progress.setValue(done);
+
+            return !progress.wasCanceled();
+        });
+
+    progress.close();
+
+    if (result.cancelled)
+        return false;
+
+    if (!result.ok())
+    {
+        QMessageBox::warning(this, tr("Error"), result.error);
+        return false;
+    }
+
+    setVolume(result.volume);
+
+    setTitleFor(sourceName);
+
+    const QString typeName = QString::fromLatin1(voxelTypeName(result.volume->type()));
+
+    statusBar()->showMessage(tr("Volume loaded: %1 x %2 x %3, %4")
+                                 .arg(result.volume->width())
+                                 .arg(result.volume->height())
+                                 .arg(result.volume->depth())
+                                 .arg(typeName),
+                             8000);
+
+    return true;
+}
+
+void VolumeWindow::setTitleFor(const QString& sourceName)
+{
+    // The name of the application is added by Qt, as for the other sessions.
+    setWindowTitle(QString("%1 - %2 x %3 x %4, %5")
+                       .arg(sourceName)
+                       .arg(volume_->width())
+                       .arg(volume_->height())
+                       .arg(volume_->depth())
+                       .arg(QString::fromLatin1(voxelTypeName(volume_->type()))));
+}
+
+void VolumeWindow::loadDemoVolume()
+{
+    const auto result = volume_loader::loadVolumeFile(kDemoVolumePath);
+
+    if (result.ok())
+    {
+        setVolume(result.volume);
+        setTitleFor(tr("MRHead (demo)"));
+        return;
+    }
+
+    // The embedded volume cannot be read: start on a synthetic one instead.
+    setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)));
+}
+
+void VolumeWindow::setupControlBar()
+{
+    startResumeIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackStart,
+                                    ":/icons/media/media-playback-start-symbolic.svg");
+    restartIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaylistRepeat,
+                                ":/icons/media/media-playlist-repeat-symbolic.svg");
+    pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
+                              ":/icons/media/media-playback-pause-symbolic.svg");
+
+    restartButton_ = new AnimatedPushButton(tr("Start"));
+    restartButton_->setToolTip(tr("Run the active contour."));
+    restartButton_->setIcon(startResumeIcon_);
+
+    togglePauseButton_ = new AnimatedPushButton(tr("Resume"));
+    togglePauseButton_->setTransitionEffect(TransitionEffect::Flip);
+    togglePauseButton_->setClickAnimation(ClickAnimation::None);
+    togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
+    togglePauseButton_->setIcon(pauseIcon_);
+
+    stepButton_ = new AnimatedPushButton(tr("Step"));
+    stepButton_->setToolTip(tr("Advance the active contour by one iteration."));
+    stepButton_->setIcon(
+        il::loadIcon(QIcon::ThemeIcon::GoNext, ":/icons/actions/go-next-symbolic.svg"));
+    stepButton_->setAutoRepeat(true);
+    stepButton_->setAutoRepeatDelay(300);
+    stepButton_->setAutoRepeatInterval(100);
+
+    convergeButton_ = new AnimatedPushButton(tr("Converge"));
+    convergeButton_->setToolTip(tr("Run until completion without displaying intermediate steps."));
+    convergeButton_->setIcon(il::loadIcon(QIcon::ThemeIcon::MediaSeekForward,
+                                          ":/icons/media/media-seek-forward-symbolic.svg"));
+
+    const int w = AnimatedPushButton::recommendedWidth(
+        *restartButton_,
+        {tr("Start"), tr("Restart"), tr("Pause"), tr("Resume"), tr("Step"), tr("Converge")});
+
+    for (AnimatedPushButton* button :
+         {restartButton_, togglePauseButton_, stepButton_, convergeButton_})
+    {
+        button->setFixedWidth(w);
+        button->setEnabled(false); // until the worker is ready
+    }
+
+    configurationActions_ = new ConfigurationActionsWidget(this);
+
+    // Same layout as the control bar of the image session: margins, spacing and a stretch that
+    // pushes the configuration buttons to the right.
+    auto* controlBar = new QWidget(this);
+    auto* controlLayout = new QHBoxLayout(controlBar);
+    controlLayout->setContentsMargins(8, 4, 8, 4);
+    controlLayout->setSpacing(ui::kControlSpacing);
+
+    controlLayout->addWidget(restartButton_);
+    controlLayout->addWidget(togglePauseButton_);
+    controlLayout->addWidget(stepButton_);
+    controlLayout->addWidget(convergeButton_);
+    controlLayout->addStretch();
+    controlLayout->addWidget(configurationActions_);
+
+    auto* bar = new QToolBar(tr("Segmentation"), this);
+    bar->setObjectName("volume_toolbar_segmentation"); // required by saveState()/restoreState()
+    bar->setMovable(false);
+    bar->addWidget(controlBar);
+
+    addToolBar(Qt::TopToolBarArea, bar);
+
+    connect(configurationActions_, &ConfigurationActionsWidget::sessionSettingsRequested, this,
+            &VolumeWindow::openSettingsDialog);
+
+    connect(configurationActions_, &ConfigurationActionsWidget::preferencesRequested, this,
+            []()
+            {
+                PreferencesDialog::showDialog();
+            });
+
+    // New algorithm settings are applied right away: the segmentation starts again.
+    connect(&ApplicationSettings::instance(), &ApplicationSettings::volumeSettingsChanged, this,
+            [this]
+            {
+                if (!volume_ || volume_->isEmpty())
+                    return;
+
+                worker_->cancel();
+                requestedGeneration_ = 0;
+                clearSegmentation();
+
+                // The worker prepares the volume again (downscale, noise) and sends it back.
+                initializeSegmentation();
+            });
+
+    connect(restartButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->restart();
+            });
+    connect(togglePauseButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->togglePause();
+            });
+    connect(stepButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->step();
+            });
+    connect(convergeButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                worker_->converge();
+            });
+}
+
+void VolumeWindow::openSettingsDialog()
+{
+    // A fresh dialog each time: it always starts from the settings in force.
+    // The preview shows the slice that the cursor is on.
+    const int slice =
+        volume_ && !volume_->isEmpty() ? cursor_->sliceIndex(fluvel_ip::VolumeAxis::Axial) : 0;
+
+    auto* dialog = new VolumeSettingsDialog(
+        ApplicationSettings::instance().volumeSettings().compute, volume_, slice, this);
+
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+
+    connect(dialog, &VolumeSettingsDialog::volumeComputeSettingsAccepted,
+            &ApplicationSettings::instance(), &ApplicationSettings::setVolumeComputeSettings);
+
+    dialog->open();
+}
+
+void VolumeWindow::initializeSegmentation()
+{
+    if (!volume_ || volume_->isEmpty())
+        return;
+
+    // The worker publishes the initial contour once ready: the slices show it.
+    requestedGeneration_ =
+        worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
+
+    statusBar()->showMessage(tr("Preparing the segmentation..."));
+}
+
+void VolumeWindow::updateButtonState(WorkerState state)
+{
+    const bool enabled = state != WorkerState::Uninitialized && state != WorkerState::Initializing;
+
+    restartButton_->setEnabled(enabled);
+    stepButton_->setEnabled(enabled);
+    convergeButton_->setEnabled(enabled);
+    togglePauseButton_->setEnabled(state == WorkerState::Running ||
+                                   state == WorkerState::Suspended);
+
+    if (state == WorkerState::Ready)
+    {
+        restartButton_->setText(tr("Start"));
+        restartButton_->setToolTip(tr("Run the active contour."));
+    }
+    else if (state == WorkerState::Running || state == WorkerState::Suspended)
+    {
+        restartButton_->setText(tr("Restart"));
+        restartButton_->setToolTip(tr("Restart the active contour from its initial state."));
+    }
+
+    if (state == WorkerState::Running)
+    {
+        togglePauseButton_->setText(tr("Pause"));
+        togglePauseButton_->setToolTip(tr("Suspend execution and display the current state."));
+    }
+    else if (state == WorkerState::Suspended)
+    {
+        togglePauseButton_->setText(tr("Resume"));
+        togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
+    }
+}
+
+void VolumeWindow::updateButtonIcons(WorkerState state)
+{
+    if (state == WorkerState::Ready)
+        restartButton_->setIcon(startResumeIcon_);
+    else if (state == WorkerState::Running || state == WorkerState::Suspended)
+        restartButton_->setIcon(restartIcon_);
+
+    if (state == WorkerState::Running)
+        togglePauseButton_->setAnimatedIcon(pauseIcon_);
+    else if (state == WorkerState::Suspended)
+        togglePauseButton_->setAnimatedIcon(startResumeIcon_);
+}
+
+void VolumeWindow::clearSegmentation()
+{
+    lastPhi_.reset();
+
+    axialView_->setLevelSet(nullptr);
+    coronalView_->setLevelSet(nullptr);
+    sagittalView_->setLevelSet(nullptr);
+    projectionView_->setLevelSet(nullptr);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setLevelSet(nullptr);
+#endif
+}
+
+void VolumeWindow::updateShownVolume(bool keepPosition)
+{
+    const bool preprocessed = ApplicationSettings::instance().volumeSettings().display.background ==
+                              BackgroundImage::Preprocessed;
+
+    const auto& wanted = (preprocessed && processed_) ? processed_ : volume_;
+
+    if (wanted == shown_)
+        return;
+
+    // The place of the cursor, as a share of each side of the volume.
+    std::array<double, 3> share{0.5, 0.5, 0.5};
+    const bool hadVolume = shown_ && !shown_->isEmpty();
+
+    if (keepPosition && hadVolume)
+    {
+        const auto position = cursor_->position();
+
+        share = {(position[0] + 0.5) / shown_->width(), (position[1] + 0.5) / shown_->height(),
+                 (position[2] + 0.5) / shown_->depth()};
+    }
+
+    shown_ = wanted;
+
+    axialView_->setVolume(shown_);
+    coronalView_->setVolume(shown_);
+    sagittalView_->setVolume(shown_);
+    projectionView_->setVolume(shown_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setVolume(shown_);
+#endif
+
+    if (shown_ && !shown_->isEmpty())
+    {
+        cursor_->setShape(shown_->width(), shown_->height(), shown_->depth());
+
+        if (keepPosition && hadVolume)
+            cursor_->setPosition(static_cast<int>(share[0] * shown_->width()),
+                                 static_cast<int>(share[1] * shown_->height()),
+                                 static_cast<int>(share[2] * shown_->depth()));
+    }
+    else
+        cursor_->setShape(0, 0, 0);
+
+    // The views start with the default window of the volume: the control must show the same.
+    if (shown_ && !shown_->isEmpty())
+    {
+        const auto [lowest, highest] = shown_->displayRange();
+        contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
+                                    shown_->type() != VoxelType::Float32, shown_->histogram());
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+        view3d_->setWindow(shown_->defaultWindow());
+#endif
+    }
+
+    // The views forget the segmentation of the previous volume: they get the last one again.
+    if (lastPhi_)
+    {
+        axialView_->setLevelSet(lastPhi_);
+        coronalView_->setLevelSet(lastPhi_);
+        sagittalView_->setLevelSet(lastPhi_);
+        projectionView_->setLevelSet(lastPhi_);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+        view3d_->setLevelSet(lastPhi_);
+#endif
+    }
+}
+
+void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
+{
+    // A segmentation of the previous volume is abandoned, and its results are ignored.
+    worker_->cancel();
+    requestedGeneration_ = 0;
+
+    volume_ = std::move(volume);
+    processed_.reset();
+    shown_.reset();
+
+    clearSegmentation();
+
+    displayWidget_->setPreprocessingAvailable(false);
+
+    // The source volume is shown until the worker has prepared the volume to segment.
+    updateShownVolume(false);
+
+    initializeSegmentation();
+}
+
+void VolumeWindow::updateProbe()
+{
+    if (!shown_ || shown_->isEmpty())
+    {
+        probeLabel_->clear();
+        return;
+    }
+
+    const auto [x, y, z] = cursor_->position();
+    const double value = shown_->valueAt(x, y, z);
+
+    // Whole numbers for integer voxels, a few significant digits for floating point ones.
+    const QString text = shown_->type() == VoxelType::Float32 ? QString::number(value, 'g', 6)
+                                                              : QString::number(value, 'f', 0);
+
+    probeLabel_->setText(tr("Voxel (%1, %2, %3)   Value: %4").arg(x).arg(y).arg(z).arg(text));
+}
+
+void VolumeWindow::showDropOverlay(bool shown)
+{
+    if (shown)
+    {
+        dropOverlay_->setGeometry(rect());
+        dropOverlay_->raise();
+    }
+
+    dropOverlay_->setVisible(shown);
+}
+
+void VolumeWindow::dragEnterEvent(QDragEnterEvent* event)
+{
+    // Checked once here: the mouse then moves over the window many times.
+    dropPossible_ = classifyDrop(event->mimeData()->urls()).kind != DropKind::None;
+
+    if (!dropPossible_)
+    {
+        event->ignore();
+        return;
+    }
+
+    showDropOverlay(true);
+    event->acceptProposedAction();
+}
+
+void VolumeWindow::dragMoveEvent(QDragMoveEvent* event)
+{
+    if (dropPossible_)
+        event->acceptProposedAction();
+    else
+        event->ignore();
+}
+
+void VolumeWindow::dragLeaveEvent(QDragLeaveEvent* event)
+{
+    dropPossible_ = false;
+    showDropOverlay(false);
+    QMainWindow::dragLeaveEvent(event);
+}
+
+void VolumeWindow::dropEvent(QDropEvent* event)
+{
+    dropPossible_ = false;
+    showDropOverlay(false);
+
+    const Drop drop = classifyDrop(event->mimeData()->urls());
+
+    if (drop.kind == DropKind::None)
+    {
+        event->ignore();
+        return;
+    }
+
+    event->acceptProposedAction();
+
+    // The loading blocks (progress dialog, raw dialog): leave the drop first, so that the file
+    // manager is not kept waiting.
+    QTimer::singleShot(0, this,
+                       [this, drop]
+                       {
+                           const QString& first = drop.paths.first();
+
+                           switch (drop.kind)
+                           {
+                               case DropKind::Folder:
+                                   openRecentEntry("folder:" + first);
+                                   break;
+
+                               case DropKind::VolumeFile:
+                                   openRecentEntry("volume:" + first);
+                                   break;
+
+                               case DropKind::RawFile:
+                                   openRecentEntry("raw:" + first);
+                                   break;
+
+                               case DropKind::Images:
+                               {
+                                   // One file is a multi-page file: its pages are the slices.
+                                   if (drop.paths.size() == 1)
+                                   {
+                                       openRecentEntry("series:" + first);
+                                       break;
+                                   }
+
+                                   const QStringList ordered =
+                                       volume_loader::sortedNaturally(drop.paths);
+                                   const QString folder = QFileInfo(ordered.first()).absolutePath();
+
+                                   QSettings().setValue("history/last_volume_directory", folder);
+
+                                   // Several files are stored as their folder.
+                                   if (loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
+                                       recentVolumes_->add("folder:" + folder);
+
+                                   break;
+                               }
+
+                               case DropKind::None:
+                                   break;
+                           }
+                       });
+}
+
+void VolumeWindow::showEvent(QShowEvent* event)
+{
+    il::applyWindowIcon(this);
+
+    emit volumeWindowShown();
+    QMainWindow::showEvent(event);
+}
+
+void VolumeWindow::toggleFocusedView(QWidget* source)
+{
+    if (focusedDock_)
+    {
+        leaveFocusedView();
+        return;
+    }
+
+    // The dock that holds the view (a floating dock is already a window of its own).
+    QWidget* parent = source;
+
+    while (parent && !qobject_cast<QDockWidget*>(parent))
+        parent = parent->parentWidget();
+
+    auto* dock = qobject_cast<QDockWidget*>(parent);
+
+    if (!dock || dock->isFloating())
+        return;
+
+    focusState_ = saveState();
+    focusWasMaximized_ = isMaximized();
+    focusedDock_ = dock;
+
+    for (auto* other : findChildren<QDockWidget*>())
+    {
+        if (other != dock)
+            other->hide();
+    }
+
+    for (auto* bar : findChildren<QToolBar*>())
+        bar->hide();
+
+    menuBar()->hide();
+    statusBar()->hide();
+
+    // The whole window is for the view: no title bar.
+    dock->setTitleBarWidget(new QWidget(dock));
+
+    leaveFocusShortcut_->setEnabled(true);
+    showFullScreen();
+}
+
+void VolumeWindow::leaveFocusedView()
+{
+    if (!focusedDock_)
+        return;
+
+    QWidget* title = focusedDock_->titleBarWidget();
+
+    focusedDock_->setTitleBarWidget(nullptr);
+    delete title;
+    focusedDock_.clear();
+
+    leaveFocusShortcut_->setEnabled(false);
+
+    // The docks and the toolbars come back as they were, with the tab that was on top.
+    restoreState(focusState_);
+
+    menuBar()->show();
+    statusBar()->show();
+
+    if (focusWasMaximized_)
+        showMaximized();
+    else
+        showNormal();
+}
+
+void VolumeWindow::closeEvent(QCloseEvent* event)
+{
+    // The layout saved is the one of the user, not the maximized view.
+    const bool wasFocused = !focusedDock_.isNull();
+
+    leaveFocusedView();
+
+    QSettings settings;
+
+    if (!wasFocused)
+        settings.setValue("ui_geometry/volume_window", saveGeometry());
+
+    settings.setValue("ui_geometry/volume_window_state", saveState());
+
+    emit volumeWindowClosed();
+    QMainWindow::closeEvent(event);
+}
+
+} // namespace fluvel

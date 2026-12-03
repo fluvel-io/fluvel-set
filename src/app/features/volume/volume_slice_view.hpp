@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "any_volume.hpp"
+#include "application_settings_types.hpp"
+#include "contour_types.hpp"
+
+#include <QPoint>
+#include <QPointF>
+#include <QString>
+#include <QWidget>
+
+#include <array>
+#include <memory>
+
+class QGraphicsLineItem;
+class QLabel;
+class QSlider;
+
+namespace fluvel
+{
+
+class ImageViewerWidget;
+class VolumeCursor;
+
+/// "W: width  L: level" of a displayed range (the usual way to describe a window).
+QString windowDescription(const fluvel_ip::VoxelWindow& window);
+
+/// Width of a pixel divided by its height for an image cut along @p axis (from the voxel spacing).
+double pixelAspectOf(const fluvel_ip::VoxelSpacing& spacing, fluvel_ip::VolumeAxis axis);
+
+/**
+ * @brief View of one slice of a volume, with a slider to move through the slices.
+ *
+ * The slice shown is the one that goes through the point of a VolumeCursor, which the views can
+ * share: a left click or drag on the image moves the point, and lines mark where the planes of
+ * the other views cut this one.
+ */
+class VolumeSliceView final : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent = nullptr);
+
+    /// Gives the view the volume to display (shared, not copied). The slider goes to the middle.
+    void setVolume(std::shared_ptr<const AnyVolume> volume);
+
+    int sliceIndex() const;
+
+    /**
+     * @brief Makes the view follow (and move) the point of a cursor shared with other views.
+     *
+     * Without this call the view uses a cursor of its own. The cursor is not owned.
+     */
+    void setCursor(VolumeCursor* cursor);
+
+    /**
+     * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
+     *
+     * Used to give the views of one volume the same zoom. A zoomed view is centered on the
+     * point of the cursor. It does not emit zoomChanged().
+     */
+    void setZoomRatio(double ratio);
+
+    /// Sets the range of voxel values shown from black to white.
+    void setWindow(const fluvel_ip::VoxelWindow& window);
+
+    /**
+     * @brief Draws the boundaries of a level set over the slices (shared, not copied).
+     *
+     * The inner and the outer boundary are drawn like the 2D contour. A null pointer, or a
+     * level set that does not have the size of the volume, removes them.
+     */
+    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+
+    /// Sets the colors of the boundaries, and whether each of them is shown.
+    void setContourStyle(const ContourStyleConfig& style);
+
+signals:
+    /// Emitted when the displayed slice changes.
+    void sliceChanged(int index);
+
+    /// Emitted when the user zooms this view: its zoom as a ratio of the fitted size (1 = fitted).
+    void zoomChanged(double ratio);
+
+    /// Emitted while the middle button is dragged on the image, with the movement in pixels.
+    void windowDragged(int dx, int dy);
+
+    /// Emitted by a double click on the image: the window maximizes this view (or restores it).
+    void toggleFullscreenRequested();
+
+private:
+    void refresh();
+
+    /// Shows the boundaries of the level set that cross the displayed slice.
+    void refreshContour();
+
+    /// Follows the cursor: shows the right slice and places the crosshair.
+    void onCursorMoved();
+
+    /// Moves the cursor to the voxel under a point of the viewer (in viewer pixels).
+    void pick(const QPoint& pos);
+
+    void updateCrosshair();
+
+    /// Zoom of the viewer as a ratio of the size that shows the whole slice.
+    double zoomRatio() const;
+
+    /// Position of the cursor in the scene of the viewer.
+    QPointF cursorScenePos() const;
+
+    /// Scrolls a zoomed view when the cursor has left it.
+    void keepCursorVisible();
+
+    /// Width of a pixel of the slice divided by its height, from the voxel spacing.
+    double pixelAspect() const;
+
+    fluvel_ip::VolumeAxis axis_;
+    fluvel_ip::VoxelWindow window_;
+    std::shared_ptr<const AnyVolume> volume_;
+    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
+    ContourStyleConfig contourStyle_{};
+
+    VolumeCursor* ownCursor_{nullptr};
+    VolumeCursor* cursor_{nullptr};
+
+    /// Index of the slice drawn in the viewer (-1 when none).
+    int shownIndex_{-1};
+
+    /// Number of columns and rows of the slice.
+    int columns_{0};
+    int rows_{0};
+
+    /// Width of the image given to the viewer divided by the number of columns of the slice.
+    double columnScale_{1.0};
+
+    /// Pixel of the slice the cursor was at, to see whether the cursor moved inside the slice.
+    std::array<int, 2> lastPixel_{-1, -1};
+
+    /// True while this view moves the cursor itself (it must not scroll under the mouse).
+    bool picking_{false};
+
+    /// The point of the cursor before the click in progress, and whether a click is in progress.
+    std::array<int, 3> positionBeforeClick_{0, 0, 0};
+    bool clicking_{false};
+
+    /// True while a zoom coming from another view is applied (not to be sent back).
+    bool applyingZoom_{false};
+
+    QGraphicsLineItem* verticalLine_{nullptr};
+    QGraphicsLineItem* horizontalLine_{nullptr};
+
+    ImageViewerWidget* viewer_{nullptr};
+    QSlider* slider_{nullptr};
+    QLabel* indexLabel_{nullptr};
+};
+
+} // namespace fluvel

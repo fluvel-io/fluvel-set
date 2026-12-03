@@ -329,6 +329,7 @@ void ImageViewerWidget::setLayers(const QVector<PointLayer>& layers)
         item->setPoints(layers[i].points);
         item->setScale(layers[i].scale);
         item->setSmooth(layers[i].smooth);
+        item->setPointSize(layers[i].pointSize);
         layerColors_[i] = layers[i].color;
         layerVisible_[i] = layers[i].visible;
     }
@@ -568,6 +569,9 @@ void ImageViewerWidget::applyAutoFit()
     if (!hasImage())
         return;
 
+    // Only a fit that undoes a zoom is a change worth telling (a resize fits again silently).
+    const bool wasZoomed = !autoFitEnabled_;
+
     autoFitEnabled_ = true;
 
     keepOverlayInPlace(
@@ -578,6 +582,9 @@ void ImageViewerWidget::applyAutoFit()
         });
 
     updateMiniMap();
+
+    if (wasZoomed)
+        emit zoomChanged();
 }
 
 bool ImageViewerWidget::isAutoFitEnabled() const
@@ -641,6 +648,8 @@ void ImageViewerWidget::wheelEvent(QWheelEvent* event)
     updateInteractionAfterZoom();
 
     updateCursor(nullptr);
+
+    emit zoomChanged();
 }
 
 bool ImageViewerWidget::handleInteractionWheel(QWheelEvent* event)

@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+# Manual check that the desktop application builds with each feature option switched off.
+# The regular workflows only build the complete application, so the reduced configurations
+# are not compiled anywhere else.
+
+name: Build Configurations (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  prepare-docker:
+    uses: ./.github/workflows/docker-image.yml
+
+  build:
+    needs: prepare-docker
+
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: full
+            options: ""
+          - name: no-camera
+            options: "-DFLUVEL_ENABLE_CAMERA_SOURCE=OFF"
+          - name: no-media
+            options: "-DFLUVEL_ENABLE_MEDIA_SOURCE=OFF"
+          - name: no-video-sources
+            options: "-DFLUVEL_ENABLE_CAMERA_SOURCE=OFF -DFLUVEL_ENABLE_MEDIA_SOURCE=OFF"
+          - name: no-volume
+            options: "-DFLUVEL_ENABLE_VOLUME_SESSION=OFF"
+          - name: no-volume-3d
+            options: "-DFLUVEL_ENABLE_VOLUME_RENDERING_3D=OFF"
+          - name: no-video-export
+            options: "-DFLUVEL_ENABLE_VIDEO_EXPORT=OFF"
+          - name: minimal
+            options: >-
+              -DFLUVEL_ENABLE_CAMERA_SOURCE=OFF
+              -DFLUVEL_ENABLE_MEDIA_SOURCE=OFF
+              -DFLUVEL_ENABLE_VOLUME_SESSION=OFF
+              -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=OFF
+              -DFLUVEL_ENABLE_VIDEO_EXPORT=OFF
+
+    name: ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Pull Docker image
+        run: docker pull ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10
+
+      - name: Configure and build (${{ matrix.name }})
+        run: |
+          docker run --rm \
+            -e OPTIONS="${{ matrix.options }}" \
+            -v ${{ github.workspace }}:/workspace \
+            ghcr.io/${{ github.repository }}/qt-builder:qt6.11.3-ubuntu25.10 \
+            bash -c '
+              set -e
+              cd /workspace
+
+              unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH
+
+              cmake --fresh -S . -B build -G Ninja \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DQt6_DIR=$Qt6_DIR \
+                -DFLUVEL_BUILD_APP=ON \
+                -DFLUVEL_BUILD_BIND=OFF \
+                -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
+                $OPTIONS
+
+              cmake --build build --parallel
+            '

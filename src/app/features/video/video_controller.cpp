@@ -1,0 +1,375 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "video_controller.hpp"
+#include "contour_adapters.hpp"
+#include "contour_layers.hpp"
+#include "frame_clock.hpp"
+#include "streaming_stats.hpp"
+
+#include "camera_video_source.hpp"
+#include "media_video_source.hpp"
+
+#include <QVideoSink>
+#include <QtNumeric>
+
+#include <algorithm>
+
+namespace fluvel
+{
+
+VideoController::VideoController(const VideoSessionSettings& session, QObject* parent)
+    : QObject(parent)
+    , processingThread_(this)
+{
+    onVideoSettingsChanged(session);
+    onVideoDisplaySettingsChanged(session.display);
+
+    startupTimer_.setSingleShot(true);
+    watchdogTimer_.setInterval(kWatchdogPeriodMs);
+    diagnosticsTimer_.setInterval(kDiagnosticsPeriodMs);
+
+    createSources();
+
+    //
+    // Timers
+    //
+    connect(&startupTimer_, &QTimer::timeout, this, &VideoController::onStartupTimeout);
+
+    connect(&watchdogTimer_, &QTimer::timeout, this, &VideoController::checkWatchdog);
+
+    connect(&diagnosticsTimer_, &QTimer::timeout, this, &VideoController::updateDiagnostics);
+
+    //
+    // Video sink
+    //
+    connect(&videoSink_, &QVideoSink::videoFrameChanged, this, &VideoController::onFrameReceived);
+
+    //
+    // Processing thread
+    //
+    connect(&processingThread_, &VideoProcessingThread::processedFrameReady, this,
+            &VideoController::onProcessedFrameReady, Qt::QueuedConnection);
+
+    connect(&processingThread_, &VideoProcessingThread::frameProcessed, this,
+            &VideoController::onFrameProcessed);
+
+    processingThread_.start();
+}
+
+VideoController::~VideoController()
+{
+    stop();
+    processingThread_.stop();
+    processingThread_.wait();
+}
+
+void VideoController::start(const SourceConfig& config)
+{
+    VideoSource* source = sourceFor(config.type);
+
+    if (!source || state_ != StreamingState::Stopped || hasActiveSource())
+        return;
+
+    state_ = StreamingState::Starting;
+    emit streamingStarting();
+
+    // Known before the source starts, so that an early error can describe it.
+    startupInfo_ = {};
+    startupInfo_.type = config.type;
+
+#ifdef FLUVEL_SIMULATE_STREAM_LOSS
+    testFrameCounter_ = 0;
+#endif
+
+    if (!source->start(config))
+    {
+        state_ = StreamingState::Stopped;
+
+        const QString message = source->startFailureMessage();
+
+        if (!message.isEmpty())
+        {
+            SourceErrorInfo errorInfo;
+            errorInfo.errorString = message;
+            errorInfo.sourceInfo = startupInfo_;
+            errorInfo.state = StreamingState::Starting;
+
+            emit sourceError(errorInfo);
+        }
+
+        emit streamingStopped();
+        return;
+    }
+
+    startupInfo_ = source->info();
+
+    startupTimer_.start(kStartupTimeoutMs);
+}
+
+void VideoController::stop()
+{
+    if (state_ == StreamingState::Stopped)
+        return;
+
+    watchdog_.reset();
+
+    startupTimer_.stop();
+    watchdogTimer_.stop();
+    diagnosticsTimer_.stop();
+
+    for (VideoSource* source : sources_)
+        source->stop();
+
+    state_ = StreamingState::Stopped;
+    emit streamingStopped();
+}
+
+void VideoController::onFrameReceived(const QVideoFrame& frame)
+{
+#ifdef FLUVEL_SIMULATE_STARTUP_TIMEOUT
+    return;
+#endif
+
+    if (!frame.isValid())
+        return;
+
+#ifdef FLUVEL_SIMULATE_STREAM_LOSS
+    if (++testFrameCounter_ > 90) // after ~3 seconds if 30 fps
+        return;
+#endif
+
+    const int64_t now = FrameClock::nowNs();
+
+    watchdog_.frameReceived(now);
+
+    if (state_ == StreamingState::Starting)
+    {
+        state_ = StreamingState::Streaming;
+
+        startupTimer_.stop();
+        watchdogTimer_.start();
+
+        frameStats_.reset();
+        diagnosticsTimer_.start();
+
+        streamingInfo_ = {};
+        streamingInfo_.source = startupInfo_;
+
+        streamingInfo_.frameSize = frame.size();
+        streamingInfo_.pixelFormat = frame.pixelFormat();
+        streamingInfo_.sourceFrameRate = frame.streamFrameRate();
+
+        emit streamingStarted(streamingInfo_);
+
+        if (VideoSource* source = sourceFor(startupInfo_.type))
+            source->onStreamingStarted();
+    }
+
+    frameStats_.frameReceived();
+
+    ReceivedFrame cf;
+    cf.frame = frame;
+    cf.receiveTimestampNs = now;
+
+    processingThread_.submitFrame(cf);
+}
+
+void VideoController::onFrameProcessed(quint64 contourSize)
+{
+    frameStats_.frameProcessed(contourSize);
+}
+
+void VideoController::onFrameDisplayed(const FrameTimestamps& ts)
+{
+    frameStats_.frameDisplayed(ts);
+}
+
+void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
+{
+    DisplayFrame displayFrame;
+
+    displayFrame.image = frame.image;
+
+    if (displayFrame.image.isNull())
+        return;
+
+    displayFrame.layers = contour_layers::make(
+        convertToQVector(frame.outerContour), convertToQVector(frame.innerContour), displayConfig_,
+        contour_layers::scaleFor(displayConfig_, downscaleParams_));
+
+    displayFrame.receiveTimestampNs = frame.receiveTimestampNs;
+    displayFrame.processTimestampNs = frame.processTimestampNs;
+
+    lastDisplayFrame_ = displayFrame;
+
+    emit displayFrameReady(displayFrame);
+}
+
+void VideoController::onStartupTimeout()
+{
+    stop();
+
+    emit startupTimeout(startupInfo_, static_cast<double>(kStartupTimeoutMs) / 1000.0);
+}
+
+void VideoController::checkWatchdog()
+{
+    if (!watchdog_.isArmed())
+        return;
+
+    const int64_t now = FrameClock::nowNs();
+
+    if (!watchdog_.hasTimedOut(now))
+        return;
+
+    const int64_t frameAgeNs = watchdog_.frameAgeNs(now);
+
+    stop();
+
+    emit streamingLost(streamingInfo_, static_cast<double>(frameAgeNs) / 1e9);
+}
+
+void VideoController::updateDiagnostics()
+{
+    auto snap = frameStats_.snapshot();
+
+    StreamingStats stats{snap.receivedFps,      snap.processedFps,        snap.displayedFps,
+                         snap.dropRate,         snap.avgLatencyDisplayMs, snap.maxLatencyDisplayMs,
+                         snap.avgLatencyProcMs, snap.avgContourSize};
+
+    QString textStats = QString(tr("In | Proc | Disp: %1 | %2 | %3 fps\n"
+                                   "Lat: %4 ms (proc %5) | Drop: %6 %\n"
+                                   "Contour: %7 pts"))
+                            .arg(stats.receivedFps, 0, 'f', 1)
+                            .arg(stats.processedFps, 0, 'f', 1)
+                            .arg(stats.displayedFps, 0, 'f', 1)
+                            .arg(stats.avgLatencyDisplayMs, 0, 'f', 1)
+                            .arg(stats.avgLatencyProcMs, 0, 'f', 1)
+                            .arg(100.f * stats.dropRate, 0, 'f', 1)
+                            .arg(stats.avgContourSize, 0, 'f', 0);
+
+    emit textStatsUpdated(textStats);
+}
+
+void VideoController::onVideoSettingsChanged(const VideoSessionSettings& session)
+{
+    downscaleParams_ = session.compute.downscale;
+
+    processingThread_.setAlgoConfig(session.compute);
+
+    emit downscaleChanged(session.compute.downscale);
+
+    // The layer scale depends on the downscale parameters.
+    refreshLastLayers();
+}
+
+void VideoController::onVideoDisplaySettingsChanged(const DisplayConfig& display)
+{
+    displayConfig_ = display;
+
+    processingThread_.setBackground(display.background);
+
+    // Contour style or scale may have changed: refresh the displayed contour,
+    // which also applies when no new frame arrives (paused or stopped stream).
+    refreshLastLayers();
+}
+
+void VideoController::refreshLastLayers()
+{
+    if (lastDisplayFrame_.layers.isEmpty())
+        return;
+
+    lastDisplayFrame_.layers =
+        contour_layers::restyle(lastDisplayFrame_.layers, displayConfig_,
+                                contour_layers::scaleFor(displayConfig_, downscaleParams_));
+
+    emit layersUpdated(lastDisplayFrame_.layers);
+}
+
+bool VideoController::isStreaming() const
+{
+    return state_ == StreamingState::Streaming;
+}
+
+StreamingState VideoController::streamingState() const
+{
+    return state_;
+}
+
+SourceInfo VideoController::activeSource() const
+{
+    if (state_ != StreamingState::Streaming)
+        return {};
+
+    return streamingInfo_.source;
+}
+
+VideoSource* VideoController::sourceFor(SourceType type) const
+{
+    for (VideoSource* source : sources_)
+    {
+        if (source->type() == type)
+            return source;
+    }
+
+    return nullptr;
+}
+
+bool VideoController::hasActiveSource() const
+{
+    return std::any_of(sources_.begin(), sources_.end(),
+                       [](const VideoSource* source)
+                       {
+                           return source->isActive();
+                       });
+}
+
+void VideoController::createSources()
+{
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+    sources_.append(new CameraVideoSource(this));
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    sources_.append(new MediaVideoSource(this));
+#endif
+
+    for (VideoSource* source : sources_)
+    {
+        source->setVideoSink(&videoSink_);
+
+        connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
+
+        // End of media, camera unplugged...
+        connect(source, &VideoSource::ended, this, &VideoController::stop);
+
+        // Paused or seeking media sends no frame for a while: this is not a lost stream.
+        connect(source, &VideoSource::frameFlowInterrupted, this,
+                [this]
+                {
+                    watchdog_.reset();
+                });
+    }
+}
+
+void VideoController::onSourceError(const QString& errorString)
+{
+    const StreamingState state = state_;
+
+    SourceErrorInfo errorInfo;
+    errorInfo.errorString = errorString;
+    errorInfo.sourceInfo = startupInfo_;
+    errorInfo.state = state;
+
+    emit sourceError(errorInfo);
+
+    if (state == StreamingState::Starting)
+    {
+        // stop() tears the source down. Defer it to the next event loop iteration to
+        // avoid doing it while the error callback of the backend is still executing.
+        QTimer::singleShot(0, this, &VideoController::stop);
+    }
+}
+
+} // namespace fluvel

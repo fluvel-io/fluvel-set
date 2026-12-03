@@ -34,6 +34,8 @@ RUN apt update && apt install -y \
     libglu1-mesa-dev \
     libglib2.0-0 \
     libxkbcommon0 \
+    libxkbcommon-dev \
+    zlib1g-dev \
     libxkbcommon-x11-0 \
     libxcb1 \
     libxcb-util1 \
@@ -90,7 +92,7 @@ ENV QT_DIR=/opt/Qt
 
 RUN python3 -m aqt install-qt linux desktop ${QT_VERSION} linux_gcc_64 \
     -O ${QT_DIR} \
-    -m qtmultimedia
+    -m qtmultimedia qtshadertools
 
 ENV QT_ROOT=${QT_DIR}/${QT_VERSION}/gcc_64
 ENV PATH="${QT_ROOT}/bin:${PATH}"

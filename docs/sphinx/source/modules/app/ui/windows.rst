@@ -20,6 +20,8 @@ Main Windows
 
 .. doxygenfile:: histogram_window.hpp
 
+.. doxygenfile:: volume_window.hpp
+
 
 Dialogs
 -------
@@ -28,7 +30,11 @@ Dialogs
 
 .. doxygenfile:: video_settings_dialog.hpp
 
+.. doxygenfile:: volume_settings_dialog.hpp
+
 .. doxygenfile:: preferences_dialog.hpp
 
 .. doxygenfile:: about_dialog.hpp
+
+.. doxygenfile:: raw_volume_dialog.hpp
 

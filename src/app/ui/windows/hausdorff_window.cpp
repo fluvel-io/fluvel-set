@@ -14,6 +14,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QSettings>
+#include <QShowEvent>
 #include <QSpinBox>
 
 #include <utility>
@@ -309,6 +310,13 @@ void HausdorffWindow::checkLists()
         ++lastRequestId_;
 
     computeButton_->setEnabled(valid && !computing_);
+}
+
+void HausdorffWindow::showEvent(QShowEvent* event)
+{
+    il::applyWindowIcon(this);
+
+    QMainWindow::showEvent(event);
 }
 
 void HausdorffWindow::closeEvent(QCloseEvent* event)

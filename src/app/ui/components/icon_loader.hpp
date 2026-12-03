@@ -6,6 +6,8 @@
 #include <QIcon>
 #include <QStyle>
 
+class QWidget;
+
 /**
  * @file icon_loader.hpp
  *
@@ -56,6 +58,18 @@ const QIcon& appIcon();
  * Provides the multi-resolution icon used for desktop window integration.
  */
 QIcon desktopAppIcon();
+
+/**
+ * @brief Gives a top-level window the shared Fluvel SVG icon.
+ *
+ * Meant to be called from the window's showEvent(). The icon is set once the
+ * event loop is back, when the window is fully initialized: setting it earlier
+ * leaves a pixelated icon with Qt/KDE on Wayland (Plasma) until the window
+ * decorations are refreshed.
+ *
+ * @param window Window receiving the icon. Nothing happens if it is destroyed first.
+ */
+void applyWindowIcon(QWidget* window);
 
 /**
  * @brief Loads an icon from the current icon theme using a theme name.

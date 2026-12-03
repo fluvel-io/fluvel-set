@@ -33,16 +33,13 @@ namespace fluvel
 
 namespace
 {
-/// Side of the mini-maps: smaller than the default, since two views share the window.
-constexpr int kMiniMapSize{100};
-
 /// Presentation of the viewers of the Hausdorff window.
 ViewConfig hausdorffViewConfig()
 {
     ViewConfig view;
     view.algorithmOverlayEnabled = false;
     view.miniMapEnabled = true;
-    view.miniMapSize = kMiniMapSize;
+    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
     return view;
 }
 } // namespace
@@ -80,10 +77,11 @@ HausdorffWidget::HausdorffWidget(QWidget* parent)
 
     ///////////////////////////////////////
 
-    QIcon imageIcon = il::loadIcon("image-x-generic-symbolic", ":/icons/file/image-symbolic.svg");
+    QIcon openIcon =
+        il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");
 
     openButton_ = new AnimatedPushButton(tr("Open..."));
-    openButton_->setIcon(imageIcon);
+    openButton_->setIcon(openIcon);
 
     QVBoxLayout* imgLayout = new QVBoxLayout;
     imgLayout->addWidget(nameLabel_);

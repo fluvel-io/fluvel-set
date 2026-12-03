@@ -11,7 +11,9 @@ namespace fluvel_ip
 {
 
 /**
- * @brief Region-based grayscale speed model for active contours (Chan-Vese).
+ * @brief Region-based grayscale speed model for active contours (Chan-Vese), in N dimensions.
+ *
+ * 2D images are 8-bit (Gray8). Volumes accept 8-bit, unsigned and signed 16-bit voxels.
  *
  * This model computes the external speed Fd using intensity statistics
  * (mean gray level inside and outside the contour).
@@ -21,18 +23,23 @@ namespace fluvel_ip
  * The implementation maintains incremental sums to allow efficient updates
  * in O(1) per iteration instead of rescanning the whole image.
  */
-class RegionGraySpeedModel : public ISpeedModel
+template <int N>
+class BasicRegionGraySpeedModel : public BasicSpeedModel<N>
 {
 public:
+    using ContourDataN = BasicContourData<N>;
+    using ContourPointN = BasicContourPoint<N>;
+    using DiscreteLevelSetN = BasicDiscreteLevelSet<N>;
+
     /**
      * @brief Constructor.
      *
      * @param params Configuration parameters for the region-based model.
      */
-    RegionGraySpeedModel(const RegionParams& params = RegionParams());
+    BasicRegionGraySpeedModel(const RegionParams& params = RegionParams());
 
     /// Destructor.
-    ~RegionGraySpeedModel() override = default;
+    ~BasicRegionGraySpeedModel() override = default;
 
     /**
      * @brief Initialize internal statistics from the input image and contour.
@@ -42,7 +49,7 @@ public:
      * @param image Input grayscale image.
      * @param cd Contour data.
      */
-    void onImageChanged(const ImageView& image, const ContourData& cd) override;
+    void onImageChanged(const AnyView<N>& image, const ContourDataN& cd) override;
 
     /**
      * @brief Update region means at the beginning of Cycle 1.
@@ -60,7 +67,7 @@ public:
      * @param point Contour point being switched.
      * @param direction Direction of the switch (in/out).
      */
-    void onSwitch(const ContourPoint& point, SwitchDirection direction) override;
+    void onSwitch(const ContourPointN& point, SwitchDirection direction) override;
 
     /**
      * @brief Compute external speed Fd for a contour point.
@@ -71,7 +78,7 @@ public:
      * @param point Contour point to update.
      * @param DiscreteLevelSet Unused here but required by interface.
      */
-    void computeSpeed(ContourPoint& point, const DiscreteLevelSet&) override;
+    void computeSpeed(ContourPointN& point, const DiscreteLevelSetN&) override;
 
     /**
      * @brief Fill diagnostic information.
@@ -97,8 +104,8 @@ public:
     }
 
 private:
-    /// Reference to the current image.
-    ImageView image_;
+    /// Reference to the current image (any supported pixel type).
+    AnyView<N> image_;
 
     /// Configuration parameters for the region-based model.
     const RegionParams params_;
@@ -123,6 +130,15 @@ private:
 
     /// Indicates whether initial means have been validated.
     bool initialMeansChecked_{false};
+
+    /// Sums the intensities over the image, and over the outside of the contour.
+    template <typename View>
+    void accumulate(const View& image, const DiscreteLevelSetN& phi);
 };
+
+using RegionGraySpeedModel = BasicRegionGraySpeedModel<2>;
+
+extern template class BasicRegionGraySpeedModel<2>;
+extern template class BasicRegionGraySpeedModel<3>;
 
 } // namespace fluvel_ip
