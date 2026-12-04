@@ -2669,18 +2669,13 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Image</source>
-        <translation>Imagen</translation>
+        <source>Volume</source>
+        <translation>Volumen</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
@@ -3137,13 +3132,13 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
-        <source>Image</source>
-        <translation>Imagen</translation>
+        <source>Volume</source>
+        <translation>Volumen</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
@@ -3157,8 +3152,8 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Segmentation</source>
+        <translation type="unfinished">Segmentación</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>

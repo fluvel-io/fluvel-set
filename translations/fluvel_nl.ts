@@ -2669,18 +2669,13 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Image</source>
-        <translation>Afbeelding</translation>
+        <source>Volume</source>
+        <translation>Volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
@@ -3137,13 +3132,13 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
-        <source>Image</source>
-        <translation>Afbeelding</translation>
+        <source>Volume</source>
+        <translation>Volume</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Toont de projectie van het volume. Verberg die om alleen het oppervlak van de segmentatie te zien.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
@@ -3157,8 +3152,8 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Segmentation</source>
+        <translation type="unfinished">Segmentatie</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>

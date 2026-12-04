@@ -80,8 +80,6 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     strengthLabel_->setMinimumWidth(40);
     strengthLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
-    auto* shellCaption = new QLabel(tr("Segmentation"), this);
-
     shellSlider_ = new QSlider(Qt::Horizontal, this);
     shellSlider_->setRange(0, 100);
     shellSlider_->setToolTip(tr("Opacity of the surface of the segmentation."));
@@ -90,21 +88,28 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     shellLabel_->setMinimumWidth(40);
     shellLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
-    auto* modeRow = new QHBoxLayout;
-    modeRow->addWidget(modeCombo_);
-    modeRow->addWidget(strengthSlider_, 1);
-    modeRow->addWidget(strengthLabel_);
-
     planesCheck_ = new QCheckBox(tr("Planes"), this);
     planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
 
-    imageCheck_ = new QCheckBox(tr("Image"), this);
+    imageCheck_ = new QCheckBox(tr("Volume"), this);
     imageCheck_->setToolTip(
-        tr("Show the projection of the volume. Hide it to see the surface of the segmentation "
-           "alone."));
+        tr("Show the volume. Hide it to see the surface of the segmentation alone."));
 
-    contourCheck_ = new QCheckBox(tr("Segmentation surface"), this);
+    contourCheck_ = new QCheckBox(tr("Segmentation"), this);
     contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
+
+    // The sliders of the two rows start at the same place.
+    const int checkWidth =
+        std::max(imageCheck_->sizeHint().width(), contourCheck_->sizeHint().width());
+    imageCheck_->setMinimumWidth(checkWidth);
+    contourCheck_->setMinimumWidth(checkWidth);
+
+    // One row per layer: its check box, then what it is made of.
+    auto* modeRow = new QHBoxLayout;
+    modeRow->addWidget(imageCheck_);
+    modeRow->addWidget(modeCombo_);
+    modeRow->addWidget(strengthSlider_, 1);
+    modeRow->addWidget(strengthLabel_);
 
     // Not exclusive by themselves, as in the MIP view: turning the volume by hand unchecks all
     // of them, and a click on the checked one puts the volume back.
@@ -147,9 +152,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     }
 
     directionRow->addStretch(1);
-    directionRow->addWidget(imageCheck_);
     directionRow->addWidget(planesCheck_);
-    directionRow->addWidget(contourCheck_);
 
     // Turning the volume by hand leaves the standard directions; a double click returns to the
     // oblique one.
@@ -184,7 +187,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
         layerCombo_->addItem(text, layer);
 
     auto* shellRow = new QHBoxLayout;
-    shellRow->addWidget(shellCaption);
+    shellRow->addWidget(contourCheck_);
     shellRow->addWidget(shellSlider_, 1);
     shellRow->addWidget(shellLabel_);
     shellRow->addWidget(layerCombo_);

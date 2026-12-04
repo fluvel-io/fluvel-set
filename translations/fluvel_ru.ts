@@ -2669,18 +2669,13 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Image</source>
-        <translation>Изображение</translation>
+        <source>Volume</source>
+        <translation>Объём</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Показывает проекцию объёма. Скройте её, чтобы видеть только поверхность сегментации.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Показывает проекцию объёма. Скройте её, чтобы видеть только поверхность сегментации.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
@@ -3137,13 +3132,13 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
-        <source>Image</source>
-        <translation>Изображение</translation>
+        <source>Volume</source>
+        <translation>Объём</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Показывает проекцию объёма. Скройте её, чтобы видеть только поверхность сегментации.</translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Показывает проекцию объёма. Скройте её, чтобы видеть только поверхность сегментации.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
@@ -3157,8 +3152,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Segmentation</source>
+        <translation type="unfinished">Сегментация</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>

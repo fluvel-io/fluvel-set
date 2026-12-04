@@ -2669,18 +2669,13 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Image</source>
-        <translation>Ảnh</translation>
+        <source>Volume</source>
+        <translation>Thể tích</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Hiển thị phép chiếu của thể tích. Ẩn đi để chỉ thấy bề mặt phân đoạn.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Hiển thị phép chiếu của thể tích. Ẩn đi để chỉ thấy bề mặt phân đoạn.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
@@ -3137,13 +3132,13 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
-        <source>Image</source>
-        <translation>Ảnh</translation>
+        <source>Volume</source>
+        <translation>Thể tích</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Hiển thị phép chiếu của thể tích. Ẩn đi để chỉ thấy bề mặt phân đoạn.</translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Hiển thị phép chiếu của thể tích. Ẩn đi để chỉ thấy bề mặt phân đoạn.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
@@ -3157,8 +3152,8 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Segmentation</source>
+        <translation type="unfinished">Phân đoạn</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>

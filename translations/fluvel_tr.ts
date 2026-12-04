@@ -2669,18 +2669,13 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="101"/>
-        <source>Image</source>
-        <translation>Görüntü</translation>
+        <source>Volume</source>
+        <translation>Hacim</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="103"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="106"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="107"/>
@@ -3137,13 +3132,13 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="292"/>
-        <source>Image</source>
-        <translation>Görüntü</translation>
+        <source>Volume</source>
+        <translation>Hacim</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="294"/>
-        <source>Show the projection of the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation>Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
+        <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
+        <translation type="unfinished">Hacmin izdüşümünü gösterir. Yalnızca bölütleme yüzeyini görmek için gizleyin.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="308"/>
@@ -3157,8 +3152,8 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
-        <source>Segmentation surface</source>
-        <translation type="unfinished"></translation>
+        <source>Segmentation</source>
+        <translation type="unfinished">Bölütleme</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>

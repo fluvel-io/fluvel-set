@@ -293,12 +293,10 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
 
     buttonRow->addStretch(1);
 
-    imageCheck_ = new QCheckBox(tr("Image"), this);
+    imageCheck_ = new QCheckBox(tr("Volume"), this);
     imageCheck_->setToolTip(
-        tr("Show the projection of the volume. Hide it to see the surface of the segmentation "
-           "alone."));
+        tr("Show the volume. Hide it to see the surface of the segmentation alone."));
     imageCheck_->setChecked(QSettings().value(kImageKey, true).toBool());
-    buttonRow->addWidget(imageCheck_);
 
     connect(imageCheck_, &QCheckBox::toggled, this,
             [this](bool shown)
@@ -321,10 +319,9 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
                 updatePlanes();
             });
 
-    contourCheck_ = new QCheckBox(tr("Segmentation surface"), this);
+    contourCheck_ = new QCheckBox(tr("Segmentation"), this);
     contourCheck_->setToolTip(tr("Show the surface of the segmentation, even inside the volume."));
     contourCheck_->setChecked(QSettings().value(kContourKey, true).toBool());
-    buttonRow->addWidget(contourCheck_);
 
     // The layers met along a ray, from the viewer (0, 1...) or from the back (-1, -2...).
     contourLayerCombo_ = new QComboBox(this);
@@ -349,7 +346,6 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     contourLayerCombo_->setCurrentIndex(
         std::max(0, contourLayerCombo_->findData(QSettings().value(kContourLayerKey, 0).toInt())));
     contourLayerCombo_->setEnabled(contourCheck_->isChecked());
-    buttonRow->addWidget(contourLayerCombo_);
 
     connect(contourLayerCombo_, &QComboBox::activated, this,
             [this](int index)
@@ -426,16 +422,30 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
                 setStrength(percent);
             });
 
+    // One row per layer: its check box, then what it is made of.
     auto* modeRow = new QHBoxLayout;
+    modeRow->addWidget(imageCheck_);
     modeRow->addWidget(modeCombo_);
     modeRow->addWidget(strengthSlider_, 1);
     modeRow->addWidget(strengthLabel_);
 
+    auto* contourRow = new QHBoxLayout;
+    contourRow->addWidget(contourCheck_);
+    contourRow->addStretch(1);
+    contourRow->addWidget(contourLayerCombo_);
+
+    // The sliders of the two rows start at the same place.
+    const int checkWidth =
+        std::max(imageCheck_->sizeHint().width(), contourCheck_->sizeHint().width());
+    imageCheck_->setMinimumWidth(checkWidth);
+    contourCheck_->setMinimumWidth(checkWidth);
+
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(viewer_, 1);
-    layout->addLayout(modeRow);
     layout->addLayout(buttonRow);
+    layout->addLayout(modeRow);
+    layout->addLayout(contourRow);
 
     // The oblique view is always the one at start: it shows the volume best.
     const QSettings settings;
