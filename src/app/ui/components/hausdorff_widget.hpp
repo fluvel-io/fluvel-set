@@ -21,12 +21,14 @@
 class QSpinBox;
 class QLabel;
 class QGroupBox;
+class QMenu;
 
 namespace fluvel
 {
 
 class ImageViewerWidget;
 class AnimatedPushButton;
+class RecentFilesMenu;
 
 /**
  * @brief Widget for shape extraction (one side of the Hausdorff comparison).
@@ -126,6 +128,10 @@ private:
     QLabel* nameLabel_{nullptr};
     ImageViewerWidget* imageViewer_{nullptr};
     AnimatedPushButton* openButton_{nullptr};
+
+    /// The images opened in this window (the list is shared by its two widgets).
+    QMenu* recentMenu_{nullptr};
+    RecentFilesMenu* recentImages_{nullptr};
 
     ColorSelectorWidget* colorSelector_{nullptr};
     fluvel_ip::Rgb_uc selectedColor_;

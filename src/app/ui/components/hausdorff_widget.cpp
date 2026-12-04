@@ -13,17 +13,22 @@
 #include "image_viewer_widget.hpp"
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
+#include "recent_files_menu.hpp"
 
+#include <QAction>
 #include <QDir>
 #include <QFileDialog>
 #include <QFormLayout>
 #include <QGroupBox>
+#include <QHBoxLayout>
 #include <QImageReader>
 #include <QLabel>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
 #include <QSpinBox>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <cassert>
@@ -33,6 +38,9 @@ namespace fluvel
 
 namespace
 {
+/// Images kept in the list of the recent ones (shared by the two widgets of the window).
+constexpr qsizetype kMaxRecentImages = 10;
+
 /// Presentation of the viewers of the Hausdorff window.
 ViewConfig hausdorffViewConfig()
 {
@@ -82,10 +90,42 @@ HausdorffWidget::HausdorffWidget(QWidget* parent)
     openButton_ = new AnimatedPushButton(tr("Open..."));
     openButton_->setIcon(openIcon);
 
+    // Next to the button: the images already opened in this window.
+    auto* recentButton = new QToolButton(this);
+    recentButton->setIcon(il::loadIcon(QIcon::ThemeIcon::DocumentOpenRecent,
+                                       ":/icons/file/document-open-recent-symbolic.svg"));
+    recentButton->setToolTip(tr("Recent images"));
+    recentButton->setPopupMode(QToolButton::InstantPopup);
+
+    recentMenu_ = new QMenu(recentButton);
+    recentButton->setMenu(recentMenu_);
+
+    // Shown only while the list is empty.
+    QAction* emptyAct = recentMenu_->addAction(tr("No recent image"));
+    emptyAct->setEnabled(false);
+
+    recentImages_ = new RecentFilesMenu(recentMenu_, "history/recent_hausdorff", kMaxRecentImages,
+                                        tr("Clear recent files"), this);
+
+    // The other widget of the window shares the list and may have changed it.
+    connect(recentMenu_, &QMenu::aboutToShow, this,
+            [this, emptyAct]
+            {
+                recentImages_->refresh();
+                emptyAct->setVisible(
+                    QSettings().value("history/recent_hausdorff").toStringList().isEmpty());
+            });
+
+    connect(recentImages_, &RecentFilesMenu::entryChosen, this, &HausdorffWidget::openDroppedImage);
+
+    auto* openRow = new QHBoxLayout;
+    openRow->addWidget(openButton_, 1);
+    openRow->addWidget(recentButton);
+
     QVBoxLayout* imgLayout = new QVBoxLayout;
     imgLayout->addWidget(nameLabel_);
     imgLayout->addWidget(imageViewer_);
-    imgLayout->addWidget(openButton_);
+    imgLayout->addLayout(openRow);
     QGroupBox* imgGroup = new QGroupBox(tr("Image") + " " + QString::number(idThis_));
     imgGroup->setLayout(imgLayout);
 
@@ -221,6 +261,8 @@ void HausdorffWidget::openImage()
     }
 
     refresh();
+
+    recentImages_->add(absoluteName_);
 
     QFileInfo fi(absoluteName_);
     QString name = fi.fileName();

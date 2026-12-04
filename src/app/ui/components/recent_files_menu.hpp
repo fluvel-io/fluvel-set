@@ -63,12 +63,14 @@ public:
     /// Puts an entry first in the list (an entry already there moves to the first place).
     void add(const QString& entry);
 
+    /// Reads the entries again: another menu may have changed the list since it was shown.
+    void refresh();
+
 signals:
     /// Emitted when the user chooses a recent entry.
     void entryChosen(const QString& entry);
 
 private:
-    void refresh();
     void clear();
 
     QString settingsKey_;
