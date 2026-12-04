@@ -568,11 +568,12 @@ void VolumeWindow::setupDocks()
 #endif
             });
 
-    // Default layout: 2 x 2, in the area on the left of the panel.
+    // Default layout, in the area on the left of the panel: the three slices in a column, and
+    // the projection (the 3D view or the MIP) taking the rest of the width.
     addDockWidget(Qt::LeftDockWidgetArea, axialDock);
-    splitDockWidget(axialDock, coronalDock, Qt::Horizontal);
-    splitDockWidget(axialDock, sagittalDock, Qt::Vertical);
-    splitDockWidget(coronalDock, mipDock, Qt::Vertical);
+    splitDockWidget(axialDock, mipDock, Qt::Horizontal);
+    splitDockWidget(axialDock, coronalDock, Qt::Vertical);
+    splitDockWidget(coronalDock, sagittalDock, Qt::Vertical);
 
     // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
     // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
@@ -581,6 +582,9 @@ void VolumeWindow::setupDocks()
     tabifyDockWidget(mipDock, viewer3dDock);
     viewer3dDock->raise();
 #endif
+
+    resizeDocks({axialDock, mipDock}, {28, 72}, Qt::Horizontal);
+    resizeDocks({axialDock, coronalDock, sagittalDock}, {1, 1, 1}, Qt::Vertical);
 
     // A double click on a view maximizes it, another one (or Escape) puts the layout back.
     connect(axialView_, &VolumeSliceView::toggleFullscreenRequested, this,
