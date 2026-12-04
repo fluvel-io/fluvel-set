@@ -51,6 +51,12 @@ public:
      */
     void setSide(int side);
 
+    /// Side of the (square) mini-map in pixels.
+    [[nodiscard]] int side() const
+    {
+        return side_;
+    }
+
     /**
      * @brief Sets the bounds of the scene represented by the mini-map.
      *

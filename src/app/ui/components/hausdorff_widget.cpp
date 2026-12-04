@@ -39,7 +39,6 @@ ViewConfig hausdorffViewConfig()
     ViewConfig view;
     view.algorithmOverlayEnabled = false;
     view.miniMapEnabled = true;
-    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
     return view;
 }
 } // namespace

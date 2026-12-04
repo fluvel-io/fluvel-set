@@ -219,7 +219,6 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     ViewConfig view;
     view.algorithmOverlayEnabled = true;
     view.miniMapEnabled = true;
-    view.miniMapSize = ViewConfig::kCompactMiniMapSize;
 
     viewer_ = new ImageViewerWidget(view, this);
     // The volume window takes the drops, wherever they fall on it.

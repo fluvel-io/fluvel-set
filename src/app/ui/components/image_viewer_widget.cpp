@@ -21,6 +21,7 @@
 #include <QTimer>
 #include <QWheelEvent>
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 
@@ -55,6 +56,12 @@ namespace fluvel
 
 namespace
 {
+/// The mini-map takes this share (in percent) of the smaller side of the view...
+constexpr int kMiniMapSharePercent{25};
+
+/// ...but never less than this side in pixels (it would not be readable).
+constexpr int kMinimumMiniMapSide{56};
+
 /// Presentation of a plain viewer: mini-map only, no algorithm overlay.
 fluvel::ViewConfig plainViewConfig()
 {
@@ -1079,11 +1086,7 @@ void ImageViewerWidget::applyViewConfig(const ViewConfig& view)
         refreshDisplayedPixmap();
 
     if (previousMiniMapSize != viewConfig_.miniMapSize)
-    {
-        miniMap_->setSide(viewConfig_.miniMapSize);
         positionMiniMap();
-        updateMiniMapThumbnail();
-    }
 
     updateViewOptions();
 
@@ -1237,6 +1240,19 @@ void ImageViewerWidget::updateMiniMap()
 void ImageViewerWidget::positionMiniMap()
 {
     constexpr int margin{10};
+
+    // The side follows the view: a share of its smaller side, between a minimum that stays
+    // readable and the largest side of the configuration (which wins when it is smaller).
+    const int smallerSide = std::min(viewport()->width(), viewport()->height());
+    const int largest = std::max(1, viewConfig_.miniMapSize);
+    const int side = std::clamp(smallerSide * kMiniMapSharePercent / 100,
+                                std::min(kMinimumMiniMapSide, largest), largest);
+
+    if (side != miniMap_->side())
+    {
+        miniMap_->setSide(side);
+        updateMiniMapThumbnail();
+    }
 
     miniMap_->move(viewport()->width() - miniMap_->width() - margin,
                    viewport()->height() - miniMap_->height() - margin);

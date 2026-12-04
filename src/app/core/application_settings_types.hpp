@@ -269,9 +269,6 @@ struct ViewConfig
     static constexpr bool kDefaultOverlayEnabled{true};
     static constexpr int kDefaultMiniMapSize{160};
 
-    /// Side of the mini-map in a window that shows several viewers (Hausdorff, volume).
-    static constexpr int kCompactMiniMapSize{100};
-
     /// Limit of the brightness and contrast adjustments (they go from -limit to +limit).
     static constexpr int kAdjustmentLimit{100};
 
@@ -290,8 +287,8 @@ struct ViewConfig
     bool algorithmOverlayEnabled{kDefaultOverlayEnabled};
     bool miniMapEnabled{kDefaultOverlayEnabled};
 
-    /// Side of the (square) mini-map in pixels. Not saved in the user settings:
-    /// a window that needs another size sets it when it builds its viewer.
+    /// Largest side of the (square) mini-map in pixels. The viewer makes it smaller in a small
+    /// view (a share of the view, see ImageViewerWidget). Not saved in the user settings.
     int miniMapSize{kDefaultMiniMapSize};
 };
 
