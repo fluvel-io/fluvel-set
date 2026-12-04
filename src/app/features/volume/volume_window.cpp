@@ -38,12 +38,14 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QGroupBox>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QMimeData>
 #include <QProgressDialog>
+#include <QScreen>
 #include <QSettings>
 #include <QShortcut>
 #include <QShowEvent>
@@ -79,6 +81,10 @@ namespace
 
 /// Version of the saved layout of the docks: a layout of another version is not restored.
 constexpr int kLayoutVersion = 4;
+
+/// Size of the window when no size was saved.
+constexpr int kDefaultWidth = 1300;
+constexpr int kDefaultHeight = 900;
 
 /// Width of the display panel: its own width, kept between these limits.
 constexpr int kPanelMinimumWidth = 240;
@@ -211,7 +217,18 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     : QMainWindow(parent)
 {
     setWindowTitle(tr("Volume"));
-    resize(1000, 750);
+
+    // Wide enough for the three slices, the 3D view and the display panel, but never larger than
+    // most of the screen. Set before the docks, which are sized from it; a saved size replaces it.
+    QSize size(kDefaultWidth, kDefaultHeight);
+
+    if (const QScreen* screen = QGuiApplication::primaryScreen())
+    {
+        const QRect available = screen->availableGeometry();
+        size = size.boundedTo(QSize(available.width() * 9 / 10, available.height() * 9 / 10));
+    }
+
+    resize(size);
 
     // The views are docks on the left; the display panel is the central widget (see setupDocks()).
     setDockNestingEnabled(true);
