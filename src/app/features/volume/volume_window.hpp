@@ -12,8 +12,10 @@
 #include <QMainWindow>
 #include <QPointer>
 
+#include <array>
 #include <functional>
 #include <memory>
+#include <optional>
 
 class QCloseEvent;
 class QDragEnterEvent;
@@ -95,6 +97,9 @@ private:
     void openVolumeFile();
     void openRawVolume();
 
+    /// Asks where to save, then writes the inside of the contour as a volume of 0 and 1.
+    void exportMask();
+
     /// Loads what the user asked in the dialogs, or what a recent entry describes.
     bool loadFolderAt(const QString& folder);
     bool loadVolumeFileAt(const QString& path);
@@ -123,6 +128,9 @@ private:
 
     /// Removes the contour shown on the slices.
     void clearSegmentation();
+
+    /// Enables the export of the mask when there is a contour to export.
+    void updateExportAction();
 
     /**
      * @brief Shows on the views the volume chosen by the display settings.
@@ -185,6 +193,11 @@ private:
     /// Last level set received, given again to the views when the shown volume changes.
     std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
 
+    /// Where the volume comes from (file or folder name), and where its first voxel is when the
+    /// file says it: what the export of the mask needs to name and place its file.
+    QString sourceName_;
+    std::optional<std::array<double, 3>> volumeOrigin_;
+
     VolumeDisplayWidget* displayWidget_{nullptr};
 
     /// Display settings: the central widget of the window (the views are docks on its left), the
@@ -225,6 +238,7 @@ private:
     QAction* openFolderAct_{nullptr};
     QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
+    QAction* exportMaskAct_{nullptr};
 
     static constexpr qsizetype kMaxRecentVolumes{5};
     RecentFilesMenu* recentVolumes_{nullptr};

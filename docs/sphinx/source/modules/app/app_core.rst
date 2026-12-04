@@ -139,6 +139,8 @@ Volumes
 
 .. doxygenfile:: volume_loader.hpp
 
+.. doxygenfile:: volume_writer.hpp
+
 .. doxygenfile:: volume_preprocess.hpp
 
 

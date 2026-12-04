@@ -21,6 +21,7 @@
 #include "volume_projection_view.hpp"
 #include "volume_settings_dialog.hpp"
 #include "volume_slice_view.hpp"
+#include "volume_writer.hpp"
 
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
@@ -59,7 +60,9 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <utility>
+#include <vector>
 
 namespace
 {
@@ -270,6 +273,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 }
 
                 lastPhi_ = phi;
+                updateExportAction();
 
                 axialView_->setLevelSet(phi);
                 coronalView_->setLevelSet(phi);
@@ -743,10 +747,20 @@ void VolumeWindow::setupMenus()
 
     connect(recentVolumes_, &RecentFilesMenu::entryChosen, this, &VolumeWindow::openRecentEntry);
 
+    exportMaskAct_ = new QAction(tr("&Export mask..."), this);
+    exportMaskAct_->setStatusTip(
+        tr("Save the inside of the contour as a volume (1 inside, 0 outside) "
+           "with the geometry of the loaded volume."));
+    exportMaskAct_->setEnabled(false);
+
+    fileMenu->addSeparator();
+    fileMenu->addAction(exportMaskAct_);
+
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
     connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
     connect(openRawAct_, &QAction::triggered, this, &VolumeWindow::openRawVolume);
+    connect(exportMaskAct_, &QAction::triggered, this, &VolumeWindow::exportMask);
 }
 
 void VolumeWindow::openImageSeries()
@@ -961,6 +975,9 @@ bool VolumeWindow::runLoad(
     }
 
     setVolume(result.volume);
+
+    sourceName_ = sourceName;
+    volumeOrigin_ = result.origin;
 
     setTitleFor(sourceName);
 
@@ -1197,6 +1214,7 @@ void VolumeWindow::updateButtonIcons(WorkerState state)
 void VolumeWindow::clearSegmentation()
 {
     lastPhi_.reset();
+    updateExportAction();
 
     axialView_->setLevelSet(nullptr);
     coronalView_->setLevelSet(nullptr);
@@ -1205,6 +1223,154 @@ void VolumeWindow::clearSegmentation()
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     view3d_->setLevelSet(nullptr);
 #endif
+}
+
+void VolumeWindow::updateExportAction()
+{
+    if (exportMaskAct_)
+        exportMaskAct_->setEnabled(lastPhi_ != nullptr && volume_ != nullptr);
+}
+
+void VolumeWindow::exportMask()
+{
+    if (!lastPhi_ || !volume_)
+        return;
+
+    namespace vf = volume_formats;
+
+    const bool compressed = vf::compressionAvailable();
+
+    const QString nrrdFilter = QStringLiteral("NRRD (*.nrrd)");
+    const QString niftiGzFilter = QStringLiteral("NIfTI (*.nii.gz)");
+    const QString niftiFilter = QStringLiteral("NIfTI (*.nii)");
+
+    QStringList filters{nrrdFilter};
+
+    if (compressed)
+        filters << niftiGzFilter;
+
+    filters << niftiFilter;
+
+    // The mask is saved in the family of the volume that was read, NRRD for the others.
+    const QString lowerName = sourceName_.toLower();
+    const bool niftiSource =
+        lowerName.endsWith(QLatin1String(".nii")) || lowerName.endsWith(QLatin1String(".nii.gz"));
+
+    QString selectedFilter = niftiSource ? (compressed ? niftiGzFilter : niftiFilter) : nrrdFilter;
+
+    const QString baseName = sourceName_.isEmpty() ? QStringLiteral("volume")
+                                                   : QFileInfo(sourceName_).completeBaseName();
+
+    // "volume.nii.gz" has the complete base name "volume.nii": the second suffix goes too.
+    const QString stem = baseName.endsWith(QLatin1String(".nii"), Qt::CaseInsensitive)
+                             ? baseName.chopped(4)
+                             : baseName;
+
+    const QString suffix = selectedFilter == nrrdFilter      ? QStringLiteral(".nrrd")
+                           : selectedFilter == niftiGzFilter ? QStringLiteral(".nii.gz")
+                                                             : QStringLiteral(".nii");
+
+    QSettings settings;
+    const QString directory =
+        settings
+            .value("history/last_mask_directory",
+                   settings.value("history/last_volume_directory", QDir::homePath()))
+            .toString();
+
+    QString path = QFileDialog::getSaveFileName(
+        this, tr("Export mask"),
+        QDir(directory).absoluteFilePath(stem + QStringLiteral("_mask") + suffix),
+        filters.join(QStringLiteral(";;")), &selectedFilter);
+
+    if (path.isEmpty())
+        return;
+
+    // A name without a known extension gets the one of the chosen format.
+    if (!vf::formatOfPath(path))
+    {
+        path += selectedFilter == nrrdFilter      ? QStringLiteral(".nrrd")
+                : selectedFilter == niftiGzFilter ? QStringLiteral(".nii.gz")
+                                                  : QStringLiteral(".nii");
+    }
+
+    settings.setValue("history/last_mask_directory", QFileInfo(path).absolutePath());
+
+    const auto format = *vf::formatOfPath(path);
+
+    if (format == vf::FileFormat::Nifti &&
+        path.endsWith(QLatin1String(".gz"), Qt::CaseInsensitive) && !compressed)
+    {
+        QMessageBox::warning(this, tr("Error"), tr("This version cannot write compressed files."));
+        return;
+    }
+
+    const auto& phi = *lastPhi_;
+
+    const int width = volume_->width();
+    const int height = volume_->height();
+    const int depth = volume_->depth();
+
+    if (phi.width() <= 0 || phi.height() <= 0 || phi.depth() <= 0 || phi.width() > width ||
+        phi.height() > height || phi.depth() > depth)
+        return;
+
+    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+
+    // The level set can be smaller than the volume (downscale): each of its voxels covers a
+    // block of voxels, found as the views do (see VolumeSliceView::refreshContour()).
+    const auto indexMap = [](int volumeSize, int phiSize)
+    {
+        std::vector<int> map(static_cast<std::size_t>(volumeSize));
+        const double ratio = static_cast<double>(volumeSize) / phiSize;
+
+        for (int i = 0; i < volumeSize; ++i)
+            map[static_cast<std::size_t>(i)] = std::min(phiSize - 1, static_cast<int>(i / ratio));
+
+        return map;
+    };
+
+    const std::vector<int> mapX = indexMap(width, phi.width());
+    const std::vector<int> mapY = indexMap(height, phi.height());
+    const std::vector<int> mapZ = indexMap(depth, phi.depth());
+
+    std::vector<std::uint8_t> mask(static_cast<std::size_t>(width) * height * depth);
+    std::size_t next = 0;
+
+    for (int z = 0; z < depth; ++z)
+    {
+        for (int y = 0; y < height; ++y)
+        {
+            for (int x = 0; x < width; ++x)
+            {
+                // The inside region and its boundary are negative, the outside is positive.
+                const auto value = static_cast<std::int8_t>(
+                    phi.at(mapX[static_cast<std::size_t>(x)], mapY[static_cast<std::size_t>(y)],
+                           mapZ[static_cast<std::size_t>(z)]));
+
+                mask[next++] = value < 0 ? 1 : 0;
+            }
+        }
+    }
+
+    vf::MaskGeometry geometry;
+    geometry.width = width;
+    geometry.height = height;
+    geometry.depth = depth;
+    geometry.spacing = volume_->spacing();
+    geometry.orientation = volume_->orientation();
+    geometry.origin = volumeOrigin_;
+
+    const QString problem = vf::writeMask(path, format, geometry, mask);
+
+    QGuiApplication::restoreOverrideCursor();
+
+    if (!problem.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), problem);
+        return;
+    }
+
+    statusBar()->showMessage(tr("Mask exported: %1").arg(QDir::toNativeSeparators(path)), 12000);
 }
 
 void VolumeWindow::updateShownVolume(bool keepPosition)
@@ -1285,6 +1451,10 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     volume_ = std::move(volume);
     processed_.reset();
     shown_.reset();
+
+    // What comes with a loaded volume is set by the loading, once the volume is shown.
+    sourceName_.clear();
+    volumeOrigin_.reset();
 
     clearSegmentation();
 
