@@ -576,8 +576,9 @@ void VolumeWindow::setupDocks()
     splitDockWidget(coronalDock, sagittalDock, Qt::Vertical);
 
     // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
-    // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
-    // layout saved by the user is restored afterwards and keeps their choice.
+    // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). The
+    // MIP is closed at start then, and shown again in that case. A layout saved by the user is
+    // restored afterwards and keeps their choice.
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     tabifyDockWidget(mipDock, viewer3dDock);
     viewer3dDock->raise();
@@ -585,6 +586,10 @@ void VolumeWindow::setupDocks()
 
     resizeDocks({axialDock, mipDock}, {28, 72}, Qt::Horizontal);
     resizeDocks({axialDock, coronalDock, sagittalDock}, {1, 1, 1}, Qt::Vertical);
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    mipDock->hide();
+#endif
 
     // A double click on a view maximizes it, another one (or Escape) puts the layout back.
     connect(axialView_, &VolumeSliceView::toggleFullscreenRequested, this,
@@ -626,6 +631,7 @@ void VolumeWindow::setupDocks()
                 if (!viewer3dDock->isVisible())
                     return;
 
+                mipDock->show();
                 mipDock->raise();
                 statusBar()->showMessage(
                     tr("The 3D view cannot show this volume: the MIP is shown instead."), 8000);
