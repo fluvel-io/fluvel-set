@@ -156,6 +156,7 @@ private:
     void setupDocks();
 
     /// Shows or hides the display panel with a short slide (the width goes from 0 to its own).
+    /// The button of the control bar and the View menu follow it.
     void setDisplayPanelVisible(bool visible);
 
     /**
@@ -186,9 +187,11 @@ private:
 
     VolumeDisplayWidget* displayWidget_{nullptr};
 
-    /// Dock of the display settings (on the right), its content and the slide that shows it.
-    QPointer<QDockWidget> panelDock_;
+    /// Display settings: the central widget of the window (the views are docks on its left), the
+    /// slide that shows it, and whether it is shown (or going to be, when a slide is running).
     QWidget* panelContent_{nullptr};
+    QAction* displayPanelAct_{nullptr};
+    bool panelShown_{true};
     QComboBox* paletteCombo_{nullptr};
     QVariantAnimation* panelAnimation_{nullptr};
     int panelWidth_{0};

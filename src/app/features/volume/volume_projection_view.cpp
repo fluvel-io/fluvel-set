@@ -49,15 +49,19 @@ namespace
 /// The gray image seen through a table of 256 colors (the image itself when the table is empty).
 QImage coloredImage(const QImage& gray, const QVector<QRgb>& table)
 {
-    if (table.isEmpty() || gray.format() != QImage::Format_Grayscale8)
+    if (table.isEmpty())
         return gray;
 
-    QImage indexed(gray.width(), gray.height(), QImage::Format_Indexed8);
+    const QImage source = gray.format() == QImage::Format_Grayscale8
+                              ? gray
+                              : gray.convertToFormat(QImage::Format_Grayscale8);
+
+    QImage indexed(source.width(), source.height(), QImage::Format_Indexed8);
     indexed.setColorTable(table);
 
-    for (int y = 0; y < gray.height(); ++y)
-        std::memcpy(indexed.scanLine(y), gray.constScanLine(y),
-                    static_cast<std::size_t>(gray.width()));
+    for (int y = 0; y < source.height(); ++y)
+        std::memcpy(indexed.scanLine(y), source.constScanLine(y),
+                    static_cast<std::size_t>(source.width()));
 
     return indexed.convertToFormat(QImage::Format_RGB32);
 }
@@ -1110,19 +1114,20 @@ void VolumeProjectionView::updateCanvas()
     if (!imageCheck_->isChecked())
         image.fill(Qt::black);
 
-    // A fast image has fewer pixels than the final one: give them the same size so that the
-    // zoom of the viewer does not jump when the final image replaces it.
-    const int fullSide = imageGeometry(*volume_, kMaxImageSide).side;
-    if (image.width() != fullSide)
-        image = image.scaledToWidth(fullSide, Qt::SmoothTransformation);
-
     // The colors follow the contrast window. A surface is made of brightnesses, not of values, and
-    // a hidden image is black: both stay gray.
+    // a hidden image is black: both stay gray. This comes before the resizing below, which turns
+    // the gray levels into another format.
     if (projectionMode_ != fluvel_ip::RenderMode::Surface && imageCheck_->isChecked())
     {
         const VolumePalette palette = resolvedPalette(palette_, *volume_);
         image = coloredImage(image, paletteColorTable(paletteStops(palette, window_)));
     }
+
+    // A fast image has fewer pixels than the final one: give them the same size so that the
+    // zoom of the viewer does not jump when the final image replaces it.
+    const int fullSide = imageGeometry(*volume_, kMaxImageSide).side;
+    if (image.width() != fullSide)
+        image = image.scaledToWidth(fullSide, Qt::SmoothTransformation);
 
     viewer_->setImage(image);
     viewer_->setText(windowDescription(window_));

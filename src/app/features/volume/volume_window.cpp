@@ -78,7 +78,7 @@ namespace
 {
 
 /// Version of the saved layout of the docks: a layout of another version is not restored.
-constexpr int kLayoutVersion = 3;
+constexpr int kLayoutVersion = 4;
 
 /// Width of the display panel: its own width, kept between these limits.
 constexpr int kPanelMinimumWidth = 240;
@@ -213,10 +213,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     setWindowTitle(tr("Volume"));
     resize(1000, 750);
 
-    // The docks fill the whole window: the central widget is kept empty and collapsed.
-    auto* central = new QWidget(this);
-    central->setMaximumSize(0, 0);
-    setCentralWidget(central);
+    // The views are docks on the left; the display panel is the central widget (see setupDocks()).
     setDockNestingEnabled(true);
 
     // A drop anywhere on the window opens a volume. The viewers do not take drops themselves.
@@ -326,16 +323,15 @@ VolumeWindow::~VolumeWindow() = default;
 
 void VolumeWindow::setDisplayPanelVisible(bool visible)
 {
-    if (!panelDock_ || !panelContent_)
+    if (!panelContent_ || panelShown_ == visible)
         return;
 
-    // What the panel is going to be: the end of the slide when one is running.
-    const bool sliding = panelAnimation_ && panelAnimation_->state() == QAbstractAnimation::Running;
-    const bool wasShown =
-        sliding ? panelAnimation_->endValue().toInt() > 0 : panelDock_->isVisible();
+    panelShown_ = visible;
+    QSettings().setValue("volume/display_panel", visible);
 
-    if (wasShown == visible)
-        return;
+    // The button and the menu follow, whoever asked.
+    configurationActions_->setDisplayPanelChecked(visible);
+    displayPanelAct_->setChecked(visible);
 
     if (!panelAnimation_)
     {
@@ -351,26 +347,28 @@ void VolumeWindow::setDisplayPanelVisible(bool visible)
         connect(panelAnimation_, &QVariantAnimation::finished, this,
                 [this]
                 {
-                    const bool opened = panelAnimation_->endValue().toInt() > 0;
-
                     panelContent_->setFixedWidth(panelWidth_);
-
-                    if (!opened)
-                        panelDock_->hide();
+                    panelContent_->setVisible(panelShown_);
                 });
     }
 
     panelAnimation_->stop();
 
+    // Nothing to slide while the window is not on screen.
+    if (!isVisible())
+    {
+        panelContent_->setFixedWidth(panelWidth_);
+        panelContent_->setVisible(visible);
+        return;
+    }
+
     // Shown at width 0 and widened, or narrowed to 0 and hidden. A slide that was running goes on
     // from where it stopped.
-    const int start = panelDock_->isVisible() ? panelContent_->width() : 0;
+    const int start = panelContent_->isVisible() ? panelContent_->width() : 0;
     const int end = visible ? panelWidth_ : 0;
 
     panelContent_->setFixedWidth(start);
-
-    if (visible)
-        panelDock_->show();
+    panelContent_->show();
 
     panelAnimation_->setStartValue(start);
     panelAnimation_->setEndValue(end);
@@ -468,19 +466,16 @@ void VolumeWindow::setupDocks()
     panelLayout->addWidget(displayWidget_);
     panelLayout->addStretch();
 
-    // The panel keeps its own width (a dock would otherwise share the window with the views).
+    // The panel keeps its own width. As the central widget it takes that width and the docks of
+    // the views take the rest of the window, whatever the size of the window: nothing is left
+    // empty and nothing waits for a resize to be laid out.
     panelWidth_ = std::clamp(panel->sizeHint().width(), kPanelMinimumWidth, kPanelMaximumWidth);
     panel->setFixedWidth(panelWidth_);
     panelContent_ = panel;
+    setCentralWidget(panel);
 
-    auto* panelDock = new QDockWidget(tr("Display panel"), this);
-    panelDock->setObjectName("volume_dock_panel");
-    panelDock->setWidget(panel);
-    panelDock_ = panelDock;
-
-    // Fixed on the right, without title bar: it is shown or hidden, not moved.
-    panelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    panelDock->setTitleBarWidget(new QWidget(panelDock));
+    panelShown_ = QSettings().value("volume/display_panel", true).toBool();
+    panel->setVisible(panelShown_);
 
     // The three slice views look at the same point.
     cursor_ = new VolumeCursor(this);
@@ -573,12 +568,11 @@ void VolumeWindow::setupDocks()
 #endif
             });
 
-    // Default layout: 2 x 2.
-    addDockWidget(Qt::TopDockWidgetArea, axialDock);
+    // Default layout: 2 x 2, in the area on the left of the panel.
+    addDockWidget(Qt::LeftDockWidgetArea, axialDock);
     splitDockWidget(axialDock, coronalDock, Qt::Horizontal);
-
-    addDockWidget(Qt::BottomDockWidgetArea, sagittalDock);
-    splitDockWidget(sagittalDock, mipDock, Qt::Horizontal);
+    splitDockWidget(axialDock, sagittalDock, Qt::Vertical);
+    splitDockWidget(coronalDock, mipDock, Qt::Vertical);
 
     // The 3D view shares the tab of the MIP and is the one shown at start. It is replaced by the
     // MIP if it cannot show the volume (the graphics card, a volume larger than a texture). A
@@ -634,28 +628,26 @@ void VolumeWindow::setupDocks()
             });
 #endif
 
-    // The panel takes the whole height of the right side, next to the 2 x 2 grid of the views.
-    addDockWidget(Qt::RightDockWidgetArea, panelDock);
-    setCorner(Qt::TopRightCorner, Qt::RightDockWidgetArea);
-    setCorner(Qt::BottomRightCorner, Qt::RightDockWidgetArea);
+    // The display button of the control bar and the View menu show or hide the panel.
+    displayPanelAct_ = new QAction(tr("&Display panel"), this);
+    displayPanelAct_->setCheckable(true);
+    displayPanelAct_->setChecked(panelShown_);
 
-    // The display button of the control bar shows or hides the panel, and follows it.
+    connect(displayPanelAct_, &QAction::toggled, this, &VolumeWindow::setDisplayPanelVisible);
     connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, this,
             &VolumeWindow::setDisplayPanelVisible);
 
-    connect(panelDock, &QDockWidget::visibilityChanged, configurationActions_,
-            &ConfigurationActionsWidget::setDisplayPanelChecked);
-
-    configurationActions_->setDisplayPanelChecked(panelDock->isVisible());
+    configurationActions_->setDisplayPanelChecked(panelShown_);
 
     // The View menu shows or hides each dock, so a closed dock can always be brought back.
     auto* viewMenu = menuBar()->addMenu(tr("&View"));
+    viewMenu->addAction(displayPanelAct_);
+    viewMenu->addSeparator();
 
     QList<QDockWidget*> docks{axialDock, coronalDock, sagittalDock, mipDock};
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     docks.append(viewer3dDock);
 #endif
-    docks.append(panelDock);
 
     for (QDockWidget* dock : docks)
         viewMenu->addAction(dock->toggleViewAction());
@@ -1443,6 +1435,13 @@ void VolumeWindow::toggleFocusedView(QWidget* source)
     menuBar()->hide();
     statusBar()->hide();
 
+    // The panel goes too, with the slide it may be doing.
+    if (panelAnimation_)
+        panelAnimation_->stop();
+
+    panelContent_->setFixedWidth(panelWidth_);
+    panelContent_->hide();
+
     // The whole window is for the view: no title bar.
     dock->setTitleBarWidget(new QWidget(dock));
 
@@ -1468,6 +1467,7 @@ void VolumeWindow::leaveFocusedView()
 
     menuBar()->show();
     statusBar()->show();
+    panelContent_->setVisible(panelShown_);
 
     if (focusWasMaximized_)
         showMaximized();
