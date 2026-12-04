@@ -8,6 +8,7 @@
 #include <QString>
 #include <QStringList>
 
+#include <array>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -29,6 +30,10 @@ struct Result
     /// What the user should know about the volume that was read (empty when nothing): for
     /// example that the voxels were converted to another type.
     QString note;
+
+    /// Position in millimeters of the first voxel (x right, y anterior, z superior), when the
+    /// file gives it: used to write a mask that has the geometry of the volume.
+    std::optional<std::array<double, 3>> origin;
 
     bool cancelled{false};
 

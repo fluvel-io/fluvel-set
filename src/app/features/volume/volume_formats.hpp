@@ -11,6 +11,7 @@
 #include <QtGlobal>
 
 #include <array>
+#include <optional>
 
 /**
  * @file volume_formats.hpp
@@ -23,7 +24,8 @@
  * The direction of the axes relative to the patient is read when it is given and each axis of the
  * file follows an axis of the patient (see VolumeOrientation): the axes are put in the order of
  * the patient, and a slight tilt is ignored. A volume without orientation, or with axes too
- * oblique to tell, is shown as it is stored. The origin is not used.
+ * oblique to tell, is shown as it is stored. The origin is only kept to write a volume that
+ * has the same geometry (a mask): it does not change what is shown.
  */
 namespace fluvel::volume_formats
 {
@@ -85,6 +87,12 @@ struct Header
     std::array<int, 3> axisOrder{0, 1, 2};
 
     VolumeOrientation orientation;
+
+    /**
+     * @brief Position in millimeters of the center of the first voxel (x right, y anterior,
+     * z superior), when the file gives it and its orientation is known.
+     */
+    std::optional<std::array<double, 3>> origin;
 
     Compression compression{Compression::None};
 

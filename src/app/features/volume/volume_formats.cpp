@@ -303,6 +303,13 @@ std::optional<SpaceAxes> parseNrrdSpace(const QString& text)
     return SpaceAxes{s[0] == 'r', s[1] == 'a', s[2] == 's'};
 }
 
+/// The point "(x,y,z)" of a NRRD "space origin" field.
+std::optional<std::array<double, 3>> parseNrrdPoint(const QString& text)
+{
+    const QString inner = text.trimmed().remove('(').remove(')').replace(',', ' ');
+    return parseNumbers(inner);
+}
+
 /**
  * @brief Axes of the volume from the "space" and "space directions" fields of a NRRD header.
  *
@@ -450,6 +457,7 @@ Header parseNrrdHeader(const QByteArray& bytes)
     QString endian;
     QString directions;
     QString space;
+    QString spaceOrigin;
     QString spacings;
     QString byteSkipText;
     QString lineSkipText;
@@ -485,6 +493,8 @@ Header parseNrrdHeader(const QByteArray& bytes)
             directions = value;
         else if (key == "space")
             space = value;
+        else if (key == "space origin")
+            spaceOrigin = value;
         else if (key == "spacings")
             spacings = value;
         else if (key == "byte skip")
@@ -578,6 +588,16 @@ Header parseNrrdHeader(const QByteArray& bytes)
     {
         h.orientation = axes->orientation;
         h.axisOrder = axes->order;
+
+        // The origin is in the space of the file: turned to right, anterior and superior.
+        if (const auto point = parseNrrdPoint(spaceOrigin))
+        {
+            const auto named = parseNrrdSpace(space);
+
+            h.origin = std::array<double, 3>{(*point)[0] * (named->xIsRight ? 1.0 : -1.0),
+                                             (*point)[1] * (named->yIsAnterior ? 1.0 : -1.0),
+                                             (*point)[2] * (named->zIsSuperior ? 1.0 : -1.0)};
+        }
     }
 
     if (!dataFile.isEmpty())
@@ -644,6 +664,7 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     QString spacing;
     QString elementSize;
     QString anatomicalOrientation;
+    QString offset;
     QString byteOrderMsb;
     QString binaryData;
     QString compressed;
@@ -687,6 +708,8 @@ Header parseMetaImageHeader(const QByteArray& bytes)
                 elementSize = value;
             else if (key == "anatomicalorientation")
                 anatomicalOrientation = value;
+            else if (key == "offset" || key == "position" || key == "origin")
+                offset = value;
             else if (key == "elementbyteordermsb" || key == "binarydatabyteordermsb")
                 byteOrderMsb = value;
             else if (key == "binarydata")
@@ -776,6 +799,11 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     {
         h.orientation = axes->orientation;
         h.axisOrder = axes->order;
+
+        // MetaImage positions are in the LPS space of ITK: x and y are turned to right and
+        // anterior.
+        if (const auto point = parseNumbers(offset))
+            h.origin = std::array<double, 3>{-(*point)[0], -(*point)[1], (*point)[2]};
     }
 
     if (dataFile.compare(QLatin1String("LOCAL"), Qt::CaseInsensitive) != 0)
@@ -983,11 +1011,17 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
     double m[3][3] = {};
     bool known = false;
 
+    std::array<double, 3> offsets{};
+
     if (r.int16At(254) > 0)
     {
         for (int row = 0; row < 3; ++row)
+        {
             for (int col = 0; col < 3; ++col)
                 m[row][col] = r.floatAt(280 + 16 * row + 4 * col);
+
+            offsets[static_cast<std::size_t>(row)] = r.floatAt(280 + 16 * row + 12);
+        }
 
         known = true;
     }
@@ -1006,6 +1040,9 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
 
         const double scale[3] = {h.spacing.x, h.spacing.y, h.spacing.z * qfac};
 
+        for (int axis = 0; axis < 3; ++axis)
+            offsets[static_cast<std::size_t>(axis)] = r.floatAt(268 + 4 * axis);
+
         for (int row = 0; row < 3; ++row)
             for (int col = 0; col < 3; ++col)
                 m[row][col] = rotation[row][col] * scale[col];
@@ -1020,6 +1057,16 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
         {
             h.orientation = axes->orientation;
             h.axisOrder = axes->order;
+
+            // The offsets are in millimeters (or in the unit of the file) and already in the
+            // right, anterior, superior space of NIfTI.
+            if (std::isfinite(offsets[0]) && std::isfinite(offsets[1]) &&
+                std::isfinite(offsets[2]))
+            {
+                h.origin = std::array<double, 3>{offsets[0] * toMillimeters,
+                                                 offsets[1] * toMillimeters,
+                                                 offsets[2] * toMillimeters};
+            }
         }
     }
 

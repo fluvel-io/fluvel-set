@@ -657,12 +657,14 @@ QByteArray readHeaderBytes(QFile& file)
 Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header,
                         const ProgressCallback& progress)
 {
-    if (header.storedAsDouble)
-        return readConvertedAs<double>(source, header, progress);
+    Result r = header.storedAsDouble
+                   ? readConvertedAs<double>(source, header, progress)
+                   : readVoxelsOfType(source, header.type, header.width, header.height,
+                                      header.depth, header.bigEndian, header.spacing,
+                                      header.orientation, progress, header.axisOrder);
 
-    return readVoxelsOfType(source, header.type, header.width, header.height, header.depth,
-                            header.bigEndian, header.spacing, header.orientation, progress,
-                            header.axisOrder);
+    r.origin = header.origin;
+    return r;
 }
 
 /// Loads the voxels described by a header, from the header file itself or a data file.
