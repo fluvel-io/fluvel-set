@@ -527,7 +527,7 @@ QString AboutDialog::volumeFormatsSection()
 {
     QString html;
 
-    html += "<div style='margin-bottom:4px;'><b>" + tr("Volume formats") + "</b></div>";
+    html += "<div style='margin-bottom:4px;'><b>" + tr("Volumes") + "</b></div>";
 
     html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
     html += tr("Volumes are read by Fluvel Set. Image series and folders use the image formats "
@@ -614,7 +614,7 @@ QString AboutDialog::buildTechnicalSection()
     html += "<div style='font-size:11pt; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" +
             tr("Formats") + "</div>";
 
-    html += "<div style='margin-bottom:4px;'><b>" + tr("Image formats") + "</b></div>";
+    html += "<div style='margin-bottom:4px;'><b>" + tr("Images") + "</b></div>";
 
     html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
     html += tr("Image format support is provided by Qt image format plugins.") + "<br>";

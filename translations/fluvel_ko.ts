@@ -360,11 +360,6 @@ R: %3  G: %4  B: %5</translation>
         <translation>설정 디렉터리</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
-        <source>Image formats</source>
-        <translation>이미지 형식</translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>이미지 형식 지원은 Qt 이미지 형식 플러그인이 제공합니다.</translation>
@@ -513,11 +508,6 @@ R: %3  G: %4  B: %5</translation>
         <translation>빌드 지문</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
-        <source>Volume formats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volumes are read by Fluvel Set. Image series and folders use the image formats above.</source>
         <translation type="unfinished"></translation>
@@ -597,6 +587,16 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="518"/>
         <source>Media source</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
+        <source>Images</source>
+        <translation>이미지</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
+        <source>Volumes</source>
+        <translation>볼륨</translation>
     </message>
 </context>
 <context>

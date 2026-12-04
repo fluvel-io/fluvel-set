@@ -360,11 +360,6 @@ R: %3  G: %4  B: %5</translation>
         <translation>設定ディレクトリ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
-        <source>Image formats</source>
-        <translation>画像形式</translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>画像形式のサポートは、Qt の画像形式プラグインによって提供されます。</translation>
@@ -513,11 +508,6 @@ R: %3  G: %4  B: %5</translation>
         <translation>ビルドのフィンガープリント</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
-        <source>Volume formats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volumes are read by Fluvel Set. Image series and folders use the image formats above.</source>
         <translation type="unfinished"></translation>
@@ -597,6 +587,16 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="518"/>
         <source>Media source</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
+        <source>Images</source>
+        <translation>画像</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
+        <source>Volumes</source>
+        <translation>ボリューム</translation>
     </message>
 </context>
 <context>
