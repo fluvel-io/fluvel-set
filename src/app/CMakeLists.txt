@@ -360,6 +360,8 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_formats.hpp
         ${VOLUME_DIR}/volume_loader.cpp
         ${VOLUME_DIR}/volume_loader.hpp
+        ${VOLUME_DIR}/volume_writer.cpp
+        ${VOLUME_DIR}/volume_writer.hpp
     )
 endif()
 
