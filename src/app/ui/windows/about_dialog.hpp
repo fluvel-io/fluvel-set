@@ -39,6 +39,9 @@ private:
     void openHomepage();
     QString buildTechnicalSection();
 
+    /// The features that this build has (the options switched on, and their libraries found).
+    QString featuresSection();
+
     /// The volume formats of this build (only defined with the volume session).
     QString volumeFormatsSection();
 

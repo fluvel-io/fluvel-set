@@ -467,6 +467,61 @@ void AboutDialog::openHomepage()
     QDesktopServices::openUrl(QUrl(kProjectUrl, QUrl::TolerantMode));
 }
 
+QString AboutDialog::featuresSection()
+{
+    // The options that were switched on, and whose library was found, at build time.
+    const auto line = [this](const QString& name, bool available)
+    {
+        return name + ": " + (available ? tr("available") : tr("not available in this build")) +
+               "<br>";
+    };
+
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
+    constexpr bool volume = true;
+#else
+    constexpr bool volume = false;
+#endif
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    constexpr bool rendering3d = true;
+#else
+    constexpr bool rendering3d = false;
+#endif
+
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
+    constexpr bool camera = true;
+#else
+    constexpr bool camera = false;
+#endif
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    constexpr bool media = true;
+#else
+    constexpr bool media = false;
+#endif
+
+#ifdef FLUVEL_USE_FFMPEG
+    constexpr bool videoExport = true;
+#else
+    constexpr bool videoExport = false;
+#endif
+
+    QString html;
+
+    html += "<div style='font-size:11pt; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" +
+            tr("Features") + "</div>";
+
+    html += "<div style='font-family:monospace; margin-bottom:8px;'>";
+    html += line(tr("Volume session"), volume);
+    html += line(tr("3D rendering"), rendering3d);
+    html += line(tr("Camera source"), camera);
+    html += line(tr("Media source"), media);
+    html += line(tr("Video export"), videoExport);
+    html += "</div>";
+
+    return html;
+}
+
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
 QString AboutDialog::volumeFormatsSection()
 {
@@ -490,16 +545,9 @@ QString AboutDialog::volumeFormatsSection()
 
     // The compressed volumes are read with zlib, which is optional at build time.
 #ifdef FLUVEL_HAS_ZLIB
-    html += tr("Compressed (gzip)") + ": " + tr("supported") + "<br>";
+    html += tr("Compressed (gzip)") + ": " + tr("supported");
 #else
-    html += tr("Compressed (gzip)") + ": " + tr("not supported (zlib not found at build time)") +
-            "<br>";
-#endif
-
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    html += tr("3D rendering") + ": " + tr("available");
-#else
-    html += tr("3D rendering") + ": " + tr("not available in this build");
+    html += tr("Compressed (gzip)") + ": " + tr("not supported (zlib not found at build time)");
 #endif
 
     html += "</div>";
@@ -559,6 +607,12 @@ QString AboutDialog::buildTechnicalSection()
     html += "<div style='margin-bottom:4px;'><b>" + tr("Configuration directory") + "</b></div>";
 
     html += "<div style='font-family:monospace; margin-bottom:8px;'>" + configDir + "</div>";
+
+    // What this build has, then the formats of each feature.
+    html += featuresSection();
+
+    html += "<div style='font-size:11pt; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" +
+            tr("Formats") + "</div>";
 
     html += "<div style='margin-bottom:4px;'><b>" + tr("Image formats") + "</b></div>";
 
