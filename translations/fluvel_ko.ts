@@ -155,7 +155,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="589"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
-        <translation type="unfinished"></translation>
+        <translation>파일의 64비트 부동소수점 값을 32비트로 변환했습니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
@@ -510,83 +510,83 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volumes are read by Fluvel Set. Image series and folders use the image formats above.</source>
-        <translation type="unfinished"></translation>
+        <translation>볼륨은 Fluvel Set이 읽습니다. 이미지 시리즈와 폴더는 위의 이미지 형식을 사용합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
         <source>raw (sizes asked)</source>
-        <translation type="unfinished"></translation>
+        <translation>원시 (크기를 입력)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>없음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>Voxel types</source>
-        <translation type="unfinished"></translation>
+        <translation>복셀 유형</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>is converted to float32</source>
-        <translation type="unfinished"></translation>
+        <translation>은(는) float32로 변환됩니다</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>Compressed (gzip)</source>
-        <translation type="unfinished"></translation>
+        <translation>압축 (gzip)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <source>supported</source>
-        <translation type="unfinished"></translation>
+        <translation>지원됨</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>not supported (zlib not found at build time)</source>
-        <translation type="unfinished"></translation>
+        <translation>지원되지 않음 (빌드 시 zlib을 찾지 못함)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
         <source>3D rendering</source>
-        <translation type="unfinished"></translation>
+        <translation>3D 렌더링</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
         <source>available</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 가능</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
         <source>not available in this build</source>
-        <translation type="unfinished"></translation>
+        <translation>이 빌드에서는 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
         <source>Features</source>
-        <translation type="unfinished"></translation>
+        <translation>기능</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
         <source>Formats</source>
-        <translation type="unfinished"></translation>
+        <translation>형식</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
         <source>Volume session</source>
-        <translation type="unfinished"></translation>
+        <translation>볼륨 세션</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
         <source>Camera source</source>
-        <translation type="unfinished"></translation>
+        <translation>카메라 소스</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="518"/>
         <source>Media source</source>
-        <translation type="unfinished"></translation>
+        <translation>미디어 소스</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
@@ -931,7 +931,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
         <source>Log histogram</source>
-        <translation type="unfinished"></translation>
+        <translation>로그 히스토그램</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="39"/>
@@ -2067,7 +2067,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
         <source>8-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>8비트 부호 있음</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
@@ -2082,7 +2082,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
         <source>32-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>32비트 부호 없음</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
@@ -2779,7 +2779,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished">볼륨의 투영을 표시합니다. 숨기면 분할 표면만 볼 수 있습니다.</translation>
+        <translation>볼륨을 표시합니다. 숨기면 분할의 표면만 보입니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
@@ -2989,7 +2989,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>바깥쪽 경계</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
@@ -2999,7 +2999,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>안쪽 경계</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
@@ -3009,7 +3009,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Original</source>
-        <translation type="unfinished"></translation>
+        <translation>원본</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
@@ -3029,7 +3029,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Volume shown</source>
-        <translation type="unfinished"></translation>
+        <translation>표시된 볼륨</translation>
     </message>
 </context>
 <context>
@@ -3242,7 +3242,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="297"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished">볼륨의 투영을 표시합니다. 숨기면 분할 표면만 볼 수 있습니다.</translation>
+        <translation>볼륨을 표시합니다. 숨기면 분할의 표면만 보입니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="309"/>
@@ -3257,7 +3257,7 @@ The source stream may have stalled or become unavailable.</source>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>Segmentation</source>
-        <translation type="unfinished">분할</translation>
+        <translation>분할</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
@@ -3468,17 +3468,17 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="474"/>
         <source>Intensity window</source>
-        <translation type="unfinished"></translation>
+        <translation>강도 창</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="462"/>
         <source>Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the intensity window).</source>
-        <translation type="unfinished"></translation>
+        <translation>이미지의 색상(MIP 및 3D 보기). 해부는 값을 보고 CT(색이 조직을 따름)와 MRI(색이 강도 창을 따름) 중에서 선택합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>Colors:</source>
-        <translation type="unfinished"></translation>
+        <translation>색상:</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="654"/>
@@ -3488,7 +3488,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="659"/>
         <source>&amp;Display panel</source>
-        <translation type="unfinished"></translation>
+        <translation>표시 패널(&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="670"/>

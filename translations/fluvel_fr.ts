@@ -155,7 +155,7 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="589"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les flottants 64 bits du fichier ont été convertis en flottants 32 bits.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
@@ -2067,7 +2067,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
         <source>8-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>8 bits signé</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
@@ -2082,7 +2082,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
         <source>32-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>32 bits non signé</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
@@ -3473,12 +3473,12 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="462"/>
         <source>Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the intensity window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleurs de l’image, dans le MIP et la vue 3D. Anatomie regarde les valeurs pour choisir entre CT (les couleurs suivent les tissus) et IRM (les couleurs suivent la fenêtre d’intensité).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>Colors:</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleurs :</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="654"/>
@@ -3488,7 +3488,7 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="659"/>
         <source>&amp;Display panel</source>
-        <translation type="unfinished"></translation>
+        <translation>Panneau d’&amp;affichage</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="670"/>

@@ -155,7 +155,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="589"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
-        <translation type="unfinished"></translation>
+        <translation>Los números de coma flotante de 64 bits del archivo se convirtieron a 32 bits.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
@@ -510,83 +510,83 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volumes are read by Fluvel Set. Image series and folders use the image formats above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fluvel Set lee los volúmenes. Las series de imágenes y las carpetas usan los formatos de imagen indicados arriba.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
         <source>raw (sizes asked)</source>
-        <translation type="unfinished"></translation>
+        <translation>sin formato (se piden las dimensiones)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>ninguno</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>Voxel types</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipos de vóxel</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>is converted to float32</source>
-        <translation type="unfinished"></translation>
+        <translation>se convierte a float32</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>Compressed (gzip)</source>
-        <translation type="unfinished"></translation>
+        <translation>Comprimido (gzip)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <source>supported</source>
-        <translation type="unfinished"></translation>
+        <translation>compatible</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>not supported (zlib not found at build time)</source>
-        <translation type="unfinished"></translation>
+        <translation>no compatible (zlib no se encontró al compilar)</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
         <source>3D rendering</source>
-        <translation type="unfinished"></translation>
+        <translation>Renderizado 3D</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
         <source>available</source>
-        <translation type="unfinished"></translation>
+        <translation>disponible</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
         <source>not available in this build</source>
-        <translation type="unfinished"></translation>
+        <translation>no disponible en esta versión</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
         <source>Features</source>
-        <translation type="unfinished"></translation>
+        <translation>Funciones</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
         <source>Formats</source>
-        <translation type="unfinished"></translation>
+        <translation>Formatos</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
         <source>Volume session</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesión de volumen</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
         <source>Camera source</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuente de cámara</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="518"/>
         <source>Media source</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuente multimedia</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
@@ -931,7 +931,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="38"/>
         <source>Log histogram</source>
-        <translation type="unfinished"></translation>
+        <translation>Histograma log</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="39"/>
@@ -2067,7 +2067,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
         <source>8-bit signed</source>
-        <translation type="unfinished"></translation>
+        <translation>8 bits con signo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
@@ -2082,7 +2082,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
         <source>32-bit unsigned</source>
-        <translation type="unfinished"></translation>
+        <translation>32 bits sin signo</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
@@ -2779,7 +2779,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="96"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished">Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
+        <translation>Muestra el volumen. Ocúltelo para ver solo la superficie de la segmentación.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="99"/>
@@ -2989,7 +2989,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
         <source>Outer boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>Límite exterior</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
@@ -2999,7 +2999,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
         <source>Inner boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>Límite interior</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
@@ -3009,7 +3009,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
         <source>Original</source>
-        <translation type="unfinished"></translation>
+        <translation>Original</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
@@ -3029,7 +3029,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
         <source>Volume shown</source>
-        <translation type="unfinished"></translation>
+        <translation>Volumen mostrado</translation>
     </message>
 </context>
 <context>
@@ -3242,7 +3242,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="297"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
-        <translation type="unfinished">Muestra la proyección del volumen. Ocúltela para ver solo la superficie de la segmentación.</translation>
+        <translation>Muestra el volumen. Ocúltelo para ver solo la superficie de la segmentación.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="309"/>
@@ -3257,7 +3257,7 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="321"/>
         <source>Segmentation</source>
-        <translation type="unfinished">Segmentación</translation>
+        <translation>Segmentación</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
@@ -3468,17 +3468,17 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="474"/>
         <source>Intensity window</source>
-        <translation type="unfinished"></translation>
+        <translation>Ventana de intensidad</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="462"/>
         <source>Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to choose between CT (the colors follow the tissues) and MRI (the colors follow the intensity window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Colores de la imagen, en el MIP y en la vista 3D. Anatomía mira los valores para elegir entre TC (los colores siguen los tejidos) y RM (los colores siguen la ventana de intensidad).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>Colors:</source>
-        <translation type="unfinished"></translation>
+        <translation>Colores:</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="654"/>
@@ -3488,7 +3488,7 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="659"/>
         <source>&amp;Display panel</source>
-        <translation type="unfinished"></translation>
+        <translation>Panel de &amp;visualización</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="670"/>
