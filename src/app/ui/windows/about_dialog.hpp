@@ -39,6 +39,9 @@ private:
     void openHomepage();
     QString buildTechnicalSection();
 
+    /// The volume formats of this build (only defined with the volume session).
+    QString volumeFormatsSection();
+
     QDialog* licenseDialog_{nullptr};
 };
 

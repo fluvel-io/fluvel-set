@@ -467,6 +467,47 @@ void AboutDialog::openHomepage()
     QDesktopServices::openUrl(QUrl(kProjectUrl, QUrl::TolerantMode));
 }
 
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
+QString AboutDialog::volumeFormatsSection()
+{
+    QString html;
+
+    html += "<div style='margin-bottom:4px;'><b>" + tr("Volume formats") + "</b></div>";
+
+    html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
+    html += tr("Volumes are read by Fluvel Set. Image series and folders use the image formats "
+               "above.");
+    html += "</div>";
+
+    html += "<div style='font-family:monospace; white-space:normal; word-wrap:break-word; "
+            "margin-bottom:8px;'>";
+    html += tr("Read") + ": NRRD (.nrrd, .nhdr), MetaImage (.mha, .mhd), " +
+            "NIfTI-1 (.nii, .nii.gz), " + tr("raw (sizes asked)") + "<br>";
+    html += tr("Write") + ": " + tr("none") + "<br>";
+
+    html += tr("Voxel types") + ": uint8, int8, uint16, int16, uint32, int32, float32 (float64 " +
+            tr("is converted to float32") + ")<br>";
+
+    // The compressed volumes are read with zlib, which is optional at build time.
+#ifdef FLUVEL_HAS_ZLIB
+    html += tr("Compressed (gzip)") + ": " + tr("supported") + "<br>";
+#else
+    html += tr("Compressed (gzip)") + ": " + tr("not supported (zlib not found at build time)") +
+            "<br>";
+#endif
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    html += tr("3D rendering") + ": " + tr("available");
+#else
+    html += tr("3D rendering") + ": " + tr("not available in this build");
+#endif
+
+    html += "</div>";
+
+    return html;
+}
+#endif
+
 QString AboutDialog::buildTechnicalSection()
 {
     const auto readFormatsRaw = QImageReader::supportedImageFormats();
@@ -532,6 +573,12 @@ QString AboutDialog::buildTechnicalSection()
     html += tr("Write") + ": " + writeFormats.join(", ");
     html += "</div>";
 
+#ifdef FLUVEL_ENABLE_VOLUME_SESSION
+    html += volumeFormatsSection();
+#endif
+
+    // Only the video sources that this build has.
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     html += "<div style='margin-bottom:4px;'><b>" + tr("Media sources") + "</b></div>";
 
     html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
@@ -540,12 +587,18 @@ QString AboutDialog::buildTechnicalSection()
     html += "</div>";
 
     html += "<div style='font-family:monospace; margin-bottom:8px;'>";
+#ifdef FLUVEL_ENABLE_CAMERA_SOURCE
     html += tr("Camera devices") + "<br>";
+#endif
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     html += "HTTP / HTTPS<br>";
     html += "RTSP<br>";
     html += "HLS (M3U8)";
+#endif
     html += "</div>";
+#endif
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     html += "<div style='margin-bottom:4px;'><b>" + tr("Local video files") + "</b></div>";
 
     html += "<div style='font-family:monospace; white-space:normal; word-wrap:break-word; "
@@ -554,6 +607,7 @@ QString AboutDialog::buildTechnicalSection()
     html += tr("Audio codecs: %1").arg(file_utils::supportedAudioCodecs()) + "<br>";
     html += tr("File formats: %1").arg(file_utils::supportedMediaContainers());
     html += "</div>";
+#endif
 
 #ifdef FLUVEL_USE_FFMPEG
     html += "<div style='margin-bottom:4px;'><b>" + tr("Video export") + "</b></div>";
