@@ -362,6 +362,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
             {
                 collectContour();
                 updateContour();
+                emit contourRefreshed();
             });
 
     connect(contourCheck_, &QCheckBox::toggled, this,
@@ -978,6 +979,11 @@ void VolumeProjectionView::setLevelSet(
 
     if (contourCheck_->isChecked() && !contourTimer_->isActive())
         contourTimer_->start();
+}
+
+QImage VolumeProjectionView::snapshot() const
+{
+    return viewer_->grab().toImage();
 }
 
 void VolumeProjectionView::setContourStyle(const ContourStyleConfig& style)

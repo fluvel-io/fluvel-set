@@ -407,6 +407,11 @@ void Volume3DPanel::setContourStyle(const ContourStyleConfig& style)
     view_->setContourStyle(style);
 }
 
+QImage Volume3DPanel::snapshot() const
+{
+    return view_->grabFramebuffer();
+}
+
 void Volume3DPanel::setPalette(VolumePalette palette)
 {
     view_->setPalette(palette);

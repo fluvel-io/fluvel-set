@@ -8,6 +8,7 @@
 #include "contour_types.hpp"
 #include "volume_palette.hpp"
 
+#include <QImage>
 #include <QWidget>
 
 #include <array>
@@ -113,6 +114,11 @@ public:
     /// Sets the color of the shell (the one of the outer boundary), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
 
+    /// The image as it is shown now (projection, shell, planes and compass), at the size of the
+    /// view.
+    [[nodiscard]]
+    QImage snapshot() const;
+
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;
 
@@ -129,6 +135,9 @@ public:
     bool isBusy() const;
 
 signals:
+    /// Emitted when the shell of the segmentation has been drawn again from a new level set.
+    void contourRefreshed();
+
     /// Emitted by a double click on the image: the window maximizes this view (or restores it).
     void toggleFullscreenRequested();
 

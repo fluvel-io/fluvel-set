@@ -4,6 +4,9 @@
 #include "volume_window.hpp"
 #include "animated_push_button.hpp"
 #include "application_settings.hpp"
+#include "capture_controller.hpp"
+#include "capture_controls_widget.hpp"
+#include "capture_status_presenter.hpp"
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
@@ -45,6 +48,7 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QMimeData>
+#include <QPainter>
 #include <QProgressDialog>
 #include <QScreen>
 #include <QSettings>
@@ -95,6 +99,9 @@ constexpr int kPanelMaximumWidth = 380;
 
 /// Duration of the slide of the display panel, as in the image and video windows.
 constexpr int kPanelSlideMs = 200;
+
+/// Time the video waits, after the end of the segmentation, for the last image of the shell.
+constexpr int kLastFrameDelayMs = 300;
 
 /// What a drop on the window contains, and so how it is opened.
 enum class DropKind
@@ -313,6 +320,9 @@ VolumeWindow::VolumeWindow(QWidget* parent)
             {
                 updateButtonState(state);
                 updateButtonIcons(state);
+#ifdef FLUVEL_USE_FFMPEG
+                followSegmentationState(state);
+#endif
             });
 
     connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
@@ -327,6 +337,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     setupMenus();
     setupControlBar();
     setupDocks();
+    setupCapture();
 
     loadDemoVolume();
 
@@ -1067,6 +1078,7 @@ void VolumeWindow::setupControlBar()
     }
 
     configurationActions_ = new ConfigurationActionsWidget(this);
+    captureWidget_ = new CaptureControlsWidget(this);
 
     // Same layout as the control bar of the image session: margins, spacing and a stretch that
     // pushes the configuration buttons to the right.
@@ -1079,6 +1091,8 @@ void VolumeWindow::setupControlBar()
     controlLayout->addWidget(togglePauseButton_);
     controlLayout->addWidget(stepButton_);
     controlLayout->addWidget(convergeButton_);
+    controlLayout->addSpacing(3 * ui::kControlSpacing);
+    controlLayout->addWidget(captureWidget_);
     controlLayout->addStretch();
     controlLayout->addWidget(configurationActions_);
 
@@ -1224,6 +1238,199 @@ void VolumeWindow::clearSegmentation()
     view3d_->setLevelSet(nullptr);
 #endif
 }
+
+namespace
+{
+
+/// The image as a frame of the video: 32 bits, the size of the first frame (an image that has
+/// another size is fitted in it, on a black background). An empty size is set by this image.
+QImage videoFrameOf(const QImage& image, QSize& size)
+{
+    if (image.isNull())
+        return {};
+
+    const QImage rgb = image.convertToFormat(QImage::Format_RGB32);
+
+    if (!size.isValid())
+    {
+        // The encoders want even sizes.
+        size = QSize(rgb.width() & ~1, rgb.height() & ~1);
+
+        if (size.isEmpty())
+        {
+            size = QSize();
+            return {};
+        }
+    }
+
+    if (rgb.size() == size)
+        return rgb;
+
+    QImage frame(size, QImage::Format_RGB32);
+    frame.fill(Qt::black);
+
+    const QImage fitted = rgb.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+    QPainter painter(&frame);
+    painter.drawImage((size.width() - fitted.width()) / 2, (size.height() - fitted.height()) / 2,
+                      fitted);
+
+    return frame;
+}
+
+} // namespace
+
+void VolumeWindow::setupCapture()
+{
+    captureController_ = new CaptureController(this);
+
+    // The capture controller does not read the application settings itself: it receives the
+    // preferences now and whenever they change.
+    auto& settings = ApplicationSettings::instance();
+
+    captureController_->setSnapshotPreferences(settings.snapshotPreferences());
+
+    connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
+            &CaptureController::setSnapshotPreferences);
+
+#ifdef FLUVEL_USE_FFMPEG
+    captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
+    captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
+
+    connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged, captureController_,
+            &CaptureController::setVideoRecordingPreferences);
+
+    connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
+            &CaptureController::setRecordingBufferSettings);
+
+    // The recording follows the segmentation, not the display of a volume.
+    captureController_->setAutoRecordOnStream(false);
+
+    captureWidget_->setAutoRecordAvailable(
+        true, "capture/auto_record_volume",
+        tr("Start recording automatically when the segmentation starts."));
+
+    // A new image of the shell is a new frame of the video: the MIP view is the one recorded.
+    connect(projectionView_, &VolumeProjectionView::contourRefreshed, this,
+            [this]
+            {
+                if (captureController_->isAcceptingFrames() && projectionView_->isVisible())
+                    submitRecordingFrame(projectionView_->snapshot());
+            });
+
+    // The next video can have the size of the view when it starts.
+    connect(captureController_, &CaptureController::recordingStateChanged, this,
+            [this](RecorderState state)
+            {
+                if (state == RecorderState::Stopped)
+                    recordingSize_ = QSize();
+            });
+#endif
+
+    captureWidget_->setCaptureController(captureController_);
+
+    // Reports recording and snapshot events (status bar, message boxes).
+    new CaptureStatusPresenter(this, captureController_);
+
+    connect(captureController_, &CaptureController::snapshotRequested, this,
+            [this]
+            {
+                captureController_->saveSnapshot(composedSnapshot());
+            });
+}
+
+QImage VolumeWindow::composedSnapshot() const
+{
+    // The three slices, then the projection or the 3D view, whichever is shown.
+    QList<QImage> images;
+
+    for (const VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+    {
+        if (view->isVisible())
+            images.append(view->snapshot());
+    }
+
+    if (projectionView_->isVisible())
+        images.append(projectionView_->snapshot());
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    else if (view3d_->isVisible())
+        images.append(view3d_->snapshot());
+#endif
+
+    images.removeIf(
+        [](const QImage& image)
+        {
+            return image.isNull();
+        });
+
+    if (images.isEmpty())
+        return {};
+
+    // A grid of cells as big as the biggest view, each view fitted in its cell.
+    QSize cell;
+
+    for (const QImage& image : images)
+        cell = cell.expandedTo(image.size());
+
+    const int count = static_cast<int>(images.size());
+    const int columns = count <= 3 ? count : 2;
+    const int rows = (count + columns - 1) / columns;
+
+    QImage result(cell.width() * columns, cell.height() * rows, QImage::Format_RGB32);
+    result.fill(Qt::black);
+
+    QPainter painter(&result);
+
+    for (int i = 0; i < count; ++i)
+    {
+        const QImage fitted = images[i].scaled(cell, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        const int x = (i % columns) * cell.width() + (cell.width() - fitted.width()) / 2;
+        const int y = (i / columns) * cell.height() + (cell.height() - fitted.height()) / 2;
+
+        painter.drawImage(x, y, fitted);
+    }
+
+    return result;
+}
+
+#ifdef FLUVEL_USE_FFMPEG
+
+void VolumeWindow::submitRecordingFrame(const QImage& image)
+{
+    VideoFrame frame;
+    frame.image = videoFrameOf(image, recordingSize_);
+
+    if (!frame.image.isNull())
+        captureController_->submitFrame(frame);
+}
+
+void VolumeWindow::followSegmentationState(WorkerState state)
+{
+    if (!captureController_)
+        return;
+
+    // A new run starts (resuming after a pause does not count).
+    if (state == WorkerState::Running && previousState_ != WorkerState::Suspended)
+        captureController_->requestAutoRecording();
+
+    if (state != WorkerState::Running && state != WorkerState::Suspended)
+        captureController_->cancelAutoRecording();
+
+    // The last shell is drawn a moment after the last level set: the video waits for it.
+    if (state == WorkerState::Finished && captureController_->isRecording())
+    {
+        QTimer::singleShot(kLastFrameDelayMs, this,
+                           [this]
+                           {
+                               if (captureController_->isRecording())
+                                   captureController_->stopRecording();
+                           });
+    }
+
+    previousState_ = state;
+}
+
+#endif
 
 void VolumeWindow::updateExportAction()
 {
@@ -1451,6 +1658,16 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     volume_ = std::move(volume);
     processed_.reset();
     shown_.reset();
+
+    if (captureController_)
+    {
+#ifdef FLUVEL_USE_FFMPEG
+        // The video of the previous volume ends here.
+        if (captureController_->isRecording())
+            captureController_->stopRecording();
+#endif
+        captureController_->setStreaming(volume_ && !volume_->isEmpty());
+    }
 
     // What comes with a loaded volume is set by the loading, once the volume is shown.
     sourceName_.clear();

@@ -7,6 +7,7 @@
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
 
+#include <QImage>
 #include <QPoint>
 #include <QPointF>
 #include <QString>
@@ -78,6 +79,10 @@ public:
 
     /// Sets the colors of the boundaries, and whether each of them is shown.
     void setContourStyle(const ContourStyleConfig& style);
+
+    /// The image as it is shown now (slice, contour and overlays), at the size of the view.
+    [[nodiscard]]
+    QImage snapshot() const;
 
 signals:
     /// Emitted when the displayed slice changes.

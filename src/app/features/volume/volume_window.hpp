@@ -9,8 +9,10 @@
 #include "volume_loader.hpp"
 
 #include <QIcon>
+#include <QImage>
 #include <QMainWindow>
 #include <QPointer>
+#include <QSize>
 
 #include <array>
 #include <functional>
@@ -36,6 +38,8 @@ namespace fluvel
 struct ContourStyleConfig;
 
 class AnimatedPushButton;
+class CaptureController;
+class CaptureControlsWidget;
 class ConfigurationActionsWidget;
 class ContrastControl;
 class RecentFilesMenu;
@@ -129,6 +133,22 @@ private:
     /// Removes the contour shown on the slices.
     void clearSegmentation();
 
+    /// Creates the capture of the views: the snapshot and, with FFmpeg, the video of the
+    /// segmentation.
+    void setupCapture();
+
+    /// The views that are shown, side by side as they look now (null if none is shown).
+    [[nodiscard]]
+    QImage composedSnapshot() const;
+
+#ifdef FLUVEL_USE_FFMPEG
+    /// Gives the image of the view shown in the video (with the contour) to the recording.
+    void submitRecordingFrame(const QImage& image);
+
+    /// Starts and stops the recording with the segmentation, when asked to.
+    void followSegmentationState(WorkerState state);
+#endif
+
     /// Enables the export of the mask when there is a contour to export.
     void updateExportAction();
 
@@ -197,6 +217,16 @@ private:
     /// file says it: what the export of the mask needs to name and place its file.
     QString sourceName_;
     std::optional<std::array<double, 3>> volumeOrigin_;
+
+    CaptureController* captureController_{nullptr};
+    CaptureControlsWidget* captureWidget_{nullptr};
+
+#ifdef FLUVEL_USE_FFMPEG
+    /// Size of the images of the video being recorded (the first one sets it), and the state of
+    /// the segmentation before the last change.
+    QSize recordingSize_;
+    WorkerState previousState_{WorkerState::Uninitialized};
+#endif
 
     VolumeDisplayWidget* displayWidget_{nullptr};
 

@@ -430,6 +430,11 @@ void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscrete
     refreshContour();
 }
 
+QImage VolumeSliceView::snapshot() const
+{
+    return viewer_->grab().toImage();
+}
+
 void VolumeSliceView::setContourStyle(const ContourStyleConfig& style)
 {
     contourStyle_ = style;

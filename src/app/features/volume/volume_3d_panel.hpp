@@ -5,6 +5,7 @@
 
 #include "volume_3d_view.hpp"
 
+#include <QImage>
 #include <QWidget>
 
 #include <memory>
@@ -47,6 +48,10 @@ public:
 
     /// See Volume3DView::setContourStyle().
     void setContourStyle(const ContourStyleConfig& style);
+
+    /// The 3D view as it is drawn now, at the size of the view (null if it cannot be read).
+    [[nodiscard]]
+    QImage snapshot() const;
 
     /// See Volume3DView::setPalette().
     void setPalette(VolumePalette palette);
