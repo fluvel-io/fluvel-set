@@ -180,6 +180,8 @@ Miscellaneous Widgets
 
 .. doxygenfile:: volume_plane_style.hpp
 
+.. doxygenfile:: volume_palette.hpp
+
 .. doxygenfile:: volume_projection_view.hpp
 
 .. doxygenfile:: volume_3d_view.hpp
