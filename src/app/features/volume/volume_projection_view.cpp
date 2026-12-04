@@ -310,7 +310,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     planesCheck_ = new QCheckBox(tr("Planes"), this);
     planesCheck_->setToolTip(tr("Show the planes of the three slice views."));
     planesCheck_->setChecked(QSettings().value(kPlanesKey, true).toBool());
-    buttonRow->addWidget(planesCheck_);
+    buttonRow->insertWidget(0, planesCheck_);
 
     connect(planesCheck_, &QCheckBox::toggled, this,
             [this](bool shown)
@@ -436,9 +436,14 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
 
     // The sliders of the two rows start at the same place.
     const int checkWidth =
-        std::max(imageCheck_->sizeHint().width(), contourCheck_->sizeHint().width());
+        std::max({planesCheck_->sizeHint().width(), imageCheck_->sizeHint().width(),
+                  contourCheck_->sizeHint().width()});
+    planesCheck_->setMinimumWidth(checkWidth);
     imageCheck_->setMinimumWidth(checkWidth);
     contourCheck_->setMinimumWidth(checkWidth);
+
+    // As wide as the check box on the left, so that the buttons stay centered.
+    buttonRow->addSpacing(checkWidth);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);

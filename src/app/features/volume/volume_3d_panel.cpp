@@ -100,7 +100,9 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
     // The sliders of the two rows start at the same place.
     const int checkWidth =
-        std::max(imageCheck_->sizeHint().width(), contourCheck_->sizeHint().width());
+        std::max({planesCheck_->sizeHint().width(), imageCheck_->sizeHint().width(),
+                  contourCheck_->sizeHint().width()});
+    planesCheck_->setMinimumWidth(checkWidth);
     imageCheck_->setMinimumWidth(checkWidth);
     contourCheck_->setMinimumWidth(checkWidth);
 
@@ -123,6 +125,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
         {tr("Sagittal"), fluvel_ip::VolumeAxis::Sagittal}};
 
     auto* directionRow = new QHBoxLayout;
+    directionRow->addWidget(planesCheck_);
     directionRow->addStretch(1);
     directionRow->addWidget(obliqueButton_);
 
@@ -152,7 +155,9 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     }
 
     directionRow->addStretch(1);
-    directionRow->addWidget(planesCheck_);
+
+    // As wide as the check box on the left, so that the buttons stay centered.
+    directionRow->addSpacing(checkWidth);
 
     // Turning the volume by hand leaves the standard directions; a double click returns to the
     // oblique one.
