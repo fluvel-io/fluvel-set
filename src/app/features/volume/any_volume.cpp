@@ -18,6 +18,9 @@ namespace
 /// Fraction of the voxels left out at each end of the default window.
 constexpr double kDefaultWindowFraction = 0.01;
 
+/// An 8-bit volume whose values do not go above this is a mask or a map of labels, not an image.
+constexpr double kMaxLabelValue = 15.0;
+
 /// Share of the voxels of a padding value, and distance to the other values (fraction of the
 /// range).
 constexpr double kPaddingMinShare = 0.01;
@@ -284,7 +287,12 @@ void AnyVolume::computeDefaultWindow()
 
     if (type() == VoxelType::UInt8)
     {
-        defaultWindow_ = {0.0, 255.0};
+        // A mask (0 and 1) or a map of labels would be almost black in 0..255: it is shown from
+        // its smallest to its largest value (a window needs two different values).
+        const bool labels = range_.second > range_.first && range_.second <= kMaxLabelValue;
+
+        defaultWindow_ = labels ? fluvel_ip::VoxelWindow{range_.first, range_.second}
+                                : fluvel_ip::VoxelWindow{0.0, 255.0};
         return;
     }
 

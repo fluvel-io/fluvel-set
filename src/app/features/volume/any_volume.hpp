@@ -182,7 +182,9 @@ public:
     /**
      * @brief Window shown by default.
      *
-     * 0..255 for 8 bits. Otherwise the values between the 1st and the 99th percentile, so
+     * 0..255 for 8 bits, except for a mask or a map of labels (8 bits, with values from 0 to 15 at
+     * most, at least two different ones) which is shown from its smallest to its largest value.
+     * Otherwise the values between the 1st and the 99th percentile, so
      * that a few very high or very low voxels (noise) do not squeeze the interesting values into
      * a few gray levels. A padding value shared by more than 1 % of the voxels (the outside of the
      * field of view of a scanner) is not counted. The whole value range when these two percentiles
