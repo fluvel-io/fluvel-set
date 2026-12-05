@@ -2773,7 +2773,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2895,17 +2895,17 @@ or click Open...</source>
 또는 [열기]를 클릭하세요...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="936"/>
         <source>Started</source>
         <translation>시작됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Stopped</source>
         <translation>중지됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>Source: %1
 
 %2</source>
@@ -2914,64 +2914,69 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1062"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
         <source>Start selected source.</source>
         <translation>선택한 소스를 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1074"/>
         <source>Stop active source.</source>
         <translation>활성 소스를 중지합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="952"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
         <source>Video</source>
         <translation>비디오</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1010"/>
         <source>Source startup failed</source>
         <translation>소스 시작 오류</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1011"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>소스가 %1초 안에 유효한 프레임을 생성하지 않았습니다.
 소스를 사용할 수 없거나 응답하지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1028"/>
         <source>Source stream lost</source>
         <translation>소스 스트림 끊김</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1029"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1초 동안 유효한 프레임을 받지 못했습니다.
 소스 스트림이 중지되었거나 더 이상 사용할 수 없을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1073"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1083"/>
         <source>Starting...</source>
         <translation>시작하는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1084"/>
         <source>Camera startup in progress.</source>
         <translation>카메라를 시작하는 중입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_window.cpp" line="677"/>
+        <source>No segmentation available.</source>
+        <translation>사용 가능한 분할 결과가 없습니다.</translation>
     </message>
 </context>
 <context>

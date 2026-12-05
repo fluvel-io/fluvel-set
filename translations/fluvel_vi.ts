@@ -2773,7 +2773,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2895,17 +2895,17 @@ or click Open...</source>
 hoặc nhấp Mở...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="936"/>
         <source>Started</source>
         <translation>Đã bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Stopped</source>
         <translation>Đã dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>Source: %1
 
 %2</source>
@@ -2914,64 +2914,69 @@ hoặc nhấp Mở...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1062"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
         <source>Start selected source.</source>
         <translation>Bắt đầu nguồn đã chọn.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1074"/>
         <source>Stop active source.</source>
         <translation>Dừng nguồn đang hoạt động.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="952"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1010"/>
         <source>Source startup failed</source>
         <translation>Lỗi khi bắt đầu nguồn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1011"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Nguồn không tạo ra khung hình hợp lệ nào trong %1 giây.
 Nguồn có thể không khả dụng hoặc không phản hồi.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1028"/>
         <source>Source stream lost</source>
         <translation>Mất luồng của nguồn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1029"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Không nhận được khung hình hợp lệ nào trong %1 giây.
 Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1073"/>
         <source>Stop</source>
         <translation>Dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1083"/>
         <source>Starting...</source>
         <translation>Đang bắt đầu...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1084"/>
         <source>Camera startup in progress.</source>
         <translation>Camera đang được khởi động.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_window.cpp" line="677"/>
+        <source>No segmentation available.</source>
+        <translation>Không có kết quả phân đoạn.</translation>
     </message>
 </context>
 <context>

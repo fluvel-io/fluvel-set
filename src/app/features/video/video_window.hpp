@@ -17,6 +17,7 @@
 #include <QCamera>
 #include <QElapsedTimer>
 #include <QIcon>
+#include <QImage>
 #include <QList>
 #include <QMediaPlayer>
 #include <QMetaObject>
@@ -261,6 +262,9 @@ private:
     QPushButton* applyButton_{nullptr};
 
     CaptureController* captureController_{nullptr};
+
+    /// Background of the snapshot waiting for the segmentation of the algorithm.
+    QImage pendingSnapshotImage_;
     CaptureControlsWidget* captureWidget_{nullptr};
 
     DisplaySettingsWidget* displayBar_{nullptr};

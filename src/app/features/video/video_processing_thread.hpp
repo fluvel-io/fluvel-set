@@ -85,7 +85,27 @@ public:
      */
     void setBackground(BackgroundImage mode);
 
+    /**
+     * @brief Ask for the current segmentation (mask and contours).
+     *
+     * Asynchronous and thread-safe. The thread answers between two frames, so
+     * it also answers when no frame arrives (paused video). The answer is sent
+     * by resultReady().
+     */
+    void requestResult();
+
 signals:
+    /**
+     * @brief Answer to requestResult().
+     *
+     * @param mask Segmentation mask (8-bit, 255 inside, 0 outside), at the size
+     *        of the processed (downscaled) frame. Null if there is none.
+     * @param outerContour Outer boundary of the same state as the mask.
+     * @param innerContour Inner boundary of the same state as the mask.
+     */
+    void resultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                     const fluvel_ip::Contour& innerContour);
+
     /// Emitted after processing a frame (contour size for diagnostics).
     void frameProcessed(quint64 contourSize);
 
@@ -120,6 +140,11 @@ private:
      * @brief Export processed image to display frame.
      */
     void exportFilteredImage(const fluvel_ip::ImageView& algoImage, ProcessedFrame& displayFrame);
+
+    /**
+     * @brief Emits resultReady() for the current state of the active contour.
+     */
+    void emitResult();
 
     /**
      * @brief Export contours to display frame.
@@ -171,6 +196,9 @@ private:
 
     /// Indicates if a new frame is available.
     bool hasNewFrame_{false};
+
+    /// Indicates that the segmentation has been asked for (protected by frameMutex_).
+    bool resultRequested_{false};
 };
 
 } // namespace fluvel

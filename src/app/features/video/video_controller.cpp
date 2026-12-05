@@ -51,6 +51,9 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     connect(&processingThread_, &VideoProcessingThread::processedFrameReady, this,
             &VideoController::onProcessedFrameReady, Qt::QueuedConnection);
 
+    connect(&processingThread_, &VideoProcessingThread::resultReady, this,
+            &VideoController::onResultReady, Qt::QueuedConnection);
+
     connect(&processingThread_, &VideoProcessingThread::frameProcessed, this,
             &VideoController::onFrameProcessed);
 
@@ -204,6 +207,24 @@ void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
     lastDisplayFrame_ = displayFrame;
 
     emit displayFrameReady(displayFrame);
+}
+
+void VideoController::requestSegmentation()
+{
+    processingThread_.requestResult();
+}
+
+void VideoController::onResultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                                    const fluvel_ip::Contour& innerContour)
+{
+    // Same styling as the displayed contour, but from the contours of the
+    // mask: the image and the mask of a snapshot come from the same state.
+    const auto layers =
+        contour_layers::make(convertToQVector(outerContour), convertToQVector(innerContour),
+                             displayConfig_,
+                             contour_layers::scaleFor(displayConfig_, downscaleParams_));
+
+    emit segmentationReady(mask, layers);
 }
 
 void VideoController::onStartupTimeout()

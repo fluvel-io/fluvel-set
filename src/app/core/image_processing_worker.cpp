@@ -9,6 +9,7 @@
 
 #include "image_adapters.hpp"
 #include "image_pipeline.hpp"
+#include "qimage_utils.hpp"
 
 #include "elapsed_timer.hpp"
 
@@ -213,22 +214,7 @@ ImageProcessingWorker::SegmentationResult ImageProcessingWorker::makeResult() co
     if (!activeContour_)
         return result;
 
-    const auto& phi = activeContour_->phi();
-    const int width = phi.width();
-    const int height = phi.height();
-
-    result.mask = QImage(width, height, QImage::Format_Grayscale8);
-
-    // Negative values: inside region (-3) and inner boundary (-1).
-    for (int y = 0; y < height; ++y)
-    {
-        uchar* line = result.mask.scanLine(y);
-        const auto* row = phi.data() + static_cast<std::size_t>(y) * width;
-
-        for (int x = 0; x < width; ++x)
-            line[x] = static_cast<int>(row[x]) < 0 ? 255 : 0;
-    }
-
+    result.mask = qimage_utils::maskFromPhi(activeContour_->phi());
     result.outerContour = activeContour_->exportOuterBoundary();
     result.innerContour = activeContour_->exportInnerBoundary();
 

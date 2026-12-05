@@ -35,6 +35,25 @@ QByteArray imageHash(const QImage& image)
     return hash.result();
 }
 
+QImage maskFromPhi(const fluvel_ip::DiscreteLevelSet& phi)
+{
+    const int width = phi.width();
+    const int height = phi.height();
+
+    QImage mask(width, height, QImage::Format_Grayscale8);
+
+    for (int y = 0; y < height; ++y)
+    {
+        uchar* line = mask.scanLine(y);
+        const auto* row = phi.data() + static_cast<std::size_t>(y) * width;
+
+        for (int x = 0; x < width; ++x)
+            line[x] = static_cast<int>(row[x]) < 0 ? 255 : 0;
+    }
+
+    return mask;
+}
+
 std::string hexHash(const QImage& image)
 {
     return imageHash(image).toHex().toStdString();

@@ -2773,7 +2773,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="241"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2895,17 +2895,17 @@ or click Open...</source>
 ou clique em Abrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="906"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="936"/>
         <source>Started</source>
         <translation>Iniciada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="950"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
         <source>Stopped</source>
         <translation>Parada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="969"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
         <source>Source: %1
 
 %2</source>
@@ -2914,64 +2914,69 @@ ou clique em Abrir...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1032"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1062"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
         <source>Start selected source.</source>
         <translation>Iniciar a fonte selecionada.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1044"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1074"/>
         <source>Stop active source.</source>
         <translation>Parar a fonte ativa.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="922"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1122"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="952"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
         <source>Video</source>
         <translation>Vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1010"/>
         <source>Source startup failed</source>
         <translation>Erro ao iniciar a fonte</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="981"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1011"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>A fonte não produziu nenhum quadro válido em %1 segundos.
 A fonte pode estar indisponível ou sem resposta.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="998"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1028"/>
         <source>Source stream lost</source>
         <translation>Fluxo da fonte perdido</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1029"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Nenhum quadro válido foi recebido por %1 segundos.
 O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1043"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1073"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1053"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1083"/>
         <source>Starting...</source>
         <translation>Iniciando...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1054"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1084"/>
         <source>Camera startup in progress.</source>
         <translation>A câmera está iniciando.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_window.cpp" line="677"/>
+        <source>No segmentation available.</source>
+        <translation>Nenhuma segmentação disponível.</translation>
     </message>
 </context>
 <context>

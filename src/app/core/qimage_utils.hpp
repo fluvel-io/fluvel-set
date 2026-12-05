@@ -14,6 +14,8 @@
 
 #pragma once
 
+#include "contour_types.hpp"
+
 #include <QByteArray>
 #include <QImage>
 
@@ -32,6 +34,18 @@ namespace fluvel::qimage_utils
  * @return Darkened image.
  */
 QImage darkenImage(const QImage& image);
+
+/**
+ * @brief Segmentation mask of a level set.
+ *
+ * The mask has the size of the level set. A pixel is 255 where the level set is
+ * negative (inside region and inner boundary) and 0 elsewhere (outer boundary
+ * and outside region).
+ *
+ * @param phi Discrete level set of a 2D image.
+ * @return 8-bit grayscale image.
+ */
+QImage maskFromPhi(const fluvel_ip::DiscreteLevelSet& phi);
 
 /**
  * @brief Compute a binary hash of an image.

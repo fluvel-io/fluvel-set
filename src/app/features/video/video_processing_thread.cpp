@@ -8,6 +8,7 @@
 #include "elapsed_timer.hpp"
 #include "frame_clock.hpp"
 #include "image_adapters.hpp"
+#include "qimage_utils.hpp"
 
 namespace fluvel
 {
@@ -16,6 +17,17 @@ VideoProcessingThread::VideoProcessingThread(QObject* parent)
     : QThread(parent)
 
 {
+    // Needed to queue this type across threads.
+    qRegisterMetaType<fluvel_ip::Contour>("fluvel_ip::Contour");
+}
+
+void VideoProcessingThread::requestResult()
+{
+    QMutexLocker locker(&frameMutex_);
+
+    resultRequested_ = true;
+
+    condition_.wakeOne();
 }
 
 void VideoProcessingThread::submitFrame(const ReceivedFrame& frame)
@@ -39,11 +51,13 @@ void VideoProcessingThread::run()
     while (running_)
     {
         ReceivedFrame cf;
+        bool haveFrame = false;
+        bool resultWanted = false;
 
         {
             QMutexLocker locker(&frameMutex_);
 
-            while (!hasNewFrame_ && running_)
+            while (!hasNewFrame_ && !resultRequested_ && running_)
             {
                 condition_.wait(&frameMutex_);
             }
@@ -51,12 +65,27 @@ void VideoProcessingThread::run()
             if (!running_)
                 break;
 
-            readIndex = writeIndex_;
+            resultWanted = resultRequested_;
+            resultRequested_ = false;
 
-            cf = buffers_[readIndex];
+            if (hasNewFrame_)
+            {
+                readIndex = writeIndex_;
 
-            hasNewFrame_ = false;
+                cf = buffers_[readIndex];
+
+                hasNewFrame_ = false;
+                haveFrame = true;
+            }
         }
+
+        // Before the next frame changes the contour: the state answered is the
+        // one of the last frame processed.
+        if (resultWanted)
+            emitResult();
+
+        if (!haveFrame)
+            continue;
 
         ProcessedFrame df = processFrame(cf.frame);
 
@@ -208,6 +237,18 @@ void VideoProcessingThread::exportFilteredImage(const fluvel_ip::ImageView& algo
                                                    ProcessedFrame& displayFrame)
 {
     displayFrame.image = toQImageCopy(algoImage);
+}
+
+void VideoProcessingThread::emitResult()
+{
+    if (!activeContour_)
+    {
+        emit resultReady(QImage(), {}, {});
+        return;
+    }
+
+    emit resultReady(qimage_utils::maskFromPhi(activeContour_->phi()),
+                     activeContour_->exportOuterBoundary(), activeContour_->exportInnerBoundary());
 }
 
 void VideoProcessingThread::exportContours(ProcessedFrame& displayFrame)

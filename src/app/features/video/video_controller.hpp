@@ -128,6 +128,14 @@ public:
     void onVideoDisplaySettingsChanged(const DisplayConfig& display);
 
     /**
+     * @brief Asks for the current segmentation.
+     *
+     * Asynchronous: the answer is sent by segmentationReady(). It is given
+     * even when the video is paused.
+     */
+    void requestSegmentation();
+
+    /**
      * @brief Notify controller that a frame has been displayed.
      *
      * Used for timing/latency measurements.
@@ -171,6 +179,15 @@ signals:
 
     /// Emitted with processed frame and contour overlay.
     void displayFrameReady(const fluvel::DisplayFrame& frame);
+
+    /**
+     * @brief Answer to requestSegmentation().
+     *
+     * @param mask Segmentation mask (8-bit, 255 inside, 0 outside), at the size
+     *        of the processed frame. Null if there is none.
+     * @param layers Styled layers of the contours of the same state as the mask.
+     */
+    void segmentationReady(const QImage& mask, const QVector<fluvel::PointLayer>& layers);
 
     /// Emitted when the layers of the last frame are restyled (display configuration change).
     void layersUpdated(const QVector<fluvel::PointLayer>& layers);
@@ -270,6 +287,10 @@ private:
 
     /// Called when a processed frame is available.
     void onProcessedFrameReady(const ProcessedFrame& frame);
+
+    /// Called when the processing thread sends the segmentation.
+    void onResultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                       const fluvel_ip::Contour& innerContour);
 
     /// Triggered when startup timeout is reached.
     void onStartupTimeout();
