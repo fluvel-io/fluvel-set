@@ -112,6 +112,8 @@ MaskComparisonWindow::MaskComparisonWindow(QWidget* parent)
         slot.infoLabel->setWordWrap(true);
 
         auto* openButton = new AnimatedPushButton(tr("Open..."));
+        openButton->setIcon(il::loadIcon(QIcon::ThemeIcon::DocumentOpen,
+                                         ":/icons/file/document-open-symbolic.svg"));
         openButton->setToolTip(
             tr("Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value "
                "is not 0."));
