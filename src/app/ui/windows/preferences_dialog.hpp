@@ -149,6 +149,7 @@ private:
     QLineEdit* snapshotBaseNameEdit_{nullptr};
     QComboBox* snapshotFormatCombo_{nullptr};
     QCheckBox* snapshotTimestampCheck_{nullptr};
+    QCheckBox* snapshotMaskCheck_{nullptr};
     QLabel* snapshotPreviewLabel_{nullptr};
 
     QLineEdit* videoDirectoryEdit_{nullptr};

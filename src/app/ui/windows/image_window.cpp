@@ -539,11 +539,41 @@ void ImageWindow::setupConnections()
                     return;
                 }
 
+                if (captureController_->saveMaskWithSnapshot())
+                {
+                    // The mask and the contours drawn on the image must come from the
+                    // same state of the algorithm, which keeps running while we wait:
+                    // the worker gives both (see segmentationReady below).
+                    pendingSnapshotImage_ = frame.image;
+                    imageController_->requestSegmentation();
+                    return;
+                }
+
                 QImage image = frame.image;
 
                 frame_rendering_utils::drawLayers(image, frame.layers);
 
                 captureController_->saveSnapshot(image);
+            });
+
+    connect(imageController_, &ImageController::segmentationReady, this,
+            [this](const QImage& mask, const QVector<PointLayer>& layers)
+            {
+                QImage image = std::move(pendingSnapshotImage_);
+                pendingSnapshotImage_ = QImage();
+
+                if (image.isNull())
+                    return; // not asked for by a snapshot
+
+                if (mask.isNull())
+                {
+                    emit captureController_->snapshotError(tr("No segmentation available."));
+                    return;
+                }
+
+                frame_rendering_utils::drawLayers(image, layers);
+
+                captureController_->saveSnapshot(image, mask);
             });
 
     // Update the displayed contour.

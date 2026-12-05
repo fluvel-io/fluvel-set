@@ -783,12 +783,12 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CaptureController</name>
     <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="226"/>
+        <location filename="../src/app/core/capture_controller.cpp" line="236"/>
         <source>No frame available.</source>
         <translation>Không có khung hình nào khả dụng.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="234"/>
+        <location filename="../src/app/core/capture_controller.cpp" line="244"/>
         <source>Snapshot queue is full.</source>
         <translation>Hàng đợi ảnh chụp đã đầy.</translation>
     </message>
@@ -1348,98 +1348,98 @@ Nhấp Tính một lần nữa để áp dụng thay đổi.</translation>
 <context>
     <name>fluvel::ImageController</name>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="78"/>
+        <location filename="../src/app/core/image_controller.cpp" line="81"/>
         <source>Unsupported image format.</source>
         <translation>Định dạng ảnh không được hỗ trợ.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="91"/>
+        <location filename="../src/app/core/image_controller.cpp" line="94"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>Phần mở rộng của tệp ảnh khác với định dạng được phát hiện: .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="99"/>
+        <location filename="../src/app/core/image_controller.cpp" line="102"/>
         <source>Failed to load image: %1</source>
         <translation>Không thể tải ảnh: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="105"/>
+        <location filename="../src/app/core/image_controller.cpp" line="108"/>
         <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
         <translation>Ảnh có hơn 8 bit mỗi kênh: ảnh được chuyển đổi sang 8 bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="299"/>
+        <location filename="../src/app/core/image_controller.cpp" line="320"/>
         <source>n/a</source>
         <translation>không có</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="317"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>Step: %1
 </source>
         <translation>Bước: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="318"/>
+        <location filename="../src/app/core/image_controller.cpp" line="339"/>
         <source>State: %1
 </source>
         <translation>Trạng thái: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="321"/>
+        <location filename="../src/app/core/image_controller.cpp" line="342"/>
         <source>Reason: %1
 </source>
         <translation>Lý do: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="323"/>
+        <location filename="../src/app/core/image_controller.cpp" line="344"/>
         <source>Reason: 
 </source>
         <translation>Lý do: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="327"/>
+        <location filename="../src/app/core/image_controller.cpp" line="348"/>
         <source>Mean in: %1
 </source>
         <translation>Trung bình trong: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="329"/>
+        <location filename="../src/app/core/image_controller.cpp" line="350"/>
         <source>Mean out: %1
 </source>
         <translation>Trung bình ngoài: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="335"/>
+        <location filename="../src/app/core/image_controller.cpp" line="356"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="338"/>
+        <location filename="../src/app/core/image_controller.cpp" line="359"/>
         <source>Compute time: %1 s
 </source>
         <translation>Thời gian tính toán: %1 giây
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="385"/>
-        <location filename="../src/app/core/image_controller.cpp" line="399"/>
-        <location filename="../src/app/core/image_controller.cpp" line="401"/>
+        <location filename="../src/app/core/image_controller.cpp" line="406"/>
+        <location filename="../src/app/core/image_controller.cpp" line="420"/>
+        <location filename="../src/app/core/image_controller.cpp" line="422"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Tốc độ: %1 lần lặp/giây
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="386"/>
-        <location filename="../src/app/core/image_controller.cpp" line="403"/>
+        <location filename="../src/app/core/image_controller.cpp" line="407"/>
+        <location filename="../src/app/core/image_controller.cpp" line="424"/>
         <source>Contour: %1 pts</source>
         <translation>Đường viền: %1 điểm</translation>
     </message>
@@ -1477,52 +1477,52 @@ Nhấp Tính một lần nữa để áp dụng thay đổi.</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1061"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1063"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
         <source>Run the active contour.</source>
         <translation>Chạy đường viền chủ động.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1078"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
         <source>Resume</source>
         <translation>Tiếp tục</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1080"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Resume the active contour execution.</source>
         <translation>Tiếp tục chạy đường viền chủ động.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
         <source>Step</source>
         <translation>Bước</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Tiến đường viền chủ động thêm một lần lặp.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
         <source>Converge</source>
         <translation>Hội tụ</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1128"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Chạy đến cuối mà không hiển thị các bước trung gian.</translation>
     </message>
@@ -1621,7 +1621,7 @@ hoặc chọn Tệp → Mở</translation>
         <translation>Tự động bắt đầu ghi khi quá trình xử lý bắt đầu.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="861"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="891"/>
         <source>Image</source>
         <translation>Ảnh</translation>
     </message>
@@ -1671,51 +1671,56 @@ hoặc chọn Tệp → Mở</translation>
         <translation>&amp;Trợ giúp</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="683"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="713"/>
         <source>Open Image</source>
         <translation>Mở ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="938"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
         <source>Information</source>
         <translation>Thông tin</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="840"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="870"/>
         <source>Opened image: %1</source>
         <translation>Đã mở ảnh: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="885"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="915"/>
         <source>Gray</source>
         <translation>Xám</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1055"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1085"/>
         <source>Restart</source>
         <translation>Đặt lại</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1057"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Đặt lại đường viền chủ động về trạng thái ban đầu.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1072"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1102"/>
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1074"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Tạm dừng thực thi và hiển thị trạng thái hiện tại.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="931"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="961"/>
         <source>Error</source>
         <translation>Lỗi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
+        <source>No segmentation available.</source>
+        <translation>Không có kết quả phân đoạn.</translation>
     </message>
 </context>
 <context>
@@ -2113,188 +2118,198 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="258"/>
         <source>Append timestamp</source>
         <translation>Thêm dấu thời gian</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="268"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="276"/>
         <source>Convert to standard MP4 when recording ends</source>
         <translation>Chuyển sang MP4 chuẩn khi ghi xong</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
         <source>MP4 files are recorded in a fragmented form so they stay playable after a crash. This option rewrites them as standard MP4 files when the recording ends, which improves compatibility with some players and editors. The conversion does not re-encode the video, but it rewrites the whole file: it takes extra time and extra disk writes, especially for long recordings.</source>
         <translation>Các tệp MP4 được ghi ở dạng phân mảnh để vẫn phát được sau khi xảy ra sự cố. Tùy chọn này ghi lại chúng thành các tệp MP4 chuẩn khi ghi xong, giúp cải thiện khả năng tương thích với một số trình phát và trình chỉnh sửa. Việc chuyển đổi không mã hóa lại video nhưng ghi lại toàn bộ tệp: cần thêm thời gian và nhiều lượt ghi đĩa hơn, đặc biệt với các bản ghi dài.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
         <source>Browse...</source>
         <translation>Duyệt...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="203"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="210"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="300"/>
         <source>Directory:</source>
         <translation>Thư mục: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="204"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="211"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
         <source>Base name:</source>
         <translation>Tên cơ sở: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="205"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="212"/>
         <source>Format:</source>
         <translation>Định dạng: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="207"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="296"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="215"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="304"/>
         <source>Preview:</source>
         <translation>Xem trước: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="225"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="233"/>
         <source>Media playback</source>
         <translation>Phát phương tiện</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="228"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
         <source>Ask</source>
         <translation>Hỏi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="229"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="237"/>
         <source>Always resume</source>
         <translation>Luôn tiếp tục</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="230"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="238"/>
         <source>Never</source>
         <translation>Không bao giờ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="232"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="240"/>
         <source>What to do when a media file that was left unfinished is opened again. With &quot;Never&quot;, playback positions are not remembered.</source>
         <translation>Việc cần làm khi mở lại tệp phương tiện đang xem dở. Với “Không bao giờ”, vị trí phát sẽ không được ghi nhớ.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="244"/>
         <source>Resume playback:</source>
         <translation>Tiếp tục phát:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="243"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="251"/>
         <source>Video recording</source>
         <translation>Ghi video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="277"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
         <source>Single file</source>
         <translation>Một tệp duy nhất</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
         <source>Circular</source>
         <translation>Vòng tròn</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="280"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
         <source>Retention time:</source>
         <translation>Thời gian lưu giữ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="283"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="291"/>
         <source> min</source>
         <translation> phút</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
         <source>Segments:</source>
         <translation>Đoạn: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
         <source>Segment duration:</source>
         <translation>Thời lượng đoạn: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="302"/>
         <source>Codec:</source>
         <translation>Codec: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="305"/>
         <source>Recording mode:</source>
         <translation>Chế độ ghi: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="334"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="342"/>
         <source>Recording buffer</source>
         <translation>Bộ đệm ghi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="348"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="344"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
         <source> GiB</source>
         <translation> GiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
         <source>Stop recording</source>
         <translation>Dừng ghi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
         <source>Discard oldest frames</source>
         <translation>Loại bỏ các khung hình cũ nhất</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="353"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="361"/>
         <source>Maximum RAM usage:</source>
         <translation>Mức dùng RAM tối đa: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="354"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
         <source>Maximum temporary storage usage:</source>
         <translation>Mức dùng bộ nhớ tạm tối đa: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="363"/>
         <source>When buffer is full:</source>
         <translation>Khi bộ đệm đầy: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="472"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
         <source>Select snapshot directory</source>
         <translation>Chọn thư mục ảnh chụp</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="490"/>
         <source>Select video recording directory</source>
         <translation>Chọn thư mục ghi video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="599"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="609"/>
         <source>%1 min</source>
         <translation>%1 phút</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="602"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="612"/>
         <source> %1 s</source>
         <translation> %1 giây</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="606"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="616"/>
         <source>%1 s</source>
         <translation>%1 giây</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
+        <source>Also save the segmentation mask</source>
+        <translation>Lưu cả mặt nạ phân đoạn</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="192"/>
+        <source>Saves, next to each snapshot, the segmentation as a PNG image (255 inside the contour, 0 outside) named after it with a &quot;_mask&quot; suffix. The mask has the size of the image processed by the algorithm and does not depend on the display settings.</source>
+        <translation>Lưu, bên cạnh mỗi ảnh chụp, kết quả phân đoạn dưới dạng ảnh PNG (255 bên trong đường bao, 0 bên ngoài) có cùng tên và hậu tố “_mask”. Mặt nạ có kích thước của ảnh được thuật toán xử lý và không phụ thuộc vào cài đặt hiển thị.</translation>
     </message>
 </context>
 <context>
@@ -2745,9 +2760,14 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::SnapshotWorker</name>
     <message>
-        <location filename="../src/app/core/snapshot_worker.cpp" line="81"/>
+        <location filename="../src/app/core/snapshot_worker.cpp" line="85"/>
         <source>Failed to save snapshot: %1</source>
         <translation>Không thể lưu ảnh chụp: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/snapshot_worker.cpp" line="99"/>
+        <source>Failed to save segmentation mask: %1</source>
+        <translation>Không thể lưu mặt nạ phân đoạn: %1</translation>
     </message>
 </context>
 <context>

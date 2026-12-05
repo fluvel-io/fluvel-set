@@ -219,7 +219,17 @@ void CaptureController::setSnapshotPreferences(const SnapshotPreferences& prefer
     snapshotPreferences_ = preferences;
 }
 
+bool CaptureController::saveMaskWithSnapshot() const noexcept
+{
+    return snapshotPreferences_.saveMask;
+}
+
 void CaptureController::saveSnapshot(const QImage& image)
+{
+    saveSnapshot(image, QImage());
+}
+
+void CaptureController::saveSnapshot(const QImage& image, const QImage& mask)
 {
     if (image.isNull())
     {
@@ -229,7 +239,7 @@ void CaptureController::saveSnapshot(const QImage& image)
 
     // The preferences are copied here, in the GUI thread, so that the worker
     // thread never shares them with the code that edits them.
-    if (!snapshotWorker_.enqueue(image, snapshotPreferences_))
+    if (!snapshotWorker_.enqueue(image, snapshotPreferences_, mask))
     {
         emit snapshotError(tr("Snapshot queue is full."));
     }

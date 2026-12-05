@@ -187,6 +187,13 @@ QWidget* PreferencesDialog::createSnapshotSection()
     snapshotTimestampCheck_ = new QCheckBox(tr("Append timestamp"), group);
     snapshotPreviewLabel_ = new QLabel(group);
 
+    snapshotMaskCheck_ = new QCheckBox(tr("Also save the segmentation mask"), group);
+    snapshotMaskCheck_->setToolTip(
+        tr("Saves, next to each snapshot, the segmentation as a PNG image (255 inside the "
+           "contour, 0 outside) named after it with a \"_mask\" suffix. The mask has the "
+           "size of the image processed by the algorithm and does not depend on the display "
+           "settings."));
+
     auto* browseButton = new QPushButton(tr("Browse..."), group);
 
     auto* directoryLayout = new QHBoxLayout;
@@ -204,6 +211,7 @@ QWidget* PreferencesDialog::createSnapshotSection()
     layout->addRow(tr("Base name:"), snapshotBaseNameEdit_);
     layout->addRow(tr("Format:"), snapshotFormatCombo_);
     layout->addRow(QString(), snapshotTimestampCheck_);
+    layout->addRow(QString(), snapshotMaskCheck_);
     layout->addRow(tr("Preview:"), snapshotPreviewLabel_);
 
     connect(browseButton, &QPushButton::clicked, this, &PreferencesDialog::selectSnapshotDirectory);
@@ -404,6 +412,7 @@ void PreferencesDialog::showValues(Language language, MediaResumeMode mediaResum
         snapshotFormatCombo_->setCurrentIndex(formatIndex);
 
     snapshotTimestampCheck_->setChecked(snapshot.appendTimestamp);
+    snapshotMaskCheck_->setChecked(snapshot.saveMask);
 
     // Video recording
 
@@ -535,6 +544,7 @@ void PreferencesDialog::accept()
     snapshotPreferences.baseName = snapshotBaseNameEdit_->text();
     snapshotPreferences.preferredFormat = snapshotFormatCombo_->currentData().toByteArray();
     snapshotPreferences.appendTimestamp = snapshotTimestampCheck_->isChecked();
+    snapshotPreferences.saveMask = snapshotMaskCheck_->isChecked();
 
     settings.setSnapshotPreferences(snapshotPreferences);
 

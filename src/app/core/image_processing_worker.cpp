@@ -81,6 +81,11 @@ void ImageProcessingWorker::togglePause()
     post([this] { togglePauseImpl(); });
 }
 
+void ImageProcessingWorker::requestResult()
+{
+    post([this] { requestResultImpl(); });
+}
+
 void ImageProcessingWorker::step()
 {
     post([this] { stepImpl(); });
@@ -201,6 +206,56 @@ void ImageProcessingWorker::stepImpl()
     }
 }
 
+ImageProcessingWorker::SegmentationResult ImageProcessingWorker::makeResult() const
+{
+    SegmentationResult result;
+
+    if (!activeContour_)
+        return result;
+
+    const auto& phi = activeContour_->phi();
+    const int width = phi.width();
+    const int height = phi.height();
+
+    result.mask = QImage(width, height, QImage::Format_Grayscale8);
+
+    // Negative values: inside region (-3) and inner boundary (-1).
+    for (int y = 0; y < height; ++y)
+    {
+        uchar* line = result.mask.scanLine(y);
+        const auto* row = phi.data() + static_cast<std::size_t>(y) * width;
+
+        for (int x = 0; x < width; ++x)
+            line[x] = static_cast<int>(row[x]) < 0 ? 255 : 0;
+    }
+
+    result.outerContour = activeContour_->exportOuterBoundary();
+    result.innerContour = activeContour_->exportInnerBoundary();
+
+    return result;
+}
+
+void ImageProcessingWorker::requestResultImpl()
+{
+    if (finalResult_)
+    {
+        emit resultReady(finalResult_->mask, finalResult_->outerContour,
+                         finalResult_->innerContour);
+        return;
+    }
+
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing ||
+        !activeContour_)
+    {
+        emit resultReady(QImage(), {}, {});
+        return;
+    }
+
+    const SegmentationResult result = makeResult();
+
+    emit resultReady(result.mask, result.outerContour, result.innerContour);
+}
+
 void ImageProcessingWorker::performStep()
 {
     if (!stepOnceAlgo())
@@ -243,6 +298,7 @@ bool ImageProcessingWorker::stepOnceAlgo()
     {
         if (activeContour_->isFirstIteration())
         {
+            finalResult_.reset();
             isMeasuring_ = true;
             computeSec_ = 0.0;
         }
@@ -330,6 +386,7 @@ void ImageProcessingWorker::initializeActiveContour()
 
     setState(WorkerState::Initializing);
 
+    finalResult_.reset();
     activeContour_.reset();
     resetMeasurement();
 
@@ -383,7 +440,13 @@ void ImageProcessingWorker::finalizeAndPrepareNextRun()
 
     publish();
 
+    // The next line replaces the active contour by a new one: keep the result.
+    SegmentationResult result = makeResult();
+
     initializeActiveContour();
+
+    if (!result.mask.isNull())
+        finalResult_ = std::move(result);
 }
 
 void ImageProcessingWorker::suspend()

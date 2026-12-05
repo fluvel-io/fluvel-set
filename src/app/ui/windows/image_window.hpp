@@ -279,6 +279,9 @@ private:
     ControlTheme fullscreenTheme_;
 
     CaptureController* captureController_{nullptr};
+
+    /// Background of the snapshot waiting for the segmentation of the algorithm.
+    QImage pendingSnapshotImage_;
     CaptureControlsWidget* captureWidget_{nullptr};
     QImage captureImage_;
 };

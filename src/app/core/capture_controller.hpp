@@ -89,6 +89,23 @@ public:
     void saveSnapshot(const QImage& image);
 
     /**
+     * @brief Saves a snapshot image together with its segmentation mask.
+     *
+     * The mask is saved next to the image as a lossless 8-bit PNG named after
+     * it, with a "_mask" suffix. A null mask is ignored.
+     *
+     * @param image Image to save.
+     * @param mask Segmentation mask (8-bit grayscale, 255 inside, 0 outside).
+     */
+    void saveSnapshot(const QImage& image, const QImage& mask);
+
+    /**
+     * @brief Returns whether the snapshot preferences ask for the mask to be saved too.
+     */
+    [[nodiscard]]
+    bool saveMaskWithSnapshot() const noexcept;
+
+    /**
      * @brief Sets the preferences used for the next snapshots.
      *
      * The controller does not read the application settings itself: the owner

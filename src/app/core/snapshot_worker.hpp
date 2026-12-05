@@ -59,9 +59,13 @@ public:
      *
      * @param image Image to save.
      * @param preferences Snapshot preferences to use for this image (copied).
+     * @param mask Optional segmentation mask (8-bit grayscale). When not null it
+     *        is saved next to the image, as a PNG named after it with a
+     *        "_mask" suffix, whatever the image format is.
      * @return true if the image was queued, false if the queue is full.
      */
-    bool enqueue(const QImage& image, const SnapshotPreferences& preferences);
+    bool enqueue(const QImage& image, const SnapshotPreferences& preferences,
+                 const QImage& mask = {});
 
 signals:
     /**
@@ -91,6 +95,7 @@ private:
     {
         QImage image;
         SnapshotPreferences preferences;
+        QImage mask;
     };
 
     /**

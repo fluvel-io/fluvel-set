@@ -87,6 +87,13 @@ public:
      */
     void converge();
 
+    /**
+     * @brief Asks for the current segmentation.
+     *
+     * Asynchronous: the answer is sent by segmentationReady().
+     */
+    void requestSegmentation();
+
 signals:
     /// Emitted when an error occurs (e.g. failed image load).
     void errorOccurred(const QString& msg);
@@ -106,6 +113,16 @@ signals:
     /// Emitted when the contour layers are updated (UI representation, styled).
     void contourUpdated(const QVector<fluvel::PointLayer>& layers);
 
+    /**
+     * @brief Answer to requestSegmentation().
+     *
+     * @param mask Segmentation mask (8-bit, 255 inside, 0 outside), at the size
+     *        of the image processed by the algorithm. Null if there is none.
+     * @param layers Styled layers of the contours of the same state as the
+     *        mask, as they are displayed.
+     */
+    void segmentationReady(const QImage& mask, const QVector<fluvel::PointLayer>& layers);
+
     /// Emitted when worker state changes.
     void stateChanged(fluvel::WorkerState state);
 
@@ -119,6 +136,10 @@ private:
     /// Handle contour update from worker (core representation).
     void onContourUpdated(const fluvel_ip::Contour& outerContour,
                           const fluvel_ip::Contour& innerContour);
+
+    /// Handle the segmentation sent by the worker.
+    void onResultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                       const fluvel_ip::Contour& innerContour);
 
     /// Handle worker state change.
     void onStateChanged(fluvel::WorkerState state);

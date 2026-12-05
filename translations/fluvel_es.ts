@@ -783,12 +783,12 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CaptureController</name>
     <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="226"/>
+        <location filename="../src/app/core/capture_controller.cpp" line="236"/>
         <source>No frame available.</source>
         <translation>No hay ningún fotograma disponible.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="234"/>
+        <location filename="../src/app/core/capture_controller.cpp" line="244"/>
         <source>Snapshot queue is full.</source>
         <translation>La cola de capturas está llena.</translation>
     </message>
@@ -1348,98 +1348,98 @@ Haz clic de nuevo en Calcular para aplicar el cambio.</translation>
 <context>
     <name>fluvel::ImageController</name>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="78"/>
+        <location filename="../src/app/core/image_controller.cpp" line="81"/>
         <source>Unsupported image format.</source>
         <translation>Formato de imagen no compatible.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="91"/>
+        <location filename="../src/app/core/image_controller.cpp" line="94"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>La extensión del archivo de imagen difiere del formato detectado: .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="99"/>
+        <location filename="../src/app/core/image_controller.cpp" line="102"/>
         <source>Failed to load image: %1</source>
         <translation>No se pudo cargar la imagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="105"/>
+        <location filename="../src/app/core/image_controller.cpp" line="108"/>
         <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
         <translation>La imagen tiene más de 8 bits por canal: se convierte a 8 bits.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="299"/>
+        <location filename="../src/app/core/image_controller.cpp" line="320"/>
         <source>n/a</source>
         <translation>n/d</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="317"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>Step: %1
 </source>
         <translation>Paso: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="318"/>
+        <location filename="../src/app/core/image_controller.cpp" line="339"/>
         <source>State: %1
 </source>
         <translation>Estado: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="321"/>
+        <location filename="../src/app/core/image_controller.cpp" line="342"/>
         <source>Reason: %1
 </source>
         <translation>Motivo: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="323"/>
+        <location filename="../src/app/core/image_controller.cpp" line="344"/>
         <source>Reason: 
 </source>
         <translation>Motivo: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="327"/>
+        <location filename="../src/app/core/image_controller.cpp" line="348"/>
         <source>Mean in: %1
 </source>
         <translation>Media interior: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="329"/>
+        <location filename="../src/app/core/image_controller.cpp" line="350"/>
         <source>Mean out: %1
 </source>
         <translation>Media exterior: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="335"/>
+        <location filename="../src/app/core/image_controller.cpp" line="356"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1 %
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="338"/>
+        <location filename="../src/app/core/image_controller.cpp" line="359"/>
         <source>Compute time: %1 s
 </source>
         <translation>Tiempo de cálculo: %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="385"/>
-        <location filename="../src/app/core/image_controller.cpp" line="399"/>
-        <location filename="../src/app/core/image_controller.cpp" line="401"/>
+        <location filename="../src/app/core/image_controller.cpp" line="406"/>
+        <location filename="../src/app/core/image_controller.cpp" line="420"/>
+        <location filename="../src/app/core/image_controller.cpp" line="422"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Velocidad: %1 it/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="386"/>
-        <location filename="../src/app/core/image_controller.cpp" line="403"/>
+        <location filename="../src/app/core/image_controller.cpp" line="407"/>
+        <location filename="../src/app/core/image_controller.cpp" line="424"/>
         <source>Contour: %1 pts</source>
         <translation>Contorno: %1 pts</translation>
     </message>
@@ -1477,52 +1477,52 @@ Haz clic de nuevo en Calcular para aplicar el cambio.</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1061"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1063"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
         <source>Run the active contour.</source>
         <translation>Ejecutar el contorno activo.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1078"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
         <source>Resume</source>
         <translation>Reanudar</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1080"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Resume the active contour execution.</source>
         <translation>Reanudar la ejecución del contorno activo.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
         <source>Step</source>
         <translation>Paso</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Avanzar el contorno activo una iteración.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
         <source>Converge</source>
         <translation>Converger</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1128"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Ejecutar hasta el final sin mostrar los pasos intermedios.</translation>
     </message>
@@ -1621,7 +1621,7 @@ o elige Archivo → Abrir</translation>
         <translation>Iniciar la grabación automáticamente cuando comienza el procesamiento.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="861"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="891"/>
         <source>Image</source>
         <translation>Imagen</translation>
     </message>
@@ -1671,51 +1671,56 @@ o elige Archivo → Abrir</translation>
         <translation>A&amp;yuda</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="683"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="713"/>
         <source>Open Image</source>
         <translation>Abrir imagen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="938"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
         <source>Information</source>
         <translation>Información</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="840"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="870"/>
         <source>Opened image: %1</source>
         <translation>Imagen abierta: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="885"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="915"/>
         <source>Gray</source>
         <translation>Gris</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1055"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1085"/>
         <source>Restart</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1057"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Reiniciar el contorno activo desde su estado inicial.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1072"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1102"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1074"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Suspender la ejecución y mostrar el estado actual.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="931"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="961"/>
         <source>Error</source>
         <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
+        <source>No segmentation available.</source>
+        <translation>No hay ninguna segmentación disponible.</translation>
     </message>
 </context>
 <context>
@@ -2113,188 +2118,198 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="258"/>
         <source>Append timestamp</source>
         <translation>Añadir marca de tiempo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="268"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="276"/>
         <source>Convert to standard MP4 when recording ends</source>
         <translation>Convertir a MP4 estándar al terminar la grabación</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
         <source>MP4 files are recorded in a fragmented form so they stay playable after a crash. This option rewrites them as standard MP4 files when the recording ends, which improves compatibility with some players and editors. The conversion does not re-encode the video, but it rewrites the whole file: it takes extra time and extra disk writes, especially for long recordings.</source>
         <translation>Los archivos MP4 se graban de forma fragmentada para que sigan siendo reproducibles tras un fallo. Esta opción los reescribe como archivos MP4 estándar al terminar la grabación, lo que mejora la compatibilidad con algunos reproductores y editores. La conversión no recodifica el vídeo, pero reescribe el archivo completo: requiere tiempo adicional y más escrituras en disco, sobre todo en grabaciones largas.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
         <source>Browse...</source>
         <translation>Examinar...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="203"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="210"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="300"/>
         <source>Directory:</source>
         <translation>Directorio: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="204"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="211"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
         <source>Base name:</source>
         <translation>Nombre base: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="205"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="212"/>
         <source>Format:</source>
         <translation>Formato: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="207"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="296"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="215"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="304"/>
         <source>Preview:</source>
         <translation>Vista previa: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="225"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="233"/>
         <source>Media playback</source>
         <translation>Reproducción de medios</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="228"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
         <source>Ask</source>
         <translation>Preguntar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="229"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="237"/>
         <source>Always resume</source>
         <translation>Reanudar siempre</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="230"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="238"/>
         <source>Never</source>
         <translation>Nunca</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="232"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="240"/>
         <source>What to do when a media file that was left unfinished is opened again. With &quot;Never&quot;, playback positions are not remembered.</source>
         <translation>Qué hacer al volver a abrir un archivo multimedia que quedó sin terminar. Con «Nunca», no se recuerdan las posiciones de reproducción.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="244"/>
         <source>Resume playback:</source>
         <translation>Reanudar la reproducción:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="243"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="251"/>
         <source>Video recording</source>
         <translation>Grabación de vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="277"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
         <source>Single file</source>
         <translation>Archivo único</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
         <source>Circular</source>
         <translation>Circular</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="280"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
         <source>Retention time:</source>
         <translation>Tiempo de retención: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="283"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="291"/>
         <source> min</source>
         <translation> min</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
         <source>Segments:</source>
         <translation>Segmentos: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
         <source>Segment duration:</source>
         <translation>Duración del segmento: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="302"/>
         <source>Codec:</source>
         <translation>Códec: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="305"/>
         <source>Recording mode:</source>
         <translation>Modo de grabación: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="334"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="342"/>
         <source>Recording buffer</source>
         <translation>Búfer de grabación</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="348"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="344"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
         <source> GiB</source>
         <translation> GiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
         <source>Stop recording</source>
         <translation>Detener la grabación</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
         <source>Discard oldest frames</source>
         <translation>Descartar los fotogramas más antiguos</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="353"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="361"/>
         <source>Maximum RAM usage:</source>
         <translation>Uso máximo de RAM: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="354"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
         <source>Maximum temporary storage usage:</source>
         <translation>Uso máximo de almacenamiento temporal: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="363"/>
         <source>When buffer is full:</source>
         <translation>Cuando el búfer está lleno: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="472"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
         <source>Select snapshot directory</source>
         <translation>Seleccionar el directorio de capturas</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="490"/>
         <source>Select video recording directory</source>
         <translation>Seleccionar el directorio de grabación de vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="599"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="609"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="602"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="612"/>
         <source> %1 s</source>
         <translation> %1 s</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="606"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="616"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
+        <source>Also save the segmentation mask</source>
+        <translation>Guardar también la máscara de segmentación</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="192"/>
+        <source>Saves, next to each snapshot, the segmentation as a PNG image (255 inside the contour, 0 outside) named after it with a &quot;_mask&quot; suffix. The mask has the size of the image processed by the algorithm and does not depend on the display settings.</source>
+        <translation>Guarda, junto a cada captura, la segmentación como imagen PNG (255 dentro del contorno, 0 fuera) con el mismo nombre y el sufijo «_mask». La máscara tiene el tamaño de la imagen procesada por el algoritmo y no depende de los ajustes de visualización.</translation>
     </message>
 </context>
 <context>
@@ -2745,9 +2760,14 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::SnapshotWorker</name>
     <message>
-        <location filename="../src/app/core/snapshot_worker.cpp" line="81"/>
+        <location filename="../src/app/core/snapshot_worker.cpp" line="85"/>
         <source>Failed to save snapshot: %1</source>
         <translation>No se pudo guardar la captura: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/snapshot_worker.cpp" line="99"/>
+        <source>Failed to save segmentation mask: %1</source>
+        <translation>No se pudo guardar la máscara de segmentación: %1</translation>
     </message>
 </context>
 <context>

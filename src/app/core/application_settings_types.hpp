@@ -76,6 +76,9 @@ struct SnapshotPreferences
     QString baseName{"image"};
     QByteArray preferredFormat{"png"};
     bool appendTimestamp{true};
+
+    /// Also save the segmentation mask (8-bit PNG, "_mask" suffix) with each snapshot.
+    bool saveMask{false};
 };
 
 /**

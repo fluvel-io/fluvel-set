@@ -875,6 +875,8 @@ void ApplicationSettings::loadUserPreferences()
     snapshotPreferences_.appendTimestamp =
         settings.value("preferences/snapshot/append_timestamp", true).toBool();
 
+    snapshotPreferences_.saveMask = settings.value("preferences/snapshot/save_mask", false).toBool();
+
     videoRecordingPreferences_.recordingMode = static_cast<RecordingMode>(
         settings.value("preferences/video_recording/recording_mode", int(RecordingMode::SingleFile))
             .toInt());
@@ -940,6 +942,7 @@ void ApplicationSettings::saveUserPreferences()
     settings.setValue("preferences/snapshot/format", snapshotPreferences_.preferredFormat);
     settings.setValue("preferences/snapshot/append_timestamp",
                       snapshotPreferences_.appendTimestamp);
+    settings.setValue("preferences/snapshot/save_mask", snapshotPreferences_.saveMask);
 
     settings.setValue("preferences/video_recording/directory",
                       videoRecordingPreferences_.directory);

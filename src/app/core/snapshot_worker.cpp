@@ -5,6 +5,9 @@
 
 #include "file_utils.hpp"
 
+#include <QDir>
+#include <QFileInfo>
+
 namespace fluvel
 {
 
@@ -26,7 +29,8 @@ SnapshotWorker::~SnapshotWorker()
         workerThread_.join();
 }
 
-bool SnapshotWorker::enqueue(const QImage& image, const SnapshotPreferences& preferences)
+bool SnapshotWorker::enqueue(const QImage& image, const SnapshotPreferences& preferences,
+                             const QImage& mask)
 {
     {
         QMutexLocker locker(&mutex_);
@@ -37,7 +41,7 @@ bool SnapshotWorker::enqueue(const QImage& image, const SnapshotPreferences& pre
         if (requestQueue_.size() >= kMaxPendingSnapshots)
             return false;
 
-        requestQueue_.push_back(Request{image, preferences});
+        requestQueue_.push_back(Request{image, preferences, mask});
     }
 
     condition_.wakeOne();
@@ -80,6 +84,21 @@ void SnapshotWorker::saveImage(const Request& request)
     {
         emit snapshotError(tr("Failed to save snapshot: %1").arg(fileName));
         return;
+    }
+
+    if (!request.mask.isNull())
+    {
+        // The mask is always lossless (PNG), whatever the image format is: a
+        // lossy format would blur its edges. It is named after the image.
+        const QFileInfo imageInfo(fileName);
+        const QString maskName = file_utils::makeUniqueFileName(
+            imageInfo.dir().filePath(imageInfo.completeBaseName() + "_mask.png"));
+
+        if (!request.mask.save(maskName, "PNG"))
+        {
+            emit snapshotError(tr("Failed to save segmentation mask: %1").arg(maskName));
+            return;
+        }
     }
 
     emit snapshotSaved(fileName);

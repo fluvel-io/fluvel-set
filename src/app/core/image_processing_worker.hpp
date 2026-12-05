@@ -126,6 +126,15 @@ public:
     void converge();
 
     /**
+     * @brief Ask for the current segmentation (mask and contours).
+     *
+     * Asynchronous: the answer is sent by resultReady(). The mask and the two
+     * contours always come from the same state of the algorithm, so they are
+     * consistent with each other.
+     */
+    void requestResult();
+
+    /**
      * @brief Tell the worker that the last published contour has been consumed.
      *
      * Thread-safe, can be called from any thread. Allows the worker to publish
@@ -151,6 +160,19 @@ signals:
                         const fluvel_ip::Contour& innerContour);
 
     /**
+     * @brief Answer to requestResult().
+     *
+     * @param mask Segmentation mask (8-bit grayscale, same size as the image
+     *        processed by the algorithm): 255 where the level set is negative
+     *        (inside region and inner boundary), 0 elsewhere. Null if there is
+     *        no segmentation to give.
+     * @param outerContour Outer boundary of the same state.
+     * @param innerContour Inner boundary of the same state.
+     */
+    void resultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                     const fluvel_ip::Contour& innerContour);
+
+    /**
      * @brief Emitted when the worker state changes.
      */
     void stateChanged(fluvel::WorkerState state);
@@ -169,6 +191,14 @@ private:
         quint64 generation{0};
     };
 
+    /// Mask and contours of one state of the algorithm (see resultReady()).
+    struct SegmentationResult
+    {
+        QImage mask;
+        fluvel_ip::Contour outerContour;
+        fluvel_ip::Contour innerContour;
+    };
+
     using Clock = std::chrono::steady_clock;
 
     // Command implementations, always executed in the worker thread.
@@ -177,6 +207,10 @@ private:
     void togglePauseImpl();
     void stepImpl();
     void convergeImpl();
+    void requestResultImpl();
+
+    /// Builds the result of the current state of the active contour.
+    [[nodiscard]] SegmentationResult makeResult() const;
 
     /// Run a command in the worker thread (queued call: it is executed by the
     /// worker event loop, never in the caller thread).
@@ -282,6 +316,11 @@ private:
     WorkerState state_{WorkerState::Uninitialized};
     RunMode mode_{RunMode::Interactive};
     std::unique_ptr<fluvel_ip::ActiveContour> activeContour_;
+
+    /// Result of the last finished run. A finished run is followed at once by
+    /// the re-initialization of the active contour, so its level set is no
+    /// longer the result: the result is kept here until a new run starts.
+    std::optional<SegmentationResult> finalResult_;
 
     QImage image_;
     QImage processedImage_;

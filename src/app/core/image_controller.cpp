@@ -55,6 +55,9 @@ ImageController::ImageController(const ImageSessionSettings& session, QObject* p
     connect(&processingWorker_, &ImageProcessingWorker::contourUpdated, this,
             &ImageController::onContourUpdated, Qt::QueuedConnection);
 
+    connect(&processingWorker_, &ImageProcessingWorker::resultReady, this,
+            &ImageController::onResultReady, Qt::QueuedConnection);
+
     connect(&processingWorker_, &ImageProcessingWorker::stateChanged, this,
             &ImageController::onStateChanged);
 
@@ -255,6 +258,24 @@ void ImageController::onContourUpdated(const fluvel_ip::Contour& outerContour,
 
     // Let the worker publish the next frame.
     processingWorker_.acknowledgeFrame();
+}
+
+void ImageController::requestSegmentation()
+{
+    processingWorker_.requestResult();
+}
+
+void ImageController::onResultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
+                                    const fluvel_ip::Contour& innerContour)
+{
+    // Same styling as the displayed contour, but from the contours of the
+    // mask: the image and the mask of a snapshot come from the same state.
+    const auto layers =
+        contour_layers::make(convertToQVector(outerContour), convertToQVector(innerContour),
+                             displayConfig_,
+                             contour_layers::scaleFor(displayConfig_, computeConfig_.downscale));
+
+    emit segmentationReady(mask, layers);
 }
 
 QVector<PointLayer> ImageController::currentLayers() const
