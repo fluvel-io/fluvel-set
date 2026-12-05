@@ -18,7 +18,11 @@
 #include <vector>
 
 class QCloseEvent;
+class QEvent;
+class QGroupBox;
 class QLabel;
+class QObject;
+class QShowEvent;
 class QThread;
 class QWidget;
 
@@ -146,12 +150,17 @@ protected:
     const ComparableMask* mask(int index) const;
 
     void closeEvent(QCloseEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+
+    /// Lets a mask file be dropped on the group box of each mask.
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
     struct Slot
     {
         QLabel* nameLabel{nullptr};
         QLabel* infoLabel{nullptr};
+        QGroupBox* group{nullptr};
         RecentFilesMenu* recent{nullptr};
         std::optional<ComparableMask> mask;
     };

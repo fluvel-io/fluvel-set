@@ -11,6 +11,7 @@
 
 #include <QCloseEvent>
 #include <QDir>
+#include <QDropEvent>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QFormLayout>
@@ -21,9 +22,13 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QMetaObject>
+#include <QMimeData>
 #include <QSettings>
+#include <QShowEvent>
 #include <QThread>
+#include <QTimer>
 #include <QToolButton>
+#include <QUrl>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -139,10 +144,16 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
         auto* group = new QGroupBox(tr("Mask %1").arg(index + 1), this);
         group->setLayout(layout);
 
+        // A file can be dropped on the group box (see eventFilter()).
+        group->setAcceptDrops(true);
+        group->installEventFilter(this);
+        slot.group = group;
+
         slotsLayout->addWidget(group);
     }
 
     compareButton_ = new AnimatedPushButton(tr("Compare"));
+    compareButton_->setIcon(il::loadIcon(":/icons/actions/measure-symbolic.svg"));
     compareButton_->setEnabled(false);
     connect(compareButton_, &QPushButton::clicked, this, &MaskComparisonWindowBase::compute);
 
@@ -228,6 +239,62 @@ void MaskComparisonWindowBase::closeEvent(QCloseEvent* event)
     QSettings().setValue(config_.geometryKey, saveGeometry());
 
     QMainWindow::closeEvent(event);
+}
+
+void MaskComparisonWindowBase::showEvent(QShowEvent* event)
+{
+    QMainWindow::showEvent(event);
+
+    il::applyWindowIcon(this);
+}
+
+bool MaskComparisonWindowBase::eventFilter(QObject* watched, QEvent* event)
+{
+    const QEvent::Type type = event->type();
+
+    if (type != QEvent::DragEnter && type != QEvent::DragMove && type != QEvent::Drop)
+        return QMainWindow::eventFilter(watched, event);
+
+    int index = -1;
+
+    for (int i = 0; i < 2; ++i)
+    {
+        if (watched == slots_[i].group)
+            index = i;
+    }
+
+    if (index < 0)
+        return QMainWindow::eventFilter(watched, event);
+
+    auto* dropEvent = static_cast<QDropEvent*>(event);
+
+    // One local file only.
+    const QList<QUrl> urls = dropEvent->mimeData()->urls();
+    const bool accepted = urls.size() == 1 && urls.first().isLocalFile() &&
+                          QFileInfo(urls.first().toLocalFile()).isFile();
+
+    if (!accepted)
+    {
+        dropEvent->ignore();
+        return true;
+    }
+
+    dropEvent->acceptProposedAction();
+
+    if (type == QEvent::Drop)
+    {
+        const QString path = urls.first().toLocalFile();
+
+        // The loading may show a dialog: leave the drop first, so that the file manager is not
+        // kept waiting.
+        QTimer::singleShot(0, this,
+                           [this, index, path]
+                           {
+                               loadMask(index, path);
+                           });
+    }
+
+    return true;
 }
 
 void MaskComparisonWindowBase::openMask(int index)
