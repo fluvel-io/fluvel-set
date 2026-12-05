@@ -5,11 +5,11 @@ Type=Application
 Name=Fluvel Set
 Name[fr]=Fluvel Set
 
-GenericName=Computer vision and image analysis
-GenericName[fr]=Vision par ordinateur et analyse d'images
+GenericName=Image and volume segmentation
+GenericName[fr]=Segmentation d'images et de volumes
 
-Comment=Explore image segmentation with interactive and real-time visualization
-Comment[fr]=Explorer la segmentation d'images avec visualisation interactive et en temps réel
+Comment=Interactive level-set segmentation of images, real-time video and 3D volumes
+Comment[fr]=Segmentation interactive par level-set d'images, de vidéo en temps réel et de volumes 3D
 
 Exec=fluvel-set
 Icon=io.github.fluvel_io.fluvel-set

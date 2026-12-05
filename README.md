@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>
-    Real-time image segmentation and active contour experimentation platform
+    Level-set segmentation of images, real-time video and 3D volumes
   </strong>
 </p>
 
@@ -106,8 +106,8 @@ for reproducibility and long-term experimentation.
 ## ✨ Features
 
 - Region-based active contour evolution
-- Real-time image processing
-- Video stream support
+- Images, real-time video and 3D volumes
+- Preprocessing and quantitative evaluation (Hausdorff distance, Dice coefficient)
 - Modular architecture for feature extensions
 - Qt-based visualization interface
 - Reproducible builds (CMake, Flatpak, AppImage)
@@ -116,8 +116,8 @@ for reproducibility and long-term experimentation.
 
 ## 🧠 Overview
 
-Fluvel Set is a research-oriented image segmentation platform
-focused on region-based active contour methods.
+Fluvel Set is a research-oriented segmentation platform for images,
+real-time video and 3D volumes, focused on region-based active contour methods.
 
 The project emphasizes:
 
