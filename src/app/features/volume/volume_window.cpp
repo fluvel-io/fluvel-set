@@ -785,7 +785,7 @@ void VolumeWindow::setupMenus()
 
     connect(recentVolumes_, &RecentFilesMenu::entryChosen, this, &VolumeWindow::openRecentEntry);
 
-    exportMaskAct_ = new QAction(tr("&Export mask..."), this);
+    exportMaskAct_ = new QAction(tr("&Export segmentation (mask)..."), this);
     exportMaskAct_->setStatusTip(
         tr("Save the inside of the contour as a volume (1 inside, 0 outside) "
            "with the geometry of the loaded volume."));
@@ -1544,7 +1544,7 @@ void VolumeWindow::exportMask()
             .toString();
 
     QString path = QFileDialog::getSaveFileName(
-        this, tr("Export mask"),
+        this, tr("Export segmentation"),
         QDir(directory).absoluteFilePath(stem + QStringLiteral("_mask") + suffix),
         filters.join(QStringLiteral(";;")), &selectedFilter);
 
@@ -1636,7 +1636,7 @@ void VolumeWindow::exportMask()
         return;
     }
 
-    statusBar()->showMessage(tr("Mask exported: %1").arg(QDir::toNativeSeparators(path)), 12000);
+    statusBar()->showMessage(tr("Segmentation exported: %1").arg(QDir::toNativeSeparators(path)), 12000);
 }
 
 void VolumeWindow::updateShownVolume(bool keepPosition)
