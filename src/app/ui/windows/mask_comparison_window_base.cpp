@@ -81,7 +81,7 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     {
         Slot& slot = slots_[index];
 
-        slot.nameLabel = new QLabel(tr("No file"), this);
+        slot.nameLabel = new QLabel(tr("No file. Drop one here or click Open..."), this);
         slot.nameLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
         slot.nameLabel->setWordWrap(true);
 
@@ -192,12 +192,14 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     auto* distanceGroup = new QGroupBox(config_.distanceGroupTitle, this);
     distanceGroup->setLayout(distanceLayout);
 
-    auto* measuresLayout = new QVBoxLayout;
+    auto* measuresWidget = new QWidget(this);
+    auto* measuresLayout = new QVBoxLayout(measuresWidget);
+    measuresLayout->setContentsMargins(0, 0, 0, 0);
     measuresLayout->addWidget(overlapGroup);
     measuresLayout->addWidget(distanceGroup);
 
     auto* lowerLayout = new QHBoxLayout;
-    lowerLayout->addLayout(measuresLayout);
+    lowerLayout->addWidget(measuresWidget);
 
     if (QWidget* preview = createPreview())
         lowerLayout->addWidget(preview, 1);
@@ -206,6 +208,22 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     layout->addLayout(slotsLayout);
     layout->addWidget(compareButton_);
     layout->addLayout(lowerLayout);
+
+    // Keep the room of long values: the column of the measures, and so the preview next to it,
+    // does not change its width when the results replace the placeholders.
+    const QString longSize = sizeText(99999999.99, 99999999);
+    const QString longDistance = distanceText(99999.99);
+
+    diceLabel_->setText(QStringLiteral("100.00 %"));
+    jaccardLabel_->setText(QStringLiteral("100.00 %"));
+    size1Label_->setText(longSize);
+    size2Label_->setText(longSize);
+    hausdorffLabel_->setText(longDistance);
+    quantileLabel_->setText(longDistance);
+    meanLabel_->setText(longDistance);
+    timeLabel_->setText(tr("%1 s").arg(QStringLiteral("9999.99")));
+
+    measuresWidget->setMinimumWidth(measuresWidget->sizeHint().width());
 
     showPlaceholders(QStringLiteral("--"));
     showSlot(0);
@@ -402,7 +420,7 @@ void MaskComparisonWindowBase::showSlot(int index)
 
     if (!slot.mask)
     {
-        slot.nameLabel->setText(tr("No file"));
+        slot.nameLabel->setText(tr("No file. Drop one here or click Open..."));
         slot.infoLabel->clear();
         return;
     }

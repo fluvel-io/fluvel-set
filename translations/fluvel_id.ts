@@ -1704,9 +1704,9 @@ atau pilih Berkas → Buka</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="84"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="405"/>
-        <source>No file</source>
-        <translation>Tidak ada berkas</translation>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="423"/>
+        <source>No file. Drop one here or click Open...</source>
+        <translation>Tidak ada berkas. Letakkan berkas di sini atau klik Buka...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="144"/>
@@ -1715,7 +1715,7 @@ atau pilih Berkas → Buka</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="155"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="477"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="495"/>
         <source>Compare</source>
         <translation>Bandingkan</translation>
     </message>
@@ -1755,34 +1755,34 @@ atau pilih Berkas → Buka</translation>
         <translation>Waktu:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="323"/>
         <source>Open mask %1</source>
         <translation>Buka masker %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="365"/>
         <source>The masks do not match</source>
         <translation>Masker tidak cocok</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="348"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 tidak dapat dibandingkan dengan masker lainnya:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="380"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="398"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>Masker harus memiliki jarak voxel yang sama.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="384"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="402"/>
         <source>The masks must have the same orientation.</source>
         <translation>Masker harus memiliki orientasi yang sama.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="393"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="411"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>Masker tidak dimulai pada posisi yang sama dalam ruang.</translation>
     </message>
@@ -1792,18 +1792,19 @@ atau pilih Berkas → Buka</translation>
         <translation>Buka...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="331"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="349"/>
         <source>Error</source>
         <translation>Kesalahan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="437"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="455"/>
         <source>Computing...</source>
         <translation>Menghitung...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="503"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="224"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="521"/>
         <source>%1 s</source>
         <translation>%1 dtk</translation>
     </message>

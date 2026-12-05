@@ -1704,9 +1704,9 @@ veya Dosya → Aç&apos;ı seçin</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="84"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="405"/>
-        <source>No file</source>
-        <translation>Dosya yok</translation>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="423"/>
+        <source>No file. Drop one here or click Open...</source>
+        <translation>Dosya yok. Buraya bir dosya bırakın veya Aç...&apos;a tıklayın.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="144"/>
@@ -1715,7 +1715,7 @@ veya Dosya → Aç&apos;ı seçin</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="155"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="477"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="495"/>
         <source>Compare</source>
         <translation>Karşılaştır</translation>
     </message>
@@ -1755,34 +1755,34 @@ veya Dosya → Aç&apos;ı seçin</translation>
         <translation>Süre:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="323"/>
         <source>Open mask %1</source>
         <translation>Maske %1’i aç</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="365"/>
         <source>The masks do not match</source>
         <translation>Maskeler uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="348"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 diğer maskeyle karşılaştırılamaz:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="380"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="398"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>Maskelerin voksel aralığı aynı olmalıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="384"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="402"/>
         <source>The masks must have the same orientation.</source>
         <translation>Maskelerin yönelimi aynı olmalıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="393"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="411"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>Maskeler uzayda aynı konumdan başlamıyor.</translation>
     </message>
@@ -1792,18 +1792,19 @@ veya Dosya → Aç&apos;ı seçin</translation>
         <translation>Aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="331"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="349"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="437"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="455"/>
         <source>Computing...</source>
         <translation>Hesaplanıyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="503"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="224"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="521"/>
         <source>%1 s</source>
         <translation>%1 sn</translation>
     </message>

@@ -1704,9 +1704,9 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="84"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="405"/>
-        <source>No file</source>
-        <translation>파일 없음</translation>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="423"/>
+        <source>No file. Drop one here or click Open...</source>
+        <translation>파일이 없습니다. 여기에 끌어다 놓거나 열기...를 클릭하세요.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="144"/>
@@ -1715,7 +1715,7 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="155"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="477"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="495"/>
         <source>Compare</source>
         <translation>비교</translation>
     </message>
@@ -1755,34 +1755,34 @@ or choose File → Open</source>
         <translation>시간:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="323"/>
         <source>Open mask %1</source>
         <translation>마스크 %1 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="365"/>
         <source>The masks do not match</source>
         <translation>마스크가 일치하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="348"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1은(는) 다른 마스크와 비교할 수 없습니다:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="380"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="398"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>마스크의 복셀 간격이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="384"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="402"/>
         <source>The masks must have the same orientation.</source>
         <translation>마스크의 방향이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="393"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="411"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>마스크가 공간에서 같은 위치에서 시작하지 않습니다.</translation>
     </message>
@@ -1792,18 +1792,19 @@ or choose File → Open</source>
         <translation>열기...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="331"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="349"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="437"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="455"/>
         <source>Computing...</source>
         <translation>계산 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="503"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="224"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="521"/>
         <source>%1 s</source>
         <translation>%1초</translation>
     </message>
