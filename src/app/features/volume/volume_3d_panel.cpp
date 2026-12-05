@@ -209,12 +209,19 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     shellRow->addWidget(shellLabel_);
     shellRow->addWidget(layerCombo_);
 
+    // The rows under the image are in one widget, so that a maximized view can move them.
+    controls_ = new QWidget(this);
+
+    auto* controlsLayout = new QVBoxLayout(controls_);
+    controlsLayout->setContentsMargins(0, 0, 0, 0);
+    controlsLayout->addLayout(directionRow);
+    controlsLayout->addLayout(modeRow);
+    controlsLayout->addLayout(shellRow);
+
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(view_, 1);
-    layout->addLayout(directionRow);
-    layout->addLayout(modeRow);
-    layout->addLayout(shellRow);
+    layout->addWidget(controls_);
 
     const QSettings settings;
 
@@ -429,6 +436,11 @@ QImage Volume3DPanel::renderedImage(int side) const
     view_->update();
 
     return image;
+}
+
+QWidget* Volume3DPanel::controlsWidget() const
+{
+    return controls_;
 }
 
 QWidget* Volume3DPanel::displayWidget() const

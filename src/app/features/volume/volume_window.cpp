@@ -1974,18 +1974,29 @@ void VolumeWindow::toggleFocusedView(QWidget* source)
     showFullScreen();
 
     // The four buttons of the segmentation, over the image of the view.
+    // The widgets of the view under its image go with them, in the same floating panel.
     QWidget* display = dock->widget();
+    QWidget* controls = nullptr;
 
     if (auto* slice = qobject_cast<VolumeSliceView*>(display))
+    {
         display = slice->displayWidget();
+        controls = slice->controlsWidget();
+    }
     else if (auto* projection = qobject_cast<VolumeProjectionView*>(display))
+    {
         display = projection->displayWidget();
+        controls = projection->controlsWidget();
+    }
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     else if (auto* panel3d = qobject_cast<Volume3DPanel*>(display))
+    {
         display = panel3d->displayWidget();
+        controls = panel3d->controlsWidget();
+    }
 #endif
 
-    focusControls_->start(display);
+    focusControls_->start(display, controls);
 }
 
 void VolumeWindow::leaveFocusedView()

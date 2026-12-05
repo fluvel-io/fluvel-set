@@ -458,12 +458,19 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     // As wide as the check box on the left, so that the buttons stay centered.
     buttonRow->addSpacing(checkWidth);
 
+    // The rows under the image are in one widget, so that a maximized view can move them.
+    controls_ = new QWidget(this);
+
+    auto* controlsLayout = new QVBoxLayout(controls_);
+    controlsLayout->setContentsMargins(0, 0, 0, 0);
+    controlsLayout->addLayout(buttonRow);
+    controlsLayout->addLayout(modeRow);
+    controlsLayout->addLayout(contourRow);
+
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(viewer_, 1);
-    layout->addLayout(buttonRow);
-    layout->addLayout(modeRow);
-    layout->addLayout(contourRow);
+    layout->addWidget(controls_);
 
     // The oblique view is always the one at start: it shows the volume best.
     const QSettings settings;
@@ -531,6 +538,11 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
     // The threshold of these modes is a share of the window: the image must be computed again.
     if (usesThreshold())
         settingsChanged();
+}
+
+QWidget* VolumeProjectionView::controlsWidget() const
+{
+    return controls_;
 }
 
 QWidget* VolumeProjectionView::displayWidget() const

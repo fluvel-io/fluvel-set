@@ -77,6 +77,10 @@ public:
     [[nodiscard]]
     QWidget* displayWidget() const;
 
+    /// The rows of widgets under the image (what the maximized view moves to its own panel).
+    [[nodiscard]]
+    QWidget* controlsWidget() const;
+
     /// Gives the view the volume to display (shared, not copied). The direction is kept.
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 
@@ -289,6 +293,7 @@ private:
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
     QComboBox* paletteCombo_{nullptr};
+    QWidget* controls_{nullptr};
     QSlider* strengthSlider_{nullptr};
     QLabel* strengthLabel_{nullptr};
     QTimer* settleTimer_{nullptr};

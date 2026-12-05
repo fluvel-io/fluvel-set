@@ -65,6 +65,10 @@ public:
     [[nodiscard]]
     QWidget* displayWidget() const;
 
+    /// The rows of widgets under the image (what the maximized view moves to its own panel).
+    [[nodiscard]]
+    QWidget* controlsWidget() const;
+
     /**
      * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
      *
@@ -170,6 +174,7 @@ private:
     QGraphicsLineItem* horizontalLine_{nullptr};
 
     ImageViewerWidget* viewer_{nullptr};
+    QWidget* controls_{nullptr};
     QSlider* slider_{nullptr};
     QLabel* indexLabel_{nullptr};
 };

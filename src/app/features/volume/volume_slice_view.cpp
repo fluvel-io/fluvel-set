@@ -146,10 +146,17 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     sliderRow->addWidget(slider_, 1);
     sliderRow->addWidget(indexLabel_);
 
+    // The rows under the image are in one widget, so that a maximized view can move them.
+    controls_ = new QWidget(this);
+
+    auto* controlsLayout = new QVBoxLayout(controls_);
+    controlsLayout->setContentsMargins(0, 0, 0, 0);
+    controlsLayout->addLayout(sliderRow);
+
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
     layout->addWidget(viewer_, 1);
-    layout->addLayout(sliderRow);
+    layout->addWidget(controls_);
 
     ownCursor_ = new VolumeCursor(this);
     setCursor(ownCursor_);
@@ -159,6 +166,11 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             {
                 cursor_->setSliceIndex(axis_, index);
             });
+}
+
+QWidget* VolumeSliceView::controlsWidget() const
+{
+    return controls_;
 }
 
 QWidget* VolumeSliceView::displayWidget() const

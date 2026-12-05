@@ -42,6 +42,10 @@ public:
     [[nodiscard]]
     QWidget* displayWidget() const;
 
+    /// The rows of widgets under the image (what the maximized view moves to its own panel).
+    [[nodiscard]]
+    QWidget* controlsWidget() const;
+
     /// See Volume3DView::setVolume().
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 
@@ -90,6 +94,7 @@ private:
     Volume3DView* view_{nullptr};
     QComboBox* modeCombo_{nullptr};
     QComboBox* paletteCombo_{nullptr};
+    QWidget* controls_{nullptr};
     QSlider* strengthSlider_{nullptr};
     QLabel* strengthLabel_{nullptr};
     QSlider* shellSlider_{nullptr};
