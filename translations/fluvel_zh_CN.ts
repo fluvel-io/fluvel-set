@@ -366,177 +366,182 @@ R: %3  G: %4  B: %5</translation>
         <translation>支持</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="593"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="594"/>
         <source>Technical information</source>
         <translation>技术信息</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="599"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="604"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="605"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="607"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
         <source>Configuration directory</source>
         <translation>配置目录</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>图像格式支持由 Qt 图像格式插件提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>可用格式取决于 Qt 的安装情况和平台。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="539"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="626"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
         <source>Read</source>
         <translation>读取</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
         <source>Write</source>
         <translation>写入</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="636"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
         <source>Media sources</source>
         <translation>媒体源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="639"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>媒体源支持由 Fluvel Set 和 Qt Multimedia 提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>可用功能取决于平台和多媒体后端。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="656"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
         <source>Local video files</source>
         <translation>本地视频文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="645"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
         <source>Camera devices</source>
         <translation>摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="660"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
         <source>Video codecs: %1</source>
         <translation>视频编解码器：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
         <source>Audio codecs: %1</source>
         <translation>音频编解码器：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>File formats: %1</source>
         <translation>文件格式：%1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="519"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="667"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="668"/>
         <source>Video export</source>
         <translation>视频导出</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="670"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>视频导出由 FFmpeg 提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>可用的编码器取决于应用程序内置的 FFmpeg 构建、平台以及可用的硬件。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="679"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>Encoders</source>
         <translation>编码器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="690"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="691"/>
         <source>Environment</source>
         <translation>环境</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="695"/>
         <source>Qt (runtime)</source>
         <translation>Qt（运行时）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="701"/>
         <source>Package</source>
         <translation>软件包</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="703"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="711"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="712"/>
         <source>Build</source>
         <translation>构建</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
         <source>Git commit</source>
         <translation>Git 提交</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
         <source>Build type</source>
         <translation>构建类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
         <source>Build origin</source>
         <translation>构建来源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
         <source>Build date (UTC)</source>
         <translation>构建日期 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
         <source>Qt (build)</source>
         <translation>Qt（构建）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
         <source>Compiler</source>
         <translation>编译器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="728"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="738"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
         <source>Build fingerprint</source>
         <translation>构建指纹</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
-        <source>Volumes are read by Fluvel Set. Image series and folders use the image formats above.</source>
-        <translation>体数据由 Fluvel Set 读取。图像序列和文件夹使用上面的图像格式。</translation>
+        <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
+        <translation>体数据由 Fluvel Set 读取，分割结果可以写成掩码。图像序列和文件夹使用上面的图像格式。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
+        <source>masks only (8 bits per voxel)</source>
+        <translation>仅掩码（每个体素 8 位）</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
@@ -544,33 +549,28 @@ R: %3  G: %4  B: %5</translation>
         <translation>原始（需指定尺寸）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
-        <source>none</source>
-        <translation>无</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>Voxel types</source>
         <translation>体素类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="545"/>
         <source>is converted to float32</source>
         <translation>会转换为 float32</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
         <source>Compressed (gzip)</source>
         <translation>压缩 (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
         <source>supported</source>
         <translation>支持</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>不支持（编译时未找到 zlib）</translation>
     </message>
@@ -595,7 +595,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>功能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="616"/>
         <source>Formats</source>
         <translation>格式</translation>
     </message>
@@ -615,7 +615,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>媒体源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="617"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="618"/>
         <source>Images</source>
         <translation>图像</translation>
     </message>

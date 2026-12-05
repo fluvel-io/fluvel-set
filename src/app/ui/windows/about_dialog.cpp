@@ -530,15 +530,16 @@ QString AboutDialog::volumeFormatsSection()
     html += "<div style='margin-bottom:4px;'><b>" + tr("Volumes") + "</b></div>";
 
     html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
-    html += tr("Volumes are read by Fluvel Set. Image series and folders use the image formats "
-               "above.");
+    html += tr("Volumes are read by Fluvel Set, and a segmentation can be written as a mask. "
+               "Image series and folders use the image formats above.");
     html += "</div>";
 
     html += "<div style='font-family:monospace; white-space:normal; word-wrap:break-word; "
             "margin-bottom:8px;'>";
     html += tr("Read") + ": NRRD (.nrrd, .nhdr), MetaImage (.mha, .mhd), " +
             "NIfTI-1 (.nii, .nii.gz), " + tr("raw (sizes asked)") + "<br>";
-    html += tr("Write") + ": " + tr("none") + "<br>";
+    html += tr("Write") + ": NRRD (.nrrd), NIfTI-1 (.nii, .nii.gz), " +
+            tr("masks only (8 bits per voxel)") + "<br>";
 
     html += tr("Voxel types") + ": uint8, int8, uint16, int16, uint32, int32, float32 (float64 " +
             tr("is converted to float32") + ")<br>";
