@@ -33,7 +33,6 @@ void Shape::pushBack(const Point2D_i& p)
 void Shape::swap(Shape& other) noexcept
 {
     std::swap(points_, other.points_);
-    std::swap(centroid_, other.centroid_);
 }
 
 void Shape::shufflePoints()
@@ -41,31 +40,9 @@ void Shape::shufflePoints()
     std::ranges::shuffle(points_, rng_);
 }
 
-void Shape::calculateCentroid()
-{
-    if (points_.empty())
-    {
-        centroid_.x = std::numeric_limits<float>::quiet_NaN();
-        centroid_.y = std::numeric_limits<float>::quiet_NaN();
-
-        return;
-    }
-
-    Point2D_i sum(0, 0);
-
-    for (const auto& p : points_)
-    {
-        sum += p;
-    }
-
-    centroid_.x = static_cast<float>(sum.x) / static_cast<float>(points_.size());
-
-    centroid_.y = static_cast<float>(sum.y) / static_cast<float>(points_.size());
-}
-
 bool Shape::isValid() const
 {
-    return !points_.empty() && !std::isnan(centroid_.x) && !std::isnan(centroid_.y);
+    return !points_.empty();
 }
 
 float Shape::gridDiagonal(int gridWidth, int gridHeight)

@@ -16,8 +16,6 @@ namespace fluvel_ip
  * in a Shape object suitable for geometric analysis algorithms such as
  * Hausdorff distance computation.
  *
- * The centroid of the resulting shape is computed automatically.
- *
  * @param contour Input contour boundary.
  *
  * @return Shape built from the contour points.
@@ -30,8 +28,6 @@ Shape contourToShape(const ContourPoints& contour);
  * Existing points stored in the shape are discarded.
  * The underlying storage is reused whenever possible to
  * minimize memory allocations.
- *
- * The centroid of the resulting shape is computed automatically.
  *
  * @note The overload taking a Shape reference reuses the existing
  *       storage whenever possible and is recommended when converting

@@ -5,7 +5,6 @@
 
 #include "point.hpp"
 
-#include <limits>
 #include <random>
 #include <vector>
 
@@ -17,8 +16,8 @@ namespace fluvel_ip
  *
  * This class is primarily used to represent contour shapes.
  *
- * It provides basic operations on point sets, such as centroid
- * computation and point shuffling, and serves as the input type
+ * It provides basic operations on point sets, such as point
+ * shuffling, and serves as the input type
  * for shape-analysis algorithms such as Hausdorff distance evaluation.
  */
 class Shape
@@ -71,17 +70,10 @@ public:
     void shufflePoints();
 
     /**
-     * @brief Compute the centroid of the shape.
-     *
-     * The result is stored internally and accessible via centroid().
-     */
-    void calculateCentroid();
-
-    /**
      * @brief Check if the shape is valid.
      *
-     * A valid shape typically contains enough points for geometric
-     * computations such as Hausdorff distance.
+     * A valid shape contains at least one point, which is what the Hausdorff
+     * distance needs.
      *
      * @return True if the shape is valid.
      */
@@ -100,17 +92,6 @@ public:
     }
 
     /**
-     * @brief Get the centroid of the shape.
-     *
-     * @return Centroid as a floating-point 2D point.
-     */
-    [[nodiscard]]
-    const Point2D_f& centroid() const
-    {
-        return centroid_;
-    }
-
-    /**
      * @brief Compute the diagonal length of a grid.
      *
      * Useful for normalization (e.g. Hausdorff distance).
@@ -124,10 +105,6 @@ public:
 private:
     /// List of points composing the shape.
     std::vector<Point2D_i> points_;
-
-    /// Centroid of the shape.
-    Point2D_f centroid_{std::numeric_limits<float>::quiet_NaN(),
-                        std::numeric_limits<float>::quiet_NaN()};
 
     /// Random generator.
     std::mt19937 rng_{std::random_device{}()};

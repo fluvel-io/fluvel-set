@@ -16,8 +16,6 @@ Shape contourToShape(const ContourPoints& contour)
         shape.pushBack(toPoint2D(point));
     }
 
-    shape.calculateCentroid();
-
     return shape;
 }
 
@@ -31,8 +29,6 @@ void contourToShape(const ContourPoints& contour, Shape& shape)
     {
         shape.pushBack(toPoint2D(point));
     }
-
-    shape.calculateCentroid();
 }
 
 } // namespace fluvel_ip
