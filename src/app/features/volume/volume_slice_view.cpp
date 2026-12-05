@@ -393,6 +393,7 @@ void VolumeSliceView::refresh()
         shownIndex_ = -1;
         viewer_->setImage({});
         viewer_->setText({});
+        contourLayers_.clear();
         viewer_->setLayers({});
         indexLabel_->clear();
         updateCrosshair();
@@ -430,14 +431,33 @@ void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscrete
     refreshContour();
 }
 
-QImage VolumeSliceView::snapshot() const
+QImage VolumeSliceView::nativeImage() const
 {
-    return viewer_->grab().toImage();
-}
+    QImage image = viewer_->displayFrame().image.convertToFormat(QImage::Format_RGB32);
 
-QRect VolumeSliceView::snapshotRect() const
-{
-    return QRect(viewer_->mapToGlobal(QPoint(0, 0)), viewer_->size());
+    if (image.isNull())
+        return {};
+
+    QPainter painter(&image);
+    painter.setPen(Qt::NoPen);
+
+    // The points of the contour as the viewer draws them: a block of the size of a voxel.
+    for (const PointLayer& layer : contourLayers_)
+    {
+        if (!layer.visible)
+            continue;
+
+        painter.setBrush(layer.color);
+
+        const double width = std::max(1.0, layer.pointSize.width());
+        const double height = std::max(1.0, layer.pointSize.height());
+
+        for (const QPointF& point : layer.points)
+            painter.drawRect(
+                QRectF(point.x() - width / 2.0, point.y() - height / 2.0, width, height));
+    }
+
+    return image;
 }
 
 void VolumeSliceView::setContourStyle(const ContourStyleConfig& style)
@@ -458,6 +478,7 @@ void VolumeSliceView::refreshContour()
 
     if (!matches)
     {
+        contourLayers_.clear();
         viewer_->setLayers({});
         return;
     }
@@ -564,6 +585,7 @@ void VolumeSliceView::refreshContour()
     layers[kOuter].pointSize = pointSize;
     layers[kInner].pointSize = pointSize;
 
+    contourLayers_ = layers;
     viewer_->setLayers(layers);
 }
 

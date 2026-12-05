@@ -407,14 +407,16 @@ void Volume3DPanel::setContourStyle(const ContourStyleConfig& style)
     view_->setContourStyle(style);
 }
 
-QImage Volume3DPanel::snapshot() const
+QImage Volume3DPanel::renderedImage(int side) const
 {
-    return view_->grabFramebuffer();
-}
+    // The view draws in a texture of this size, not of the size of the widget, until it is
+    // reset.
+    view_->setFixedColorBufferSize(side, side);
+    const QImage image = view_->grabFramebuffer();
+    view_->setFixedColorBufferSize(QSize());
+    view_->update();
 
-QRect Volume3DPanel::snapshotRect() const
-{
-    return QRect(view_->mapToGlobal(QPoint(0, 0)), view_->size());
+    return image;
 }
 
 void Volume3DPanel::setPalette(VolumePalette palette)

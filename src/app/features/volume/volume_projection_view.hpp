@@ -9,7 +9,6 @@
 #include "volume_palette.hpp"
 
 #include <QImage>
-#include <QRect>
 #include <QWidget>
 
 #include <array>
@@ -115,14 +114,10 @@ public:
     /// Sets the color of the shell (the one of the outer boundary), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
 
-    /// The image as it is shown now (projection, shell, planes and compass), at the size of the
-    /// view.
+    /// The projection with the shell of the segmentation, at its own resolution (without the
+    /// planes and the compass): the zoom and the size of the window do not change it.
     [[nodiscard]]
-    QImage snapshot() const;
-
-    /// Where the image of snapshot() is on the screen (same pixels).
-    [[nodiscard]]
-    QRect snapshotRect() const;
+    QImage nativeImage() const;
 
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;

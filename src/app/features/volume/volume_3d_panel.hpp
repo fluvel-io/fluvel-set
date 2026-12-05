@@ -6,7 +6,6 @@
 #include "volume_3d_view.hpp"
 
 #include <QImage>
-#include <QRect>
 #include <QWidget>
 
 #include <memory>
@@ -50,13 +49,10 @@ public:
     /// See Volume3DView::setContourStyle().
     void setContourStyle(const ContourStyleConfig& style);
 
-    /// The 3D view as it is drawn now, at the size of the view (null if it cannot be read).
+    /// The 3D view drawn again in a square of @p side pixels, whatever the size of the view
+    /// (null if it cannot be read).
     [[nodiscard]]
-    QImage snapshot() const;
-
-    /// Where the image of snapshot() is on the screen (same pixels).
-    [[nodiscard]]
-    QRect snapshotRect() const;
+    QImage renderedImage(int side) const;
 
     /// See Volume3DView::setPalette().
     void setPalette(VolumePalette palette);

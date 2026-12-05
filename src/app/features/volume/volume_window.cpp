@@ -1328,7 +1328,7 @@ void VolumeWindow::setupCapture()
             [this]
             {
                 if (captureController_->isAcceptingFrames() && mipShown_)
-                    submitRecordingFrame(projectionView_->snapshot());
+                    submitRecordingFrame(projectionView_->nativeImage());
             });
 
     // The next video can have the size of the view when it starts.
@@ -1354,59 +1354,66 @@ void VolumeWindow::setupCapture()
 
 QImage VolumeWindow::composedSnapshot() const
 {
-    // The views that are shown, each with its place on the screen.
-    struct Part
-    {
-        QRect rect;
-        QImage image;
-    };
-
-    QList<Part> parts;
-
-    const auto add = [&parts](const QWidget* view, const QRect& rect, const QImage& image)
-    {
-        if (view->isVisible() && !image.isNull())
-            parts.append({rect, image});
-    };
+    // Each view is drawn at its own resolution, as the image windows do: the size of the window
+    // and the zoom do not change the snapshot.
+    QList<QImage> images;
+    int side = 0;
 
     for (const VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
-        add(view, view->snapshotRect(), view->snapshot());
+    {
+        if (!view->isVisible())
+            continue;
+
+        const QImage image = view->nativeImage();
+
+        if (image.isNull())
+            continue;
+
+        side = std::max({side, image.width(), image.height()});
+        images.append(image);
+    }
 
     // One view of the volume as a whole: the 3D view when it is shown (it looks better), else
     // the MIP view.
-    bool projectionAdded = false;
+    QImage projection;
 
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    // Drawn again as big as the biggest slice.
     if (view3dShown_)
-    {
-        add(view3d_, view3d_->snapshotRect(), view3d_->snapshot());
-        projectionAdded = true;
-    }
+        projection = view3d_->renderedImage(std::clamp(side > 0 ? side : 512, 256, 1024));
 #endif
 
-    if (!projectionAdded && mipShown_)
-        add(projectionView_, projectionView_->snapshotRect(), projectionView_->snapshot());
+    if (projection.isNull() && mipShown_)
+        projection = projectionView_->nativeImage();
 
-    if (parts.isEmpty())
+    if (!projection.isNull())
+        images.append(projection);
+
+    if (images.isEmpty())
         return {};
 
-    // The views are put where they are in the window, pixel for pixel: nothing is scaled, so
-    // the frames of the views stay sharp and aligned. The space between them is black.
-    QRect bounds = parts.first().rect;
+    // A grid of two columns, with cells as big as the biggest image, which is not scaled.
+    QSize cell;
 
-    for (const Part& part : parts)
-        bounds = bounds.united(part.rect);
+    for (const QImage& image : images)
+        cell = cell.expandedTo(image.size());
 
-    const qreal ratio = devicePixelRatioF();
+    const int count = static_cast<int>(images.size());
+    const int columns = std::min(count, 2);
+    const int rows = (count + columns - 1) / columns;
 
-    QImage result((bounds.size() * ratio).expandedTo(QSize(1, 1)), QImage::Format_RGB32);
-    result.setDevicePixelRatio(ratio);
+    QImage result(cell.width() * columns, cell.height() * rows, QImage::Format_RGB32);
     result.fill(Qt::black);
 
     QPainter painter(&result);
 
-    for (const Part& part : parts)
-        painter.drawImage(part.rect.translated(-bounds.topLeft()), part.image);
+    for (int i = 0; i < count; ++i)
+    {
+        const int x = (i % columns) * cell.width() + (cell.width() - images[i].width()) / 2;
+        const int y = (i / columns) * cell.height() + (cell.height() - images[i].height()) / 2;
+
+        painter.drawImage(x, y, images[i]);
+    }
 
     return result;
 }

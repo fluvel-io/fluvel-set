@@ -21,6 +21,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QGraphicsPixmapItem>
+#include <QPainter>
 #include <QGraphicsPolygonItem>
 #include <QGraphicsScene>
 #include <QHBoxLayout>
@@ -981,14 +982,21 @@ void VolumeProjectionView::setLevelSet(
         contourTimer_->start();
 }
 
-QImage VolumeProjectionView::snapshot() const
+QImage VolumeProjectionView::nativeImage() const
 {
-    return viewer_->grab().toImage();
-}
+    QImage image = viewer_->displayFrame().image.convertToFormat(QImage::Format_RGB32);
 
-QRect VolumeProjectionView::snapshotRect() const
-{
-    return QRect(viewer_->mapToGlobal(QPoint(0, 0)), viewer_->size());
+    if (image.isNull())
+        return {};
+
+    // The shell is an image of the same side as the projection, drawn over it.
+    if (contourItem_ && contourItem_->isVisible() && !contourItem_->pixmap().isNull())
+    {
+        QPainter painter(&image);
+        painter.drawPixmap(QRect(QPoint(0, 0), image.size()), contourItem_->pixmap());
+    }
+
+    return image;
 }
 
 void VolumeProjectionView::setContourStyle(const ContourStyleConfig& style)

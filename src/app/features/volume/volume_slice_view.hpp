@@ -6,12 +6,13 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
+#include "point_layer.hpp"
 
 #include <QImage>
 #include <QPoint>
 #include <QPointF>
-#include <QRect>
 #include <QString>
+#include <QVector>
 #include <QWidget>
 
 #include <array>
@@ -81,13 +82,10 @@ public:
     /// Sets the colors of the boundaries, and whether each of them is shown.
     void setContourStyle(const ContourStyleConfig& style);
 
-    /// The image as it is shown now (slice, contour and overlays), at the size of the view.
+    /// The slice with its contour, at the resolution of the volume (stretched like the view when
+    /// the voxels are not cubic): the zoom and the size of the window do not change it.
     [[nodiscard]]
-    QImage snapshot() const;
-
-    /// Where the image of snapshot() is on the screen (same pixels).
-    [[nodiscard]]
-    QRect snapshotRect() const;
+    QImage nativeImage() const;
 
 signals:
     /// Emitted when the displayed slice changes.
@@ -145,6 +143,9 @@ private:
     int rows_{0};
 
     /// Width of the image given to the viewer divided by the number of columns of the slice.
+    /// The contour as the viewer shows it, to draw it on the native image.
+    QVector<PointLayer> contourLayers_;
+
     double columnScale_{1.0};
 
     /// Pixel of the slice the cursor was at, to see whether the cursor moved inside the slice.
