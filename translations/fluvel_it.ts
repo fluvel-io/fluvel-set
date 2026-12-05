@@ -1072,227 +1072,6 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
-    <name>fluvel::HausdorffWidget</name>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="68"/>
-        <source>Title - Size</source>
-        <translation>Titolo - Dimensione</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="129"/>
-        <source>Image</source>
-        <translation>Immagine</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="147"/>
-        <source>Color</source>
-        <translation>Colore</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="145"/>
-        <source>Color: </source>
-        <translation>Colore: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="80"/>
-        <source>Drop an image here
-
-or click Open...</source>
-        <translation>Trascina qui un&apos;immagine
-
-o fai clic su Apri...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="90"/>
-        <source>Open...</source>
-        <translation>Apri...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="159"/>
-        <source>Noise</source>
-        <translation>Rumore</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="164"/>
-        <source>Amount:</source>
-        <translation>Quantità:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="173"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="309"/>
-        <source>Shape 1 size: %1 pts</source>
-        <translation>Dimensione della forma 1: %1 pt</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="178"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="313"/>
-        <source>Shape 2 size: %1 pts</source>
-        <translation>Dimensione della forma 2: %1 pt</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="226"/>
-        <source>Open Image</source>
-        <translation>Apri immagine</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="257"/>
-        <source>Cannot Open Image</source>
-        <translation>Impossibile aprire l&apos;immagine</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="258"/>
-        <source>Failed to load image: %1</source>
-        <translation>Impossibile caricare l&apos;immagine: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="97"/>
-        <source>Recent images</source>
-        <translation>Immagini recenti</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="104"/>
-        <source>No recent image</source>
-        <translation>Nessuna immagine recente</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="108"/>
-        <source>Clear recent files</source>
-        <translation>Cancella i file recenti</translation>
-    </message>
-</context>
-<context>
-    <name>fluvel::HausdorffWindow</name>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="102"/>
-        <source>Hausdorff measure</source>
-        <translation>Misura di Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="112"/>
-        <source>Percentile: </source>
-        <translation>Percentile: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="133"/>
-        <source>Hausdorff quantile measure</source>
-        <translation>Misura di Hausdorff quantile</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="157"/>
-        <source>Time</source>
-        <translation>Tempo</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="178"/>
-        <source>Results</source>
-        <translation>Risultati</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="267"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="298"/>
-        <source>Computation time: %1 s</source>
-        <translation>Tempo di calcolo: %1 s</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="237"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="291"/>
-        <source>Hausdorff distance: %1 px</source>
-        <translation>Distanza di Hausdorff: %1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="55"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="210"/>
-        <source>Compute Hausdorff Distance</source>
-        <translation>Calcola la distanza di Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="202"/>
-        <source>Computing...</source>
-        <translation>Calcolo in corso...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="59"/>
-        <source>Align centroids</source>
-        <translation>Allinea i baricentri</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="31"/>
-        <source>Hausdorff distance</source>
-        <translation>Distanza di Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="63"/>
-        <source>Unchecked: distances are measured between the shapes as they are positioned in the images, so a shift between them increases the distance.
-Checked: the centroids of both shapes are superimposed first, so only the difference of shape is measured (the shift is given by the distance between centroids).
-Click on Compute again to apply the change.</source>
-        <translation>Non selezionato: le distanze sono misurate tra le forme così come sono posizionate nelle immagini, quindi uno spostamento tra di esse aumenta la distanza.
-Selezionato: i baricentri delle due forme vengono prima sovrapposti, così da misurare solo la differenza di forma (lo spostamento è dato dalla distanza tra i baricentri).
-Fai di nuovo clic su Calcola per applicare la modifica.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="91"/>
-        <source>Maximum of the minimum distances between the two shapes.</source>
-        <translation>Massimo delle distanze minime tra le due forme.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="97"/>
-        <source>Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>Distanza di Hausdorff normalizzata rispetto alla diagonale maggiore delle immagini.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="121"/>
-        <source>Uses a percentile of the minimum distances instead of the maximum minimum distance.</source>
-        <translation>Usa un percentile delle distanze minime invece del massimo delle distanze minime.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="142"/>
-        <source>Distance between centroids normalized by the largest image diagonal.</source>
-        <translation>Distanza tra i baricentri normalizzata rispetto alla diagonale maggiore delle immagini.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="149"/>
-        <source>Shape distances</source>
-        <translation>Distanze tra le forme</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="240"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="292"/>
-        <source>Normalized Hausdorff distance: %1 %</source>
-        <translation>Distanza di Hausdorff normalizzata: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="250"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="283"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="294"/>
-        <source>Normalized Hausdorff quantile: %1 %</source>
-        <translation>Quantile di Hausdorff normalizzato: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="257"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="295"/>
-        <source>Distance between centroids: %1 px</source>
-        <translation>Distanza tra i baricentri: %1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="260"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="297"/>
-        <source>Normalized distance between centroids: %1 %</source>
-        <translation>Distanza normalizzata tra i baricentri: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="127"/>
-        <source>Quantile-based Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>Distanza di Hausdorff basata sui quantili, normalizzata rispetto alla diagonale maggiore delle immagini.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="247"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="280"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="293"/>
-        <source>Hausdorff quantile: %1 px</source>
-        <translation>Quantile di Hausdorff: %1 px</translation>
-    </message>
-</context>
-<context>
     <name>fluvel::HistogramWidget</name>
     <message>
         <location filename="../src/app/ui/components/histogram_widget.cpp" line="239"/>
@@ -1445,6 +1224,94 @@ Fai di nuovo clic su Calcola per applicare la modifica.</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageMaskComparisonWindow</name>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
+        <translation>Apre un’immagine di maschera, per esempio la maschera salvata con un’acquisizione. Un pixel è dentro la maschera quando il suo valore non è 0.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
+        <translation>Immagini di maschera: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
+        <translation>Il doppio dei pixel comuni diviso per i pixel di entrambe le maschere (1 = maschere identiche, 0 = niente in comune).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Common pixels divided by the pixels of at least one mask.</source>
+        <translation>Pixel comuni divisi per i pixel di almeno una delle maschere.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 1:</source>
+        <translation>Area della maschera 1:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 2:</source>
+        <translation>Area della maschera 2:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the first mask.</source>
+        <translation>Area della prima maschera.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the second mask.</source>
+        <translation>Area della seconda maschera.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Distance between the contours</source>
+        <translation>Distanza tra i contorni</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
+        <translation>Massima distanza tra un punto del contorno di una maschera e il contorno dell’altra, in entrambe le direzioni.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
+        <translation>Distanza entro la quale si trova il 95 % dei punti di un contorno rispetto all’altro contorno, nella direzione peggiore: meno sensibile ai punti isolati della distanza di Hausdorff.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean contour distance:</source>
+        <translation>Distanza media tra contorni:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean distance between the contours, in both directions.</source>
+        <translation>Distanza media tra i contorni, in entrambe le direzioni.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 cannot be read as an image: %2</source>
+        <translation>%1 non può essere letto come immagine: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 x %2 pixels, %3 pixels inside</source>
+        <translation>%1 x %2 pixel, %3 pixel all’interno</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
+        <translation>Le maschere devono avere le stesse dimensioni: %1 x %2 e %3 x %4. Le maschere di un’immagine elaborata con riduzioni di dimensioni diverse non hanno le stesse dimensioni.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 pixels</source>
+        <translation>%1 pixel</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
         <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="505"/>
@@ -1576,19 +1443,9 @@ o scegli File → Apri</translation>
         <translation>&amp;Apri...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
-        <source>Ha&amp;usdorff distance...</source>
-        <translation>Distanza di Ha&amp;usdorff...</translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analisi</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
-        <source>Compute the Hausdorff distance.</source>
-        <translation>Calcola la distanza di Hausdorff.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
@@ -1721,6 +1578,16 @@ o scegli File → Apri</translation>
         <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
         <source>No segmentation available.</source>
         <translation>Nessuna segmentazione disponibile.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>&amp;Compare masks...</source>
+        <translation>&amp;amp;Confronta maschere...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
+        <translation>Confronta due maschere (per esempio una segmentazione e un riferimento) con il coefficiente di Dice e le distanze tra i loro contorni.</translation>
     </message>
 </context>
 <context>
@@ -1950,6 +1817,24 @@ o scegli File → Apri</translation>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Clear recent files</source>
         <translation>Cancella i file recenti</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::MaskOverlayWidget</name>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 1 only</source>
+        <translation>Solo maschera 1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 2 only</source>
+        <translation>Solo maschera 2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Both masks</source>
+        <translation>Entrambe le maschere</translation>
     </message>
 </context>
 <context>

@@ -19,8 +19,6 @@ Configuration
 
 .. doxygenfile:: display_settings_widget.hpp
 
-.. doxygenfile:: hausdorff_widget.hpp
-
 .. doxygenfile:: color_selector_widget.hpp
 
 .. doxygenfile:: kernel_size_spinbox.hpp
@@ -171,6 +169,8 @@ Miscellaneous Widgets
 ---------------------
 
 .. doxygenfile:: right_panel_toggle_button.hpp
+
+.. doxygenfile:: mask_overlay_widget.hpp
 
 .. doxygenfile:: clickable_label.hpp
 

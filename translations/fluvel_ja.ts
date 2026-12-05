@@ -1072,227 +1072,6 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
-    <name>fluvel::HausdorffWidget</name>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="68"/>
-        <source>Title - Size</source>
-        <translation>タイトル - サイズ</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="129"/>
-        <source>Image</source>
-        <translation>画像</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="147"/>
-        <source>Color</source>
-        <translation>色</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="145"/>
-        <source>Color: </source>
-        <translation>色：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="80"/>
-        <source>Drop an image here
-
-or click Open...</source>
-        <translation>ここに画像をドロップ
-
-または [開く] をクリック...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="90"/>
-        <source>Open...</source>
-        <translation>開く...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="159"/>
-        <source>Noise</source>
-        <translation>ノイズ</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="164"/>
-        <source>Amount:</source>
-        <translation>量：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="173"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="309"/>
-        <source>Shape 1 size: %1 pts</source>
-        <translation>図形 1 のサイズ：%1 点</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="178"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="313"/>
-        <source>Shape 2 size: %1 pts</source>
-        <translation>図形 2 のサイズ：%1 点</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="226"/>
-        <source>Open Image</source>
-        <translation>画像を開く</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="257"/>
-        <source>Cannot Open Image</source>
-        <translation>画像を開けません</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="258"/>
-        <source>Failed to load image: %1</source>
-        <translation>画像を読み込めませんでした：%1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="97"/>
-        <source>Recent images</source>
-        <translation>最近の画像</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="104"/>
-        <source>No recent image</source>
-        <translation>最近の画像はありません</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="108"/>
-        <source>Clear recent files</source>
-        <translation>最近使ったファイルを消去</translation>
-    </message>
-</context>
-<context>
-    <name>fluvel::HausdorffWindow</name>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="102"/>
-        <source>Hausdorff measure</source>
-        <translation>ハウスドルフ測度</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="112"/>
-        <source>Percentile: </source>
-        <translation>パーセンタイル：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="133"/>
-        <source>Hausdorff quantile measure</source>
-        <translation>分位数ハウスドルフ測度</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="157"/>
-        <source>Time</source>
-        <translation>時間</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="178"/>
-        <source>Results</source>
-        <translation>結果</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="267"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="298"/>
-        <source>Computation time: %1 s</source>
-        <translation>計算時間：%1 秒</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="237"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="291"/>
-        <source>Hausdorff distance: %1 px</source>
-        <translation>ハウスドルフ距離：%1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="55"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="210"/>
-        <source>Compute Hausdorff Distance</source>
-        <translation>ハウスドルフ距離を計算</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="202"/>
-        <source>Computing...</source>
-        <translation>計算中...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="59"/>
-        <source>Align centroids</source>
-        <translation>重心を揃える</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="31"/>
-        <source>Hausdorff distance</source>
-        <translation>ハウスドルフ距離</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="63"/>
-        <source>Unchecked: distances are measured between the shapes as they are positioned in the images, so a shift between them increases the distance.
-Checked: the centroids of both shapes are superimposed first, so only the difference of shape is measured (the shift is given by the distance between centroids).
-Click on Compute again to apply the change.</source>
-        <translation>オフ：距離は画像内の位置のまま図形間で測定されるため、図形間のずれによって距離が大きくなります。
-オン：まず両方の図形の重心を重ね、形状の違いだけを測定します (ずれは重心間距離で表されます)。
-変更を適用するには、もう一度 [計算] をクリックしてください。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="91"/>
-        <source>Maximum of the minimum distances between the two shapes.</source>
-        <translation>2 つの図形間の最小距離の最大値。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="97"/>
-        <source>Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>画像の長い方の対角線で正規化したハウスドルフ距離。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="121"/>
-        <source>Uses a percentile of the minimum distances instead of the maximum minimum distance.</source>
-        <translation>最小距離の最大値の代わりに、最小距離のパーセンタイルを使用します。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="142"/>
-        <source>Distance between centroids normalized by the largest image diagonal.</source>
-        <translation>画像の長い方の対角線で正規化した重心間距離。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="149"/>
-        <source>Shape distances</source>
-        <translation>図形間の距離</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="240"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="292"/>
-        <source>Normalized Hausdorff distance: %1 %</source>
-        <translation>正規化ハウスドルフ距離：%1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="250"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="283"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="294"/>
-        <source>Normalized Hausdorff quantile: %1 %</source>
-        <translation>正規化ハウスドルフ分位数：%1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="257"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="295"/>
-        <source>Distance between centroids: %1 px</source>
-        <translation>重心間距離：%1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="260"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="297"/>
-        <source>Normalized distance between centroids: %1 %</source>
-        <translation>正規化重心間距離：%1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="127"/>
-        <source>Quantile-based Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>画像の長い方の対角線で正規化した、分位数に基づくハウスドルフ距離。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="247"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="280"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="293"/>
-        <source>Hausdorff quantile: %1 px</source>
-        <translation>ハウスドルフ分位数：%1 px</translation>
-    </message>
-</context>
-<context>
     <name>fluvel::HistogramWidget</name>
     <message>
         <location filename="../src/app/ui/components/histogram_widget.cpp" line="239"/>
@@ -1445,6 +1224,94 @@ Click on Compute again to apply the change.</source>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageMaskComparisonWindow</name>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
+        <translation>マスク画像を開きます（例：スナップショットと一緒に保存したマスク）。値が 0 でないピクセルがマスクの内側です。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
+        <translation>マスク画像: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
+        <translation>共通するピクセル数の 2 倍を、両方のマスクのピクセル数の合計で割った値（1 = 同一のマスク、0 = 共通部分なし）。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Common pixels divided by the pixels of at least one mask.</source>
+        <translation>共通するピクセル数を、少なくとも一方のマスクに含まれるピクセル数で割った値。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 1:</source>
+        <translation>マスク 1 の面積：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 2:</source>
+        <translation>マスク 2 の面積：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the first mask.</source>
+        <translation>1 つ目のマスクの面積。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the second mask.</source>
+        <translation>2 つ目のマスクの面積。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Distance between the contours</source>
+        <translation>輪郭間の距離</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
+        <translation>一方のマスクの輪郭上の点から他方の輪郭までの距離の最大値（両方向）。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
+        <translation>一方の輪郭の点の 95 % が他方の輪郭から収まる距離（悪い方の向き）。ハウスドルフ距離よりも孤立した点の影響を受けにくい指標です。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean contour distance:</source>
+        <translation>平均輪郭距離：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean distance between the contours, in both directions.</source>
+        <translation>輪郭間の平均距離（両方向）。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 cannot be read as an image: %2</source>
+        <translation>%1 を画像として読み込めません：%2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 x %2 pixels, %3 pixels inside</source>
+        <translation>%1 x %2 ピクセル、内側 %3 ピクセル</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
+        <translation>マスクのサイズが同じである必要があります：%1 x %2 と %3 x %4。縮小率が異なる設定で処理した画像のマスクは、サイズが異なります。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 pixels</source>
+        <translation>%1 ピクセル</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
         <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="505"/>
@@ -1576,19 +1443,9 @@ or choose File → Open</source>
         <translation>開く(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
-        <source>Ha&amp;usdorff distance...</source>
-        <translation>ハウスドルフ距離(&amp;U)...</translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>&amp;Analysis</source>
         <translation>解析(&amp;A)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
-        <source>Compute the Hausdorff distance.</source>
-        <translation>ハウスドルフ距離を計算します。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
@@ -1721,6 +1578,16 @@ or choose File → Open</source>
         <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
         <source>No segmentation available.</source>
         <translation>利用できるセグメンテーションがありません。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>&amp;Compare masks...</source>
+        <translation>マスクを比較(&amp;amp;C)...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
+        <translation>2 つのマスク（例：セグメンテーション結果と基準）を、Dice 係数と輪郭間の距離で比較します。</translation>
     </message>
 </context>
 <context>
@@ -1950,6 +1817,24 @@ or choose File → Open</source>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::MaskOverlayWidget</name>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 1 only</source>
+        <translation>マスク 1 のみ</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 2 only</source>
+        <translation>マスク 2 のみ</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Both masks</source>
+        <translation>両方のマスク</translation>
     </message>
 </context>
 <context>

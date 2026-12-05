@@ -1072,227 +1072,6 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
-    <name>fluvel::HausdorffWidget</name>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="68"/>
-        <source>Title - Size</source>
-        <translation>Tiêu đề - Kích thước</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="129"/>
-        <source>Image</source>
-        <translation>Ảnh</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="147"/>
-        <source>Color</source>
-        <translation>Màu</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="145"/>
-        <source>Color: </source>
-        <translation>Màu: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="80"/>
-        <source>Drop an image here
-
-or click Open...</source>
-        <translation>Thả ảnh vào đây
-
-hoặc nhấp Mở...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="90"/>
-        <source>Open...</source>
-        <translation>Mở...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="159"/>
-        <source>Noise</source>
-        <translation>Nhiễu</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="164"/>
-        <source>Amount:</source>
-        <translation>Lượng:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="173"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="309"/>
-        <source>Shape 1 size: %1 pts</source>
-        <translation>Kích thước hình 1: %1 điểm</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="178"/>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="313"/>
-        <source>Shape 2 size: %1 pts</source>
-        <translation>Kích thước hình 2: %1 điểm</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="226"/>
-        <source>Open Image</source>
-        <translation>Mở ảnh</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="257"/>
-        <source>Cannot Open Image</source>
-        <translation>Không thể mở ảnh</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="258"/>
-        <source>Failed to load image: %1</source>
-        <translation>Không thể tải ảnh: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="97"/>
-        <source>Recent images</source>
-        <translation>Ảnh gần đây</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="104"/>
-        <source>No recent image</source>
-        <translation>Không có ảnh gần đây</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/components/hausdorff_widget.cpp" line="108"/>
-        <source>Clear recent files</source>
-        <translation>Xóa các tệp gần đây</translation>
-    </message>
-</context>
-<context>
-    <name>fluvel::HausdorffWindow</name>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="102"/>
-        <source>Hausdorff measure</source>
-        <translation>Số đo Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="112"/>
-        <source>Percentile: </source>
-        <translation>Phân vị: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="133"/>
-        <source>Hausdorff quantile measure</source>
-        <translation>Số đo Hausdorff phân vị</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="157"/>
-        <source>Time</source>
-        <translation>Thời gian</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="178"/>
-        <source>Results</source>
-        <translation>Kết quả</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="267"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="298"/>
-        <source>Computation time: %1 s</source>
-        <translation>Thời gian tính toán: %1 giây</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="237"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="291"/>
-        <source>Hausdorff distance: %1 px</source>
-        <translation>Khoảng cách Hausdorff: %1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="55"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="210"/>
-        <source>Compute Hausdorff Distance</source>
-        <translation>Tính khoảng cách Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="202"/>
-        <source>Computing...</source>
-        <translation>Đang tính...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="59"/>
-        <source>Align centroids</source>
-        <translation>Căn chỉnh tâm khối</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="31"/>
-        <source>Hausdorff distance</source>
-        <translation>Khoảng cách Hausdorff</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="63"/>
-        <source>Unchecked: distances are measured between the shapes as they are positioned in the images, so a shift between them increases the distance.
-Checked: the centroids of both shapes are superimposed first, so only the difference of shape is measured (the shift is given by the distance between centroids).
-Click on Compute again to apply the change.</source>
-        <translation>Không chọn: khoảng cách được đo giữa các hình theo đúng vị trí của chúng trong ảnh, nên độ lệch giữa chúng làm tăng khoảng cách.
-Được chọn: tâm khối của hai hình được chồng khít trước, nên chỉ đo sự khác biệt về hình dạng (độ lệch được thể hiện bằng khoảng cách giữa các tâm khối).
-Nhấp Tính một lần nữa để áp dụng thay đổi.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="91"/>
-        <source>Maximum of the minimum distances between the two shapes.</source>
-        <translation>Giá trị lớn nhất của các khoảng cách nhỏ nhất giữa hai hình.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="97"/>
-        <source>Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>Khoảng cách Hausdorff được chuẩn hóa theo đường chéo lớn hơn của các ảnh.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="121"/>
-        <source>Uses a percentile of the minimum distances instead of the maximum minimum distance.</source>
-        <translation>Dùng một phân vị của các khoảng cách nhỏ nhất thay vì giá trị lớn nhất của các khoảng cách nhỏ nhất.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="142"/>
-        <source>Distance between centroids normalized by the largest image diagonal.</source>
-        <translation>Khoảng cách giữa các tâm khối được chuẩn hóa theo đường chéo lớn hơn của các ảnh.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="149"/>
-        <source>Shape distances</source>
-        <translation>Khoảng cách giữa các hình</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="240"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="292"/>
-        <source>Normalized Hausdorff distance: %1 %</source>
-        <translation>Khoảng cách Hausdorff chuẩn hóa: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="250"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="283"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="294"/>
-        <source>Normalized Hausdorff quantile: %1 %</source>
-        <translation>Phân vị Hausdorff chuẩn hóa: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="257"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="295"/>
-        <source>Distance between centroids: %1 px</source>
-        <translation>Khoảng cách giữa các tâm khối: %1 px</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="260"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="297"/>
-        <source>Normalized distance between centroids: %1 %</source>
-        <translation>Khoảng cách chuẩn hóa giữa các tâm khối: %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="127"/>
-        <source>Quantile-based Hausdorff distance normalized by the largest image diagonal.</source>
-        <translation>Khoảng cách Hausdorff dựa trên phân vị, được chuẩn hóa theo đường chéo lớn hơn của các ảnh.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="247"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="280"/>
-        <location filename="../src/app/ui/windows/hausdorff_window.cpp" line="293"/>
-        <source>Hausdorff quantile: %1 px</source>
-        <translation>Phân vị Hausdorff: %1 px</translation>
-    </message>
-</context>
-<context>
     <name>fluvel::HistogramWidget</name>
     <message>
         <location filename="../src/app/ui/components/histogram_widget.cpp" line="239"/>
@@ -1445,6 +1224,94 @@ Nhấp Tính một lần nữa để áp dụng thay đổi.</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageMaskComparisonWindow</name>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
+        <translation>Mở một ảnh mặt nạ, ví dụ mặt nạ được lưu cùng ảnh chụp. Một điểm ảnh nằm trong mặt nạ khi giá trị của nó khác 0.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
+        <translation>Ảnh mặt nạ: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;Tất cả tệp (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
+        <translation>Hai lần số điểm ảnh chung chia cho số điểm ảnh của cả hai mặt nạ (1 = hai mặt nạ giống hệt, 0 = không có gì chung).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Common pixels divided by the pixels of at least one mask.</source>
+        <translation>Số điểm ảnh chung chia cho số điểm ảnh của ít nhất một mặt nạ.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 1:</source>
+        <translation>Diện tích mặt nạ 1:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of mask 2:</source>
+        <translation>Diện tích mặt nạ 2:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the first mask.</source>
+        <translation>Diện tích của mặt nạ thứ nhất.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Area of the second mask.</source>
+        <translation>Diện tích của mặt nạ thứ hai.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Distance between the contours</source>
+        <translation>Khoảng cách giữa các đường bao</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
+        <translation>Khoảng cách lớn nhất từ một điểm trên đường bao của một mặt nạ đến đường bao của mặt nạ kia, theo cả hai chiều.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
+        <translation>Khoảng cách mà 95 % số điểm của một đường bao nằm trong đó so với đường bao kia, theo chiều xấu hơn: ít nhạy với các điểm đơn lẻ hơn khoảng cách Hausdorff.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean contour distance:</source>
+        <translation>Khoảng cách đường bao trung bình:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>Mean distance between the contours, in both directions.</source>
+        <translation>Khoảng cách trung bình giữa các đường bao, theo cả hai chiều.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 cannot be read as an image: %2</source>
+        <translation>Không thể đọc %1 như một ảnh: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 x %2 pixels, %3 pixels inside</source>
+        <translation>%1 x %2 điểm ảnh, %3 điểm ảnh bên trong</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
+        <translation>Các mặt nạ phải có cùng kích thước: %1 x %2 và %3 x %4. Các mặt nạ của một ảnh được xử lý với mức thu nhỏ khác nhau không có cùng kích thước.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <source>%1 pixels</source>
+        <translation>%1 điểm ảnh</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
         <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="505"/>
@@ -1576,19 +1443,9 @@ hoặc chọn Tệp → Mở</translation>
         <translation>&amp;Mở...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
-        <source>Ha&amp;usdorff distance...</source>
-        <translation>Khoảng cách Ha&amp;usdorff...</translation>
-    </message>
-    <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Phân tích</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
-        <source>Compute the Hausdorff distance.</source>
-        <translation>Tính khoảng cách Hausdorff.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
@@ -1721,6 +1578,16 @@ hoặc chọn Tệp → Mở</translation>
         <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
         <source>No segmentation available.</source>
         <translation>Không có kết quả phân đoạn.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>&amp;Compare masks...</source>
+        <translation>&amp;amp;So sánh mặt nạ...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
+        <translation>So sánh hai mặt nạ (ví dụ một kết quả phân đoạn và một tham chiếu) bằng hệ số Dice và khoảng cách giữa các đường bao của chúng.</translation>
     </message>
 </context>
 <context>
@@ -1950,6 +1817,24 @@ hoặc chọn Tệp → Mở</translation>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Clear recent files</source>
         <translation>Xóa các tệp gần đây</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::MaskOverlayWidget</name>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 1 only</source>
+        <translation>Chỉ mặt nạ 1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Mask 2 only</source>
+        <translation>Chỉ mặt nạ 2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <source>Both masks</source>
+        <translation>Cả hai mặt nạ</translation>
     </message>
 </context>
 <context>

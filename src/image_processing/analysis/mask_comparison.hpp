@@ -54,7 +54,9 @@ struct MaskComparisonResult
  * @brief Compares two masks of the same grid.
  *
  * A voxel is inside a mask when its value is not 0. The surface of a mask is made of its voxels
- * that have a neighbor (among the 6 sharing a face) outside the mask or outside the volume. The
+ * that have a neighbor (among the 6 sharing a face) outside the mask or outside the volume. A
+ * mask of depth 1 is an image: its surface is its contour, made of the pixels that have a neighbor
+ * (among the 4 sharing an edge) outside the mask or outside the image. The
  * distance from a surface voxel to a surface is measured between voxel centers, exactly, with
  * the spacing of the voxels (an exact Euclidean distance transform, so the cost is linear in the
  * number of voxels). Both directions are measured: the Hausdorff distance is the largest of all

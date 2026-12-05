@@ -16,13 +16,13 @@ Main Windows
 
 .. doxygenfile:: video_window.hpp
 
-.. doxygenfile:: hausdorff_window.hpp
-
 .. doxygenfile:: histogram_window.hpp
 
 .. doxygenfile:: volume_window.hpp
 
 .. doxygenfile:: mask_comparison_window_base.hpp
+
+.. doxygenfile:: image_mask_comparison_window.hpp
 
 .. doxygenfile:: mask_comparison_window.hpp
 

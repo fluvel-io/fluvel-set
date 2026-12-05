@@ -37,8 +37,6 @@ Execution
 
 .. doxygenfile:: volume_preview_worker.hpp
 
-.. doxygenfile:: hausdorff_worker.hpp
-
 .. doxygenfile:: video_processing_thread.hpp
 
 .. doxygenfile:: video_recorder_worker.hpp

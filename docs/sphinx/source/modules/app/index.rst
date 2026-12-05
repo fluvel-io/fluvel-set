@@ -65,7 +65,7 @@ data can be stored.
      - **Wait** as in the image session. In the projection view, the images are
        **latest wins** and the shell of the segmentation is **dropped** to one
        every 100 ms.
-   * - Settings preview and Hausdorff
+   * - Settings preview
      - window -> worker
      - **Latest wins**: only the latest request is computed. Each request has
        a number, and an answer that no longer matches the last request is
@@ -194,27 +194,18 @@ its first preview is ready, instead of the previous image.
      </a>
    </div>
 
-Hausdorff comparison
----------------------
+Mask comparison
+---------------
 
-The Hausdorff window compares two shapes (intersection, Hausdorff distance,
-quantile and distance between centroids). The measures can take a long time
-on large shapes, so they are computed by a Hausdorff worker in its own thread:
-the window copies the shapes, the images and the options into a request, and the
-button stays disabled until the answer arrives. As for the preview, only the
-latest request is computed and a result that no longer matches the selection
-is ignored. The worker returns the statistics as a shared read-only object, so
-changing the percentile only reads the quantile from it, without any new
-computation.
-
-.. raw:: html
-
-   <div style="text-align:center;">
-     <a href="../../_static/hausdorff_sequence.svg" target="_blank">
-       <img src="../../_static/hausdorff_sequence.svg"
-            style="max-width:760px; width:100%; height:auto;">
-     </a>
-   </div>
+The windows that compare two masks, one for the volumes and one for the images,
+share a base class. Opening a mask is done in the GUI thread (with a progress
+dialog for a volume) and checks that the two masks have the same grid. The
+measures (overlap and distances) can take a while on large masks, so they are
+computed in a thread of their own, created for each comparison: the button
+stays disabled until it ends, closing the window cancels it, and a result that
+no longer matches the masks (another mask has been opened meanwhile) is
+ignored. The image window also draws the two masks one over the other in three
+colors. The masks come from the snapshots (see Snapshot) or from other tools.
 
 Recording
 ---------

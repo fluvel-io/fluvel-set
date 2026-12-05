@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "image_processing_worker.hpp"
-#include "hausdorff_window.hpp"
 #include "histogram_window.hpp"
+#include "image_mask_comparison_window.hpp"
+#include "image_processing_worker.hpp"
 #include "video_window.hpp"
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
 #include "volume_window.hpp"
@@ -204,7 +204,7 @@ private:
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     std::unique_ptr<VolumeWindow> volumeWindow_;
 #endif
-    std::unique_ptr<HausdorffWindow> hausdorffWindow_;
+    std::unique_ptr<ImageMaskComparisonWindow> maskComparisonWindow_;
     std::unique_ptr<HistogramWindow> histogramWindow_;
     SettingsDialog* settingsDialog_{nullptr};
     AboutDialog* aboutDialog_{nullptr};
@@ -248,7 +248,7 @@ private:
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     QAction* volumeSessionAct_{nullptr};
 #endif
-    QAction* hausdorffAct_{nullptr};
+    QAction* compareMasksAct_{nullptr};
     QAction* histogramAct_{nullptr};
 
     QAction* aboutAct_{nullptr};

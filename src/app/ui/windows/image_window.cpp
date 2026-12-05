@@ -308,12 +308,14 @@ void ImageWindow::setupActions()
 
     openAct_->setIcon(openIcon);
 
-    hausdorffAct_ = new QAction(tr("Ha&usdorff distance..."), this);
-    hausdorffAct_->setStatusTip(tr("Compute the Hausdorff distance."));
-    hausdorffAct_->setShortcut(tr("Ctrl+A"));
+    compareMasksAct_ = new QAction(tr("&Compare masks..."), this);
+    compareMasksAct_->setStatusTip(
+        tr("Compare two masks (for example a segmentation and a reference) with the Dice "
+           "coefficient and the distances between their contours."));
+    compareMasksAct_->setShortcut(tr("Ctrl+A"));
 
     QIcon measureIcon = il::loadIcon(":/icons/actions/measure-symbolic.svg");
-    hausdorffAct_->setIcon(measureIcon);
+    compareMasksAct_->setIcon(measureIcon);
 
     histogramAct_ = new QAction(tr("&Histogram"), this);
     histogramAct_->setStatusTip(tr("Show the histogram of the displayed image."));
@@ -349,7 +351,7 @@ void ImageWindow::setupMenus()
                                        tr("Clear recent files"), this);
 
     analysisMenu_ = new QMenu(tr("&Analysis"), this);
-    analysisMenu_->addAction(hausdorffAct_);
+    analysisMenu_->addAction(compareMasksAct_);
     analysisMenu_->addAction(histogramAct_);
 
     helpMenu_ = new QMenu(tr("&Help"), this);
@@ -406,7 +408,7 @@ void ImageWindow::setupChildWindows()
     const auto& config = ApplicationSettings::instance().imageSettings();
 
     // The video and volume windows are optional: they are created when first opened.
-    hausdorffWindow_ = std::make_unique<HausdorffWindow>();
+    maskComparisonWindow_ = std::make_unique<ImageMaskComparisonWindow>();
     histogramWindow_ = std::make_unique<HistogramWindow>();
 
     settingsDialog_ = new SettingsDialog(config.compute, this);
@@ -744,10 +746,10 @@ void ImageWindow::setupUserActionsConnections()
         window->activateWindow();
     };
 
-    connect(hausdorffAct_, &QAction::triggered, hausdorffWindow_.get(),
+    connect(compareMasksAct_, &QAction::triggered, maskComparisonWindow_.get(),
             [this, showAndRaise]()
             {
-                showAndRaise(hausdorffWindow_.get());
+                showAndRaise(maskComparisonWindow_.get());
             });
 
     connect(histogramAct_, &QAction::triggered, histogramWindow_.get(),

@@ -133,15 +133,20 @@ bool distanceTransform(std::vector<float>& grid, int w, int h, int d, const Voxe
     return true;
 }
 
-/// Tells whether a voxel inside the mask is on its surface.
+/// Tells whether a voxel inside the mask is on its surface. A mask of depth 1 is an image: its
+/// surface is its contour, so the neighbors along z do not count.
 bool isSurface(const std::uint8_t* m, int w, int h, int d, int i, int j, int k)
 {
     const std::size_t sliceSize = static_cast<std::size_t>(w) * h;
     const std::size_t index = k * sliceSize + static_cast<std::size_t>(j) * w + i;
 
-    return i == 0 || j == 0 || k == 0 || i == w - 1 || j == h - 1 || k == d - 1 ||
-           m[index - 1] == 0 || m[index + 1] == 0 || m[index - w] == 0 || m[index + w] == 0 ||
-           m[index - sliceSize] == 0 || m[index + sliceSize] == 0;
+    const bool inPlane = i == 0 || j == 0 || i == w - 1 || j == h - 1 || m[index - 1] == 0 ||
+                         m[index + 1] == 0 || m[index - w] == 0 || m[index + w] == 0;
+
+    if (inPlane || d == 1)
+        return inPlane;
+
+    return k == 0 || k == d - 1 || m[index - sliceSize] == 0 || m[index + sliceSize] == 0;
 }
 
 /// Squared distances, from the surface voxels of @p from, to the surface of @p to.
