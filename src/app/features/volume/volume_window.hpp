@@ -25,6 +25,7 @@ class QDragLeaveEvent;
 class QDragMoveEvent;
 class QDropEvent;
 class QAction;
+class QTimer;
 class QComboBox;
 class QDockWidget;
 class QShortcut;
@@ -145,6 +146,11 @@ private:
     /// Gives the image of the view shown in the video (with the contour) to the recording.
     void submitRecordingFrame(const QImage& image);
 
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    /// Draws the 3D view again, with the last contour, and gives it to the recording.
+    void submitView3dFrame();
+#endif
+
     /// Starts and stops the recording with the segmentation, when asked to.
     void followSegmentationState(WorkerState state);
 #endif
@@ -230,6 +236,10 @@ private:
     /// Size of the images of the video being recorded (the first one sets it), and the state of
     /// the segmentation before the last change.
     QSize recordingSize_;
+
+    /// Waits a little between two images of the 3D view, which is not drawn again for each level
+    /// set.
+    QTimer* view3dFrameTimer_{nullptr};
     WorkerState previousState_{WorkerState::Uninitialized};
 #endif
 

@@ -103,6 +103,10 @@ constexpr int kPanelSlideMs = 200;
 /// Time the video waits, after the end of the segmentation, for the last image of the shell.
 constexpr int kLastFrameDelayMs = 300;
 
+/// Time between two images of the 3D view in the video, and the side of these images.
+constexpr int kView3dFrameMs = 100;
+constexpr int kView3dVideoSide = 720;
+
 /// What a drop on the window contains, and so how it is opened.
 enum class DropKind
 {
@@ -288,6 +292,13 @@ VolumeWindow::VolumeWindow(QWidget* parent)
                 projectionView_->setLevelSet(phi);
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
                 view3d_->setLevelSet(phi);
+
+#ifdef FLUVEL_USE_FFMPEG
+                // A new level set is a new image of the video, when the 3D view is the one recorded.
+                if (view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
+                    !view3dFrameTimer_->isActive())
+                    view3dFrameTimer_->start();
+#endif
 #endif
 
                 // The worker computes the next frame once this one is shown.
@@ -1327,9 +1338,18 @@ void VolumeWindow::setupCapture()
     connect(projectionView_, &VolumeProjectionView::contourRefreshed, this,
             [this]
             {
-                if (captureController_->isAcceptingFrames() && mipShown_)
+                // The 3D view is the one recorded when it is shown, as for the snapshot.
+                if (captureController_->isAcceptingFrames() && mipShown_ && !view3dShown_)
                     submitRecordingFrame(projectionView_->nativeImage());
             });
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3dFrameTimer_ = new QTimer(this);
+    view3dFrameTimer_->setSingleShot(true);
+    view3dFrameTimer_->setInterval(kView3dFrameMs);
+
+    connect(view3dFrameTimer_, &QTimer::timeout, this, &VolumeWindow::submitView3dFrame);
+#endif
 
     // The next video can have the size of the view when it starts.
     connect(captureController_, &CaptureController::recordingStateChanged, this,
@@ -1428,6 +1448,16 @@ void VolumeWindow::submitRecordingFrame(const QImage& image)
     if (!frame.image.isNull())
         captureController_->submitFrame(frame);
 }
+
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+
+void VolumeWindow::submitView3dFrame()
+{
+    if (captureController_->isAcceptingFrames() && view3dShown_)
+        submitRecordingFrame(view3d_->renderedImage(kView3dVideoSide));
+}
+
+#endif
 
 void VolumeWindow::followSegmentationState(WorkerState state)
 {
