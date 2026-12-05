@@ -7,6 +7,8 @@
 #include "any_volume.hpp"
 #include "elapsed_timer.hpp"
 #include "file_utils.hpp"
+#include "icon_loader.hpp"
+#include "recent_files_menu.hpp"
 #include "volume_loader.hpp"
 
 #include <QCloseEvent>
@@ -16,12 +18,15 @@
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
+#include <QMenu>
 #include <QMessageBox>
 #include <QMetaObject>
 #include <QProgressDialog>
 #include <QSettings>
 #include <QThread>
+#include <QToolButton>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -35,6 +40,9 @@ namespace
 {
 
 constexpr double kQuantile = 0.95;
+
+/// Masks kept in the list of the recent ones (shared by the two slots of the window).
+constexpr qsizetype kMaxRecentMasks = 10;
 
 /// Copies the voxels of a volume as a mask: 1 for a voxel that is not 0, else 0.
 std::vector<std::uint8_t> binarize(const AnyVolume& volume, std::size_t& inside)
@@ -114,8 +122,44 @@ MaskComparisonWindow::MaskComparisonWindow(QWidget* parent)
                     openMask(index);
                 });
 
+        // Next to the button: the masks already opened in this window.
+        auto* recentButton = new QToolButton(this);
+        recentButton->setIcon(il::loadIcon(QIcon::ThemeIcon::DocumentOpenRecent,
+                                           ":/icons/file/document-open-recent-symbolic.svg"));
+        recentButton->setToolTip(tr("Recent masks"));
+        recentButton->setPopupMode(QToolButton::InstantPopup);
+
+        auto* recentMenu = new QMenu(recentButton);
+        recentButton->setMenu(recentMenu);
+
+        // Shown only while the list is empty.
+        QAction* emptyAct = recentMenu->addAction(tr("No recent mask"));
+        emptyAct->setEnabled(false);
+
+        slot.recent = new RecentFilesMenu(recentMenu, "history/recent_masks", kMaxRecentMasks,
+                                          tr("Clear recent files"), this);
+
+        // The other slot shares the list and may have changed it.
+        connect(recentMenu, &QMenu::aboutToShow, this,
+                [this, index, emptyAct]
+                {
+                    slots_[index].recent->refresh();
+                    emptyAct->setVisible(
+                        QSettings().value("history/recent_masks").toStringList().isEmpty());
+                });
+
+        connect(slot.recent, &RecentFilesMenu::entryChosen, this,
+                [this, index](const QString& path)
+                {
+                    loadMask(index, path);
+                });
+
+        auto* openRow = new QHBoxLayout;
+        openRow->addWidget(openButton, 1);
+        openRow->addWidget(recentButton);
+
         auto* layout = new QVBoxLayout;
-        layout->addWidget(openButton);
+        layout->addLayout(openRow);
         layout->addWidget(slot.nameLabel);
         layout->addWidget(slot.infoLabel);
         layout->addStretch();
@@ -213,10 +257,15 @@ void MaskComparisonWindow::openMask(int index)
 
     settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
 
+    loadMask(index, path);
+}
+
+bool MaskComparisonWindow::loadMask(int index, const QString& path)
+{
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), problem);
-        return;
+        return false;
     }
 
     QProgressDialog progress(tr("Loading the mask..."), tr("Cancel"), 0, 100, this);
@@ -236,12 +285,12 @@ void MaskComparisonWindow::openMask(int index)
     progress.close();
 
     if (result.cancelled)
-        return;
+        return false;
 
     if (!result.ok())
     {
         QMessageBox::warning(this, tr("Error"), result.error);
-        return;
+        return false;
     }
 
     const AnyVolume& volume = *result.volume;
@@ -270,7 +319,7 @@ void MaskComparisonWindow::openMask(int index)
             QMessageBox::warning(
                 this, tr("The masks do not match"),
                 tr("%1 cannot be compared with the other mask:\n%2").arg(mask.name, problem));
-            return;
+            return false;
         }
     }
 
@@ -282,6 +331,10 @@ void MaskComparisonWindow::openMask(int index)
 
     showSlot(index);
     updateCompareButton();
+
+    slots_[index].recent->add(path);
+
+    return true;
 }
 
 QString MaskComparisonWindow::incompatibility(const Mask& first, const Mask& second)

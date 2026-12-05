@@ -1721,215 +1721,230 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="89"/>
         <source>Compare masks</source>
         <translation>마스크 비교</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="99"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="330"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="107"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="383"/>
         <source>No file</source>
         <translation>파일 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="123"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
         <source>Mask %1</source>
         <translation>마스크 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="430"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="483"/>
         <source>Compare</source>
         <translation>비교</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="108"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="116"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>NRRD, MetaImage 또는 NIfTI 파일을 엽니다. 값이 0이 아닌 복셀은 마스크 안에 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="185"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>공통 복셀 수의 두 배를 두 마스크의 복셀 수 합으로 나눈 값(1 = 동일한 마스크, 0 = 공통 부분 없음).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="143"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>공통 복셀 수를 적어도 한 마스크에 속한 복셀 수로 나눈 값.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="144"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="188"/>
         <source>Volume of the first mask.</source>
         <translation>첫 번째 마스크의 부피.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="145"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
         <source>Volume of the second mask.</source>
         <translation>두 번째 마스크의 부피.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="146"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>한 마스크 표면의 점에서 다른 마스크 표면까지의 최대 거리(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="149"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="193"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>한 표면의 점 95 %가 다른 표면으로부터 이 거리 안에 있습니다(더 나쁜 방향 기준). 하우스도르프 거리보다 고립된 점에 덜 민감합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="152"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="196"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>표면 사이의 평균 거리(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="153"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="197"/>
         <source>Duration of the computation.</source>
         <translation>계산에 걸린 시간.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="156"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="200"/>
         <source>Dice coefficient:</source>
         <translation>Dice 계수:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="157"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="201"/>
         <source>Jaccard index:</source>
         <translation>Jaccard 지수:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="158"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="202"/>
         <source>Volume of mask 1:</source>
         <translation>마스크 1의 부피:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="159"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="203"/>
         <source>Volume of mask 2:</source>
         <translation>마스크 2의 부피:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="161"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
         <source>Overlap</source>
         <translation>겹침</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="165"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
         <source>Hausdorff distance:</source>
         <translation>하우스도르프 거리:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="166"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="210"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>하우스도르프 거리(95 %):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="211"/>
         <source>Mean surface distance:</source>
         <translation>평균 표면 거리:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="168"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="212"/>
         <source>Time:</source>
         <translation>시간:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="170"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="214"/>
         <source>Distance between the surfaces</source>
         <translation>표면 사이의 거리</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="253"/>
         <source>Open mask %1</source>
         <translation>마스크 %1 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Loading the mask...</source>
         <translation>마스크 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="320"/>
         <source>The masks do not match</source>
         <translation>마스크가 일치하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="272"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="321"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1은(는) 다른 마스크와 비교할 수 없습니다:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="345"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>마스크의 크기가 같아야 합니다: %1 x %2 x %3 및 %4 x %5 x %6.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="305"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="358"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>마스크의 복셀 간격이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="309"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="362"/>
         <source>The masks must have the same orientation.</source>
         <translation>마스크의 방향이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="318"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="371"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>마스크가 공간에서 같은 위치에서 시작하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="338"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="391"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 복셀, 내부 %4 복셀</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="367"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="420"/>
         <source>%1 voxels</source>
         <translation>%1 복셀</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="369"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³(%2 복셀)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="106"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="114"/>
         <source>Open...</source>
         <translation>열기...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="218"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="243"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="267"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="390"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="443"/>
         <source>Computing...</source>
         <translation>계산 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="456"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="509"/>
         <source>%1 s</source>
         <translation>%1초</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="249"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>볼륨: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;모든 파일 (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
+        <source>Recent masks</source>
+        <translation>최근 마스크</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="136"/>
+        <source>No recent mask</source>
+        <translation>최근 마스크 없음</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="140"/>
+        <source>Clear recent files</source>
+        <translation>최근 파일 지우기</translation>
     </message>
 </context>
 <context>

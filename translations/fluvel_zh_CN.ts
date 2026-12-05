@@ -1721,215 +1721,230 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="89"/>
         <source>Compare masks</source>
         <translation>比较掩码</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="99"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="330"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="107"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="383"/>
         <source>No file</source>
         <translation>无文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="123"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
         <source>Mask %1</source>
         <translation>掩码 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="430"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="483"/>
         <source>Compare</source>
         <translation>比较</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="108"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="116"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>打开 NRRD、MetaImage 或 NIfTI 文件。值不为 0 的体素位于掩码内。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="185"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>公共体素数的两倍除以两个掩码的体素数之和（1 = 掩码相同，0 = 没有交集）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="143"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>公共体素数除以至少属于一个掩码的体素数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="144"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="188"/>
         <source>Volume of the first mask.</source>
         <translation>第一个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="145"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
         <source>Volume of the second mask.</source>
         <translation>第二个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="146"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>一个掩码表面上的点到另一个掩码表面的最大距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="149"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="193"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>一个表面 95 % 的点到另一个表面的距离不超过该值（取较差的方向）：比豪斯多夫距离更不易受孤立点影响。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="152"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="196"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>表面之间的平均距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="153"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="197"/>
         <source>Duration of the computation.</source>
         <translation>计算所用时间。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="156"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="200"/>
         <source>Dice coefficient:</source>
         <translation>Dice 系数：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="157"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="201"/>
         <source>Jaccard index:</source>
         <translation>Jaccard 指数：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="158"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="202"/>
         <source>Volume of mask 1:</source>
         <translation>掩码 1 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="159"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="203"/>
         <source>Volume of mask 2:</source>
         <translation>掩码 2 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="161"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
         <source>Overlap</source>
         <translation>重叠</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="165"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
         <source>Hausdorff distance:</source>
         <translation>豪斯多夫距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="166"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="210"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>豪斯多夫距离（95 %）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="211"/>
         <source>Mean surface distance:</source>
         <translation>平均表面距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="168"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="212"/>
         <source>Time:</source>
         <translation>时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="170"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="214"/>
         <source>Distance between the surfaces</source>
         <translation>表面之间的距离</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="253"/>
         <source>Open mask %1</source>
         <translation>打开掩码 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Loading the mask...</source>
         <translation>正在加载掩码...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="320"/>
         <source>The masks do not match</source>
         <translation>掩码不匹配</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="272"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="321"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 无法与另一个掩码比较：
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="345"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>两个掩码的大小必须相同：%1 x %2 x %3 和 %4 x %5 x %6。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="305"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="358"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>两个掩码的体素间距必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="309"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="362"/>
         <source>The masks must have the same orientation.</source>
         <translation>两个掩码的方向必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="318"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="371"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>两个掩码在空间中的起始位置不同。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="338"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="391"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 体素，内部 %4 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="367"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="420"/>
         <source>%1 voxels</source>
         <translation>%1 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="369"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³（%2 体素）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="106"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="114"/>
         <source>Open...</source>
         <translation>打开...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="218"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="243"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="267"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="390"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="443"/>
         <source>Computing...</source>
         <translation>正在计算...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="456"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="509"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="249"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>体数据：NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
+        <source>Recent masks</source>
+        <translation>最近的掩码</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="136"/>
+        <source>No recent mask</source>
+        <translation>没有最近的掩码</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="140"/>
+        <source>Clear recent files</source>
+        <translation>清除最近的文件</translation>
     </message>
 </context>
 <context>

@@ -19,11 +19,13 @@
 class QCloseEvent;
 class QLabel;
 class QThread;
+class QMenu;
 
 namespace fluvel
 {
 
 class AnimatedPushButton;
+class RecentFilesMenu;
 
 /**
  * @brief Window comparing two masks (binary volumes) with overlap and distance measures.
@@ -65,11 +67,15 @@ private:
     {
         QLabel* nameLabel{nullptr};
         QLabel* infoLabel{nullptr};
+        RecentFilesMenu* recent{nullptr};
         std::optional<Mask> mask;
     };
 
     /// Asks for a file and reads it in the slot @p index (0 or 1).
     void openMask(int index);
+
+    /// Reads the file @p path in the slot @p index. Returns false when it was not loaded.
+    bool loadMask(int index, const QString& path);
 
     /// Why the two masks cannot be compared (empty when they can).
     static QString incompatibility(const Mask& first, const Mask& second);

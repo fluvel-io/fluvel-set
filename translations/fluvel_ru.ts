@@ -1721,215 +1721,230 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="89"/>
         <source>Compare masks</source>
         <translation>Сравнение масок</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="99"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="330"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="107"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="383"/>
         <source>No file</source>
         <translation>Нет файла</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="123"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
         <source>Mask %1</source>
         <translation>Маска %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="430"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="483"/>
         <source>Compare</source>
         <translation>Сравнить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="108"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="116"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>Открывает файл NRRD, MetaImage или NIfTI. Воксель входит в маску, если его значение не равно 0.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="185"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>Удвоенное число общих вокселей, делённое на число вокселей обеих масок (1 = одинаковые маски, 0 = нет общего).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="143"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>Число общих вокселей, делённое на число вокселей хотя бы одной из масок.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="144"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="188"/>
         <source>Volume of the first mask.</source>
         <translation>Объём первой маски.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="145"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
         <source>Volume of the second mask.</source>
         <translation>Объём второй маски.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="146"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>Наибольшее расстояние от точки поверхности одной маски до поверхности другой, в обоих направлениях.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="149"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="193"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>Расстояние, в пределах которого находятся 95 % точек одной поверхности относительно другой, в худшем направлении: менее чувствительно к отдельным точкам, чем расстояние Хаусдорфа.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="152"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="196"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>Среднее расстояние между поверхностями, в обоих направлениях.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="153"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="197"/>
         <source>Duration of the computation.</source>
         <translation>Время вычисления.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="156"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="200"/>
         <source>Dice coefficient:</source>
         <translation>Коэффициент Дайса:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="157"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="201"/>
         <source>Jaccard index:</source>
         <translation>Индекс Жаккара:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="158"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="202"/>
         <source>Volume of mask 1:</source>
         <translation>Объём маски 1:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="159"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="203"/>
         <source>Volume of mask 2:</source>
         <translation>Объём маски 2:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="161"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
         <source>Overlap</source>
         <translation>Перекрытие</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="165"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
         <source>Hausdorff distance:</source>
         <translation>Расстояние Хаусдорфа:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="166"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="210"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>Расстояние Хаусдорфа (95 %):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="167"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="211"/>
         <source>Mean surface distance:</source>
         <translation>Среднее расстояние между поверхностями:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="168"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="212"/>
         <source>Time:</source>
         <translation>Время:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="170"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="214"/>
         <source>Distance between the surfaces</source>
         <translation>Расстояние между поверхностями</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="209"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="253"/>
         <source>Open mask %1</source>
         <translation>Открыть маску %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Loading the mask...</source>
         <translation>Загрузка маски...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="320"/>
         <source>The masks do not match</source>
         <translation>Маски не совпадают</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="272"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="321"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 нельзя сравнить с другой маской:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="345"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>Маски должны иметь одинаковый размер: %1 x %2 x %3 и %4 x %5 x %6.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="305"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="358"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>Маски должны иметь одинаковый шаг вокселей.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="309"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="362"/>
         <source>The masks must have the same orientation.</source>
         <translation>Маски должны иметь одинаковую ориентацию.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="318"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="371"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>Маски начинаются в разных точках пространства.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="338"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="391"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 вокселей, внутри %4 вокселей</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
         <source>%1 mm</source>
         <translation>%1 мм</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="361"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="367"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="414"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="420"/>
         <source>%1 voxels</source>
         <translation>%1 вокселей</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="369"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 мм³ (%2 вокселей)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="106"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="114"/>
         <source>Open...</source>
         <translation>Открыть...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="218"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="243"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="267"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="292"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="222"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="271"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="390"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="443"/>
         <source>Computing...</source>
         <translation>Вычисление...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="456"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="509"/>
         <source>%1 s</source>
         <translation>%1 с</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="249"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Объёмы: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="129"/>
+        <source>Recent masks</source>
+        <translation>Недавние маски</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="136"/>
+        <source>No recent mask</source>
+        <translation>Нет недавних масок</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="140"/>
+        <source>Clear recent files</source>
+        <translation>Очистить список недавних файлов</translation>
     </message>
 </context>
 <context>
