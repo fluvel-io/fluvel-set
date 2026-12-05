@@ -3122,17 +3122,17 @@ The source stream may have stalled or become unavailable.</source>
         <translation>4-й с конца</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Насколько затемняются воксели на заднем плане.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="390"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
         <translation>Непрозрачность вокселей.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Яркость, как доля окна контрастности, которой должна достичь структура, чтобы скрыть то, что за ней.</translation>
     </message>
@@ -3242,47 +3242,47 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
-        <source>Outer boundary</source>
-        <translation>Внешняя граница</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
+        <source>Outer surface</source>
+        <translation>Внешняя поверхность</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
-        <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation>Граница сразу снаружи сегментированной области. Это также цвет поверхности на проекции.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="51"/>
+        <source>Surface just outside the segmented region. Its intersection with a slice is the contour drawn there. Also the color of the surface in the projection.</source>
+        <translation>Поверхность сразу снаружи сегментированной области. Её пересечение со срезом — это контур, нарисованный на нём. Это также цвет поверхности на проекции.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Inner boundary</source>
-        <translation>Внутренняя граница</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Boundary just inside the segmented region.</source>
-        <translation>Граница сразу внутри сегментированной области.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="56"/>
+        <source>Inner surface</source>
+        <translation>Внутренняя поверхность</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
+        <source>Surface just inside the segmented region. Its intersection with a slice is the contour drawn there.</source>
+        <translation>Поверхность сразу внутри сегментированной области. Её пересечение со срезом — это контур, нарисованный на нём.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="61"/>
         <source>Original</source>
         <translation>Оригинал</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Preprocessed</source>
         <translation>Предобработанное</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="64"/>
         <source>Show the volume as it was loaded.</source>
         <translation>Показывает объём в том виде, в каком он был загружен.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="66"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
         <translation>Показывает объём, с которым работает алгоритм (уменьшенный объём).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Показанный объём</translation>
     </message>
@@ -3615,12 +3615,12 @@ The source stream may have stalled or become unavailable.</source>
         <translation>Первая поверхность выше порога, освещённая как твёрдое тело: кожа или кость на снимке.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="617"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Яркость, как доля окна контрастности, которой должна достичь структура, чтобы скрыть то, что за ней.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="619"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Насколько затемняются воксели на заднем плане.</translation>
     </message>

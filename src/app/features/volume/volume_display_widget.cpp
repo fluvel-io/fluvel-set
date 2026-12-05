@@ -44,15 +44,19 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     auto* outerSelector = new ColorSelectorWidget(this, toQColor(config_.contour.outerColor));
     auto* innerSelector = new ColorSelectorWidget(this, toQColor(config_.contour.innerColor));
 
+    // The region has a surface; a slice shows its intersection, which is the contour of the 2D
+    // sessions.
     auto* outerGroup = makeBoundaryGroup(
-        tr("Outer boundary"),
-        tr("Boundary just outside the segmented region. Also the color of the surface in the "
-           "projection."),
+        tr("Outer surface"),
+        tr("Surface just outside the segmented region. Its intersection with a slice is the "
+           "contour drawn there. Also the color of the surface in the projection."),
         config_.contour.outerVisible, outerSelector);
 
-    auto* innerGroup =
-        makeBoundaryGroup(tr("Inner boundary"), tr("Boundary just inside the segmented region."),
-                          config_.contour.innerVisible, innerSelector);
+    auto* innerGroup = makeBoundaryGroup(
+        tr("Inner surface"),
+        tr("Surface just inside the segmented region. Its intersection with a slice is the "
+           "contour drawn there."),
+        config_.contour.innerVisible, innerSelector);
 
     auto* sourceRadio = new QRadioButton(tr("Original"));
     auto* preprocessedRadio = new QRadioButton(tr("Preprocessed"));

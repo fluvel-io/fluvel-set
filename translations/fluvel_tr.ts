@@ -3122,17 +3122,17 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
         <translation>Sondan 4.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Arkadaki voksellerin ne kadar karartılacağı.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="390"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
         <translation>Voksellerin opaklığı.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Bir yapının arkasındakini gizlemek için ulaşması gereken parlaklık, kontrast penceresinin bir oranı olarak.</translation>
     </message>
@@ -3242,47 +3242,47 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
 <context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
-        <source>Outer boundary</source>
-        <translation>Dış sınır</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
+        <source>Outer surface</source>
+        <translation>Dış yüzey</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
-        <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation>Bölütlenen bölgenin hemen dışındaki sınır. Aynı zamanda izdüşümdeki yüzeyin rengidir.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="51"/>
+        <source>Surface just outside the segmented region. Its intersection with a slice is the contour drawn there. Also the color of the surface in the projection.</source>
+        <translation>Bölütlenen bölgenin hemen dışındaki yüzey. Bir kesitle kesişimi, o kesitte çizilen konturdur. Aynı zamanda izdüşümdeki yüzeyin rengidir.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Inner boundary</source>
-        <translation>İç sınır</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Boundary just inside the segmented region.</source>
-        <translation>Bölütlenen bölgenin hemen içindeki sınır.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="56"/>
+        <source>Inner surface</source>
+        <translation>İç yüzey</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
+        <source>Surface just inside the segmented region. Its intersection with a slice is the contour drawn there.</source>
+        <translation>Bölütlenen bölgenin hemen içindeki yüzey. Bir kesitle kesişimi, o kesitte çizilen konturdur.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="61"/>
         <source>Original</source>
         <translation>Orijinal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Preprocessed</source>
         <translation>Ön işlenmiş</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="64"/>
         <source>Show the volume as it was loaded.</source>
         <translation>Hacmi yüklendiği haliyle gösterir.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="66"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
         <translation>Algoritmanın üzerinde çalıştığı hacmi gösterir (küçültülmüş hacim).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Gösterilen hacim</translation>
     </message>
@@ -3615,12 +3615,12 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
         <translation>Bir eşiğin üzerindeki ilk yüzey, katı bir cisim gibi aydınlatılır: bir taramadaki deri veya kemik.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="617"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Bir yapının arkasındakini gizlemek için ulaşması gereken parlaklık, kontrast penceresinin bir oranı olarak.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="619"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Arkadaki voksellerin ne kadar karartılacağı.</translation>
     </message>

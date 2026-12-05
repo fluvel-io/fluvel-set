@@ -3122,17 +3122,17 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
         <translation>4e vanaf het einde</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Hoe sterk de voxels achteraan worden verdonkerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="390"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
         <translation>Dekking van de voxels.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Helderheid, als deel van het contrastvenster, die een structuur moet bereiken om te verbergen wat erachter ligt.</translation>
     </message>
@@ -3242,47 +3242,47 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
 <context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
-        <source>Outer boundary</source>
-        <translation>Buitenste grens</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
+        <source>Outer surface</source>
+        <translation>Buitenste oppervlak</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
-        <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation>Grens vlak buiten het gesegmenteerde gebied. Ook de kleur van het oppervlak in de projectie.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="51"/>
+        <source>Surface just outside the segmented region. Its intersection with a slice is the contour drawn there. Also the color of the surface in the projection.</source>
+        <translation>Oppervlak vlak buiten het gesegmenteerde gebied. De doorsnede met een plak is de contour die daar wordt getekend. Ook de kleur van het oppervlak in de projectie.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Inner boundary</source>
-        <translation>Binnenste grens</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Boundary just inside the segmented region.</source>
-        <translation>Grens vlak binnen het gesegmenteerde gebied.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="56"/>
+        <source>Inner surface</source>
+        <translation>Binnenste oppervlak</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
+        <source>Surface just inside the segmented region. Its intersection with a slice is the contour drawn there.</source>
+        <translation>Oppervlak vlak binnen het gesegmenteerde gebied. De doorsnede met een plak is de contour die daar wordt getekend.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="61"/>
         <source>Original</source>
         <translation>Origineel</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Preprocessed</source>
         <translation>Voorbewerkt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="64"/>
         <source>Show the volume as it was loaded.</source>
         <translation>Toont het volume zoals het is geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="66"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
         <translation>Toont het volume waarmee het algoritme werkt (het verkleinde volume).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Getoond volume</translation>
     </message>
@@ -3615,12 +3615,12 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
         <translation>Het eerste oppervlak boven een drempel, belicht als een massief voorwerp: huid of bot van een scan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="617"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Helderheid, als deel van het contrastvenster, die een structuur moet bereiken om te verbergen wat erachter ligt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="619"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Hoe sterk de voxels achteraan worden verdonkerd.</translation>
     </message>

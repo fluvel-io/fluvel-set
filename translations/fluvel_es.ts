@@ -3122,17 +3122,17 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
         <translation>4.ª desde el final</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Cuánto se oscurecen los vóxeles del fondo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="390"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>Opacity of the voxels.</source>
         <translation>Opacidad de los vóxeles.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Brillo, como parte de la ventana de contraste, que una estructura debe alcanzar para ocultar lo que hay detrás.</translation>
     </message>
@@ -3242,47 +3242,47 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
 <context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="48"/>
-        <source>Outer boundary</source>
-        <translation>Límite exterior</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
+        <source>Outer surface</source>
+        <translation>Superficie exterior</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="49"/>
-        <source>Boundary just outside the segmented region. Also the color of the surface in the projection.</source>
-        <translation>Frontera justo fuera de la región segmentada. También es el color de la superficie en la proyección.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="51"/>
+        <source>Surface just outside the segmented region. Its intersection with a slice is the contour drawn there. Also the color of the surface in the projection.</source>
+        <translation>Superficie justo fuera de la región segmentada. Su intersección con un corte es el contorno dibujado en él. También es el color de la superficie en la proyección.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Inner boundary</source>
-        <translation>Límite interior</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="54"/>
-        <source>Boundary just inside the segmented region.</source>
-        <translation>Frontera justo dentro de la región segmentada.</translation>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="56"/>
+        <source>Inner surface</source>
+        <translation>Superficie interior</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="57"/>
+        <source>Surface just inside the segmented region. Its intersection with a slice is the contour drawn there.</source>
+        <translation>Superficie justo dentro de la región segmentada. Su intersección con un corte es el contorno dibujado en él.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="61"/>
         <source>Original</source>
         <translation>Original</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="58"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
         <source>Preprocessed</source>
         <translation>Preprocesada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="64"/>
         <source>Show the volume as it was loaded.</source>
         <translation>Muestra el volumen tal como se cargó.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="62"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="66"/>
         <source>Show the volume that the algorithm works on (the downscaled volume).</source>
         <translation>Muestra el volumen sobre el que trabaja el algoritmo (el volumen reducido).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Volumen mostrado</translation>
     </message>
@@ -3615,12 +3615,12 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
         <translation>La primera superficie por encima de un umbral, iluminada como un sólido: piel o hueso de un escáner.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="617"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Brillo, como parte de la ventana de contraste, que una estructura debe alcanzar para ocultar lo que hay detrás.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="619"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Cuánto se oscurecen los vóxeles del fondo.</translation>
     </message>
