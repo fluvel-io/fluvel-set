@@ -331,7 +331,7 @@ document.write(`
 </h1>
 <p align="center">
   <strong>
-    Real-time image segmentation and active contour experimentation platform
+    Level-set segmentation of images, real-time video and 3D volumes
   </strong>
 </p>
 <p align="center">
@@ -384,6 +384,8 @@ systems, use the Flatpak.</p></li>
 </section>
 <section id="python-package">
 <h3>Python package<a class="headerlink" href="#python-package" title="Link to this heading">#</a></h3>
+<p>The package segments still 2D images, to automate the processing of image collections.
+Video and 3D volumes are only handled by the desktop application.</p>
 <p>Pre-built wheels (Linux x86_64 with glibc 2.34 or newer, Windows x64, macOS 13+) are attached to the
 <a class="reference external" href="https://github.com/fluvel-io/fluvel-set/releases/tag/latest-python">latest-python release</a>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">   </span><span class="c1"># Windows: .venv\Scripts\activate</span>
@@ -413,8 +415,8 @@ for reproducibility and long-term experimentation.</p>
 <h2>✨ Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Region-based active contour evolution</p></li>
-<li><p>Real-time image processing</p></li>
-<li><p>Video stream support</p></li>
+<li><p>Images, real-time video and 3D volumes</p></li>
+<li><p>Preprocessing and quantitative evaluation (Dice, Jaccard, Hausdorff distance, HD95, ASSD)</p></li>
 <li><p>Modular architecture for feature extensions</p></li>
 <li><p>Qt-based visualization interface</p></li>
 <li><p>Reproducible builds (CMake, Flatpak, AppImage)</p></li>
@@ -423,8 +425,8 @@ for reproducibility and long-term experimentation.</p>
 <hr class="docutils" />
 <section id="overview">
 <h2>🧠 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Fluvel Set is a research-oriented image segmentation platform
-focused on region-based active contour methods.</p>
+<p>Fluvel Set is a research-oriented segmentation platform for images,
+real-time video and 3D volumes, focused on region-based active contour methods.</p>
 <p>The project emphasizes:</p>
 <ul class="simple">
 <li><p>Modern C++ architecture</p></li>
@@ -459,7 +461,6 @@ Qt is used only for visualization and interaction.</p>
 │
 ├── examples/                      # Python examples demonstrating Fluvel IP features
 │   ├── filtering/                 # Image filtering examples and experiments
-│   ├── hausdorff/                 # Shape comparison and Hausdorff distance examples
 │   ├── segmentation/              # Active contour segmentation examples
 │   ├── workflow/                  # Complete processing pipeline examples
 │   ├── resources/                 # Shared datasets and images used by examples
@@ -642,11 +643,12 @@ and only when the per-channel weights are not all equal or when the color space
 is not RGB: with the default settings, the result is the same either way.</p></li>
 <li><p>Results have the same shape as the input image.</p></li>
 <li><p>Segmentation results provide the contour points and the region mask (<code class="docutils literal notranslate"><span class="pre">result.mask</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">hausdorff_metrics</span></code> returns exact distances (Hausdorff, modified, quantile) in absolute
-pixel coordinates, like MONAI or MedPy. Use <code class="docutils literal notranslate"><span class="pre">align_centroids=True</span></code> to ignore the
-translation between the contours and measure the difference of shape only, as the
-Hausdorff window of the application can do. The quantile is taken in each direction
-(nearest rank) and the larger value is kept.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compare_masks(mask_a,</span> <span class="pre">mask_b)</span></code> compares two masks of the same size (uint8, a pixel is
+inside when it is not 0), for example <code class="docutils literal notranslate"><span class="pre">result.mask</span></code> and a reference. It returns Dice,
+Jaccard, the areas, and the exact Hausdorff distance, HD95 and ASSD between the contours,
+in pixels and in absolute coordinates, like MONAI or MedPy. The application gives the same
+values in its <em>Compare masks</em> window. The quantile is taken in each direction (nearest
+rank) and the larger value is kept.</p></li>
 </ul>
 <p>Run the tests (requires <code class="docutils literal notranslate"><span class="pre">pytest</span></code>):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>build/python<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/python
@@ -685,7 +687,7 @@ widely used in research and academic software.</p>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#image-session">Image session</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#volume-session">Volume session</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#settings-preview">Settings preview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#hausdorff-comparison">Hausdorff comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#mask-comparison">Mask comparison</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#recording">Recording</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#snapshot">Snapshot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/app/index.html#configuration">Configuration</a><ul>

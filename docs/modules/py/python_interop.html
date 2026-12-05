@@ -476,45 +476,6 @@ keeping conversion logic isolated from the public API.</p>
 </dl>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv414pyArrayToShapeRKN2py7array_tIiEE">
-<span id="_CPPv314pyArrayToShapeRKN2py7array_tIiEE"></span><span id="_CPPv214pyArrayToShapeRKN2py7array_tIiEE"></span><span id="pyArrayToShape__py::array_t:i:CR"></span><span class="target" id="contour__conversion_8hpp_1a1034dafe6a8a3780b1d88eb812ff281a"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pyArrayToShape</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">py</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array_t</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">contour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414pyArrayToShapeRKN2py7array_tIiEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Convert a NumPy contour array to a Shape. </p>
-<p>The input contour must be a 2D NumPy array of shape (N, 2), where each row contains the coordinates of a contour point:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[[</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">],</span>
- <span class="p">[</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">],</span>
- <span class="o">...</span><span class="p">]</span>
-</pre></div>
-</div>
-<p>Coordinates follow the same convention as Point2D_i:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">contour</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="n">x</span>
-<span class="n">contour</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="n">y</span>
-</pre></div>
-</div>
-<p>
-The resulting Shape contains all contour points and its centroid is computed automatically.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Coordinates are expressed in geometric order (x, y), not image indexing order (row, column).</p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>contour</strong> – Input contour as a NumPy array of shape (N, 2).</p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">py</span><span class="p">::</span><span class="n">value_error</span></span></span> – If:<ul class="simple">
-<li><p>the array is not two-dimensional,</p></li>
-<li><p>the array shape is not (N, 2),</p></li>
-<li><p>the contour contains no points. </p></li>
-</ul>
-</p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Shape built from the contour points.</p>
-</dd>
-</dl>
-</dd></dl>
-
 </div>
 </section>
 
@@ -573,7 +534,6 @@ The resulting Shape contains all contour points and its centroid is computed aut
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419imageOwnerToPyArrayRKN9fluvel_ip10ImageOwnerEN2py7ssize_tE"><code class="docutils literal notranslate"><span class="pre">imageOwnerToPyArray()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E13runWithoutGilDcRR8Function"><code class="docutils literal notranslate"><span class="pre">runWithoutGil()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416contourToPyArrayRKN9fluvel_ip13ContourPointsE"><code class="docutils literal notranslate"><span class="pre">contourToPyArray()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414pyArrayToShapeRKN2py7array_tIiEE"><code class="docutils literal notranslate"><span class="pre">pyArrayToShape()</span></code></a></li>
 </ul>
   </nav></div>
 

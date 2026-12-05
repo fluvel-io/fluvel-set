@@ -15,6 +15,9 @@ sequenceDiagram
         participant V as ImageViewerWidget
         participant X as CaptureStatusPresenter
     end
+    box rgb(244,245,255) Processing thread
+        participant P as Worker<br/>(algorithm)
+    end
     box rgb(244,245,255) Snapshot thread
         participant Q as SnapshotWorker
     end
@@ -28,14 +31,26 @@ sequenceDiagram
         W->>C: saveSnapshot(empty image)
         C-->>X: snapshotError(no frame available)
     else a frame is displayed
-        W->>W: draw the contour layers on a copy
-        W->>C: saveSnapshot(image)
+        alt the mask is saved too (preference)
+            W->>P: ask for the segmentation
+            Note over W,P: the worker answers between two iterations (or two frames),<br/>with the mask and the contours of the same state
+            P-->>W: mask and contour layers
+            alt no segmentation yet
+                W-->>X: snapshotError(no segmentation available)
+            else
+                W->>W: draw these contour layers on a copy
+                W->>C: saveSnapshot(image, mask)
+            end
+        else only the image
+            W->>W: draw the contour layers on a copy
+            W->>C: saveSnapshot(image)
+        end
         alt the queue is full
             C-->>X: snapshotError(queue is full)
         else the image is queued
-            C->>Q: enqueue(image, preferences)
+            C->>Q: enqueue(image, preferences, mask)
             Note right of Q: bounded queue, protected by a mutex.<br/>Each request carries its own copy of the<br/>preferences, taken when it is queued
-            Q->>Q: build the file name and save the image
+            Q->>Q: build the file name, save the image<br/>and the mask next to it (PNG, _mask)
             alt saved
                 Q-->>C: snapshotSaved(file name)
             else write failed

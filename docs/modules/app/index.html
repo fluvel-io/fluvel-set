@@ -434,7 +434,7 @@ has acknowledged the previous one (back-pressure).</p></td>
 <strong>latest wins</strong> and the shell of the segmentation is <strong>dropped</strong> to one
 every 100 ms.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Settings preview and Hausdorff</p></td>
+<tr class="row-odd"><td><p>Settings preview</p></td>
 <td><p>window -&gt; worker</p></td>
 <td><p><strong>Latest wins</strong>: only the latest request is computed. Each request has
 a number, and an answer that no longer matches the last request is
@@ -545,23 +545,18 @@ its first preview is ready, instead of the previous image.</p>
          style="max-width:760px; width:100%; height:auto;">
   </a>
 </div></section>
-<section id="hausdorff-comparison">
-<h2>Hausdorff comparison<a class="headerlink" href="#hausdorff-comparison" title="Link to this heading">#</a></h2>
-<p>The Hausdorff window compares two shapes (intersection, Hausdorff distance,
-quantile and distance between centroids). The measures can take a long time
-on large shapes, so they are computed by a Hausdorff worker in its own thread:
-the window copies the shapes, the images and the options into a request, and the
-button stays disabled until the answer arrives. As for the preview, only the
-latest request is computed and a result that no longer matches the selection
-is ignored. The worker returns the statistics as a shared read-only object, so
-changing the percentile only reads the quantile from it, without any new
-computation.</p>
-<div style="text-align:center;">
-  <a href="../../_static/hausdorff_sequence.svg" target="_blank">
-    <img src="../../_static/hausdorff_sequence.svg"
-         style="max-width:760px; width:100%; height:auto;">
-  </a>
-</div></section>
+<section id="mask-comparison">
+<h2>Mask comparison<a class="headerlink" href="#mask-comparison" title="Link to this heading">#</a></h2>
+<p>The windows that compare two masks, one for the volumes and one for the images,
+share a base class. Opening a mask is done in the GUI thread (with a progress
+dialog for a volume) and checks that the two masks have the same grid. The
+measures (overlap and distances) can take a while on large masks, so they are
+computed in a thread of their own, created for each comparison: the button
+stays disabled until it ends, closing the window cancels it, and a result that
+no longer matches the masks (another mask has been opened meanwhile) is
+ignored. The image window also draws the two masks one over the other in three
+colors. The masks come from the snapshots (see Snapshot) or from other tools.</p>
+</section>
 <section id="recording">
 <h2>Recording<a class="headerlink" href="#recording" title="Link to this heading">#</a></h2>
 <p>Recording is handled by the capture controller, independently of the video
@@ -588,6 +583,17 @@ contour layers on the copy and gives it to the capture controller. The
 controller puts it in a small bounded queue, and a dedicated thread writes the
 files one at a time, so saving never blocks the interface. The result, a file
 name or an error, comes back to the controller and is shown to the user.</p>
+<p>When the preferences ask for the segmentation mask too, the contour drawn on
+the image and the mask must come from the same iteration, while the algorithm
+keeps running. The window therefore does not draw the contour it displays: it
+asks the algorithm for the segmentation. The worker answers between two
+iterations (the video thread between two frames, so also when the video is
+paused) with the mask, computed from the sign of the level set, and the
+contours of that same state, and the window draws these contours on the image.
+The writer thread saves the image in the chosen format and the mask next to it
+as a lossless PNG. The image worker keeps the result of the last finished run:
+it re-initializes its contour right after the end of a run, so its level set is
+no longer the result.</p>
 <div style="text-align:center;">
   <a href="../../_static/snapshot_sequence.svg" target="_blank">
     <img src="../../_static/snapshot_sequence.svg"
@@ -759,7 +765,7 @@ apply to this dialog.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-session">Image session</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-session">Volume session</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-preview">Settings preview</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hausdorff-comparison">Hausdorff comparison</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mask-comparison">Mask comparison</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording">Recording</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#snapshot">Snapshot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="nav section-nav flex-column">

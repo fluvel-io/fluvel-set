@@ -372,7 +372,7 @@ document.write(`
 shape comparison and contour analysis.</p>
 <p>It includes utilities for converting contour representations, computing
 geometric properties and evaluating similarity measures such as the
-Hausdorff distance.</p>
+Hausdorff distance and the overlap and distance measures of two masks.</p>
 <p>These components are primarily intended for contour validation,
 benchmarking and shape-based analysis workflows.</p>
 <section id="references">
@@ -391,7 +391,7 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <em>#include &lt;shape.hpp&gt;</em></div>
 <p>Geometric shape represented as a set of 2D integer points. </p>
 <p>This class is primarily used to represent contour shapes.</p>
-<p>It provides basic operations on point sets, such as centroid computation and point shuffling, and serves as the input type for shape-analysis algorithms such as Hausdorff distance evaluation. </p>
+<p>It provides basic operations on point sets, such as point shuffling, and serves as the input type for shape-analysis algorithms such as Hausdorff distance evaluation. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -461,17 +461,10 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip5Shape17calculateCentroidEv">
-<span id="_CPPv3N9fluvel_ip5Shape17calculateCentroidEv"></span><span id="_CPPv2N9fluvel_ip5Shape17calculateCentroidEv"></span><span id="fluvel_ip::Shape::calculateCentroid"></span><span class="target" id="classfluvel__ip_1_1Shape_1ac1e82a2ea0971dbe443c1045cc0369e7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calculateCentroid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip5Shape17calculateCentroidEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Compute the centroid of the shape. </p>
-<p>The result is stored internally and accessible via <a class="reference internal" href="#classfluvel__ip_1_1Shape_1ab16c480c5d511c7d56982b16b2f8f7d4"><span class="std std-ref">centroid()</span></a>. </p>
-</dd></dl>
-
-<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip5Shape7isValidEv">
 <span id="_CPPv3NK9fluvel_ip5Shape7isValidEv"></span><span id="_CPPv2NK9fluvel_ip5Shape7isValidEv"></span><span id="fluvel_ip::Shape::isValidC"></span><span class="target" id="classfluvel__ip_1_1Shape_1a5bc2a781be2586924afce4e4a4ea6697"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isValid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip5Shape7isValidEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Check if the shape is valid. </p>
-<p>A valid shape typically contains enough points for geometric computations such as Hausdorff distance.</p>
+<p>A valid shape contains at least one point, which is what the Hausdorff distance needs.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>True if the shape is valid. </p>
@@ -486,17 +479,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Const reference to the internal vector of points. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip5Shape8centroidEv">
-<span id="_CPPv3NK9fluvel_ip5Shape8centroidEv"></span><span id="_CPPv2NK9fluvel_ip5Shape8centroidEv"></span><span id="fluvel_ip::Shape::centroidC"></span><span class="target" id="classfluvel__ip_1_1Shape_1ab16c480c5d511c7d56982b16b2f8f7d4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9Point2D_fE" title="fluvel_ip::Point2D_f"><span class="n"><span class="pre">Point2D_f</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">centroid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip5Shape8centroidEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Get the centroid of the shape. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Centroid as a floating-point 2D point. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -532,12 +514,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip5Shape9centroid_E">
-<span id="_CPPv3N9fluvel_ip5Shape9centroid_E"></span><span id="_CPPv2N9fluvel_ip5Shape9centroid_E"></span><span id="fluvel_ip::Shape::centroid___Point2D_f"></span><span class="target" id="classfluvel__ip_1_1Shape_1a8038d033670e16687dd82270c1f777a2"></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip9Point2D_fE" title="fluvel_ip::Point2D_f"><span class="n"><span class="pre">Point2D_f</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">centroid_</span></span></span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">quiet_NaN</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">quiet_NaN</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip5Shape9centroid_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Centroid of the shape. </p>
-</dd></dl>
-
-<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip5Shape4rng_E">
 <span id="_CPPv3N9fluvel_ip5Shape4rng_E"></span><span id="_CPPv2N9fluvel_ip5Shape4rng_E"></span><span id="fluvel_ip::Shape::rng___std::mt19937"></span><span class="target" id="classfluvel__ip_1_1Shape_1ab6c034a34a000f885fb3e423f1efb16e"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">mt19937</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rng_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">random_device</span></span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip5Shape4rng_E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Random generator. </p>
@@ -565,18 +541,18 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <p>Computes the symmetric Hausdorff distance, max(d(A → B), d(B → A)), with the algorithm of Taha and Hanbury (IEEE PAMI, 2015), which is exact for the maximum:<ul class="simple">
 <li><p>early breaking of the inner loop,</p></li>
 <li><p>random sampling of the points,</p></li>
-<li><p>exclusion of the points shared by both shapes (when coordinates are absolute).</p></li>
+<li><p>exclusion of the points shared by both shapes.</p></li>
 </ul>
 </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This algorithm discards most of the minimum distances it evaluates. For the mean or the quantiles of these distances, use <a class="reference internal" href="#classfluvel__ip_1_1HausdorffStatistics"><span class="std std-ref">HausdorffStatistics</span></a>, which is exact too. </p>
+<p>This algorithm discards most of the minimum distances it evaluates: it gives the maximum only. To compare two masks with the mean or the quantiles of the distances too, use compareMasks(). </p>
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet16HausdorffOptions">
-<span id="_CPPv3N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet16HausdorffOptions"></span><span id="_CPPv2N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet16HausdorffOptions"></span><span id="fluvel_ip::HausdorffDistance::HausdorffDistance__Shape.Shape.PointSetCP.HausdorffOptions"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1a05badfbee8da139510c539233f1ad097"></span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffDistance</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">shapeA</span></span>, <a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">shapeB</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">intersectionAB</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span>, <a class="reference internal" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="fluvel_ip::HausdorffOptions"><span class="n"><span class="pre">HausdorffOptions</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">options</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet16HausdorffOptions" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet">
+<span id="_CPPv3N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet"></span><span id="_CPPv2N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet"></span><span id="fluvel_ip::HausdorffDistance::HausdorffDistance__Shape.Shape.PointSetCP"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1aff40cde2a8b27da69f18c0a716b28684"></span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffDistance</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">shapeA</span></span>, <a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">shapeB</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">intersectionAB</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet" title="Link to this definition">#</a><br /></dt>
 <dd><p>Construct the object and compute the distance. </p>
 <p>The shapes are copied or moved into the object.</p>
 <dl class="field-list simple">
@@ -584,8 +560,7 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>shapeA</strong> – First shape. </p></li>
 <li><p><strong>shapeB</strong> – Second shape. </p></li>
-<li><p><strong>intersectionAB</strong> – Optional set of points shared by both shapes. Such points are at distance 0, so they are not evaluated, which speeds up the computation when the shapes overlap. It is ignored when the centroids are aligned, since a shared pixel is then no longer at distance 0. </p></li>
-<li><p><strong>options</strong> – Measurement options, see <a class="reference internal" href="#structfluvel__ip_1_1HausdorffOptions"><span class="std std-ref">HausdorffOptions</span></a>. </p></li>
+<li><p><strong>intersectionAB</strong> – Optional set of points shared by both shapes. Such points are at distance 0, so they are not evaluated, which speeds up the computation when the shapes overlap. </p></li>
 </ul>
 </dd>
 </dl>
@@ -598,17 +573,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>max( d(A → B), d(B → A) ), or NaN if a shape is not valid. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip17HausdorffDistance17centroidsDistanceEv">
-<span id="_CPPv3NK9fluvel_ip17HausdorffDistance17centroidsDistanceEv"></span><span id="_CPPv2NK9fluvel_ip17HausdorffDistance17centroidsDistanceEv"></span><span id="fluvel_ip::HausdorffDistance::centroidsDistanceC"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1a9e8dee6140b3737fbdb501d846645104"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">centroidsDistance</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip17HausdorffDistance17centroidsDistanceEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Euclidean distance between the centroids of both shapes, in pixels. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Distance, or NaN if a shape is not valid. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -641,11 +605,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dd></dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip17HausdorffDistance8options_E">
-<span id="_CPPv3N9fluvel_ip17HausdorffDistance8options_E"></span><span id="_CPPv2N9fluvel_ip17HausdorffDistance8options_E"></span><span id="fluvel_ip::HausdorffDistance::options___HausdorffOptions"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1aaf2a27ea7eb19e748ef0550992b79fea"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="fluvel_ip::HausdorffOptions"><span class="n"><span class="pre">HausdorffOptions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">options_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip17HausdorffDistance8options_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromAToB_E">
 <span id="_CPPv3N9fluvel_ip17HausdorffDistance17distanceFromAToB_E"></span><span id="_CPPv2N9fluvel_ip17HausdorffDistance17distanceFromAToB_E"></span><span id="fluvel_ip::HausdorffDistance::distanceFromAToB___float"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1a882c75b964daa372859f7d371d881f6b"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distanceFromAToB_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">quiet_NaN</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromAToB_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
@@ -654,25 +613,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromBToA_E">
 <span id="_CPPv3N9fluvel_ip17HausdorffDistance17distanceFromBToA_E"></span><span id="_CPPv2N9fluvel_ip17HausdorffDistance17distanceFromBToA_E"></span><span id="fluvel_ip::HausdorffDistance::distanceFromBToA___float"></span><span class="target" id="classfluvel__ip_1_1HausdorffDistance_1a91fa571be50c84ce487a2def0e600b2a"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distanceFromBToA_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">quiet_NaN</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromBToA_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16HausdorffOptionsE">
-<span id="_CPPv3N9fluvel_ip16HausdorffOptionsE"></span><span id="_CPPv2N9fluvel_ip16HausdorffOptionsE"></span><span id="fluvel_ip::HausdorffOptions"></span><span class="target" id="structfluvel__ip_1_1HausdorffOptions"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffOptions</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;hausdorff_distance.hpp&gt;</em></div>
-<p>Options shared by the Hausdorff-based measures. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip16HausdorffOptions14alignCentroidsE">
-<span id="_CPPv3N9fluvel_ip16HausdorffOptions14alignCentroidsE"></span><span id="_CPPv2N9fluvel_ip16HausdorffOptions14alignCentroidsE"></span><span id="fluvel_ip::HausdorffOptions::alignCentroids__b"></span><span class="target" id="structfluvel__ip_1_1HausdorffOptions_1ad5e2ece5333ac00d297394bcf3d3d86a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">alignCentroids</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip16HausdorffOptions14alignCentroidsE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Align the centroids of both shapes before measuring distances. </p>
-<p>When false (default), distances are measured in absolute pixel coordinates, which is the usual definition (MONAI, MedPy, SimpleITK…): a translation between the shapes increases the distance.</p>
-<p>When true, every point is expressed relatively to the centroid of its own shape, so only the difference of shape is measured. The translation is available through <a class="reference internal" href="#classfluvel__ip_1_1HausdorffDistance_1a9e8dee6140b3737fbdb501d846645104"><span class="std std-ref">HausdorffDistance::centroidsDistance()</span></a>. </p>
-</dd></dl>
 
 </div>
 </dd></dl>
@@ -781,109 +721,103 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
 <span class="target" id="namespacefluvel__ip"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel_ip</span></span></span><br /></dt>
-<dd><dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatisticsE">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatisticsE"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatisticsE"></span><span id="fluvel_ip::HausdorffStatistics"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffStatistics</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatisticsE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip22MaskComparisonProgressE">
+<span id="_CPPv3N9fluvel_ip22MaskComparisonProgressE"></span><span id="_CPPv2N9fluvel_ip22MaskComparisonProgressE"></span><span class="target" id="namespacefluvel__ip_1a27cb5eb154adc9e0b2d3f8b69c441ff2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaskComparisonProgress</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">bool</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip22MaskComparisonProgressE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Tells whether to go on: called now and then, returning false cancels the computation. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparisonE">
+<span id="_CPPv3N9fluvel_ip14MaskComparisonE"></span><span id="_CPPv2N9fluvel_ip14MaskComparisonE"></span><span id="fluvel_ip::MaskComparison"></span><span class="target" id="structfluvel__ip_1_1MaskComparison"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaskComparison</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparisonE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;hausdorff_statistics.hpp&gt;</em></div>
-<p>Exact statistics of the point-to-shape distances of two shapes. </p>
-<p>For each point of a shape, the distance to the other shape is the minimum distance to the points of that shape. This class computes all these distances exactly (no early breaking), in both directions (A → B and B → A), and provides:<ul class="simple">
-<li><p>the modified Hausdorff distance (mean of the distances),</p></li>
-<li><p>the quantile Hausdorff distance (e.g. HD95), more robust to outliers than the maximum.</p></li>
-</ul>
-</p>
-<p>Both values are exact. The algorithm of Taha and Hanbury used by <a class="reference internal" href="#classfluvel__ip_1_1HausdorffDistance"><span class="std std-ref">HausdorffDistance</span></a> cannot provide them, because it keeps only partial minima, which overestimate the mean and the quantiles without any bound.</p>
-<p>The cost is O(n × m) for shapes of n and m points, paid once in the constructor; the getters are then cheap. </p>
+<em>#include &lt;mask_comparison.hpp&gt;</em></div>
+<p>Measures that compare two masks (binary volumes) of the same grid. </p>
+<p>Distances are in the unit of the voxel spacing (millimeters for most files). A measure that cannot be defined is NaN: the overlap measures when both masks are empty, the distances when a mask is empty. </p>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics19HausdorffStatisticsERK5ShapeRK5ShapePK8PointSet16HausdorffOptions">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics19HausdorffStatisticsERK5ShapeRK5ShapePK8PointSet16HausdorffOptions"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics19HausdorffStatisticsERK5ShapeRK5ShapePK8PointSet16HausdorffOptions"></span><span id="fluvel_ip::HausdorffStatistics::HausdorffStatistics__ShapeCR.ShapeCR.PointSetCP.HausdorffOptions"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1a5bfcb6d0f47c297ab50c5ec59c1e8a63"></span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffStatistics</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shapeA</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shapeB</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">intersectionAB</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span>, <a class="reference internal" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="fluvel_ip::HausdorffOptions"><span class="n"><span class="pre">HausdorffOptions</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">options</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics19HausdorffStatisticsERK5ShapeRK5ShapePK8PointSet16HausdorffOptions" title="Link to this definition">#</a><br /></dt>
-<dd><p>Construct the object and compute all the distances. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>shapeA</strong> – First shape. </p></li>
-<li><p><strong>shapeB</strong> – Second shape. </p></li>
-<li><p><strong>intersectionAB</strong> – Optional set of points shared by both shapes. Such points are at distance 0 and are not searched. It is ignored when the centroids are aligned. </p></li>
-<li><p><strong>options</strong> – Measurement options, see <a class="reference internal" href="#structfluvel__ip_1_1HausdorffOptions"><span class="std std-ref">HausdorffOptions</span></a>. </p></li>
-</ul>
-</dd>
-</dl>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison7voxelsAE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison7voxelsAE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison7voxelsAE"></span><span id="fluvel_ip::MaskComparison::voxelsA__std::s"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a6e1ae8ab50bda677b7c24bccc0a23db6"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">voxelsA</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison7voxelsAE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Voxels inside the first mask. </p>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip19HausdorffStatistics16modifiedDistanceEv">
-<span id="_CPPv3NK9fluvel_ip19HausdorffStatistics16modifiedDistanceEv"></span><span id="_CPPv2NK9fluvel_ip19HausdorffStatistics16modifiedDistanceEv"></span><span id="fluvel_ip::HausdorffStatistics::modifiedDistanceC"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1abd26dab14d7cd8665f620c06286d45f1"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">modifiedDistance</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics16modifiedDistanceEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Modified Hausdorff distance. </p>
-<p>Mean of the minimum distances in each direction; the larger of the two means is returned.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Distance in pixels, or NaN if a shape is not valid. </p>
-</dd>
-</dl>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison7voxelsBE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison7voxelsBE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison7voxelsBE"></span><span id="fluvel_ip::MaskComparison::voxelsB__std::s"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a5f8943399f58623f1ca9cba0e133cbdd"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">voxelsB</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison7voxelsBE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Voxels inside the second mask. </p>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip19HausdorffStatistics16quantileDistanceEi">
-<span id="_CPPv3NK9fluvel_ip19HausdorffStatistics16quantileDistanceEi"></span><span id="_CPPv2NK9fluvel_ip19HausdorffStatistics16quantileDistanceEi"></span><span id="fluvel_ip::HausdorffStatistics::quantileDistance__iC"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1aa8b585263c4936047273e456135edd74"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">quantileDistance</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hundredth</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics16quantileDistanceEi" title="Link to this definition">#</a><br /></dt>
-<dd><p>Quantile Hausdorff distance. </p>
-<p>The quantile of the minimum distances is taken in each direction with the nearest-rank rule (lower index, ((n - 1) * h) / 100), and the larger of the two is returned. 100 gives the Hausdorff distance, 0 the smallest minimum distance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>hundredth</strong> – Percentile in [0, 100] (clamped). </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Distance in pixels, or NaN if a shape is not valid. </p>
-</dd>
-</dl>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison12intersectionE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison12intersectionE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison12intersectionE"></span><span id="fluvel_ip::MaskComparison::intersection__std::s"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a39f4a3314b77a7063b24463d52d8046c"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">intersection</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison12intersectionE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Voxels inside both masks. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison7volumeAE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison7volumeAE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison7volumeAE"></span><span id="fluvel_ip::MaskComparison::volumeA__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a7657ec59835ba6fda15d67d046ed8a89"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volumeA</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison7volumeAE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Volume of the first mask (voxels x volume of a voxel). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison7volumeBE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison7volumeBE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison7volumeBE"></span><span id="fluvel_ip::MaskComparison::volumeB__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a3ea1cf70686df4b06dabf47edc19ae94"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volumeB</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison7volumeBE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Volume of the second mask. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison4diceE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison4diceE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison4diceE"></span><span id="fluvel_ip::MaskComparison::dice__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a3e06ca54598d49d794299494d9556e4e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dice</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison4diceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>2 |A n B| / (|A| + |B|). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison7jaccardE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison7jaccardE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison7jaccardE"></span><span id="fluvel_ip::MaskComparison::jaccard__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a2b2b3c03ba8878af4a28365a0d5a9131"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jaccard</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison7jaccardE" title="Link to this definition">#</a><br /></dt>
+<dd><p>|A n B| / |A u B|. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison9hausdorffE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison9hausdorffE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison9hausdorffE"></span><span id="fluvel_ip::MaskComparison::hausdorff__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a929ba622be83b66c9193e88a892fc92e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hausdorff</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison9hausdorffE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Largest distance between the surfaces. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison17hausdorffQuantileE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison17hausdorffQuantileE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison17hausdorffQuantileE"></span><span id="fluvel_ip::MaskComparison::hausdorffQuantile__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1abaede78bf50b8977b67f9d845c41e141"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hausdorffQuantile</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison17hausdorffQuantileE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Quantile of the distances between the surfaces (HD95). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip14MaskComparison19meanSurfaceDistanceE">
+<span id="_CPPv3N9fluvel_ip14MaskComparison19meanSurfaceDistanceE"></span><span id="_CPPv2N9fluvel_ip14MaskComparison19meanSurfaceDistanceE"></span><span id="fluvel_ip::MaskComparison::meanSurfaceDistance__double"></span><span class="target" id="structfluvel__ip_1_1MaskComparison_1a429e1c98aa88854ee093afbd15d46782"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">meanSurfaceDistance</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip14MaskComparison19meanSurfaceDistanceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mean distance between the surfaces (ASSD). </p>
 </dd></dl>
 
 </div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9fluvel_ip19HausdorffStatistics12sortedMinimaERK5ShapeRK5Shape">
-<span id="_CPPv3NK9fluvel_ip19HausdorffStatistics12sortedMinimaERK5ShapeRK5Shape"></span><span id="_CPPv2NK9fluvel_ip19HausdorffStatistics12sortedMinimaERK5ShapeRK5Shape"></span><span id="fluvel_ip::HausdorffStatistics::sortedMinima__ShapeCR.ShapeCRC"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1a278a0c61012e4f84abbc3a115fd24923"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sortedMinima</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fromShape</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">toShape</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics12sortedMinimaERK5ShapeRK5Shape" title="Link to this definition">#</a><br /></dt>
-<dd><p>Exact minimum distance of every point of fromShape to toShape, sorted. </p>
 </dd></dl>
 
-</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip20MaskComparisonResultE">
+<span id="_CPPv3N9fluvel_ip20MaskComparisonResultE"></span><span id="_CPPv2N9fluvel_ip20MaskComparisonResultE"></span><span id="fluvel_ip::MaskComparisonResult"></span><span class="target" id="structfluvel__ip_1_1MaskComparisonResult"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaskComparisonResult</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip20MaskComparisonResultE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;mask_comparison.hpp&gt;</em></div>
+<p>Measures of a comparison, and whether the computation went to its end. </p>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics15intersectionAB_E">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics15intersectionAB_E"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics15intersectionAB_E"></span><span id="fluvel_ip::HausdorffStatistics::intersectionAB___PointSetCP"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1a5c16e226c79c04862337f126bb7f8a9a"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">intersectionAB_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics15intersectionAB_E" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip20MaskComparisonResult8measuresE">
+<span id="_CPPv3N9fluvel_ip20MaskComparisonResult8measuresE"></span><span id="_CPPv2N9fluvel_ip20MaskComparisonResult8measuresE"></span><span id="fluvel_ip::MaskComparisonResult::measures__MaskComparison"></span><span class="target" id="structfluvel__ip_1_1MaskComparisonResult_1a7eb71f7faec64a57230616e08eecc079"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip14MaskComparisonE" title="fluvel_ip::MaskComparison"><span class="n"><span class="pre">MaskComparison</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">measures</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip20MaskComparisonResult8measuresE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics8options_E">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics8options_E"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics8options_E"></span><span id="fluvel_ip::HausdorffStatistics::options___HausdorffOptions"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1aaf2a27ea7eb19e748ef0550992b79fea"></span><a class="reference internal" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="fluvel_ip::HausdorffOptions"><span class="n"><span class="pre">HausdorffOptions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">options_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics8options_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics11minimaAToB_E">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics11minimaAToB_E"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics11minimaAToB_E"></span><span id="fluvel_ip::HausdorffStatistics::minimaAToB___std::vector:float:"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1a8a9ba8be5252ee7e343759d624708272"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">minimaAToB_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics11minimaAToB_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sorted minimum distances, A → B. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics11minimaBToA_E">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics11minimaBToA_E"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics11minimaBToA_E"></span><span id="fluvel_ip::HausdorffStatistics::minimaBToA___std::vector:float:"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1a2485d797347d626fb7cd02fdcb658b11"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">minimaBToA_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics11minimaBToA_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sorted minimum distances, B → A. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-static-functions">Private Static Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics4meanERKNSt6vectorIfEE">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics4meanERKNSt6vectorIfEE"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics4meanERKNSt6vectorIfEE"></span><span id="fluvel_ip::HausdorffStatistics::mean__std::vector:float:CR"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1ac1718b6f8cefd93f87785eea9fcaf578"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mean</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics4meanERKNSt6vectorIfEE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip19HausdorffStatistics8quantileERKNSt6vectorIfEEi">
-<span id="_CPPv3N9fluvel_ip19HausdorffStatistics8quantileERKNSt6vectorIfEEi"></span><span id="_CPPv2N9fluvel_ip19HausdorffStatistics8quantileERKNSt6vectorIfEEi"></span><span id="fluvel_ip::HausdorffStatistics::quantile__std::vector:float:CR.i"></span><span class="target" id="classfluvel__ip_1_1HausdorffStatistics_1adef3027ecdb20839f9ee7007d748dd59"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">quantile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">sortedValues</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hundredth</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9fluvel_ip19HausdorffStatistics8quantileERKNSt6vectorIfEEi" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip20MaskComparisonResult9completedE">
+<span id="_CPPv3N9fluvel_ip20MaskComparisonResult9completedE"></span><span id="_CPPv2N9fluvel_ip20MaskComparisonResult9completedE"></span><span id="fluvel_ip::MaskComparisonResult::completed__b"></span><span class="target" id="structfluvel__ip_1_1MaskComparisonResult_1a8c06e370b709d689e392a4b7b53b47c5"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">completed</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">true</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip20MaskComparisonResult9completedE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -1003,33 +937,24 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape8pushBackERK9Point2D_i"><code class="docutils literal notranslate"><span class="pre">pushBack()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape4swapER5Shape"><code class="docutils literal notranslate"><span class="pre">swap()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape13shufflePointsEv"><code class="docutils literal notranslate"><span class="pre">shufflePoints()</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape17calculateCentroidEv"><code class="docutils literal notranslate"><span class="pre">calculateCentroid()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip5Shape7isValidEv"><code class="docutils literal notranslate"><span class="pre">isValid()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip5Shape6pointsEv"><code class="docutils literal notranslate"><span class="pre">points()</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip5Shape8centroidEv"><code class="docutils literal notranslate"><span class="pre">centroid()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape12gridDiagonalEii"><code class="docutils literal notranslate"><span class="pre">gridDiagonal()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape7points_E"><code class="docutils literal notranslate"><span class="pre">points_</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape9centroid_E"><code class="docutils literal notranslate"><span class="pre">centroid_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip5Shape4rng_E"><code class="docutils literal notranslate"><span class="pre">rng_</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistanceE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::HausdorffDistance</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet16HausdorffOptions"><code class="docutils literal notranslate"><span class="pre">HausdorffDistance()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance17HausdorffDistanceE5Shape5ShapePK8PointSet"><code class="docutils literal notranslate"><span class="pre">HausdorffDistance()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip17HausdorffDistance8distanceEv"><code class="docutils literal notranslate"><span class="pre">distance()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip17HausdorffDistance17centroidsDistanceEv"><code class="docutils literal notranslate"><span class="pre">centroidsDistance()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip17HausdorffDistance15computeDirectedERK5ShapeRK5Shape"><code class="docutils literal notranslate"><span class="pre">computeDirected()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance7shapeA_E"><code class="docutils literal notranslate"><span class="pre">shapeA_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance7shapeB_E"><code class="docutils literal notranslate"><span class="pre">shapeB_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance15intersectionAB_E"><code class="docutils literal notranslate"><span class="pre">intersectionAB_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance8options_E"><code class="docutils literal notranslate"><span class="pre">options_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromAToB_E"><code class="docutils literal notranslate"><span class="pre">distanceFromAToB_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip17HausdorffDistance17distanceFromBToA_E"><code class="docutils literal notranslate"><span class="pre">distanceFromBToA_</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16HausdorffOptionsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::HausdorffOptions</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16HausdorffOptions14alignCentroidsE"><code class="docutils literal notranslate"><span class="pre">alignCentroids</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_iEN9fluvel_ip16BoundedHausdorffE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::BoundedHausdorff</span></code></a><ul class="nav section-nav flex-column">
@@ -1045,17 +970,23 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16BoundedHausdorff5norm2ERK6OffsetI1NE"><code class="docutils literal notranslate"><span class="pre">norm2()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatisticsE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::HausdorffStatistics</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics19HausdorffStatisticsERK5ShapeRK5ShapePK8PointSet16HausdorffOptions"><code class="docutils literal notranslate"><span class="pre">HausdorffStatistics()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics16modifiedDistanceEv"><code class="docutils literal notranslate"><span class="pre">modifiedDistance()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics16quantileDistanceEi"><code class="docutils literal notranslate"><span class="pre">quantileDistance()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK9fluvel_ip19HausdorffStatistics12sortedMinimaERK5ShapeRK5Shape"><code class="docutils literal notranslate"><span class="pre">sortedMinima()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics15intersectionAB_E"><code class="docutils literal notranslate"><span class="pre">intersectionAB_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics8options_E"><code class="docutils literal notranslate"><span class="pre">options_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics11minimaAToB_E"><code class="docutils literal notranslate"><span class="pre">minimaAToB_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics11minimaBToA_E"><code class="docutils literal notranslate"><span class="pre">minimaBToA_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics4meanERKNSt6vectorIfEE"><code class="docutils literal notranslate"><span class="pre">mean()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip19HausdorffStatistics8quantileERKNSt6vectorIfEEi"><code class="docutils literal notranslate"><span class="pre">quantile()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip22MaskComparisonProgressE"><code class="docutils literal notranslate"><span class="pre">MaskComparisonProgress</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparisonE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::MaskComparison</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison7voxelsAE"><code class="docutils literal notranslate"><span class="pre">voxelsA</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison7voxelsBE"><code class="docutils literal notranslate"><span class="pre">voxelsB</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison12intersectionE"><code class="docutils literal notranslate"><span class="pre">intersection</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison7volumeAE"><code class="docutils literal notranslate"><span class="pre">volumeA</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison7volumeBE"><code class="docutils literal notranslate"><span class="pre">volumeB</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison4diceE"><code class="docutils literal notranslate"><span class="pre">dice</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison7jaccardE"><code class="docutils literal notranslate"><span class="pre">jaccard</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison9hausdorffE"><code class="docutils literal notranslate"><span class="pre">hausdorff</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison17hausdorffQuantileE"><code class="docutils literal notranslate"><span class="pre">hausdorffQuantile</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip14MaskComparison19meanSurfaceDistanceE"><code class="docutils literal notranslate"><span class="pre">meanSurfaceDistance</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip20MaskComparisonResultE"><code class="docutils literal notranslate"><span class="pre">fluvel_ip::MaskComparisonResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip20MaskComparisonResult8measuresE"><code class="docutils literal notranslate"><span class="pre">measures</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip20MaskComparisonResult9completedE"><code class="docutils literal notranslate"><span class="pre">completed</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N9fluvel_ip16kHistogramLevelsE"><code class="docutils literal notranslate"><span class="pre">kHistogramLevels</span></code></a></li>

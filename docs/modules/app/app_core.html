@@ -461,6 +461,13 @@ used throughout the application.</p>
 <dd><p>Run the algorithm until convergence. </p>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController19requestSegmentationEv">
+<span id="_CPPv3N6fluvel15ImageController19requestSegmentationEv"></span><span id="_CPPv2N6fluvel15ImageController19requestSegmentationEv"></span><span id="fluvel::ImageController::requestSegmentation"></span><span class="target" id="classfluvel_1_1ImageController_1ad4826d61f421eb4d5e3d04d7bc064d96"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">requestSegmentation</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController19requestSegmentationEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Asks for the current segmentation. </p>
+<p>Asynchronous: the answer is sent by <a class="reference internal" href="#classfluvel_1_1ImageController_1a0a650c15e7a3b124c8d340247946b077"><span class="std std-ref">segmentationReady()</span></a>. </p>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-signals">Signals</p>
@@ -501,6 +508,20 @@ used throughout the application.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE">
+<span id="_CPPv3N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"></span><span id="_CPPv2N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"></span><span id="fluvel::ImageController::segmentationReady__QImageCR.QVector:fluvel::PointLayer:CR"></span><span class="target" id="classfluvel_1_1ImageController_1a0a650c15e7a3b124c8d340247946b077"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">segmentationReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QVector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N6fluvel10PointLayerE" title="fluvel::PointLayer"><span class="n"><span class="pre">PointLayer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">layers</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Answer to <a class="reference internal" href="#classfluvel_1_1ImageController_1ad4826d61f421eb4d5e3d04d7bc064d96"><span class="std std-ref">requestSegmentation()</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> – Segmentation mask (8-bit, 255 inside, 0 outside), at the size of the image processed by the algorithm. Null if there is none. </p></li>
+<li><p><strong>layers</strong> – Styled layers of the contours of the same state as the mask, as they are displayed. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController12stateChangedEN6fluvel11WorkerStateE">
 <span id="_CPPv3N6fluvel15ImageController12stateChangedEN6fluvel11WorkerStateE"></span><span id="_CPPv2N6fluvel15ImageController12stateChangedEN6fluvel11WorkerStateE"></span><span id="fluvel::ImageController::stateChanged__fluvel::WorkerState"></span><span class="target" id="classfluvel_1_1ImageController_1a9d505a9be82655ea56bb47e48c70b030"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stateChanged</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N6fluvel11WorkerStateE" title="fluvel::WorkerState"><span class="n"><span class="pre">WorkerState</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">state</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController12stateChangedEN6fluvel11WorkerStateE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Emitted when worker state changes. </p>
@@ -525,6 +546,12 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController16onContourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
 <span id="_CPPv3N6fluvel15ImageController16onContourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel15ImageController16onContourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::ImageController::onContourUpdated__fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1ImageController_1a9e2fcd86c461b555c7ca3b8e752b1769"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onContourUpdated</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController16onContourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Handle contour update from worker (core representation). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
+<span id="_CPPv3N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::ImageController::onResultReady__QImageCR.fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1ImageController_1a6215cdc493c704116ca52829532cb516"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onResultReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Handle the segmentation sent by the worker. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1113,6 +1140,13 @@ used throughout the application.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController19requestSegmentationEv">
+<span id="_CPPv3N6fluvel15VideoController19requestSegmentationEv"></span><span id="_CPPv2N6fluvel15VideoController19requestSegmentationEv"></span><span id="fluvel::VideoController::requestSegmentation"></span><span class="target" id="classfluvel_1_1VideoController_1ad4826d61f421eb4d5e3d04d7bc064d96"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">requestSegmentation</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController19requestSegmentationEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Asks for the current segmentation. </p>
+<p>Asynchronous: the answer is sent by <a class="reference internal" href="#classfluvel_1_1VideoController_1a0a650c15e7a3b124c8d340247946b077"><span class="std std-ref">segmentationReady()</span></a>. It is given even when the video is paused. </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController16onFrameDisplayedERK15FrameTimestamps">
 <span id="_CPPv3N6fluvel15VideoController16onFrameDisplayedERK15FrameTimestamps"></span><span id="_CPPv2N6fluvel15VideoController16onFrameDisplayedERK15FrameTimestamps"></span><span id="fluvel::VideoController::onFrameDisplayed__FrameTimestampsCR"></span><span class="target" id="classfluvel_1_1VideoController_1a9ad3b1fd21a6edd448a150ef136b1b39"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onFrameDisplayed</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel15FrameTimestampsE" title="fluvel::FrameTimestamps"><span class="n"><span class="pre">FrameTimestamps</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController16onFrameDisplayedERK15FrameTimestamps" title="Link to this definition">#</a><br /></dt>
 <dd><p>Notify controller that a frame has been displayed. </p>
@@ -1165,6 +1199,20 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController17displayFrameReadyERKN6fluvel12DisplayFrameE">
 <span id="_CPPv3N6fluvel15VideoController17displayFrameReadyERKN6fluvel12DisplayFrameE"></span><span id="_CPPv2N6fluvel15VideoController17displayFrameReadyERKN6fluvel12DisplayFrameE"></span><span id="fluvel::VideoController::displayFrameReady__fluvel::DisplayFrameCR"></span><span class="target" id="classfluvel_1_1VideoController_1a815cf48238bf304d5bd2f6adcb9ac250"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">displayFrameReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N6fluvel12DisplayFrameE" title="fluvel::DisplayFrame"><span class="n"><span class="pre">DisplayFrame</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController17displayFrameReadyERKN6fluvel12DisplayFrameE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Emitted with processed frame and contour overlay. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE">
+<span id="_CPPv3N6fluvel15VideoController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"></span><span id="_CPPv2N6fluvel15VideoController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"></span><span id="fluvel::VideoController::segmentationReady__QImageCR.QVector:fluvel::PointLayer:CR"></span><span class="target" id="classfluvel_1_1VideoController_1a0a650c15e7a3b124c8d340247946b077"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">segmentationReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QVector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N6fluvel10PointLayerE" title="fluvel::PointLayer"><span class="n"><span class="pre">PointLayer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">layers</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Answer to <a class="reference internal" href="#classfluvel_1_1VideoController_1ad4826d61f421eb4d5e3d04d7bc064d96"><span class="std std-ref">requestSegmentation()</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> – Segmentation mask (8-bit, 255 inside, 0 outside), at the size of the processed frame. Null if there is none. </p></li>
+<li><p><strong>layers</strong> – Styled layers of the contours of the same state as the mask. </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1244,6 +1292,12 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController21onProcessedFrameReadyERK14ProcessedFrame">
 <span id="_CPPv3N6fluvel15VideoController21onProcessedFrameReadyERK14ProcessedFrame"></span><span id="_CPPv2N6fluvel15VideoController21onProcessedFrameReadyERK14ProcessedFrame"></span><span id="fluvel::VideoController::onProcessedFrameReady__ProcessedFrameCR"></span><span class="target" id="classfluvel_1_1VideoController_1ac95418f417d588ed4e301605f0b95d87"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onProcessedFrameReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel14ProcessedFrameE" title="fluvel::ProcessedFrame"><span class="n"><span class="pre">ProcessedFrame</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController21onProcessedFrameReadyERK14ProcessedFrame" title="Link to this definition">#</a><br /></dt>
 <dd><p>Called when a processed frame is available. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VideoController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
+<span id="_CPPv3N6fluvel15VideoController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel15VideoController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::VideoController::onResultReady__QImageCR.fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1VideoController_1a6215cdc493c704116ca52829532cb516"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onResultReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15VideoController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called when the processing thread sends the segmentation. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1462,6 +1516,27 @@ used throughout the application.</p>
 <dd class="field-odd"><p><strong>image</strong> – Image to save. </p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17CaptureController12saveSnapshotERK6QImageRK6QImage">
+<span id="_CPPv3N6fluvel17CaptureController12saveSnapshotERK6QImageRK6QImage"></span><span id="_CPPv2N6fluvel17CaptureController12saveSnapshotERK6QImageRK6QImage"></span><span id="fluvel::CaptureController::saveSnapshot__QImageCR.QImageCR"></span><span class="target" id="classfluvel_1_1CaptureController_1a32cc3a9b53a21e7cc4c62c5b960413dc"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveSnapshot</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">image</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel17CaptureController12saveSnapshotERK6QImageRK6QImage" title="Link to this definition">#</a><br /></dt>
+<dd><p>Saves a snapshot image together with its segmentation mask. </p>
+<p>The mask is saved next to the image as a lossless 8-bit PNG named after it, with a “_mask” suffix. A null mask is ignored.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> – Image to save. </p></li>
+<li><p><strong>mask</strong> – Segmentation mask (8-bit grayscale, 255 inside, 0 outside). </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel17CaptureController20saveMaskWithSnapshotEv">
+<span id="_CPPv3NK6fluvel17CaptureController20saveMaskWithSnapshotEv"></span><span id="_CPPv2NK6fluvel17CaptureController20saveMaskWithSnapshotEv"></span><span id="fluvel::CaptureController::saveMaskWithSnapshotC"></span><span class="target" id="classfluvel_1_1CaptureController_1af35097dfc632fb61cdeb00fb0e612032"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveMaskWithSnapshot</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK6fluvel17CaptureController20saveMaskWithSnapshotEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns whether the snapshot preferences ask for the mask to be saved too. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1704,6 +1779,13 @@ used throughout the application.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker13requestResultEv">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker13requestResultEv"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker13requestResultEv"></span><span id="fluvel::ImageProcessingWorker::requestResult"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1aae45df629f6c2e89a20dc06a4b1acc83"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">requestResult</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker13requestResultEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Ask for the current segmentation (mask and contours). </p>
+<p>Asynchronous: the answer is sent by <a class="reference internal" href="#classfluvel_1_1ImageProcessingWorker_1a47ae662e04e6ce35ee6741d6a15cc669"><span class="std std-ref">resultReady()</span></a>. The mask and the two contours always come from the same state of the algorithm, so they are consistent with each other. </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker16acknowledgeFrameEv">
 <span id="_CPPv3N6fluvel21ImageProcessingWorker16acknowledgeFrameEv"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker16acknowledgeFrameEv"></span><span id="fluvel::ImageProcessingWorker::acknowledgeFrame"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a4d41d9307ea66811f0075b4dc2ecb6f9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acknowledgeFrame</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker16acknowledgeFrameEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Tell the worker that the last published contour has been consumed. </p>
@@ -1731,6 +1813,21 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker14contourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
 <span id="_CPPv3N6fluvel21ImageProcessingWorker14contourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker14contourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::ImageProcessingWorker::contourUpdated__fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a64c850e3597d30c328b356852e18672b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contourUpdated</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker14contourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Emitted when contour geometry is updated. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::ImageProcessingWorker::resultReady__QImageCR.fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a47ae662e04e6ce35ee6741d6a15cc669"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resultReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Answer to <a class="reference internal" href="#classfluvel_1_1ImageProcessingWorker_1aae45df629f6c2e89a20dc06a4b1acc83"><span class="std std-ref">requestResult()</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> – Segmentation mask (8-bit grayscale, same size as the image processed by the algorithm): 255 where the level set is negative (inside region and inner boundary), 0 elsewhere. Null if there is no segmentation to give. </p></li>
+<li><p><strong>outerContour</strong> – Outer boundary of the same state. </p></li>
+<li><p><strong>innerContour</strong> – Inner boundary of the same state. </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1780,6 +1877,17 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker12convergeImplEv">
 <span id="_CPPv3N6fluvel21ImageProcessingWorker12convergeImplEv"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker12convergeImplEv"></span><span id="fluvel::ImageProcessingWorker::convergeImpl"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a14f8aff4e7a2455f8e8bb118bc261ec3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">convergeImpl</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker12convergeImplEv" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker17requestResultImplEv">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker17requestResultImplEv"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker17requestResultImplEv"></span><span id="fluvel::ImageProcessingWorker::requestResultImpl"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1add00591fa081742a4a6cc74ca1dc72c8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">requestResultImpl</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker17requestResultImplEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel21ImageProcessingWorker10makeResultEv">
+<span id="_CPPv3NK6fluvel21ImageProcessingWorker10makeResultEv"></span><span id="_CPPv2NK6fluvel21ImageProcessingWorker10makeResultEv"></span><span id="fluvel::ImageProcessingWorker::makeResultC"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a1e33c575c99a11b65beac3dd7b5733c5"></span><a class="reference internal" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResultE" title="fluvel::ImageProcessingWorker::SegmentationResult"><span class="n"><span class="pre">SegmentationResult</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">makeResult</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6fluvel21ImageProcessingWorker10makeResultEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Builds the result of the current state of the active contour. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN6fluvel21ImageProcessingWorker4postEvRR1F">
@@ -1964,6 +2072,12 @@ used throughout the application.</p>
 <dd></dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker12finalResult_E">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker12finalResult_E"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker12finalResult_E"></span><span id="fluvel::ImageProcessingWorker::finalResult___std::optional:SegmentationResult:"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1aae95efd11333155b265c9fd510cb4d74"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResultE" title="fluvel::ImageProcessingWorker::SegmentationResult"><span class="n"><span class="pre">SegmentationResult</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">finalResult_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker12finalResult_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Result of the last finished run. A finished run is followed at once by the re-initialization of the active contour, so its level set is no longer the result: the result is kept here until a new run starts. </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker6image_E">
 <span id="_CPPv3N6fluvel21ImageProcessingWorker6image_E"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker6image_E"></span><span id="fluvel::ImageProcessingWorker::image___QImage"></span><span class="target" id="classfluvel_1_1ImageProcessingWorker_1a0a7e18fc5298a4869217f48b08bed8a5"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">image_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker6image_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
@@ -2086,6 +2200,30 @@ used throughout the application.</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker11InitRequest10generationE">
 <span id="_CPPv3N6fluvel21ImageProcessingWorker11InitRequest10generationE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker11InitRequest10generationE"></span><span id="fluvel::ImageProcessingWorker::InitRequest::generation__quint64"></span><span class="target" id="structfluvel_1_1ImageProcessingWorker_1_1InitRequest_1a1f6ff68bd1c3f3a36300ad0484f89fd9"></span><span class="n"><span class="pre">quint64</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generation</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker11InitRequest10generationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResultE">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker18SegmentationResultE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker18SegmentationResultE"></span><span id="fluvel::ImageProcessingWorker::SegmentationResult"></span><span class="target" id="structfluvel_1_1ImageProcessingWorker_1_1SegmentationResult"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SegmentationResult</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResultE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mask and contours of one state of the algorithm (see <a class="reference internal" href="#classfluvel_1_1ImageProcessingWorker_1a47ae662e04e6ce35ee6741d6a15cc669"><span class="std std-ref">resultReady()</span></a>). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult4maskE">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker18SegmentationResult4maskE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker18SegmentationResult4maskE"></span><span id="fluvel::ImageProcessingWorker::SegmentationResult::mask__QImage"></span><span class="target" id="structfluvel_1_1ImageProcessingWorker_1_1SegmentationResult_1a9904187eaf0b3bf588d167289888b45c"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mask</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult4maskE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12outerContourE">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker18SegmentationResult12outerContourE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker18SegmentationResult12outerContourE"></span><span id="fluvel::ImageProcessingWorker::SegmentationResult::outerContour__fluvel_ip::Contour"></span><span class="target" id="structfluvel_1_1ImageProcessingWorker_1_1SegmentationResult_1a0c523099e74885eb6cdecbcd6679c177"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outerContour</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12outerContourE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12innerContourE">
+<span id="_CPPv3N6fluvel21ImageProcessingWorker18SegmentationResult12innerContourE"></span><span id="_CPPv2N6fluvel21ImageProcessingWorker18SegmentationResult12innerContourE"></span><span id="fluvel::ImageProcessingWorker::SegmentationResult::innerContour__fluvel_ip::Contour"></span><span class="target" id="structfluvel_1_1ImageProcessingWorker_1_1SegmentationResult_1a4b0a9ff513e374f5dac69cfcf8ae013f"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">innerContour</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12innerContourE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -2384,6 +2522,12 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22VolumeProcessingWorker12pendingInit_E">
 <span id="_CPPv3N6fluvel22VolumeProcessingWorker12pendingInit_E"></span><span id="_CPPv2N6fluvel22VolumeProcessingWorker12pendingInit_E"></span><span id="fluvel::VolumeProcessingWorker::pendingInit___std::optional:InitRequest:"></span><span class="target" id="classfluvel_1_1VolumeProcessingWorker_1aec9389b7f8abd73951e55476f01526c9"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6fluvel22VolumeProcessingWorker11InitRequestE" title="fluvel::VolumeProcessingWorker::InitRequest"><span class="n"><span class="pre">InitRequest</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pendingInit_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel22VolumeProcessingWorker12pendingInit_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22VolumeProcessingWorker14sourceExtents_E">
+<span id="_CPPv3N6fluvel22VolumeProcessingWorker14sourceExtents_E"></span><span id="_CPPv2N6fluvel22VolumeProcessingWorker14sourceExtents_E"></span><span id="fluvel::VolumeProcessingWorker::sourceExtents___std::array:i.3:"></span><span class="target" id="classfluvel_1_1VolumeProcessingWorker_1a048affa9c78797822184f780c29a8a29"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sourceExtents_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel22VolumeProcessingWorker14sourceExtents_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of the volume as loaded, before the preprocessing (the user places the start in it). </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22VolumeProcessingWorker14frameInFlight_E">
@@ -2794,232 +2938,6 @@ used throughout the application.</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
 <span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
-<dd><dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequestE">
-<span id="_CPPv3N6fluvel16HausdorffRequestE"></span><span id="_CPPv2N6fluvel16HausdorffRequestE"></span><span id="fluvel::HausdorffRequest"></span><span class="target" id="structfluvel_1_1HausdorffRequest"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffRequest</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequestE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;hausdorff_worker.hpp&gt;</em></div>
-<p>Input of a Hausdorff computation: the two shapes to compare and how to measure them. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest2idE">
-<span id="_CPPv3N6fluvel16HausdorffRequest2idE"></span><span id="_CPPv2N6fluvel16HausdorffRequest2idE"></span><span id="fluvel::HausdorffRequest::id__quint64"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1ac0651c2eccf502e56443d544737f2166"></span><span class="n"><span class="pre">quint64</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest2idE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Identifier returned with the result. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest6shape1E">
-<span id="_CPPv3N6fluvel16HausdorffRequest6shape1E"></span><span id="_CPPv2N6fluvel16HausdorffRequest6shape1E"></span><span id="fluvel::HausdorffRequest::shape1__fluvel_ip::Shape"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a55ae4184ed99fc536f256e69ea882d2d"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shape1</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest6shape1E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest6shape2E">
-<span id="_CPPv3N6fluvel16HausdorffRequest6shape2E"></span><span id="_CPPv2N6fluvel16HausdorffRequest6shape2E"></span><span id="fluvel::HausdorffRequest::shape2__fluvel_ip::Shape"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a007f25c8c6b235d75cdcae193f48e377"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip5ShapeE" title="fluvel_ip::Shape"><span class="n"><span class="pre">Shape</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shape2</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest6shape2E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest6image1E">
-<span id="_CPPv3N6fluvel16HausdorffRequest6image1E"></span><span id="_CPPv2N6fluvel16HausdorffRequest6image1E"></span><span id="fluvel::HausdorffRequest::image1__QImage"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a38939d8f34191073631620a642585d83"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">image1</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest6image1E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Images the shapes were extracted from, and the color of the shape in each. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest6image2E">
-<span id="_CPPv3N6fluvel16HausdorffRequest6image2E"></span><span id="_CPPv2N6fluvel16HausdorffRequest6image2E"></span><span id="fluvel::HausdorffRequest::image2__QImage"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a06a6a614b6870bc639cf65ee49a838bc"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">image2</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest6image2E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest4rgb1E">
-<span id="_CPPv3N6fluvel16HausdorffRequest4rgb1E"></span><span id="_CPPv2N6fluvel16HausdorffRequest4rgb1E"></span><span id="fluvel::HausdorffRequest::rgb1__fluvel_ip::Rgb_uc"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1af65d0c59c16ec060662ead24c2c8585e"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip6Rgb_ucE" title="fluvel_ip::Rgb_uc"><span class="n"><span class="pre">Rgb_uc</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rgb1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest4rgb1E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest4rgb2E">
-<span id="_CPPv3N6fluvel16HausdorffRequest4rgb2E"></span><span id="_CPPv2N6fluvel16HausdorffRequest4rgb2E"></span><span id="fluvel::HausdorffRequest::rgb2__fluvel_ip::Rgb_uc"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1ae529adbc6231b2c2141451e5b2afc7fe"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip6Rgb_ucE" title="fluvel_ip::Rgb_uc"><span class="n"><span class="pre">Rgb_uc</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rgb2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest4rgb2E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest5size1E">
-<span id="_CPPv3N6fluvel16HausdorffRequest5size1E"></span><span id="_CPPv2N6fluvel16HausdorffRequest5size1E"></span><span id="fluvel::HausdorffRequest::size1__QSize"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a2d0b7e231bcfe9a7c41c4907c6f3934f"></span><span class="n"><span class="pre">QSize</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size1</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest5size1E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sizes of the images, used to normalize the distances. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest5size2E">
-<span id="_CPPv3N6fluvel16HausdorffRequest5size2E"></span><span id="_CPPv2N6fluvel16HausdorffRequest5size2E"></span><span id="fluvel::HausdorffRequest::size2__QSize"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a8006734f80480d632943504f8436a6ce"></span><span class="n"><span class="pre">QSize</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size2</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest5size2E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel16HausdorffRequest7optionsE">
-<span id="_CPPv3N6fluvel16HausdorffRequest7optionsE"></span><span id="_CPPv2N6fluvel16HausdorffRequest7optionsE"></span><span id="fluvel::HausdorffRequest::options__fluvel_ip::HausdorffOptions"></span><span class="target" id="structfluvel_1_1HausdorffRequest_1a34eeb6f918d642805101592a70060348"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip16HausdorffOptionsE" title="fluvel_ip::HausdorffOptions"><span class="n"><span class="pre">HausdorffOptions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">options</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel16HausdorffRequest7optionsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResultE">
-<span id="_CPPv3N6fluvel15HausdorffResultE"></span><span id="_CPPv2N6fluvel15HausdorffResultE"></span><span id="fluvel::HausdorffResult"></span><span class="target" id="structfluvel_1_1HausdorffResult"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffResult</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResultE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;hausdorff_worker.hpp&gt;</em></div>
-<p>Measures computed by the worker. </p>
-<p>The statistics object is shared and read-only, so the receiver can compute other quantiles without asking the worker again. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult2idE">
-<span id="_CPPv3N6fluvel15HausdorffResult2idE"></span><span id="_CPPv2N6fluvel15HausdorffResult2idE"></span><span id="fluvel::HausdorffResult::id__quint64"></span><span class="target" id="structfluvel_1_1HausdorffResult_1ac0651c2eccf502e56443d544737f2166"></span><span class="n"><span class="pre">quint64</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult2idE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult17hausdorffDistanceE">
-<span id="_CPPv3N6fluvel15HausdorffResult17hausdorffDistanceE"></span><span id="_CPPv2N6fluvel15HausdorffResult17hausdorffDistanceE"></span><span id="fluvel::HausdorffResult::hausdorffDistance__float"></span><span class="target" id="structfluvel_1_1HausdorffResult_1af241d9a26e290508da59bf1a93b44529"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hausdorffDistance</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult17hausdorffDistanceE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult17centroidsDistanceE">
-<span id="_CPPv3N6fluvel15HausdorffResult17centroidsDistanceE"></span><span id="_CPPv2N6fluvel15HausdorffResult17centroidsDistanceE"></span><span id="fluvel::HausdorffResult::centroidsDistance__float"></span><span class="target" id="structfluvel_1_1HausdorffResult_1abd96c10b189f8539401452db47c52416"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">centroidsDistance</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult17centroidsDistanceE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult19normalizationFactorE">
-<span id="_CPPv3N6fluvel15HausdorffResult19normalizationFactorE"></span><span id="_CPPv2N6fluvel15HausdorffResult19normalizationFactorE"></span><span id="fluvel::HausdorffResult::normalizationFactor__float"></span><span class="target" id="structfluvel_1_1HausdorffResult_1a7f4d5e5d64fc4a17a2d5e0ce95a00b33"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">normalizationFactor</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.f</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult19normalizationFactorE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Factor converting a distance in pixels into a percentage of the largest image diagonal. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult10elapsedSecE">
-<span id="_CPPv3N6fluvel15HausdorffResult10elapsedSecE"></span><span id="_CPPv2N6fluvel15HausdorffResult10elapsedSecE"></span><span id="fluvel::HausdorffResult::elapsedSec__double"></span><span class="target" id="structfluvel_1_1HausdorffResult_1ac8e6955200b4f94d84ab950d95f6f5fb"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">elapsedSec</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0.0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult10elapsedSecE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Duration of the computation, in seconds. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult4dataE">
-<span id="_CPPv3N6fluvel15HausdorffResult4dataE"></span><span id="_CPPv2N6fluvel15HausdorffResult4dataE"></span><span id="fluvel::HausdorffResult::data__std::shared_ptr:DataC:"></span><span class="target" id="structfluvel_1_1HausdorffResult_1ac11bc1cc07a3f0ba6e64f1328bfb78a3"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel15HausdorffResult4DataE" title="fluvel::HausdorffResult::Data"><span class="n"><span class="pre">Data</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult4dataE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult4DataE">
-<span id="_CPPv3N6fluvel15HausdorffResult4DataE"></span><span id="_CPPv2N6fluvel15HausdorffResult4DataE"></span><span id="fluvel::HausdorffResult::Data"></span><span class="target" id="structfluvel_1_1HausdorffResult_1_1Data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Data</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult4DataE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;hausdorff_worker.hpp&gt;</em></div>
-<p>Owns everything the statistics depend on. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult4Data12intersectionE">
-<span id="_CPPv3N6fluvel15HausdorffResult4Data12intersectionE"></span><span id="_CPPv2N6fluvel15HausdorffResult4Data12intersectionE"></span><span id="fluvel::HausdorffResult::Data::intersection__fluvel_ip::PointSet"></span><span class="target" id="structfluvel_1_1HausdorffResult_1_1Data_1a2367c0b66466f17e08de079031f4e330"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">intersection</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult4Data12intersectionE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult4Data8distanceE">
-<span id="_CPPv3N6fluvel15HausdorffResult4Data8distanceE"></span><span id="_CPPv2N6fluvel15HausdorffResult4Data8distanceE"></span><span id="fluvel::HausdorffResult::Data::distance__std::unique_ptr:fluvel_ip::HausdorffDistance:"></span><span class="target" id="structfluvel_1_1HausdorffResult_1_1Data_1a76cef791ca8419912d1d8371cb2c2bb4"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip17HausdorffDistanceE" title="fluvel_ip::HausdorffDistance"><span class="n"><span class="pre">HausdorffDistance</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distance</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult4Data8distanceE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffResult4Data10statisticsE">
-<span id="_CPPv3N6fluvel15HausdorffResult4Data10statisticsE"></span><span id="_CPPv2N6fluvel15HausdorffResult4Data10statisticsE"></span><span id="fluvel::HausdorffResult::Data::statistics__std::unique_ptr:fluvel_ip::HausdorffStatistics:"></span><span class="target" id="structfluvel_1_1HausdorffResult_1_1Data_1a5afa76206be67deeb764c97926e236dd"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv4N9fluvel_ip19HausdorffStatisticsE" title="fluvel_ip::HausdorffStatistics"><span class="n"><span class="pre">HausdorffStatistics</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">statistics</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffResult4Data10statisticsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorkerE">
-<span id="_CPPv3N6fluvel15HausdorffWorkerE"></span><span id="_CPPv2N6fluvel15HausdorffWorkerE"></span><span id="fluvel::HausdorffWorker"></span><span class="target" id="classfluvel_1_1HausdorffWorker"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffWorker</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorkerE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;hausdorff_worker.hpp&gt;</em></div>
-<p>Computes the shape comparison (intersection, Hausdorff distance, statistics, centroids) in its own thread. </p>
-<p><a class="reference internal" href="#classfluvel_1_1HausdorffWorker_1a981d38033aba233b6ed88941f85eadfa"><span class="std std-ref">submit()</span></a> returns immediately. If several requests arrive while a computation is running, only the latest one is run. Each result carries the identifier of its request, so the receiver can ignore an outdated one.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><a class="reference internal" href="#classfluvel_1_1HausdorffWorker_1a981d38033aba233b6ed88941f85eadfa"><span class="std std-ref">submit()</span></a> can be called from any thread. The result signal is queued to the receivers. The destructor waits for the computation in progress. </p>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerEv">
-<span id="_CPPv3N6fluvel15HausdorffWorker15HausdorffWorkerEv"></span><span id="_CPPv2N6fluvel15HausdorffWorker15HausdorffWorkerEv"></span><span id="fluvel::HausdorffWorker::HausdorffWorker"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a54b6c4584231002574e8cbf10583fbdb"></span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffWorker</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorkerD0Ev">
-<span id="_CPPv3N6fluvel15HausdorffWorkerD0Ev"></span><span id="_CPPv2N6fluvel15HausdorffWorkerD0Ev"></span><span id="fluvel::HausdorffWorker::~HausdorffWorker"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a81af1310f8f88c4b08f74db9b0620b1a"></span><span class="sig-name descname"><span class="n"><span class="pre">~HausdorffWorker</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorkerD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker">
-<span id="_CPPv3N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker"></span><span id="_CPPv2N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker"></span><span id="fluvel::HausdorffWorker::HausdorffWorker__HausdorffWorkerCR"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1aa3f263a7e4b7fe0bb1adb01e3aae96dd"></span><span class="sig-name descname"><span class="n"><span class="pre">HausdorffWorker</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker" title="fluvel::HausdorffWorker::HausdorffWorker"><span class="n"><span class="pre">HausdorffWorker</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorkeraSERK15HausdorffWorker">
-<span id="_CPPv3N6fluvel15HausdorffWorkeraSERK15HausdorffWorker"></span><span id="_CPPv2N6fluvel15HausdorffWorkeraSERK15HausdorffWorker"></span><span id="fluvel::HausdorffWorker::assign-operator__HausdorffWorkerCR"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a1c1315027b7b871e53e481e54efb4842"></span><a class="reference internal" href="#_CPPv4N6fluvel15HausdorffWorkerE" title="fluvel::HausdorffWorker"><span class="n"><span class="pre">HausdorffWorker</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel15HausdorffWorkerE" title="fluvel::HausdorffWorker"><span class="n"><span class="pre">HausdorffWorker</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorkeraSERK15HausdorffWorker" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker6submitE16HausdorffRequest">
-<span id="_CPPv3N6fluvel15HausdorffWorker6submitE16HausdorffRequest"></span><span id="_CPPv2N6fluvel15HausdorffWorker6submitE16HausdorffRequest"></span><span id="fluvel::HausdorffWorker::submit__HausdorffRequest"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a981d38033aba233b6ed88941f85eadfa"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">submit</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6fluvel16HausdorffRequestE" title="fluvel::HausdorffRequest"><span class="n"><span class="pre">HausdorffRequest</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker6submitE16HausdorffRequest" title="Link to this definition">#</a><br /></dt>
-<dd><p>Ask for a new computation. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-signals">Signals</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker14hausdorffReadyEN6fluvel15HausdorffResultE">
-<span id="_CPPv3N6fluvel15HausdorffWorker14hausdorffReadyEN6fluvel15HausdorffResultE"></span><span id="_CPPv2N6fluvel15HausdorffWorker14hausdorffReadyEN6fluvel15HausdorffResultE"></span><span id="fluvel::HausdorffWorker::hausdorffReady__fluvel::HausdorffResult"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a8dfb9387ae808c167bf29f8ea220960a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hausdorffReady</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N6fluvel15HausdorffResultE" title="fluvel::HausdorffResult"><span class="n"><span class="pre">HausdorffResult</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">result</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker14hausdorffReadyEN6fluvel15HausdorffResultE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Emitted when a computation is done. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker3runEv">
-<span id="_CPPv3N6fluvel15HausdorffWorker3runEv"></span><span id="_CPPv2N6fluvel15HausdorffWorker3runEv"></span><span id="fluvel::HausdorffWorker::run"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a13a43e6d814de94978c515cb084873b1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker3runEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Run the latest pending request (worker thread). </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker7thread_E">
-<span id="_CPPv3N6fluvel15HausdorffWorker7thread_E"></span><span id="_CPPv2N6fluvel15HausdorffWorker7thread_E"></span><span id="fluvel::HausdorffWorker::thread___QThread"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a80d1a3580730e4a1386bee6c5fb9a7c0"></span><span class="n"><span class="pre">QThread</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker7thread_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker6mutex_E">
-<span id="_CPPv3N6fluvel15HausdorffWorker6mutex_E"></span><span id="_CPPv2N6fluvel15HausdorffWorker6mutex_E"></span><span id="fluvel::HausdorffWorker::mutex___QMutex"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1accff2ace0dcd0f590a54dba9f7ffb8a6"></span><span class="n"><span class="pre">QMutex</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mutex_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker6mutex_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker8pending_E">
-<span id="_CPPv3N6fluvel15HausdorffWorker8pending_E"></span><span id="_CPPv2N6fluvel15HausdorffWorker8pending_E"></span><span id="fluvel::HausdorffWorker::pending___std::optional:HausdorffRequest:"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1ae1b76b599e8c1ff3a2e7f64364bc15c3"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6fluvel16HausdorffRequestE" title="fluvel::HausdorffRequest"><span class="n"><span class="pre">HausdorffRequest</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pending_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker8pending_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-static-functions">Private Static Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HausdorffWorker19computeIntersectionERK16HausdorffRequest">
-<span id="_CPPv3N6fluvel15HausdorffWorker19computeIntersectionERK16HausdorffRequest"></span><span id="_CPPv2N6fluvel15HausdorffWorker19computeIntersectionERK16HausdorffRequest"></span><span id="fluvel::HausdorffWorker::computeIntersection__HausdorffRequestCR"></span><span class="target" id="classfluvel_1_1HausdorffWorker_1a50e9ba5d18b0c4f0c8b08a199bb61623"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip8PointSetE" title="fluvel_ip::PointSet"><span class="n"><span class="pre">PointSet</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeIntersection</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel16HausdorffRequestE" title="fluvel::HausdorffRequest"><span class="n"><span class="pre">HausdorffRequest</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15HausdorffWorker19computeIntersectionERK16HausdorffRequest" title="Link to this definition">#</a><br /></dt>
-<dd><p>Points of the smaller shape that have the color of the shape in the other image. </p>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThreadE">
 <span id="_CPPv3N6fluvel21VideoProcessingThreadE"></span><span id="_CPPv2N6fluvel21VideoProcessingThreadE"></span><span id="fluvel::VideoProcessingThread"></span><span class="target" id="classfluvel_1_1VideoProcessingThread"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VideoProcessingThread</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QThread</span></span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThreadE" title="Link to this definition">#</a><br /></dt>
@@ -3081,9 +2999,31 @@ used throughout the application.</p>
 <dd><p>Set display mode. </p>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread13requestResultEv">
+<span id="_CPPv3N6fluvel21VideoProcessingThread13requestResultEv"></span><span id="_CPPv2N6fluvel21VideoProcessingThread13requestResultEv"></span><span id="fluvel::VideoProcessingThread::requestResult"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1aae45df629f6c2e89a20dc06a4b1acc83"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">requestResult</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread13requestResultEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Ask for the current segmentation (mask and contours). </p>
+<p>Asynchronous and thread-safe. The thread answers between two frames, so it also answers when no frame arrives (paused video). The answer is sent by <a class="reference internal" href="#classfluvel_1_1VideoProcessingThread_1a47ae662e04e6ce35ee6741d6a15cc669"><span class="std std-ref">resultReady()</span></a>. </p>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-signals">Signals</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE">
+<span id="_CPPv3N6fluvel21VideoProcessingThread11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="_CPPv2N6fluvel21VideoProcessingThread11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"></span><span id="fluvel::VideoProcessingThread::resultReady__QImageCR.fluvel_ip::ContourCR.fluvel_ip::ContourCR"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1a47ae662e04e6ce35ee6741d6a15cc669"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resultReady</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outerContour</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/segmentation.html#_CPPv4N9fluvel_ip7ContourE" title="fluvel_ip::Contour"><span class="n"><span class="pre">Contour</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">innerContour</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Answer to <a class="reference internal" href="#classfluvel_1_1VideoProcessingThread_1aae45df629f6c2e89a20dc06a4b1acc83"><span class="std std-ref">requestResult()</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> – Segmentation mask (8-bit, 255 inside, 0 outside), at the size of the processed (downscaled) frame. Null if there is none. </p></li>
+<li><p><strong>outerContour</strong> – Outer boundary of the same state as the mask. </p></li>
+<li><p><strong>innerContour</strong> – Inner boundary of the same state as the mask. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread14frameProcessedE7quint64">
 <span id="_CPPv3N6fluvel21VideoProcessingThread14frameProcessedE7quint64"></span><span id="_CPPv2N6fluvel21VideoProcessingThread14frameProcessedE7quint64"></span><span id="fluvel::VideoProcessingThread::frameProcessed__quint64"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1a096cfafe2253774c9af3376cca7d2655"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frameProcessed</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">quint64</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">contourSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread14frameProcessedE7quint64" title="Link to this definition">#</a><br /></dt>
@@ -3131,6 +3071,12 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread19exportFilteredImageERKN9fluvel_ip9ImageViewER14ProcessedFrame">
 <span id="_CPPv3N6fluvel21VideoProcessingThread19exportFilteredImageERKN9fluvel_ip9ImageViewER14ProcessedFrame"></span><span id="_CPPv2N6fluvel21VideoProcessingThread19exportFilteredImageERKN9fluvel_ip9ImageViewER14ProcessedFrame"></span><span id="fluvel::VideoProcessingThread::exportFilteredImage__fluvel_ip::ImageViewCR.ProcessedFrameR"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1a4e3247a866d46886eda52282d2ceb336"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">exportFilteredImage</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">algoImage</span></span>, <a class="reference internal" href="#_CPPv4N6fluvel14ProcessedFrameE" title="fluvel::ProcessedFrame"><span class="n"><span class="pre">ProcessedFrame</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">displayFrame</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread19exportFilteredImageERKN9fluvel_ip9ImageViewER14ProcessedFrame" title="Link to this definition">#</a><br /></dt>
 <dd><p>Export processed image to display frame. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread10emitResultEv">
+<span id="_CPPv3N6fluvel21VideoProcessingThread10emitResultEv"></span><span id="_CPPv2N6fluvel21VideoProcessingThread10emitResultEv"></span><span id="fluvel::VideoProcessingThread::emitResult"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1a08e3bb07f39be228b60134b18affb57a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">emitResult</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread10emitResultEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Emits <a class="reference internal" href="#classfluvel_1_1VideoProcessingThread_1a47ae662e04e6ce35ee6741d6a15cc669"><span class="std std-ref">resultReady()</span></a> for the current state of the active contour. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -3229,6 +3175,12 @@ used throughout the application.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread12hasNewFrame_E">
 <span id="_CPPv3N6fluvel21VideoProcessingThread12hasNewFrame_E"></span><span id="_CPPv2N6fluvel21VideoProcessingThread12hasNewFrame_E"></span><span id="fluvel::VideoProcessingThread::hasNewFrame___b"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1ac7702861b5549006a1a21724445a8d51"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasNewFrame_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread12hasNewFrame_E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Indicates if a new frame is available. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VideoProcessingThread16resultRequested_E">
+<span id="_CPPv3N6fluvel21VideoProcessingThread16resultRequested_E"></span><span id="_CPPv2N6fluvel21VideoProcessingThread16resultRequested_E"></span><span id="fluvel::VideoProcessingThread::resultRequested___b"></span><span class="target" id="classfluvel_1_1VideoProcessingThread_1ac155f1e04af68a2afdba582cb2525aef"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resultRequested_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21VideoProcessingThread16resultRequested_E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Indicates that the segmentation has been asked for (protected by frameMutex_). </p>
 </dd></dl>
 
 </div>
@@ -3535,14 +3487,15 @@ used throughout the application.</p>
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferences">
-<span id="_CPPv3N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferences"></span><span id="_CPPv2N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferences"></span><span id="fluvel::SnapshotWorker::enqueue__QImageCR.SnapshotPreferencesCR"></span><span class="target" id="classfluvel_1_1SnapshotWorker_1a13254451129962b7f7fcddb225c527ef"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enqueue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">image</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19SnapshotPreferencesE" title="fluvel::SnapshotPreferences"><span class="n"><span class="pre">SnapshotPreferences</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">preferences</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferences" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferencesRK6QImage">
+<span id="_CPPv3N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferencesRK6QImage"></span><span id="_CPPv2N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferencesRK6QImage"></span><span id="fluvel::SnapshotWorker::enqueue__QImageCR.SnapshotPreferencesCR.QImageCR"></span><span class="target" id="classfluvel_1_1SnapshotWorker_1a48e8addfa0cfbfd035c63238d6fc992b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enqueue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">image</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19SnapshotPreferencesE" title="fluvel::SnapshotPreferences"><span class="n"><span class="pre">SnapshotPreferences</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">preferences</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mask</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferencesRK6QImage" title="Link to this definition">#</a><br /></dt>
 <dd><p>Queues an image for asynchronous saving. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>image</strong> – Image to save. </p></li>
 <li><p><strong>preferences</strong> – Snapshot preferences to use for this image (copied). </p></li>
+<li><p><strong>mask</strong> – Optional segmentation mask (8-bit grayscale). When not null it is saved next to the image, as a PNG named after it with a “_mask” suffix, whatever the image format is. </p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -3648,6 +3601,11 @@ used throughout the application.</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14SnapshotWorker7Request11preferencesE">
 <span id="_CPPv3N6fluvel14SnapshotWorker7Request11preferencesE"></span><span id="_CPPv2N6fluvel14SnapshotWorker7Request11preferencesE"></span><span id="fluvel::SnapshotWorker::Request::preferences__SnapshotPreferences"></span><span class="target" id="structfluvel_1_1SnapshotWorker_1_1Request_1a3bb740f57cc15dc93dc4717f546440d4"></span><a class="reference internal" href="#_CPPv4N6fluvel19SnapshotPreferencesE" title="fluvel::SnapshotPreferences"><span class="n"><span class="pre">SnapshotPreferences</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">preferences</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14SnapshotWorker7Request11preferencesE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14SnapshotWorker7Request4maskE">
+<span id="_CPPv3N6fluvel14SnapshotWorker7Request4maskE"></span><span id="_CPPv2N6fluvel14SnapshotWorker7Request4maskE"></span><span id="fluvel::SnapshotWorker::Request::mask__QImage"></span><span class="target" id="structfluvel_1_1SnapshotWorker_1_1Request_1a9904187eaf0b3bf588d167289888b45c"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mask</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14SnapshotWorker7Request4maskE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -4597,6 +4555,12 @@ used throughout the application.</p>
 <span id="_CPPv3N6fluvel19SnapshotPreferences15appendTimestampE"></span><span id="_CPPv2N6fluvel19SnapshotPreferences15appendTimestampE"></span><span id="fluvel::SnapshotPreferences::appendTimestamp__b"></span><span class="target" id="structfluvel_1_1SnapshotPreferences_1a9c2b01c6fc394ccbde4b2979a3b721ba"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">appendTimestamp</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">true</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel19SnapshotPreferences15appendTimestampE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel19SnapshotPreferences8saveMaskE">
+<span id="_CPPv3N6fluvel19SnapshotPreferences8saveMaskE"></span><span id="_CPPv2N6fluvel19SnapshotPreferences8saveMaskE"></span><span id="fluvel::SnapshotPreferences::saveMask__b"></span><span class="target" id="structfluvel_1_1SnapshotPreferences_1a9881fd271ede87f6b381a6e405d5a7f5"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveMask</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel19SnapshotPreferences8saveMaskE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Also save the segmentation mask (8-bit PNG, “_mask” suffix) with each snapshot. </p>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -4843,6 +4807,12 @@ used throughout the application.</p>
 <dd></dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel19VolumeComputeConfig5startE">
+<span id="_CPPv3N6fluvel19VolumeComputeConfig5startE"></span><span id="_CPPv2N6fluvel19VolumeComputeConfig5startE"></span><span id="fluvel::VolumeComputeConfig::start__VolumeStartParams"></span><span class="target" id="structfluvel_1_1VolumeComputeConfig_1aa3c56947bca90847a8e179a7f5f5d5d9"></span><a class="reference internal" href="#_CPPv4N6fluvel17VolumeStartParamsE" title="fluvel::VolumeStartParams"><span class="n"><span class="pre">VolumeStartParams</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel19VolumeComputeConfig5startE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The surface that the segmentation starts from. </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19VolumeComputeConfig9downscaleE">
 <span id="_CPPv3N6fluvel19VolumeComputeConfig9downscaleE"></span><span id="_CPPv2N6fluvel19VolumeComputeConfig9downscaleE"></span><span id="fluvel::VolumeComputeConfig::downscale__DownscaleParams"></span><span class="target" id="structfluvel_1_1VolumeComputeConfig_1ae215af81551e70e9bf0fa0ebfc6d6c57"></span><a class="reference internal" href="#_CPPv4N6fluvel15DownscaleParamsE" title="fluvel::DownscaleParams"><span class="n"><span class="pre">DownscaleParams</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">downscale</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel19VolumeComputeConfig9downscaleE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The segmentation runs on a smaller volume when enabled. </p>
@@ -4888,6 +4858,55 @@ used throughout the application.</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21VolumeSessionSettings7displayE">
 <span id="_CPPv3N6fluvel21VolumeSessionSettings7displayE"></span><span id="_CPPv2N6fluvel21VolumeSessionSettings7displayE"></span><span id="fluvel::VolumeSessionSettings::display__DisplayConfig"></span><span class="target" id="structfluvel_1_1VolumeSessionSettings_1ae4f8aa240f5a7b6923b64738211944fa"></span><a class="reference internal" href="#_CPPv4N6fluvel13DisplayConfigE" title="fluvel::DisplayConfig"><span class="n"><span class="pre">DisplayConfig</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">display</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21VolumeSessionSettings7displayE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParamsE">
+<span id="_CPPv3N6fluvel17VolumeStartParamsE"></span><span id="_CPPv2N6fluvel17VolumeStartParamsE"></span><span id="fluvel::VolumeStartParams"></span><span class="target" id="structfluvel_1_1VolumeStartParams"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeStartParams</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParamsE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;application_settings_types.hpp&gt;</em></div>
+<p>Where the segmentation of a volume starts from. </p>
+<p>By default, an ellipsoid that fills the volume, centered. The user may place it, and size it. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams6customE">
+<span id="_CPPv3N6fluvel17VolumeStartParams6customE"></span><span id="_CPPv2N6fluvel17VolumeStartParams6customE"></span><span id="fluvel::VolumeStartParams::custom__b"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1a629905082b82336e2f2b0148cc24525b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">custom</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams6customE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The ellipsoid is the one of the user (otherwise the default one). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams6centerE">
+<span id="_CPPv3N6fluvel17VolumeStartParams6centerE"></span><span id="_CPPv2N6fluvel17VolumeStartParams6centerE"></span><span id="fluvel::VolumeStartParams::center__std::array:i.3:"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1a593e15829e8833b49ad11227721e7466"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">center</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams6centerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Center of the ellipsoid, in voxels of the loaded volume. A negative value is the middle. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams11sizePercentE">
+<span id="_CPPv3N6fluvel17VolumeStartParams11sizePercentE"></span><span id="_CPPv2N6fluvel17VolumeStartParams11sizePercentE"></span><span id="fluvel::VolumeStartParams::sizePercent__i"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1a3cd42a8619387052d51b6c01b0216505"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sizePercent</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel17VolumeStartParams19kDefaultSizePercentE" title="fluvel::VolumeStartParams::kDefaultSizePercent"><span class="n"><span class="pre">kDefaultSizePercent</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams11sizePercentE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Diameter of the ellipsoid along each axis, as a percentage of the size of the volume. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams19kDefaultSizePercentE">
+<span id="_CPPv3N6fluvel17VolumeStartParams19kDefaultSizePercentE"></span><span id="_CPPv2N6fluvel17VolumeStartParams19kDefaultSizePercentE"></span><span id="fluvel::VolumeStartParams::kDefaultSizePercent__i"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1ac1554775c6d7ff32b84cf8173d74e704"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultSizePercent</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">80</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams19kDefaultSizePercentE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Diameter of the default ellipsoid, as a percentage of the size of the volume. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams15kMinSizePercentE">
+<span id="_CPPv3N6fluvel17VolumeStartParams15kMinSizePercentE"></span><span id="_CPPv2N6fluvel17VolumeStartParams15kMinSizePercentE"></span><span id="fluvel::VolumeStartParams::kMinSizePercent__i"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1a333bf1a5a2cc052f35a4017ae3da728c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kMinSizePercent</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams15kMinSizePercentE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17VolumeStartParams15kMaxSizePercentE">
+<span id="_CPPv3N6fluvel17VolumeStartParams15kMaxSizePercentE"></span><span id="_CPPv2N6fluvel17VolumeStartParams15kMaxSizePercentE"></span><span id="fluvel::VolumeStartParams::kMaxSizePercent__i"></span><span class="target" id="structfluvel_1_1VolumeStartParams_1a308b523fe5b86b78e0584484a2c8bbce"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kMaxSizePercent</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">100</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17VolumeStartParams15kMaxSizePercentE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -8362,7 +8381,7 @@ under the cursor and the exported files are never modified.</p>
 <dt class="sig sig-object cpp" id="_CPPv4NK6fluvel9AnyVolume13defaultWindowEv">
 <span id="_CPPv3NK6fluvel9AnyVolume13defaultWindowEv"></span><span id="_CPPv2NK6fluvel9AnyVolume13defaultWindowEv"></span><span id="fluvel::AnyVolume::defaultWindowC"></span><span class="target" id="classfluvel_1_1AnyVolume_1a2ee2c1c0206b279423ce4fc33407232d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip11VoxelWindowE" title="fluvel_ip::VoxelWindow"><span class="n"><span class="pre">VoxelWindow</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">defaultWindow</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK6fluvel9AnyVolume13defaultWindowEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Window shown by default. </p>
-<p>0..255 for 8 bits. Otherwise the values between the 1st and the 99th percentile, so that a few very high or very low voxels (noise) do not squeeze the interesting values into a few gray levels. A padding value shared by more than 1 % of the voxels (the outside of the field of view of a scanner) is not counted. The whole value range when these two percentiles are equal. </p>
+<p>0..255 for 8 bits, except for a mask or a map of labels (8 bits, with values from 0 to 15 at most, at least two different ones) which is shown from its smallest to its largest value. Otherwise the values between the 1st and the 99th percentile, so that a few very high or very low voxels (noise) do not squeeze the interesting values into a few gray levels. A padding value shared by more than 1 % of the voxels (the outside of the field of view of a scanner) is not counted. The whole value range when these two percentiles are equal. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -8684,7 +8703,7 @@ under the cursor and the exported files are never modified.</p>
 
 <p>Headers of the NRRD, MetaImage and NIfTI volume formats. </p>
 <p>NRRD and MetaImage are a text header followed by the voxels, in the same file or in a separate data file. NIfTI-1 is a binary header of 348 bytes followed by the voxels, in the same file. The functions here only read the header: they do not open any file.</p>
-<p>The direction of the axes relative to the patient is read when it is given and each axis of the file follows an axis of the patient (see VolumeOrientation): the axes are put in the order of the patient, and a slight tilt is ignored. A volume without orientation, or with axes too oblique to tell, is shown as it is stored. The origin is not used. </p>
+<p>The direction of the axes relative to the patient is read when it is given and each axis of the file follows an axis of the patient (see VolumeOrientation): the axes are put in the order of the patient, and a slight tilt is ignored. A volume without orientation, or with axes too oblique to tell, is shown as it is stored. The origin is only kept to write a volume that has the same geometry (a mask): it does not change what is shown. </p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
 <span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
@@ -8844,6 +8863,12 @@ under the cursor and the exported files are never modified.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats6Header11orientationE">
 <span id="_CPPv3N6fluvel14volume_formats6Header11orientationE"></span><span id="_CPPv2N6fluvel14volume_formats6Header11orientationE"></span><span id="fluvel::volume_formats::Header::orientation__VolumeOrientation"></span><span class="target" id="structfluvel_1_1volume__formats_1_1Header_1aa7a9e7ea7491301b19bf2e4749367a79"></span><a class="reference internal" href="#_CPPv4N6fluvel17VolumeOrientationE" title="fluvel::VolumeOrientation"><span class="n"><span class="pre">VolumeOrientation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">orientation</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats6Header11orientationE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats6Header6originE">
+<span id="_CPPv3N6fluvel14volume_formats6Header6originE"></span><span id="_CPPv2N6fluvel14volume_formats6Header6originE"></span><span id="fluvel::volume_formats::Header::origin__std::optional:std::array:double.3::"></span><span class="target" id="structfluvel_1_1volume__formats_1_1Header_1a2d0cc76e704dbe2d3a1948179aa5a25d"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">origin</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats6Header6originE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Position in millimeters of the center of the first voxel (x right, y anterior, z superior), when the file gives it and its orientation is known. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats6Header11compressionE">
@@ -9013,9 +9038,90 @@ under the cursor and the exported files are never modified.</p>
 </dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel13volume_loader6Result6originE">
+<span id="_CPPv3N6fluvel13volume_loader6Result6originE"></span><span id="_CPPv2N6fluvel13volume_loader6Result6originE"></span><span id="fluvel::volume_loader::Result::origin__std::optional:std::array:double.3::"></span><span class="target" id="structfluvel_1_1volume__loader_1_1Result_1a2d0cc76e704dbe2d3a1948179aa5a25d"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">origin</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel13volume_loader6Result6originE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Position in millimeters of the first voxel (x right, y anterior, z superior), when the file gives it: used to write a mask that has the geometry of the volume. </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13volume_loader6Result9cancelledE">
 <span id="_CPPv3N6fluvel13volume_loader6Result9cancelledE"></span><span id="_CPPv2N6fluvel13volume_loader6Result9cancelledE"></span><span id="fluvel::volume_loader::Result::cancelled__b"></span><span class="target" id="structfluvel_1_1volume__loader_1_1Result_1adf07b43f44b97aab91f40c35cb956dd7"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cancelled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel13volume_loader6Result9cancelledE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<p>Writes a mask (one byte per voxel) as a NRRD or NIfTI-1 volume. </p>
+<p>The file has the geometry of the volume it comes from: same sizes, spacing, orientation and origin. It can then be loaded over this volume by other software (3D Slicer, ITK-SNAP, ParaView…). </p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<dd><dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel_1_1volume__formats"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volume_formats</span></span></span><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats10FileFormatE">
+<span id="_CPPv3N6fluvel14volume_formats10FileFormatE"></span><span id="_CPPv2N6fluvel14volume_formats10FileFormatE"></span><span class="target" id="namespacefluvel_1_1volume__formats_1a610845e6f56e545283af144cbbb99cfe"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FileFormat</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats10FileFormatE" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats10FileFormat4NrrdE">
+<span id="_CPPv3N6fluvel14volume_formats10FileFormat4NrrdE"></span><span id="_CPPv2N6fluvel14volume_formats10FileFormat4NrrdE"></span><span class="target" id="namespacefluvel_1_1volume__formats_1a610845e6f56e545283af144cbbb99cfea96e18516633091a3fbdca3fc2891d8cb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nrrd</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats10FileFormat4NrrdE" title="Link to this definition">#</a><br /></dt>
+<dd><p>“.nrrd”. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats10FileFormat5NiftiE">
+<span id="_CPPv3N6fluvel14volume_formats10FileFormat5NiftiE"></span><span id="_CPPv2N6fluvel14volume_formats10FileFormat5NiftiE"></span><span class="target" id="namespacefluvel_1_1volume__formats_1a610845e6f56e545283af144cbbb99cfeaa8035a154bd57231a0298981857477f5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nifti</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats10FileFormat5NiftiE" title="Link to this definition">#</a><br /></dt>
+<dd><p>“.nii”, or “.nii.gz” for a compressed file. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometryE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometryE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometryE"></span><span id="fluvel::volume_formats::MaskGeometry"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaskGeometry</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometryE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;volume_writer.hpp&gt;</em></div>
+<p>Where the voxels of a mask are and how big they are: the geometry of the volume it comes from. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry5widthE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry5widthE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry5widthE"></span><span id="fluvel::volume_formats::MaskGeometry::width__i"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1a2474a5474cbff19523a51eb1de01cda4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry5widthE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry6heightE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry6heightE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry6heightE"></span><span id="fluvel::volume_formats::MaskGeometry::height__i"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1ad12fc34ce789bce6c8a05d8a17138534"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry6heightE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry5depthE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry5depthE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry5depthE"></span><span id="fluvel::volume_formats::MaskGeometry::depth__i"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1acb5ba97551079e0b072c62c21d784ac5"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depth</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry5depthE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry7spacingE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry7spacingE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry7spacingE"></span><span id="fluvel::volume_formats::MaskGeometry::spacing__fluvel_ip::VoxelSpacing"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1a035a7f7b25c2b6f4bc8daaab208a7d5a"></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip12VoxelSpacingE" title="fluvel_ip::VoxelSpacing"><span class="n"><span class="pre">VoxelSpacing</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spacing</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry7spacingE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry11orientationE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry11orientationE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry11orientationE"></span><span id="fluvel::volume_formats::MaskGeometry::orientation__VolumeOrientation"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1aa7a9e7ea7491301b19bf2e4749367a79"></span><a class="reference internal" href="#_CPPv4N6fluvel17VolumeOrientationE" title="fluvel::VolumeOrientation"><span class="n"><span class="pre">VolumeOrientation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">orientation</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry11orientationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats12MaskGeometry6originE">
+<span id="_CPPv3N6fluvel14volume_formats12MaskGeometry6originE"></span><span id="_CPPv2N6fluvel14volume_formats12MaskGeometry6originE"></span><span id="fluvel::volume_formats::MaskGeometry::origin__std::optional:std::array:double.3::"></span><span class="target" id="structfluvel_1_1volume__formats_1_1MaskGeometry_1a2d0cc76e704dbe2d3a1948179aa5a25d"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">origin</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry6originE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Position in millimeters of the first voxel (x right, y anterior, z superior), if known. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -9449,16 +9555,19 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController11togglePauseEv"><code class="docutils literal notranslate"><span class="pre">togglePause()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController4stepEv"><code class="docutils literal notranslate"><span class="pre">step()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController8convergeEv"><code class="docutils literal notranslate"><span class="pre">converge()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController19requestSegmentationEv"><code class="docutils literal notranslate"><span class="pre">requestSegmentation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController13errorOccurredERK7QString"><code class="docutils literal notranslate"><span class="pre">errorOccurred</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController15warningOccurredERK7QString"><code class="docutils literal notranslate"><span class="pre">warningOccurred</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController11imageOpenedERK7QString"><code class="docutils literal notranslate"><span class="pre">imageOpened</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController15inputImageReadyERK6QImage"><code class="docutils literal notranslate"><span class="pre">inputImageReady</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController19displayedImageReadyERK6QImage"><code class="docutils literal notranslate"><span class="pre">displayedImageReady</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController14contourUpdatedERK7QVectorIN6fluvel10PointLayerEE"><code class="docutils literal notranslate"><span class="pre">contourUpdated</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"><code class="docutils literal notranslate"><span class="pre">segmentationReady</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController12stateChangedEN6fluvel11WorkerStateE"><code class="docutils literal notranslate"><span class="pre">stateChanged</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController22textDiagnosticsUpdatedE7QString"><code class="docutils literal notranslate"><span class="pre">textDiagnosticsUpdated</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController21onProcessedImageReadyERK6QImage7quint64"><code class="docutils literal notranslate"><span class="pre">onProcessedImageReady()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController16onContourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">onContourUpdated()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">onResultReady()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController14onStateChangedEN6fluvel11WorkerStateE"><code class="docutils literal notranslate"><span class="pre">onStateChanged()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController20onDiagnosticsUpdatedERKN9fluvel_ip18ContourDiagnosticsEb"><code class="docutils literal notranslate"><span class="pre">onDiagnosticsUpdated()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController14downscaleImageEv"><code class="docutils literal notranslate"><span class="pre">downscaleImage()</span></code></a></li>
@@ -9552,6 +9661,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0ENK6fluvel15VideoController6sourceEP1Tv"><code class="docutils literal notranslate"><span class="pre">source()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController22onVideoSettingsChangedERK20VideoSessionSettings"><code class="docutils literal notranslate"><span class="pre">onVideoSettingsChanged()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController29onVideoDisplaySettingsChangedERK13DisplayConfig"><code class="docutils literal notranslate"><span class="pre">onVideoDisplaySettingsChanged()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController19requestSegmentationEv"><code class="docutils literal notranslate"><span class="pre">requestSegmentation()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16onFrameDisplayedERK15FrameTimestamps"><code class="docutils literal notranslate"><span class="pre">onFrameDisplayed()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController17streamingStartingEv"><code class="docutils literal notranslate"><span class="pre">streamingStarting</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16streamingStartedERKN6fluvel13StreamingInfoE"><code class="docutils literal notranslate"><span class="pre">streamingStarted</span></code></a></li>
@@ -9560,6 +9670,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController13streamingLostERKN6fluvel13StreamingInfoEd"><code class="docutils literal notranslate"><span class="pre">streamingLost</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16textStatsUpdatedERK7QString"><code class="docutils literal notranslate"><span class="pre">textStatsUpdated</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController17displayFrameReadyERKN6fluvel12DisplayFrameE"><code class="docutils literal notranslate"><span class="pre">displayFrameReady</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE"><code class="docutils literal notranslate"><span class="pre">segmentationReady</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController13layersUpdatedERK7QVectorIN6fluvel10PointLayerEE"><code class="docutils literal notranslate"><span class="pre">layersUpdated</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16downscaleChangedERKN6fluvel15DownscaleParamsE"><code class="docutils literal notranslate"><span class="pre">downscaleChanged</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController11sourceErrorERKN6fluvel15SourceErrorInfoE"><code class="docutils literal notranslate"><span class="pre">sourceError</span></code></a></li>
@@ -9571,6 +9682,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController15onFrameReceivedERK11QVideoFrame"><code class="docutils literal notranslate"><span class="pre">onFrameReceived()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16onFrameProcessedE7quint64"><code class="docutils literal notranslate"><span class="pre">onFrameProcessed()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController21onProcessedFrameReadyERK14ProcessedFrame"><code class="docutils literal notranslate"><span class="pre">onProcessedFrameReady()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">onResultReady()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController16onStartupTimeoutEv"><code class="docutils literal notranslate"><span class="pre">onStartupTimeout()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController13checkWatchdogEv"><code class="docutils literal notranslate"><span class="pre">checkWatchdog()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15VideoController17updateDiagnosticsEv"><code class="docutils literal notranslate"><span class="pre">updateDiagnostics()</span></code></a></li>
@@ -9602,6 +9714,8 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel17CaptureController11isStreamingEv"><code class="docutils literal notranslate"><span class="pre">isStreaming()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController15requestSnapshotEv"><code class="docutils literal notranslate"><span class="pre">requestSnapshot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController12saveSnapshotERK6QImage"><code class="docutils literal notranslate"><span class="pre">saveSnapshot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController12saveSnapshotERK6QImageRK6QImage"><code class="docutils literal notranslate"><span class="pre">saveSnapshot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel17CaptureController20saveMaskWithSnapshotEv"><code class="docutils literal notranslate"><span class="pre">saveMaskWithSnapshot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController22setSnapshotPreferencesERK19SnapshotPreferences"><code class="docutils literal notranslate"><span class="pre">setSnapshotPreferences()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController17snapshotRequestedEv"><code class="docutils literal notranslate"><span class="pre">snapshotRequested</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17CaptureController13snapshotSavedERK7QString"><code class="docutils literal notranslate"><span class="pre">snapshotSaved</span></code></a></li>
@@ -9639,9 +9753,11 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker11togglePauseEv"><code class="docutils literal notranslate"><span class="pre">togglePause()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker4stepEv"><code class="docutils literal notranslate"><span class="pre">step()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker8convergeEv"><code class="docutils literal notranslate"><span class="pre">converge()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker13requestResultEv"><code class="docutils literal notranslate"><span class="pre">requestResult()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker16acknowledgeFrameEv"><code class="docutils literal notranslate"><span class="pre">acknowledgeFrame()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker19processedImageReadyERK6QImage7quint64"><code class="docutils literal notranslate"><span class="pre">processedImageReady</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker14contourUpdatedERKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">contourUpdated</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">resultReady</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker12stateChangedEN6fluvel11WorkerStateE"><code class="docutils literal notranslate"><span class="pre">stateChanged</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker18diagnosticsUpdatedEN9fluvel_ip18ContourDiagnosticsEb"><code class="docutils literal notranslate"><span class="pre">diagnosticsUpdated</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker5ClockE"><code class="docutils literal notranslate"><span class="pre">Clock</span></code></a></li>
@@ -9650,6 +9766,8 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker15togglePauseImplEv"><code class="docutils literal notranslate"><span class="pre">togglePauseImpl()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker8stepImplEv"><code class="docutils literal notranslate"><span class="pre">stepImpl()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker12convergeImplEv"><code class="docutils literal notranslate"><span class="pre">convergeImpl()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker17requestResultImplEv"><code class="docutils literal notranslate"><span class="pre">requestResultImpl()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel21ImageProcessingWorker10makeResultEv"><code class="docutils literal notranslate"><span class="pre">makeResult()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN6fluvel21ImageProcessingWorker4postEvRR1F"><code class="docutils literal notranslate"><span class="pre">post()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker12scheduleTickENSt6chrono12millisecondsE"><code class="docutils literal notranslate"><span class="pre">scheduleTick()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker6onTickEv"><code class="docutils literal notranslate"><span class="pre">onTick()</span></code></a></li>
@@ -9679,6 +9797,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker6state_E"><code class="docutils literal notranslate"><span class="pre">state_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker5mode_E"><code class="docutils literal notranslate"><span class="pre">mode_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker14activeContour_E"><code class="docutils literal notranslate"><span class="pre">activeContour_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker12finalResult_E"><code class="docutils literal notranslate"><span class="pre">finalResult_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker6image_E"><code class="docutils literal notranslate"><span class="pre">image_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker15processedImage_E"><code class="docutils literal notranslate"><span class="pre">processedImage_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker15processedOwner_E"><code class="docutils literal notranslate"><span class="pre">processedOwner_</span></code></a></li>
@@ -9701,6 +9820,12 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker11InitRequest5imageE"><code class="docutils literal notranslate"><span class="pre">image</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker11InitRequest6configE"><code class="docutils literal notranslate"><span class="pre">config</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker11InitRequest10generationE"><code class="docutils literal notranslate"><span class="pre">generation</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResultE"><code class="docutils literal notranslate"><span class="pre">fluvel::ImageProcessingWorker::SegmentationResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult4maskE"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12outerContourE"><code class="docutils literal notranslate"><span class="pre">outerContour</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21ImageProcessingWorker18SegmentationResult12innerContourE"><code class="docutils literal notranslate"><span class="pre">innerContour</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -9749,6 +9874,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker10tickTimer_E"><code class="docutils literal notranslate"><span class="pre">tickTimer_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker13requestMutex_E"><code class="docutils literal notranslate"><span class="pre">requestMutex_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker12pendingInit_E"><code class="docutils literal notranslate"><span class="pre">pendingInit_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker14sourceExtents_E"><code class="docutils literal notranslate"><span class="pre">sourceExtents_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker14frameInFlight_E"><code class="docutils literal notranslate"><span class="pre">frameInFlight_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker13shuttingDown_E"><code class="docutils literal notranslate"><span class="pre">shuttingDown_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22VolumeProcessingWorker10initCount_E"><code class="docutils literal notranslate"><span class="pre">initCount_</span></code></a></li>
@@ -9818,54 +9944,14 @@ under the cursor and the exported files are never modified.</p>
 </li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequestE"><code class="docutils literal notranslate"><span class="pre">fluvel::HausdorffRequest</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest6shape1E"><code class="docutils literal notranslate"><span class="pre">shape1</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest6shape2E"><code class="docutils literal notranslate"><span class="pre">shape2</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest6image1E"><code class="docutils literal notranslate"><span class="pre">image1</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest6image2E"><code class="docutils literal notranslate"><span class="pre">image2</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest4rgb1E"><code class="docutils literal notranslate"><span class="pre">rgb1</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest4rgb2E"><code class="docutils literal notranslate"><span class="pre">rgb2</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest5size1E"><code class="docutils literal notranslate"><span class="pre">size1</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest5size2E"><code class="docutils literal notranslate"><span class="pre">size2</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel16HausdorffRequest7optionsE"><code class="docutils literal notranslate"><span class="pre">options</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResultE"><code class="docutils literal notranslate"><span class="pre">fluvel::HausdorffResult</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult17hausdorffDistanceE"><code class="docutils literal notranslate"><span class="pre">hausdorffDistance</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult17centroidsDistanceE"><code class="docutils literal notranslate"><span class="pre">centroidsDistance</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult19normalizationFactorE"><code class="docutils literal notranslate"><span class="pre">normalizationFactor</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult10elapsedSecE"><code class="docutils literal notranslate"><span class="pre">elapsedSec</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult4dataE"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult4DataE"><code class="docutils literal notranslate"><span class="pre">fluvel::HausdorffResult::Data</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult4Data12intersectionE"><code class="docutils literal notranslate"><span class="pre">intersection</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult4Data8distanceE"><code class="docutils literal notranslate"><span class="pre">distance</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffResult4Data10statisticsE"><code class="docutils literal notranslate"><span class="pre">statistics</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorkerE"><code class="docutils literal notranslate"><span class="pre">fluvel::HausdorffWorker</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerEv"><code class="docutils literal notranslate"><span class="pre">HausdorffWorker()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorkerD0Ev"><code class="docutils literal notranslate"><span class="pre">~HausdorffWorker()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker15HausdorffWorkerERK15HausdorffWorker"><code class="docutils literal notranslate"><span class="pre">HausdorffWorker()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorkeraSERK15HausdorffWorker"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker6submitE16HausdorffRequest"><code class="docutils literal notranslate"><span class="pre">submit()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker14hausdorffReadyEN6fluvel15HausdorffResultE"><code class="docutils literal notranslate"><span class="pre">hausdorffReady</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker3runEv"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker7thread_E"><code class="docutils literal notranslate"><span class="pre">thread_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker6mutex_E"><code class="docutils literal notranslate"><span class="pre">mutex_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker8pending_E"><code class="docutils literal notranslate"><span class="pre">pending_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15HausdorffWorker19computeIntersectionERK16HausdorffRequest"><code class="docutils literal notranslate"><span class="pre">computeIntersection()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThreadE"><code class="docutils literal notranslate"><span class="pre">fluvel::VideoProcessingThread</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread21VideoProcessingThreadEP7QObject"><code class="docutils literal notranslate"><span class="pre">VideoProcessingThread()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread11submitFrameERK13ReceivedFrame"><code class="docutils literal notranslate"><span class="pre">submitFrame()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread13setAlgoConfigERK18VideoComputeConfig"><code class="docutils literal notranslate"><span class="pre">setAlgoConfig()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread13setBackgroundE15BackgroundImage"><code class="docutils literal notranslate"><span class="pre">setBackground()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread13requestResultEv"><code class="docutils literal notranslate"><span class="pre">requestResult()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread11resultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">resultReady</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread14frameProcessedE7quint64"><code class="docutils literal notranslate"><span class="pre">frameProcessed</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread19processedFrameReadyEN6fluvel14ProcessedFrameE"><code class="docutils literal notranslate"><span class="pre">processedFrameReady</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread3runEv"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
@@ -9873,6 +9959,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel21VideoProcessingThread14applyDownscaleERK6QImageRK15DownscaleParams"><code class="docutils literal notranslate"><span class="pre">applyDownscale()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread12processFrameERK11QVideoFrame"><code class="docutils literal notranslate"><span class="pre">processFrame()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread19exportFilteredImageERKN9fluvel_ip9ImageViewER14ProcessedFrame"><code class="docutils literal notranslate"><span class="pre">exportFilteredImage()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread10emitResultEv"><code class="docutils literal notranslate"><span class="pre">emitResult()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread14exportContoursER14ProcessedFrame"><code class="docutils literal notranslate"><span class="pre">exportContours()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread7config_E"><code class="docutils literal notranslate"><span class="pre">config_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread11background_E"><code class="docutils literal notranslate"><span class="pre">background_</span></code></a></li>
@@ -9889,6 +9976,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread8buffers_E"><code class="docutils literal notranslate"><span class="pre">buffers_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread11writeIndex_E"><code class="docutils literal notranslate"><span class="pre">writeIndex_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread12hasNewFrame_E"><code class="docutils literal notranslate"><span class="pre">hasNewFrame_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread16resultRequested_E"><code class="docutils literal notranslate"><span class="pre">resultRequested_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VideoProcessingThread12kTimeSliceMsE"><code class="docutils literal notranslate"><span class="pre">kTimeSliceMs</span></code></a></li>
 </ul>
 </li>
@@ -9931,7 +10019,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorkerD0Ev"><code class="docutils literal notranslate"><span class="pre">~SnapshotWorker()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker14SnapshotWorkerERK14SnapshotWorker"><code class="docutils literal notranslate"><span class="pre">SnapshotWorker()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorkeraSERK14SnapshotWorker"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferences"><code class="docutils literal notranslate"><span class="pre">enqueue()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7enqueueERK6QImageRK19SnapshotPreferencesRK6QImage"><code class="docutils literal notranslate"><span class="pre">enqueue()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker13snapshotSavedERK7QString"><code class="docutils literal notranslate"><span class="pre">snapshotSaved</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker13snapshotErrorERK7QString"><code class="docutils literal notranslate"><span class="pre">snapshotError</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker20kMaxPendingSnapshotsE"><code class="docutils literal notranslate"><span class="pre">kMaxPendingSnapshots</span></code></a></li>
@@ -9945,6 +10033,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7RequestE"><code class="docutils literal notranslate"><span class="pre">fluvel::SnapshotWorker::Request</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7Request5imageE"><code class="docutils literal notranslate"><span class="pre">image</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7Request11preferencesE"><code class="docutils literal notranslate"><span class="pre">preferences</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14SnapshotWorker7Request4maskE"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -10108,6 +10197,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19SnapshotPreferences8baseNameE"><code class="docutils literal notranslate"><span class="pre">baseName</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19SnapshotPreferences15preferredFormatE"><code class="docutils literal notranslate"><span class="pre">preferredFormat</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19SnapshotPreferences15appendTimestampE"><code class="docutils literal notranslate"><span class="pre">appendTimestamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19SnapshotPreferences8saveMaskE"><code class="docutils literal notranslate"><span class="pre">saveMask</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel18VideoComputeConfigE"><code class="docutils literal notranslate"><span class="pre">fluvel::VideoComputeConfig</span></code></a><ul class="nav section-nav flex-column">
@@ -10157,6 +10247,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig12connectivityE"><code class="docutils literal notranslate"><span class="pre">connectivity</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig13contourParamsE"><code class="docutils literal notranslate"><span class="pre">contourParams</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig12regionParamsE"><code class="docutils literal notranslate"><span class="pre">regionParams</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig5startE"><code class="docutils literal notranslate"><span class="pre">start</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig9downscaleE"><code class="docutils literal notranslate"><span class="pre">downscale</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig5noiseE"><code class="docutils literal notranslate"><span class="pre">noise</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19VolumeComputeConfig6filterE"><code class="docutils literal notranslate"><span class="pre">filter</span></code></a></li>
@@ -10166,6 +10257,15 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VolumeSessionSettingsE"><code class="docutils literal notranslate"><span class="pre">fluvel::VolumeSessionSettings</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VolumeSessionSettings7computeE"><code class="docutils literal notranslate"><span class="pre">compute</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21VolumeSessionSettings7displayE"><code class="docutils literal notranslate"><span class="pre">display</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParamsE"><code class="docutils literal notranslate"><span class="pre">fluvel::VolumeStartParams</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams6customE"><code class="docutils literal notranslate"><span class="pre">custom</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams6centerE"><code class="docutils literal notranslate"><span class="pre">center</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams11sizePercentE"><code class="docutils literal notranslate"><span class="pre">sizePercent</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams19kDefaultSizePercentE"><code class="docutils literal notranslate"><span class="pre">kDefaultSizePercent</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams15kMinSizePercentE"><code class="docutils literal notranslate"><span class="pre">kMinSizePercent</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17VolumeStartParams15kMaxSizePercentE"><code class="docutils literal notranslate"><span class="pre">kMaxSizePercent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -10766,6 +10866,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header7spacingE"><code class="docutils literal notranslate"><span class="pre">spacing</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header9axisOrderE"><code class="docutils literal notranslate"><span class="pre">axisOrder</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header11orientationE"><code class="docutils literal notranslate"><span class="pre">orientation</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header6originE"><code class="docutils literal notranslate"><span class="pre">origin</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header11compressionE"><code class="docutils literal notranslate"><span class="pre">compression</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header8byteSkipE"><code class="docutils literal notranslate"><span class="pre">byteSkip</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6Header8dataFileE"><code class="docutils literal notranslate"><span class="pre">dataFile</span></code></a></li>
@@ -10797,9 +10898,24 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result6volumeE"><code class="docutils literal notranslate"><span class="pre">volume</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result5errorE"><code class="docutils literal notranslate"><span class="pre">error</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result4noteE"><code class="docutils literal notranslate"><span class="pre">note</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result6originE"><code class="docutils literal notranslate"><span class="pre">origin</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result9cancelledE"><code class="docutils literal notranslate"><span class="pre">cancelled</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats10FileFormatE"><code class="docutils literal notranslate"><span class="pre">FileFormat</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats10FileFormat4NrrdE"><code class="docutils literal notranslate"><span class="pre">Nrrd</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats10FileFormat5NiftiE"><code class="docutils literal notranslate"><span class="pre">Nifti</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometryE"><code class="docutils literal notranslate"><span class="pre">fluvel::volume_formats::MaskGeometry</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry5widthE"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry6heightE"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry5depthE"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry7spacingE"><code class="docutils literal notranslate"><span class="pre">spacing</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry11orientationE"><code class="docutils literal notranslate"><span class="pre">orientation</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats12MaskGeometry6originE"><code class="docutils literal notranslate"><span class="pre">origin</span></code></a></li>
 </ul>
 </li>
 </ul>
