@@ -8,7 +8,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "fluvel-set"
 dynamic = ["version"]
-description = "Real-time computer vision and image analysis for research (level-set active contours)"
+description = "Level-set active contour segmentation of 2D images, to automate the processing of image collections"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "CECILL-2.1"

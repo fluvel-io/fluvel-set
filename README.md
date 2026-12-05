@@ -71,6 +71,9 @@ On Linux, two packages are provided:
 
 ### Python package
 
+The package segments still 2D images, to automate the processing of image collections.
+Video and 3D volumes are only handled by the desktop application.
+
 Pre-built wheels (Linux x86_64 with glibc 2.34 or newer, Windows x64, macOS 13+) are attached to the
 [latest-python release](https://github.com/fluvel-io/fluvel-set/releases/tag/latest-python):
 
