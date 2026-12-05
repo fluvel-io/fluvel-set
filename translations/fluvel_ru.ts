@@ -3164,8 +3164,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Задаёт окрестность вокселя, используемую для связности контура (6, 18 или 26 соседей).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Задаёт окрестность вокселя, используемую для связности поверхности (6, 18 или 26 соседей).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Сохраняет внутреннюю часть контура как объём (1 внутри, 0 снаружи) с геометрией загруженного объёма.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Сохраняет внутреннюю часть поверхности как объём (1 внутри, 0 снаружи) с геометрией загруженного объёма.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

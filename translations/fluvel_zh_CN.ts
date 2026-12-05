@@ -3164,8 +3164,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>定义用于轮廓连通性的体素邻域（6、18 或 26 个邻居）。</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>定义用于表面连通性的体素邻域（6、18 或 26 个邻居）。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>将轮廓内部保存为体数据（内部为 1，外部为 0），几何信息与已加载的体数据相同。</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>将表面内部保存为体数据（内部为 1，外部为 0），几何信息与已加载的体数据相同。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

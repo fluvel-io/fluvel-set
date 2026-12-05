@@ -46,7 +46,7 @@ VolumeAlgoSettingsWidget::VolumeAlgoSettingsWidget(VolumeComputeConfig& config, 
     connectivityCb_->addItem(tr("26-connected (faces, edges and corners)"),
                              QVariant::fromValue(fluvel_ip::Connectivity::TwentySix));
 
-    connectivityCb_->setToolTip(tr("Defines the neighborhood of a voxel used for the contour "
+    connectivityCb_->setToolTip(tr("Defines the neighborhood of a voxel used for the surface "
                                    "connectivity (6, 18 or 26 neighbors)."));
 
     auto* connectLayout = new QFormLayout;

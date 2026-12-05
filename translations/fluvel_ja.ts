@@ -3164,8 +3164,8 @@ The source stream may have stalled or become unavailable.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>輪郭の連結性に使うボクセルの近傍を定義します（6、18 または 26 近傍）。</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>表面の連結性に使うボクセルの近傍を定義します（6、18 または 26 近傍）。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>輪郭の内側をボリュームとして保存します（内側が 1、外側が 0）。読み込んだボリュームと同じジオメトリになります。</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>表面の内側をボリュームとして保存します（内側が 1、外側が 0）。読み込んだボリュームと同じジオメトリになります。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

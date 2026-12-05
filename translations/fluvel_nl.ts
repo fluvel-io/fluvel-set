@@ -3164,8 +3164,8 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Bepaalt de omgeving van een voxel die voor de connectiviteit van de contour wordt gebruikt (6, 18 of 26 buren).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Bepaalt de omgeving van een voxel die voor de connectiviteit van het oppervlak wordt gebruikt (6, 18 of 26 buren).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Slaat de binnenkant van de contour op als volume (1 binnen, 0 buiten) met de geometrie van het geladen volume.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Slaat de binnenkant van het oppervlak op als volume (1 binnen, 0 buiten) met de geometrie van het geladen volume.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

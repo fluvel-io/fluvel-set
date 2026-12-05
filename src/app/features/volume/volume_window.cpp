@@ -772,7 +772,7 @@ void VolumeWindow::setupMenus()
 
     exportMaskAct_ = new QAction(tr("&Export segmentation (mask)..."), this);
     exportMaskAct_->setStatusTip(
-        tr("Save the inside of the contour as a volume (1 inside, 0 outside) "
+        tr("Save the inside of the surface as a volume (1 inside, 0 outside) "
            "with the geometry of the loaded volume."));
     exportMaskAct_->setEnabled(false);
 

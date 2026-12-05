@@ -3164,8 +3164,8 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Kontur bağlantısı için kullanılan bir voksel komşuluğunu tanımlar (6, 18 veya 26 komşu).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Yüzey bağlantısı için kullanılan bir voksel komşuluğunu tanımlar (6, 18 veya 26 komşu).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Konturun içini bir hacim olarak kaydeder (içi 1, dışı 0); geometrisi yüklenen hacimle aynıdır.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Yüzeyin içini bir hacim olarak kaydeder (içi 1, dışı 0); geometrisi yüklenen hacimle aynıdır.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

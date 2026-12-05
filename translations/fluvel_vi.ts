@@ -3164,8 +3164,8 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Xác định vùng lân cận của một voxel dùng cho tính liên thông của đường viền (6, 18 hoặc 26 điểm lân cận).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Xác định vùng lân cận của một voxel dùng cho tính liên thông của bề mặt (6, 18 hoặc 26 điểm lân cận).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Lưu phần bên trong đường viền thành một thể tích (1 bên trong, 0 bên ngoài) với hình học của thể tích đã tải.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Lưu phần bên trong bề mặt thành một thể tích (1 bên trong, 0 bên ngoài) với hình học của thể tích đã tải.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

@@ -3164,8 +3164,8 @@ Il flusso della sorgente potrebbe essersi interrotto o non essere più disponibi
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Definisce il vicinato di un voxel usato per la connettività del contorno (6, 18 o 26 vicini).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Definisce il vicinato di un voxel usato per la connettività della superficie (6, 18 o 26 vicini).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Salva l’interno del contorno come volume (1 dentro, 0 fuori) con la geometria del volume caricato.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Salva l’interno della superficie come volume (1 dentro, 0 fuori) con la geometria del volume caricato.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>

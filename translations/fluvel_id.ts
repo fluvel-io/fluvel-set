@@ -3164,8 +3164,8 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
-        <source>Defines the neighborhood of a voxel used for the contour connectivity (6, 18 or 26 neighbors).</source>
-        <translation>Menentukan lingkungan sebuah voxel yang digunakan untuk konektivitas kontur (6, 18, atau 26 tetangga).</translation>
+        <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
+        <translation>Menentukan lingkungan sebuah voxel yang digunakan untuk konektivitas permukaan (6, 18, atau 26 tetangga).</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
@@ -3983,8 +3983,8 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
-        <source>Save the inside of the contour as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
-        <translation>Menyimpan bagian dalam kontur sebagai volume (1 di dalam, 0 di luar) dengan geometri volume yang dimuat.</translation>
+        <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
+        <translation>Menyimpan bagian dalam permukaan sebagai volume (1 di dalam, 0 di luar) dengan geometri volume yang dimuat.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>
