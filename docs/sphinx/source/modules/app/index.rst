@@ -250,6 +250,18 @@ controller puts it in a small bounded queue, and a dedicated thread writes the
 files one at a time, so saving never blocks the interface. The result, a file
 name or an error, comes back to the controller and is shown to the user.
 
+When the preferences ask for the segmentation mask too, the contour drawn on
+the image and the mask must come from the same iteration, while the algorithm
+keeps running. The window therefore does not draw the contour it displays: it
+asks the algorithm for the segmentation. The worker answers between two
+iterations (the video thread between two frames, so also when the video is
+paused) with the mask, computed from the sign of the level set, and the
+contours of that same state, and the window draws these contours on the image.
+The writer thread saves the image in the chosen format and the mask next to it
+as a lossless PNG. The image worker keeps the result of the last finished run:
+it re-initializes its contour right after the end of a run, so its level set is
+no longer the result.
+
 .. raw:: html
 
    <div style="text-align:center;">
