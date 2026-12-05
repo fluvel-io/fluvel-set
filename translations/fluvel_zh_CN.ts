@@ -1147,78 +1147,78 @@ R: %3  G: %4  B: %5</translation>
         <translation>图像每通道超过 8 位：将转换为 8 位。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="320"/>
+        <location filename="../src/app/core/image_controller.cpp" line="319"/>
         <source>n/a</source>
         <translation>不适用</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="338"/>
+        <location filename="../src/app/core/image_controller.cpp" line="337"/>
         <source>Step: %1
 </source>
         <translation>步骤：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="339"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>State: %1
 </source>
         <translation>状态：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="342"/>
+        <location filename="../src/app/core/image_controller.cpp" line="341"/>
         <source>Reason: %1
 </source>
         <translation>原因：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="344"/>
+        <location filename="../src/app/core/image_controller.cpp" line="343"/>
         <source>Reason: 
 </source>
         <translation>原因：
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="348"/>
+        <location filename="../src/app/core/image_controller.cpp" line="347"/>
         <source>Mean in: %1
 </source>
         <translation>内部均值：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="350"/>
+        <location filename="../src/app/core/image_controller.cpp" line="349"/>
         <source>Mean out: %1
 </source>
         <translation>外部均值：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="356"/>
+        <location filename="../src/app/core/image_controller.cpp" line="355"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>豪斯多夫：%1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="359"/>
+        <location filename="../src/app/core/image_controller.cpp" line="358"/>
         <source>Compute time: %1 s
 </source>
         <translation>计算时间：%1 秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="406"/>
-        <location filename="../src/app/core/image_controller.cpp" line="420"/>
-        <location filename="../src/app/core/image_controller.cpp" line="422"/>
+        <location filename="../src/app/core/image_controller.cpp" line="405"/>
+        <location filename="../src/app/core/image_controller.cpp" line="419"/>
+        <location filename="../src/app/core/image_controller.cpp" line="421"/>
         <source>Speed: %1 it/s
 </source>
         <translation>速度：%1 次/秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="407"/>
-        <location filename="../src/app/core/image_controller.cpp" line="424"/>
+        <location filename="../src/app/core/image_controller.cpp" line="406"/>
+        <location filename="../src/app/core/image_controller.cpp" line="423"/>
         <source>Contour: %1 pts</source>
         <translation>轮廓：%1 点</translation>
     </message>
@@ -1226,87 +1226,88 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageMaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="27"/>
         <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
         <translation>打开一张掩码图像，例如随快照保存的掩码。像素值不为 0 时，该像素位于掩码内部。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="29"/>
         <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
         <translation>掩码图像：PNG、BMP、TIFF (*.png *.bmp *.tif *.tiff);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="31"/>
         <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>共同像素数的两倍除以两个掩码的像素数之和（1 = 掩码完全相同，0 = 没有任何重叠）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="33"/>
         <source>Common pixels divided by the pixels of at least one mask.</source>
         <translation>共同像素数除以至少属于一个掩码的像素数。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="34"/>
         <source>Area of mask 1:</source>
         <translation>掩码 1 的面积：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="35"/>
         <source>Area of mask 2:</source>
         <translation>掩码 2 的面积：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="36"/>
         <source>Area of the first mask.</source>
         <translation>第一个掩码的面积。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="37"/>
         <source>Area of the second mask.</source>
         <translation>第二个掩码的面积。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="39"/>
         <source>Distance between the contours</source>
         <translation>轮廓之间的距离</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="40"/>
         <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
         <translation>从一个掩码轮廓上的点到另一个掩码轮廓的最大距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="43"/>
         <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>一个轮廓上 95 % 的点到另一个轮廓的距离不超过该值（取较差的方向）：相比豪斯多夫距离，对孤立点更不敏感。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="46"/>
         <source>Mean contour distance:</source>
         <translation>平均轮廓距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="47"/>
         <source>Mean distance between the contours, in both directions.</source>
         <translation>轮廓之间的平均距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="87"/>
         <source>%1 cannot be read as an image: %2</source>
         <translation>无法将 %1 作为图像读取：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="125"/>
         <source>%1 x %2 pixels, %3 pixels inside</source>
         <translation>%1 x %2 像素，内部 %3 像素</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="131"/>
         <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
         <translation>两个掩码的大小必须相同：%1 x %2 和 %3 x %4。使用不同缩小比例处理的图像，其掩码大小不同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="146"/>
         <source>%1 pixels</source>
         <translation>%1 像素</translation>
     </message>
@@ -1344,52 +1345,52 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
         <source>Run the active contour.</source>
         <translation>运行主动轮廓。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
         <source>Resume the active contour execution.</source>
         <translation>继续运行主动轮廓。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>使主动轮廓前进一次迭代。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1128"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>运行至结束，不显示中间步骤。</translation>
     </message>
@@ -1443,42 +1444,42 @@ or choose File → Open</source>
         <translation>打开(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="353"/>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>&amp;Histogram</source>
         <translation>直方图(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>显示当前图像的直方图。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="400"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="402"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>处理开始时自动开始录制。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="891"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="893"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
@@ -1503,89 +1504,89 @@ or choose File → Open</source>
         <translation>打开视频会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>Application information, license and home page.</source>
         <translation>应用程序信息、许可证和主页。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
         <source>&amp;Session</source>
         <translation>会话(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="715"/>
         <source>Open Image</source>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="970"/>
         <source>Information</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="870"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="872"/>
         <source>Opened image: %1</source>
         <translation>已打开图像：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="915"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="917"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1085"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>将主动轮廓重置为初始状态。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1102"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
         <source>Suspend execution and display the current state.</source>
         <translation>暂停运行并显示当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="961"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="963"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="572"/>
         <source>No segmentation available.</source>
         <translation>没有可用的分割结果。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
         <source>&amp;Compare masks...</source>
         <translation>比较掩码(&amp;amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>用 Dice 系数和轮廓之间的距离比较两个掩码（例如一个分割结果和一个参考）。</translation>
     </message>
@@ -1593,103 +1594,103 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="118"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="64"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>打开 NRRD、MetaImage 或 NIfTI 文件。值不为 0 的体素位于掩码内。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="69"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>公共体素数的两倍除以两个掩码的体素数之和（1 = 掩码相同，0 = 没有交集）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>公共体素数除以至少属于一个掩码的体素数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
         <source>Volume of the first mask.</source>
         <translation>第一个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="191"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
         <source>Volume of the second mask.</source>
         <translation>第二个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="192"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="78"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>一个掩码表面上的点到另一个掩码表面的最大距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="195"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>一个表面 95 % 的点到另一个表面的距离不超过该值（取较差的方向）：比豪斯多夫距离更不易受孤立点影响。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="198"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="85"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>表面之间的平均距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="204"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="72"/>
         <source>Volume of mask 1:</source>
         <translation>掩码 1 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
         <source>Volume of mask 2:</source>
         <translation>掩码 2 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="213"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="84"/>
         <source>Mean surface distance:</source>
         <translation>平均表面距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="216"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
         <source>Distance between the surfaces</source>
         <translation>表面之间的距离</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Loading the mask...</source>
         <translation>正在加载掩码...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="151"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>两个掩码的大小必须相同：%1 x %2 x %3 和 %4 x %5 x %6。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="393"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 体素，内部 %4 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="177"/>
         <source>%1 voxels</source>
         <translation>%1 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="424"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³（%2 体素）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="251"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>体数据：NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;所有文件 (*)</translation>
     </message>
@@ -1697,124 +1698,127 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="61"/>
         <source>Compare masks</source>
         <translation>比较掩码</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="79"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
         <source>No file</source>
         <translation>无文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="139"/>
         <source>Mask %1</source>
         <translation>掩码 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="145"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="410"/>
         <source>Compare</source>
         <translation>比较</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="164"/>
         <source>Duration of the computation.</source>
         <translation>计算所用时间。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="167"/>
         <source>Dice coefficient:</source>
         <translation>Dice 系数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="168"/>
         <source>Jaccard index:</source>
         <translation>Jaccard 指数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="172"/>
         <source>Overlap</source>
         <translation>重叠</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="176"/>
         <source>Hausdorff distance:</source>
         <translation>豪斯多夫距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="177"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>豪斯多夫距离（95 %）：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
         <source>Time:</source>
         <translation>时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="238"/>
         <source>Open mask %1</source>
         <translation>打开掩码 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="280"/>
         <source>The masks do not match</source>
         <translation>掩码不匹配</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="281"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 无法与另一个掩码比较：
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="313"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>两个掩码的体素间距必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="317"/>
         <source>The masks must have the same orientation.</source>
         <translation>两个掩码的方向必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="326"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>两个掩码在空间中的起始位置不同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="86"/>
         <source>Open...</source>
         <translation>打开...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="264"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="370"/>
         <source>Computing...</source>
         <translation>正在计算...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="436"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="101"/>
         <source>Recent masks</source>
         <translation>最近的掩码</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="108"/>
         <source>No recent mask</source>
         <translation>没有最近的掩码</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="112"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
@@ -1822,17 +1826,17 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskOverlayWidget</name>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 1 only</source>
         <translation>仅掩码 1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 2 only</source>
         <translation>仅掩码 2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Both masks</source>
         <translation>两个掩码</translation>
     </message>
@@ -2658,7 +2662,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="261"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>

@@ -1147,78 +1147,78 @@ R: %3  G: %4  B: %5</translation>
         <translation>이미지의 채널당 비트 수가 8비트를 초과합니다. 8비트로 변환됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="320"/>
+        <location filename="../src/app/core/image_controller.cpp" line="319"/>
         <source>n/a</source>
         <translation>해당 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="338"/>
+        <location filename="../src/app/core/image_controller.cpp" line="337"/>
         <source>Step: %1
 </source>
         <translation>단계: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="339"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>State: %1
 </source>
         <translation>상태: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="342"/>
+        <location filename="../src/app/core/image_controller.cpp" line="341"/>
         <source>Reason: %1
 </source>
         <translation>이유: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="344"/>
+        <location filename="../src/app/core/image_controller.cpp" line="343"/>
         <source>Reason: 
 </source>
         <translation>이유: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="348"/>
+        <location filename="../src/app/core/image_controller.cpp" line="347"/>
         <source>Mean in: %1
 </source>
         <translation>내부 평균: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="350"/>
+        <location filename="../src/app/core/image_controller.cpp" line="349"/>
         <source>Mean out: %1
 </source>
         <translation>외부 평균: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="356"/>
+        <location filename="../src/app/core/image_controller.cpp" line="355"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>하우스도르프: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="359"/>
+        <location filename="../src/app/core/image_controller.cpp" line="358"/>
         <source>Compute time: %1 s
 </source>
         <translation>계산 시간: %1초
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="406"/>
-        <location filename="../src/app/core/image_controller.cpp" line="420"/>
-        <location filename="../src/app/core/image_controller.cpp" line="422"/>
+        <location filename="../src/app/core/image_controller.cpp" line="405"/>
+        <location filename="../src/app/core/image_controller.cpp" line="419"/>
+        <location filename="../src/app/core/image_controller.cpp" line="421"/>
         <source>Speed: %1 it/s
 </source>
         <translation>속도: %1 회/초
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="407"/>
-        <location filename="../src/app/core/image_controller.cpp" line="424"/>
+        <location filename="../src/app/core/image_controller.cpp" line="406"/>
+        <location filename="../src/app/core/image_controller.cpp" line="423"/>
         <source>Contour: %1 pts</source>
         <translation>윤곽선: %1점</translation>
     </message>
@@ -1226,87 +1226,88 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageMaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="27"/>
         <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
         <translation>마스크 이미지를 엽니다(예: 스냅샷과 함께 저장된 마스크). 값이 0이 아닌 픽셀이 마스크 안쪽입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="29"/>
         <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
         <translation>마스크 이미지: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="31"/>
         <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>공통 픽셀 수의 2배를 두 마스크의 픽셀 수의 합으로 나눈 값(1 = 동일한 마스크, 0 = 공통 부분 없음).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="33"/>
         <source>Common pixels divided by the pixels of at least one mask.</source>
         <translation>공통 픽셀 수를 적어도 한 마스크에 포함된 픽셀 수로 나눈 값.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="34"/>
         <source>Area of mask 1:</source>
         <translation>마스크 1의 면적:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="35"/>
         <source>Area of mask 2:</source>
         <translation>마스크 2의 면적:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="36"/>
         <source>Area of the first mask.</source>
         <translation>첫 번째 마스크의 면적.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="37"/>
         <source>Area of the second mask.</source>
         <translation>두 번째 마스크의 면적.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="39"/>
         <source>Distance between the contours</source>
         <translation>윤곽 사이의 거리</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="40"/>
         <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
         <translation>한 마스크의 윤곽 위 점에서 다른 마스크의 윤곽까지의 거리 중 최댓값(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="43"/>
         <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>한 윤곽의 점 중 95 %가 다른 윤곽으로부터 이 거리 이내에 있는 값(더 나쁜 방향): 하우스도르프 거리보다 고립된 점의 영향을 덜 받습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="46"/>
         <source>Mean contour distance:</source>
         <translation>평균 윤곽 거리:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="47"/>
         <source>Mean distance between the contours, in both directions.</source>
         <translation>윤곽 사이의 평균 거리(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="87"/>
         <source>%1 cannot be read as an image: %2</source>
         <translation>%1을(를) 이미지로 읽을 수 없습니다: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="125"/>
         <source>%1 x %2 pixels, %3 pixels inside</source>
         <translation>%1 x %2 픽셀, 내부 %3 픽셀</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="131"/>
         <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
         <translation>마스크의 크기가 같아야 합니다: %1 x %2 및 %3 x %4. 서로 다른 축소 비율로 처리한 이미지의 마스크는 크기가 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="146"/>
         <source>%1 pixels</source>
         <translation>%1 픽셀</translation>
     </message>
@@ -1344,52 +1345,52 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
         <source>Run the active contour.</source>
         <translation>능동 윤곽선을 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
         <source>Resume the active contour execution.</source>
         <translation>능동 윤곽선 실행을 재개합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>능동 윤곽선을 한 번 반복합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1128"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>중간 단계를 표시하지 않고 끝까지 실행합니다.</translation>
     </message>
@@ -1443,42 +1444,42 @@ or choose File → Open</source>
         <translation>열기(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="353"/>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>&amp;Histogram</source>
         <translation>히스토그램(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>표시된 이미지의 히스토그램을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
         <source>&amp;About</source>
         <translation>정보(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="400"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="402"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>처리가 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="891"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="893"/>
         <source>Image</source>
         <translation>이미지</translation>
     </message>
@@ -1503,89 +1504,89 @@ or choose File → Open</source>
         <translation>비디오 세션을 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>Application information, license and home page.</source>
         <translation>애플리케이션 정보, 라이선스, 홈페이지.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
         <source>&amp;Session</source>
         <translation>세션(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
         <source>&amp;Help</source>
         <translation>도움말(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="715"/>
         <source>Open Image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="970"/>
         <source>Information</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="870"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="872"/>
         <source>Opened image: %1</source>
         <translation>이미지 열림: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="915"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="917"/>
         <source>Gray</source>
         <translation>회색</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1085"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>능동 윤곽선을 초기 상태로 되돌립니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1102"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
         <source>Suspend execution and display the current state.</source>
         <translation>실행을 일시 중지하고 현재 상태를 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="961"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="963"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="572"/>
         <source>No segmentation available.</source>
         <translation>사용 가능한 분할 결과가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
         <source>&amp;Compare masks...</source>
         <translation>마스크 비교(&amp;amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>두 마스크(예: 분할 결과와 기준)를 Dice 계수와 윤곽 사이의 거리로 비교합니다.</translation>
     </message>
@@ -1593,103 +1594,103 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="118"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="64"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>NRRD, MetaImage 또는 NIfTI 파일을 엽니다. 값이 0이 아닌 복셀은 마스크 안에 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="69"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>공통 복셀 수의 두 배를 두 마스크의 복셀 수 합으로 나눈 값(1 = 동일한 마스크, 0 = 공통 부분 없음).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>공통 복셀 수를 적어도 한 마스크에 속한 복셀 수로 나눈 값.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
         <source>Volume of the first mask.</source>
         <translation>첫 번째 마스크의 부피.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="191"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
         <source>Volume of the second mask.</source>
         <translation>두 번째 마스크의 부피.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="192"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="78"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>한 마스크 표면의 점에서 다른 마스크 표면까지의 최대 거리(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="195"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>한 표면의 점 95 %가 다른 표면으로부터 이 거리 안에 있습니다(더 나쁜 방향 기준). 하우스도르프 거리보다 고립된 점에 덜 민감합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="198"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="85"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>표면 사이의 평균 거리(양방향).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="204"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="72"/>
         <source>Volume of mask 1:</source>
         <translation>마스크 1의 부피:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
         <source>Volume of mask 2:</source>
         <translation>마스크 2의 부피:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="213"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="84"/>
         <source>Mean surface distance:</source>
         <translation>평균 표면 거리:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="216"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
         <source>Distance between the surfaces</source>
         <translation>표면 사이의 거리</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Loading the mask...</source>
         <translation>마스크 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="151"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>마스크의 크기가 같아야 합니다: %1 x %2 x %3 및 %4 x %5 x %6.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="393"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 복셀, 내부 %4 복셀</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="177"/>
         <source>%1 voxels</source>
         <translation>%1 복셀</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="424"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³(%2 복셀)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="251"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>볼륨: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;모든 파일 (*)</translation>
     </message>
@@ -1697,124 +1698,127 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="61"/>
         <source>Compare masks</source>
         <translation>마스크 비교</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="79"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
         <source>No file</source>
         <translation>파일 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="139"/>
         <source>Mask %1</source>
         <translation>마스크 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="145"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="410"/>
         <source>Compare</source>
         <translation>비교</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="164"/>
         <source>Duration of the computation.</source>
         <translation>계산에 걸린 시간.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="167"/>
         <source>Dice coefficient:</source>
         <translation>Dice 계수:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="168"/>
         <source>Jaccard index:</source>
         <translation>Jaccard 지수:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="172"/>
         <source>Overlap</source>
         <translation>겹침</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="176"/>
         <source>Hausdorff distance:</source>
         <translation>하우스도르프 거리:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="177"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>하우스도르프 거리(95 %):</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
         <source>Time:</source>
         <translation>시간:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="238"/>
         <source>Open mask %1</source>
         <translation>마스크 %1 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="280"/>
         <source>The masks do not match</source>
         <translation>마스크가 일치하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="281"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1은(는) 다른 마스크와 비교할 수 없습니다:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="313"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>마스크의 복셀 간격이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="317"/>
         <source>The masks must have the same orientation.</source>
         <translation>마스크의 방향이 같아야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="326"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>마스크가 공간에서 같은 위치에서 시작하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="86"/>
         <source>Open...</source>
         <translation>열기...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="264"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="370"/>
         <source>Computing...</source>
         <translation>계산 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="436"/>
         <source>%1 s</source>
         <translation>%1초</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="101"/>
         <source>Recent masks</source>
         <translation>최근 마스크</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="108"/>
         <source>No recent mask</source>
         <translation>최근 마스크 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="112"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
@@ -1822,17 +1826,17 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskOverlayWidget</name>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 1 only</source>
         <translation>마스크 1만</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 2 only</source>
         <translation>마스크 2만</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Both masks</source>
         <translation>두 마스크 모두</translation>
     </message>
@@ -2658,7 +2662,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="261"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>

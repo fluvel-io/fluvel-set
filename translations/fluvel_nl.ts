@@ -1147,78 +1147,78 @@ R: %3  G: %4  B: %5</translation>
         <translation>De afbeelding heeft meer dan 8 bits per kanaal: ze wordt naar 8 bits geconverteerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="320"/>
+        <location filename="../src/app/core/image_controller.cpp" line="319"/>
         <source>n/a</source>
         <translation>n.v.t.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="338"/>
+        <location filename="../src/app/core/image_controller.cpp" line="337"/>
         <source>Step: %1
 </source>
         <translation>Stap: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="339"/>
+        <location filename="../src/app/core/image_controller.cpp" line="338"/>
         <source>State: %1
 </source>
         <translation>Status: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="342"/>
+        <location filename="../src/app/core/image_controller.cpp" line="341"/>
         <source>Reason: %1
 </source>
         <translation>Reden: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="344"/>
+        <location filename="../src/app/core/image_controller.cpp" line="343"/>
         <source>Reason: 
 </source>
         <translation>Reden: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="348"/>
+        <location filename="../src/app/core/image_controller.cpp" line="347"/>
         <source>Mean in: %1
 </source>
         <translation>Binnengemiddelde: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="350"/>
+        <location filename="../src/app/core/image_controller.cpp" line="349"/>
         <source>Mean out: %1
 </source>
         <translation>Buitengemiddelde: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="356"/>
+        <location filename="../src/app/core/image_controller.cpp" line="355"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="359"/>
+        <location filename="../src/app/core/image_controller.cpp" line="358"/>
         <source>Compute time: %1 s
 </source>
         <translation>Rekentijd: %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="406"/>
-        <location filename="../src/app/core/image_controller.cpp" line="420"/>
-        <location filename="../src/app/core/image_controller.cpp" line="422"/>
+        <location filename="../src/app/core/image_controller.cpp" line="405"/>
+        <location filename="../src/app/core/image_controller.cpp" line="419"/>
+        <location filename="../src/app/core/image_controller.cpp" line="421"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Snelheid: %1 it/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="407"/>
-        <location filename="../src/app/core/image_controller.cpp" line="424"/>
+        <location filename="../src/app/core/image_controller.cpp" line="406"/>
+        <location filename="../src/app/core/image_controller.cpp" line="423"/>
         <source>Contour: %1 pts</source>
         <translation>Contour: %1 pt</translation>
     </message>
@@ -1226,87 +1226,88 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageMaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="27"/>
         <source>Open a mask image, for example the mask saved with a snapshot. A pixel is inside the mask when its value is not 0.</source>
         <translation>Opent een maskerafbeelding, bijvoorbeeld het masker dat met een opname is opgeslagen. Een pixel zit in het masker als de waarde niet 0 is.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="29"/>
         <source>Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)</source>
         <translation>Maskerafbeeldingen: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;Alle bestanden (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="31"/>
         <source>Twice the common pixels divided by the pixels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>Tweemaal de gemeenschappelijke pixels gedeeld door de pixels van beide maskers (1 = identieke maskers, 0 = niets gemeen).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="33"/>
         <source>Common pixels divided by the pixels of at least one mask.</source>
         <translation>Gemeenschappelijke pixels gedeeld door de pixels van ten minste één masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="34"/>
         <source>Area of mask 1:</source>
         <translation>Oppervlakte van masker 1:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="35"/>
         <source>Area of mask 2:</source>
         <translation>Oppervlakte van masker 2:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="36"/>
         <source>Area of the first mask.</source>
         <translation>Oppervlakte van het eerste masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="37"/>
         <source>Area of the second mask.</source>
         <translation>Oppervlakte van het tweede masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="39"/>
         <source>Distance between the contours</source>
         <translation>Afstand tussen de contouren</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="40"/>
         <source>Largest distance from a point of the contour of a mask to the contour of the other one, in both directions.</source>
         <translation>Grootste afstand van een punt van de contour van een masker tot de contour van het andere, in beide richtingen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="43"/>
         <source>The distance under which 95 % of the points of a contour are from the other contour, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>De afstand waaronder 95 % van de punten van een contour van de andere contour liggen, in de slechtste richting: minder gevoelig voor afzonderlijke punten dan de Hausdorff-afstand.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="46"/>
         <source>Mean contour distance:</source>
         <translation>Gemiddelde contourafstand:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="47"/>
         <source>Mean distance between the contours, in both directions.</source>
         <translation>Gemiddelde afstand tussen de contouren, in beide richtingen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="87"/>
         <source>%1 cannot be read as an image: %2</source>
         <translation>%1 kan niet als afbeelding worden gelezen: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="125"/>
         <source>%1 x %2 pixels, %3 pixels inside</source>
         <translation>%1 x %2 pixels, %3 pixels binnen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="131"/>
         <source>The masks must have the same size: %1 x %2 and %3 x %4. The masks of an image processed with different downscale factors do not have the same size.</source>
         <translation>De maskers moeten even groot zijn: %1 x %2 en %3 x %4. De maskers van een afbeelding die met verschillende verkleiningen is verwerkt, zijn niet even groot.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/image_mask_comparison_window.cpp" line="146"/>
         <source>%1 pixels</source>
         <translation>%1 pixels</translation>
     </message>
@@ -1344,52 +1345,52 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1091"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
         <source>Run the active contour.</source>
         <translation>De actieve contour uitvoeren.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1108"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
         <source>Resume the active contour execution.</source>
         <translation>De uitvoering van de actieve contour hervatten.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
         <source>Step</source>
         <translation>Stap</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>De actieve contour één iteratie laten doorlopen.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1125"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
         <source>Converge</source>
         <translation>Convergeren</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1128"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Uitvoeren tot het einde zonder tussenstappen te tonen.</translation>
     </message>
@@ -1443,42 +1444,42 @@ of kies Bestand → Openen</translation>
         <translation>&amp;Openen...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="353"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>&amp;Histogram</source>
         <translation>&amp;Histogram</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>Het histogram van de weergegeven afbeelding tonen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
         <source>&amp;About</source>
         <translation>&amp;Over</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="400"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="402"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>Start de opname automatisch wanneer de verwerking begint.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="891"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="893"/>
         <source>Image</source>
         <translation>Afbeelding</translation>
     </message>
@@ -1503,89 +1504,89 @@ of kies Bestand → Openen</translation>
         <translation>Een videosessie openen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
         <source>Clear recent files</source>
         <translation>Recente bestanden wissen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>Application information, license and home page.</source>
         <translation>Toepassingsinformatie, licentie en startpagina.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
         <source>&amp;Session</source>
         <translation>&amp;Sessie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="345"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
         <source>&amp;File</source>
         <translation>&amp;Bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
         <source>&amp;Help</source>
         <translation>&amp;Help</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="715"/>
         <source>Open Image</source>
         <translation>Afbeelding openen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="970"/>
         <source>Information</source>
         <translation>Informatie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="870"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="872"/>
         <source>Opened image: %1</source>
         <translation>Afbeelding geopend: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="915"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="917"/>
         <source>Gray</source>
         <translation>Grijs</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1085"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
         <source>Restart</source>
         <translation>Opnieuw instellen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>De actieve contour terugzetten naar de beginstatus.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1102"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
         <source>Suspend execution and display the current state.</source>
         <translation>De uitvoering onderbreken en de huidige status tonen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="961"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="963"/>
         <source>Error</source>
         <translation>Fout</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="570"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="572"/>
         <source>No segmentation available.</source>
         <translation>Geen segmentatie beschikbaar.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
         <source>&amp;Compare masks...</source>
         <translation>Maskers &amp;amp;vergelijken...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>Vergelijkt twee maskers (bijvoorbeeld een segmentatie en een referentie) met de Dice-coëfficiënt en de afstanden tussen hun contouren.</translation>
     </message>
@@ -1593,103 +1594,103 @@ of kies Bestand → Openen</translation>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="118"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="64"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>Opent een NRRD-, MetaImage- of NIfTI-bestand. Een voxel zit in het masker als de waarde niet 0 is.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="187"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="69"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>Tweemaal de gemeenschappelijke voxels gedeeld door de voxels van beide maskers (1 = identieke maskers, 0 = niets gemeen).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="189"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>Gemeenschappelijke voxels gedeeld door de voxels van minstens één masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="190"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
         <source>Volume of the first mask.</source>
         <translation>Volume van het eerste masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="191"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
         <source>Volume of the second mask.</source>
         <translation>Volume van het tweede masker.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="192"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="78"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>Grootste afstand van een punt van het oppervlak van het ene masker tot het oppervlak van het andere, in beide richtingen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="195"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>Afstand waaronder 95 % van de punten van een oppervlak ten opzichte van het andere oppervlak ligt, in de slechtste richting: minder gevoelig voor losse punten dan de Hausdorff-afstand.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="198"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="85"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>Gemiddelde afstand tussen de oppervlakken, in beide richtingen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="204"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="72"/>
         <source>Volume of mask 1:</source>
         <translation>Volume van masker 1:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="205"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
         <source>Volume of mask 2:</source>
         <translation>Volume van masker 2:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="213"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="84"/>
         <source>Mean surface distance:</source>
         <translation>Gemiddelde oppervlakteafstand:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="216"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
         <source>Distance between the surfaces</source>
         <translation>Afstand tussen de oppervlakken</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Loading the mask...</source>
         <translation>Masker laden...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="151"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>De maskers moeten even groot zijn: %1 x %2 x %3 en %4 x %5 x %6.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="393"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 voxels, %4 voxels binnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="416"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="422"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="177"/>
         <source>%1 voxels</source>
         <translation>%1 voxels</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="424"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³ (%2 voxels)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="251"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Alle bestanden (*)</translation>
     </message>
@@ -1697,124 +1698,127 @@ of kies Bestand → Openen</translation>
 <context>
     <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="61"/>
         <source>Compare masks</source>
         <translation>Maskers vergelijken</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="79"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
         <source>No file</source>
         <translation>Geen bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="139"/>
         <source>Mask %1</source>
         <translation>Masker %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="145"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="410"/>
         <source>Compare</source>
         <translation>Vergelijken</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="164"/>
         <source>Duration of the computation.</source>
         <translation>Duur van de berekening.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="167"/>
         <source>Dice coefficient:</source>
         <translation>Dice-coëfficiënt:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="168"/>
         <source>Jaccard index:</source>
         <translation>Jaccard-index:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="172"/>
         <source>Overlap</source>
         <translation>Overlap</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="176"/>
         <source>Hausdorff distance:</source>
         <translation>Hausdorff-afstand:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="177"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>Hausdorff-afstand (95 %):</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
         <source>Time:</source>
         <translation>Tijd:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="238"/>
         <source>Open mask %1</source>
         <translation>Masker %1 openen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="280"/>
         <source>The masks do not match</source>
         <translation>De maskers komen niet overeen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="281"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 kan niet met het andere masker worden vergeleken:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="313"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>De maskers moeten dezelfde voxelafstand hebben.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="317"/>
         <source>The masks must have the same orientation.</source>
         <translation>De maskers moeten dezelfde oriëntatie hebben.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="326"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>De maskers beginnen niet op dezelfde positie in de ruimte.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="86"/>
         <source>Open...</source>
         <translation>Openen...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="264"/>
         <source>Error</source>
         <translation>Fout</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="370"/>
         <source>Computing...</source>
         <translation>Berekenen...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="436"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="101"/>
         <source>Recent masks</source>
         <translation>Recente maskers</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="108"/>
         <source>No recent mask</source>
         <translation>Geen recente maskers</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="112"/>
         <source>Clear recent files</source>
         <translation>Recente bestanden wissen</translation>
     </message>
@@ -1822,17 +1826,17 @@ of kies Bestand → Openen</translation>
 <context>
     <name>fluvel::MaskOverlayWidget</name>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 1 only</source>
         <translation>Alleen masker 1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Mask 2 only</source>
         <translation>Alleen masker 2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="1"/>
+        <location filename="../src/app/ui/components/mask_overlay_widget.cpp" line="93"/>
         <source>Both masks</source>
         <translation>Beide maskers</translation>
     </message>
@@ -2658,7 +2662,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="261"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>

@@ -270,10 +270,9 @@ void ImageController::onResultReady(const QImage& mask, const fluvel_ip::Contour
 {
     // Same styling as the displayed contour, but from the contours of the
     // mask: the image and the mask of a snapshot come from the same state.
-    const auto layers =
-        contour_layers::make(convertToQVector(outerContour), convertToQVector(innerContour),
-                             displayConfig_,
-                             contour_layers::scaleFor(displayConfig_, computeConfig_.downscale));
+    const auto layers = contour_layers::make(
+        convertToQVector(outerContour), convertToQVector(innerContour), displayConfig_,
+        contour_layers::scaleFor(displayConfig_, computeConfig_.downscale));
 
     emit segmentationReady(mask, layers);
 }

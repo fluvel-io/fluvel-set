@@ -84,7 +84,11 @@ void ImageProcessingWorker::togglePause()
 
 void ImageProcessingWorker::requestResult()
 {
-    post([this] { requestResultImpl(); });
+    post(
+        [this]
+        {
+            requestResultImpl();
+        });
 }
 
 void ImageProcessingWorker::step()
