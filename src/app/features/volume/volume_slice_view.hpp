@@ -10,6 +10,7 @@
 #include <QImage>
 #include <QPoint>
 #include <QPointF>
+#include <QRect>
 #include <QString>
 #include <QWidget>
 
@@ -83,6 +84,10 @@ public:
     /// The image as it is shown now (slice, contour and overlays), at the size of the view.
     [[nodiscard]]
     QImage snapshot() const;
+
+    /// Where the image of snapshot() is on the screen (same pixels).
+    [[nodiscard]]
+    QRect snapshotRect() const;
 
 signals:
     /// Emitted when the displayed slice changes.

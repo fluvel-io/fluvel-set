@@ -986,6 +986,11 @@ QImage VolumeProjectionView::snapshot() const
     return viewer_->grab().toImage();
 }
 
+QRect VolumeProjectionView::snapshotRect() const
+{
+    return QRect(viewer_->mapToGlobal(QPoint(0, 0)), viewer_->size());
+}
+
 void VolumeProjectionView::setContourStyle(const ContourStyleConfig& style)
 {
     contourStyle_ = style;

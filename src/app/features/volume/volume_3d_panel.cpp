@@ -412,6 +412,11 @@ QImage Volume3DPanel::snapshot() const
     return view_->grabFramebuffer();
 }
 
+QRect Volume3DPanel::snapshotRect() const
+{
+    return QRect(view_->mapToGlobal(QPoint(0, 0)), view_->size());
+}
+
 void Volume3DPanel::setPalette(VolumePalette palette)
 {
     view_->setPalette(palette);

@@ -9,6 +9,7 @@
 #include "volume_palette.hpp"
 
 #include <QImage>
+#include <QRect>
 #include <QWidget>
 
 #include <array>
@@ -118,6 +119,10 @@ public:
     /// view.
     [[nodiscard]]
     QImage snapshot() const;
+
+    /// Where the image of snapshot() is on the screen (same pixels).
+    [[nodiscard]]
+    QRect snapshotRect() const;
 
     /// What a pixel takes from the voxels behind it.
     fluvel_ip::RenderMode mode() const;

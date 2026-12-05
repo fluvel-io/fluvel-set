@@ -1341,54 +1341,50 @@ void VolumeWindow::setupCapture()
 
 QImage VolumeWindow::composedSnapshot() const
 {
-    // The three slices, then the projection or the 3D view, whichever is shown.
-    QList<QImage> images;
+    // The views that are shown, each with its place on the screen.
+    struct Part
+    {
+        QRect rect;
+        QImage image;
+    };
+
+    QList<Part> parts;
+
+    const auto add = [&parts](const QWidget* view, const QRect& rect, const QImage& image)
+    {
+        if (view->isVisible() && !image.isNull())
+            parts.append({rect, image});
+    };
 
     for (const VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
-    {
-        if (view->isVisible())
-            images.append(view->snapshot());
-    }
+        add(view, view->snapshotRect(), view->snapshot());
 
-    if (projectionView_->isVisible())
-        images.append(projectionView_->snapshot());
+    add(projectionView_, projectionView_->snapshotRect(), projectionView_->snapshot());
+
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    else if (view3d_->isVisible())
-        images.append(view3d_->snapshot());
+    add(view3d_, view3d_->snapshotRect(), view3d_->snapshot());
 #endif
 
-    images.removeIf(
-        [](const QImage& image)
-        {
-            return image.isNull();
-        });
-
-    if (images.isEmpty())
+    if (parts.isEmpty())
         return {};
 
-    // A grid of cells as big as the biggest view, each view fitted in its cell.
-    QSize cell;
+    // The views are put where they are in the window, pixel for pixel: nothing is scaled, so
+    // the frames of the views stay sharp and aligned. The space between them is black.
+    QRect bounds = parts.first().rect;
 
-    for (const QImage& image : images)
-        cell = cell.expandedTo(image.size());
+    for (const Part& part : parts)
+        bounds = bounds.united(part.rect);
 
-    const int count = static_cast<int>(images.size());
-    const int columns = count <= 3 ? count : 2;
-    const int rows = (count + columns - 1) / columns;
+    const qreal ratio = devicePixelRatioF();
 
-    QImage result(cell.width() * columns, cell.height() * rows, QImage::Format_RGB32);
+    QImage result((bounds.size() * ratio).expandedTo(QSize(1, 1)), QImage::Format_RGB32);
+    result.setDevicePixelRatio(ratio);
     result.fill(Qt::black);
 
     QPainter painter(&result);
 
-    for (int i = 0; i < count; ++i)
-    {
-        const QImage fitted = images[i].scaled(cell, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-        const int x = (i % columns) * cell.width() + (cell.width() - fitted.width()) / 2;
-        const int y = (i / columns) * cell.height() + (cell.height() - fitted.height()) / 2;
-
-        painter.drawImage(x, y, fitted);
-    }
+    for (const Part& part : parts)
+        painter.drawImage(part.rect.translated(-bounds.topLeft()), part.image);
 
     return result;
 }
