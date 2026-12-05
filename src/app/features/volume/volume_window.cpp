@@ -448,12 +448,25 @@ void VolumeWindow::setupDocks()
                            "voxels."));
     mipDock->setWidget(projectionView_);
 
+    // Also emitted when the tab of the dock is selected or not.
+    connect(mipDock, &QDockWidget::visibilityChanged, this,
+            [this](bool visible)
+            {
+                mipShown_ = visible;
+            });
+
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
     auto* viewer3dDock = new QDockWidget(tr("3D"), this);
     viewer3dDock->setObjectName("volume_dock_3d");
 
     view3d_ = new Volume3DPanel(viewer3dDock);
     viewer3dDock->setWidget(view3d_);
+
+    connect(viewer3dDock, &QDockWidget::visibilityChanged, this,
+            [this](bool visible)
+            {
+                view3dShown_ = visible;
+            });
 #endif
 
     contrastControl_ = new ContrastControl(this);
@@ -1314,7 +1327,7 @@ void VolumeWindow::setupCapture()
     connect(projectionView_, &VolumeProjectionView::contourRefreshed, this,
             [this]
             {
-                if (captureController_->isAcceptingFrames() && projectionView_->isVisible())
+                if (captureController_->isAcceptingFrames() && mipShown_)
                     submitRecordingFrame(projectionView_->snapshot());
             });
 
@@ -1359,11 +1372,20 @@ QImage VolumeWindow::composedSnapshot() const
     for (const VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
         add(view, view->snapshotRect(), view->snapshot());
 
-    add(projectionView_, projectionView_->snapshotRect(), projectionView_->snapshot());
+    // One view of the volume as a whole: the 3D view when it is shown (it looks better), else
+    // the MIP view.
+    bool projectionAdded = false;
 
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    add(view3d_, view3d_->snapshotRect(), view3d_->snapshot());
+    if (view3dShown_)
+    {
+        add(view3d_, view3d_->snapshotRect(), view3d_->snapshot());
+        projectionAdded = true;
+    }
 #endif
+
+    if (!projectionAdded && mipShown_)
+        add(projectionView_, projectionView_->snapshotRect(), projectionView_->snapshot());
 
     if (parts.isEmpty())
         return {};

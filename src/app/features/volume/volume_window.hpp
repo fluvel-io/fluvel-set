@@ -218,6 +218,11 @@ private:
     QString sourceName_;
     std::optional<std::array<double, 3>> volumeOrigin_;
 
+    /// Whether the MIP and 3D views are the ones a tab shows (or are not hidden): the dock of a
+    /// view hidden behind another tab still says it is visible.
+    bool mipShown_{false};
+    bool view3dShown_{false};
+
     CaptureController* captureController_{nullptr};
     CaptureControlsWidget* captureWidget_{nullptr};
 
