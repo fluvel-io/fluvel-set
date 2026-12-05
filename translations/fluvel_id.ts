@@ -790,7 +790,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/capture_controller.cpp" line="234"/>
         <source>Snapshot queue is full.</source>
-        <translation>Antrean cuplikan layar penuh.</translation>
+        <translation>Antrean cuplikan penuh.</translation>
     </message>
 </context>
 <context>

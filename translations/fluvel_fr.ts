@@ -798,7 +798,7 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="49"/>
         <source>Take snapshot</source>
-        <translation>Prendre une capture d&apos;écran</translation>
+        <translation>Prendre une capture</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="74"/>
@@ -831,7 +831,7 @@ R : %3  G : %4  B : %5</translation>
     <message>
         <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="66"/>
         <source>Snapshot saved: %1</source>
-        <translation>Capture d’écran sauvegardée : %1</translation>
+        <translation>Capture enregistrée : %1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="85"/>
@@ -1880,7 +1880,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="180"/>
         <source>Snapshots</source>
-        <translation>Captures d&apos;écran</translation>
+        <translation>Captures</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
@@ -2045,7 +2045,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="472"/>
         <source>Select snapshot directory</source>
-        <translation>Sélectionner le répertoire des captures d&apos;écran</translation>
+        <translation>Sélectionner le répertoire des captures</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
@@ -2518,7 +2518,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/core/snapshot_worker.cpp" line="81"/>
         <source>Failed to save snapshot: %1</source>
-        <translation>Impossible d&apos;enregistrer la capture d&apos;écran : %1</translation>
+        <translation>Impossible d’enregistrer la capture : %1</translation>
     </message>
 </context>
 <context>

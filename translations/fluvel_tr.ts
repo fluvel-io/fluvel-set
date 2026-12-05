@@ -790,7 +790,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/core/capture_controller.cpp" line="234"/>
         <source>Snapshot queue is full.</source>
-        <translation>Ekran görüntüsü kuyruğu dolu.</translation>
+        <translation>Anlık görüntü kuyruğu dolu.</translation>
     </message>
 </context>
 <context>
@@ -798,7 +798,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="49"/>
         <source>Take snapshot</source>
-        <translation>Ekran görüntüsü al</translation>
+        <translation>Anlık görüntü al</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="74"/>
@@ -831,7 +831,7 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="66"/>
         <source>Snapshot saved: %1</source>
-        <translation>Ekran görüntüsü kaydedildi: %1</translation>
+        <translation>Anlık görüntü kaydedildi: %1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="85"/>
@@ -1880,7 +1880,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="180"/>
         <source>Snapshots</source>
-        <translation>Ekran görüntüleri</translation>
+        <translation>Anlık görüntüler</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
@@ -2045,7 +2045,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="472"/>
         <source>Select snapshot directory</source>
-        <translation>Ekran görüntüsü dizinini seç</translation>
+        <translation>Anlık görüntü dizinini seç</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
@@ -2518,7 +2518,7 @@ rtsp://192.168.1.110:1935/live</translation>
     <message>
         <location filename="../src/app/core/snapshot_worker.cpp" line="81"/>
         <source>Failed to save snapshot: %1</source>
-        <translation>Ekran görüntüsü kaydedilemedi: %1</translation>
+        <translation>Anlık görüntü kaydedilemedi: %1</translation>
     </message>
 </context>
 <context>
