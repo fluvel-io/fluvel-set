@@ -3148,145 +3148,95 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeAlgoSettingsWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="45"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
         <translation>6 连通（面）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="47"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
         <translation>18 连通（面和边）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
         <translation>26 连通（面、边和角）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="52"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
         <translation>定义用于表面连通性的体素邻域（6、18 或 26 个邻居）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="57"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
         <translation>连通性：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="117"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
         <translation>循环 1 – 数据驱动演化</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="120"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
         <translation>数据驱动演化的迭代次数（循环 1）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="121"/>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="141"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
         <translation> 次迭代</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
         <translation>外部同质性准则的权重。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
         <translation>内部同质性准则的权重。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
         <translation>Na：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="131"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
         <translation>λout：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="132"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
         <translation>λin：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="136"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
         <translation>循环 2 - 内部平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="140"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
         <translation>内部平滑的迭代次数（循环 2）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="144"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
         <translation>内部平滑时用于多数表决的邻域半径。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="148"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
         <translation>Ns：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="149"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
         <translation>半径：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
-        <source>Custom start</source>
-        <translation>自定义起点</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
-        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
-        <translation>从您放置的椭球开始分割，而不是从填满体数据的默认椭球开始。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="77"/>
-        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
-        <translation>椭球在该轴上的中心，单位为已加载体数据的体素。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
-        <source>Use the current point</source>
-        <translation>使用当前点</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="84"/>
-        <source>Take the point that the three slice views show as the center.</source>
-        <translation>将三个切片视图所显示的点作为中心。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="86"/>
-        <source>Middle of the volume</source>
-        <translation>体数据中央</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
-        <source>Put the center in the middle of the volume.</source>
-        <translation>将中心置于体数据的中央。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="97"/>
-        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
-        <translation>椭球在每个轴上的大小，以体数据大小的百分比表示（80 % 为默认椭球）。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="102"/>
-        <source>Center: </source>
-        <translation>中心：</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="104"/>
-        <source>Size: </source>
-        <translation>大小：</translation>
     </message>
 </context>
 <context>
@@ -3335,6 +3285,59 @@ The source stream may have stalled or become unavailable.</source>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>显示的体数据</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeInitSettingsWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="23"/>
+        <source>Custom start</source>
+        <translation>自定义起点</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="26"/>
+        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
+        <translation>从您放置的椭球开始分割，而不是从填满体数据的默认椭球开始。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="40"/>
+        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
+        <translation>椭球在该轴上的中心，单位为已加载体数据的体素。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="46"/>
+        <source>Use the current point</source>
+        <translation>使用当前点</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="47"/>
+        <source>Take the point that the three slice views show as the center.</source>
+        <translation>将三个切片视图所显示的点作为中心。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="49"/>
+        <source>Middle of the volume</source>
+        <translation>体数据中央</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="50"/>
+        <source>Put the center in the middle of the volume.</source>
+        <translation>将中心置于体数据的中央。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="60"/>
+        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
+        <translation>椭球在每个轴上的大小，以体数据大小的百分比表示（80 % 为默认椭球）。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="65"/>
+        <source>Center: </source>
+        <translation>中心：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="67"/>
+        <source>Size: </source>
+        <translation>大小：</translation>
     </message>
 </context>
 <context>
@@ -3678,49 +3681,54 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="37"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="38"/>
         <source>Volume session settings</source>
         <translation>体数据会话设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="90"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
         <source>Preprocess</source>
         <translation>预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="94"/>
         <source>Algorithm</source>
         <translation>算法</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="105"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="108"/>
         <source>Source</source>
         <translation>原始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="106"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="109"/>
         <source>Preprocessed</source>
         <translation>已预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="122"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="125"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="123"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="126"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>预处理前后体数据的一个轴向切片。每次更改时噪声都会重新生成。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="176"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="179"/>
         <source>Computing...</source>
         <translation>正在计算...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="194"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="197"/>
         <source>Slice %1 – %2 ms</source>
         <translation>切片 %1 – %2 毫秒</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="93"/>
+        <source>Initialization</source>
+        <translation>初始化</translation>
     </message>
 </context>
 <context>

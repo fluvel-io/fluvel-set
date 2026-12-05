@@ -3148,145 +3148,95 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
 <context>
     <name>fluvel::VolumeAlgoSettingsWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="45"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
         <translation>6-terhubung (sisi)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="47"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
         <translation>18-terhubung (sisi dan rusuk)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
         <translation>26-terhubung (sisi, rusuk, dan sudut)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="52"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
         <translation>Menentukan lingkungan sebuah voxel yang digunakan untuk konektivitas permukaan (6, 18, atau 26 tetangga).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="57"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
         <translation>Konektivitas: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="117"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
         <translation>Siklus 1 – Evolusi berbasis data</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="120"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
         <translation>Jumlah iterasi evolusi berbasis data (siklus 1).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="121"/>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="141"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
         <translation> iterasi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
         <translation>Bobot kriteria homogenitas luar.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
         <translation>Bobot kriteria homogenitas dalam.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
         <translation>Na: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="131"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="132"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="136"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
         <translation>Siklus 2 - Penghalusan dalam</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="140"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
         <translation>Jumlah iterasi penghalusan dalam (siklus 2).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="144"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
         <translation>Radius lingkungan yang digunakan untuk pemungutan suara mayoritas selama penghalusan internal.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="148"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
         <translation>Ns: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="149"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
         <translation>Radius: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
-        <source>Custom start</source>
-        <translation>Awal kustom</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
-        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
-        <translation>Memulai segmentasi dari elipsoid yang Anda tempatkan, bukan elipsoid bawaan yang memenuhi volume.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="77"/>
-        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
-        <translation>Pusat elipsoid pada sumbu ini, dalam voxel volume yang dimuat.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
-        <source>Use the current point</source>
-        <translation>Gunakan titik saat ini</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="84"/>
-        <source>Take the point that the three slice views show as the center.</source>
-        <translation>Menjadikan titik yang ditampilkan ketiga tampilan irisan sebagai pusat.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="86"/>
-        <source>Middle of the volume</source>
-        <translation>Tengah volume</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
-        <source>Put the center in the middle of the volume.</source>
-        <translation>Menempatkan pusat di tengah volume.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="97"/>
-        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
-        <translation>Ukuran elipsoid pada setiap sumbu, sebagai persentase ukuran volume (80 % adalah elipsoid bawaan).</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="102"/>
-        <source>Center: </source>
-        <translation>Pusat: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="104"/>
-        <source>Size: </source>
-        <translation>Ukuran: </translation>
     </message>
 </context>
 <context>
@@ -3335,6 +3285,59 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Volume yang ditampilkan</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeInitSettingsWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="23"/>
+        <source>Custom start</source>
+        <translation>Awal kustom</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="26"/>
+        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
+        <translation>Memulai segmentasi dari elipsoid yang Anda tempatkan, bukan elipsoid bawaan yang memenuhi volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="40"/>
+        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
+        <translation>Pusat elipsoid pada sumbu ini, dalam voxel volume yang dimuat.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="46"/>
+        <source>Use the current point</source>
+        <translation>Gunakan titik saat ini</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="47"/>
+        <source>Take the point that the three slice views show as the center.</source>
+        <translation>Menjadikan titik yang ditampilkan ketiga tampilan irisan sebagai pusat.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="49"/>
+        <source>Middle of the volume</source>
+        <translation>Tengah volume</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="50"/>
+        <source>Put the center in the middle of the volume.</source>
+        <translation>Menempatkan pusat di tengah volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="60"/>
+        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
+        <translation>Ukuran elipsoid pada setiap sumbu, sebagai persentase ukuran volume (80 % adalah elipsoid bawaan).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="65"/>
+        <source>Center: </source>
+        <translation>Pusat: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="67"/>
+        <source>Size: </source>
+        <translation>Ukuran: </translation>
     </message>
 </context>
 <context>
@@ -3678,49 +3681,54 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="37"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="38"/>
         <source>Volume session settings</source>
         <translation>Pengaturan sesi volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="90"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
         <source>Preprocess</source>
         <translation>Prapemrosesan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="94"/>
         <source>Algorithm</source>
         <translation>Algoritma</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="105"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="108"/>
         <source>Source</source>
         <translation>Asli</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="106"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="109"/>
         <source>Preprocessed</source>
         <translation>Terproses awal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="122"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="125"/>
         <source>Preview</source>
         <translation>Pratinjau</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="123"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="126"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>Irisan aksial volume, sebelum dan sesudah praproses. Derau dibangkitkan ulang pada setiap perubahan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="176"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="179"/>
         <source>Computing...</source>
         <translation>Menghitung...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="194"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="197"/>
         <source>Slice %1 – %2 ms</source>
         <translation>Irisan %1 – %2 md</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="93"/>
+        <source>Initialization</source>
+        <translation>Inisialisasi</translation>
     </message>
 </context>
 <context>

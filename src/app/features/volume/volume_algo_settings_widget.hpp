@@ -9,10 +9,7 @@
 
 #include <QWidget>
 
-#include <array>
-
 class QComboBox;
-class QPushButton;
 class QGroupBox;
 class QSpinBox;
 
@@ -42,14 +39,6 @@ public:
      */
     explicit VolumeAlgoSettingsWidget(VolumeComputeConfig& config, QWidget* parent = nullptr);
 
-    /**
-     * @brief Gives what the custom start needs to know about the volume.
-     *
-     * @param extents Size of the loaded volume, in voxels (the range of the center).
-     * @param cursor Point that the slice views show, in voxels of the loaded volume.
-     */
-    void setVolumeContext(const std::array<int, 3>& extents, const std::array<int, 3>& cursor);
-
     /// Applies the current UI values to the configuration.
     void accept();
 
@@ -68,17 +57,6 @@ private:
     QGroupBox* internalSpeedGroupbox_{nullptr};
     QSpinBox* nsSpin_{nullptr};
     QSpinBox* diskRadiusSpin_{nullptr};
-
-    QGroupBox* startGroupbox_{nullptr};
-    std::array<QSpinBox*, 3> centerSpins_{};
-    QSpinBox* startSizeSpin_{nullptr};
-
-    /// The loaded volume and the point of the slice views, in its voxels (empty: unknown).
-    std::array<int, 3> volumeExtents_{0, 0, 0};
-    std::array<int, 3> cursor_{-1, -1, -1};
-
-    /// Puts the center in the middle of the volume.
-    void centerOnVolume();
 };
 
 } // namespace fluvel

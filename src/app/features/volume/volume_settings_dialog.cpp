@@ -5,6 +5,7 @@
 
 #include "animated_tab_widget.hpp"
 #include "volume_algo_settings_widget.hpp"
+#include "volume_init_settings_widget.hpp"
 #include "volume_preprocess_widget.hpp"
 #include "volume_preview_worker.hpp"
 
@@ -64,10 +65,11 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
 #endif
 
     preprocessWidget_ = new VolumePreprocessWidget(editedConfig_, this);
+    initWidget_ = new VolumeInitSettingsWidget(editedConfig_, this);
     algoWidget_ = new VolumeAlgoSettingsWidget(editedConfig_, this);
 
     if (volume_ && !volume_->isEmpty())
-        algoWidget_->setVolumeContext({volume_->width(), volume_->height(), volume_->depth()},
+        initWidget_->setVolumeContext({volume_->width(), volume_->height(), volume_->depth()},
                                       cursor);
 
     // The preprocessing may be taller than the dialog: its tab scrolls.
@@ -88,6 +90,7 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
     tabBar->setElideMode(Qt::ElideNone);
 
     tabs->addTab(preprocessScroll, tr("Preprocess"));
+    tabs->addTab(initWidget_, tr("Initialization"));
     tabs->addTab(algoWidget_, tr("Algorithm"));
 
     // Preview of the preprocessing: the same axial slice before and after.
@@ -226,6 +229,7 @@ void VolumeSettingsDialog::resizeEvent(QResizeEvent* event)
 void VolumeSettingsDialog::accept()
 {
     preprocessWidget_->accept();
+    initWidget_->accept();
     algoWidget_->accept();
 
     committedConfig_ = editedConfig_;
@@ -238,6 +242,7 @@ void VolumeSettingsDialog::reject()
 {
     editedConfig_ = committedConfig_;
     preprocessWidget_->reject();
+    initWidget_->reject();
     algoWidget_->reject();
 
     QDialog::reject();
@@ -247,6 +252,7 @@ void VolumeSettingsDialog::restoreToDefaults()
 {
     editedConfig_ = {}; // reset to the struct defaults
     preprocessWidget_->reject();
+    initWidget_->reject();
     algoWidget_->reject(); // resync the UI
 
     if (volume_)

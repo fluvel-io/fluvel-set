@@ -29,6 +29,8 @@ Configuration
 
 .. doxygenfile:: volume_algo_settings_widget.hpp
 
+.. doxygenfile:: volume_init_settings_widget.hpp
+
 .. doxygenfile:: volume_preprocess_widget.hpp
 
 .. doxygenfile:: volume_display_widget.hpp

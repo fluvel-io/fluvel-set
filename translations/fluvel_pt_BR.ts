@@ -3148,145 +3148,95 @@ O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
 <context>
     <name>fluvel::VolumeAlgoSettingsWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="45"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
         <source>6-connected (faces)</source>
         <translation>6-conexa (faces)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="47"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
         <source>18-connected (faces and edges)</source>
         <translation>18-conexa (faces e arestas)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
         <source>26-connected (faces, edges and corners)</source>
         <translation>26-conexa (faces, arestas e vértices)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="52"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
         <translation>Define a vizinhança de um voxel usada para a conectividade da superfície (6, 18 ou 26 vizinhos).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="57"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
         <source>Connectivity: </source>
         <translation>Conectividade: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="117"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
         <source>Cycle 1 – Data-driven evolution</source>
         <translation>Ciclo 1 – Evolução guiada pelos dados</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="120"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
         <translation>Número de iterações da evolução guiada pelos dados (ciclo 1).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="121"/>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="141"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
         <source> iterations</source>
         <translation> iterações</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
         <source>Weight of the outside homogeneity criterion.</source>
         <translation>Peso do critério de homogeneidade externa.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
         <source>Weight of the inside homogeneity criterion.</source>
         <translation>Peso do critério de homogeneidade interna.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
         <source>Na: </source>
         <translation>Na: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="131"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="132"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="136"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
         <source>Cycle 2 - Internal smoothing</source>
         <translation>Ciclo 2 - Suavização interna</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="140"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
         <translation>Número de iterações de suavização interna (ciclo 2).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="144"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
         <translation>Raio da vizinhança usada para a votação por maioria durante a suavização interna.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="148"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
         <source>Ns: </source>
         <translation>Ns: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="149"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
         <source>Radius: </source>
         <translation>Raio: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
-        <source>Custom start</source>
-        <translation>Início personalizado</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
-        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
-        <translation>Inicia a segmentação a partir de um elipsoide que você posiciona, em vez do elipsoide padrão que preenche o volume.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="77"/>
-        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
-        <translation>Centro do elipsoide neste eixo, em voxels do volume carregado.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
-        <source>Use the current point</source>
-        <translation>Usar o ponto atual</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="84"/>
-        <source>Take the point that the three slice views show as the center.</source>
-        <translation>Usa como centro o ponto mostrado pelas três vistas de corte.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="86"/>
-        <source>Middle of the volume</source>
-        <translation>Meio do volume</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
-        <source>Put the center in the middle of the volume.</source>
-        <translation>Coloca o centro no meio do volume.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="97"/>
-        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
-        <translation>Tamanho do elipsoide em cada eixo, como porcentagem do tamanho do volume (80 % é o elipsoide padrão).</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="102"/>
-        <source>Center: </source>
-        <translation>Centro: </translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="104"/>
-        <source>Size: </source>
-        <translation>Tamanho: </translation>
     </message>
 </context>
 <context>
@@ -3335,6 +3285,59 @@ O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="75"/>
         <source>Volume shown</source>
         <translation>Volume exibido</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VolumeInitSettingsWidget</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="23"/>
+        <source>Custom start</source>
+        <translation>Início personalizado</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="26"/>
+        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
+        <translation>Inicia a segmentação a partir de um elipsoide que você posiciona, em vez do elipsoide padrão que preenche o volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="40"/>
+        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
+        <translation>Centro do elipsoide neste eixo, em voxels do volume carregado.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="46"/>
+        <source>Use the current point</source>
+        <translation>Usar o ponto atual</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="47"/>
+        <source>Take the point that the three slice views show as the center.</source>
+        <translation>Usa como centro o ponto mostrado pelas três vistas de corte.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="49"/>
+        <source>Middle of the volume</source>
+        <translation>Meio do volume</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="50"/>
+        <source>Put the center in the middle of the volume.</source>
+        <translation>Coloca o centro no meio do volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="60"/>
+        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
+        <translation>Tamanho do elipsoide em cada eixo, como porcentagem do tamanho do volume (80 % é o elipsoide padrão).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="65"/>
+        <source>Center: </source>
+        <translation>Centro: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_init_settings_widget.cpp" line="67"/>
+        <source>Size: </source>
+        <translation>Tamanho: </translation>
     </message>
 </context>
 <context>
@@ -3678,49 +3681,54 @@ O fluxo da fonte pode ter parado ou não estar mais disponível.</translation>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="37"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="38"/>
         <source>Volume session settings</source>
         <translation>Configurações da sessão de volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="90"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
         <source>Preprocess</source>
         <translation>Pré-processamento</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="94"/>
         <source>Algorithm</source>
         <translation>Algoritmo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="105"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="108"/>
         <source>Source</source>
         <translation>Original</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="106"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="109"/>
         <source>Preprocessed</source>
         <translation>Pré-processada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="122"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="125"/>
         <source>Preview</source>
         <translation>Pré-visualização</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="123"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="126"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>Um corte axial do volume, antes e depois do pré-processamento. Os ruídos são gerados de novo a cada alteração.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="176"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="179"/>
         <source>Computing...</source>
         <translation>Calculando...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="194"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="197"/>
         <source>Slice %1 – %2 ms</source>
         <translation>Corte %1 – %2 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="93"/>
+        <source>Initialization</source>
+        <translation>Inicialização</translation>
     </message>
 </context>
 <context>

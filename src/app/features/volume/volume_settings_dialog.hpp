@@ -25,6 +25,7 @@ namespace fluvel
 
 class AnyVolume;
 class VolumeAlgoSettingsWidget;
+class VolumeInitSettingsWidget;
 class VolumePreprocessWidget;
 class VolumePreviewWorker;
 
@@ -98,6 +99,7 @@ private:
     void updatePreviewImages();
 
     VolumePreprocessWidget* preprocessWidget_{nullptr};
+    VolumeInitSettingsWidget* initWidget_{nullptr};
     VolumeAlgoSettingsWidget* algoWidget_{nullptr};
     QDialogButtonBox* dialogButtons_{nullptr};
 
