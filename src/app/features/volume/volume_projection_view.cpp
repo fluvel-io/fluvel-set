@@ -394,6 +394,17 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
                                "of a scan."),
                             Qt::ToolTipRole);
 
+    paletteCombo_ = createPaletteCombo(this);
+    selectPalette(paletteCombo_, palette_);
+
+    connect(paletteCombo_, &QComboBox::activated, this,
+            [this]
+            {
+                const VolumePalette palette = selectedPalette(paletteCombo_);
+                setPalette(palette);
+                emit paletteChanged(palette);
+            });
+
     strengthSlider_ = new QSlider(Qt::Horizontal, this);
     strengthSlider_->setRange(0, 100);
 
@@ -427,6 +438,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     auto* modeRow = new QHBoxLayout;
     modeRow->addWidget(imageCheck_);
     modeRow->addWidget(modeCombo_);
+    modeRow->addWidget(paletteCombo_);
     modeRow->addWidget(strengthSlider_, 1);
     modeRow->addWidget(strengthLabel_);
 
@@ -524,6 +536,7 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
 void VolumeProjectionView::setPalette(VolumePalette palette)
 {
     palette_ = palette;
+    selectPalette(paletteCombo_, palette);
     updateCanvas();
 }
 

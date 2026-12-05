@@ -67,6 +67,9 @@ signals:
     /// See Volume3DView::toggleFullscreenRequested().
     void toggleFullscreenRequested();
 
+    /// Emitted when the user chooses other colors with the combo of the view.
+    void paletteChanged(VolumePalette palette);
+
 private:
     Render3DMode mode() const;
 
@@ -81,6 +84,7 @@ private:
 
     Volume3DView* view_{nullptr};
     QComboBox* modeCombo_{nullptr};
+    QComboBox* paletteCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};
     QLabel* strengthLabel_{nullptr};
     QSlider* shellSlider_{nullptr};

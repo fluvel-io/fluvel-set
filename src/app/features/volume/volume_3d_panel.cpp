@@ -14,6 +14,7 @@
 #include <QVBoxLayout>
 
 #include "volume_cursor.hpp"
+#include "volume_palette.hpp"
 
 #include <algorithm>
 
@@ -73,6 +74,16 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
                                "be seen through each other."),
                             Qt::ToolTipRole);
 
+    paletteCombo_ = createPaletteCombo(this);
+
+    connect(paletteCombo_, &QComboBox::activated, this,
+            [this]
+            {
+                const VolumePalette palette = selectedPalette(paletteCombo_);
+                setPalette(palette);
+                emit paletteChanged(palette);
+            });
+
     strengthSlider_ = new QSlider(Qt::Horizontal, this);
     strengthSlider_->setRange(0, 100);
 
@@ -110,6 +121,7 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
     auto* modeRow = new QHBoxLayout;
     modeRow->addWidget(imageCheck_);
     modeRow->addWidget(modeCombo_);
+    modeRow->addWidget(paletteCombo_);
     modeRow->addWidget(strengthSlider_, 1);
     modeRow->addWidget(strengthLabel_);
 
@@ -421,6 +433,7 @@ QImage Volume3DPanel::renderedImage(int side) const
 
 void Volume3DPanel::setPalette(VolumePalette palette)
 {
+    selectPalette(paletteCombo_, palette);
     view_->setPalette(palette);
 }
 

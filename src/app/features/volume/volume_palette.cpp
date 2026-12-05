@@ -3,11 +3,50 @@
 
 #include "volume_palette.hpp"
 
+#include <QComboBox>
+#include <QCoreApplication>
+#include <QSignalBlocker>
+
 #include <algorithm>
 #include <cmath>
 
 namespace fluvel
 {
+
+QComboBox* createPaletteCombo(QWidget* parent)
+{
+    // The texts keep the context they had when the combo was in the window.
+    const auto text = [](const char* source)
+    {
+        return QCoreApplication::translate("fluvel::VolumeWindow", source);
+    };
+
+    auto* combo = new QComboBox(parent);
+    combo->addItem(text("Gray"), static_cast<int>(VolumePalette::Gray));
+    combo->addItem(text("Anatomy"), static_cast<int>(VolumePalette::Anatomy));
+    combo->addItem(text("Anatomy CT"), static_cast<int>(VolumePalette::AnatomyCt));
+    combo->addItem(text("Anatomy MRI"), static_cast<int>(VolumePalette::AnatomyMri));
+    combo->addItem(text("Fire"), static_cast<int>(VolumePalette::Fire));
+    combo->addItem(text("Ice"), static_cast<int>(VolumePalette::Ice));
+    combo->addItem(text("Spectrum"), static_cast<int>(VolumePalette::Spectrum));
+    combo->setToolTip(
+        text("Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to "
+             "choose between CT (the colors follow the tissues) and MRI (the colors follow the "
+             "intensity window)."));
+
+    return combo;
+}
+
+void selectPalette(QComboBox* combo, VolumePalette palette)
+{
+    const QSignalBlocker blocker(combo);
+    combo->setCurrentIndex(std::max(0, combo->findData(static_cast<int>(palette))));
+}
+
+VolumePalette selectedPalette(const QComboBox* combo)
+{
+    return static_cast<VolumePalette>(combo->currentData().toInt());
+}
 
 bool looksLikeCt(const AnyVolume& volume)
 {

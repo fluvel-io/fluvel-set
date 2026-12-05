@@ -33,7 +33,6 @@
 
 #include <QAction>
 #include <QCloseEvent>
-#include <QComboBox>
 #include <QDir>
 #include <QDockWidget>
 #include <QDragEnterEvent>
@@ -488,33 +487,12 @@ void VolumeWindow::setupDocks()
 
     // The settings of the display form a panel on the right, as in the image and video windows,
     // from the first thing to set to the last: the intensity window (without it the image can be
-    // black or white, and nothing else can be checked), the colors, the volume shown, then the
-    // contours. The docks are for the views.
-    paletteCombo_ = new QComboBox(this);
-    paletteCombo_->addItem(tr("Gray"), static_cast<int>(VolumePalette::Gray));
-    paletteCombo_->addItem(tr("Anatomy"), static_cast<int>(VolumePalette::Anatomy));
-    paletteCombo_->addItem(tr("Anatomy CT"), static_cast<int>(VolumePalette::AnatomyCt));
-    paletteCombo_->addItem(tr("Anatomy MRI"), static_cast<int>(VolumePalette::AnatomyMri));
-    paletteCombo_->addItem(tr("Fire"), static_cast<int>(VolumePalette::Fire));
-    paletteCombo_->addItem(tr("Ice"), static_cast<int>(VolumePalette::Ice));
-    paletteCombo_->addItem(tr("Spectrum"), static_cast<int>(VolumePalette::Spectrum));
-    paletteCombo_->setToolTip(
-        tr("Colors of the image, in the MIP and the 3D view. Anatomy looks at the values to "
-           "choose between CT (the colors follow the tissues) and MRI (the colors follow the "
-           "intensity window)."));
-
-    paletteCombo_->setCurrentIndex(
-        std::max(0, paletteCombo_->findData(QSettings().value(
-                        "volume/palette", static_cast<int>(VolumePalette::Anatomy)))));
-
-    auto* paletteRow = new QHBoxLayout;
-    paletteRow->addWidget(new QLabel(tr("Colors:")));
-    paletteRow->addWidget(paletteCombo_, 1);
-
+    // black or white, and nothing else can be checked), the volume shown, then the contours. The
+    // docks are for the views; the colors are chosen in the MIP and in the 3D view, which they
+    // concern.
     auto* intensityGroup = new QGroupBox(tr("Intensity window"));
     auto* intensityLayout = new QVBoxLayout(intensityGroup);
     intensityLayout->addWidget(contrastControl_);
-    intensityLayout->addLayout(paletteRow);
 
     // The display widget holds its own groups: the volume shown, the outer and the inner boundary.
     auto* panel = new QWidget;
@@ -596,25 +574,29 @@ void VolumeWindow::setupDocks()
     connect(projectionView_, &VolumeProjectionView::windowDragged, contrastControl_,
             &ContrastControl::dragWindow);
 
-    // The colors of the image, in the MIP and in the 3D view (the slices stay gray).
-    const auto applyPalette = [this](int index)
+    // The colors of the image, in the MIP and in the 3D view (the slices stay gray): the two views
+    // have a combo each, which show the same colors.
+    const auto applyPalette = [this](VolumePalette palette)
     {
-        const auto palette = static_cast<VolumePalette>(paletteCombo_->itemData(index).toInt());
-
         projectionView_->setPalette(palette);
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
         view3d_->setPalette(palette);
 #endif
     };
 
-    applyPalette(paletteCombo_->currentIndex());
+    applyPalette(static_cast<VolumePalette>(
+        QSettings().value("volume/palette", static_cast<int>(VolumePalette::Anatomy)).toInt()));
 
-    connect(paletteCombo_, &QComboBox::activated, this,
-            [this, applyPalette](int index)
-            {
-                QSettings().setValue("volume/palette", paletteCombo_->itemData(index));
-                applyPalette(index);
-            });
+    const auto choosePalette = [applyPalette](VolumePalette palette)
+    {
+        QSettings().setValue("volume/palette", static_cast<int>(palette));
+        applyPalette(palette);
+    };
+
+    connect(projectionView_, &VolumeProjectionView::paletteChanged, this, choosePalette);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    connect(view3d_, &Volume3DPanel::paletteChanged, this, choosePalette);
+#endif
 
     connect(contrastControl_, &ContrastControl::windowChanged, this,
             [this](const fluvel_ip::VoxelWindow& window)

@@ -141,6 +141,9 @@ signals:
     /// Emitted by a double click on the image: the window maximizes this view (or restores it).
     void toggleFullscreenRequested();
 
+    /// Emitted when the user chooses other colors with the combo of the view.
+    void paletteChanged(VolumePalette palette);
+
     /// Emitted while the right button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);
 
@@ -280,6 +283,7 @@ private:
     QRadioButton* obliqueButton_{nullptr};
     std::array<QRadioButton*, 3> buttons_{};
     QComboBox* modeCombo_{nullptr};
+    QComboBox* paletteCombo_{nullptr};
     QSlider* strengthSlider_{nullptr};
     QLabel* strengthLabel_{nullptr};
     QTimer* settleTimer_{nullptr};

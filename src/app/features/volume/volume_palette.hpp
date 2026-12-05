@@ -12,6 +12,9 @@
 #include <cstddef>
 #include <vector>
 
+class QComboBox;
+class QWidget;
+
 namespace fluvel
 {
 
@@ -31,6 +34,22 @@ enum class VolumePalette : int
                     ///< fat, soft tissue, vessels, bone) whatever the contrast window.
     AnatomyMri = 6, ///< Anatomy for an MRI: dark red, rose, pink, ivory over the contrast window.
 };
+
+/**
+ * @brief Combo box listing the palettes, each with its VolumePalette as data.
+ *
+ * The MIP view and the 3D view each have one, next to their rendering mode: the colors only
+ * concern them (the slices stay gray).
+ */
+[[nodiscard]]
+QComboBox* createPaletteCombo(QWidget* parent);
+
+/// Makes @p combo show @p palette, without any signal.
+void selectPalette(QComboBox* combo, VolumePalette palette);
+
+/// The palette shown by @p combo.
+[[nodiscard]]
+VolumePalette selectedPalette(const QComboBox* combo);
 
 /// A color of a palette and its place from 0 (black) to 1 (white).
 struct PaletteStop

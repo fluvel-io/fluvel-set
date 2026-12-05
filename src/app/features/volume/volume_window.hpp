@@ -26,7 +26,6 @@ class QDragMoveEvent;
 class QDropEvent;
 class QAction;
 class QTimer;
-class QComboBox;
 class QDockWidget;
 class QShortcut;
 class QLabel;
@@ -254,7 +253,6 @@ private:
     QWidget* panelContent_{nullptr};
     QAction* displayPanelAct_{nullptr};
     bool panelShown_{true};
-    QComboBox* paletteCombo_{nullptr};
     QVariantAnimation* panelAnimation_{nullptr};
     int panelWidth_{0};
 
