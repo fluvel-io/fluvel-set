@@ -9,6 +9,6 @@ Python Bindings
 
 .. doxygenfile:: active_contour_py.hpp
 
-.. doxygenfile:: hausdorff_py.hpp
+.. doxygenfile:: mask_comparison_py.hpp
 
 .. doxygenfile:: py_validation.hpp

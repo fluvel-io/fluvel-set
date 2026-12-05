@@ -110,7 +110,7 @@ for reproducibility and long-term experimentation.
 
 - Region-based active contour evolution
 - Images, real-time video and 3D volumes
-- Preprocessing and quantitative evaluation (Hausdorff distance, Dice coefficient)
+- Preprocessing and quantitative evaluation (Dice, Jaccard, Hausdorff distance, HD95, ASSD)
 - Modular architecture for feature extensions
 - Qt-based visualization interface
 - Reproducible builds (CMake, Flatpak, AppImage)
@@ -159,7 +159,6 @@ fluvel-set/
 │
 ├── examples/                      # Python examples demonstrating Fluvel IP features
 │   ├── filtering/                 # Image filtering examples and experiments
-│   ├── hausdorff/                 # Shape comparison and Hausdorff distance examples
 │   ├── segmentation/              # Active contour segmentation examples
 │   ├── workflow/                  # Complete processing pipeline examples
 │   ├── resources/                 # Shared datasets and images used by examples
@@ -327,10 +326,12 @@ Image conventions of the Python functions:
   is not RGB: with the default settings, the result is the same either way.
 - Results have the same shape as the input image.
 - Segmentation results provide the contour points and the region mask (`result.mask`).
-- `hausdorff_metrics` returns exact distances (Hausdorff, modified, quantile) in absolute
-  pixel coordinates, like MONAI or MedPy. Use `align_centroids=True` to ignore the
-  translation between the contours and measure the difference of shape only. The
-  quantile is taken in each direction (nearest rank) and the larger value is kept.
+- `compare_masks(mask_a, mask_b)` compares two masks of the same size (uint8, a pixel is
+  inside when it is not 0), for example `result.mask` and a reference. It returns Dice,
+  Jaccard, the areas, and the exact Hausdorff distance, HD95 and ASSD between the contours,
+  in pixels and in absolute coordinates, like MONAI or MedPy. The application gives the same
+  values in its *Compare masks* window. The quantile is taken in each direction (nearest
+  rank) and the larger value is kept.
 
 Run the tests (requires `pytest`):
 

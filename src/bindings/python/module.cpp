@@ -6,7 +6,7 @@
 
 #include "active_contour_py.hpp"
 #include "filtering_py.hpp"
-#include "hausdorff_py.hpp"
+#include "mask_comparison_py.hpp"
 #include "noise_py.hpp"
 
 // Provided by CMake (see src/bindings/python/CMakeLists.txt).
@@ -25,7 +25,7 @@ PYBIND11_MODULE(fluvel, m)
     bindNoise(m);
     bindFiltering(m);
     bindActiveContour(m);
-    bindHausdorff(m);
+    bindMaskComparison(m);
 
     // Traceability of the build: version of the project and commit it was built from.
     m.attr("__version__") = FLUVEL_VERSION;

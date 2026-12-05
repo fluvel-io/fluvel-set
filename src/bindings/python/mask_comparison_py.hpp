@@ -8,7 +8,7 @@
 namespace py = pybind11;
 
 /**
- * @brief Register Hausdorff distance Python bindings.
+ * @brief Register the Python bindings that compare two masks.
  * @param m Python module to populate.
  */
-void bindHausdorff(py::module_& m);
+void bindMaskComparison(py::module_& m);

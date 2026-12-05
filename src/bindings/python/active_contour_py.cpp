@@ -555,28 +555,6 @@ py::array_t<uint8_t> maskToPyArray(const std::vector<uint8_t>& mask, int width, 
     return py::array_t<uint8_t>({height, width}, mask.data());
 }
 
-// 255 inside the contour (boundary included), 0 outside.
-std::vector<uint8_t> phiToMask(const fluvel_ip::DiscreteLevelSet& phi)
-{
-    std::vector<uint8_t> mask(static_cast<size_t>(phi.width()) * static_cast<size_t>(phi.height()));
-
-    for (int y = 0; y < phi.height(); ++y)
-    {
-        for (int x = 0; x < phi.width(); ++x)
-        {
-            const auto value = phi.at(x, y);
-
-            const bool inside = value == fluvel_ip::PhiValue::InsideRegion ||
-                                value == fluvel_ip::PhiValue::InteriorBoundary;
-
-            mask[static_cast<size_t>(y) * static_cast<size_t>(phi.width()) + static_cast<size_t>(x)] =
-                inside ? 255 : 0;
-        }
-    }
-
-    return mask;
-}
-
 ContourSet toContourSet(const RawContours& raw)
 {
     return ContourSet{contourToPyArray(raw.outer), contourToPyArray(raw.inner),
@@ -775,8 +753,9 @@ void bindActiveContour(py::module_& m)
 
                     ac.converge();
 
-                    return RawContours{ac.outerBoundary(), ac.innerBoundary(), phiToMask(ac.phi()),
-                                       ac.phi().width(), ac.phi().height()};
+                    return RawContours{ac.outerBoundary(), ac.innerBoundary(),
+                                       fluvel_ip::maskFromPhi(ac.phi()), ac.phi().width(),
+                                       ac.phi().height()};
                 });
 
             return toContourSet(raw);
@@ -822,8 +801,9 @@ void bindActiveContour(py::module_& m)
                 {
                     fluvel_ip::ContourData cd(img, connectivity);
 
-                    return RawContours{cd.outerBoundary(), cd.innerBoundary(), phiToMask(cd.phi()),
-                                       cd.phi().width(), cd.phi().height()};
+                    return RawContours{cd.outerBoundary(), cd.innerBoundary(),
+                                       fluvel_ip::maskFromPhi(cd.phi()), cd.phi().width(),
+                                       cd.phi().height()};
                 });
 
             return toContourSet(raw);

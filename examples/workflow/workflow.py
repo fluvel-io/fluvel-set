@@ -82,20 +82,10 @@ for image_path in sorted(dataset_dir.glob("*.png")):
     # Metrics
     #
 
-    metrics = fluvel.hausdorff_metrics(gt_contours.outer, result.outer, quantile=95)
-
-    # Region metrics, from the mask of the segmented region.
     cv2.imwrite(str(masks_dir / f"{image_path.stem}_result_mask.png"), result.mask)
 
-    result_region = result.mask > 0
-    gt_region = mask_gt > 0
-
-    intersection = np.logical_and(result_region, gt_region).sum()
-    union = np.logical_or(result_region, gt_region).sum()
-    total = result_region.sum() + gt_region.sum()
-
-    iou = intersection / union if union > 0 else 1.0
-    dice = 2.0 * intersection / total if total > 0 else 1.0
+    # Overlap and distances between the segmented region and the ground truth.
+    metrics = fluvel.compare_masks(result.mask, mask_gt, quantile=95)
 
     #
     # Overlay
@@ -116,12 +106,11 @@ for image_path in sorted(dataset_dir.glob("*.png")):
     rows.append(
         [
             image_path.stem,
-            f"{metrics.distance:.2f}",
-            f"{metrics.modified_distance:.2f}",
-            f"{metrics.quantile_distance:.2f}",
-            f"{metrics.centroids_distance:.2f}",
-            f"{dice:.4f}",
-            f"{iou:.4f}",
+            f"{metrics.hausdorff:.2f}",
+            f"{metrics.hausdorff_quantile:.2f}",
+            f"{metrics.assd:.2f}",
+            f"{metrics.dice:.4f}",
+            f"{metrics.jaccard:.4f}",
             f"{elapsed_ms:.0f}",
         ]
     )
@@ -139,9 +128,8 @@ with open(csv_path, "w", newline="") as f:
         [
             "image",
             "hausdorff",
-            "modified_hausdorff",
             "hd95",
-            "centroid_distance",
+            "assd",
             "dice",
             "iou",
             "runtime_ms",

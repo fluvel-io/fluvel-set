@@ -6,6 +6,10 @@
 #include <QCryptographicHash>
 #include <QPainter>
 
+#include <algorithm>
+#include <cstdint>
+#include <vector>
+
 namespace fluvel::qimage_utils
 {
 
@@ -40,15 +44,13 @@ QImage maskFromPhi(const fluvel_ip::DiscreteLevelSet& phi)
     const int width = phi.width();
     const int height = phi.height();
 
+    const std::vector<std::uint8_t> pixels = fluvel_ip::maskFromPhi(phi);
+
     QImage mask(width, height, QImage::Format_Grayscale8);
 
     for (int y = 0; y < height; ++y)
     {
-        uchar* line = mask.scanLine(y);
-        const auto* row = phi.data() + static_cast<std::size_t>(y) * width;
-
-        for (int x = 0; x < width; ++x)
-            line[x] = static_cast<int>(row[x]) < 0 ? 255 : 0;
+        std::copy_n(pixels.data() + static_cast<std::size_t>(y) * width, width, mask.scanLine(y));
     }
 
     return mask;

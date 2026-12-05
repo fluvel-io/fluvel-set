@@ -85,9 +85,6 @@ set(ip_src
     ${ANALYSIS_DIR}/hausdorff_distance.cpp
     ${ANALYSIS_DIR}/hausdorff_distance.hpp
 
-    ${ANALYSIS_DIR}/hausdorff_statistics.cpp
-    ${ANALYSIS_DIR}/hausdorff_statistics.hpp
-
     ${ANALYSIS_DIR}/mask_comparison.cpp
     ${ANALYSIS_DIR}/mask_comparison.hpp
 

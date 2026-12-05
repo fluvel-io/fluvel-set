@@ -17,12 +17,10 @@
 namespace fluvel_ip
 {
 
-HausdorffDistance::HausdorffDistance(Shape shapeA, Shape shapeB, const PointSet* intersectionAB,
-                                     HausdorffOptions options)
+HausdorffDistance::HausdorffDistance(Shape shapeA, Shape shapeB, const PointSet* intersectionAB)
     : shapeA_(std::move(shapeA))
     , shapeB_(std::move(shapeB))
-    , intersectionAB_(options.alignCentroids ? nullptr : intersectionAB)
-    , options_(options)
+    , intersectionAB_(intersectionAB)
 {
     if (!shapeA_.isValid() || !shapeB_.isValid())
         return;
@@ -38,10 +36,6 @@ HausdorffDistance::HausdorffDistance(Shape shapeA, Shape shapeB, const PointSet*
 
 float HausdorffDistance::computeDirected(const Shape& fromShape, const Shape& toShape) const
 {
-    const Point2D_f fromOrigin =
-        options_.alignCentroids ? fromShape.centroid() : Point2D_f{0.f, 0.f};
-    const Point2D_f toOrigin = options_.alignCentroids ? toShape.centroid() : Point2D_f{0.f, 0.f};
-
     float directedDist = std::numeric_limits<float>::quiet_NaN();
 
     for (const auto& fromPoint : fromShape.points())
@@ -51,14 +45,13 @@ float HausdorffDistance::computeDirected(const Shape& fromShape, const Shape& to
         if (intersectionAB_ && intersectionAB_->contains(fromPoint))
             continue;
 
-        const Point2D_f from{float(fromPoint.x) - fromOrigin.x,
-                             float(fromPoint.y) - fromOrigin.y};
+        const Point2D_f from{float(fromPoint.x), float(fromPoint.y)};
 
         float minDist = std::numeric_limits<float>::max();
 
         for (const auto& toPoint : toShape.points())
         {
-            const Point2D_f to{float(toPoint.x) - toOrigin.x, float(toPoint.y) - toOrigin.y};
+            const Point2D_f to{float(toPoint.x), float(toPoint.y)};
 
             minDist = std::min(minDist, math::euclideanDistance(from, to));
 
@@ -92,14 +85,6 @@ float HausdorffDistance::distance() const
         return std::numeric_limits<float>::quiet_NaN();
 
     return std::max(distanceFromAToB_, distanceFromBToA_);
-}
-
-float HausdorffDistance::centroidsDistance() const
-{
-    if (!shapeA_.isValid() || !shapeB_.isValid())
-        return std::numeric_limits<float>::quiet_NaN();
-
-    return math::euclideanDistance(shapeA_.centroid(), shapeB_.centroid());
 }
 
 } // namespace fluvel_ip

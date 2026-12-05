@@ -110,6 +110,28 @@ constexpr bool differentSide(PhiValue a, PhiValue b)
 } // namespace phi_value
 
 /**
+ * @brief Mask of the region delimited by the contour of a level-set.
+ *
+ * A pixel is inside the contour when its phi value is negative (inside region and inner
+ * boundary): it is 255 in the mask, and the other pixels are 0.
+ *
+ * @param phi Level-set of a 2D image.
+ * @return The pixels of the mask, row by row (width x height values).
+ */
+inline std::vector<std::uint8_t> maskFromPhi(const DiscreteLevelSet& phi)
+{
+    const std::size_t count = static_cast<std::size_t>(phi.width()) * phi.height();
+    const PhiValue* values = phi.data();
+
+    std::vector<std::uint8_t> mask(count);
+
+    for (std::size_t i = 0; i < count; ++i)
+        mask[i] = phi_value::isInside(values[i]) ? 255 : 0;
+
+    return mask;
+}
+
+/**
  * @brief Discrete speed direction for contour evolution.
  *
  * Represents the direction of motion of a contour point.

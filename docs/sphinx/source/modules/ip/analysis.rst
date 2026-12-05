@@ -6,7 +6,7 @@ shape comparison and contour analysis.
 
 It includes utilities for converting contour representations, computing
 geometric properties and evaluating similarity measures such as the
-Hausdorff distance.
+Hausdorff distance and the overlap and distance measures of two masks.
 
 These components are primarily intended for contour validation,
 benchmarking and shape-based analysis workflows.
@@ -26,8 +26,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 .. doxygenfile:: hausdorff_distance.hpp
 
 .. doxygenfile:: bounded_hausdorff.hpp
-
-.. doxygenfile:: hausdorff_statistics.hpp
 
 .. doxygenfile:: mask_comparison.hpp
 

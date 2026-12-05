@@ -480,105 +480,154 @@ def test_active_contour_invalid_initial_mask():
         fluvel.active_contour(image, phi_mask="mask")
 
 
-def test_hausdorff_metrics():
-    mask = np.zeros((40, 50), np.uint8)
-    mask[10:25, 15:40] = 255
-    contour = fluvel.find_contours(mask).outer
+def contour_pixels(mask):
+    """Pixels of the mask that have a neighbor (4-connectivity) outside it or outside the image."""
+    inside = mask != 0
+    padded = np.pad(inside, 1, constant_values=False)
 
-    same = fluvel.hausdorff_metrics(contour, contour)
+    all_neighbors_inside = (
+        padded[:-2, 1:-1] & padded[2:, 1:-1] & padded[1:-1, :-2] & padded[1:-1, 2:]
+    )
 
-    assert same.distance == 0
-    assert same.modified_distance == 0
-    assert same.quantile_distance == 0
-    assert same.centroids_distance == 0
-
-    # Absolute coordinates by default: a translation is a distance.
-    moved = contour + np.array([3, 0], np.int32)
-    shifted = fluvel.hausdorff_metrics(contour, moved)
-
-    assert shifted.centroids_distance == pytest.approx(3.0)
-    assert 0 < shifted.distance <= 3.0 + 1e-6
-
-    # With aligned centroids, only the shape matters.
-    aligned = fluvel.hausdorff_metrics(contour, moved, align_centroids=True)
-
-    assert aligned.distance == 0
-    assert aligned.modified_distance == 0
-    assert aligned.quantile_distance == 0
-    assert aligned.centroids_distance == pytest.approx(3.0)
-
-    # A different shape gives a positive distance.
-    other = np.zeros((40, 50), np.uint8)
-    other[5:35, 20:30] = 255
-
-    assert fluvel.hausdorff_metrics(contour, fluvel.find_contours(other).outer).distance > 0
+    return np.argwhere(inside & ~all_neighbors_inside).astype(np.float64)
 
 
-def reference_hausdorff(a, b, quantile, align):
-    """Brute-force reference, same definitions as the library."""
-    a = a.astype(np.float64)
-    b = b.astype(np.float64)
+def reference_comparison(a, b, quantile):
+    """Brute-force reference of compare_masks(), with the same definitions."""
+    ca = contour_pixels(a)
+    cb = contour_pixels(b)
 
-    if align:
-        a = a - a.mean(axis=0)
-        b = b - b.mean(axis=0)
-
-    d = np.sqrt(((a[:, None, :] - b[None, :, :]) ** 2).sum(axis=2))
+    d = np.sqrt(((ca[:, None, :] - cb[None, :, :]) ** 2).sum(axis=2))
     ab = np.sort(d.min(axis=1))
     ba = np.sort(d.min(axis=0))
 
     def q(v):
-        return v[((len(v) - 1) * quantile) // 100]
+        rank = int(np.ceil(quantile / 100.0 * len(v)))
+        return v[max(rank - 1, 0)]
 
-    return (max(ab.max(), ba.max()), max(ab.mean(), ba.mean()), max(q(ab), q(ba)))
+    return (
+        max(ab.max(), ba.max()),
+        max(q(ab), q(ba)),
+        np.concatenate([ab, ba]).mean(),
+    )
 
 
-@pytest.mark.parametrize("align", [False, True])
+def test_compare_masks():
+    a = np.zeros((40, 50), np.uint8)
+    a[10:25, 15:40] = 255
+
+    same = fluvel.compare_masks(a, a)
+
+    assert same.dice == 1
+    assert same.jaccard == 1
+    assert same.area_a == same.area_b == same.intersection == 15 * 25
+    assert same.hausdorff == 0
+    assert same.hausdorff_quantile == 0
+    assert same.assd == 0
+
+    # Absolute coordinates: a translation is a distance.
+    moved = np.zeros_like(a)
+    moved[10:25, 18:43] = 255
+
+    shifted = fluvel.compare_masks(a, moved)
+
+    assert shifted.area_a == shifted.area_b == 15 * 25
+    assert shifted.intersection == 15 * 22
+    assert shifted.dice == pytest.approx(2 * 15 * 22 / (2 * 15 * 25))
+    assert shifted.jaccard == pytest.approx(15 * 22 / (15 * 28))
+    assert 0 < shifted.hausdorff <= 3.0 + 1e-6
+
+    # Any non-zero value is inside, and the result does not depend on it.
+    other = fluvel.compare_masks(a // 255, moved // 255 * 7)
+
+    assert other.dice == shifted.dice
+    assert other.hausdorff == shifted.hausdorff
+
+    # (H, W, 1) is accepted.
+    assert fluvel.compare_masks(a[..., None], moved[..., None]).dice == shifted.dice
+
+
+def test_compare_masks_squares():
+    a = np.zeros((30, 30), np.uint8)
+    a[5:15, 5:15] = 255
+    b = np.zeros_like(a)
+    b[5:15, 7:17] = 255
+
+    r = fluvel.compare_masks(a, b)
+
+    # Two squares of 10 x 10 pixels shifted by 2 pixels.
+    assert r.dice == pytest.approx(0.8)
+    assert r.hausdorff == pytest.approx(2.0)
+    assert r.hausdorff_quantile == pytest.approx(2.0)
+    assert r.assd == pytest.approx(1.0)
+
+
 @pytest.mark.parametrize("quantile", [0, 50, 80, 95, 100])
-def test_hausdorff_metrics_are_exact(align, quantile):
+def test_compare_masks_are_exact(quantile):
     rng = np.random.default_rng(1234)
 
     for _ in range(5):
-        a = rng.integers(0, 60, size=(int(rng.integers(20, 200)), 2)).astype(np.int32)
-        b = rng.integers(10, 80, size=(int(rng.integers(20, 200)), 2)).astype(np.int32)
+        a = np.zeros((70, 90), np.uint8)
+        b = np.zeros((70, 90), np.uint8)
 
-        result = fluvel.hausdorff_metrics(a, b, quantile=quantile, align_centroids=align)
-        expected = reference_hausdorff(a, b, quantile, align)
+        for mask in (a, b):
+            for _ in range(3):
+                y, x = rng.integers(0, 50), rng.integers(0, 70)
+                h, w = rng.integers(5, 20), rng.integers(5, 20)
+                mask[y : y + h, x : x + w] = 255
 
-        assert result.distance == pytest.approx(expected[0], rel=1e-5)
-        assert result.modified_distance == pytest.approx(expected[1], rel=1e-5)
-        assert result.quantile_distance == pytest.approx(expected[2], rel=1e-5)
+        result = fluvel.compare_masks(a, b, quantile=quantile)
+        expected = reference_comparison(a, b, quantile)
+
+        assert result.hausdorff == pytest.approx(expected[0], rel=1e-5)
+        assert result.hausdorff_quantile == pytest.approx(expected[1], rel=1e-5)
+        assert result.assd == pytest.approx(expected[2], rel=1e-5)
 
 
-def test_hausdorff_metrics_exact_on_contours():
+def test_compare_masks_on_active_contour():
     gt = np.zeros((120, 160), np.uint8)
     gt[20:100, 30:130] = 255
-    other = np.zeros((120, 160), np.uint8)
-    other[28:95, 38:140] = 255
 
-    a = fluvel.find_contours(gt).outer
-    b = fluvel.find_contours(other).outer
+    result = fluvel.compare_masks(fluvel.find_contours(gt).mask, gt)
 
-    for align in (False, True):
-        result = fluvel.hausdorff_metrics(a, b, quantile=95, align_centroids=align)
-        expected = reference_hausdorff(a, b, 95, align)
-
-        assert result.distance == pytest.approx(expected[0], rel=1e-5)
-        assert result.modified_distance == pytest.approx(expected[1], rel=1e-5)
-        assert result.quantile_distance == pytest.approx(expected[2], rel=1e-5)
+    assert result.dice == 1
+    assert result.hausdorff == 0
 
 
-def test_hausdorff_metrics_invalid_arguments():
-    contour = np.array([[0, 0], [1, 1]], dtype=np.int32)
+def test_compare_masks_empty():
+    a = np.zeros((20, 20), np.uint8)
+    b = a.copy()
+    b[5:10, 5:10] = 255
+
+    one_empty = fluvel.compare_masks(a, b)
+
+    assert one_empty.dice == 0
+    assert np.isnan(one_empty.hausdorff)
+    assert np.isnan(one_empty.assd)
+
+    both_empty = fluvel.compare_masks(a, a)
+
+    assert np.isnan(both_empty.dice)
+    assert np.isnan(both_empty.hausdorff)
+
+
+def test_compare_masks_invalid_arguments():
+    mask = np.zeros((10, 10), np.uint8)
 
     with pytest.raises(ValueError):
-        fluvel.hausdorff_metrics(contour, contour, quantile=101)
+        fluvel.compare_masks(mask, mask, quantile=101)
 
     with pytest.raises(ValueError):
-        fluvel.hausdorff_metrics(contour, np.zeros((0, 2), np.int32))
+        fluvel.compare_masks(mask, mask, quantile=-1)
 
     with pytest.raises(ValueError):
-        fluvel.hausdorff_metrics(contour, np.zeros((3, 3), np.int32))
+        fluvel.compare_masks(mask, np.zeros((10, 11), np.uint8))
+
+    with pytest.raises(ValueError):
+        fluvel.compare_masks(np.zeros((10, 10, 3), np.uint8), mask)
+
+    with pytest.raises(TypeError):
+        fluvel.compare_masks(mask.astype(np.float32), mask)
 
 
 def test_repr():
