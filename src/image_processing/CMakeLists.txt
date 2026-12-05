@@ -88,6 +88,9 @@ set(ip_src
     ${ANALYSIS_DIR}/hausdorff_statistics.cpp
     ${ANALYSIS_DIR}/hausdorff_statistics.hpp
 
+    ${ANALYSIS_DIR}/mask_comparison.cpp
+    ${ANALYSIS_DIR}/mask_comparison.hpp
+
     ${ANALYSIS_DIR}/histogram.cpp
     ${ANALYSIS_DIR}/histogram.hpp
 

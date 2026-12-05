@@ -29,4 +29,6 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence,
 
 .. doxygenfile:: hausdorff_statistics.hpp
 
+.. doxygenfile:: mask_comparison.hpp
+
 .. doxygenfile:: histogram.hpp

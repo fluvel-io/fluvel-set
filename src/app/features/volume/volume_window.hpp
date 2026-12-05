@@ -43,6 +43,7 @@ class CaptureController;
 class CaptureControlsWidget;
 class ConfigurationActionsWidget;
 class ContrastControl;
+class MaskComparisonWindow;
 class RecentFilesMenu;
 class VolumeDisplayWidget;
 class VolumeCursor;
@@ -104,6 +105,9 @@ private:
 
     /// Asks where to save, then writes the inside of the contour as a volume of 0 and 1.
     void exportMask();
+
+    /// Shows the window that compares two masks.
+    void showMaskComparison();
 
     /// Loads what the user asked in the dialogs, or what a recent entry describes.
     bool loadFolderAt(const QString& folder);
@@ -288,6 +292,10 @@ private:
     QAction* openVolumeFileAct_{nullptr};
     QAction* openRawAct_{nullptr};
     QAction* exportMaskAct_{nullptr};
+    QAction* compareMasksAct_{nullptr};
+
+    /// Compares two masks read from files; created when first opened.
+    MaskComparisonWindow* maskComparisonWindow_{nullptr};
 
     static constexpr qsizetype kMaxRecentVolumes{5};
     RecentFilesMenu* recentVolumes_{nullptr};

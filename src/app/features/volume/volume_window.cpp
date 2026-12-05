@@ -10,6 +10,7 @@
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
+#include "mask_comparison_window.hpp"
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
@@ -794,6 +795,18 @@ void VolumeWindow::setupMenus()
     fileMenu->addSeparator();
     fileMenu->addAction(exportMaskAct_);
 
+    // The comparison does not depend on the volume shown: it opens its own files.
+    compareMasksAct_ = new QAction(tr("&Compare masks..."), this);
+    compareMasksAct_->setStatusTip(
+        tr("Compare two masks (for example a segmentation and a reference) with the Dice "
+           "coefficient and the distances between their surfaces."));
+    compareMasksAct_->setIcon(il::loadIcon(":/icons/actions/measure-symbolic.svg"));
+
+    auto* analysisMenu = menuBar()->addMenu(tr("&Analysis"));
+    analysisMenu->addAction(compareMasksAct_);
+
+    connect(compareMasksAct_, &QAction::triggered, this, &VolumeWindow::showMaskComparison);
+
     connect(openSeriesAct_, &QAction::triggered, this, &VolumeWindow::openImageSeries);
     connect(openFolderAct_, &QAction::triggered, this, &VolumeWindow::openFolder);
     connect(openVolumeFileAct_, &QAction::triggered, this, &VolumeWindow::openVolumeFile);
@@ -868,6 +881,17 @@ bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName
             return volume_loader::loadImageSeries(files, progress);
         },
         sourceName);
+}
+
+void VolumeWindow::showMaskComparison()
+{
+    if (!maskComparisonWindow_)
+        maskComparisonWindow_ = new MaskComparisonWindow(this);
+
+    // Calling show() alone does not bring an already visible window to the front.
+    maskComparisonWindow_->show();
+    maskComparisonWindow_->raise();
+    maskComparisonWindow_->activateWindow();
 }
 
 void VolumeWindow::openVolumeFile()
