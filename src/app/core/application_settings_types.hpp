@@ -27,6 +27,7 @@
 #include <QByteArray>
 #include <QImage>
 #include <QString>
+#include <array>
 #include <string_view>
 
 namespace fluvel
@@ -386,6 +387,28 @@ struct VideoComputeConfig
 };
 
 /**
+ * @brief Where the segmentation of a volume starts from.
+ *
+ * By default, an ellipsoid that fills the volume, centered. The user may place it, and size it.
+ */
+struct VolumeStartParams
+{
+    /// Diameter of the default ellipsoid, as a percentage of the size of the volume.
+    static constexpr int kDefaultSizePercent{80};
+    static constexpr int kMinSizePercent{1};
+    static constexpr int kMaxSizePercent{100};
+
+    /// The ellipsoid is the one of the user (otherwise the default one).
+    bool custom = false;
+
+    /// Center of the ellipsoid, in voxels of the loaded volume. A negative value is the middle.
+    std::array<int, 3> center{-1, -1, -1};
+
+    /// Diameter of the ellipsoid along each axis, as a percentage of the size of the volume.
+    int sizePercent = kDefaultSizePercent;
+};
+
+/**
  * @brief Computation settings of a volume session.
  *
  * Volumes use the 3D connectivities (Six, Eighteen, TwentySix) and the gray speed model.
@@ -397,6 +420,9 @@ struct VolumeComputeConfig
     fluvel_ip::Connectivity connectivity = kDefaultConnectivity;
     fluvel_ip::ActiveContourParams contourParams{};
     fluvel_ip::RegionParams regionParams{};
+
+    /// The surface that the segmentation starts from.
+    VolumeStartParams start{};
 
     /// The segmentation runs on a smaller volume when enabled.
     DownscaleParams downscale{};

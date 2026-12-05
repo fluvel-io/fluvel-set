@@ -24,6 +24,7 @@
 #include <atomic>
 #include <chrono>
 #include <memory>
+#include <array>
 #include <optional>
 
 #endif
@@ -199,6 +200,9 @@ private:
     QTimer* tickTimer_{nullptr};
     QMutex requestMutex_;
     std::optional<InitRequest> pendingInit_;
+
+    /// Size of the volume as loaded, before the preprocessing (the user places the start in it).
+    std::array<int, 3> sourceExtents_{0, 0, 0};
 
     std::atomic<bool> frameInFlight_{false};
     std::atomic<bool> shuttingDown_{false};

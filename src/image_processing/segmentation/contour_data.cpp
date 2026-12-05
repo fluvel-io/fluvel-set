@@ -50,6 +50,34 @@ BasicContourData<N>::BasicContourData(const Offset<N>& extents, Connectivity con
 }
 
 template <int N>
+BasicContourData<N>::BasicContourData(const Offset<N>& extents, const Offset<N>& center,
+                                      const Offset<N>& radii, Connectivity connectivity)
+    : phi_(extents)
+    , connectivity_(connectivity)
+{
+    for (const int size : extents)
+        assert(size >= 1);
+
+    assert(isValidConnectivity<N>(connectivity_));
+
+    allocateLists();
+
+    if (isTrivialDomain())
+    {
+        // A zero-initialized phi holds no valid PhiValue: mark everything as outside.
+        phi_.fill(PhiValue::OutsideRegion);
+        outerBoundary_.clear();
+        innerBoundary_.clear();
+        return;
+    }
+
+    defineFromEllipsoid(center, radii);
+
+    // post condition
+    assert(isValid());
+}
+
+template <int N>
 BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity connectivity)
     requires(N == 2)
     : phi_(binaryMask.width(), binaryMask.height())
@@ -201,8 +229,8 @@ void BasicContourData<N>::defineFromEllipsoid()
     // Same size as the 2D ellipse: centered, with semi-axes of 0.4 times the size of the axis.
     const Offset<N>& size = phi_.extents();
 
-    std::array<int, static_cast<std::size_t>(N)> center{};
-    std::array<int, static_cast<std::size_t>(N)> radius{};
+    Offset<N> center{};
+    Offset<N> radius{};
 
     for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
     {
@@ -210,6 +238,12 @@ void BasicContourData<N>::defineFromEllipsoid()
         radius[axis] = std::max(1, static_cast<int>(std::lround(0.4f * static_cast<float>(size[axis]))));
     }
 
+    defineFromEllipsoid(center, radius);
+}
+
+template <int N>
+void BasicContourData<N>::defineFromEllipsoid(const Offset<N>& center, const Offset<N>& radius)
+{
     // Binary mask of the ellipsoid, then the same extraction of the boundaries as for a mask.
     for (std::size_t offset = 0; offset < phi_.size(); ++offset)
     {

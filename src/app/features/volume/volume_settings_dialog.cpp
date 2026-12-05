@@ -26,6 +26,7 @@ namespace fluvel
 
 VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
                                            std::shared_ptr<const AnyVolume> volume, int slice,
+                                           const std::array<int, 3>& cursor,
                                            QWidget* parent)
     : QDialog(parent)
     , volume_(std::move(volume))
@@ -64,6 +65,10 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
 
     preprocessWidget_ = new VolumePreprocessWidget(editedConfig_, this);
     algoWidget_ = new VolumeAlgoSettingsWidget(editedConfig_, this);
+
+    if (volume_ && !volume_->isEmpty())
+        algoWidget_->setVolumeContext({volume_->width(), volume_->height(), volume_->depth()},
+                                      cursor);
 
     // The preprocessing may be taller than the dialog: its tab scrolls.
     auto* preprocessScroll = new QScrollArea;

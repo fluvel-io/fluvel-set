@@ -3148,95 +3148,145 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
 <context>
     <name>fluvel::VolumeAlgoSettingsWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="45"/>
         <source>6-connected (faces)</source>
         <translation>6-connexe (faces)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="47"/>
         <source>18-connected (faces and edges)</source>
         <translation>18-connexe (faces et arêtes)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>26-connected (faces, edges and corners)</source>
         <translation>26-connexe (faces, arêtes et sommets)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="52"/>
         <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
         <translation>Définit le voisinage d’un voxel utilisé pour la connexité de la surface (6, 18 ou 26 voisins).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="57"/>
         <source>Connectivity: </source>
         <translation>Connectivité : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="117"/>
         <source>Cycle 1 – Data-driven evolution</source>
         <translation>Cycle 1 – Évolution guidée par les données</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="120"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
         <translation>Nombre d’itérations pour l’évolution guidée par les données (Cycle 1).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="121"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="141"/>
         <source> iterations</source>
         <translation> itérations</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="124"/>
         <source>Weight of the outside homogeneity criterion.</source>
         <translation>Poids du critère d’homogénéité extérieur.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="127"/>
         <source>Weight of the inside homogeneity criterion.</source>
         <translation>Poids du critère d’homogénéité intérieur.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="130"/>
         <source>Na: </source>
         <translation>Na : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="131"/>
         <source>λout: </source>
         <translation>λout : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="132"/>
         <source>λin: </source>
         <translation>λin : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="136"/>
         <source>Cycle 2 - Internal smoothing</source>
         <translation>Cycle 2 – Lissage interne</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="140"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
         <translation>Nombre d’itérations pour le lissage interne (Cycle 2).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="144"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
         <translation>Rayon du voisinage utilisé pour le vote majoritaire pendant le lissage interne.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="148"/>
         <source>Ns: </source>
         <translation>Ns : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="149"/>
         <source>Radius: </source>
         <translation>Rayon : </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <source>Custom start</source>
+        <translation>Départ personnalisé</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
+        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
+        <translation>Démarre la segmentation à partir d’un ellipsoïde que vous placez, au lieu de celui par défaut qui remplit le volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="77"/>
+        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
+        <translation>Centre de l’ellipsoïde sur cet axe, en voxels du volume chargé.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
+        <source>Use the current point</source>
+        <translation>Utiliser le point courant</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="84"/>
+        <source>Take the point that the three slice views show as the center.</source>
+        <translation>Prend comme centre le point que montrent les trois vues en coupe.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="86"/>
+        <source>Middle of the volume</source>
+        <translation>Milieu du volume</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
+        <source>Put the center in the middle of the volume.</source>
+        <translation>Place le centre au milieu du volume.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="97"/>
+        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
+        <translation>Taille de l’ellipsoïde sur chaque axe, en pourcentage de la taille du volume (80 % correspond à l’ellipsoïde par défaut).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="102"/>
+        <source>Center: </source>
+        <translation>Centre : </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="104"/>
+        <source>Size: </source>
+        <translation>Taille : </translation>
     </message>
 </context>
 <context>
@@ -3432,22 +3482,22 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
 <context>
     <name>fluvel::VolumeProcessingWorker</name>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="234"/>
         <source>The volume is empty.</source>
         <translation>Le volume est vide.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="246"/>
         <source>The connectivity is not valid for a volume.</source>
         <translation>La connexité n’est pas valide pour un volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="283"/>
         <source>This voxel type is not supported by the segmentation.</source>
         <translation>Ce type de voxel n’est pas pris en charge par la segmentation.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="290"/>
         <source>The volume is too small to be segmented.</source>
         <translation>Le volume est trop petit pour être segmenté.</translation>
     </message>
@@ -3628,47 +3678,47 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="37"/>
         <source>Volume session settings</source>
         <translation>Paramètres de la session volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="90"/>
         <source>Preprocess</source>
         <translation>Prétraitement</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
         <source>Algorithm</source>
         <translation>Algorithme</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="105"/>
         <source>Source</source>
         <translation>d’Origine</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="106"/>
         <source>Preprocessed</source>
         <translation>Prétraitée</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="122"/>
         <source>Preview</source>
         <translation>Aperçu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="123"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>Une coupe axiale du volume, avant et après le prétraitement. Les bruits sont tirés de nouveau à chaque modification.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="176"/>
         <source>Computing...</source>
         <translation>Calcul en cours...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="194"/>
         <source>Slice %1 – %2 ms</source>
         <translation>Coupe %1 – %2 ms</translation>
     </message>
@@ -3808,26 +3858,26 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1260"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1281"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1089"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1261"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1282"/>
         <source>Run the active contour.</source>
         <translation>Lancer le contour actif.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1092"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1276"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1297"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1277"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
         <source>Resume the active contour execution.</source>
         <translation>Reprendre l’exécution du contour actif.</translation>
     </message>
@@ -3855,13 +3905,13 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1265"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1286"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1271"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
@@ -3871,17 +3921,17 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Segmentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1236"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1257"/>
         <source>Preparing the segmentation...</source>
         <translation>Préparation de la segmentation...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1266"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Redémarrer le contour actif depuis son état initial.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1272"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Mettre en pause et afficher l’état actuel.</translation>
     </message>
@@ -3941,8 +3991,8 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="981"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1019"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1621"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1708"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -3972,7 +4022,7 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1812"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1833"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Valeur : %4</translation>
     </message>
@@ -3987,22 +4037,22 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Enregistre l’intérieur de la surface sous forme de volume (1 à l’intérieur, 0 à l’extérieur), avec la géométrie du volume chargé.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
         <source>Export segmentation</source>
         <translation>Exporter la segmentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1621"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
         <source>This version cannot write compressed files.</source>
         <translation>Cette version ne peut pas écrire de fichiers compressés.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1691"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1712"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentation exportée : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1391"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1412"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Démarrer l’enregistrement automatiquement au début de la segmentation.</translation>
     </message>

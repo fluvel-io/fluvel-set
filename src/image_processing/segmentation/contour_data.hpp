@@ -54,6 +54,20 @@ public:
                               Connectivity connectivity = Connectivity::Four);
 
     /**
+     * @brief Construct a contour initialized with an ellipse (an ellipsoid in 3D) that is placed
+     *        and sized by the caller.
+     *
+     * The ellipsoid may go out of the domain: it is then cut by its borders.
+     *
+     * @param extents Size of the domain along each axis.
+     * @param center Center of the ellipsoid, in voxels of the domain.
+     * @param radii Semi-axes of the ellipsoid, in voxels (at least 1).
+     * @param connectivity Neighborhood connectivity.
+     */
+    BasicContourData(const Offset<N>& extents, const Offset<N>& center, const Offset<N>& radii,
+                     Connectivity connectivity = Connectivity::Four);
+
+    /**
      * @brief Construct contour data from a binary initialization mask.
      *
      * The input image is interpreted as a binary region map.
@@ -243,9 +257,18 @@ private:
     void defineFromEllipse();
 
     /**
-     * @brief Define the contour from the binary mask of a centered ellipsoid.
+     * @brief Define the contour from the binary mask of the default ellipsoid: centered, with
+     *        semi-axes of 0.4 times the size of the axis.
      */
     void defineFromEllipsoid();
+
+    /**
+     * @brief Define the contour from the binary mask of an ellipsoid.
+     *
+     * @param center Center of the ellipsoid, in voxels.
+     * @param radii Semi-axes of the ellipsoid, in voxels.
+     */
+    void defineFromEllipsoid(const Offset<N>& center, const Offset<N>& radii);
 
     /**
      * @brief Remove redundant points from a boundary.

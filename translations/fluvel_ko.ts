@@ -3148,95 +3148,145 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeAlgoSettingsWidget</name>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="42"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="45"/>
         <source>6-connected (faces)</source>
         <translation>6-연결 (면)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="44"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="47"/>
         <source>18-connected (faces and edges)</source>
         <translation>18-연결 (면과 모서리)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="46"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
         <source>26-connected (faces, edges and corners)</source>
         <translation>26-연결 (면, 모서리, 꼭짓점)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="49"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="52"/>
         <source>Defines the neighborhood of a voxel used for the surface connectivity (6, 18 or 26 neighbors).</source>
         <translation>표면 연결성에 사용되는 복셀의 이웃을 정의합니다 (이웃 6, 18 또는 26개).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="54"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="57"/>
         <source>Connectivity: </source>
         <translation>연결성: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="56"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="117"/>
         <source>Cycle 1 – Data-driven evolution</source>
         <translation>사이클 1 – 데이터 기반 진화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="59"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="120"/>
         <source>Number of iterations of the data-driven evolution (Cycle 1).</source>
         <translation>데이터 기반 진화의 반복 횟수 (사이클 1).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="80"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="121"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="141"/>
         <source> iterations</source>
         <translation> 회 반복</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="124"/>
         <source>Weight of the outside homogeneity criterion.</source>
         <translation>외부 균질성 기준의 가중치.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="66"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="127"/>
         <source>Weight of the inside homogeneity criterion.</source>
         <translation>내부 균질성 기준의 가중치.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="69"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="130"/>
         <source>Na: </source>
         <translation>Na: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="70"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="131"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="71"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="132"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="75"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="136"/>
         <source>Cycle 2 - Internal smoothing</source>
         <translation>사이클 2 - 내부 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="79"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="140"/>
         <source>Number of internal smoothing iterations (Cycle 2).</source>
         <translation>내부 평활화의 반복 횟수 (사이클 2).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="144"/>
         <source>Radius of the neighborhood used for the majority vote during internal smoothing.</source>
         <translation>내부 평활화 중 다수결에 사용되는 이웃의 반지름.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="148"/>
         <source>Ns: </source>
         <translation>Ns: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="88"/>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="149"/>
         <source>Radius: </source>
         <translation>반경: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="60"/>
+        <source>Custom start</source>
+        <translation>사용자 지정 시작</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="63"/>
+        <source>Start the segmentation from an ellipsoid that you place, instead of the default one that fills the volume.</source>
+        <translation>볼륨을 채우는 기본 타원체 대신 직접 배치한 타원체에서 분할을 시작합니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="77"/>
+        <source>Center of the ellipsoid along this axis, in voxels of the loaded volume.</source>
+        <translation>이 축에서 타원체의 중심으로, 불러온 볼륨의 복셀 단위입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="83"/>
+        <source>Use the current point</source>
+        <translation>현재 지점 사용</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="84"/>
+        <source>Take the point that the three slice views show as the center.</source>
+        <translation>세 슬라이스 보기가 가리키는 지점을 중심으로 삼습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="86"/>
+        <source>Middle of the volume</source>
+        <translation>볼륨의 중앙</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="87"/>
+        <source>Put the center in the middle of the volume.</source>
+        <translation>중심을 볼륨의 중앙에 둡니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="97"/>
+        <source>Size of the ellipsoid along each axis, as a percentage of the size of the volume (80 % is the default ellipsoid).</source>
+        <translation>각 축에서 타원체의 크기로, 볼륨 크기에 대한 백분율입니다(80 %가 기본 타원체입니다).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="102"/>
+        <source>Center: </source>
+        <translation>중심: </translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_algo_settings_widget.cpp" line="104"/>
+        <source>Size: </source>
+        <translation>크기: </translation>
     </message>
 </context>
 <context>
@@ -3432,22 +3482,22 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProcessingWorker</name>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="189"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="234"/>
         <source>The volume is empty.</source>
         <translation>볼륨이 비어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="201"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="246"/>
         <source>The connectivity is not valid for a volume.</source>
         <translation>이 연결성은 볼륨에 유효하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="236"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="283"/>
         <source>This voxel type is not supported by the segmentation.</source>
         <translation>이 복셀 유형은 분할에서 지원되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="243"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="290"/>
         <source>The volume is too small to be segmented.</source>
         <translation>볼륨이 너무 작아서 분할할 수 없습니다.</translation>
     </message>
@@ -3628,47 +3678,47 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="36"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="37"/>
         <source>Volume session settings</source>
         <translation>볼륨 세션 설정</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="85"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="90"/>
         <source>Preprocess</source>
         <translation>전처리</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="86"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
         <source>Algorithm</source>
         <translation>알고리즘</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="100"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="105"/>
         <source>Source</source>
         <translation>원본</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="101"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="106"/>
         <source>Preprocessed</source>
         <translation>전처리됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="117"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="122"/>
         <source>Preview</source>
         <translation>미리 보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="118"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="123"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>전처리 전후의 볼륨 축상 단면. 노이즈는 변경할 때마다 다시 생성됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="171"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="176"/>
         <source>Computing...</source>
         <translation>계산 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="189"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="194"/>
         <source>Slice %1 – %2 ms</source>
         <translation>슬라이스 %1 – %2 ms</translation>
     </message>
@@ -3808,26 +3858,26 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1260"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1281"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1089"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1261"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1282"/>
         <source>Run the active contour.</source>
         <translation>능동 윤곽선을 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1092"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1276"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1297"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1277"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
         <source>Resume the active contour execution.</source>
         <translation>능동 윤곽선 실행을 재개합니다.</translation>
     </message>
@@ -3855,13 +3905,13 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1265"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1286"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1271"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
@@ -3871,17 +3921,17 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>분할</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1236"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1257"/>
         <source>Preparing the segmentation...</source>
         <translation>분할을 준비하는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1266"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>능동 윤곽선을 초기 상태로 되돌립니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1272"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
         <source>Suspend execution and display the current state.</source>
         <translation>실행을 일시 중지하고 현재 상태를 표시합니다.</translation>
     </message>
@@ -3941,8 +3991,8 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="981"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1019"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1621"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1708"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
@@ -3972,7 +4022,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1812"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1833"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>복셀 (%1, %2, %3)   값: %4</translation>
     </message>
@@ -3987,22 +4037,22 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>표면 안쪽을 볼륨으로 저장합니다(안쪽 1, 바깥쪽 0). 불러온 볼륨과 같은 기하 구조를 가집니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
         <source>Export segmentation</source>
         <translation>분할 내보내기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1621"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
         <source>This version cannot write compressed files.</source>
         <translation>이 버전은 압축 파일을 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1691"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1712"/>
         <source>Segmentation exported: %1</source>
         <translation>분할을 내보냈습니다: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1391"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1412"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>분할이 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>

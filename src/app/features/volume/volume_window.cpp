@@ -1212,8 +1212,29 @@ void VolumeWindow::openSettingsDialog()
     const int slice =
         volume_ && !volume_->isEmpty() ? cursor_->sliceIndex(fluvel_ip::VolumeAxis::Axial) : 0;
 
+    // The point of the views, in voxels of the volume as loaded (the views may show a smaller
+    // volume, the one that the segmentation works on).
+    std::array<int, 3> cursorVoxel{-1, -1, -1};
+
+    if (volume_ && !volume_->isEmpty() && shown_ && !shown_->isEmpty())
+    {
+        const auto position = cursor_->position();
+
+        const std::array<int, 3> shownSize{shown_->width(), shown_->height(), shown_->depth()};
+        const std::array<int, 3> loadedSize{volume_->width(), volume_->height(), volume_->depth()};
+
+        for (std::size_t axis = 0; axis < 3; ++axis)
+        {
+            const double share = (position[axis] + 0.5) / shownSize[axis];
+
+            cursorVoxel[axis] = std::clamp(static_cast<int>(share * loadedSize[axis]), 0,
+                                           loadedSize[axis] - 1);
+        }
+    }
+
     auto* dialog = new VolumeSettingsDialog(
-        ApplicationSettings::instance().volumeSettings().compute, volume_, slice, this);
+        ApplicationSettings::instance().volumeSettings().compute, volume_, slice, cursorVoxel,
+        this);
 
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 

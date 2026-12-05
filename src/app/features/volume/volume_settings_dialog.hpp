@@ -11,6 +11,7 @@
 #include <QImage>
 #include <QTimer>
 
+#include <array>
 #include <memory>
 
 class QCloseEvent;
@@ -50,10 +51,13 @@ public:
      * @param config Initial volume compute configuration.
      * @param volume Volume used for the preview of the preprocessing (none: no preview).
      * @param slice Index of the axial slice shown by the preview.
+     * @param cursor Point that the slice views show, in voxels of the volume (for the center of
+     *               the custom start).
      * @param parent Optional parent widget.
      */
     explicit VolumeSettingsDialog(const VolumeComputeConfig& config,
                                   std::shared_ptr<const AnyVolume> volume = nullptr, int slice = 0,
+                                  const std::array<int, 3>& cursor = {-1, -1, -1},
                                   QWidget* parent = nullptr);
 
     ~VolumeSettingsDialog() override;

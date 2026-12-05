@@ -7,6 +7,8 @@
 #include <QSettings>
 #include <QStandardPaths>
 
+#include <algorithm>
+
 #ifdef FLUVEL_DEBUG
 #include "image_debug.hpp"
 #endif
@@ -295,6 +297,16 @@ void ApplicationSettings::loadVolumeAlgo(VolumeComputeConfig& algoConfig)
     algoConfig.regionParams.lambdaIn =
         settings.value("algo/lambda_in", fluvel_ip::RegionParams::kDefaultLambdaIn).toInt();
 
+    auto& start = algoConfig.start;
+
+    start.custom = settings.value("algo/custom_start", false).toBool();
+    start.center[0] = settings.value("algo/start_center_x", -1).toInt();
+    start.center[1] = settings.value("algo/start_center_y", -1).toInt();
+    start.center[2] = settings.value("algo/start_center_z", -1).toInt();
+    start.sizePercent = std::clamp(
+        settings.value("algo/start_size_percent", VolumeStartParams::kDefaultSizePercent).toInt(),
+        VolumeStartParams::kMinSizePercent, VolumeStartParams::kMaxSizePercent);
+
     using Noise = fluvel_ip::VolumeNoiseParams;
 
     auto& noise = algoConfig.noise;
@@ -348,6 +360,12 @@ void ApplicationSettings::saveVolumeAlgo(const VolumeComputeConfig& algoConfig)
     settings.setValue("algo/disk_radius", algoConfig.contourParams.diskRadius);
     settings.setValue("algo/lambda_out", algoConfig.regionParams.lambdaOut);
     settings.setValue("algo/lambda_in", algoConfig.regionParams.lambdaIn);
+
+    settings.setValue("algo/custom_start", algoConfig.start.custom);
+    settings.setValue("algo/start_center_x", algoConfig.start.center[0]);
+    settings.setValue("algo/start_center_y", algoConfig.start.center[1]);
+    settings.setValue("algo/start_center_z", algoConfig.start.center[2]);
+    settings.setValue("algo/start_size_percent", algoConfig.start.sizePercent);
 
     const auto& noise = algoConfig.noise;
 

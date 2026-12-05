@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <type_traits>
 #include <utility>
 
@@ -122,6 +123,44 @@ void VolumeProcessingWorker::cancel()
         });
 }
 
+namespace
+{
+
+/// The surface that the segmentation starts from: the ellipsoid of the user, or the default one.
+fluvel_ip::BasicContourData<3> makeInitialContour(const fluvel_ip::Offset<3>& extents,
+                                                  const std::array<int, 3>& sourceExtents,
+                                                  const VolumeStartParams& start,
+                                                  fluvel_ip::Connectivity connectivity)
+{
+    if (!start.custom)
+        return fluvel_ip::BasicContourData<3>(extents, connectivity);
+
+    fluvel_ip::Offset<3> center{};
+    fluvel_ip::Offset<3> radii{};
+
+    for (std::size_t axis = 0; axis < 3; ++axis)
+    {
+        const int size = extents[axis];
+        const int source = std::max(1, sourceExtents[axis]);
+
+        // The center is in voxels of the source volume (the middle when it is negative); the
+        // volume segmented may be a smaller one.
+        const double sourceCenter =
+            start.center[axis] < 0 ? 0.5 * (source - 1) : static_cast<double>(start.center[axis]);
+        const double scaled = (sourceCenter + 0.5) * size / source - 0.5;
+
+        center[axis] = std::clamp(static_cast<int>(std::lround(scaled)), 0, size - 1);
+
+        // The size is the diameter, as a percentage of the size of the volume.
+        radii[axis] = std::max(
+            1, static_cast<int>(std::lround(0.005 * start.sizePercent * static_cast<double>(size))));
+    }
+
+    return fluvel_ip::BasicContourData<3>(extents, center, radii, connectivity);
+}
+
+} // namespace
+
 quint64 VolumeProcessingWorker::initialize(std::shared_ptr<const AnyVolume> volume,
                                            const VolumeComputeConfig& config)
 {
@@ -164,6 +203,12 @@ void VolumeProcessingWorker::initializeImpl()
 
     // The noise is relative to the range of the source volume, not of the downscaled one.
     const auto noiseRange = request->volume ? request->volume->noiseRange() : std::pair{0.0, 0.0};
+
+    // The start of the user is given in voxels of the source volume.
+    sourceExtents_ = request->volume ? std::array<int, 3>{request->volume->width(),
+                                                           request->volume->height(),
+                                                           request->volume->depth()}
+                                     : std::array<int, 3>{0, 0, 0};
 
     volume_ = preprocessVolume(std::move(request->volume), config_, noiseRange);
 
@@ -214,8 +259,10 @@ void VolumeProcessingWorker::initializeActiveContour()
             {
                 supported = true;
 
-                fluvel_ip::BasicContourData<3> initialCD(fluvel_ip::viewExtents(view),
-                                                         config_.connectivity);
+                const auto extents = fluvel_ip::viewExtents(view);
+
+                auto initialCD = makeInitialContour(extents, sourceExtents_, config_.start,
+                                                    config_.connectivity);
 
                 if (initialCD.empty())
                     return;
