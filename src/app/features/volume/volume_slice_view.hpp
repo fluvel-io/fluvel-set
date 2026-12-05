@@ -69,6 +69,9 @@ public:
     [[nodiscard]]
     QWidget* controlsWidget() const;
 
+    /// Shows or hides the frame in the color of the plane around the image.
+    void setPlaneFrameVisible(bool visible);
+
     /**
      * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
      *

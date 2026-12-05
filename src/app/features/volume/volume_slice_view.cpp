@@ -168,6 +168,13 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             });
 }
 
+void VolumeSliceView::setPlaneFrameVisible(bool visible)
+{
+    viewer_->setStyleSheet(
+        visible ? QStringLiteral("QGraphicsView { border: 2px solid %1; }").arg(planeColor(axis_).name())
+                : QStringLiteral("QGraphicsView { border: none; }"));
+}
+
 QWidget* VolumeSliceView::controlsWidget() const
 {
     return controls_;

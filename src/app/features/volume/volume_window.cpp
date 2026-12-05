@@ -1925,6 +1925,22 @@ void VolumeWindow::showEvent(QShowEvent* event)
     QMainWindow::showEvent(event);
 }
 
+void VolumeWindow::setFocusedFrame(QWidget* view, bool focused)
+{
+    if (!view)
+        return;
+
+    // The margins and the colored frame of the views, taken away while one is maximized.
+    constexpr int kMargin = 2;
+    const int margin = focused ? 0 : kMargin;
+
+    if (view->layout())
+        view->layout()->setContentsMargins(margin, margin, margin, margin);
+
+    if (auto* slice = qobject_cast<VolumeSliceView*>(view))
+        slice->setPlaneFrameVisible(!focused);
+}
+
 void VolumeWindow::toggleFocusedView(QWidget* source)
 {
     if (focusedDock_)
@@ -1967,8 +1983,10 @@ void VolumeWindow::toggleFocusedView(QWidget* source)
     panelContent_->setFixedWidth(panelWidth_);
     panelContent_->hide();
 
-    // The whole window is for the view: no title bar.
+    // The whole window is for the view: no title bar, no margin and no colored frame around the
+    // image (the light background of the window would show as a line at the edge).
     dock->setTitleBarWidget(new QWidget(dock));
+    setFocusedFrame(dock->widget(), true);
 
     leaveFocusShortcut_->setEnabled(true);
     showFullScreen();
@@ -2005,6 +2023,8 @@ void VolumeWindow::leaveFocusedView()
         return;
 
     focusControls_->stop();
+
+    setFocusedFrame(focusedDock_->widget(), false);
 
     QWidget* title = focusedDock_->titleBarWidget();
 

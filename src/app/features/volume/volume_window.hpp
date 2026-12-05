@@ -205,6 +205,9 @@ private:
      * image. Another double click, or Escape, restores the layout that was there.
      */
     void toggleFocusedView(QWidget* source);
+
+    /// Takes the margins and the colored frame of a view away (or gives them back).
+    static void setFocusedFrame(QWidget* view, bool focused);
     void leaveFocusedView();
 
     /// Gives the colors of the contour (and which boundaries are shown) to the views.
