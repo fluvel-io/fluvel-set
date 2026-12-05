@@ -1726,28 +1726,6 @@ oder Datei → Öffnen wählen</translation>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="89"/>
-        <source>Compare masks</source>
-        <translation>Masken vergleichen</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="107"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="385"/>
-        <source>No file</source>
-        <translation>Keine Datei</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="169"/>
-        <source>Mask %1</source>
-        <translation>Maske %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="175"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="485"/>
-        <source>Compare</source>
-        <translation>Vergleichen</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="118"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>Öffnet eine NRRD-, MetaImage- oder NIfTI-Datei. Ein Voxel gehört zur Maske, wenn sein Wert nicht 0 ist.</translation>
@@ -1788,21 +1766,6 @@ oder Datei → Öffnen wählen</translation>
         <translation>Mittlerer Abstand zwischen den Oberflächen, in beide Richtungen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="199"/>
-        <source>Duration of the computation.</source>
-        <translation>Dauer der Berechnung.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="202"/>
-        <source>Dice coefficient:</source>
-        <translation>Dice-Koeffizient:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="203"/>
-        <source>Jaccard index:</source>
-        <translation>Jaccard-Index:</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="204"/>
         <source>Volume of mask 1:</source>
         <translation>Volumen von Maske 1:</translation>
@@ -1813,29 +1776,9 @@ oder Datei → Öffnen wählen</translation>
         <translation>Volumen von Maske 2:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="207"/>
-        <source>Overlap</source>
-        <translation>Überlappung</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="211"/>
-        <source>Hausdorff distance:</source>
-        <translation>Hausdorff-Distanz:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="212"/>
-        <source>Hausdorff distance (95 %):</source>
-        <translation>Hausdorff-Distanz (95 %):</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="213"/>
         <source>Mean surface distance:</source>
         <translation>Mittlerer Oberflächenabstand:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="214"/>
-        <source>Time:</source>
-        <translation>Zeit:</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="216"/>
@@ -1843,46 +1786,14 @@ oder Datei → Öffnen wählen</translation>
         <translation>Abstand zwischen den Oberflächen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="255"/>
-        <source>Open mask %1</source>
-        <translation>Maske %1 öffnen</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
         <source>Loading the mask...</source>
         <translation>Maske wird geladen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="322"/>
-        <source>The masks do not match</source>
-        <translation>Die Masken passen nicht zusammen</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="323"/>
-        <source>%1 cannot be compared with the other mask:
-%2</source>
-        <translation>%1 kann nicht mit der anderen Maske verglichen werden:
-%2</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="347"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>Die Masken müssen dieselbe Größe haben: %1 x %2 x %3 und %4 x %5 x %6.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="360"/>
-        <source>The masks must have the same voxel spacing.</source>
-        <translation>Die Masken müssen denselben Voxelabstand haben.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="364"/>
-        <source>The masks must have the same orientation.</source>
-        <translation>Die Masken müssen dieselbe Orientierung haben.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="373"/>
-        <source>The masks do not start at the same position in space.</source>
-        <translation>Die Masken beginnen nicht an derselben Position im Raum.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="393"/>
@@ -1906,48 +1817,137 @@ oder Datei → Öffnen wählen</translation>
         <translation>%1 mm³ (%2 Voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="114"/>
-        <source>Open...</source>
-        <translation>Öffnen...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="269"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="294"/>
-        <source>Error</source>
-        <translation>Fehler</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="445"/>
-        <source>Computing...</source>
-        <translation>Berechnung läuft...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="511"/>
-        <source>%1 s</source>
-        <translation>%1 s</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="251"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Volumen: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Alle Dateien (*)</translation>
     </message>
+</context>
+<context>
+    <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Compare masks</source>
+        <translation>Masken vergleichen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>No file</source>
+        <translation>Keine Datei</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Mask %1</source>
+        <translation>Maske %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Compare</source>
+        <translation>Vergleichen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Duration of the computation.</source>
+        <translation>Dauer der Berechnung.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Dice coefficient:</source>
+        <translation>Dice-Koeffizient:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Jaccard index:</source>
+        <translation>Jaccard-Index:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Overlap</source>
+        <translation>Überlappung</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Hausdorff distance:</source>
+        <translation>Hausdorff-Distanz:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Hausdorff distance (95 %):</source>
+        <translation>Hausdorff-Distanz (95 %):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Time:</source>
+        <translation>Zeit:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Open mask %1</source>
+        <translation>Maske %1 öffnen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks do not match</source>
+        <translation>Die Masken passen nicht zusammen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>%1 cannot be compared with the other mask:
+%2</source>
+        <translation>%1 kann nicht mit der anderen Maske verglichen werden:
+%2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks must have the same voxel spacing.</source>
+        <translation>Die Masken müssen denselben Voxelabstand haben.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks must have the same orientation.</source>
+        <translation>Die Masken müssen dieselbe Orientierung haben.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks do not start at the same position in space.</source>
+        <translation>Die Masken beginnen nicht an derselben Position im Raum.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Open...</source>
+        <translation>Öffnen...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Computing...</source>
+        <translation>Berechnung läuft...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Recent masks</source>
         <translation>Zuletzt geöffnete Masken</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="138"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>No recent mask</source>
         <translation>Keine zuletzt geöffnete Maske</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="142"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Clear recent files</source>
         <translation>Zuletzt verwendete Dateien löschen</translation>
     </message>

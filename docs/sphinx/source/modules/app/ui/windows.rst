@@ -22,6 +22,8 @@ Main Windows
 
 .. doxygenfile:: volume_window.hpp
 
+.. doxygenfile:: mask_comparison_window_base.hpp
+
 .. doxygenfile:: mask_comparison_window.hpp
 
 

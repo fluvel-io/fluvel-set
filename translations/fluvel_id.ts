@@ -1726,28 +1726,6 @@ atau pilih Berkas → Buka</translation>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="89"/>
-        <source>Compare masks</source>
-        <translation>Bandingkan masker</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="107"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="385"/>
-        <source>No file</source>
-        <translation>Tidak ada berkas</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="169"/>
-        <source>Mask %1</source>
-        <translation>Masker %1</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="175"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="485"/>
-        <source>Compare</source>
-        <translation>Bandingkan</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="118"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>Membuka berkas NRRD, MetaImage, atau NIfTI. Sebuah voxel berada di dalam masker jika nilainya bukan 0.</translation>
@@ -1788,21 +1766,6 @@ atau pilih Berkas → Buka</translation>
         <translation>Jarak rata-rata antar permukaan, di kedua arah.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="199"/>
-        <source>Duration of the computation.</source>
-        <translation>Durasi perhitungan.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="202"/>
-        <source>Dice coefficient:</source>
-        <translation>Koefisien Dice:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="203"/>
-        <source>Jaccard index:</source>
-        <translation>Indeks Jaccard:</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="204"/>
         <source>Volume of mask 1:</source>
         <translation>Volume masker 1:</translation>
@@ -1813,29 +1776,9 @@ atau pilih Berkas → Buka</translation>
         <translation>Volume masker 2:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="207"/>
-        <source>Overlap</source>
-        <translation>Tumpang tindih</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="211"/>
-        <source>Hausdorff distance:</source>
-        <translation>Jarak Hausdorff:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="212"/>
-        <source>Hausdorff distance (95 %):</source>
-        <translation>Jarak Hausdorff (95 %):</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="213"/>
         <source>Mean surface distance:</source>
         <translation>Jarak permukaan rata-rata:</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="214"/>
-        <source>Time:</source>
-        <translation>Waktu:</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="216"/>
@@ -1843,46 +1786,14 @@ atau pilih Berkas → Buka</translation>
         <translation>Jarak antar permukaan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="255"/>
-        <source>Open mask %1</source>
-        <translation>Buka masker %1</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
         <source>Loading the mask...</source>
         <translation>Memuat masker...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="322"/>
-        <source>The masks do not match</source>
-        <translation>Masker tidak cocok</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="323"/>
-        <source>%1 cannot be compared with the other mask:
-%2</source>
-        <translation>%1 tidak dapat dibandingkan dengan masker lainnya:
-%2</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="347"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>Masker harus berukuran sama: %1 x %2 x %3 dan %4 x %5 x %6.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="360"/>
-        <source>The masks must have the same voxel spacing.</source>
-        <translation>Masker harus memiliki jarak voxel yang sama.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="364"/>
-        <source>The masks must have the same orientation.</source>
-        <translation>Masker harus memiliki orientasi yang sama.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="373"/>
-        <source>The masks do not start at the same position in space.</source>
-        <translation>Masker tidak dimulai pada posisi yang sama dalam ruang.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="393"/>
@@ -1906,48 +1817,137 @@ atau pilih Berkas → Buka</translation>
         <translation>%1 mm³ (%2 voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="114"/>
-        <source>Open...</source>
-        <translation>Buka...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="269"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="294"/>
-        <source>Error</source>
-        <translation>Kesalahan</translation>
-    </message>
-    <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="273"/>
         <source>Cancel</source>
         <translation>Batal</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="445"/>
-        <source>Computing...</source>
-        <translation>Menghitung...</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="511"/>
-        <source>%1 s</source>
-        <translation>%1 dtk</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="251"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Volume: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Semua berkas (*)</translation>
     </message>
+</context>
+<context>
+    <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Compare masks</source>
+        <translation>Bandingkan masker</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>No file</source>
+        <translation>Tidak ada berkas</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Mask %1</source>
+        <translation>Masker %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Compare</source>
+        <translation>Bandingkan</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Duration of the computation.</source>
+        <translation>Durasi perhitungan.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Dice coefficient:</source>
+        <translation>Koefisien Dice:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Jaccard index:</source>
+        <translation>Indeks Jaccard:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Overlap</source>
+        <translation>Tumpang tindih</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Hausdorff distance:</source>
+        <translation>Jarak Hausdorff:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Hausdorff distance (95 %):</source>
+        <translation>Jarak Hausdorff (95 %):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Time:</source>
+        <translation>Waktu:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Open mask %1</source>
+        <translation>Buka masker %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks do not match</source>
+        <translation>Masker tidak cocok</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>%1 cannot be compared with the other mask:
+%2</source>
+        <translation>%1 tidak dapat dibandingkan dengan masker lainnya:
+%2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks must have the same voxel spacing.</source>
+        <translation>Masker harus memiliki jarak voxel yang sama.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks must have the same orientation.</source>
+        <translation>Masker harus memiliki orientasi yang sama.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>The masks do not start at the same position in space.</source>
+        <translation>Masker tidak dimulai pada posisi yang sama dalam ruang.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Open...</source>
+        <translation>Buka...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>Computing...</source>
+        <translation>Menghitung...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
+        <source>%1 s</source>
+        <translation>%1 dtk</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Recent masks</source>
         <translation>Masker terbaru</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="138"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>No recent mask</source>
         <translation>Tidak ada masker terbaru</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="142"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="1"/>
         <source>Clear recent files</source>
         <translation>Hapus berkas terbaru</translation>
     </message>

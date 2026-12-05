@@ -28,6 +28,9 @@ set(app_src
     ${UI_WIN_DIR}/histogram_window.cpp
     ${UI_WIN_DIR}/histogram_window.hpp
 
+    ${UI_WIN_DIR}/mask_comparison_window_base.cpp
+    ${UI_WIN_DIR}/mask_comparison_window_base.hpp
+
     ${UI_COMP_DIR}/range_slider.cpp
     ${UI_COMP_DIR}/range_slider.hpp
 
