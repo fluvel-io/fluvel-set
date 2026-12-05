@@ -42,6 +42,7 @@ class CaptureController;
 class CaptureControlsWidget;
 class ConfigurationActionsWidget;
 class ContrastControl;
+class FocusedViewControls;
 class MaskComparisonWindow;
 class RecentFilesMenu;
 class VolumeDisplayWidget;
@@ -307,6 +308,14 @@ private:
     QIcon startResumeIcon_;
     QIcon restartIcon_;
     QIcon pauseIcon_;
+
+    /// The same icons, light, for the buttons over a maximized view.
+    QIcon startResumeIconFs_;
+    QIcon restartIconFs_;
+    QIcon pauseIconFs_;
+
+    /// The four buttons shown over a maximized view.
+    FocusedViewControls* focusControls_{nullptr};
 
     /// Runs the segmentation in its own thread.
     std::unique_ptr<VolumeProcessingWorker> worker_;

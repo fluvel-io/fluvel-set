@@ -533,6 +533,11 @@ void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
         settingsChanged();
 }
 
+QWidget* VolumeProjectionView::displayWidget() const
+{
+    return viewer_;
+}
+
 void VolumeProjectionView::setPalette(VolumePalette palette)
 {
     palette_ = palette;

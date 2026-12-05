@@ -188,6 +188,8 @@ Miscellaneous Widgets
 
 .. doxygenfile:: volume_3d_panel.hpp
 
+.. doxygenfile:: focused_view_controls.hpp
+
 .. doxygenfile:: range_slider.hpp
 
 .. doxygenfile:: contrast_control.hpp

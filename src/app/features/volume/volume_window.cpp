@@ -10,6 +10,8 @@
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
+#include "focused_view_controls.hpp"
+#include "fullscreen_image_control_bar.hpp"
 #include "mask_comparison_window.hpp"
 #include "raw_volume_dialog.hpp"
 #include "recent_files_menu.hpp"
@@ -1076,6 +1078,13 @@ void VolumeWindow::setupControlBar()
     pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
                               ":/icons/media/media-playback-pause-symbolic.svg");
 
+    startResumeIconFs_ =
+        il::loadIcon(":/icons/media/media-playback-start-symbolic.svg", il::IconMode::Light);
+    restartIconFs_ =
+        il::loadIcon(":/icons/media/media-playlist-repeat-symbolic.svg", il::IconMode::Light);
+    pauseIconFs_ =
+        il::loadIcon(":/icons/media/media-playback-pause-symbolic.svg", il::IconMode::Light);
+
     restartButton_ = new AnimatedPushButton(tr("Start"));
     restartButton_->setToolTip(tr("Run the active contour."));
     restartButton_->setIcon(startResumeIcon_);
@@ -1160,26 +1169,40 @@ void VolumeWindow::setupControlBar()
                 initializeSegmentation();
             });
 
-    connect(restartButton_, &QPushButton::clicked, this,
-            [this]
-            {
-                worker_->restart();
-            });
-    connect(togglePauseButton_, &QPushButton::clicked, this,
-            [this]
-            {
-                worker_->togglePause();
-            });
-    connect(stepButton_, &QPushButton::clicked, this,
-            [this]
-            {
-                worker_->step();
-            });
-    connect(convergeButton_, &QPushButton::clicked, this,
-            [this]
-            {
-                worker_->converge();
-            });
+    // The buttons over a maximized view do the same as those of the control bar.
+    focusControls_ = new FocusedViewControls(this);
+
+    auto* focusBar = focusControls_->bar();
+
+    focusBar->restartButton()->setIcon(startResumeIconFs_);
+    focusBar->pauseButton()->setIcon(pauseIconFs_);
+    focusBar->stepButton()->setIcon(
+        il::loadIcon(":/icons/actions/go-next-symbolic.svg", il::IconMode::Light));
+    focusBar->convergeButton()->setIcon(
+        il::loadIcon(":/icons/media/media-seek-forward-symbolic.svg", il::IconMode::Light));
+
+    for (AnimatedPushButton* button : {focusBar->restartButton(), focusBar->pauseButton(),
+                                       focusBar->stepButton(), focusBar->convergeButton()})
+        button->setEnabled(false); // until the worker is ready
+
+    const auto connectButtons = [this](AnimatedPushButton* button, AnimatedPushButton* focusButton,
+                                       void (VolumeProcessingWorker::*action)())
+    {
+        const auto run = [this, action]
+        {
+            (worker_.get()->*action)();
+        };
+
+        connect(button, &QPushButton::clicked, this, run);
+        connect(focusButton, &QPushButton::clicked, this, run);
+    };
+
+    connectButtons(restartButton_, focusBar->restartButton(), &VolumeProcessingWorker::restart);
+    connectButtons(togglePauseButton_, focusBar->pauseButton(),
+                   &VolumeProcessingWorker::togglePause);
+    connectButtons(stepButton_, focusBar->stepButton(), &VolumeProcessingWorker::step);
+    connectButtons(convergeButton_, focusBar->convergeButton(),
+                   &VolumeProcessingWorker::converge);
 }
 
 void VolumeWindow::openSettingsDialog()
@@ -1217,11 +1240,20 @@ void VolumeWindow::updateButtonState(WorkerState state)
 {
     const bool enabled = state != WorkerState::Uninitialized && state != WorkerState::Initializing;
 
+    const bool pauseEnabled = state == WorkerState::Running || state == WorkerState::Suspended;
+
     restartButton_->setEnabled(enabled);
     stepButton_->setEnabled(enabled);
     convergeButton_->setEnabled(enabled);
-    togglePauseButton_->setEnabled(state == WorkerState::Running ||
-                                   state == WorkerState::Suspended);
+    togglePauseButton_->setEnabled(pauseEnabled);
+
+    // The buttons over a maximized view have no text.
+    auto* focusBar = focusControls_->bar();
+
+    focusBar->restartButton()->setEnabled(enabled);
+    focusBar->stepButton()->setEnabled(enabled);
+    focusBar->convergeButton()->setEnabled(enabled);
+    focusBar->pauseButton()->setEnabled(pauseEnabled);
 
     if (state == WorkerState::Ready)
     {
@@ -1248,15 +1280,29 @@ void VolumeWindow::updateButtonState(WorkerState state)
 
 void VolumeWindow::updateButtonIcons(WorkerState state)
 {
+    auto* focusBar = focusControls_->bar();
+
     if (state == WorkerState::Ready)
+    {
         restartButton_->setIcon(startResumeIcon_);
+        focusBar->restartButton()->setIcon(startResumeIconFs_);
+    }
     else if (state == WorkerState::Running || state == WorkerState::Suspended)
+    {
         restartButton_->setIcon(restartIcon_);
+        focusBar->restartButton()->setIcon(restartIconFs_);
+    }
 
     if (state == WorkerState::Running)
+    {
         togglePauseButton_->setAnimatedIcon(pauseIcon_);
+        focusBar->pauseButton()->setAnimatedIcon(pauseIconFs_);
+    }
     else if (state == WorkerState::Suspended)
+    {
         togglePauseButton_->setAnimatedIcon(startResumeIcon_);
+        focusBar->pauseButton()->setAnimatedIcon(startResumeIconFs_);
+    }
 }
 
 void VolumeWindow::clearSegmentation()
@@ -1926,12 +1972,28 @@ void VolumeWindow::toggleFocusedView(QWidget* source)
 
     leaveFocusShortcut_->setEnabled(true);
     showFullScreen();
+
+    // The four buttons of the segmentation, over the image of the view.
+    QWidget* display = dock->widget();
+
+    if (auto* slice = qobject_cast<VolumeSliceView*>(display))
+        display = slice->displayWidget();
+    else if (auto* projection = qobject_cast<VolumeProjectionView*>(display))
+        display = projection->displayWidget();
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    else if (auto* panel3d = qobject_cast<Volume3DPanel*>(display))
+        display = panel3d->displayWidget();
+#endif
+
+    focusControls_->start(display);
 }
 
 void VolumeWindow::leaveFocusedView()
 {
     if (!focusedDock_)
         return;
+
+    focusControls_->stop();
 
     QWidget* title = focusedDock_->titleBarWidget();
 

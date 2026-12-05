@@ -161,6 +161,11 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             });
 }
 
+QWidget* VolumeSliceView::displayWidget() const
+{
+    return viewer_;
+}
+
 void VolumeSliceView::setCursor(VolumeCursor* cursor)
 {
     if (!cursor || cursor == cursor_)

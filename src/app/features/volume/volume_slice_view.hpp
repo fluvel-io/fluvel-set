@@ -60,6 +60,11 @@ public:
      */
     void setCursor(VolumeCursor* cursor);
 
+    /// The widget that shows the image, without the buttons around it: what the controls of a
+    /// maximized view are drawn over.
+    [[nodiscard]]
+    QWidget* displayWidget() const;
+
     /**
      * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
      *

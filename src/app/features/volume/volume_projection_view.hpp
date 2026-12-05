@@ -72,6 +72,11 @@ public:
     VolumeProjectionView(const VolumeProjectionView&) = delete;
     VolumeProjectionView& operator=(const VolumeProjectionView&) = delete;
 
+    /// The widget that shows the image, without the buttons around it: what the controls of a
+    /// maximized view are drawn over.
+    [[nodiscard]]
+    QWidget* displayWidget() const;
+
     /// Gives the view the volume to display (shared, not copied). The direction is kept.
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 

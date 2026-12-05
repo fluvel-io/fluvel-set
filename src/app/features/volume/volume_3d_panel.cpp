@@ -431,6 +431,11 @@ QImage Volume3DPanel::renderedImage(int side) const
     return image;
 }
 
+QWidget* Volume3DPanel::displayWidget() const
+{
+    return view_;
+}
+
 void Volume3DPanel::setPalette(VolumePalette palette)
 {
     selectPalette(paletteCombo_, palette);

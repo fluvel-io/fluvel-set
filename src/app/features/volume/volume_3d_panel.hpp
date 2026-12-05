@@ -37,6 +37,11 @@ class Volume3DPanel final : public QWidget
 public:
     explicit Volume3DPanel(QWidget* parent = nullptr);
 
+    /// The widget that shows the image, without the buttons around it: what the controls of a
+    /// maximized view are drawn over.
+    [[nodiscard]]
+    QWidget* displayWidget() const;
+
     /// See Volume3DView::setVolume().
     void setVolume(std::shared_ptr<const AnyVolume> volume);
 
