@@ -3749,202 +3749,203 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="450"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="456"/>
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="451"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="457"/>
         <source>Coronal</source>
         <translation>Coronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="453"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="459"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="458"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="460"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>Proyección de máxima intensidad: el valor más grande a lo largo de cada línea de vóxeles.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="472"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="478"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="495"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="501"/>
         <source>Intensity window</source>
         <translation>Ventana de intensidad</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="681"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>La vista 3D no puede mostrar este volumen: se muestra el MIP en su lugar.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="686"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="692"/>
         <source>&amp;Display panel</source>
         <translation>Panel de &amp;visualización</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="697"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="703"/>
         <source>&amp;View</source>
         <translation>&amp;Ver</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="717"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Enlazar el zoom de los cortes</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="714"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Hacer zoom en una vista de corte lo aplica igual a las otras dos.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="726"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
         <source>Open image &amp;series...</source>
         <translation>Abrir &amp;serie de imágenes...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="729"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Cargar varias imágenes (o un TIFF de varias páginas) como volumen, una imagen por corte.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="731"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
         <source>Open &amp;folder...</source>
         <translation>Abrir &amp;carpeta...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="738"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Cargar todas las imágenes de una carpeta como volumen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="734"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
         <source>Open &amp;volume file...</source>
         <translation>Abrir archivo de &amp;volumen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="736"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="742"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>Carga un volumen guardado como archivo NRRD, MetaImage o NIfTI, que describe por sí mismo sus dimensiones y su tipo de vóxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="767"/>
         <source>Clear recent files</source>
         <translation>Borrar archivos recientes</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="887"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Volúmenes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="890"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
         <source>Open volume file</source>
         <translation>Abrir archivo de volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1032"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1038"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Volumen cargado: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1064"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1281"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1094"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1089"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1282"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1288"/>
         <source>Run the active contour.</source>
         <translation>Ejecutar el contorno activo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1092"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1297"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1303"/>
         <source>Resume</source>
         <translation>Reanudar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1101"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1304"/>
         <source>Resume the active contour execution.</source>
         <translation>Reanudar la ejecución del contorno activo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1104"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
         <source>Step</source>
         <translation>Paso</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1099"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1105"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Avanzar el contorno activo una iteración.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1106"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
         <source>Converge</source>
         <translation>Converger</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1107"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Ejecutar hasta el final sin mostrar los pasos intermedios.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1286"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
         <source>Restart</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1141"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
         <source>Segmentation</source>
         <translation>Segmentación</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1257"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1263"/>
         <source>Preparing the segmentation...</source>
         <translation>Preparando la segmentación...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Reiniciar el contorno activo desde su estado inicial.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1299"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Suspender la ejecución y mostrar el estado actual.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="739"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
         <source>Open &amp;raw volume...</source>
         <translation>Abrir volumen sin p&amp;rocesar...</translation>
     </message>
@@ -3964,118 +3965,118 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
         <translation>Iteración %1 (%2), %3 s, media interior %4, media exterior %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="353"/>
         <source>Segmentation failed: %1</source>
         <translation>Error de segmentación: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="741"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Carga un archivo sin procesar de vóxeles. Se piden sus dimensiones y su tipo de vóxel, porque el archivo no los contiene.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="807"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="813"/>
         <source>Images (%1)</source>
         <translation>Imágenes (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
         <source>Open image series</source>
         <translation>Abrir serie de imágenes</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="836"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="842"/>
         <source>Open folder</source>
         <translation>Abrir carpeta</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="853"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="905"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="981"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1019"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1708"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="911"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="946"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1025"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1714"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="853"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
         <source>No supported image found in this folder.</source>
         <translation>No se ha encontrado ninguna imagen compatible en esta carpeta.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="923"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="929"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Volúmenes sin procesar (*.raw *.bin *.vol *.img *.dat);;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="925"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="931"/>
         <source>Open raw volume</source>
         <translation>Abrir volumen sin procesar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Loading the volume...</source>
         <translation>Cargando el volumen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1833"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Vóxel (%1, %2, %3)   Valor: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="773"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>&amp;Exportar segmentación (máscara)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Guarda el interior de la superficie como un volumen (1 dentro, 0 fuera) con la geometría del volumen cargado.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
         <source>Export segmentation</source>
         <translation>Exportar segmentación</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
         <source>This version cannot write compressed files.</source>
         <translation>Esta versión no puede escribir archivos comprimidos.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1712"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1718"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentación exportada: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1412"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1418"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Iniciar la grabación automáticamente cuando comienza la segmentación.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="783"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Comparar máscaras...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="785"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="791"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>Compara dos máscaras (por ejemplo una segmentación y una referencia) con el coeficiente de Dice y las distancias entre sus superficies.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Análisis</translation>
     </message>

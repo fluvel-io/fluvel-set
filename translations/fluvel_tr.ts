@@ -3749,202 +3749,203 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="450"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="456"/>
         <source>Axial</source>
         <translation>Aksiyal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="451"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="457"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="453"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="459"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="458"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="460"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>Maksimum yoğunluk projeksiyonu: her voksel hattı boyunca en büyük değer.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="472"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="478"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="495"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="501"/>
         <source>Intensity window</source>
         <translation>Yoğunluk penceresi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="681"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3B görünüm bu hacmi gösteremiyor: bunun yerine MIP gösteriliyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="686"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="692"/>
         <source>&amp;Display panel</source>
         <translation>&amp;Görüntü paneli</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="697"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="703"/>
         <source>&amp;View</source>
         <translation>&amp;Görünüm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="717"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>Kesitlerin yakınlaştırmasını &amp;bağla</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="714"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Bir kesit görünümünü yakınlaştırmak diğer ikisini de aynı şekilde yakınlaştırır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="726"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
         <source>Open image &amp;series...</source>
         <translation>Görüntü &amp;serisini aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="729"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Birden çok görüntüyü (veya çok sayfalı bir TIFF’i) hacim olarak yükle; her görüntü bir kesittir.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="731"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
         <source>Open &amp;folder...</source>
         <translation>&amp;Klasörü aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="738"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Bir klasördeki tüm görüntüleri hacim olarak yükle.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="734"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
         <source>Open &amp;volume file...</source>
         <translation>&amp;Hacim dosyasını aç...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="736"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="742"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>NRRD, MetaImage veya NIfTI dosyası olarak kaydedilmiş, boyutlarını ve voksel türünü kendisi tanımlayan bir hacmi yükler.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="767"/>
         <source>Clear recent files</source>
         <translation>Son dosyaları temizle</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="887"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Hacimler: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Tüm dosyalar (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="890"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
         <source>Open volume file</source>
         <translation>Hacim dosyasını aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1032"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1038"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Hacim yüklendi: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1064"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1281"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1094"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1089"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1282"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1288"/>
         <source>Run the active contour.</source>
         <translation>Aktif konturu çalıştır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1092"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1297"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1303"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1101"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1304"/>
         <source>Resume the active contour execution.</source>
         <translation>Aktif konturun çalışmasını sürdür.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1104"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
         <source>Step</source>
         <translation>Adım</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1099"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1105"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Aktif konturu bir yineleme ilerlet.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1106"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
         <source>Converge</source>
         <translation>Yakınsa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1107"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Ara adımları göstermeden sonuna kadar çalıştır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1286"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
         <source>Restart</source>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
         <source>Pause</source>
         <translation>Duraklat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1141"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
         <source>Segmentation</source>
         <translation>Bölütleme</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1257"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1263"/>
         <source>Preparing the segmentation...</source>
         <translation>Bölütleme hazırlanıyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Aktif konturu başlangıç durumuna sıfırla.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1299"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Çalışmayı askıya al ve geçerli durumu göster.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="739"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
         <source>Open &amp;raw volume...</source>
         <translation>&amp;Ham hacmi aç...</translation>
     </message>
@@ -3964,118 +3965,118 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <translation>Yineleme %1 (%2), %3 sn, iç ortalama %4, dış ortalama %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="353"/>
         <source>Segmentation failed: %1</source>
         <translation>Bölütleme başarısız: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="741"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Ham voksel dosyası yükler. Dosya boyutları ve voksel türünü içermediği için bunlar sorulur.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="807"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="813"/>
         <source>Images (%1)</source>
         <translation>Görüntüler (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="810"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
         <source>Open image series</source>
         <translation>Görüntü serisini aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="836"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="842"/>
         <source>Open folder</source>
         <translation>Klasörü aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="853"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="905"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="981"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1019"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1708"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="911"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="946"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1025"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1714"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="853"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
         <source>No supported image found in this folder.</source>
         <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="923"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="929"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Ham hacimler (*.raw *.bin *.vol *.img *.dat);;Tüm dosyalar (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="925"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="931"/>
         <source>Open raw volume</source>
         <translation>Ham hacmi aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Loading the volume...</source>
         <translation>Hacim yükleniyor...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1833"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voksel (%1, %2, %3)   Değer: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="773"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>Bölütlemeyi (maske) &amp;dışa aktar...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Yüzeyin içini bir hacim olarak kaydeder (içi 1, dışı 0); geometrisi yüklenen hacimle aynıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
         <source>Export segmentation</source>
         <translation>Bölütlemeyi dışa aktar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
         <source>This version cannot write compressed files.</source>
         <translation>Bu sürüm sıkıştırılmış dosya yazamaz.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1712"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1718"/>
         <source>Segmentation exported: %1</source>
         <translation>Bölütleme dışa aktarıldı: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1412"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1418"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Bölütleme başladığında kaydı otomatik olarak başlat.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="783"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
         <source>&amp;Compare masks...</source>
         <translation>Maskeleri &amp;karşılaştır...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="785"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="791"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>İki maskeyi (örneğin bir bölütleme ve bir referans) Dice katsayısı ve yüzeyleri arasındaki uzaklıklarla karşılaştırır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analiz</translation>
     </message>

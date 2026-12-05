@@ -331,6 +331,12 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
             [this](WorkerState state)
             {
+                // The segmentation is prepared: the message of the preparation is no longer true.
+                // Another message (a failure, an export...) is not touched.
+                if (state == WorkerState::Ready &&
+                    statusBar()->currentMessage() == tr("Preparing the segmentation..."))
+                    statusBar()->clearMessage();
+
                 updateButtonState(state);
                 updateButtonIcons(state);
 #ifdef FLUVEL_USE_FFMPEG
