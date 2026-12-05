@@ -317,310 +317,310 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="326"/>
-        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented image segmentation application designed for fast and efficient experimentation with level-set active contour methods.&lt;/p&gt;&lt;p&gt;The software integrates real-time image processing, video stream handling, image pre-processing tools, and quantitative evaluation metrics such as Hausdorff distance for segmentation analysis.&lt;/p&gt;&lt;p&gt;It provides an interactive environment for testing and analyzing discrete level-set implementations in both static images and dynamic video scenarios.&lt;/p&gt;&lt;p&gt;Fluvel Set focuses on performance, reproducibility, and clarity, making it suitable for research, teaching, and experimental validation.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt;은 레벨셋(level-set) 기반 능동 윤곽선 기법을 빠르고 효율적으로 실험할 수 있도록 설계된, 연구 중심의 이미지 분할 애플리케이션입니다.&lt;/p&gt;&lt;p&gt;이 소프트웨어는 실시간 이미지 처리, 비디오 스트림 관리, 이미지 전처리 도구, 그리고 분할 분석을 위한 하우스도르프 거리와 같은 정량적 평가 지표를 통합합니다.&lt;/p&gt;&lt;p&gt;정지 이미지와 동적 비디오 시나리오 모두에서 이산 레벨셋 구현을 시험하고 분석할 수 있는 대화형 환경을 제공합니다.&lt;/p&gt;&lt;p&gt;Fluvel Set은 성능, 재현성, 명료성에 중점을 두어 연구, 교육, 실험적 검증에 적합합니다.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt;은 레벨셋(level-set) 기반 능동 윤곽선 기법으로 이미지, 실시간 비디오, 3D 볼륨을 분할하는 연구 중심 애플리케이션으로, 빠르고 대화형으로 실험할 수 있도록 설계되었습니다.&lt;/p&gt;&lt;p&gt;전처리 도구와 정량적 평가 지표를 포함하며, 연구, 교육, 실험적 검증을 위한 자유 소프트웨어입니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="341"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation using the Hausdorff distance.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;과학적 배경&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set은 이산 레벨셋 근사(Shi &amp; Karl, 2008), 영역 기반 능동 윤곽선(Chan &amp; Vese, 2001), 비등방성 확산 필터링(Perona &amp; Malik, 1990), 하우스도르프 거리를 이용한 정량적 평가 등 여러 기본적인 이미지 분할 기법을 통합합니다.&lt;/p&gt;&lt;p&gt;이러한 기법은 계산 효율성, 위상적 유연성, 엄밀한 분할 평가 사이에서 균형을 제공합니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="371"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="363"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;이 프로젝트는 2010년 투르의 프랑수아 라블레 대학교 컴퓨터과학 연구소(LIFAT)의 패턴 인식 및 이미지 분석 연구팀에서 의료 영상 석사 과정의 일환으로 처음 개발되었습니다.&lt;/p&gt;&lt;p&gt;2024–2026년에 현대화 및 확장되었습니다.&lt;/p&gt;&lt;p&gt;연락처: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="399"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="391"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set 후원하기&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set은 연구 중심의 독립 프로젝트로 개발 및 유지 관리되고 있습니다.&lt;/p&gt;&lt;p&gt;이 소프트웨어가 연구, 교육, 실험에 도움이 되었다면 자발적인 기부로 지속적인 개발을 후원하실 수 있습니다.&lt;/p&gt;&lt;p&gt;여러분의 후원은 프로젝트의 장기적인 유지 관리, 개선, 향후 확장에 도움이 됩니다.&lt;/p&gt;&lt;p&gt;&lt;i&gt;제한되는 기능은 없습니다. 기부는 전적으로 선택 사항입니다.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="413"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="405"/>
         <source>Donate via PayPal</source>
         <translation>PayPal로 기부</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="439"/>
         <source>Overview</source>
         <translation>개요</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
         <source>Scientific</source>
         <translation>과학</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
         <source>Author</source>
         <translation>저자</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
         <source>Technical</source>
         <translation>기술</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="451"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
         <source>Support</source>
         <translation>지원</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="594"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="586"/>
         <source>Technical information</source>
         <translation>기술 정보</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="592"/>
         <source>Application</source>
         <translation>애플리케이션</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="605"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="597"/>
         <source>Version</source>
         <translation>버전</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
         <source>Configuration directory</source>
         <translation>설정 디렉터리</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="613"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>이미지 형식 지원은 Qt 이미지 형식 플러그인이 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>사용 가능한 형식은 Qt 설치와 플랫폼에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="539"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="531"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
         <source>Read</source>
         <translation>읽기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Write</source>
         <translation>쓰기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
         <source>Media sources</source>
         <translation>미디어 소스</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="632"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>미디어 소스 지원은 Fluvel Set과 Qt Multimedia가 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>사용 가능한 기능은 플랫폼과 멀티미디어 백엔드에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Local video files</source>
         <translation>로컬 비디오 파일</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="638"/>
         <source>Camera devices</source>
         <translation>카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
         <source>Video codecs: %1</source>
         <translation>비디오 코덱: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Audio codecs: %1</source>
         <translation>오디오 코덱: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>File formats: %1</source>
         <translation>파일 형식: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="519"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="668"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="660"/>
         <source>Video export</source>
         <translation>비디오 내보내기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>비디오 내보내기는 FFmpeg가 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>사용 가능한 인코더는 애플리케이션에 포함된 FFmpeg 빌드, 플랫폼, 사용 가능한 하드웨어에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>Encoders</source>
         <translation>인코더</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="691"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
         <source>Environment</source>
         <translation>환경</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="695"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="687"/>
         <source>Qt (runtime)</source>
         <translation>Qt (런타임)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="701"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
         <source>Package</source>
         <translation>패키지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="696"/>
         <source>Type</source>
         <translation>유형</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="712"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Build</source>
         <translation>빌드</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="714"/>
         <source>Git commit</source>
         <translation>Git 커밋</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
         <source>Build type</source>
         <translation>빌드 유형</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
         <source>Build origin</source>
         <translation>빌드 출처</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
         <source>Build date (UTC)</source>
         <translation>빌드 날짜 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Qt (build)</source>
         <translation>Qt (빌드)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
         <source>Compiler</source>
         <translation>컴파일러</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="728"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
         <source>Build fingerprint</source>
         <translation>빌드 지문</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="525"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>볼륨은 Fluvel Set이 읽으며, 분할 결과는 마스크로 저장할 수 있습니다. 이미지 시리즈와 폴더는 위의 이미지 형식을 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>마스크만(복셀당 8비트)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
         <source>raw (sizes asked)</source>
         <translation>원시 (크기를 입력)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
         <source>Voxel types</source>
         <translation>복셀 유형</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="545"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
         <source>is converted to float32</source>
         <translation>은(는) float32로 변환됩니다</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>Compressed (gzip)</source>
         <translation>압축 (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
         <source>supported</source>
         <translation>지원됨</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>지원되지 않음 (빌드 시 zlib을 찾지 못함)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
         <source>3D rendering</source>
         <translation>3D 렌더링</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>available</source>
         <translation>사용 가능</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="475"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>not available in this build</source>
         <translation>이 빌드에서는 사용할 수 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="504"/>
         <source>Features</source>
         <translation>기능</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="616"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
         <source>Formats</source>
         <translation>형식</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="507"/>
         <source>Volume session</source>
         <translation>볼륨 세션</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
         <source>Camera source</source>
         <translation>카메라 소스</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="518"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
         <source>Media source</source>
         <translation>미디어 소스</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="618"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="610"/>
         <source>Images</source>
         <translation>이미지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="522"/>
         <source>Volumes</source>
         <translation>볼륨</translation>
     </message>

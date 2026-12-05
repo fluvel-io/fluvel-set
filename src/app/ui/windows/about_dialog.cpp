@@ -323,20 +323,12 @@ AboutDialog::AboutDialog(QWidget* parent)
     overviewLabel->setWordWrap(true);
 
     overviewLabel->setText(
-        tr("<p><b>Fluvel Set</b> is a research-oriented image segmentation application "
-           "designed for fast and efficient experimentation with level-set active contour "
-           "methods.</p>"
+        tr("<p><b>Fluvel Set</b> is a research-oriented application for segmenting images, "
+           "real-time video and 3D volumes with level-set active contours, built for fast, "
+           "interactive experimentation.</p>"
 
-           "<p>The software integrates real-time image processing, video stream handling, "
-           "image pre-processing tools, and quantitative evaluation metrics such as "
-           "Hausdorff distance for segmentation analysis.</p>"
-
-           "<p>It provides an interactive environment for testing and analyzing "
-           "discrete level-set implementations in both static images and dynamic video "
-           "scenarios.</p>"
-
-           "<p>Fluvel Set focuses on performance, reproducibility, and clarity, "
-           "making it suitable for research, teaching, and experimental validation.</p>"));
+           "<p>It includes preprocessing tools and quantitative evaluation metrics, and is free "
+           "software for research, teaching and experimental validation.</p>"));
 
     QVBoxLayout* overviewLayout = new QVBoxLayout;
     overviewLayout->addWidget(overviewLabel);
