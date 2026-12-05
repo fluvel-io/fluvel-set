@@ -313,11 +313,11 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 
                 if (streaming)
                 {
-                    statusBar()->showMessage(tr("Iteration %1").arg(d.stepCount));
+                    iterationLabel_->setText(tr("Iteration %1").arg(d.stepCount));
                     return;
                 }
 
-                statusBar()->showMessage(
+                iterationLabel_->setText(
                     tr("Iteration %1 (%2), %3 s, inside mean %4, outside mean %5")
                         .arg(d.stepCount)
                         .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
@@ -535,6 +535,9 @@ void VolumeWindow::setupDocks()
 
     // The three slice views look at the same point.
     cursor_ = new VolumeCursor(this);
+
+    iterationLabel_ = new QLabel(this);
+    statusBar()->addPermanentWidget(iterationLabel_);
 
     probeLabel_ = new QLabel(this);
     statusBar()->addPermanentWidget(probeLabel_);
@@ -1200,6 +1203,7 @@ void VolumeWindow::initializeSegmentation()
     requestedGeneration_ =
         worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
 
+    iterationLabel_->clear();
     statusBar()->showMessage(tr("Preparing the segmentation..."));
 }
 

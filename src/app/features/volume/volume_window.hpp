@@ -268,6 +268,10 @@ private:
 
     VolumeCursor* cursor_{nullptr};
     QLabel* probeLabel_{nullptr};
+
+    /// Shows the progress of the segmentation in the status bar, apart from the messages (capture,
+    /// export...) which would otherwise be overwritten by each iteration.
+    QLabel* iterationLabel_{nullptr};
     QAction* linkZoomAct_{nullptr};
 
     VolumeSliceView* axialView_{nullptr};
