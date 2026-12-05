@@ -78,7 +78,7 @@ public:
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
-    /// Sets the colors of the image (a surface keeps its gray levels: they are not values).
+    /// Sets the colors of the image (a surface takes the color of its threshold, lit).
     void setPalette(VolumePalette palette);
 
     /// Puts the volume back in the axial, coronal or sagittal view.

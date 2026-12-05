@@ -186,4 +186,22 @@ QVector<QRgb> paletteColorTable(const std::vector<PaletteStop>& stops)
     return table;
 }
 
+QVector<QRgb> surfaceColorTable(const std::vector<PaletteStop>& stops, double level)
+{
+    const QVector<QRgb> colors = paletteColorTable(stops);
+
+    if (colors.isEmpty())
+        return {};
+
+    const QRgb base = colors[std::clamp(static_cast<int>(std::lround(level * 255.0)), 0, 255)];
+
+    QVector<QRgb> table(256);
+
+    for (int brightness = 0; brightness < 256; ++brightness)
+        table[brightness] = qRgb(qRed(base) * brightness / 255, qGreen(base) * brightness / 255,
+                                 qBlue(base) * brightness / 255);
+
+    return table;
+}
+
 } // namespace fluvel

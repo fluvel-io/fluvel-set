@@ -1160,13 +1160,17 @@ void VolumeProjectionView::updateCanvas()
     if (!imageCheck_->isChecked())
         image.fill(Qt::black);
 
-    // The colors follow the contrast window. A surface is made of brightnesses, not of values, and
-    // a hidden image is black: both stay gray. This comes before the resizing below, which turns
-    // the gray levels into another format.
-    if (projectionMode_ != fluvel_ip::RenderMode::Surface && imageCheck_->isChecked())
+    // The colors follow the contrast window. A hidden image is black and stays so. A surface is
+    // made of brightnesses, not of values: it takes the color of its threshold, lit, as in the 3D
+    // view. This comes before the resizing below, which turns the gray levels into another format.
+    if (imageCheck_->isChecked())
     {
         const VolumePalette palette = resolvedPalette(palette_, *volume_);
-        image = coloredImage(image, paletteColorTable(paletteStops(palette, window_)));
+        const auto stops = paletteStops(palette, window_);
+
+        image = coloredImage(image, projectionMode_ == fluvel_ip::RenderMode::Surface
+                                        ? surfaceColorTable(stops, thresholdPercent_ / 100.0)
+                                        : paletteColorTable(stops));
     }
 
     // A fast image has fewer pixels than the final one: give them the same size so that the

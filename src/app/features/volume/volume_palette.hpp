@@ -92,4 +92,17 @@ std::vector<PaletteStop> paletteStops(VolumePalette palette, const fluvel_ip::Vo
 [[nodiscard]]
 QVector<QRgb> paletteColorTable(const std::vector<PaletteStop>& stops);
 
+/**
+ * @brief The 256 colors that the brightnesses of a lit surface take.
+ *
+ * A surface is made of brightnesses (light and distance), not of values, so the palette gives it
+ * a single color: the one of the threshold that the surface reached, as the 3D view does. The
+ * table goes from black to that color. An empty table is returned for a gray palette.
+ *
+ * @param stops Colors of the palette over the contrast window.
+ * @param level The threshold, as a share of the contrast window, from 0 to 1.
+ */
+[[nodiscard]]
+QVector<QRgb> surfaceColorTable(const std::vector<PaletteStop>& stops, double level);
+
 } // namespace fluvel
