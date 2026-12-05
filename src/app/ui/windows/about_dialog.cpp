@@ -344,7 +344,8 @@ AboutDialog::AboutDialog(QWidget* parent)
            "including discrete level-set approximation (Shi & Karl, 2008), "
            "region-based active contours (Chan & Vese, 2001), "
            "anisotropic diffusion filtering (Perona & Malik, 1990), "
-           "and quantitative evaluation using the Hausdorff distance.</p>"
+           "and quantitative evaluation of segmentation results with standard overlap and "
+           "distance measures.</p>"
 
            "<p>These methods provide a balance between computational efficiency, "
            "topological flexibility, and rigorous segmentation assessment.</p>"));

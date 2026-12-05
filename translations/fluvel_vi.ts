@@ -322,305 +322,305 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="341"/>
-        <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation using the Hausdorff distance.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Bối cảnh khoa học&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set tích hợp nhiều phương pháp phân đoạn ảnh cơ bản, bao gồm xấp xỉ level-set rời rạc (Shi &amp; Karl, 2008), đường viền chủ động dựa trên vùng (Chan &amp; Vese, 2001), lọc khuếch tán bất đẳng hướng (Perona &amp; Malik, 1990) và đánh giá định lượng bằng khoảng cách Hausdorff.&lt;/p&gt;&lt;p&gt;Các phương pháp này mang lại sự cân bằng giữa hiệu quả tính toán, tính linh hoạt về tô-pô và việc đánh giá phân đoạn nghiêm ngặt.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Bối cảnh khoa học&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set tích hợp nhiều phương pháp phân đoạn ảnh cơ bản, bao gồm xấp xỉ level-set rời rạc (Shi &amp; Karl, 2008), đường viền chủ động dựa trên vùng (Chan &amp; Vese, 2001), lọc khuếch tán bất đẳng hướng (Perona &amp; Malik, 1990) và đánh giá định lượng kết quả phân đoạn bằng các thước đo chồng lấp và khoảng cách chuẩn.&lt;/p&gt;&lt;p&gt;Các phương pháp này mang lại sự cân bằng giữa hiệu quả tính toán, tính linh hoạt về tô-pô và việc đánh giá phân đoạn nghiêm ngặt.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="364"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Dự án này ban đầu được phát triển vào năm 2010 tại nhóm nghiên cứu Nhận dạng mẫu và Phân tích ảnh thuộc Phòng thí nghiệm Tin học (LIFAT) của Đại học François Rabelais ở Tours, trong khuôn khổ chương trình thạc sĩ Chẩn đoán hình ảnh y khoa.&lt;/p&gt;&lt;p&gt;Dự án đã được hiện đại hóa và mở rộng trong giai đoạn 2024–2026.&lt;/p&gt;&lt;p&gt;Liên hệ: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="391"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="392"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Ủng hộ Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set được phát triển và duy trì như một dự án độc lập, định hướng nghiên cứu.&lt;/p&gt;&lt;p&gt;Nếu phần mềm hữu ích cho việc nghiên cứu, giảng dạy hoặc thử nghiệm của bạn, bạn có thể ủng hộ quá trình phát triển liên tục của nó bằng một khoản quyên góp tự nguyện.&lt;/p&gt;&lt;p&gt;Sự ủng hộ của bạn góp phần vào việc bảo trì lâu dài, cải tiến và các mở rộng trong tương lai của dự án.&lt;/p&gt;&lt;p&gt;&lt;i&gt;Không có tính năng nào bị hạn chế. Việc quyên góp hoàn toàn là tùy chọn.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="405"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="406"/>
         <source>Donate via PayPal</source>
         <translation>Quyên góp qua PayPal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
         <source>Overview</source>
         <translation>Tổng quan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
         <source>Scientific</source>
         <translation>Khoa học</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
         <source>Author</source>
         <translation>Tác giả</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
         <source>Technical</source>
         <translation>Kỹ thuật</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="444"/>
         <source>Support</source>
         <translation>Hỗ trợ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="586"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="587"/>
         <source>Technical information</source>
         <translation>Thông tin kỹ thuật</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="592"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="593"/>
         <source>Application</source>
         <translation>Ứng dụng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="597"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="598"/>
         <source>Version</source>
         <translation>Phiên bản</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="601"/>
         <source>Configuration directory</source>
         <translation>Thư mục cấu hình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="613"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Hỗ trợ định dạng ảnh do các plugin định dạng ảnh của Qt cung cấp.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>Các định dạng khả dụng phụ thuộc vào bản cài đặt Qt và nền tảng.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="531"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Read</source>
         <translation>Đọc</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
         <source>Write</source>
         <translation>Ghi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
         <source>Media sources</source>
         <translation>Nguồn phương tiện</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="632"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Hỗ trợ nguồn phương tiện do Fluvel Set và Qt Multimedia cung cấp.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Các tính năng khả dụng phụ thuộc vào nền tảng và phần phụ trợ đa phương tiện.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
         <source>Local video files</source>
         <translation>Tệp video cục bộ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="638"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="639"/>
         <source>Camera devices</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Video codecs: %1</source>
         <translation>Codec video: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Audio codecs: %1</source>
         <translation>Codec âm thanh: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="656"/>
         <source>File formats: %1</source>
         <translation>Định dạng tệp: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="660"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
         <source>Video export</source>
         <translation>Xuất video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Việc xuất video do FFmpeg cung cấp.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="665"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Các bộ mã hóa khả dụng phụ thuộc vào bản dựng FFmpeg đi kèm ứng dụng, nền tảng và phần cứng hiện có.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
         <source>Encoders</source>
         <translation>Bộ mã hóa</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="684"/>
         <source>Environment</source>
         <translation>Môi trường</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="687"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="688"/>
         <source>Qt (runtime)</source>
         <translation>Qt (thời gian chạy)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
         <source>Package</source>
         <translation>Gói</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="696"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
         <source>Type</source>
         <translation>Loại</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
         <source>Build</source>
         <translation>Bản dựng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="714"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
         <source>Git commit</source>
         <translation>Commit Git</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
         <source>Build type</source>
         <translation>Loại bản dựng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
         <source>Build origin</source>
         <translation>Nguồn gốc bản dựng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Build date (UTC)</source>
         <translation>Ngày dựng (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
         <source>Qt (build)</source>
         <translation>Qt (bản dựng)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
         <source>Compiler</source>
         <translation>Trình biên dịch</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
         <source>Build fingerprint</source>
         <translation>Dấu vân tay bản dựng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="526"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>Fluvel Set đọc các thể tích, và một kết quả phân đoạn có thể được ghi dưới dạng mặt nạ. Chuỗi ảnh và thư mục dùng các định dạng ảnh ở trên.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>chỉ mặt nạ (8 bit mỗi voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>raw (sizes asked)</source>
         <translation>thô (hỏi kích thước)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
         <source>Voxel types</source>
         <translation>Kiểu voxel</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
         <source>is converted to float32</source>
         <translation>được chuyển thành float32</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>Compressed (gzip)</source>
         <translation>Nén (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
         <source>supported</source>
         <translation>được hỗ trợ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>không được hỗ trợ (không tìm thấy zlib khi biên dịch)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
         <source>3D rendering</source>
         <translation>Kết xuất 3D</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>available</source>
         <translation>có sẵn</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>not available in this build</source>
         <translation>không có trong bản này</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="504"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="505"/>
         <source>Features</source>
         <translation>Tính năng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="609"/>
         <source>Formats</source>
         <translation>Định dạng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="507"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
         <source>Volume session</source>
         <translation>Phiên thể tích</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
         <source>Camera source</source>
         <translation>Nguồn camera</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
         <source>Media source</source>
         <translation>Nguồn đa phương tiện</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="610"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
         <source>Images</source>
         <translation>Ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="522"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="523"/>
         <source>Volumes</source>
         <translation>Thể tích</translation>
     </message>

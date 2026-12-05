@@ -322,305 +322,305 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="341"/>
-        <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation using the Hausdorff distance.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Konteks ilmiah&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set memadukan beberapa metode dasar segmentasi gambar, termasuk aproksimasi level-set diskret (Shi &amp; Karl, 2008), kontur aktif berbasis wilayah (Chan &amp; Vese, 2001), pemfilteran difusi anisotropik (Perona &amp; Malik, 1990), serta evaluasi kuantitatif menggunakan jarak Hausdorff.&lt;/p&gt;&lt;p&gt;Metode-metode ini menawarkan keseimbangan antara efisiensi komputasi, fleksibilitas topologi, dan evaluasi segmentasi yang ketat.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Konteks ilmiah&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set memadukan beberapa metode dasar segmentasi gambar, termasuk aproksimasi level-set diskret (Shi &amp; Karl, 2008), kontur aktif berbasis wilayah (Chan &amp; Vese, 2001), pemfilteran difusi anisotropik (Perona &amp; Malik, 1990), serta evaluasi kuantitatif hasil segmentasi dengan ukuran tumpang tindih dan jarak yang umum digunakan.&lt;/p&gt;&lt;p&gt;Metode-metode ini menawarkan keseimbangan antara efisiensi komputasi, fleksibilitas topologi, dan evaluasi segmentasi yang ketat.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="364"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Proyek ini awalnya dikembangkan pada tahun 2010 di tim riset Pengenalan Pola dan Analisis Gambar pada Laboratorium Ilmu Komputer (LIFAT) Universitas François Rabelais di Tours, sebagai bagian dari program magister Pencitraan Medis.&lt;/p&gt;&lt;p&gt;Proyek ini dimodernisasi dan diperluas pada 2024–2026.&lt;/p&gt;&lt;p&gt;Kontak: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="391"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="392"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Dukung Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set dikembangkan dan dipelihara sebagai proyek independen yang berorientasi pada penelitian.&lt;/p&gt;&lt;p&gt;Jika perangkat lunak ini bermanfaat bagi penelitian, pengajaran, atau eksperimen Anda, Anda dapat mendukung pengembangannya yang berkelanjutan melalui donasi sukarela.&lt;/p&gt;&lt;p&gt;Dukungan Anda membantu pemeliharaan jangka panjang, penyempurnaan, dan perluasan proyek di masa depan.&lt;/p&gt;&lt;p&gt;&lt;i&gt;Tidak ada fitur yang dibatasi. Donasi sepenuhnya bersifat opsional.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="405"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="406"/>
         <source>Donate via PayPal</source>
         <translation>Donasi lewat PayPal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
         <source>Overview</source>
         <translation>Ringkasan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
         <source>Scientific</source>
         <translation>Ilmiah</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
         <source>Author</source>
         <translation>Penulis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
         <source>Technical</source>
         <translation>Teknis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="444"/>
         <source>Support</source>
         <translation>Dukungan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="586"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="587"/>
         <source>Technical information</source>
         <translation>Informasi teknis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="592"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="593"/>
         <source>Application</source>
         <translation>Aplikasi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="597"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="598"/>
         <source>Version</source>
         <translation>Versi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="601"/>
         <source>Configuration directory</source>
         <translation>Direktori konfigurasi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="613"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Dukungan format gambar disediakan oleh plugin format gambar Qt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>Format yang tersedia bergantung pada instalasi Qt dan platform.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="531"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Read</source>
         <translation>Baca</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
         <source>Write</source>
         <translation>Tulis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
         <source>Media sources</source>
         <translation>Sumber media</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="632"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Dukungan sumber media disediakan oleh Fluvel Set dan Qt Multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Fitur yang tersedia bergantung pada platform dan backend multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
         <source>Local video files</source>
         <translation>Berkas video lokal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="638"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="639"/>
         <source>Camera devices</source>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Video codecs: %1</source>
         <translation>Codec video: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Audio codecs: %1</source>
         <translation>Codec audio: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="656"/>
         <source>File formats: %1</source>
         <translation>Format berkas: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="660"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
         <source>Video export</source>
         <translation>Ekspor video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Ekspor video disediakan oleh FFmpeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="665"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Encoder yang tersedia bergantung pada build FFmpeg yang disertakan dalam aplikasi, platform, dan perangkat keras yang tersedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
         <source>Encoders</source>
         <translation>Encoder</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="684"/>
         <source>Environment</source>
         <translation>Lingkungan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="687"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="688"/>
         <source>Qt (runtime)</source>
         <translation>Qt (runtime)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
         <source>Package</source>
         <translation>Paket</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="696"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
         <source>Type</source>
         <translation>Jenis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
         <source>Build</source>
         <translation>Build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="714"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
         <source>Git commit</source>
         <translation>Commit Git</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
         <source>Build type</source>
         <translation>Jenis build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
         <source>Build origin</source>
         <translation>Asal build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Build date (UTC)</source>
         <translation>Tanggal build (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
         <source>Qt (build)</source>
         <translation>Qt (build)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
         <source>Compiler</source>
         <translation>Compiler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
         <source>Build fingerprint</source>
         <translation>Sidik jari build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="526"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>Volume dibaca oleh Fluvel Set, dan segmentasi dapat ditulis sebagai masker. Seri gambar dan folder memakai format gambar di atas.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>hanya masker (8 bit per voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>raw (sizes asked)</source>
         <translation>mentah (ukuran ditanyakan)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
         <source>Voxel types</source>
         <translation>Tipe voxel</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
         <source>is converted to float32</source>
         <translation>dikonversi ke float32</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>Compressed (gzip)</source>
         <translation>Terkompresi (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
         <source>supported</source>
         <translation>didukung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>tidak didukung (zlib tidak ditemukan saat kompilasi)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
         <source>3D rendering</source>
         <translation>Render 3D</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>available</source>
         <translation>tersedia</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>not available in this build</source>
         <translation>tidak tersedia di versi ini</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="504"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="505"/>
         <source>Features</source>
         <translation>Fitur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="609"/>
         <source>Formats</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="507"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
         <source>Volume session</source>
         <translation>Sesi volume</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
         <source>Camera source</source>
         <translation>Sumber kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
         <source>Media source</source>
         <translation>Sumber media</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="610"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
         <source>Images</source>
         <translation>Gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="522"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="523"/>
         <source>Volumes</source>
         <translation>Volume</translation>
     </message>
