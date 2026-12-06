@@ -3423,172 +3423,172 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="229"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>왼쪽 버튼 드래그로 볼륨 회전, 휠로 확대/축소, 가운데 버튼 드래그로 이미지 이동, 오른쪽 버튼 드래그로 대비를 조정합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="231"/>
         <source>Double-click to maximize the view.</source>
         <translation>두 번 클릭하여 보기를 최대화합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="265"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="270"/>
         <source>Oblique</source>
         <translation>사선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="271"/>
         <source>Three-quarter view from above.</source>
         <translation>위에서 본 3/4 시점.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="268"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="273"/>
         <source>Axial</source>
         <translation>횡단면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="269"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Coronal</source>
         <translation>관상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="270"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
         <source>Sagittal</source>
         <translation>시상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="296"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="301"/>
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="298"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>볼륨을 표시합니다. 숨기면 분할의 표면만 보입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>Planes</source>
         <translation>평면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="311"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>Show the planes of the three slice views.</source>
         <translation>세 단면 보기의 평면을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="327"/>
         <source>Segmentation</source>
         <translation>분할</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>볼륨 내부에서도 분할 표면을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="329"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="334"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>시선이 여러 표면(피부, 두개골, 뇌 등)을 지날 때 표시할 표면의 층으로, 관찰자 쪽 또는 뒤쪽에서부터 셉니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="337"/>
         <source>1st</source>
         <translation>1번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="333"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>2nd</source>
         <translation>2번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="334"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
         <source>3rd</source>
         <translation>3번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
         <source>4th</source>
         <translation>4번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="336"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
         <source>5th</source>
         <translation>5번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
         <source>6th</source>
         <translation>6번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
         <source>Last</source>
         <translation>마지막</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
         <source>2nd from last</source>
         <translation>마지막에서 2번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
         <source>3rd from last</source>
         <translation>마지막에서 3번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
         <source>4th from last</source>
         <translation>마지막에서 4번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="379"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="384"/>
         <source>Maximum</source>
         <translation>최댓값</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="380"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
         <source>Depth</source>
         <translation>깊이</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="381"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="386"/>
         <source>Local</source>
         <translation>국소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="382"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="387"/>
         <source>Surface</source>
         <translation>표면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="383"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>The largest value along each line of voxels.</source>
         <translation>각 복셀 줄을 따라 가장 큰 값.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="390"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>가장 큰 값이며, 뒤쪽 복셀은 어둡게 처리됩니다. 가까운 것이 뒤쪽의 더 밝은 것에 가려지지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="394"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>임계값을 넘는 첫 번째 구조의 꼭대기. 뒤쪽의 밝은 구조에 가려지지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="393"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="398"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>임계값을 넘는 첫 번째 표면을 고체처럼 조명하여 표시합니다. 스캔의 피부나 뼈에 적합합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="634"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>구조가 뒤에 있는 것을 가리기 위해 도달해야 하는 밝기(대비 창에 대한 비율).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="636"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>뒤쪽 복셀을 얼마나 어둡게 할지 정합니다.</translation>
     </message>
@@ -3649,14 +3649,14 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="82"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>왼쪽 클릭 또는 드래그로 세 보기에 표시된 점을 이동합니다.
 휠로 확대/축소, 가운데 버튼 드래그로 이동, 오른쪽 버튼 드래그로 대비를 조정합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="84"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="105"/>
         <source>Double-click to maximize the view.</source>
         <translation>두 번 클릭하여 보기를 최대화합니다.</translation>
     </message>
@@ -3695,172 +3695,173 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="501"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
         <source>Intensity window</source>
         <translation>강도 창</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="695"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D 보기에서는 이 볼륨을 표시할 수 없습니다. 대신 MIP가 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="692"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="700"/>
         <source>&amp;Display panel</source>
         <translation>표시 패널(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="703"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
         <source>&amp;View</source>
         <translation>보기(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="717"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="725"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>단면 확대/축소 연동(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="728"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>한 단면 보기를 확대/축소하면 나머지 두 보기도 같은 방식으로 확대/축소됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
         <source>Open image &amp;series...</source>
         <translation>이미지 시리즈 열기(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="743"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>여러 이미지(또는 여러 페이지의 TIFF)를 볼륨으로 불러옵니다. 이미지 한 장이 슬라이스 하나가 됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
         <source>Open &amp;folder...</source>
         <translation>폴더 열기(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="746"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>폴더의 모든 이미지를 볼륨으로 불러옵니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="748"/>
         <source>Open &amp;volume file...</source>
         <translation>볼륨 파일 열기(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="742"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>NRRD, MetaImage 또는 NIfTI 파일로 저장된 볼륨을 불러옵니다. 크기와 복셀 형식은 파일 자체에 기록되어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="767"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>볼륨: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="904"/>
         <source>Open volume file</source>
         <translation>볼륨 파일 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1038"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1046"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>볼륨을 불러왔습니다: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1078"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (데모)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1094"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1102"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1295"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1288"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1103"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1296"/>
         <source>Run the active contour.</source>
         <translation>능동 윤곽선을 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1303"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1106"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1311"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1101"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1304"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1109"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1312"/>
         <source>Resume the active contour execution.</source>
         <translation>능동 윤곽선 실행을 재개합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1104"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1105"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>능동 윤곽선을 한 번 반복합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1120"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>중간 단계를 표시하지 않고 끝까지 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1300"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1306"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1155"/>
         <source>Segmentation</source>
         <translation>분할</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1263"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1271"/>
         <source>Preparing the segmentation...</source>
         <translation>분할을 준비하는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1301"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>능동 윤곽선을 초기 상태로 되돌립니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1299"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1307"/>
         <source>Suspend execution and display the current state.</source>
         <translation>실행을 일시 중지하고 현재 상태를 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="753"/>
         <source>Open &amp;raw volume...</source>
         <translation>원시 볼륨 열기(&amp;R)...</translation>
     </message>
@@ -3885,113 +3886,113 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>분할 실패: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="755"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>복셀의 원시 파일을 불러옵니다. 파일에 크기와 복셀 형식이 없으므로 입력해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="766"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="813"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="821"/>
         <source>Images (%1)</source>
         <translation>이미지 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="824"/>
         <source>Open image series</source>
         <translation>이미지 시리즈 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="842"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="850"/>
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="911"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="946"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1025"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1714"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="919"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="954"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="995"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
         <source>No supported image found in this folder.</source>
         <translation>이 폴더에서 지원되는 이미지를 찾을 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="929"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="937"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>원시 볼륨 (*.raw *.bin *.vol *.img *.dat);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="931"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="939"/>
         <source>Open raw volume</source>
         <translation>원시 볼륨 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
         <source>Loading the volume...</source>
         <translation>볼륨을 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1858"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>복셀 (%1, %2, %3)   값: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="787"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>분할(마스크) 내보내기(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>표면 안쪽을 볼륨으로 저장합니다(안쪽 1, 바깥쪽 0). 불러온 볼륨과 같은 기하 구조를 가집니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1634"/>
         <source>Export segmentation</source>
         <translation>분할 내보내기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
         <source>This version cannot write compressed files.</source>
         <translation>이 버전은 압축 파일을 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1718"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1726"/>
         <source>Segmentation exported: %1</source>
         <translation>분할을 내보냈습니다: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1418"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1426"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>분할이 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
         <source>&amp;Compare masks...</source>
         <translation>마스크 비교(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="791"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="799"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>두 마스크(예: 분할 결과와 기준)를 Dice 계수와 표면 사이의 거리로 비교합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>

@@ -27,6 +27,7 @@ class QDropEvent;
 class QAction;
 class QTimer;
 class QDockWidget;
+class QGroupBox;
 class QShortcut;
 class QLabel;
 class QShowEvent;
@@ -100,6 +101,9 @@ private:
 
     /// Shows the place and the value of the voxel under the cursor in the status bar.
     void updateProbe();
+
+    /// Shows the intensity window in the title of its group and in the status bar.
+    void showWindowText(const fluvel_ip::VoxelWindow& window);
     void openVolumeFile();
     void openRawVolume();
 
@@ -273,6 +277,7 @@ private:
     bool dropPossible_{false};
 
     VolumeCursor* cursor_{nullptr};
+    QGroupBox* intensityGroup_{nullptr};
     QLabel* windowLabel_{nullptr};
     QLabel* probeLabel_{nullptr};
 

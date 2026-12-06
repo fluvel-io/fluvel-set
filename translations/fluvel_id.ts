@@ -3423,172 +3423,172 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="229"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Seret dengan tombol kiri untuk memutar volume, gunakan roda untuk memperbesar, seret dengan tombol tengah untuk menggeser gambar dan dengan tombol kanan untuk mengatur kontras.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="231"/>
         <source>Double-click to maximize the view.</source>
         <translation>Klik dua kali untuk memaksimalkan tampilan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="265"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="270"/>
         <source>Oblique</source>
         <translation>Miring</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="271"/>
         <source>Three-quarter view from above.</source>
         <translation>Pandangan tiga perempat dari atas.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="268"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="273"/>
         <source>Axial</source>
         <translation>Aksial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="269"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="270"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="296"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="301"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="298"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="303"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>Menampilkan volume. Sembunyikan untuk melihat permukaan segmentasi saja.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="310"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="315"/>
         <source>Planes</source>
         <translation>Bidang</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="311"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
         <source>Show the planes of the three slice views.</source>
         <translation>Menampilkan bidang dari ketiga tampilan irisan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="327"/>
         <source>Segmentation</source>
         <translation>Segmentasi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>Menampilkan permukaan segmentasi, bahkan di dalam volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="329"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="334"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>Lapisan permukaan yang ditampilkan saat garis pandang melewati beberapa lapisan (kulit, tengkorak, otak...), dihitung dari pengamat atau dari belakang.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="337"/>
         <source>1st</source>
         <translation>Ke-1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="333"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>2nd</source>
         <translation>Ke-2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="334"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
         <source>3rd</source>
         <translation>Ke-3</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
         <source>4th</source>
         <translation>Ke-4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="336"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
         <source>5th</source>
         <translation>Ke-5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
         <source>6th</source>
         <translation>Ke-6</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
         <source>Last</source>
         <translation>Terakhir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
         <source>2nd from last</source>
         <translation>Kedua dari terakhir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
         <source>3rd from last</source>
         <translation>Ketiga dari terakhir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
         <source>4th from last</source>
         <translation>Keempat dari terakhir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="379"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="384"/>
         <source>Maximum</source>
         <translation>Maksimum</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="380"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
         <source>Depth</source>
         <translation>Kedalaman</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="381"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="386"/>
         <source>Local</source>
         <translation>Lokal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="382"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="387"/>
         <source>Surface</source>
         <translation>Permukaan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="383"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>The largest value along each line of voxels.</source>
         <translation>Nilai terbesar di sepanjang setiap garis voxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="390"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>Nilai terbesar, dengan voxel di belakang digelapkan: yang dekat tidak tertutup oleh benda yang lebih terang di belakangnya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="394"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>Puncak struktur pertama di atas ambang: struktur terang di belakangnya tidak menutupinya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="393"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="398"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>Permukaan pertama di atas ambang, disinari seperti benda padat: kulit atau tulang pada hasil pindai.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="629"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="634"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Kecerahan, sebagai bagian dari jendela kontras, yang harus dicapai suatu struktur untuk menutupi apa yang ada di belakangnya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="631"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="636"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Seberapa gelap voxel di belakang.</translation>
     </message>
@@ -3649,14 +3649,14 @@ Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="82"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Klik kiri atau seret untuk memindahkan titik yang ditampilkan di ketiga tampilan.
 Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan untuk mengatur kontras.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="84"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="105"/>
         <source>Double-click to maximize the view.</source>
         <translation>Klik dua kali untuk memaksimalkan tampilan.</translation>
     </message>
@@ -3695,172 +3695,173 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="501"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
         <source>Intensity window</source>
         <translation>Jendela intensitas</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="695"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>Tampilan 3D tidak dapat menampilkan volume ini: MIP ditampilkan sebagai gantinya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="692"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="700"/>
         <source>&amp;Display panel</source>
         <translation>Panel &amp;tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="703"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
         <source>&amp;View</source>
         <translation>&amp;Tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="717"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="725"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Kaitkan zoom irisan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="720"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="728"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Memperbesar satu tampilan irisan memperbesar dua lainnya dengan cara yang sama.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
         <source>Open image &amp;series...</source>
         <translation>Buka &amp;seri gambar...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="743"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Muat beberapa gambar (atau satu TIFF multihalaman) sebagai volume, satu gambar per irisan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="737"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
         <source>Open &amp;folder...</source>
         <translation>Buka &amp;folder...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="746"/>
         <source>Load all the images of a folder as a volume.</source>
         <translation>Muat semua gambar dalam folder sebagai volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="748"/>
         <source>Open &amp;volume file...</source>
         <translation>Buka berkas &amp;volume...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="742"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
         <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
         <translation>Memuat volume yang disimpan sebagai berkas NRRD, MetaImage, atau NIfTI, yang menjelaskan sendiri ukuran dan jenis voksel-nya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="767"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
         <source>Clear recent files</source>
         <translation>Hapus berkas terbaru</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>Volume: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Semua berkas (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="896"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="904"/>
         <source>Open volume file</source>
         <translation>Buka berkas volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1038"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1046"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Volume dimuat: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1078"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1094"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1287"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1102"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1295"/>
         <source>Start</source>
         <translation>Mulai</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1095"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1288"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1103"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1296"/>
         <source>Run the active contour.</source>
         <translation>Jalankan kontur aktif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1098"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1303"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1106"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1311"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1101"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1304"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1109"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1312"/>
         <source>Resume the active contour execution.</source>
         <translation>Lanjutkan eksekusi kontur aktif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1104"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
         <source>Step</source>
         <translation>Langkah</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1105"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Majukan kontur aktif satu iterasi.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1120"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
         <source>Converge</source>
         <translation>Konvergen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Jalankan hingga selesai tanpa menampilkan langkah antara.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1292"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1300"/>
         <source>Restart</source>
         <translation>Atur ulang</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1119"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1298"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1306"/>
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1155"/>
         <source>Segmentation</source>
         <translation>Segmentasi</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1263"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1271"/>
         <source>Preparing the segmentation...</source>
         <translation>Menyiapkan segmentasi...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1293"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1301"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Atur ulang kontur aktif ke keadaan awal.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1299"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1307"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Tangguhkan eksekusi dan tampilkan keadaan saat ini.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="753"/>
         <source>Open &amp;raw volume...</source>
         <translation>Buka volume &amp;mentah...</translation>
     </message>
@@ -3885,113 +3886,113 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
         <translation>Segmentasi gagal: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="755"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Memuat berkas mentah berisi voksel. Ukuran dan jenis voksel akan ditanyakan karena berkas tidak memuatnya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="766"/>
         <source>&amp;File</source>
         <translation>&amp;Berkas</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="813"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="821"/>
         <source>Images (%1)</source>
         <translation>Gambar (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="816"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="824"/>
         <source>Open image series</source>
         <translation>Buka seri gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="842"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="850"/>
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="911"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="946"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1025"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1714"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="919"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="954"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="995"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
         <source>Error</source>
         <translation>Kesalahan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="859"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
         <source>No supported image found in this folder.</source>
         <translation>Tidak ada gambar yang didukung di folder ini.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="929"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="937"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Volume mentah (*.raw *.bin *.vol *.img *.dat);;Semua berkas (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="931"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="939"/>
         <source>Open raw volume</source>
         <translation>Buka volume mentah</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
         <source>Loading the volume...</source>
         <translation>Memuat volume...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1858"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Nilai: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="787"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>&amp;Ekspor segmentasi (masker)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Menyimpan bagian dalam permukaan sebagai volume (1 di dalam, 0 di luar) dengan geometri volume yang dimuat.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1634"/>
         <source>Export segmentation</source>
         <translation>Ekspor segmentasi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
         <source>This version cannot write compressed files.</source>
         <translation>Versi ini tidak dapat menulis berkas terkompresi.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1718"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1726"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentasi diekspor: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1418"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1426"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Mulai merekam secara otomatis saat segmentasi dimulai.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Bandingkan masker...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="791"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="799"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>Membandingkan dua masker (misalnya segmentasi dan referensi) dengan koefisien Dice dan jarak antar permukaannya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analisis</translation>
     </message>

@@ -498,14 +498,14 @@ void VolumeWindow::setupDocks()
     // black or white, and nothing else can be checked), the volume shown, then the contours. The
     // docks are for the views; the colors are chosen in the MIP and in the 3D view, which they
     // concern.
-    auto* intensityGroup = new QGroupBox(tr("Intensity window"));
-    auto* intensityLayout = new QVBoxLayout(intensityGroup);
+    intensityGroup_ = new QGroupBox(tr("Intensity window"));
+    auto* intensityLayout = new QVBoxLayout(intensityGroup_);
     intensityLayout->addWidget(contrastControl_);
 
     // The display widget holds its own groups: the volume shown, the outer and the inner boundary.
     auto* panel = new QWidget;
     auto* panelLayout = new QVBoxLayout(panel);
-    panelLayout->addWidget(intensityGroup);
+    panelLayout->addWidget(intensityGroup_);
     panelLayout->addWidget(displayWidget_);
     panelLayout->addStretch();
 
@@ -615,7 +615,7 @@ void VolumeWindow::setupDocks()
     connect(contrastControl_, &ContrastControl::windowChanged, this,
             [this](const fluvel_ip::VoxelWindow& window)
             {
-                windowLabel_->setText(windowDescription(window));
+                showWindowText(window);
 
                 axialView_->setWindow(window);
                 coronalView_->setWindow(window);
@@ -1778,7 +1778,7 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
                                     shown_->type() != VoxelType::Float32, shown_->histogram());
 
         // No signal when the window does not change: the status bar is set here too.
-        windowLabel_->setText(windowDescription(contrastControl_->window()));
+        showWindowText(contrastControl_->window());
 
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
         view3d_->setWindow(shown_->defaultWindow());
@@ -1830,6 +1830,14 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
     updateShownVolume(false);
 
     initializeSegmentation();
+}
+
+void VolumeWindow::showWindowText(const fluvel_ip::VoxelWindow& window)
+{
+    const QString text = windowDescription(window);
+
+    intensityGroup_->setTitle(tr("Intensity window") + QStringLiteral(" (%1)").arg(text));
+    windowLabel_->setText(text);
 }
 
 void VolumeWindow::updateProbe()
