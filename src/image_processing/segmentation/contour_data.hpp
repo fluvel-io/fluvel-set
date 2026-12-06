@@ -29,6 +29,8 @@ class ActiveContourND;
  *
  * It also ensures consistency between the level-set representation
  * and the boundary lists.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class ContourDataND
@@ -337,6 +339,8 @@ private:
 
 /**
  * @brief Check if a vector contains duplicate elements.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 template <typename T>

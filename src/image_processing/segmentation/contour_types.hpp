@@ -37,6 +37,8 @@ enum class PhiValue : int8_t
 
 /**
  * @brief Discrete level-set representation, on a grid of N dimensions.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 using DiscreteLevelSetND = Grid<PhiValue, N>;
@@ -174,7 +176,7 @@ constexpr SpeedValue getDiscreteSpeed(int64_t speed)
  *
  * ContourPoint is the 2D point, ContourPoint3D the 3D one.
  *
- * @tparam N Number of dimensions (at least 2).
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class ContourPointND
@@ -307,7 +309,11 @@ using ContourPoint = ContourPointND<2>;
 /// Contour point of a 3D volume.
 using ContourPoint3D = ContourPointND<3>;
 
-/// Contour points of a grid of N dimensions.
+/**
+ * @brief Contour points of a grid of N dimensions.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
+ */
 template <int N>
 using ContourPointsND = std::vector<ContourPointND<N>>;
 
@@ -373,7 +379,7 @@ enum class Connectivity
 /**
  * @brief Check that a connectivity exists in a grid of N dimensions.
  *
- * @tparam N Number of dimensions of the grid.
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 [[nodiscard]]
@@ -399,7 +405,7 @@ constexpr bool isValidConnectivity(Connectivity connectivity) noexcept
  * neighbors come first. A connectivity that does not exist in N dimensions
  * gives the neighbors by the faces.
  *
- * @tparam N Number of dimensions of the grid.
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 [[nodiscard]]

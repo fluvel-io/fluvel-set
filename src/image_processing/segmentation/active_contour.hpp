@@ -31,6 +31,8 @@ constexpr size_t kInitialSpeedArrayAllocSize{10000u};
  *
  * This structure encapsulates all required parameters to perform
  * either a "switch in" or "switch out" operation on contour boundaries.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 struct BoundarySwitchMappingND
@@ -111,6 +113,8 @@ struct EvolutionData
      * based on image dimensions.
      *
      * @param cd Contour data.
+     *
+     * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
      */
     template <int N>
     EvolutionData(const ContourDataND<N>& cd)
@@ -148,6 +152,8 @@ struct EvolutionData
  * - Cycle2: smoothing / regularization
  *
  * It supports both image segmentation and video tracking scenarios.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class ActiveContourND

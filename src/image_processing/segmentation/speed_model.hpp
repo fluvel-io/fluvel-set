@@ -41,6 +41,8 @@ enum class SpeedModelStatus
  * Further dimensions specialize AnyViewOf, e.g. as a std::variant of the
  * supported volume views, so that a single virtual function covers every
  * supported pixel type.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 struct AnyViewOf;
@@ -101,7 +103,7 @@ inline Offset<3> viewExtents(const AnyView<3>& volume) noexcept
  *
  * This interface enables interchangeable models (e.g. grayscale, color, texture).
  *
- * @tparam N Number of dimensions of the image.
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class SpeedModelND

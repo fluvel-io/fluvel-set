@@ -21,6 +21,8 @@ namespace fluvel_ip
  *
  * It is mainly used to quickly check whether a kernel centered at a given
  * position lies entirely inside an image domain.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 struct KernelSupport
@@ -38,6 +40,8 @@ struct KernelSupport
  * Offsets are stored in a linearized form (for fast iteration), together with
  * the same offsets per axis (to test that a neighbor exists near the borders),
  * and the bounding box is provided via KernelSupport.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 struct InternalKernel
@@ -80,6 +84,8 @@ struct InternalKernel
  * @param radius Radius of the kernel.
  * @param extents Size of the grid along each axis (used for linear indexing).
  * @return Precomputed InternalKernel.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 [[nodiscard]]
@@ -155,6 +161,8 @@ static_assert(makeInternalKernel<3>(2, {9, 9, 9}).support.maximum == Offset<3>{2
  * regularize the contour and enforce smoothness.
  *
  * It does not depend on the image, only on the dimension of the grid.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class MajorityInternalSpeedND : public SpeedModelND<N>

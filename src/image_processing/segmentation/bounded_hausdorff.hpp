@@ -31,7 +31,7 @@ namespace fluvel_ip
  *
  * The object keeps its buffers (the mark grid and the offsets of the ball) between two calls.
  *
- * @tparam N Number of dimensions of the grid.
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class BoundedHausdorff

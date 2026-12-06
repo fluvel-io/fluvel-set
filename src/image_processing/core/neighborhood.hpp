@@ -78,6 +78,8 @@ constexpr bool fullyInside8(int x, int y, int w, int h) noexcept
  *
  * Component i is the displacement along axis i (axis 0 is x, axis 1 is y,
  * axis 2 is z).
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 using Offset = std::array<int, static_cast<std::size_t>(N)>;
@@ -132,6 +134,8 @@ constexpr int neighborCount(int n, int maxNonZero) noexcept
  * Generalizes kNeighbors4: for each axis, the negative then the positive
  * displacement. In 2D this gives left, right, up, down, in the same order
  * as kNeighbors4. In 3D it gives the 6 face neighbors.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 [[nodiscard]]
@@ -161,6 +165,10 @@ constexpr std::array<Offset<N>, static_cast<std::size_t>(2 * N)> faceOffsets() n
  * with 2 non-zero components, then 3, and so on. Inside a group the axis 0 varies
  * fastest. In 2D, neighborOffsets<2, 2>() is kNeighbors4 followed by
  * kNeighbors4Diag, which is the order in which the algorithm visits them.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
+ * @tparam M Largest number of non-zero components of an offset (1 = faces, 2 = edges too,
+ *         3 = corners too).
  */
 template <int N, int M>
 [[nodiscard]]
@@ -212,6 +220,7 @@ neighborOffsets() noexcept
  * Generalizes fullyInside8: all the neighbors of the point, whatever the
  * connectivity, lie within the bounds when this returns true.
  *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  * @param point Coordinates of the point.
  * @param size Size of the domain along each axis.
  */
@@ -233,6 +242,7 @@ constexpr bool fullyInside(const Offset<N>& point, const Offset<N>& size) noexce
 /**
  * @brief Translate a point by an offset.
  *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  * @param point Coordinates of the point.
  * @param offset Offset to add along each axis.
  */
@@ -252,6 +262,7 @@ constexpr Offset<N> shifted(const Offset<N>& point, const Offset<N>& offset) noe
 /**
  * @brief Check if a point lies within the domain on every axis.
  *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  * @param point Coordinates of the point.
  * @param size Size of the domain along each axis.
  */

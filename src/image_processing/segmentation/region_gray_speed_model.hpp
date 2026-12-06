@@ -27,6 +27,8 @@ namespace fluvel_ip
  *
  * The implementation maintains incremental sums to allow efficient updates
  * in O(1) per iteration instead of rescanning the whole image.
+ *
+ * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
 class RegionGraySpeedModelND : public SpeedModelND<N>
