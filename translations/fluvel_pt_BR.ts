@@ -3995,5 +3995,10 @@ Roda do mouse para dar zoom, arraste com o botão do meio para mover e com o bot
         <source>&amp;Analysis</source>
         <translation>&amp;Análise</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Janela de intensidade: a largura (W) e o nível (L), isto é, o centro, da faixa de valores exibida do preto ao branco.</translation>
+    </message>
 </context>
 </TS>

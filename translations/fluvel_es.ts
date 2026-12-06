@@ -3995,5 +3995,10 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
         <source>&amp;Analysis</source>
         <translation>&amp;Análisis</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Ventana de intensidad: el ancho (W) y el nivel (L), es decir el centro, del rango de valores mostrado de negro a blanco.</translation>
+    </message>
 </context>
 </TS>

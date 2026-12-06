@@ -3995,5 +3995,10 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <source>&amp;Analysis</source>
         <translation>&amp;Analiz</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Yoğunluk penceresi: siyahtan beyaza gösterilen değer aralığının genişliği (W) ve düzeyi (L), yani merkezi.</translation>
+    </message>
 </context>
 </TS>

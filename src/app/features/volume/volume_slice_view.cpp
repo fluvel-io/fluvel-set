@@ -39,7 +39,28 @@ QString windowDescription(const fluvel_ip::VoxelWindow& window)
     const double width = window.high - window.low;
     const double level = (window.high + window.low) / 2.0;
 
-    return QStringLiteral("W: %1  L: %2").arg(width, 0, 'g', 6).arg(level, 0, 'g', 6);
+    // A few significant digits for the width, as in the fields of the intensity window, and no
+    // useless zeros: a floating point volume would otherwise give a very long text.
+    const int decimals =
+        width > 0.0 ? std::clamp(3 - static_cast<int>(std::floor(std::log10(width))), 0, 6) : 3;
+
+    const auto number = [decimals](double value)
+    {
+        QString text = QString::number(value, 'f', decimals);
+
+        if (text.contains(QLatin1Char('.')))
+        {
+            while (text.endsWith(QLatin1Char('0')))
+                text.chop(1);
+
+            if (text.endsWith(QLatin1Char('.')))
+                text.chop(1);
+        }
+
+        return text == QLatin1String("-0") ? QStringLiteral("0") : text;
+    };
+
+    return QStringLiteral("W: %1  L: %2").arg(number(width), number(level));
 }
 
 double pixelAspectOf(const fluvel_ip::VoxelSpacing& s, fluvel_ip::VolumeAxis axis)
@@ -62,9 +83,10 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     : QWidget(parent)
     , axis_(axis)
 {
-    // The overlay carries the window ("W: L:"); the minimap helps once the image is zoomed.
+    // The window ("W: L:") is in the status bar of the volume window; the minimap helps once the
+    // image is zoomed.
     ViewConfig view;
-    view.algorithmOverlayEnabled = true;
+    view.algorithmOverlayEnabled = false;
     view.miniMapEnabled = true;
 
     viewer_ = new ImageViewerWidget(view, this);
@@ -72,7 +94,6 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     viewer_->setAcceptDrops(false);
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
-    viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
 
     // A frame in the color that marks this plane in the other views tells which line is which.
     viewer_->setStyleSheet(
@@ -440,7 +461,6 @@ void VolumeSliceView::refresh()
     columnScale_ = static_cast<double>(image.width()) / columns_;
 
     viewer_->setImage(image);
-    viewer_->setText(windowDescription(window_));
 
     indexLabel_->setText(
         QStringLiteral("%1 / %2").arg(shownIndex_ + 1).arg(slider_->maximum() + 1));

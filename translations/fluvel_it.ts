@@ -3995,5 +3995,10 @@ Rotellina per ingrandire, trascinamento con il pulsante centrale per spostare e 
         <source>&amp;Analysis</source>
         <translation>&amp;Analisi</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Finestra di intensità: la larghezza (W) e il livello (L), cioè il centro, dell'intervallo di valori mostrato dal nero al bianco.</translation>
+    </message>
 </context>
 </TS>

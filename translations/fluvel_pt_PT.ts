@@ -3995,5 +3995,10 @@ Roda do rato para ampliar, arraste com o botão do meio para deslocar e com o bo
         <source>&amp;Analysis</source>
         <translation>&amp;Análise</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Janela de intensidade: a largura (W) e o nível (L), ou seja, o centro, do intervalo de valores apresentado do preto ao branco.</translation>
+    </message>
 </context>
 </TS>

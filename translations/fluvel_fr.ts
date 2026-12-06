@@ -3995,5 +3995,10 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Fenêtrage : la largeur (W) et le niveau (L), c’est-à-dire le centre, de la plage de valeurs affichée du noir au blanc.</translation>
+    </message>
 </context>
 </TS>

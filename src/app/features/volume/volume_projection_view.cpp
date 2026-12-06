@@ -218,7 +218,7 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     // Same gestures as the slice views: the left button acts (here it turns the volume), the
     // middle one pans a zoomed image and the right one sets the contrast.
     ViewConfig view;
-    view.algorithmOverlayEnabled = true;
+    view.algorithmOverlayEnabled = false;
     view.miniMapEnabled = true;
 
     viewer_ = new ImageViewerWidget(view, this);
@@ -226,7 +226,6 @@ VolumeProjectionView::VolumeProjectionView(QWidget* parent)
     viewer_->setAcceptDrops(false);
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
-    viewer_->setOverlayAlignment(Qt::AlignLeft | Qt::AlignTop);
     viewer_->setToolTip(tr("Left-drag to turn the volume, wheel to zoom, middle-drag to pan, "
                            "right-drag to adjust the contrast.") +
                         QLatin1Char('\n') + tr("Double-click to maximize the view."));
@@ -1197,7 +1196,6 @@ void VolumeProjectionView::updateCanvas()
         image = image.scaledToWidth(fullSide, Qt::SmoothTransformation);
 
     viewer_->setImage(image);
-    viewer_->setText(windowDescription(window_));
     updatePlanes();
     updateContour();
 

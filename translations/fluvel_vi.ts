@@ -3995,5 +3995,10 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <source>&amp;Analysis</source>
         <translation>&amp;Phân tích</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Cửa sổ cường độ: độ rộng (W) và mức (L), tức là tâm, của khoảng giá trị được hiển thị từ đen đến trắng.</translation>
+    </message>
 </context>
 </TS>

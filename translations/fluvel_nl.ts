@@ -3995,5 +3995,10 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Intensiteitsvenster: de breedte (W) en het niveau (L), het midden, van het bereik van waarden dat van zwart tot wit wordt getoond.</translation>
+    </message>
 </context>
 </TS>

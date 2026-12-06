@@ -3995,5 +3995,10 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>强度窗口：从黑到白所显示数值范围的宽度（W）和中心（L，窗位）。</translation>
+    </message>
 </context>
 </TS>

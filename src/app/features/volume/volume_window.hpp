@@ -273,6 +273,7 @@ private:
     bool dropPossible_{false};
 
     VolumeCursor* cursor_{nullptr};
+    QLabel* windowLabel_{nullptr};
     QLabel* probeLabel_{nullptr};
 
     /// Shows the progress of the segmentation in the status bar, apart from the messages (capture,

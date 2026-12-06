@@ -3995,5 +3995,10 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
         <source>&amp;Analysis</source>
         <translation>&amp;Analiza</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Okno intensywności: szerokość (W) i poziom (L), czyli środek, zakresu wartości pokazywanego od czerni do bieli.</translation>
+    </message>
 </context>
 </TS>

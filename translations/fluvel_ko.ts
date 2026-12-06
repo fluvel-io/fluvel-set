@@ -3995,5 +3995,10 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>강도 창: 검은색에서 흰색으로 표시되는 값 범위의 폭(W)과 중심인 레벨(L)입니다.</translation>
+    </message>
 </context>
 </TS>

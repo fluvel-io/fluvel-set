@@ -3995,5 +3995,10 @@ Mausrad: zoomen. Mittlere Taste ziehen: verschieben. Rechte Taste ziehen: Kontra
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Intensitätsfenster: die Breite (W) und die Mitte (L, Level) des Wertebereichs, der von Schwarz bis Weiß dargestellt wird.</translation>
+    </message>
 </context>
 </TS>

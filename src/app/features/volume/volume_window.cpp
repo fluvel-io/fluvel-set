@@ -526,6 +526,12 @@ void VolumeWindow::setupDocks()
     iterationLabel_ = new QLabel(this);
     statusBar()->addPermanentWidget(iterationLabel_);
 
+    // The window of the intensities is shown here, always in view, and not on each image.
+    windowLabel_ = new QLabel(this);
+    windowLabel_->setToolTip(tr("Intensity window: the width (W) and the level (L), the center, "
+                                "of the range of values shown from black to white."));
+    statusBar()->addPermanentWidget(windowLabel_);
+
     probeLabel_ = new QLabel(this);
     statusBar()->addPermanentWidget(probeLabel_);
     connect(cursor_, &VolumeCursor::positionChanged, this, &VolumeWindow::updateProbe);
@@ -609,6 +615,8 @@ void VolumeWindow::setupDocks()
     connect(contrastControl_, &ContrastControl::windowChanged, this,
             [this](const fluvel_ip::VoxelWindow& window)
             {
+                windowLabel_->setText(windowDescription(window));
+
                 axialView_->setWindow(window);
                 coronalView_->setWindow(window);
                 sagittalView_->setWindow(window);
@@ -1768,6 +1776,9 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
         const auto [lowest, highest] = shown_->displayRange();
         contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
                                     shown_->type() != VoxelType::Float32, shown_->histogram());
+
+        // No signal when the window does not change: the status bar is set here too.
+        windowLabel_->setText(windowDescription(contrastControl_->window()));
 
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
         view3d_->setWindow(shown_->defaultWindow());

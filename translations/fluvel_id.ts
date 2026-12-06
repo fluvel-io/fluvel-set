@@ -3995,5 +3995,10 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
         <source>&amp;Analysis</source>
         <translation>&amp;Analisis</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Jendela intensitas: lebar (W) dan level (L), yaitu titik tengah, dari rentang nilai yang ditampilkan dari hitam hingga putih.</translation>
+    </message>
 </context>
 </TS>

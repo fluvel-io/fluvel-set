@@ -3995,5 +3995,10 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <source>&amp;Analysis</source>
         <translation>&amp;Анализ</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
+        <translation>Окно интенсивности: ширина (W) и уровень (L), то есть центр, диапазона значений, отображаемого от чёрного до белого.</translation>
+    </message>
 </context>
 </TS>
