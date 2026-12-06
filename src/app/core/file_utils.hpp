@@ -64,9 +64,12 @@ QString buildImageFilter();
  * Example:
  * "*.bmp *.jpg *.png *.tif"
  *
+ * @param includeDicom Also list the DICOM extensions (when this version reads DICOM). Only the
+ *        image session reads DICOM as an image: a volume does not take it as a list of images.
+ *
  * @return Space-separated list of supported image file extensions.
  */
-QString supportedImageExtensions();
+QString supportedImageExtensions(bool includeDicom = false);
 
 /**
  * @brief Normalize an image format name.
@@ -112,7 +115,7 @@ QString buildWritableImageFilter();
 QString defaultExtensionFromFilter(const QString& selectedFilter);
 
 /**
- * @brief Check whether a file is a supported image.
+ * @brief Check whether a file is a supported image (a DICOM file when this version reads DICOM).
  *
  * @param path File path to test.
  * @return true if the file extension or format is supported.

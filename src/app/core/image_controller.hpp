@@ -147,6 +147,9 @@ private:
     /// Handle diagnostics update from worker.
     void onDiagnosticsUpdated(const fluvel_ip::ContourDiagnostics& diag, bool streaming);
 
+    /// Takes @p img (read from @p path) as the input image and starts again from it.
+    void setInputImage(const QImage& img, const QString& path);
+
     /// Apply downscaling to the input image if enabled.
     void downscaleImage();
 

@@ -301,7 +301,7 @@ void ImageWindow::setupActions()
     openAct_ = new QAction(tr("&Open..."), this);
     openAct_->setShortcut(QKeySequence::Open);
     openAct_->setStatusTip(
-        tr("Supported image formats: %1").arg(file_utils::supportedImageExtensions()));
+        tr("Supported image formats: %1").arg(file_utils::supportedImageExtensions(true)));
 
     QIcon openIcon =
         il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg");

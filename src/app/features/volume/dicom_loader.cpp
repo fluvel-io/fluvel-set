@@ -3,6 +3,8 @@
 
 #include "dicom_loader.hpp"
 
+#include "any_volume.hpp"
+#include "image_adapters.hpp"
 #include "volume_axes.hpp"
 #include "volume_formats.hpp"
 
@@ -64,6 +66,14 @@ bool hasDicomPreamble(const QString& path)
     const QByteArray start = file.read(132);
 
     return start.size() == 132 && start.mid(128, 4) == QByteArrayView("DICM");
+}
+
+bool isDicomFile(const QString& path)
+{
+    const QString suffix = QFileInfo(path).suffix().toLower();
+
+    return suffix == QLatin1String("dcm") || suffix == QLatin1String("dicom") ||
+           hasDicomPreamble(path);
 }
 
 bool folderHoldsDicom(const QString& folder)
@@ -1201,5 +1211,36 @@ volume_loader::Result loadFile(const QString& path, const volume_loader::Progres
 }
 
 #endif // FLUVEL_HAS_GDCM
+
+ImageResult loadImage(const QString& path)
+{
+    ImageResult out;
+
+    const auto loaded = loadFile(path);
+
+    if (!loaded.ok() || loaded.volume->isEmpty())
+    {
+        out.error = loaded.error;
+        return out;
+    }
+
+    const AnyVolume& volume = *loaded.volume;
+
+    // The image is the plane of the slices: the axis along which there are the fewest of them
+    // (one for a single image).
+    auto axis = fluvel_ip::VolumeAxis::Axial;
+
+    for (const auto candidate : {fluvel_ip::VolumeAxis::Coronal, fluvel_ip::VolumeAxis::Sagittal})
+    {
+        if (volume.sliceCount(candidate) < volume.sliceCount(axis))
+            axis = candidate;
+    }
+
+    out.image = toQImageCopy(volume.sliceToGray8(axis, 0, volume.defaultWindow()));
+    out.firstFrameOnly = volume.sliceCount(axis) > 1;
+    out.reducedTo8Bits = volume.type() != VoxelType::UInt8;
+
+    return out;
+}
 
 } // namespace fluvel::dicom_loader

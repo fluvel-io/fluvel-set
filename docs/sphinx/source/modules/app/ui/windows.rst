@@ -42,3 +42,5 @@ Dialogs
 
 .. doxygenfile:: raw_volume_dialog.hpp
 
+.. doxygenfile:: dicom_series_dialog.hpp
+

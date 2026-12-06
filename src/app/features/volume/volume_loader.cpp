@@ -860,9 +860,7 @@ Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
     if (name.endsWith(QLatin1String(".nii")) || name.endsWith(QLatin1String(".nii.gz")))
         return loadNifti(path, progress);
 
-    // A DICOM file often has no extension: it is recognized by its first bytes.
-    if (suffix == QLatin1String("dcm") || suffix == QLatin1String("dicom") ||
-        dicom_loader::hasDicomPreamble(path))
+    if (dicom_loader::isDicomFile(path))
         return dicom_loader::loadFile(path, progress);
 
     return failure(QObject::tr("Unsupported volume format: %1").arg(QFileInfo(path).fileName()));

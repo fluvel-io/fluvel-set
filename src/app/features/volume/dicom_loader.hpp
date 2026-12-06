@@ -5,6 +5,7 @@
 
 #include "volume_loader.hpp"
 
+#include <QImage>
 #include <QString>
 #include <QStringList>
 
@@ -93,6 +94,14 @@ struct Scan
 bool hasDicomPreamble(const QString& path);
 
 /**
+ * @brief Tells whether a file is a DICOM file: it has the extension .dcm or .dicom, or it starts
+ *        like a DICOM file (many of them have no extension).
+ *
+ * Does not need GDCM.
+ */
+bool isDicomFile(const QString& path);
+
+/**
  * @brief Tells whether a folder (or a sub-folder) holds a file that starts like a DICOM file.
  *
  * Only the first files are looked at, so that a big folder of images is answered quickly.
@@ -123,5 +132,37 @@ volume_loader::Result loadSeries(const Series& series,
  */
 volume_loader::Result loadFile(const QString& path,
                                const volume_loader::ProgressCallback& progress = {});
+
+/**
+ * @brief A DICOM file read as an 8-bit grayscale image, for the image session.
+ *
+ * DICOM is made for volumes, so this is a reduced mode: no windowing and no 16-bit image. The
+ * values are brought to 8 bits like the default view of a volume (see AnyVolume::defaultWindow()):
+ * the values between the 1st and the 99th percentile are spread over the 256 gray levels, which
+ * keeps the useful part of the signal, and the ones outside are clipped. An 8-bit image is kept
+ * as it is.
+ */
+struct ImageResult
+{
+    QImage image;
+    QString error; ///< Set when the file cannot be read as an image.
+
+    /// The file holds several images (frames): only the first one is shown.
+    bool firstFrameOnly{false};
+
+    /// The values were reduced to 8 bits (the stored ones had more precision).
+    bool reducedTo8Bits{false};
+
+    bool ok() const
+    {
+        return !image.isNull();
+    }
+};
+
+/**
+ * @brief Reads a DICOM file as an 8-bit image: the single image of the file, or the first frame
+ *        of a multi-frame file.
+ */
+ImageResult loadImage(const QString& path);
 
 } // namespace fluvel::dicom_loader

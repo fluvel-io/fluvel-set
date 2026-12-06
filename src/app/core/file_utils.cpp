@@ -3,6 +3,10 @@
 
 #include "file_utils.hpp"
 
+#ifdef FLUVEL_HAS_GDCM
+#include "dicom_loader.hpp"
+#endif
+
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
@@ -19,20 +23,10 @@ namespace fluvel::file_utils
 
 QString buildImageFilter()
 {
-    QStringList patterns;
-
-    const auto formats = QImageReader::supportedImageFormats();
-    for (const QByteArray& format : formats)
-    {
-        patterns << "*." + QString::fromLatin1(format);
-    }
-
-    patterns.sort();
-
-    return QObject::tr("Image Files (%1)").arg(patterns.join(' '));
+    return QObject::tr("Image Files (%1)").arg(supportedImageExtensions(true));
 }
 
-QString supportedImageExtensions()
+QString supportedImageExtensions(bool includeDicom)
 {
     QStringList patterns;
 
@@ -42,6 +36,13 @@ QString supportedImageExtensions()
     {
         patterns << "*." + QString::fromLatin1(format);
     }
+
+#ifdef FLUVEL_HAS_GDCM
+    if (includeDicom)
+        patterns << "*.dcm" << "*.dicom";
+#else
+    Q_UNUSED(includeDicom);
+#endif
 
     patterns.sort();
 
@@ -92,7 +93,15 @@ QString defaultExtensionFromFilter(const QString& selectedFilter)
 bool isSupportedImage(const QString& path)
 {
     QImageReader reader(path);
-    return reader.canRead();
+
+    if (reader.canRead())
+        return true;
+
+#ifdef FLUVEL_HAS_GDCM
+    return dicom_loader::isDicomFile(path);
+#else
+    return false;
+#endif
 }
 
 QString readableFileError(const QString& path)

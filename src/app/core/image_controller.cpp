@@ -6,6 +6,10 @@
 #include "contour_layers.hpp"
 #include "file_utils.hpp"
 
+#ifdef FLUVEL_HAS_GDCM
+#include "dicom_loader.hpp"
+#endif
+
 #include <QFileInfo>
 #include <QImageReader>
 
@@ -82,6 +86,31 @@ void ImageController::loadImage(const QString& path)
         return;
     }
 
+#ifdef FLUVEL_HAS_GDCM
+    // DICOM is made for volumes: here a reduced mode, one image brought to 8 bits.
+    if (dicom_loader::isDicomFile(path))
+    {
+        const auto dicom = dicom_loader::loadImage(path);
+
+        if (!dicom.ok())
+        {
+            emit errorOccurred(dicom.error);
+            return;
+        }
+
+        if (dicom.firstFrameOnly)
+            emit warningOccurred(
+                tr("This DICOM file holds several images: only the first one is shown."));
+
+        if (dicom.reducedTo8Bits)
+            emit warningOccurred(tr("The image has more than 8 bits per channel: it is converted "
+                                    "to 8 bits."));
+
+        setInputImage(dicom.image, path);
+        return;
+    }
+#endif
+
     QImageReader reader(path);
 
     const QString extension = file_utils::normalizeImageFormat(QFileInfo(path).suffix());
@@ -108,6 +137,11 @@ void ImageController::loadImage(const QString& path)
         emit warningOccurred(tr("The image has more than 8 bits per channel: it is converted "
                                 "to 8 bits."));
 
+    setInputImage(img, path);
+}
+
+void ImageController::setInputImage(const QImage& img, const QString& path)
+{
     inputImage_ = img;
 
     if (inputImage_.isGrayscale())

@@ -166,9 +166,7 @@ Drop classifyDrop(const QList<QUrl>& urls)
         if (endsWithOneOf(name, {".raw", ".bin", ".vol", ".img", ".dat"}))
             return {DropKind::RawFile, paths};
 
-        // A DICOM file often has no extension: it is recognized by its first bytes.
-        if (info.isFile() && (endsWithOneOf(name, {".dcm", ".dicom"}) ||
-                              dicom_loader::hasDicomPreamble(info.filePath())))
+        if (info.isFile() && dicom_loader::isDicomFile(info.filePath()))
             return {DropKind::VolumeFile, paths};
     }
 
