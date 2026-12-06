@@ -25,6 +25,7 @@
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
 #include "volume_palette.hpp"
+#include "volume_plane_style.hpp"
 #include "volume_processing_worker.hpp"
 #include "volume_projection_view.hpp"
 #include "volume_settings_dialog.hpp"
@@ -1534,9 +1535,18 @@ QImage VolumeWindow::composedSnapshot() const
     // Each view is drawn at its own resolution, as the image windows do: the size of the window
     // and the zoom do not change the snapshot.
     QList<QImage> images;
+    // The color of the frame of each image: the one of its plane (none for the projections).
+    QList<QColor> frames;
     int side = 0;
 
-    for (const VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
+    using fluvel_ip::VolumeAxis;
+
+    const std::array<std::pair<const VolumeSliceView*, VolumeAxis>, 3> slices{
+        {{axialView_, VolumeAxis::Axial},
+         {coronalView_, VolumeAxis::Coronal},
+         {sagittalView_, VolumeAxis::Sagittal}}};
+
+    for (const auto& [view, axis] : slices)
     {
         if (!view->isVisible())
             continue;
@@ -1548,6 +1558,7 @@ QImage VolumeWindow::composedSnapshot() const
 
         side = std::max({side, image.width(), image.height()});
         images.append(image);
+        frames.append(planeColor(axis));
     }
 
     // One view of the volume as a whole: the 3D view when it is shown (it looks better), else
@@ -1564,16 +1575,25 @@ QImage VolumeWindow::composedSnapshot() const
         projection = projectionView_->nativeImage();
 
     if (!projection.isNull())
+    {
         images.append(projection);
+        frames.append(QColor());
+    }
 
     if (images.isEmpty())
         return {};
 
-    // A grid of two columns, with cells as big as the biggest image, which is not scaled.
+    // A grid of two columns, with cells as big as the biggest image, which is not scaled. A
+    // margin around each image holds its frame, which shows where the data stop without
+    // covering any pixel of them.
+    constexpr int kFrame = 2;
+
     QSize cell;
 
     for (const QImage& image : images)
         cell = cell.expandedTo(image.size());
+
+    cell += QSize(2 * kFrame, 2 * kFrame);
 
     const int count = static_cast<int>(images.size());
     const int columns = std::min(count, 2);
@@ -1588,6 +1608,11 @@ QImage VolumeWindow::composedSnapshot() const
     {
         const int x = (i % columns) * cell.width() + (cell.width() - images[i].width()) / 2;
         const int y = (i / columns) * cell.height() + (cell.height() - images[i].height()) / 2;
+
+        if (frames[i].isValid())
+            painter.fillRect(QRect(QPoint(x - kFrame, y - kFrame),
+                                   images[i].size() + QSize(2 * kFrame, 2 * kFrame)),
+                             frames[i]);
 
         painter.drawImage(x, y, images[i]);
     }
