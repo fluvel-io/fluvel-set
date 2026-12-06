@@ -165,7 +165,10 @@ fluvel-set/
 │   └── utils.py                   # Shared utilities used across examples
 │
 ├── tests/                         # Automated tests
-│   └── python/                    # pytest suite of the image processing library (via the bindings)
+│   ├── python/                    # pytest suite of the image processing library (via the bindings)
+│   └── data/                      # Sample data to test the reading of volumes
+│       ├── dicom/                 # Synthetic DICOM series and files (with their generator)
+│       └── volume_formats/        # The same volume in each volume format (NRRD, MetaImage)
 │
 ├── resources/                     # Icons and application assets
 ├── translations/                  # Application translations (.ts, .qm)
