@@ -1,0 +1,10 @@
+NRRD0005
+type: int16
+dimension: 3
+space: RAS
+sizes: 130 256 256
+space directions: (1.299995422,0,0) (0,1,0) (0,0,1)
+endian: little
+encoding: raw
+space origin: (-86.64,-121.07,-138.21)
+data file: MRHead.raw

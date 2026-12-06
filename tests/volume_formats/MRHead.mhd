@@ -1,0 +1,12 @@
+ObjectType = Image
+NDims = 3
+BinaryData = True
+BinaryDataByteOrderMSB = False
+TransformMatrix = 1 0 0 0 1 0 0 0 1
+Offset = -86.64 -121.07 -138.21
+CenterOfRotation = 0 0 0
+AnatomicalOrientation = LPI
+ElementSpacing = 1.299995422 1 1
+DimSize = 130 256 256
+ElementType = MET_SHORT
+ElementDataFile = MRHead.raw
