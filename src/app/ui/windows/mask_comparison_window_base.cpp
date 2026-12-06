@@ -9,6 +9,7 @@
 #include "icon_loader.hpp"
 #include "recent_files_menu.hpp"
 
+#include <QApplication>
 #include <QCloseEvent>
 #include <QDir>
 #include <QDropEvent>
@@ -453,7 +454,19 @@ void MaskComparisonWindowBase::compute()
 
     showPlaceholders(QStringLiteral("..."));
     compareButton_->setText(tr("Computing..."));
+
+    // A disabled button gives its focus to the next widget of the window (here the first button
+    // to open a mask, which would be highlighted): the focus is taken back when the button is
+    // enabled again.
+    const bool hadFocus = compareButton_->hasFocus();
+
     compareButton_->setEnabled(false);
+
+    if (hadFocus)
+    {
+        if (QWidget* focused = QApplication::focusWidget())
+            focused->clearFocus();
+    }
 
     cancel_ = false;
 
@@ -487,13 +500,16 @@ void MaskComparisonWindowBase::compute()
         });
 
     connect(thread_, &QThread::finished, this,
-            [this]
+            [this, hadFocus]
             {
                 thread_->deleteLater();
                 thread_ = nullptr;
 
                 compareButton_->setText(tr("Compare"));
                 updateCompareButton();
+
+                if (hadFocus && compareButton_->isEnabled() && !QApplication::focusWidget())
+                    compareButton_->setFocus();
             });
 
     thread_->start();
