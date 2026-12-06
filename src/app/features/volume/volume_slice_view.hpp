@@ -70,11 +70,9 @@ public:
     [[nodiscard]]
     QWidget* controlsWidget() const;
 
-    /// Shows or hides the frame in the color of the plane around the image.
-    void setPlaneFrameVisible(bool visible);
-
     /**
-     * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice).
+     * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice, less than 1
+     * shows it smaller than the view).
      *
      * Used to give the views of one volume the same zoom. A zoomed view is centered on the
      * point of the cursor. It does not emit zoomChanged().
@@ -175,7 +173,6 @@ private:
     bool applyingZoom_{false};
 
     QGraphicsRectItem* planeFrame_{nullptr};
-    bool planeFrameVisible_{true};
     QGraphicsLineItem* verticalLine_{nullptr};
     QGraphicsLineItem* horizontalLine_{nullptr};
 

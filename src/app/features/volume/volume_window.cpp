@@ -2042,15 +2042,12 @@ void VolumeWindow::setFocusedFrame(QWidget* view, bool focused)
     if (!view)
         return;
 
-    // The margins and the colored frame of the views, taken away while one is maximized.
+    // The margins of the views, taken away while one is maximized.
     constexpr int kMargin = 2;
     const int margin = focused ? 0 : kMargin;
 
     if (view->layout())
         view->layout()->setContentsMargins(margin, margin, margin, margin);
-
-    if (auto* slice = qobject_cast<VolumeSliceView*>(view))
-        slice->setPlaneFrameVisible(!focused);
 }
 
 void VolumeWindow::toggleFocusedView(QWidget* source)

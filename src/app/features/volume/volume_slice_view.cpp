@@ -192,12 +192,6 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             });
 }
 
-void VolumeSliceView::setPlaneFrameVisible(bool visible)
-{
-    planeFrameVisible_ = visible;
-    updateCrosshair();
-}
-
 QWidget* VolumeSliceView::controlsWidget() const
 {
     return controls_;
@@ -424,7 +418,7 @@ void VolumeSliceView::updateCrosshair()
     const bool visible = volume_ && !volume_->isEmpty() && shownIndex_ >= 0;
     verticalLine_->setVisible(visible);
     horizontalLine_->setVisible(visible);
-    planeFrame_->setVisible(visible && planeFrameVisible_);
+    planeFrame_->setVisible(visible);
 
     if (!visible)
         return;
