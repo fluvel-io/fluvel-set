@@ -342,7 +342,8 @@ void VolumeSliceView::setZoomRatio(double ratio)
 
     viewer_->applyAutoFit();
 
-    if (ratio > 1.001)
+    // A ratio below 1 is a view smaller than its frame: the others follow it too.
+    if (std::abs(ratio - 1.0) > 1e-3)
     {
         viewer_->scaleView(ratio, ratio);
         viewer_->userInteracted();
