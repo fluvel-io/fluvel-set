@@ -416,7 +416,7 @@ void Volume3DPanel::setWindow(const fluvel_ip::VoxelWindow& window)
     view_->setWindow(window);
 }
 
-void Volume3DPanel::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+void Volume3DPanel::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
 {
     view_->setLevelSet(std::move(phi));
 }

@@ -157,7 +157,7 @@ static_assert(makeInternalKernel<3>(2, {9, 9, 9}).support.maximum == Offset<3>{2
  * It does not depend on the image, only on the dimension of the grid.
  */
 template <int N>
-class BasicMajorityInternalSpeed : public BasicSpeedModel<N>
+class MajorityInternalSpeedND : public SpeedModelND<N>
 {
 public:
     /**
@@ -166,7 +166,7 @@ public:
      * @param radius Radius of the ball-shaped kernel.
      * @param extents Size of the level-set grid (used for offset computation).
      */
-    BasicMajorityInternalSpeed(int radius, const Offset<N>& extents);
+    MajorityInternalSpeedND(int radius, const Offset<N>& extents);
 
     /**
      * @brief Compute internal speed for a contour point.
@@ -178,16 +178,16 @@ public:
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    void computeSpeed(BasicContourPoint<N>& point, const BasicDiscreteLevelSet<N>& phi) override;
+    void computeSpeed(ContourPointND<N>& point, const DiscreteLevelSetND<N>& phi) override;
 
 private:
     const InternalKernel<N> kernel_; ///< Precomputed kernel.
 };
 
 /// Internal speed model of 2D images.
-using MajorityInternalSpeed = BasicMajorityInternalSpeed<2>;
+using MajorityInternalSpeed = MajorityInternalSpeedND<2>;
 
-extern template class BasicMajorityInternalSpeed<2>;
-extern template class BasicMajorityInternalSpeed<3>;
+extern template class MajorityInternalSpeedND<2>;
+extern template class MajorityInternalSpeedND<3>;
 
 } // namespace fluvel_ip

@@ -469,7 +469,7 @@ void VolumeSliceView::refresh()
     refreshContour();
 }
 
-void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
 {
     phi_ = std::move(phi);
 

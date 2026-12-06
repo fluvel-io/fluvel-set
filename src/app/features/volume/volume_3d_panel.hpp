@@ -53,7 +53,7 @@ public:
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
     /// See Volume3DView::setLevelSet().
-    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
 
     /// See Volume3DView::setContourStyle().
     void setContourStyle(const ContourStyleConfig& style);

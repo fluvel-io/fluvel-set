@@ -99,7 +99,7 @@ public:
      * last one is sent a few times per second, the others are dropped. It may be coarser than the
      * volume (a downscaled segmentation): it covers the same box.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
 
     /// Sets the color of the surface (the one of the outer contour), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -196,7 +196,7 @@ private:
     float halfExtent_[3]{0.5f, 0.5f, 0.5f};
     int samples_{256};
 
-    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> levelSet_;
+    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> levelSet_;
     bool levelSetDirty_{false};
     ContourStyleConfig contourStyle_;
     QTimer levelSetTimer_;

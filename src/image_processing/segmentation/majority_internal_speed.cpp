@@ -7,14 +7,14 @@ namespace fluvel_ip
 {
 
 template <int N>
-BasicMajorityInternalSpeed<N>::BasicMajorityInternalSpeed(int radius, const Offset<N>& extents)
+MajorityInternalSpeedND<N>::MajorityInternalSpeedND(int radius, const Offset<N>& extents)
     : kernel_(makeInternalKernel<N>(radius, extents))
 {
 }
 
 template <int N>
-void BasicMajorityInternalSpeed<N>::computeSpeed(BasicContourPoint<N>& point,
-                                                 const BasicDiscreteLevelSet<N>& phi)
+void MajorityInternalSpeedND<N>::computeSpeed(ContourPointND<N>& point,
+                                              const DiscreteLevelSetND<N>& phi)
 {
     // Internal speed Fint is computed using a local majority vote
     // on the interior/exterior labeling of neighboring pixels.
@@ -78,7 +78,7 @@ void BasicMajorityInternalSpeed<N>::computeSpeed(BasicContourPoint<N>& point,
 }
 
 // Only the 2D case exists for now; other dimensions fail at link time.
-template class BasicMajorityInternalSpeed<2>;
-template class BasicMajorityInternalSpeed<3>;
+template class MajorityInternalSpeedND<2>;
+template class MajorityInternalSpeedND<3>;
 
 } // namespace fluvel_ip

@@ -33,7 +33,7 @@ namespace fluvel
 {
 
 /// Level set of a volume, shared with the receivers of the signals.
-using VolumeLevelSet = std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>>;
+using VolumeLevelSet = std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>>;
 
 /// Volume that the algorithm works on, shared with the receivers of the signals.
 using ProcessedVolume = std::shared_ptr<const AnyVolume>;
@@ -217,7 +217,7 @@ private:
     std::shared_ptr<const AnyVolume> volume_;
     VolumeComputeConfig config_{};
 
-    std::unique_ptr<fluvel_ip::BasicActiveContour<3>> activeContour_;
+    std::unique_ptr<fluvel_ip::ActiveContourND<3>> activeContour_;
 
     /// Duration of a slice of work in Converge mode, which leaves room for the commands.
     static constexpr std::chrono::milliseconds kTimeSliceConvergeMs{50};

@@ -14,11 +14,11 @@ namespace fluvel_ip
 {
 
 template <int N>
-class BasicContourPoint;
-using ContourPoint = BasicContourPoint<2>;
+class ContourPointND;
+using ContourPoint = ContourPointND<2>;
 template <int N>
-class BasicContourData;
-using ContourData = BasicContourData<2>;
+class ContourDataND;
+using ContourData = ContourDataND<2>;
 struct ContourDiagnostics;
 enum class SwitchDirection;
 
@@ -104,16 +104,16 @@ inline Offset<3> viewExtents(const AnyView<3>& volume) noexcept
  * @tparam N Number of dimensions of the image.
  */
 template <int N>
-class BasicSpeedModel
+class SpeedModelND
 {
 public:
     /// Virtual destructor.
-    virtual ~BasicSpeedModel() = default;
+    virtual ~SpeedModelND() = default;
 
     /// Interface: not copyable, to avoid slicing.
-    BasicSpeedModel() = default;
-    BasicSpeedModel(const BasicSpeedModel&) = delete;
-    BasicSpeedModel& operator=(const BasicSpeedModel&) = delete;
+    SpeedModelND() = default;
+    SpeedModelND(const SpeedModelND&) = delete;
+    SpeedModelND& operator=(const SpeedModelND&) = delete;
 
     /**
      * @brief Called when a new input image is provided.
@@ -132,7 +132,7 @@ public:
      * @param image Input image.
      * @param contour Current contour data.
      */
-    virtual void onImageChanged(const AnyView<N>&, const BasicContourData<N>&)
+    virtual void onImageChanged(const AnyView<N>&, const ContourDataND<N>&)
     {
     }
 
@@ -153,7 +153,7 @@ public:
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    virtual void computeSpeed(BasicContourPoint<N>&, const BasicDiscreteLevelSet<N>& phi) = 0;
+    virtual void computeSpeed(ContourPointND<N>&, const DiscreteLevelSetND<N>& phi) = 0;
 
     /**
      * @brief Called when a point switches region (in/out).
@@ -163,7 +163,7 @@ public:
      * @param point Contour point involved in the switch.
      * @param direction Direction of the switch.
      */
-    virtual void onSwitch(const BasicContourPoint<N>&, SwitchDirection)
+    virtual void onSwitch(const ContourPointND<N>&, SwitchDirection)
     {
     }
 
@@ -192,6 +192,6 @@ protected:
 };
 
 /// Speed model of 2D images.
-using ISpeedModel = BasicSpeedModel<2>;
+using ISpeedModel = SpeedModelND<2>;
 
 } // namespace fluvel_ip

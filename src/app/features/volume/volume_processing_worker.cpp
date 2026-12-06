@@ -127,13 +127,13 @@ namespace
 {
 
 /// The surface that the segmentation starts from: the ellipsoid of the user, or the default one.
-fluvel_ip::BasicContourData<3> makeInitialContour(const fluvel_ip::Offset<3>& extents,
-                                                  const std::array<int, 3>& sourceExtents,
-                                                  const VolumeStartParams& start,
-                                                  fluvel_ip::Connectivity connectivity)
+fluvel_ip::ContourDataND<3> makeInitialContour(const fluvel_ip::Offset<3>& extents,
+                                               const std::array<int, 3>& sourceExtents,
+                                               const VolumeStartParams& start,
+                                               fluvel_ip::Connectivity connectivity)
 {
     if (!start.custom)
-        return fluvel_ip::BasicContourData<3>(extents, connectivity);
+        return fluvel_ip::ContourDataND<3>(extents, connectivity);
 
     fluvel_ip::Offset<3> center{};
     fluvel_ip::Offset<3> radii{};
@@ -156,7 +156,7 @@ fluvel_ip::BasicContourData<3> makeInitialContour(const fluvel_ip::Offset<3>& ex
             1, static_cast<int>(std::lround(0.005 * start.sizePercent * static_cast<double>(size))));
     }
 
-    return fluvel_ip::BasicContourData<3>(extents, center, radii, connectivity);
+    return fluvel_ip::ContourDataND<3>(extents, center, radii, connectivity);
 }
 
 } // namespace
@@ -267,9 +267,9 @@ void VolumeProcessingWorker::initializeActiveContour()
                 if (initialCD.empty())
                     return;
 
-                activeContour_ = std::make_unique<fluvel_ip::BasicActiveContour<3>>(
+                activeContour_ = std::make_unique<fluvel_ip::ActiveContourND<3>>(
                     std::move(initialCD),
-                    std::make_unique<fluvel_ip::BasicRegionGraySpeedModel<3>>(config_.regionParams),
+                    std::make_unique<fluvel_ip::RegionGraySpeedModelND<3>>(config_.regionParams),
                     config_.contourParams);
 
                 activeContour_->update(fluvel_ip::AnyView<3>{view});
@@ -587,7 +587,7 @@ void VolumeProcessingWorker::publish(bool streaming)
 
     // The receivers share this copy, which nobody modifies.
     emit levelSetUpdated(
-        std::make_shared<const fluvel_ip::BasicDiscreteLevelSet<3>>(activeContour_->phi()),
+        std::make_shared<const fluvel_ip::DiscreteLevelSetND<3>>(activeContour_->phi()),
         generation_);
 }
 

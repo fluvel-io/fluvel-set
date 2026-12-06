@@ -57,7 +57,7 @@ inline double intensityAt(const AnyView<3>& volume, const Offset<3>& p)
 } // namespace
 
 template <int N>
-BasicRegionGraySpeedModel<N>::BasicRegionGraySpeedModel(
+RegionGraySpeedModelND<N>::RegionGraySpeedModelND(
     const RegionParams& params) /* optional parameter with RegionParams() */
     : params_(params)
 {
@@ -65,7 +65,7 @@ BasicRegionGraySpeedModel<N>::BasicRegionGraySpeedModel(
 
 template <int N>
 template <typename View>
-void BasicRegionGraySpeedModel<N>::accumulate(const View& image, const DiscreteLevelSetN& phi)
+void RegionGraySpeedModelND<N>::accumulate(const View& image, const DiscreteLevelSetN& phi)
 {
     const auto add = [&](const Offset<N>& p, bool outside)
     {
@@ -96,8 +96,7 @@ void BasicRegionGraySpeedModel<N>::accumulate(const View& image, const DiscreteL
 }
 
 template <int N>
-void BasicRegionGraySpeedModel<N>::onImageChanged(const AnyView<N>& image,
-                                                  const ContourDataN& contour)
+void RegionGraySpeedModelND<N>::onImageChanged(const AnyView<N>& image, const ContourDataN& contour)
 {
     if constexpr (N == 2)
         assert(image.format() == ImageFormat::Gray8);
@@ -128,8 +127,7 @@ void BasicRegionGraySpeedModel<N>::onImageChanged(const AnyView<N>& image,
 }
 
 template <int N>
-typename BasicRegionGraySpeedModel<N>::Mean BasicRegionGraySpeedModel<N>::regionMean(
-    bool inside) const
+typename RegionGraySpeedModelND<N>::Mean RegionGraySpeedModelND<N>::regionMean(bool inside) const
 {
     const int64_t count = inside ? pixelCountTotal_ - pixelCountOutside_ : pixelCountOutside_;
     const Sum sum = inside ? sumTotal_ - sumOutside_ : sumOutside_;
@@ -141,7 +139,7 @@ typename BasicRegionGraySpeedModel<N>::Mean BasicRegionGraySpeedModel<N>::region
 }
 
 template <int N>
-void BasicRegionGraySpeedModel<N>::onStepCycle1()
+void RegionGraySpeedModelND<N>::onStepCycle1()
 {
     if (this->status_ != SpeedModelStatus::Ok)
         return;
@@ -169,7 +167,7 @@ void BasicRegionGraySpeedModel<N>::onStepCycle1()
 }
 
 template <int N>
-void BasicRegionGraySpeedModel<N>::computeSpeed(ContourPointN& point, const DiscreteLevelSetN&)
+void RegionGraySpeedModelND<N>::computeSpeed(ContourPointN& point, const DiscreteLevelSetN&)
 {
     if constexpr (N == 2)
     {
@@ -205,7 +203,7 @@ void BasicRegionGraySpeedModel<N>::computeSpeed(ContourPointN& point, const Disc
 }
 
 template <int N>
-void BasicRegionGraySpeedModel<N>::onSwitch(const ContourPointN& point, SwitchDirection direction)
+void RegionGraySpeedModelND<N>::onSwitch(const ContourPointN& point, SwitchDirection direction)
 {
     const Sum intensity = intensityAt(image_, point.position());
 
@@ -222,7 +220,7 @@ void BasicRegionGraySpeedModel<N>::onSwitch(const ContourPointN& point, SwitchDi
 }
 
 template <int N>
-void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
+void RegionGraySpeedModelND<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
     // The sums follow every switch of the contour, whereas the means used by the speed are only
     // refreshed at the start of cycle 1: the means shown are recomputed from the current sums
@@ -241,7 +239,7 @@ void BasicRegionGraySpeedModel<N>::fillDiagnostics(ContourDiagnostics& d) const
     d.meanOutside = ChannelVector(static_cast<int>(std::lround(meanOut)));
 }
 
-template class BasicRegionGraySpeedModel<2>;
-template class BasicRegionGraySpeedModel<3>;
+template class RegionGraySpeedModelND<2>;
+template class RegionGraySpeedModelND<3>;
 
 } // namespace fluvel_ip

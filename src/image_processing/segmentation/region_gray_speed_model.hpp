@@ -29,12 +29,12 @@ namespace fluvel_ip
  * in O(1) per iteration instead of rescanning the whole image.
  */
 template <int N>
-class BasicRegionGraySpeedModel : public BasicSpeedModel<N>
+class RegionGraySpeedModelND : public SpeedModelND<N>
 {
 public:
-    using ContourDataN = BasicContourData<N>;
-    using ContourPointN = BasicContourPoint<N>;
-    using DiscreteLevelSetN = BasicDiscreteLevelSet<N>;
+    using ContourDataN = ContourDataND<N>;
+    using ContourPointN = ContourPointND<N>;
+    using DiscreteLevelSetN = DiscreteLevelSetND<N>;
 
     /// Type of the sums of intensities: exact integers in 2D, real numbers in 3D.
     using Sum = std::conditional_t<N == 2, int64_t, double>;
@@ -47,10 +47,10 @@ public:
      *
      * @param params Configuration parameters for the region-based model.
      */
-    BasicRegionGraySpeedModel(const RegionParams& params = RegionParams());
+    RegionGraySpeedModelND(const RegionParams& params = RegionParams());
 
     /// Destructor.
-    ~BasicRegionGraySpeedModel() override = default;
+    ~RegionGraySpeedModelND() override = default;
 
     /**
      * @brief Initialize internal statistics from the input image and contour.
@@ -150,9 +150,9 @@ private:
     void accumulate(const View& image, const DiscreteLevelSetN& phi);
 };
 
-using RegionGraySpeedModel = BasicRegionGraySpeedModel<2>;
+using RegionGraySpeedModel = RegionGraySpeedModelND<2>;
 
-extern template class BasicRegionGraySpeedModel<2>;
-extern template class BasicRegionGraySpeedModel<3>;
+extern template class RegionGraySpeedModelND<2>;
+extern template class RegionGraySpeedModelND<3>;
 
 } // namespace fluvel_ip

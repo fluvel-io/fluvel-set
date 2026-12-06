@@ -118,7 +118,7 @@ public:
      * box hides it. The level sets of a running segmentation come faster than they can be drawn:
      * the shell is made for the last one every few tenths of a second, the others are dropped.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
 
     /// Sets the color of the shell (the one of the outer boundary), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -282,7 +282,7 @@ private:
     QTimer* contourTimer_{nullptr};
 
     /// Last level set received, and its boundary once listed (collectContour()).
-    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
+    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi_;
     std::vector<fluvel_ip::VoxelIndex> contourVoxels_;
     /// Voxels of the volume per voxel of the level set (1 without downscale).
     double contourVoxelScale_{1.0};

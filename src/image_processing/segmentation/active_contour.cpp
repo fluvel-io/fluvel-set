@@ -19,15 +19,15 @@ namespace fluvel_ip
 
 // Definitions
 template <int N>
-BasicActiveContour<N>::BasicActiveContour(BasicContourData<N> initialContour,
-                                          std::unique_ptr<BasicSpeedModel<N>> speedModel,
-                                          const ActiveContourParams& params)
+ActiveContourND<N>::ActiveContourND(ContourDataND<N> initialContour,
+                                    std::unique_ptr<SpeedModelND<N>> speedModel,
+                                    const ActiveContourParams& params)
     : cd_(std::move(initialContour))
     , externalSpeedModel_(std::move(speedModel))
     , params_(params)
     , internalSpeedModel_(params_.diskRadius, cd_.phi_.extents())
-    , switchInMapping_(BasicBoundarySwitchMapping<N>::makeSwitchIn(cd_))
-    , switchOutMapping_(BasicBoundarySwitchMapping<N>::makeSwitchOut(cd_))
+    , switchInMapping_(BoundarySwitchMappingND<N>::makeSwitchIn(cd_))
+    , switchOutMapping_(BoundarySwitchMappingND<N>::makeSwitchOut(cd_))
     , currentMapping_(&switchInMapping_)
     , ed_(cd_)
 {
@@ -57,7 +57,7 @@ BasicActiveContour<N>::BasicActiveContour(BasicContourData<N> initialContour,
 }
 
 template <int N>
-void BasicActiveContour<N>::checkContourFailure()
+void ActiveContourND<N>::checkContourFailure()
 {
     if (!cd_.empty())
         return;
@@ -72,7 +72,7 @@ void BasicActiveContour<N>::checkContourFailure()
 }
 
 template <int N>
-void BasicActiveContour<N>::checkSpeedModelFailure()
+void ActiveContourND<N>::checkSpeedModelFailure()
 {
     if (externalSpeedModel_->status() == SpeedModelStatus::Ok)
         return;
@@ -87,7 +87,7 @@ void BasicActiveContour<N>::checkSpeedModelFailure()
 }
 
 template <int N>
-void BasicActiveContour<N>::enforceIterationLimit()
+void ActiveContourND<N>::enforceIterationLimit()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -109,7 +109,7 @@ void BasicActiveContour<N>::enforceIterationLimit()
 }
 
 template <int N>
-void BasicActiveContour<N>::converge()
+void ActiveContourND<N>::converge()
 {
     // Fast Two Cycle algorithm
 
@@ -128,7 +128,7 @@ void BasicActiveContour<N>::converge()
 }
 
 template <int N>
-void BasicActiveContour<N>::runSteps(int nSteps)
+void ActiveContourND<N>::runSteps(int nSteps)
 {
     if (nSteps < 1)
     {
@@ -152,13 +152,13 @@ void BasicActiveContour<N>::runSteps(int nSteps)
 }
 
 template <int N>
-void BasicActiveContour<N>::step()
+void ActiveContourND<N>::step()
 {
     runSteps(1);
 }
 
 template <int N>
-void BasicActiveContour<N>::runCycles(int nCycles)
+void ActiveContourND<N>::runCycles(int nCycles)
 {
     if (nCycles < 1)
     {
@@ -171,7 +171,7 @@ void BasicActiveContour<N>::runCycles(int nCycles)
 }
 
 template <int N>
-void BasicActiveContour<N>::stepCycle1()
+void ActiveContourND<N>::stepCycle1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -201,7 +201,7 @@ void BasicActiveContour<N>::stepCycle1()
 }
 
 template <int N>
-void BasicActiveContour<N>::stepCycle2()
+void ActiveContourND<N>::stepCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -219,7 +219,7 @@ void BasicActiveContour<N>::stepCycle2()
 }
 
 template <int N>
-void BasicActiveContour<N>::selectCurrentMapping(SwitchDirection direction)
+void ActiveContourND<N>::selectCurrentMapping(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -230,7 +230,7 @@ void BasicActiveContour<N>::selectCurrentMapping(SwitchDirection direction)
 }
 
 template <int N>
-bool BasicActiveContour<N>::directionalSubstep(SwitchDirection direction)
+bool ActiveContourND<N>::directionalSubstep(SwitchDirection direction)
 {
     assert(!isStopped());
 
@@ -278,7 +278,7 @@ namespace
 } // namespace
 
 template <int N>
-void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
+void ActiveContourND<N>::switchBoundaryPoint(ContourPointND<N>& point)
 {
     assert(!isStopped());
 
@@ -322,7 +322,7 @@ void BasicActiveContour<N>::switchBoundaryPoint(BasicContourPoint<N>& point)
 }
 
 template <int N>
-void BasicActiveContour<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
+void ActiveContourND<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
 {
     assert(!isStopped());
 
@@ -341,7 +341,7 @@ void BasicActiveContour<N>::promoteRegionToBoundary(const Offset<N>& neighbor)
 }
 
 template <int N>
-void BasicActiveContour<N>::updateSpeeds(BasicContourPoints<N>& boundary)
+void ActiveContourND<N>::updateSpeeds(ContourPointsND<N>& boundary)
 {
     assert(!isStopped());
 
@@ -352,7 +352,7 @@ void BasicActiveContour<N>::updateSpeeds(BasicContourPoints<N>& boundary)
 }
 
 template <int N>
-void BasicActiveContour<N>::stop()
+void ActiveContourND<N>::stop()
 {
     assert(state_ != PhaseState::Stopped);
 
@@ -360,7 +360,7 @@ void BasicActiveContour<N>::stop()
 }
 
 template <int N>
-void BasicActiveContour<N>::checkStateStep1()
+void ActiveContourND<N>::checkStateStep1()
 {
     assert(state_ == PhaseState::Cycle1);
 
@@ -386,7 +386,7 @@ void BasicActiveContour<N>::checkStateStep1()
 }
 
 template <int N>
-void BasicActiveContour<N>::updateStateCycle2()
+void ActiveContourND<N>::updateStateCycle2()
 {
     assert(state_ == PhaseState::Cycle2 || state_ == PhaseState::FinalCycle2);
 
@@ -417,7 +417,7 @@ void BasicActiveContour<N>::updateStateCycle2()
 }
 
 template <int N>
-void BasicActiveContour<N>::checkHausdorffStoppingCondition()
+void ActiveContourND<N>::checkHausdorffStoppingCondition()
     requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2 &&
@@ -461,7 +461,7 @@ void BasicActiveContour<N>::checkHausdorffStoppingCondition()
 }
 
 template <int N>
-void BasicActiveContour<N>::checkBoundaryStoppingCondition()
+void ActiveContourND<N>::checkBoundaryStoppingCondition()
     requires(N == 3)
 {
     assert(state_ == PhaseState::Cycle2 &&
@@ -510,7 +510,7 @@ void BasicActiveContour<N>::checkBoundaryStoppingCondition()
 }
 
 template <int N>
-void BasicActiveContour<N>::calculateShapesIntersection()
+void ActiveContourND<N>::calculateShapesIntersection()
     requires(N == 2)
 {
     assert(state_ == PhaseState::Cycle2);
@@ -526,7 +526,7 @@ void BasicActiveContour<N>::calculateShapesIntersection()
 }
 
 template <int N>
-void BasicActiveContour<N>::update(const AnyView<N>& image)
+void ActiveContourND<N>::update(const AnyView<N>& image)
 {
     assert(viewExtents(image) == cd_.phi().extents());
 
@@ -538,7 +538,7 @@ void BasicActiveContour<N>::update(const AnyView<N>& image)
 }
 
 template <int N>
-void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
+void ActiveContourND<N>::fillDiagnostics(ContourDiagnostics& d) const
 {
     d.stepCount = ed_.stepCount;
     d.state = state_;
@@ -552,7 +552,7 @@ void BasicActiveContour<N>::fillDiagnostics(ContourDiagnostics& d) const
 }
 
 // The 2D and 3D cases are instantiated; other dimensions fail at link time.
-template class BasicActiveContour<2>;
-template class BasicActiveContour<3>;
+template class ActiveContourND<2>;
+template class ActiveContourND<3>;
 
 } // namespace fluvel_ip

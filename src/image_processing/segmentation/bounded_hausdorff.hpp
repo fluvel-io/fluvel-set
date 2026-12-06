@@ -48,7 +48,7 @@ public:
      *         is empty.
      */
     [[nodiscard]]
-    float distance(const BasicContourPoints<N>& a, const BasicContourPoints<N>& b,
+    float distance(const ContourPointsND<N>& a, const ContourPointsND<N>& b,
                    const Offset<N>& extents, float maxDistance)
     {
         if (a.empty() || b.empty())
@@ -141,14 +141,14 @@ private:
         return sum;
     }
 
-    void mark(const BasicContourPoints<N>& points, std::uint8_t value)
+    void mark(const ContourPointsND<N>& points, std::uint8_t value)
     {
         for (const auto& point : points)
             marks_.at(point.position()) = value;
     }
 
     /// Largest distance from a point of @p from to the marked points (capped at @p maxDistance).
-    float directedDistance(const BasicContourPoints<N>& from, float maxDistance) const
+    float directedDistance(const ContourPointsND<N>& from, float maxDistance) const
     {
         const Offset<N>& extents = marks_.extents();
         float largest = 0.f;

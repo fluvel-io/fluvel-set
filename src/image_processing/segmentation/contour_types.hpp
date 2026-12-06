@@ -39,10 +39,10 @@ enum class PhiValue : int8_t
  * @brief Discrete level-set representation, on a grid of N dimensions.
  */
 template <int N>
-using BasicDiscreteLevelSet = Grid<PhiValue, N>;
+using DiscreteLevelSetND = Grid<PhiValue, N>;
 
 /// Discrete level-set of a 2D image.
-using DiscreteLevelSet = BasicDiscreteLevelSet<2>;
+using DiscreteLevelSet = DiscreteLevelSetND<2>;
 
 namespace phi_value
 {
@@ -177,7 +177,7 @@ constexpr SpeedValue getDiscreteSpeed(int64_t speed)
  * @tparam N Number of dimensions (at least 2).
  */
 template <int N>
-class BasicContourPoint
+class ContourPointND
 {
     static_assert(N >= 2, "A contour point has at least 2 dimensions");
 
@@ -192,7 +192,7 @@ public:
      */
     template <typename... Ints>
         requires(kAreCoordinates<Ints...>)
-    BasicContourPoint(Ints... coordinates)
+    ContourPointND(Ints... coordinates)
         : position_{static_cast<int>(coordinates)...}
         , speed_(SpeedValue::NoMove)
     {
@@ -201,7 +201,7 @@ public:
     /**
      * @brief Construct a contour point from its coordinates in an array.
      */
-    explicit BasicContourPoint(const Offset<N>& position)
+    explicit ContourPointND(const Offset<N>& position)
         : position_(position)
         , speed_(SpeedValue::NoMove)
     {
@@ -210,7 +210,7 @@ public:
     /**
      * @brief Construct a contour point from a 2D point.
      */
-    BasicContourPoint(const Point2D_i& p)
+    ContourPointND(const Point2D_i& p)
         requires(N == 2)
         : position_{p.x, p.y}
         , speed_(SpeedValue::NoMove)
@@ -278,7 +278,7 @@ public:
     /**
      * @brief Equality comparison (the speed is not compared).
      */
-    bool operator==(const BasicContourPoint& other) const noexcept
+    bool operator==(const ContourPointND& other) const noexcept
     {
         return position_ == other.position_;
     }
@@ -286,7 +286,7 @@ public:
     /**
      * @brief Inequality comparison.
      */
-    bool operator!=(const BasicContourPoint& other) const noexcept
+    bool operator!=(const ContourPointND& other) const noexcept
     {
         return !(*this == other);
     }
@@ -302,16 +302,16 @@ private:
 };
 
 /// Contour point of a 2D image.
-using ContourPoint = BasicContourPoint<2>;
+using ContourPoint = ContourPointND<2>;
 
 /// Contour point of a 3D volume.
-using ContourPoint3D = BasicContourPoint<3>;
+using ContourPoint3D = ContourPointND<3>;
 
 /// Contour points of a grid of N dimensions.
 template <int N>
-using BasicContourPoints = std::vector<BasicContourPoint<N>>;
+using ContourPointsND = std::vector<ContourPointND<N>>;
 
-using ContourPoints = BasicContourPoints<2>;
+using ContourPoints = ContourPointsND<2>;
 
 /**
  * @brief Geometric contour represented as a list of 2D points.

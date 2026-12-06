@@ -12,7 +12,7 @@ namespace fluvel_ip
 {
 
 template <int N>
-class BasicActiveContour;
+class ActiveContourND;
 
 /**
  * @brief Represents the full data structure of an active contour.
@@ -31,7 +31,7 @@ class BasicActiveContour;
  * and the boundary lists.
  */
 template <int N>
-class BasicContourData
+class ContourDataND
 {
 public:
     /**
@@ -41,7 +41,7 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four)
+    ContourDataND(int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four)
         requires(N == 2);
 
     /**
@@ -50,8 +50,8 @@ public:
      * @param extents Size of the domain along each axis.
      * @param connectivity Neighborhood connectivity.
      */
-    explicit BasicContourData(const Offset<N>& extents,
-                              Connectivity connectivity = Connectivity::Four);
+    explicit ContourDataND(const Offset<N>& extents,
+                           Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Construct a contour initialized with an ellipse (an ellipsoid in 3D) that is placed
@@ -64,8 +64,8 @@ public:
      * @param radii Semi-axes of the ellipsoid, in voxels (at least 1).
      * @param connectivity Neighborhood connectivity.
      */
-    BasicContourData(const Offset<N>& extents, const Offset<N>& center, const Offset<N>& radii,
-                     Connectivity connectivity = Connectivity::Four);
+    ContourDataND(const Offset<N>& extents, const Offset<N>& center, const Offset<N>& radii,
+                  Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Construct contour data from a binary initialization mask.
@@ -82,7 +82,7 @@ public:
      * @param binaryMask Input binary mask used to initialize the contour.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four)
+    ContourDataND(const ImageView& binaryMask, Connectivity connectivity = Connectivity::Four)
         requires(N == 2);
 
     /**
@@ -94,8 +94,8 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
-    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary,
-                     int phiWidth, int phiHeight, Connectivity connectivity = Connectivity::Four)
+    ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary, int phiWidth,
+                  int phiHeight, Connectivity connectivity = Connectivity::Four)
         requires(N == 2);
 
     /**
@@ -106,24 +106,24 @@ public:
      * @param extents Size of the domain along each axis.
      * @param connectivity Neighborhood connectivity.
      */
-    BasicContourData(BasicContourPoints<N> outerBoundary, BasicContourPoints<N> innerBoundary,
-                     const Offset<N>& extents, Connectivity connectivity = Connectivity::Four);
+    ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary,
+                  const Offset<N>& extents, Connectivity connectivity = Connectivity::Four);
 
     /**
      * @brief Copy constructor.
      */
-    BasicContourData(const BasicContourData& contour);
+    ContourDataND(const ContourDataND& contour);
 
     /**
      * @brief Move constructor.
      */
-    BasicContourData(BasicContourData&& contour) noexcept;
+    ContourDataND(ContourDataND&& contour) noexcept;
 
     /// Not assignable (kept explicit: the boundary lists are tied to the phi buffer).
-    BasicContourData& operator=(const BasicContourData&) = delete;
-    BasicContourData& operator=(BasicContourData&&) = delete;
+    ContourDataND& operator=(const ContourDataND&) = delete;
+    ContourDataND& operator=(ContourDataND&&) = delete;
 
-    ~BasicContourData() = default;
+    ~ContourDataND() = default;
 
     /**
      * @brief Convert an offset index into 2D coordinates.
@@ -162,7 +162,7 @@ public:
     /**
      * @brief Access the discrete level-set function.
      */
-    BasicDiscreteLevelSet<N>& phi()
+    DiscreteLevelSetND<N>& phi()
     {
         return phi_;
     }
@@ -170,7 +170,7 @@ public:
     /**
      * @brief Const access to the discrete level-set function.
      */
-    const BasicDiscreteLevelSet<N>& phi() const
+    const DiscreteLevelSetND<N>& phi() const
     {
         return phi_;
     }
@@ -178,7 +178,7 @@ public:
     /**
      * @brief Access the outer boundary (Lout).
      */
-    BasicContourPoints<N>& outerBoundary()
+    ContourPointsND<N>& outerBoundary()
     {
         return outerBoundary_;
     }
@@ -186,7 +186,7 @@ public:
     /**
      * @brief Const access to the outer boundary (Lout).
      */
-    const BasicContourPoints<N>& outerBoundary() const
+    const ContourPointsND<N>& outerBoundary() const
     {
         return outerBoundary_;
     }
@@ -194,7 +194,7 @@ public:
     /**
      * @brief Access the inner boundary (Lin).
      */
-    BasicContourPoints<N>& innerBoundary()
+    ContourPointsND<N>& innerBoundary()
     {
         return innerBoundary_;
     }
@@ -202,7 +202,7 @@ public:
     /**
      * @brief Const access to the inner boundary (Lin).
      */
-    const BasicContourPoints<N>& innerBoundary() const
+    const ContourPointsND<N>& innerBoundary() const
     {
         return innerBoundary_;
     }
@@ -275,20 +275,20 @@ private:
      *
      * Ensures the contour remains contiguous and minimal.
      */
-    void eliminateRedundantPoints(BasicContourPoints<N>& boundary, PhiValue regionValue);
+    void eliminateRedundantPoints(ContourPointsND<N>& boundary, PhiValue regionValue);
 
     /**
-     * @brief Allow BasicActiveContour to access internal helpers.
+     * @brief Allow ActiveContourND to access internal helpers.
      */
     template <int M>
-    friend class BasicActiveContour;
+    friend class ActiveContourND;
 
     /**
      * @brief Check if a point is redundant in the boundary.
      *
      * A point is redundant if all its neighbors belong to the same region.
      */
-    bool isRedundant(const BasicContourPoint<N>& point) const;
+    bool isRedundant(const ContourPointND<N>& point) const;
 
     /**
      * @brief Allocate memory for boundary lists.
@@ -318,7 +318,7 @@ private:
     /**
      * @brief Convert contour points to a geometric contour.
      */
-    static Contour toContour(const BasicContourPoints<N>& boundary)
+    static Contour toContour(const ContourPointsND<N>& boundary)
         requires(N == 2);
 
     /**
@@ -327,10 +327,10 @@ private:
     template <typename T>
     static bool hasDuplicates(const std::vector<T>& v);
 
-    BasicDiscreteLevelSet<N> phi_; ///< Discrete level-set function (4 possible values).
+    DiscreteLevelSetND<N> phi_; ///< Discrete level-set function (4 possible values).
 
-    BasicContourPoints<N> outerBoundary_; ///< Exterior boundary (Lout).
-    BasicContourPoints<N> innerBoundary_; ///< Interior boundary (Lin).
+    ContourPointsND<N> outerBoundary_; ///< Exterior boundary (Lout).
+    ContourPointsND<N> innerBoundary_; ///< Interior boundary (Lin).
 
     const Connectivity connectivity_; ///< Pixel connectivity (4- or 8-connected).
 };
@@ -340,7 +340,7 @@ private:
  */
 template <int N>
 template <typename T>
-bool BasicContourData<N>::hasDuplicates(const std::vector<T>& v)
+bool ContourDataND<N>::hasDuplicates(const std::vector<T>& v)
 {
     for (std::size_t i = 0; i < v.size(); ++i)
     {
@@ -355,9 +355,9 @@ bool BasicContourData<N>::hasDuplicates(const std::vector<T>& v)
 }
 
 /// Contour data of a 2D image.
-using ContourData = BasicContourData<2>;
+using ContourData = ContourDataND<2>;
 
-extern template class BasicContourData<2>;
-extern template class BasicContourData<3>;
+extern template class ContourDataND<2>;
+extern template class ContourDataND<3>;
 
 } // namespace fluvel_ip

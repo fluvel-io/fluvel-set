@@ -191,7 +191,7 @@ void Volume3DView::setShellOpacity(int percent)
     update();
 }
 
-void Volume3DView::setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi)
+void Volume3DView::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
 {
     const bool removed = !phi;
 

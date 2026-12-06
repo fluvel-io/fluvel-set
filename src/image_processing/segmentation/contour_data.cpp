@@ -16,14 +16,14 @@ namespace fluvel_ip
 {
 
 template <int N>
-BasicContourData<N>::BasicContourData(int phiWidth, int phiHeight, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(int phiWidth, int phiHeight, Connectivity connectivity)
     requires(N == 2)
-    : BasicContourData(Offset<N>{phiWidth, phiHeight}, connectivity)
+    : ContourDataND(Offset<N>{phiWidth, phiHeight}, connectivity)
 {
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(const Offset<N>& extents, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(const Offset<N>& extents, Connectivity connectivity)
     : phi_(extents)
     , connectivity_(connectivity)
 {
@@ -50,8 +50,8 @@ BasicContourData<N>::BasicContourData(const Offset<N>& extents, Connectivity con
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(const Offset<N>& extents, const Offset<N>& center,
-                                      const Offset<N>& radii, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(const Offset<N>& extents, const Offset<N>& center,
+                                const Offset<N>& radii, Connectivity connectivity)
     : phi_(extents)
     , connectivity_(connectivity)
 {
@@ -78,7 +78,7 @@ BasicContourData<N>::BasicContourData(const Offset<N>& extents, const Offset<N>&
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(const ImageView& binaryMask, Connectivity connectivity)
     requires(N == 2)
     : phi_(binaryMask.width(), binaryMask.height())
     , connectivity_(connectivity)
@@ -115,19 +115,17 @@ BasicContourData<N>::BasicContourData(const ImageView& binaryMask, Connectivity 
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary,
-                                      BasicContourPoints<N> innerBoundary, int phiWidth,
-                                      int phiHeight, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary,
+                                int phiWidth, int phiHeight, Connectivity connectivity)
     requires(N == 2)
-    : BasicContourData(std::move(outerBoundary), std::move(innerBoundary),
-                       Offset<N>{phiWidth, phiHeight}, connectivity)
+    : ContourDataND(std::move(outerBoundary), std::move(innerBoundary),
+                    Offset<N>{phiWidth, phiHeight}, connectivity)
 {
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary,
-                                      BasicContourPoints<N> innerBoundary,
-                                      const Offset<N>& extents, Connectivity connectivity)
+ContourDataND<N>::ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary,
+                                const Offset<N>& extents, Connectivity connectivity)
     : phi_(extents)
     , outerBoundary_(std::move(outerBoundary))
     , innerBoundary_(std::move(innerBoundary))
@@ -162,7 +160,7 @@ BasicContourData<N>::BasicContourData(BasicContourPoints<N> outerBoundary,
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(const BasicContourData& contour)
+ContourDataND<N>::ContourDataND(const ContourDataND& contour)
     : phi_(contour.phi_)
     , outerBoundary_(contour.outerBoundary_)
     , innerBoundary_(contour.innerBoundary_)
@@ -172,7 +170,7 @@ BasicContourData<N>::BasicContourData(const BasicContourData& contour)
 }
 
 template <int N>
-BasicContourData<N>::BasicContourData(BasicContourData&& contour) noexcept
+ContourDataND<N>::ContourDataND(ContourDataND&& contour) noexcept
     : phi_(std::move(contour.phi_))
     , outerBoundary_(std::move(contour.outerBoundary_))
     , innerBoundary_(std::move(contour.innerBoundary_))
@@ -182,7 +180,7 @@ BasicContourData<N>::BasicContourData(BasicContourData&& contour) noexcept
 }
 
 template <int N>
-void BasicContourData<N>::allocateLists()
+void ContourDataND<N>::allocateLists()
 {
     // Size of the boundary of the grid: its perimeter in 2D, its surface in 3D.
     size_t perimeter = 0;
@@ -205,7 +203,7 @@ void BasicContourData<N>::allocateLists()
 }
 
 template <int N>
-void BasicContourData<N>::defineFromEllipse()
+void ContourDataND<N>::defineFromEllipse()
 {
     if constexpr (N == 2)
     {
@@ -224,7 +222,7 @@ void BasicContourData<N>::defineFromEllipse()
 }
 
 template <int N>
-void BasicContourData<N>::defineFromEllipsoid()
+void ContourDataND<N>::defineFromEllipsoid()
 {
     // Same size as the 2D ellipse: centered, with semi-axes of 0.4 times the size of the axis.
     const Offset<N>& size = phi_.extents();
@@ -242,7 +240,7 @@ void BasicContourData<N>::defineFromEllipsoid()
 }
 
 template <int N>
-void BasicContourData<N>::defineFromEllipsoid(const Offset<N>& center, const Offset<N>& radius)
+void ContourDataND<N>::defineFromEllipsoid(const Offset<N>& center, const Offset<N>& radius)
 {
     // Binary mask of the ellipsoid, then the same extraction of the boundaries as for a mask.
     for (std::size_t offset = 0; offset < phi_.size(); ++offset)
@@ -269,13 +267,13 @@ void BasicContourData<N>::defineFromEllipsoid(const Offset<N>& center, const Off
 }
 
 template <int N>
-void BasicContourData<N>::defineListsAndPhiFromBinaryPhi()
+void ContourDataND<N>::defineListsAndPhiFromBinaryPhi()
 {
     for (size_t offset = 0; offset < phi_.size(); ++offset)
     {
         PhiValue& currentPhi = phi_[offset];
         PhiValue regionVal;
-        BasicContourPoints<N>* boundary = nullptr;
+        ContourPointsND<N>* boundary = nullptr;
         bool isBoundary = false;
 
         // get the generic currentMapping to eliminate redundant points
@@ -294,7 +292,7 @@ void BasicContourData<N>::defineListsAndPhiFromBinaryPhi()
 
         if (isBoundary)
         {
-            const BasicContourPoint<N> point(phi_.coordinates(offset));
+            const ContourPointND<N> point(phi_.coordinates(offset));
 
             if (isRedundant(point))
                 currentPhi = regionVal;
@@ -305,7 +303,7 @@ void BasicContourData<N>::defineListsAndPhiFromBinaryPhi()
 }
 
 template <int N>
-void BasicContourData<N>::definePhiFromLists()
+void ContourDataND<N>::definePhiFromLists()
 {
     phi_.fill(PhiValue::OutsideRegion);
 
@@ -325,21 +323,21 @@ void BasicContourData<N>::definePhiFromLists()
 }
 
 template <int N>
-void BasicContourData<N>::floodFill(const Offset<N>& seed, PhiValue targetValue,
-                                    PhiValue replacementValue)
+void ContourDataND<N>::floodFill(const Offset<N>& seed, PhiValue targetValue,
+                                 PhiValue replacementValue)
 {
     fluvel_ip::floodFill(phi_, seed, targetValue, replacementValue);
 }
 
 template <int N>
-void BasicContourData<N>::eliminateRedundantPointsIfNeeded()
+void ContourDataND<N>::eliminateRedundantPointsIfNeeded()
 {
     eliminateRedundantPoints(outerBoundary_, PhiValue::OutsideRegion);
     eliminateRedundantPoints(innerBoundary_, PhiValue::InsideRegion);
 }
 
 template <int N>
-void BasicContourData<N>::eliminateRedundantPoints(BasicContourPoints<N>& boundary, PhiValue regionValue)
+void ContourDataND<N>::eliminateRedundantPoints(ContourPointsND<N>& boundary, PhiValue regionValue)
 {
     for (std::size_t i = 0; i < boundary.size();)
     {
@@ -359,7 +357,7 @@ void BasicContourData<N>::eliminateRedundantPoints(BasicContourPoints<N>& bounda
 }
 
 template <int N>
-bool BasicContourData<N>::isRedundant(const BasicContourPoint<N>& point) const
+bool ContourDataND<N>::isRedundant(const ContourPointND<N>& point) const
 {
     const Offset<N>& position = point.position();
 
@@ -400,7 +398,7 @@ bool BasicContourData<N>::isRedundant(const BasicContourPoint<N>& point) const
 }
 
 template <int N>
-bool BasicContourData<N>::isValid() const
+bool ContourDataND<N>::isValid() const
 {
     if (empty())
         return false;
@@ -423,7 +421,7 @@ bool BasicContourData<N>::isValid() const
             return false;
     }
 
-    BasicContourPoints<N> result;
+    ContourPointsND<N> result;
     result.reserve(outerBoundary_.size() + innerBoundary_.size());
     result.insert(result.end(), outerBoundary_.begin(), outerBoundary_.end());
     result.insert(result.end(), innerBoundary_.begin(), innerBoundary_.end());
@@ -435,7 +433,7 @@ bool BasicContourData<N>::isValid() const
 }
 
 template <int N>
-Contour BasicContourData<N>::toContour(const BasicContourPoints<N>& boundary)
+Contour ContourDataND<N>::toContour(const ContourPointsND<N>& boundary)
     requires(N == 2)
 {
     Contour geometricBoundary;
@@ -450,7 +448,7 @@ Contour BasicContourData<N>::toContour(const BasicContourPoints<N>& boundary)
 }
 
 // Only the 2D case exists for now; other dimensions fail at link time.
-template class BasicContourData<2>;
-template class BasicContourData<3>;
+template class ContourDataND<2>;
+template class ContourDataND<3>;
 
 } // namespace fluvel_ip

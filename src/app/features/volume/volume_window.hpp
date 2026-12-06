@@ -232,7 +232,7 @@ private:
     std::shared_ptr<const AnyVolume> shown_;
 
     /// Last level set received, given again to the views when the shown volume changes.
-    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> lastPhi_;
+    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> lastPhi_;
 
     /// Where the volume comes from (file or folder name), and where its first voxel is when the
     /// file says it: what the export of the mask needs to name and place its file.

@@ -90,7 +90,7 @@ public:
      * The inner and the outer boundary are drawn like the 2D contour. A null pointer, or a
      * level set that does not have the size of the volume, removes them.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi);
+    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
 
     /// Sets the colors of the boundaries, and whether each of them is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -140,7 +140,7 @@ private:
     fluvel_ip::VolumeAxis axis_;
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
-    std::shared_ptr<const fluvel_ip::BasicDiscreteLevelSet<3>> phi_;
+    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi_;
     ContourStyleConfig contourStyle_{};
 
     VolumeCursor* ownCursor_{nullptr};
