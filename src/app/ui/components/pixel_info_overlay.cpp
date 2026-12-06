@@ -2,6 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "pixel_info_overlay.hpp"
+#include "font_scale.hpp"
 
 #include <QFontMetrics>
 #include <QGraphicsScene>
@@ -36,7 +37,7 @@ PixelInfoOverlay::PixelInfoOverlay(QGraphicsScene* scene)
 
     QFont font;
     font.setStyleHint(QFont::SansSerif);
-    font.setPointSize(13);
+    font_scale::apply(font, 1.2);
     font.setBold(true);
 
     // tabular figures

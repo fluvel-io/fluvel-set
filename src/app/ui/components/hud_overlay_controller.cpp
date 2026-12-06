@@ -2,6 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "hud_overlay_controller.hpp"
+#include "font_scale.hpp"
 #include "overlay_text_item.hpp"
 
 #include <QGraphicsItem>
@@ -9,6 +10,14 @@
 
 namespace fluvel
 {
+
+namespace
+{
+// Sizes of the messages, as factors of the font of the application: a little bigger than the
+// menus to stay readable over an image, and much bigger for a notification.
+constexpr double kSmallHudScale{1.2};
+constexpr double kNotificationHudScale{2.0};
+} // namespace
 
 HudOverlayController::HudOverlayController(OverlayTextItem* item, HudPreset preset, QObject* parent)
     : QObject(parent)
@@ -71,7 +80,7 @@ void HudOverlayController::applyPreset(HudPreset preset)
     {
         case HudPreset::Cursor:
 
-            font.setPointSize(13);
+            font_scale::apply(font, kSmallHudScale);
             font.setBold(true);
 
             item_->setFont(font);
@@ -83,7 +92,7 @@ void HudOverlayController::applyPreset(HudPreset preset)
 
         case HudPreset::Notification:
 
-            font.setPointSize(22);
+            font_scale::apply(font, kNotificationHudScale);
             font.setBold(true);
 
             item_->setFont(font);
@@ -95,7 +104,7 @@ void HudOverlayController::applyPreset(HudPreset preset)
 
         case HudPreset::Corner:
 
-            font.setPointSize(13);
+            font_scale::apply(font, kSmallHudScale);
             font.setBold(true);
 
             item_->setFont(font);

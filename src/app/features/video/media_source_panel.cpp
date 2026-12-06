@@ -8,6 +8,7 @@
 #include "audio_volume_slider.hpp"
 #include "clickable_label.hpp"
 #include "file_utils.hpp"
+#include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "media_video_source.hpp"
 #include "styled_tool_button.hpp"
@@ -249,7 +250,7 @@ void MediaSourcePanel::createFullscreenControls()
 
     QFont font = fullscreenPosition_->font();
     font.setBold(true);
-    font.setPointSize(14);
+    font_scale::apply(font, 1.4);
 
     fullscreenPosition_->setFont(font);
     fullscreenDuration_->setFont(font);

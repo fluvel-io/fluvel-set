@@ -4,6 +4,7 @@
 #include "display_settings_widget.hpp"
 #include "color_adapters.hpp"
 #include "color_selector_widget.hpp"
+#include "font_scale.hpp"
 #include "jump_slider.hpp"
 
 #include <QColorDialog>
@@ -127,7 +128,7 @@ DisplaySettingsWidget::DisplaySettingsWidget(const DisplayConfig& config, QWidge
     miniMapCheckBox_->setChecked(config_.view.miniMapEnabled);
 
     auto* title = new QLabel(tr("View"));
-    title->setStyleSheet("font-weight: bold; font-size: 14px;");
+    title->setStyleSheet(QString("font-weight: bold; font-size: %1;").arg(font_scale::css(1.1)));
 
     QVBoxLayout* widgetLayout = new QVBoxLayout;
     widgetLayout->addWidget(title);

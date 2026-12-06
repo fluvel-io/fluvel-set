@@ -155,6 +155,7 @@ set(app_src
 
     ${UI_COMP_DIR}/qt_utils.cpp
     ${UI_COMP_DIR}/qt_utils.hpp
+    ${UI_COMP_DIR}/font_scale.hpp
 
     ${VIDEO_DIR}/audio_volume_controller.cpp
     ${VIDEO_DIR}/audio_volume_controller.hpp

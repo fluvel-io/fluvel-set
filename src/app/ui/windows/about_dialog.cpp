@@ -4,6 +4,7 @@
 #include "about_dialog.hpp"
 #include "application_settings.hpp"
 #include "file_utils.hpp"
+#include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "video_exporter_utils.hpp"
 
@@ -210,15 +211,16 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     QLabel* nameLabel = new QLabel("Fluvel Set");
 
-    nameLabel->setStyleSheet("font-size:24px;"
-                             "font-weight:700;"
-                             "color:#7662F2;");
+    nameLabel->setStyleSheet(QString("font-size:%1;"
+                                     "font-weight:700;"
+                                     "color:#7662F2;")
+                                 .arg(font_scale::css(1.8)));
 
     nameLabel->setAlignment(Qt::AlignCenter);
 
     QLabel* versionLabel = new QLabel;
     QFont font2;
-    font2.setPointSize(11);
+    font_scale::apply(font2, 1.1);
     versionLabel->setFont(font2);
 
     QString shortVersion = FLUVEL_VERSION;
@@ -236,7 +238,7 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     QLabel* yearsLabel = new QLabel;
     QFont font3;
-    font3.setPointSize(9);
+    font_scale::apply(font3, 0.9);
     yearsLabel->setFont(font3);
     yearsLabel->setText("© 2010–2015, 2024–2026"
                         "\nFabien Bessy"
@@ -501,8 +503,8 @@ QString AboutDialog::featuresSection()
 
     QString html;
 
-    html += "<div style='font-size:11pt; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" +
-            tr("Features") + "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.1) +
+            "; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" + tr("Features") + "</div>";
 
     html += "<div style='font-family:monospace; margin-bottom:8px;'>";
     html += line(tr("Volume session"), volume);
@@ -522,7 +524,8 @@ QString AboutDialog::volumeFormatsSection()
 
     html += "<div style='margin-bottom:4px;'><b>" + tr("Volumes") + "</b></div>";
 
-    html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
+    html += "<div style='margin-left:12px; font-size:" + font_scale::css(0.9) +
+            "; color:#444; margin-bottom:6px;'>";
     html += tr("Volumes are read by Fluvel Set, and a segmentation can be written as a mask. "
                "Image series and folders use the image formats above.");
     html += "</div>";
@@ -590,15 +593,15 @@ QString AboutDialog::buildTechnicalSection()
     // Title
     // =========================
 
-    html += "<div style='font-size:14pt; font-weight:bold; margin-bottom:12px;'>" +
-            tr("Technical information") + "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.4) +
+            "; font-weight:bold; margin-bottom:12px;'>" + tr("Technical information") + "</div>";
 
     // =========================
     // Application
     // =========================
 
-    html += "<div style='font-size:12pt; font-weight:bold; margin-top:8px;'>" + tr("Application") +
-            "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.2) +
+            "; font-weight:bold; margin-top:8px;'>" + tr("Application") + "</div>";
 
     html += "<div style='margin-left:12px;'>";
 
@@ -612,12 +615,13 @@ QString AboutDialog::buildTechnicalSection()
     // What this build has, then the formats of each feature.
     html += featuresSection();
 
-    html += "<div style='font-size:11pt; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" +
-            tr("Formats") + "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.1) +
+            "; font-weight:bold; margin-top:10px; margin-bottom:6px;'>" + tr("Formats") + "</div>";
 
     html += "<div style='margin-bottom:4px;'><b>" + tr("Images") + "</b></div>";
 
-    html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
+    html += "<div style='margin-left:12px; font-size:" + font_scale::css(0.9) +
+            "; color:#444; margin-bottom:6px;'>";
     html += tr("Image format support is provided by Qt image format plugins.") + "<br>";
     html += tr("Available formats depend on the Qt installation and platform.");
     html += "</div>";
@@ -645,7 +649,8 @@ QString AboutDialog::buildTechnicalSection()
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     html += "<div style='margin-bottom:4px;'><b>" + tr("Media sources") + "</b></div>";
 
-    html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
+    html += "<div style='margin-left:12px; font-size:" + font_scale::css(0.9) +
+            "; color:#444; margin-bottom:6px;'>";
     html += tr("Media source support is provided by Fluvel Set and Qt Multimedia.") + "<br>";
     html += tr("Available features depend on the platform and multimedia backend.");
     html += "</div>";
@@ -676,7 +681,8 @@ QString AboutDialog::buildTechnicalSection()
 #ifdef FLUVEL_USE_FFMPEG
     html += "<div style='margin-bottom:4px;'><b>" + tr("Video export") + "</b></div>";
 
-    html += "<div style='margin-left:12px; font-size:9pt; color:#444; margin-bottom:6px;'>";
+    html += "<div style='margin-left:12px; font-size:" + font_scale::css(0.9) +
+            "; color:#444; margin-bottom:6px;'>";
     html += tr("Video export support is provided by FFmpeg.") + "<br>";
     html += tr("Available encoders depend on the FFmpeg build bundled with the application, "
                "the platform, and available hardware.");
@@ -697,8 +703,8 @@ QString AboutDialog::buildTechnicalSection()
     // Environment
     // =========================
 
-    html += "<div style='font-size:12pt; font-weight:bold; margin-top:14px;'>" + tr("Environment") +
-            "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.2) +
+            "; font-weight:bold; margin-top:14px;'>" + tr("Environment") + "</div>";
 
     html += "<div style='margin-left:12px; font-family:monospace; white-space:pre-wrap;'>" +
             runtimeInfo() + "<br>" + tr("Qt (runtime)") + ": " + QString(qVersion()) + "</div>";
@@ -707,8 +713,8 @@ QString AboutDialog::buildTechnicalSection()
     // Package
     // =========================
 
-    html += "<div style='font-size:12pt; font-weight:bold; margin-top:14px;'>" + tr("Package") +
-            "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.2) +
+            "; font-weight:bold; margin-top:14px;'>" + tr("Package") + "</div>";
 
     html += "<div style='margin-left:12px; font-family:monospace;'>" + tr("Type") + ": " +
             packageType() + "</div>";
@@ -717,8 +723,8 @@ QString AboutDialog::buildTechnicalSection()
     // Build
     // =========================
 
-    html +=
-        "<div style='font-size:12pt; font-weight:bold; margin-top:14px;'>" + tr("Build") + "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.2) +
+            "; font-weight:bold; margin-top:14px;'>" + tr("Build") + "</div>";
 
     auto addLine = [&](const QString& label, const QString& value)
     {
@@ -744,8 +750,8 @@ QString AboutDialog::buildTechnicalSection()
     // Fingerprint
     // =========================
 
-    html += "<div style='font-size:12pt; font-weight:bold; margin-top:14px;'>" +
-            tr("Build fingerprint") + "</div>";
+    html += "<div style='font-size:" + font_scale::css(1.2) +
+            "; font-weight:bold; margin-top:14px;'>" + tr("Build fingerprint") + "</div>";
 
     html +=
         "<div style='margin-left:12px; font-family:monospace;'>" + buildFingerprint() + "</div>";

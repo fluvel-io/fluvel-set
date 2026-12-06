@@ -25,7 +25,7 @@ constexpr int kSliderGrooveHoverHeight{11};
 constexpr int kSliderHandleRadius{11};
 constexpr int kSliderHandleHoverRadius{13};
 
-constexpr int kSliderHoverFontPointSize{10};
+constexpr double kSliderHoverFontScale{1.0};
 constexpr int kSliderHoverBubbleRadius{6};
 constexpr int kSliderHoverBubbleOffset{16};
 
@@ -46,7 +46,7 @@ constexpr int kVolumeSliderGrooveHoverHeight{6};
 constexpr int kVolumeSliderHandleRadius{7};
 constexpr int kVolumeSliderHandleHoverRadius{9};
 
-constexpr int kVolumeSliderHoverFontPointSize{8};
+constexpr double kVolumeSliderHoverFontScale{0.8};
 constexpr int kVolumeSliderHoverBubbleRadius{6};
 constexpr int kVolumeSliderHoverBubbleOffset{14};
 
@@ -98,7 +98,7 @@ struct SliderStyle
         style.handleRadius = kVolumeSliderHandleRadius;
         style.handleHoverRadius = kVolumeSliderHandleHoverRadius;
 
-        style.hoverFontPointSize = kVolumeSliderHoverFontPointSize;
+        style.hoverFontScale = kVolumeSliderHoverFontScale;
         style.hoverBubbleMargins = kVolumeSliderHoverBubbleMargins;
         style.hoverBubbleRadius = kVolumeSliderHoverBubbleRadius;
         style.hoverBubbleOffset = kVolumeSliderHoverBubbleOffset;
@@ -118,7 +118,8 @@ struct SliderStyle
     int handleRadius{kSliderHandleRadius};
     int handleHoverRadius{kSliderHandleHoverRadius};
 
-    int hoverFontPointSize{kSliderHoverFontPointSize};
+    /// Size of the text of the bubble, as a factor of the font of the application.
+    double hoverFontScale{kSliderHoverFontScale};
 
     QMargins hoverBubbleMargins{kSliderHoverBubbleMargins};
 

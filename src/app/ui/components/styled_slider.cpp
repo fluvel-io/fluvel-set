@@ -2,6 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "styled_slider.hpp"
+#include "font_scale.hpp"
 #include "ui_theme.hpp"
 
 #include <QMouseEvent>
@@ -129,7 +130,7 @@ void StyledSlider::paintHoverBubble(QPainter& painter)
 
     QFont font = painter.font();
     font.setBold(true);
-    font.setPointSize(style_.hoverFontPointSize);
+    font_scale::apply(font, style_.hoverFontScale);
 
     painter.setFont(font);
 
