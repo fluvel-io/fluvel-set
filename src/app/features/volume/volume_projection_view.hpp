@@ -151,7 +151,7 @@ signals:
     void toggleFullscreenRequested();
 
     /// Emitted when the user chooses other colors with the combo of the view.
-    void paletteChanged(VolumePalette palette);
+    void paletteChanged(fluvel::VolumePalette palette);
 
     /// Emitted while the right button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);

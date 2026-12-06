@@ -77,7 +77,7 @@ signals:
     void toggleFullscreenRequested();
 
     /// Emitted when the user chooses other colors with the combo of the view.
-    void paletteChanged(VolumePalette palette);
+    void paletteChanged(fluvel::VolumePalette palette);
 
 private:
     Render3DMode mode() const;

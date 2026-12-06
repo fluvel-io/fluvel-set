@@ -54,6 +54,8 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <utility>
+
 namespace
 {
 constexpr auto kLastSourceTypeKey = "sources/last_type";
@@ -130,7 +132,7 @@ VideoSourcePanel* VideoWindow::activePanel() const
 
 void VideoWindow::setPanelControlsVisible(bool visible)
 {
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
     {
         if (QWidget* controls = panel->controlsWidget())
             controls->setVisible(visible);
@@ -165,7 +167,7 @@ void VideoWindow::createUi()
 
     sourceTypeCombo_ = new QComboBox(this);
     sourceTypeCombo_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         sourceTypeCombo_->addItem(panel->icon(), panel->label(),
                                   QVariant::fromValue(panel->type()));
 
@@ -181,7 +183,7 @@ void VideoWindow::createUi()
     sourceConfigStack_ = new QStackedLayout;
     sourceConfigStack_->setContentsMargins(0, 0, 0, 0);
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         sourceConfigStack_->addWidget(panel->configWidget());
 
     sourceConfigWidget_ = new QWidget;
@@ -285,7 +287,7 @@ void VideoWindow::setupView()
     fullscreenBar_ = new FullscreenVideoControlBar(config.display, imageViewer_);
     fullscreenBar_->hide();
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         fullscreenBar_->addSourceControls(panel->fullscreenControls());
 
     fullscreenBar_->startStopButton()->setIcon(startIconLight_);
@@ -402,7 +404,7 @@ void VideoWindow::setupLayout()
     imageLayout->setSpacing(0);
 
     imageLayout->addWidget(imageViewer_, 1);
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
     {
         if (QWidget* controls = panel->controlsWidget())
             imageLayout->addWidget(controls);
@@ -443,7 +445,7 @@ void VideoWindow::setupConnections()
                 refreshUi();
             });
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
     {
         connect(panel, &VideoSourcePanel::configChanged, this,
                 [this]
@@ -844,7 +846,7 @@ void VideoWindow::closeEvent(QCloseEvent* event)
 {
     stopSource();
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         panel->save();
 
     QSettings settings;
@@ -970,7 +972,7 @@ void VideoWindow::onStreamingStopped()
 
     streamingInfo_ = {};
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         panel->onStreamingStopped();
 
     if (restartPending_)
@@ -1104,7 +1106,7 @@ void VideoWindow::refreshUi()
 {
     assert(videoController_);
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         panel->refresh();
 
     updateActionBar();
@@ -1295,7 +1297,7 @@ void VideoWindow::onIdle()
     if (fullscreenBar_->underMouse())
         return;
 
-    for (const VideoSourcePanel* panel : panels_)
+    for (const VideoSourcePanel* panel : std::as_const(panels_))
     {
         if (panel->hasOpenPopup())
             return;
@@ -1316,7 +1318,7 @@ void VideoWindow::updateFullscreenBar()
                                       ? streamingInfo_.source.type
                                       : sourceConfig_.type;
 
-    for (VideoSourcePanel* panel : panels_)
+    for (VideoSourcePanel* panel : std::as_const(panels_))
         panel->updateControls(panel->type() == activeType);
 }
 

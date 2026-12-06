@@ -165,9 +165,8 @@ QByteArray nrrdHeader(const MaskGeometry& g, bool compressed)
             sign[static_cast<std::size_t>(axis)] * spacing[static_cast<std::size_t>(axis)];
 
         return QStringLiteral("(%1,%2,%3)")
-            .arg(v[0], 0, 'g', 9)
-            .arg(v[1], 0, 'g', 9)
-            .arg(v[2], 0, 'g', 9);
+            .arg(QString::number(v[0], 'g', 9), QString::number(v[1], 'g', 9),
+                 QString::number(v[2], 'g', 9));
     };
 
     QString text = QStringLiteral("NRRD0004\n"
@@ -278,7 +277,7 @@ QString writeMask(const QString& path, FileFormat format, const MaskGeometry& g,
         const QByteArray head = niftiHeader(g);
 
         // In a ".nii.gz" file the header is compressed with the voxels.
-        if (path.toLower().endsWith(QLatin1String(".gz")))
+        if (path.endsWith(QLatin1String(".gz"), Qt::CaseInsensitive))
         {
             const QByteArray body = payload(head, voxels, true, error);
             return error.isEmpty() ? writeAll(path, {}, body) : error;

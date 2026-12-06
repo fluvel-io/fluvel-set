@@ -14,6 +14,7 @@
 #include <QtNumeric>
 
 #include <algorithm>
+#include <utility>
 
 namespace fluvel
 {
@@ -121,7 +122,7 @@ void VideoController::stop()
     watchdogTimer_.stop();
     diagnosticsTimer_.stop();
 
-    for (VideoSource* source : sources_)
+    for (VideoSource* source : std::as_const(sources_))
         source->stop();
 
     state_ = StreamingState::Stopped;
@@ -355,7 +356,7 @@ void VideoController::createSources()
     sources_.append(new MediaVideoSource(this));
 #endif
 
-    for (VideoSource* source : sources_)
+    for (VideoSource* source : std::as_const(sources_))
     {
         source->setVideoSink(&videoSink_);
 

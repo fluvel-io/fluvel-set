@@ -18,6 +18,8 @@
 # The compilation database is shared with scripts/run_clang_tidy.sh
 # (build-clang-tidy/). It is created here only if it does not exist yet.
 # The full report is written to build-clang-tidy/clazy.log.
+# The compiler warning -Wfloat-equal is switched off here: clazy ignores NOLINT, and
+# scripts/run_clang_tidy.sh already reports it, with the exact comparisons explained.
 # The exit code is 0 when nothing is reported, 1 otherwise.
 
 set -euo pipefail
@@ -98,6 +100,7 @@ printf '%s\0' "${FILES[@]}" |
         file="$1"
         out="${OUT_DIR}/$(printf "%s" "${file}" | md5sum | cut -d" " -f1).txt"
         "${CLAZY}" -p "${BUILD_DIR}" --checks="${CLAZY_CHECKS}" \
+            --extra-arg=-Wno-float-equal \
             --ignore-dirs="${CLAZY_IGNORE_DIRS}" \
             --header-filter="${PROJECT_ROOT}/src/" "${file}" > "${out}" 2>&1 || true
     ' _ {}

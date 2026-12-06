@@ -157,7 +157,9 @@ QStringList imageFilesInFolder(const QString& folder)
 
     QStringList files;
 
-    for (const QFileInfo& info : dir.entryInfoList(patterns, QDir::Files | QDir::Readable))
+    const QFileInfoList entries = dir.entryInfoList(patterns, QDir::Files | QDir::Readable);
+
+    for (const QFileInfo& info : entries)
         files << info.absoluteFilePath();
 
     return sortedNaturally(files);

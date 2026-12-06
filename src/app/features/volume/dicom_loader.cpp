@@ -125,6 +125,10 @@ using Vec3 = std::array<double, 3>;
 // Tags
 // ---------------------------------------------------------------------------------------------
 
+// A gdcm::Tag is built from two numbers and nothing else, in this file only: no order of
+// initialization can matter, so the constants stay plain variables.
+// clazy:excludeall=non-pod-global-static
+
 const gdcm::Tag kSeriesUid(0x0020, 0x000e);
 const gdcm::Tag kModality(0x0008, 0x0060);
 const gdcm::Tag kSeriesDescription(0x0008, 0x103e);
@@ -197,7 +201,9 @@ std::vector<double> numbersOf(const QString& text)
 {
     std::vector<double> values;
 
-    for (const QString& part : text.split(QLatin1Char('\\'), Qt::SkipEmptyParts))
+    const QStringList parts = text.split(QLatin1Char('\\'), Qt::SkipEmptyParts);
+
+    for (const QString& part : parts)
     {
         bool ok = false;
         const double value = part.trimmed().toDouble(&ok);

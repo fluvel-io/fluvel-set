@@ -2102,13 +2102,17 @@ void VolumeWindow::toggleFocusedView(QWidget* source)
     focusWasMaximized_ = isMaximized();
     focusedDock_ = dock;
 
-    for (auto* other : findChildren<QDockWidget*>())
+    const auto docks = findChildren<QDockWidget*>();
+
+    for (auto* other : docks)
     {
         if (other != dock)
             other->hide();
     }
 
-    for (auto* bar : findChildren<QToolBar*>())
+    const auto toolBars = findChildren<QToolBar*>();
+
+    for (auto* bar : toolBars)
         bar->hide();
 
     menuBar()->hide();

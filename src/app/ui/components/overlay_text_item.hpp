@@ -28,6 +28,8 @@ class OverlayTextItem : public QGraphicsObject
 {
     Q_OBJECT
 
+    // Target of a QPropertyAnimation: nothing listens to it, so there is no signal.
+    // clazy:excludeall=qproperty-without-notify
     Q_PROPERTY(qreal opacity READ opacity WRITE setOpacity)
 
 public:

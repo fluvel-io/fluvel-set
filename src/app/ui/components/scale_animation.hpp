@@ -24,6 +24,8 @@ namespace fluvel
 class ScaleAnimation : public QObject
 {
     Q_OBJECT
+    // Target of a QPropertyAnimation: nothing listens to it, so there is no signal.
+    // clazy:excludeall=qproperty-without-notify
     Q_PROPERTY(qreal scale READ scale WRITE setScale)
 
 public:

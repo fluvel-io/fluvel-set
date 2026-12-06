@@ -35,6 +35,8 @@ namespace fluvel
 class AnimatedIcon : public QObject
 {
     Q_OBJECT
+    // Target of a QPropertyAnimation: nothing listens to it, so there is no signal.
+    // clazy:excludeall=qproperty-without-notify
     Q_PROPERTY(qreal transitionProgress READ transitionProgress WRITE setTransitionProgress)
 
 public:
