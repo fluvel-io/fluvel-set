@@ -194,6 +194,31 @@ its first preview is ready, instead of the previous image.
      </a>
    </div>
 
+DICOM
+-----
+
+DICOM is read with GDCM, an optional dependency (``FLUVEL_ENABLE_DICOM``): a
+build without it still opens everything else and says so in the About dialog.
+The reading is made for volumes. A folder is checked for DICOM first, then its
+images are grouped by series: a single series opens at once, several series
+open a dialog to choose one. A file can also be opened on its own (a single
+image or a multi-frame file). The slices are put in order along the normal of
+the images, the spacing and the orientation come from the position and
+orientation tags (converted from the patient coordinates of DICOM, LPS, to the
+RAS convention of the volumes), and the rescale slope and intercept are
+applied, so that a CT keeps its Hounsfield units. Only grayscale images are
+supported, and a series that holds several volumes is refused.
+
+The image session also opens a DICOM file, as a reduced mode: DICOM is made for
+volumes, and a 2D image rarely needs more. There is no windowing and no 16-bit
+display. The image is brought to 8 bits with the default window of a volume (the
+values between the 1st and the 99th percentile are spread over the 256 gray
+levels, the others are clipped), so that the useful part of the signal fills the
+dynamic of the screen and a few very bright or very dark pixels do not squeeze it.
+An 8-bit image is kept as it is, and for a multi-frame file only the first
+frame is shown. The image reuses the volume loader: it is the first slice of a
+volume made of one image.
+
 Mask comparison
 ---------------
 

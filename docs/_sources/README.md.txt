@@ -165,7 +165,10 @@ fluvel-set/
 │   └── utils.py                   # Shared utilities used across examples
 │
 ├── tests/                         # Automated tests
-│   └── python/                    # pytest suite of the image processing library (via the bindings)
+│   ├── python/                    # pytest suite of the image processing library (via the bindings)
+│   └── data/                      # Sample data to test the reading of volumes
+│       ├── dicom/                 # Synthetic DICOM series and files (with their generator)
+│       └── volume_formats/        # The same volume in each volume format (NRRD, MetaImage)
 │
 ├── resources/                     # Icons and application assets
 ├── translations/                  # Application translations (.ts, .qm)
@@ -222,6 +225,9 @@ Optional (see [Build options](#build-options)):
 - Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
   On Linux, GuiPrivate also needs `libxkbcommon` development files.
 - zlib, to read the compressed (gzip) NRRD and MetaImage volumes.
+- GDCM (3.0 or later, BSD-3-Clause), to read DICOM images and series. It is found with its
+  CMake configuration file (`libgdcm-dev` on Debian and Ubuntu, `gdcm` with Homebrew), and
+  through Conan on Windows.
 - FFmpeg development libraries (`libavformat`, `libavcodec`, `libavutil`,
   `libswscale`), to record and export videos.
   FFmpeg is found with pkg-config on Linux and macOS, and through Conan
@@ -264,6 +270,7 @@ They are all `ON` by default.
 | `FLUVEL_ENABLE_CAMERA_SOURCE` | Camera video source | Qt Multimedia |
 | `FLUVEL_ENABLE_MEDIA_SOURCE` | Video file source | Qt Multimedia |
 | `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib (optional) |
+| `FLUVEL_ENABLE_DICOM` | DICOM reading in the volume session | GDCM |
 | `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools |
 | `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
 
@@ -350,6 +357,23 @@ cmake -S . -B build \
 
 cmake --build build
 ```
+
+---
+
+## 🧪 Test data
+
+The sample data to test the reading of volumes is in `tests/data`. It holds no patient data and
+comes from the "MRHead" sample data of 3D Slicer (see `resources/data/MRHead.README.md`), which
+can be used without any restriction. Please cite [3D Slicer](https://www.slicer.org) when using
+it. These files are not covered by the license of Fluvel Set.
+
+| Folder | Content |
+|---|---|
+| `tests/data/dicom` | Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three `mr_sagittal_*` series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other. |
+| `tests/data/volume_formats` | The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (`.mhd` + `.raw`) or a detached NRRD header (`.nhdr` + `.raw`), MetaImage (`.mha`, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib. |
+
+Each folder has a `README.md` that tells what every file tests. The DICOM data is made by
+`tests/data/dicom/generate.py` (deterministic, from `resources/data/MRHead.nrrd`).
 
 ---
 

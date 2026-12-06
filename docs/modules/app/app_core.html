@@ -567,6 +567,12 @@ used throughout the application.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController13setInputImageERK6QImageRK7QString">
+<span id="_CPPv3N6fluvel15ImageController13setInputImageERK6QImageRK7QString"></span><span id="_CPPv2N6fluvel15ImageController13setInputImageERK6QImageRK7QString"></span><span id="fluvel::ImageController::setInputImage__QImageCR.QStringCR"></span><span class="target" id="classfluvel_1_1ImageController_1a9cb2de1f2d9e6b9854c78c387bc9d95d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setInputImage</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">img</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController13setInputImageERK6QImageRK7QString" title="Link to this definition">#</a><br /></dt>
+<dd><p>Takes <code class="docutils literal notranslate"><span class="pre">img</span></code> (read from <code class="docutils literal notranslate"><span class="pre">path</span></code>) as the input image and starts again from it. </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ImageController14downscaleImageEv">
 <span id="_CPPv3N6fluvel15ImageController14downscaleImageEv"></span><span id="_CPPv2N6fluvel15ImageController14downscaleImageEv"></span><span id="fluvel::ImageController::downscaleImage"></span><span class="target" id="classfluvel_1_1ImageController_1ac97e3de7324a0376f26d504f9594942a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">downscaleImage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel15ImageController14downscaleImageEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Apply downscaling to the input image if enabled. </p>
@@ -8780,6 +8786,28 @@ under the cursor and the exported files are never modified.</p>
 
 </div>
 <dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats14AxisAssignmentE">
+<span id="_CPPv3N6fluvel14volume_formats14AxisAssignmentE"></span><span id="_CPPv2N6fluvel14volume_formats14AxisAssignmentE"></span><span id="fluvel::volume_formats::AxisAssignment"></span><span class="target" id="structfluvel_1_1volume__formats_1_1AxisAssignment"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AxisAssignment</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats14AxisAssignmentE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;volume_formats.hpp&gt;</em></div>
+<p>How the axes of a file become the axes of the volume, and where they point. </p>
+<p><code class="docutils literal notranslate"><span class="pre">order</span></code> tells for each axis of the volume (x, y, z) which axis of the file it is (0 for the columns, 1 for the rows, 2 for the slices). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats14AxisAssignment5orderE">
+<span id="_CPPv3N6fluvel14volume_formats14AxisAssignment5orderE"></span><span id="_CPPv2N6fluvel14volume_formats14AxisAssignment5orderE"></span><span id="fluvel::volume_formats::AxisAssignment::order__std::array:i.3:"></span><span class="target" id="structfluvel_1_1volume__formats_1_1AxisAssignment_1ad8a4a1fbdd2e07df2b72ac2c15d4d258"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">order</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats14AxisAssignment5orderE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats14AxisAssignment11orientationE">
+<span id="_CPPv3N6fluvel14volume_formats14AxisAssignment11orientationE"></span><span id="_CPPv2N6fluvel14volume_formats14AxisAssignment11orientationE"></span><span id="fluvel::volume_formats::AxisAssignment::orientation__VolumeOrientation"></span><span class="target" id="structfluvel_1_1volume__formats_1_1AxisAssignment_1aa7a9e7ea7491301b19bf2e4749367a79"></span><a class="reference internal" href="#_CPPv4N6fluvel17VolumeOrientationE" title="fluvel::VolumeOrientation"><span class="n"><span class="pre">VolumeOrientation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">orientation</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats14AxisAssignment11orientationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14volume_formats6HeaderE">
 <span id="_CPPv3N6fluvel14volume_formats6HeaderE"></span><span id="_CPPv2N6fluvel14volume_formats6HeaderE"></span><span id="fluvel::volume_formats::Header"></span><span class="target" id="structfluvel_1_1volume__formats_1_1Header"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Header</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel14volume_formats6HeaderE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
@@ -9047,6 +9075,168 @@ under the cursor and the exported files are never modified.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13volume_loader6Result9cancelledE">
 <span id="_CPPv3N6fluvel13volume_loader6Result9cancelledE"></span><span id="_CPPv2N6fluvel13volume_loader6Result9cancelledE"></span><span id="fluvel::volume_loader::Result::cancelled__b"></span><span class="target" id="structfluvel_1_1volume__loader_1_1Result_1adf07b43f44b97aab91f40c35cb956dd7"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cancelled</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel13volume_loader6Result9cancelledE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<p>Reads DICOM images as volumes. </p>
+<p>DICOM is read with GDCM, which is optional at build time (see FLUVEL_ENABLE_DICOM): without it the functions here still exist, and report that DICOM is not supported.</p>
+<p>Only grayscale images are read, in the formats a volume can hold (8, 16 and 32 bits, signed or not), uncompressed or compressed (JPEG 2000, lossless JPEG…). The values are those of the images after the rescale slope and intercept (the Hounsfield units of a CT, for example). The slices are put in the order of their position in space, the spacing and the orientation come from the position and the orientation of the images. No patient data is read, except the description of a series. </p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<dd><dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loaderE">
+<span id="_CPPv3N6fluvel12dicom_loaderE"></span><span id="_CPPv2N6fluvel12dicom_loaderE"></span><span id="fluvel::dicom_loader"></span><span class="target" id="namespacefluvel_1_1dicom__loader"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dicom_loader</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loaderE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11isAvailableEv">
+<span id="_CPPv3N6fluvel12dicom_loader11isAvailableEv"></span><span id="_CPPv2N6fluvel12dicom_loader11isAvailableEv"></span><span id="fluvel::dicom_loader::isAvailableCE"></span><span class="target" id="namespacefluvel_1_1dicom__loader_1a3ef80795a4936c2624d9b824b876fd71"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isAvailable</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11isAvailableEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Tells whether this version can read DICOM (it was built with GDCM). </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11ImageResultE">
+<span id="_CPPv3N6fluvel12dicom_loader11ImageResultE"></span><span id="_CPPv2N6fluvel12dicom_loader11ImageResultE"></span><span id="fluvel::dicom_loader::ImageResult"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageResult</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11ImageResultE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;dicom_loader.hpp&gt;</em></div>
+<p>A DICOM file read as an 8-bit grayscale image, for the image session. </p>
+<p>DICOM is made for volumes, so this is a reduced mode: no windowing and no 16-bit image. The values are brought to 8 bits like the default view of a volume (see <a class="reference internal" href="#classfluvel_1_1AnyVolume_1a2ee2c1c0206b279423ce4fc33407232d"><span class="std std-ref">AnyVolume::defaultWindow()</span></a>): the values between the 1st and the 99th percentile are spread over the 256 gray levels, which keeps the useful part of the signal, and the ones outside are clipped. An 8-bit image is kept as it is. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel12dicom_loader11ImageResult2okEv">
+<span id="_CPPv3NK6fluvel12dicom_loader11ImageResult2okEv"></span><span id="_CPPv2NK6fluvel12dicom_loader11ImageResult2okEv"></span><span id="fluvel::dicom_loader::ImageResult::okC"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult_1a03cb7eaa663dc83af68bc28a596d09e6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ok</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6fluvel12dicom_loader11ImageResult2okEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11ImageResult5imageE">
+<span id="_CPPv3N6fluvel12dicom_loader11ImageResult5imageE"></span><span id="_CPPv2N6fluvel12dicom_loader11ImageResult5imageE"></span><span id="fluvel::dicom_loader::ImageResult::image__QImage"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult_1a7ec72adc5d97b31dd63f708606394e30"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">image</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11ImageResult5imageE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11ImageResult5errorE">
+<span id="_CPPv3N6fluvel12dicom_loader11ImageResult5errorE"></span><span id="_CPPv2N6fluvel12dicom_loader11ImageResult5errorE"></span><span id="fluvel::dicom_loader::ImageResult::error__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult_1a1d36cac56f5d96934352208296b07d80"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">error</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11ImageResult5errorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set when the file cannot be read as an image. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE">
+<span id="_CPPv3N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE"></span><span id="_CPPv2N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE"></span><span id="fluvel::dicom_loader::ImageResult::firstFrameOnly__b"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult_1adcea991487416d460dec36de6996f957"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">firstFrameOnly</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The file holds several images (frames): only the first one is shown. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE">
+<span id="_CPPv3N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE"></span><span id="_CPPv2N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE"></span><span id="fluvel::dicom_loader::ImageResult::reducedTo8Bits__b"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1ImageResult_1a96998fe52cb82ebe37e7ebccef4754fe"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reducedTo8Bits</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The values were reduced to 8 bits (the stored ones had more precision). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader4ScanE">
+<span id="_CPPv3N6fluvel12dicom_loader4ScanE"></span><span id="_CPPv2N6fluvel12dicom_loader4ScanE"></span><span id="fluvel::dicom_loader::Scan"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Scan"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scan</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader4ScanE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;dicom_loader.hpp&gt;</em></div>
+<p>The series found in a folder. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader4Scan6seriesE">
+<span id="_CPPv3N6fluvel12dicom_loader4Scan6seriesE"></span><span id="_CPPv2N6fluvel12dicom_loader4Scan6seriesE"></span><span id="fluvel::dicom_loader::Scan::series__std::vector:Series:"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Scan_1a628c054a1d65a70e17d8f2a7568adecb"></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6fluvel12dicom_loader6SeriesE" title="fluvel::dicom_loader::Series"><span class="n"><span class="pre">Series</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">series</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader4Scan6seriesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The series that hold images, the biggest first. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader4Scan5errorE">
+<span id="_CPPv3N6fluvel12dicom_loader4Scan5errorE"></span><span id="_CPPv2N6fluvel12dicom_loader4Scan5errorE"></span><span id="fluvel::dicom_loader::Scan::error__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Scan_1a1d36cac56f5d96934352208296b07d80"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">error</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader4Scan5errorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set when nothing can be said (DICOM not supported, folder unreadable). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6SeriesE">
+<span id="_CPPv3N6fluvel12dicom_loader6SeriesE"></span><span id="_CPPv2N6fluvel12dicom_loader6SeriesE"></span><span id="fluvel::dicom_loader::Series"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Series</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6SeriesE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;dicom_loader.hpp&gt;</em></div>
+<p>One series of images found in a folder: the images of one acquisition. </p>
+<p>A series is either several files (one slice each) or one file holding all the slices (a multi-frame file). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel12dicom_loader6Series7canOpenEv">
+<span id="_CPPv3NK6fluvel12dicom_loader6Series7canOpenEv"></span><span id="_CPPv2NK6fluvel12dicom_loader6Series7canOpenEv"></span><span id="fluvel::dicom_loader::Series::canOpenC"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a82a3c2f075cd49931012c74b4bd03da5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">canOpen</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6fluvel12dicom_loader6Series7canOpenEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series3uidE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series3uidE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series3uidE"></span><span id="fluvel::dicom_loader::Series::uid__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a322c1e6269809469f63701ffa23c27ef"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uid</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series3uidE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#structfluvel_1_1dicom__loader_1_1Series"><span class="std std-ref">Series</span></a> Instance UID: tells the images of a series from the ones of another. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series8modalityE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series8modalityE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series8modalityE"></span><span id="fluvel::dicom_loader::Series::modality__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1aecbeaf2182ba84c268d41a852501d0a4"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">modality</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series8modalityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>For example “CT” or “MR” (may be empty). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series11descriptionE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series11descriptionE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series11descriptionE"></span><span id="fluvel::dicom_loader::Series::description__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a867c710287b9ea1a0ab27c30886fb5c3"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series11descriptionE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#structfluvel_1_1dicom__loader_1_1Series"><span class="std std-ref">Series</span></a> description (may be empty). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series6numberE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series6numberE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series6numberE"></span><span id="fluvel::dicom_loader::Series::number__i"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a7106e2abc437ad981830d14176d15f09"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">number</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series6numberE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#structfluvel_1_1dicom__loader_1_1Series"><span class="std std-ref">Series</span></a> number (0 when the images do not give it). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series5widthE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series5widthE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series5widthE"></span><span id="fluvel::dicom_loader::Series::width__i"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a2474a5474cbff19523a51eb1de01cda4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series5widthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Columns of an image. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series6heightE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series6heightE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series6heightE"></span><span id="fluvel::dicom_loader::Series::height__i"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1ad12fc34ce789bce6c8a05d8a17138534"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series6heightE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Rows of an image. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series10imageCountE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series10imageCountE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series10imageCountE"></span><span id="fluvel::dicom_loader::Series::imageCount__i"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1ae47a258ec686b59abd9360e544dc8c04"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">imageCount</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series10imageCountE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Number of slices: the number of files, or the number of frames of a multi-frame file. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series5filesE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series5filesE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series5filesE"></span><span id="fluvel::dicom_loader::Series::files__QStringList"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1ab6b49b01bac89a87fa2b8e0431ad7439"></span><span class="n"><span class="pre">QStringList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">files</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series5filesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Files of the series, in no particular order. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dicom_loader6Series7problemE">
+<span id="_CPPv3N6fluvel12dicom_loader6Series7problemE"></span><span id="_CPPv2N6fluvel12dicom_loader6Series7problemE"></span><span id="fluvel::dicom_loader::Series::problem__QString"></span><span class="target" id="structfluvel_1_1dicom__loader_1_1Series_1a64e0c7cb2fddebee1006c6cee7308756"></span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">problem</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dicom_loader6Series7problemE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Why the series cannot be opened (empty when it can). </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -9570,6 +9760,7 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController13onResultReadyERK6QImageRKN9fluvel_ip7ContourERKN9fluvel_ip7ContourE"><code class="docutils literal notranslate"><span class="pre">onResultReady()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController14onStateChangedEN6fluvel11WorkerStateE"><code class="docutils literal notranslate"><span class="pre">onStateChanged()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController20onDiagnosticsUpdatedERKN9fluvel_ip18ContourDiagnosticsEb"><code class="docutils literal notranslate"><span class="pre">onDiagnosticsUpdated()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController13setInputImageERK6QImageRK7QString"><code class="docutils literal notranslate"><span class="pre">setInputImage()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController14downscaleImageEv"><code class="docutils literal notranslate"><span class="pre">downscaleImage()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15ImageController18reinitializeWorkerEv"><code class="docutils literal notranslate"><span class="pre">reinitializeWorker()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel15ImageController13currentLayersEv"><code class="docutils literal notranslate"><span class="pre">currentLayers()</span></code></a></li>
@@ -10852,6 +11043,11 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats15NiftiStoredType7Float64E"><code class="docutils literal notranslate"><span class="pre">Float64</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats14AxisAssignmentE"><code class="docutils literal notranslate"><span class="pre">fluvel::volume_formats::AxisAssignment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats14AxisAssignment5orderE"><code class="docutils literal notranslate"><span class="pre">order</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats14AxisAssignment11orientationE"><code class="docutils literal notranslate"><span class="pre">orientation</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14volume_formats6HeaderE"><code class="docutils literal notranslate"><span class="pre">fluvel::volume_formats::Header</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel14volume_formats6Header6scaledEv"><code class="docutils literal notranslate"><span class="pre">scaled()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel14volume_formats6Header2okEv"><code class="docutils literal notranslate"><span class="pre">ok()</span></code></a></li>
@@ -10900,6 +11096,36 @@ under the cursor and the exported files are never modified.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result4noteE"><code class="docutils literal notranslate"><span class="pre">note</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result6originE"><code class="docutils literal notranslate"><span class="pre">origin</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13volume_loader6Result9cancelledE"><code class="docutils literal notranslate"><span class="pre">cancelled</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loaderE"><code class="docutils literal notranslate"><span class="pre">fluvel::dicom_loader</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11isAvailableEv"><code class="docutils literal notranslate"><span class="pre">isAvailable()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11ImageResultE"><code class="docutils literal notranslate"><span class="pre">fluvel::dicom_loader::ImageResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel12dicom_loader11ImageResult2okEv"><code class="docutils literal notranslate"><span class="pre">ok()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11ImageResult5imageE"><code class="docutils literal notranslate"><span class="pre">image</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11ImageResult5errorE"><code class="docutils literal notranslate"><span class="pre">error</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE"><code class="docutils literal notranslate"><span class="pre">firstFrameOnly</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE"><code class="docutils literal notranslate"><span class="pre">reducedTo8Bits</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader4ScanE"><code class="docutils literal notranslate"><span class="pre">fluvel::dicom_loader::Scan</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader4Scan6seriesE"><code class="docutils literal notranslate"><span class="pre">series</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader4Scan5errorE"><code class="docutils literal notranslate"><span class="pre">error</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6SeriesE"><code class="docutils literal notranslate"><span class="pre">fluvel::dicom_loader::Series</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel12dicom_loader6Series7canOpenEv"><code class="docutils literal notranslate"><span class="pre">canOpen()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series3uidE"><code class="docutils literal notranslate"><span class="pre">uid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series8modalityE"><code class="docutils literal notranslate"><span class="pre">modality</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series11descriptionE"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series6numberE"><code class="docutils literal notranslate"><span class="pre">number</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series5widthE"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series6heightE"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series10imageCountE"><code class="docutils literal notranslate"><span class="pre">imageCount</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series5filesE"><code class="docutils literal notranslate"><span class="pre">files</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12dicom_loader6Series7problemE"><code class="docutils literal notranslate"><span class="pre">problem</span></code></a></li>
 </ul>
 </li>
 </ul>

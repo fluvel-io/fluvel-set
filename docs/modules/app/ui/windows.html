@@ -1707,6 +1707,12 @@ into complete user-facing interfaces.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12VolumeWindow17loadDicomFolderAtERK7QString">
+<span id="_CPPv3N6fluvel12VolumeWindow17loadDicomFolderAtERK7QString"></span><span id="_CPPv2N6fluvel12VolumeWindow17loadDicomFolderAtERK7QString"></span><span id="fluvel::VolumeWindow::loadDicomFolderAt__QStringCR"></span><span class="target" id="classfluvel_1_1VolumeWindow_1ac18db2df38f0c60a67857d2eb3358b0b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loadDicomFolderAt</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">folder</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12VolumeWindow17loadDicomFolderAtERK7QString" title="Link to this definition">#</a><br /></dt>
+<dd><p>Opens the series of a folder of DICOM images (the user chooses when there are several). </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel12VolumeWindow16loadVolumeFileAtERK7QString">
 <span id="_CPPv3N6fluvel12VolumeWindow16loadVolumeFileAtERK7QString"></span><span id="_CPPv2N6fluvel12VolumeWindow16loadVolumeFileAtERK7QString"></span><span id="fluvel::VolumeWindow::loadVolumeFileAt__QStringCR"></span><span class="target" id="classfluvel_1_1VolumeWindow_1a842c841425fb01437d2a5ab4710475b7"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loadVolumeFileAt</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12VolumeWindow16loadVolumeFileAtERK7QString" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
@@ -4079,6 +4085,69 @@ Unlike the session dialogs, this dialog reads and writes the singleton itself, b
 
 </dd></dl>
 
+<dl class="cpp type">
+<dt class="sig sig-object cpp">
+<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialogE">
+<span id="_CPPv3N6fluvel17DicomSeriesDialogE"></span><span id="_CPPv2N6fluvel17DicomSeriesDialogE"></span><span id="fluvel::DicomSeriesDialog"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DicomSeriesDialog</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QDialog</span></span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialogE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;dicom_series_dialog.hpp&gt;</em></div>
+<p>Dialog asking which series of a DICOM folder to open. </p>
+<p>A folder exported by a scanner often holds several series (a localizer and the images of the exam, several sequences of an MRI…). They are listed with their modality, description, number of images and size. The one with the most images is selected, and a series that cannot be opened is shown grayed with its reason. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialog17DicomSeriesDialogERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget">
+<span id="_CPPv3N6fluvel17DicomSeriesDialog17DicomSeriesDialogERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"></span><span id="_CPPv2N6fluvel17DicomSeriesDialog17DicomSeriesDialogERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"></span><span id="fluvel::DicomSeriesDialog::DicomSeriesDialog__std::vector:dicom_loader::Series:CR.QWidgetP"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1a0ba0e265a2967fe406721c933612a309"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DicomSeriesDialog</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel12dicom_loaderE" title="fluvel::dicom_loader"><span class="n"><span class="pre">dicom_loader</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel12dicom_loader6SeriesE" title="fluvel::dicom_loader::Series"><span class="n"><span class="pre">Series</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">series</span></span>, <span class="n"><span class="pre">QWidget</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parent</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialog17DicomSeriesDialogERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel17DicomSeriesDialog13selectedIndexEv">
+<span id="_CPPv3NK6fluvel17DicomSeriesDialog13selectedIndexEv"></span><span id="_CPPv2NK6fluvel17DicomSeriesDialog13selectedIndexEv"></span><span id="fluvel::DicomSeriesDialog::selectedIndexC"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1aae51899891ef8c982c44f238400aa05d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">selectedIndex</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6fluvel17DicomSeriesDialog13selectedIndexEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Index in the list of the selected series, or -1 when none is. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialog3askERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget">
+<span id="_CPPv3N6fluvel17DicomSeriesDialog3askERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"></span><span id="_CPPv2N6fluvel17DicomSeriesDialog3askERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"></span><span id="fluvel::DicomSeriesDialog::ask__std::vector:dicom_loader::Series:CR.QWidgetP"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1a00d4c228559a4703ca0756bccb909098"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ask</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel12dicom_loaderE" title="fluvel::dicom_loader"><span class="n"><span class="pre">dicom_loader</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel12dicom_loader6SeriesE" title="fluvel::dicom_loader::Series"><span class="n"><span class="pre">Series</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">series</span></span>, <span class="n"><span class="pre">QWidget</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parent</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialog3askERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget" title="Link to this definition">#</a><br /></dt>
+<dd><p>Shows the dialog. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The index of the chosen series, or std::nullopt if the dialog was cancelled. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialog13updateButtonsEv">
+<span id="_CPPv3N6fluvel17DicomSeriesDialog13updateButtonsEv"></span><span id="_CPPv2N6fluvel17DicomSeriesDialog13updateButtonsEv"></span><span id="fluvel::DicomSeriesDialog::updateButtons"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1af32fa88edc93b34e25f058e331ea1134"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">updateButtons</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialog13updateButtonsEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialog6table_E">
+<span id="_CPPv3N6fluvel17DicomSeriesDialog6table_E"></span><span id="_CPPv2N6fluvel17DicomSeriesDialog6table_E"></span><span id="fluvel::DicomSeriesDialog::table___QTableWidgetP"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1a618d1c448451c3bd133bb1cd34dcd046"></span><span class="n"><span class="pre">QTableWidget</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">table_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialog6table_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel17DicomSeriesDialog8buttons_E">
+<span id="_CPPv3N6fluvel17DicomSeriesDialog8buttons_E"></span><span id="_CPPv2N6fluvel17DicomSeriesDialog8buttons_E"></span><span id="fluvel::DicomSeriesDialog::buttons___QDialogButtonBoxP"></span><span class="target" id="classfluvel_1_1DicomSeriesDialog_1a9f76cff3844649f4c63936d3d957d5f8"></span><span class="n"><span class="pre">QDialogButtonBox</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">buttons_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel17DicomSeriesDialog8buttons_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 
@@ -4372,6 +4441,7 @@ Unlike the session dialogs, this dialog reads and writes the singleton itself, b
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow10exportMaskEv"><code class="docutils literal notranslate"><span class="pre">exportMask()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow18showMaskComparisonEv"><code class="docutils literal notranslate"><span class="pre">showMaskComparison()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow12loadFolderAtERK7QString"><code class="docutils literal notranslate"><span class="pre">loadFolderAt()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow17loadDicomFolderAtERK7QString"><code class="docutils literal notranslate"><span class="pre">loadDicomFolderAt()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow16loadVolumeFileAtERK7QString"><code class="docutils literal notranslate"><span class="pre">loadVolumeFileAt()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow15loadRawVolumeAtERK7QString"><code class="docutils literal notranslate"><span class="pre">loadRawVolumeAt()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12VolumeWindow15openRecentEntryERK7QString"><code class="docutils literal notranslate"><span class="pre">openRecentEntry()</span></code></a></li>
@@ -4782,6 +4852,15 @@ Unlike the session dialogs, this dialog reads and writes the singleton itself, b
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15RawVolumeDialog15byteOrderCombo_E"><code class="docutils literal notranslate"><span class="pre">byteOrderCombo_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15RawVolumeDialog12statusLabel_E"><code class="docutils literal notranslate"><span class="pre">statusLabel_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel15RawVolumeDialog8buttons_E"><code class="docutils literal notranslate"><span class="pre">buttons_</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialogE"><code class="docutils literal notranslate"><span class="pre">fluvel::DicomSeriesDialog</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialog17DicomSeriesDialogERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"><code class="docutils literal notranslate"><span class="pre">DicomSeriesDialog()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel17DicomSeriesDialog13selectedIndexEv"><code class="docutils literal notranslate"><span class="pre">selectedIndex()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialog3askERKNSt6vectorIN12dicom_loader6SeriesEEEP7QWidget"><code class="docutils literal notranslate"><span class="pre">ask()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialog13updateButtonsEv"><code class="docutils literal notranslate"><span class="pre">updateButtons()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialog6table_E"><code class="docutils literal notranslate"><span class="pre">table_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17DicomSeriesDialog8buttons_E"><code class="docutils literal notranslate"><span class="pre">buttons_</span></code></a></li>
 </ul>
 </li>
 </ul>
