@@ -52,6 +52,11 @@ option(FLUVEL_ENABLE_VOLUME_SESSION
        "Enable the volume session (3D images such as MRI or CT: slices, projection)"
        ON)
 
+option(FLUVEL_ENABLE_DICOM
+       "Enable the DICOM reading in the volume session (needs GDCM, disabled automatically when \
+it is not found)"
+       ON)
+
 option(FLUVEL_ENABLE_VOLUME_RENDERING_3D
        "Enable the 3D rendering of a volume (needs Qt GuiPrivate and Qt Shader Tools, \
 disabled automatically when they are not found)"
@@ -77,7 +82,7 @@ include(cmake/fluvel_platforms.cmake)
 include(cmake/fluvel_build_config.cmake)
 
 option(FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES
-       "Fail the configuration when a wanted optional dependency (FFmpeg, QRhi, zlib) is missing, \
+       "Fail the configuration when a wanted optional dependency (FFmpeg, QRhi, zlib, GDCM) is missing, \
 instead of disabling its feature with a warning (used by the CI and the releases)"
        ${FLUVEL_IS_CI})
 

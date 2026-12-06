@@ -18,6 +18,26 @@
 
   "modules": [
     {
+      "name": "gdcm",
+      "buildsystem": "cmake-ninja",
+      "builddir": true,
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGDCM_BUILD_SHARED_LIBS=ON",
+        "-DGDCM_BUILD_APPLICATIONS=OFF",
+        "-DGDCM_BUILD_TESTING=OFF",
+        "-DGDCM_BUILD_EXAMPLES=OFF",
+        "-DGDCM_DOCUMENTATION=OFF"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://github.com/malaterre/GDCM/archive/refs/tags/v3.2.6.tar.gz",
+          "sha256": "cac56100de60aba8ef9ff3af5befb5307a99e425864544ce8277df056c1e20a6"
+        }
+      ]
+    },
+    {
       "name": "fluvel",
       "buildsystem": "cmake-ninja",
       "config-opts": [
@@ -25,6 +45,7 @@
         "-DFLUVEL_BUILD_APP=ON",
         "-DFLUVEL_BUILD_BIND=OFF",
         "-DFLUVEL_ENABLE_VIDEO_EXPORT=ON",
+        "-DFLUVEL_ENABLE_DICOM=ON",
         "-DFLUVEL_BUILD_VERSION=__APP_VERSION__",
         "-DFLUVEL_GIT_COMMIT=__CI_COMMIT__",
         "-DFLUVEL_BUILD_TIMESTAMP=__BUILD_TIMESTAMP__",

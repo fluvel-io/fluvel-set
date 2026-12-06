@@ -222,6 +222,9 @@ Optional (see [Build options](#build-options)):
 - Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
   On Linux, GuiPrivate also needs `libxkbcommon` development files.
 - zlib, to read the compressed (gzip) NRRD and MetaImage volumes.
+- GDCM (3.0 or later, BSD-3-Clause), to read DICOM images and series. It is found with its
+  CMake configuration file (`libgdcm-dev` on Debian and Ubuntu, `gdcm` with Homebrew), and
+  through Conan on Windows.
 - FFmpeg development libraries (`libavformat`, `libavcodec`, `libavutil`,
   `libswscale`), to record and export videos.
   FFmpeg is found with pkg-config on Linux and macOS, and through Conan
@@ -264,6 +267,7 @@ They are all `ON` by default.
 | `FLUVEL_ENABLE_CAMERA_SOURCE` | Camera video source | Qt Multimedia |
 | `FLUVEL_ENABLE_MEDIA_SOURCE` | Video file source | Qt Multimedia |
 | `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib (optional) |
+| `FLUVEL_ENABLE_DICOM` | DICOM reading in the volume session | GDCM |
 | `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools |
 | `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
 

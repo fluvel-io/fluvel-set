@@ -74,7 +74,7 @@ jobs:
             --profile:build=.github/conan/windows-msvc `
             --lockfile=conan.lock `
             --output-folder=build/conan `
-            --build=never `
+            --build=missing `
             -s build_type=Release
 
       - name: Inspect Conan FFmpeg CMake files
@@ -103,6 +103,7 @@ jobs:
             -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
             -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
             -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+            -DFLUVEL_ENABLE_DICOM=ON \
             -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
             -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
             \
@@ -231,7 +232,7 @@ jobs:
           modules: 'qtmultimedia qtshadertools'
 
       - name: Install FFmpeg
-        run: brew install ffmpeg pkg-config ninja
+        run: brew install ffmpeg gdcm pkg-config ninja
 
       - name: Configure
         run: >
@@ -248,6 +249,7 @@ jobs:
             -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
             -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
             -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+            -DFLUVEL_ENABLE_DICOM=ON \
             -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
             -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
             \

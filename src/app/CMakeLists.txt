@@ -592,6 +592,29 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
     endif()
 
     message(STATUS "zlib (compressed NRRD and MetaImage volumes): ${ZLIB_FOUND}")
+
+    if(FLUVEL_ENABLE_DICOM)
+        # GDCM reads the DICOM series and files (including the JPEG 2000 and lossless JPEG ones).
+        # Its configuration file comes from the system package or from the Conan recipe.
+        find_package(GDCM CONFIG QUIET)
+
+        if(GDCM_FOUND AND TARGET gdcmMSFF)
+            target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_GDCM)
+            target_link_libraries(${APP_TARGET_NAME} PRIVATE gdcmMSFF)
+
+            if(GDCM_INCLUDE_DIRS)
+                target_include_directories(${APP_TARGET_NAME} SYSTEM PRIVATE ${GDCM_INCLUDE_DIRS})
+            endif()
+
+            set(FLUVEL_GDCM_FOUND TRUE)
+        else()
+            set(FLUVEL_GDCM_FOUND FALSE)
+            fluvel_optional_missing(
+                "GDCM was not found: the DICOM images and series cannot be read.")
+        endif()
+
+        message(STATUS "GDCM (DICOM images and series): ${FLUVEL_GDCM_FOUND}")
+    endif()
 endif()
 
 fluvel_configure_target(${APP_TARGET_NAME})

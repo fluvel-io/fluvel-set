@@ -71,6 +71,9 @@ RUN apt update && apt install -y \
     libavutil-dev \
     libswscale-dev \
     \
+    libgdcm-dev \
+    libgdcm-tools \
+    \
     && rm -rf /var/lib/apt/lists/*
 
 # =========================
