@@ -19,6 +19,7 @@
 #include <memory>
 
 class QGraphicsLineItem;
+class QGraphicsRectItem;
 class QLabel;
 class QSlider;
 
@@ -173,6 +174,8 @@ private:
     /// True while a zoom coming from another view is applied (not to be sent back).
     bool applyingZoom_{false};
 
+    QGraphicsRectItem* planeFrame_{nullptr};
+    bool planeFrameVisible_{true};
     QGraphicsLineItem* verticalLine_{nullptr};
     QGraphicsLineItem* horizontalLine_{nullptr};
 

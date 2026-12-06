@@ -17,6 +17,7 @@
 #include "volume_plane_style.hpp"
 
 #include <QGraphicsLineItem>
+#include <QGraphicsRectItem>
 #include <QGraphicsScene>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -94,10 +95,6 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
     viewer_->setAcceptDrops(false);
     viewer_->setBackgroundBrush(Qt::black);
     viewer_->setMinimumSize(120, 120);
-
-    // A frame in the color that marks this plane in the other views tells which line is which.
-    viewer_->setStyleSheet(
-        QStringLiteral("QGraphicsView { border: 2px solid %1; }").arg(planeColor(axis_).name()));
 
     viewer_->setToolTip(
         tr("Left-click or drag to move the point shown in the three views.\n"
@@ -197,9 +194,8 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
 
 void VolumeSliceView::setPlaneFrameVisible(bool visible)
 {
-    viewer_->setStyleSheet(
-        visible ? QStringLiteral("QGraphicsView { border: 2px solid %1; }").arg(planeColor(axis_).name())
-                : QStringLiteral("QGraphicsView { border: none; }"));
+    planeFrameVisible_ = visible;
+    updateCrosshair();
 }
 
 QWidget* VolumeSliceView::controlsWidget() const
@@ -412,6 +408,14 @@ void VolumeSliceView::updateCrosshair()
 
         verticalLine_ = make(vertical);
         horizontalLine_ = make(horizontal);
+
+        // A frame in the color that marks this plane in the other views tells which line is
+        // which. It follows the slice, so the empty background around it stays unframed.
+        QPen framePen(planeColor(axis_), 2.0);
+        framePen.setCosmetic(true);
+        planeFrame_ = scene->addRect(QRectF(), framePen, Qt::NoBrush);
+        planeFrame_->setZValue(49.0);
+        planeFrame_->setAcceptedMouseButtons(Qt::NoButton);
     }
 
     if (!verticalLine_)
@@ -420,6 +424,7 @@ void VolumeSliceView::updateCrosshair()
     const bool visible = volume_ && !volume_->isEmpty() && shownIndex_ >= 0;
     verticalLine_->setVisible(visible);
     horizontalLine_->setVisible(visible);
+    planeFrame_->setVisible(visible && planeFrameVisible_);
 
     if (!visible)
         return;
@@ -433,6 +438,7 @@ void VolumeSliceView::updateCrosshair()
     const double px = (pixel[0] + 0.5) * columnScale_;
     const double py = pixel[1] + 0.5;
 
+    planeFrame_->setRect(0.0, 0.0, width, height);
     verticalLine_->setLine(px, 0.0, px, height);
     horizontalLine_->setLine(0.0, py, width, py);
 }
