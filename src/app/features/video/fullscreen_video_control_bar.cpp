@@ -7,6 +7,7 @@
 #include "ui_theme.hpp"
 
 #include <QColor>
+#include <QEvent>
 #include <QHBoxLayout>
 
 namespace fluvel
@@ -18,6 +19,7 @@ FullscreenVideoControlBar::FullscreenVideoControlBar(const DisplayConfig& config
     setAttribute(Qt::WA_StyledBackground);
 
     auto* background = new QWidget(this);
+    background_ = background;
     background->setObjectName("fullscreenBackground");
 
     background->setStyleSheet(R"(
@@ -178,6 +180,30 @@ void FullscreenVideoControlBar::addSourceControls(const VideoSourcePanel::Fullsc
 
     if (controls.bottom)
         bottomLayout_->addWidget(controls.bottom, 1);
+}
+
+void FullscreenVideoControlBar::refreshLayout()
+{
+    // The layout of the inner widget comes first: the one of the bar reads its size hint.
+    background_->layout()->activate();
+    layout()->activate();
+
+    adjustSize();
+}
+
+bool FullscreenVideoControlBar::event(QEvent* event)
+{
+    const bool handled = QWidget::event(event);
+
+    // Qt has just applied the pending layout change, so the size hint is the new one.
+    if (event->type() == QEvent::LayoutRequest && sizeHint() != lastSizeHint_)
+    {
+        lastSizeHint_ = sizeHint();
+
+        emit sizeHintChanged();
+    }
+
+    return handled;
 }
 
 StyledToolButton* FullscreenVideoControlBar::startStopButton() const

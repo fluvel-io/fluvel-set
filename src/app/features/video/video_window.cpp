@@ -576,6 +576,14 @@ void VideoWindow::setupConnections()
                 }
             });
 
+    // A source can show or hide controls while the bar is visible: keep the bar at the bottom.
+    connect(fullscreenBar_, &FullscreenVideoControlBar::sizeHintChanged, this,
+            [this]
+            {
+                if (isFullScreen_ && fullscreenBar_->isVisible())
+                    positionFullscreenBar();
+            });
+
     connect(fullscreenBar_->startStopButton(), &QPushButton::clicked, this,
             &VideoWindow::onToggleStreaming);
 
@@ -1236,11 +1244,9 @@ void VideoWindow::positionFullscreenBar()
 {
     constexpr int kBottomMargin{12};
 
-    fullscreenBar_->layout()->activate();
-    fullscreenBar_->adjustSize();
+    fullscreenBar_->refreshLayout();
 
-    const QSize size = fullscreenBar_->sizeHint();
-    fullscreenBar_->resize(size);
+    const QSize size = fullscreenBar_->size();
 
     const QRect imageRect = imageViewer_->displayedImageRect();
 

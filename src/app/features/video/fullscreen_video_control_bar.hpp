@@ -12,6 +12,7 @@
 
 #include <QWidget>
 
+class QEvent;
 class QHBoxLayout;
 
 namespace fluvel
@@ -80,7 +81,31 @@ public:
      */
     StyledToolButton* overlayButton() const;
 
+    /**
+     * @brief Brings the layout up to date and resizes the bar to its size hint.
+     *
+     * The controls of a source are shown or hidden while the bar is hidden, and Qt applies
+     * the change to the nested layouts later. Calling this before reading the size gives the
+     * size the bar will really have once it is shown.
+     */
+    void refreshLayout();
+
+signals:
+    /**
+     * @brief Emitted when the size the bar needs has changed.
+     *
+     * This happens when a control is shown or hidden, for example when the source changes
+     * while the bar is visible.
+     */
+    void sizeHintChanged();
+
+protected:
+    bool event(QEvent* event) override;
+
 private:
+    QWidget* background_{nullptr};
+    QSize lastSizeHint_;
+
     StyledToolButton* startStopButton_{nullptr};
     StyledToolButton* mirrorButton_{nullptr};
     StyledToolButton* smoothButton_{nullptr};
