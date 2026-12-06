@@ -109,8 +109,8 @@ struct MaskComparison
 struct PyMask
 {
     PyImageArray pixels;
-    int width;
-    int height;
+    int width{0};
+    int height{0};
 };
 
 PyMask toMask(const py::array& mask, const char* name)

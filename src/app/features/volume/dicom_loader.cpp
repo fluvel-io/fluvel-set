@@ -373,7 +373,7 @@ Geometry computeGeometry(const std::vector<std::optional<Vec3>>& positions,
 
         for (int i = 0; i < count; ++i)
             key[static_cast<std::size_t>(i)] =
-                dot(*positions[static_cast<std::size_t>(i)], *normal);
+                dot(positions[static_cast<std::size_t>(i)].value(), *normal);
 
         std::stable_sort(g.order.begin(), g.order.end(),
                          [&key](int a, int b)
@@ -616,11 +616,6 @@ void convertStored(Stored stored, const char* raw, std::size_t count, int bitsSt
             convertSlice<std::int32_t>(raw, count, 0, scaled, slope, intercept, out);
             break;
     }
-}
-
-int bytesOf(Stored stored)
-{
-    return bytesPerVoxel(voxelTypeOf(stored));
 }
 
 /// Makes the volume of type @p Dst, reading the slices from @p source.
@@ -1079,7 +1074,7 @@ std::vector<std::optional<Vec3>> framePositions(const gdcm::DataSet& dataSet, in
         if (!inner.FindDataElement(kPosition))
             return {};
 
-        gdcm::Attribute<0x0020, 0x0032> position;
+        gdcm::Attribute<0x0020, 0x0032> position{};
         position.SetFromDataElement(inner.GetDataElement(kPosition));
 
         positions.push_back(Vec3{position.GetValue(0), position.GetValue(1), position.GetValue(2)});

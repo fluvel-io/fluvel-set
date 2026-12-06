@@ -143,10 +143,10 @@ constexpr std::array<Offset<N>, static_cast<std::size_t>(2 * N)> faceOffsets() n
 {
     std::array<Offset<N>, static_cast<std::size_t>(2 * N)> result{};
 
-    for (int axis = 0; axis < N; ++axis)
+    for (std::size_t axis = 0; axis < static_cast<std::size_t>(N); ++axis)
     {
-        result[static_cast<std::size_t>(2 * axis)][static_cast<std::size_t>(axis)] = -1;
-        result[static_cast<std::size_t>(2 * axis + 1)][static_cast<std::size_t>(axis)] = 1;
+        result[2 * axis][axis] = -1;
+        result[2 * axis + 1][axis] = 1;
     }
 
     return result;

@@ -338,8 +338,8 @@ std::optional<AxisAssignment> nrrdOrientation(const QString& space, const QStrin
     double ras[3][3] = {};
 
     for (int file = 0; file < 3; ++file)
-        for (int space = 0; space < 3; ++space)
-            ras[space][file] = m[file][space] * sign[space];
+        for (int row = 0; row < 3; ++row)
+            ras[row][file] = m[file][row] * sign[row];
 
     return assignAxes(ras);
 }
@@ -570,11 +570,10 @@ Header parseNrrdHeader(const QByteArray& bytes)
         // The origin is in the space of the file: turned to right, anterior and superior.
         if (const auto point = parseNrrdPoint(spaceOrigin))
         {
-            const auto named = parseNrrdSpace(space);
-
-            h.origin = std::array<double, 3>{(*point)[0] * (named->xIsRight ? 1.0 : -1.0),
-                                             (*point)[1] * (named->yIsAnterior ? 1.0 : -1.0),
-                                             (*point)[2] * (named->zIsSuperior ? 1.0 : -1.0)};
+            if (const auto named = parseNrrdSpace(space))
+                h.origin = std::array<double, 3>{(*point)[0] * (named->xIsRight ? 1.0 : -1.0),
+                                                 (*point)[1] * (named->yIsAnterior ? 1.0 : -1.0),
+                                                 (*point)[2] * (named->zIsSuperior ? 1.0 : -1.0)};
         }
     }
 

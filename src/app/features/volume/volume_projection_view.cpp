@@ -953,7 +953,8 @@ void VolumeProjectionView::updatePlanes()
              rgb(fluvel_ip::VolumeAxis::Axial)},
             &projection_);
 
-        const QImage image(pixels.data(), geometry.side, geometry.side, geometry.side * 4,
+        const QImage image(pixels.data(), geometry.side, geometry.side,
+                           static_cast<qsizetype>(geometry.side) * 4,
                            QImage::Format_RGBA8888_Premultiplied);
 
         planeImageItem_->setPixmap(QPixmap::fromImage(image));
@@ -1151,7 +1152,8 @@ void VolumeProjectionView::updateContour()
         return;
     }
 
-    const QImage image(pixels.data(), geometry.side, geometry.side, geometry.side * 4,
+    const QImage image(pixels.data(), geometry.side, geometry.side,
+                       static_cast<qsizetype>(geometry.side) * 4,
                        QImage::Format_RGBA8888_Premultiplied);
 
     contourItem_->setPixmap(QPixmap::fromImage(image));

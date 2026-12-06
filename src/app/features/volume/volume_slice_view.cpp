@@ -282,7 +282,7 @@ int VolumeSliceView::sliceIndex() const
 
 void VolumeSliceView::pick(const QPoint& pos)
 {
-    if (!volume_ || volume_->isEmpty() || shownIndex_ < 0)
+    if (!cursor_ || !volume_ || volume_->isEmpty() || shownIndex_ < 0)
         return;
 
     const QPointF scenePos = viewer_->mapToScene(pos);

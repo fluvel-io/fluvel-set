@@ -33,8 +33,8 @@ MaskOverlayWidget::MaskOverlayWidget(QWidget* parent)
 }
 
 void MaskOverlayWidget::setMasks(int width, int height,
-                                 std::shared_ptr<const std::vector<std::uint8_t>> first,
-                                 std::shared_ptr<const std::vector<std::uint8_t>> second)
+                                 const std::shared_ptr<const std::vector<std::uint8_t>>& first,
+                                 const std::shared_ptr<const std::vector<std::uint8_t>>& second)
 {
     if (width <= 0 || height <= 0 || (!first && !second))
     {

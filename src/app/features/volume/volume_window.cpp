@@ -1431,7 +1431,7 @@ QImage videoFrameOf(const QImage& image, QSize& size)
     if (image.isNull())
         return {};
 
-    const QImage rgb = image.convertToFormat(QImage::Format_RGB32);
+    QImage rgb = image.convertToFormat(QImage::Format_RGB32);
 
     if (!size.isValid())
     {
@@ -1730,18 +1730,22 @@ void VolumeWindow::exportMask()
         return;
 
     // A name without a known extension gets the one of the chosen format.
-    if (!vf::formatOfPath(path))
+    auto format = vf::formatOfPath(path);
+
+    if (!format)
     {
         path += selectedFilter == nrrdFilter      ? QStringLiteral(".nrrd")
                 : selectedFilter == niftiGzFilter ? QStringLiteral(".nii.gz")
                                                   : QStringLiteral(".nii");
+        format = vf::formatOfPath(path);
     }
+
+    if (!format)
+        return;
 
     settings.setValue("history/last_mask_directory", QFileInfo(path).absolutePath());
 
-    const auto format = *vf::formatOfPath(path);
-
-    if (format == vf::FileFormat::Nifti &&
+    if (*format == vf::FileFormat::Nifti &&
         path.endsWith(QLatin1String(".gz"), Qt::CaseInsensitive) && !compressed)
     {
         QMessageBox::warning(this, tr("Error"), tr("This version cannot write compressed files."));
@@ -1804,7 +1808,7 @@ void VolumeWindow::exportMask()
     geometry.orientation = volume_->orientation();
     geometry.origin = volumeOrigin_;
 
-    const QString problem = vf::writeMask(path, format, geometry, mask);
+    const QString problem = vf::writeMask(path, *format, geometry, mask);
 
     QGuiApplication::restoreOverrideCursor();
 

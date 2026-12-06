@@ -209,7 +209,7 @@ void RangeSlider::keyPressEvent(QKeyEvent* event)
     const int current = active_ == Handle::Low ? low_ : high_;
     const int page = std::max((maximum_ - minimum_) / 10, 1);
 
-    int target = current;
+    int target;
 
     switch (event->key())
     {

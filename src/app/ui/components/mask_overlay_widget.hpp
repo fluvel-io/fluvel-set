@@ -36,8 +36,9 @@ public:
      * @param first Pixels of the first mask (1 inside, 0 outside), or null.
      * @param second Pixels of the second mask, or null.
      */
-    void setMasks(int width, int height, std::shared_ptr<const std::vector<std::uint8_t>> first,
-                  std::shared_ptr<const std::vector<std::uint8_t>> second);
+    void setMasks(int width, int height,
+                  const std::shared_ptr<const std::vector<std::uint8_t>>& first,
+                  const std::shared_ptr<const std::vector<std::uint8_t>>& second);
 
     /// Shows nothing.
     void clear();

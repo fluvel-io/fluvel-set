@@ -250,7 +250,9 @@ void MaskComparisonWindowBase::masksChanged()
 
 const ComparableMask* MaskComparisonWindowBase::mask(int index) const
 {
-    return slots_[index].mask ? &*slots_[index].mask : nullptr;
+    const auto& mask = slots_[index].mask;
+
+    return mask ? &*mask : nullptr;
 }
 
 void MaskComparisonWindowBase::closeEvent(QCloseEvent* event)
@@ -444,11 +446,14 @@ void MaskComparisonWindowBase::showPlaceholders(const QString& mark)
 
 void MaskComparisonWindowBase::compute()
 {
-    if (!slots_[0].mask || !slots_[1].mask || thread_)
+    const auto& firstMask = slots_[0].mask;
+    const auto& secondMask = slots_[1].mask;
+
+    if (!firstMask || !secondMask || thread_)
         return;
 
-    const ComparableMask first = *slots_[0].mask;
-    const ComparableMask second = *slots_[1].mask;
+    const ComparableMask first = *firstMask;
+    const ComparableMask second = *secondMask;
 
     const quint64 id = ++requestId_;
 

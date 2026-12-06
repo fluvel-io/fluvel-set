@@ -86,7 +86,9 @@ inline std::vector<float> gaussianKernel(double sigma, int& radius)
     {
         const double value = std::exp(-0.5 * (i * i) / (sigma * sigma));
 
-        kernel[static_cast<std::size_t>(i + radius)] = static_cast<float>(value);
+        const int index = i + radius;
+
+        kernel[static_cast<std::size_t>(index)] = static_cast<float>(value);
         sum += value;
     }
 
@@ -114,8 +116,12 @@ inline void gaussianAlongX(float* data, int w, int h, int d, const std::vector<f
             float sum = 0.f;
 
             for (int k = -radius; k <= radius; ++k)
-                sum += kernel[static_cast<std::size_t>(k + radius)] *
+            {
+                const int index = k + radius;
+
+                sum += kernel[static_cast<std::size_t>(index)] *
                        line[static_cast<std::size_t>(std::clamp(x + k, 0, w - 1))];
+            }
 
             p[x] = sum;
         }
@@ -144,7 +150,8 @@ inline void gaussianAlongY(float* data, int w, int h, int d, const std::vector<f
 
             for (int k = -radius; k <= radius; ++k)
             {
-                const float weight = kernel[static_cast<std::size_t>(k + radius)];
+                const int index = k + radius;
+                const float weight = kernel[static_cast<std::size_t>(index)];
 
                 const float* in =
                     plane.data() + static_cast<std::size_t>(std::clamp(y + k, 0, h - 1)) *
@@ -175,7 +182,8 @@ inline void gaussianAlongZ(float* data, int w, int h, int d, const std::vector<f
 
         for (int k = -radius; k <= radius; ++k)
         {
-            const float weight = kernel[static_cast<std::size_t>(k + radius)];
+            const int index = k + radius;
+            const float weight = kernel[static_cast<std::size_t>(index)];
 
             const int source = std::clamp(z + k, 0, d - 1);
 

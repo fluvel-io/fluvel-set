@@ -312,8 +312,6 @@ public:
         , path_(std::move(path))
         , input_(1 << 16, '\0')
     {
-        std::memset(&stream_, 0, sizeof(stream_));
-
         // 15 + 32: window of 32 KiB, and the header (gzip or zlib) is detected automatically.
         ready_ = inflateInit2(&stream_, 15 + 32) == Z_OK;
     }
@@ -382,7 +380,7 @@ private:
     QFile& file_;
     QString path_;
     QByteArray input_;
-    z_stream stream_;
+    z_stream stream_{};
     bool ready_{false};
     bool ended_{false};
 };
@@ -408,7 +406,7 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
 
     const std::size_t sliceVoxels =
         static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
-    const qint64 sliceBytes = static_cast<qint64>(sliceVoxels * sizeof(T));
+    const qint64 sliceBytes = static_cast<qint64>(sliceVoxels) * static_cast<qint64>(sizeof(T));
 
     // The data is read as it is, then swapped when its byte order is not the one of the machine.
     const bool machineIsBigEndian = std::endian::native == std::endian::big;
@@ -505,7 +503,7 @@ Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& hea
     for (int z = 0; z < header.depth; ++z)
     {
         if (!source.read(reinterpret_cast<char*>(stored.data()),
-                         static_cast<qint64>(sliceVoxels * sizeof(Src))))
+                         static_cast<qint64>(sliceVoxels) * static_cast<qint64>(sizeof(Src))))
             return failure(source.error());
 
         if (mustSwap)

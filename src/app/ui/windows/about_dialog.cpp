@@ -465,7 +465,7 @@ void AboutDialog::openHomepage()
 QString AboutDialog::featuresSection()
 {
     // The options that were switched on, and whose library was found, at build time.
-    const auto line = [this](const QString& name, bool available)
+    const auto line = [](const QString& name, bool available)
     {
         return name + ": " + (available ? tr("available") : tr("not available in this build")) +
                "<br>";
