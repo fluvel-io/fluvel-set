@@ -2714,7 +2714,7 @@ Returns -1 for interior side, +1 for exterior side. </p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip11viewExtentsERK7AnyViewIXL3EEE">
 <span id="_CPPv3N9fluvel_ip11viewExtentsERK7AnyViewIXL3EEE"></span><span id="_CPPv2N9fluvel_ip11viewExtentsERK7AnyViewIX3EE"></span><span id="fluvel_ip::viewExtents__AnyView:3:CR"></span><span class="target" id="namespacefluvel__ip_1a31d8c74cf37246f076238f02d28a1526"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="ip_core.html#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">viewExtents</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip7AnyViewE" title="fluvel_ip::AnyView"><span class="n"><span class="pre">AnyView</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">volume</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip11viewExtentsERK7AnyViewIXL3EEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Size of any supported volume view along each axis. </p>
+<dd><p>Size of any supported volume view along each axis. The variant is never valueless, so visit() cannot throw. </p>
 </dd></dl>
 
 </div>
@@ -4088,7 +4088,7 @@ Returns -1 for interior side, +1 for exterior side. </p>
 
         <div class="footer-items__start">
             <p>
-                Fluvel Set — Real-time level-set experimentation platform
+                Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
         </div>
 
