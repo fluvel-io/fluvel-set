@@ -629,6 +629,15 @@ QString AboutDialog::buildTechnicalSection()
     html += "</div>";
 
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
+    // The image session also opens a DICOM file, in a reduced mode (GDCM is optional).
+    html += "<div style='margin-bottom:8px;'>DICOM: ";
+#ifdef FLUVEL_HAS_GDCM
+    html += tr("supported (reduced mode, shown in 8 bits)");
+#else
+    html += tr("not supported (GDCM not found at build time)");
+#endif
+    html += "</div>";
+
     html += volumeFormatsSection();
 #endif
 

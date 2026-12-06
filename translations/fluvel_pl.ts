@@ -464,128 +464,128 @@ R: %3  G: %4  B: %5</translation>
         <translation>Zapis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
         <source>Media sources</source>
         <translation>Źródła multimediów</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Obsługę źródeł multimediów zapewniają Fluvel Set i Qt Multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Dostępne funkcje zależą od platformy i zaplecza multimedialnego.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="666"/>
         <source>Local video files</source>
         <translation>Lokalne pliki wideo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Camera devices</source>
         <translation>Kamery</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="670"/>
         <source>Video codecs: %1</source>
         <translation>Kodeki wideo: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
         <source>Audio codecs: %1</source>
         <translation>Kodeki audio: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>File formats: %1</source>
         <translation>Formaty plików: %1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="668"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Video export</source>
         <translation>Eksport wideo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Eksport wideo zapewnia FFmpeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="681"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Dostępne kodery zależą od kompilacji FFmpeg dołączonej do aplikacji, platformy i dostępnego sprzętu.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
         <source>Encoders</source>
         <translation>Kodery</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="691"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
         <source>Environment</source>
         <translation>Środowisko</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="695"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Qt (runtime)</source>
         <translation>Qt (czas działania)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="701"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Package</source>
         <translation>Pakiet</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="712"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
         <source>Build</source>
         <translation>Kompilacja</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
         <source>Git commit</source>
         <translation>Commit Git</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
         <source>Build type</source>
         <translation>Typ kompilacji</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
         <source>Build origin</source>
         <translation>Pochodzenie kompilacji</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="734"/>
         <source>Build date (UTC)</source>
         <translation>Data kompilacji (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="735"/>
         <source>Qt (build)</source>
         <translation>Qt (kompilacja)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="736"/>
         <source>Compiler</source>
         <translation>Kompilator</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="728"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="737"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="748"/>
         <source>Build fingerprint</source>
         <translation>Odcisk kompilacji</translation>
     </message>
@@ -683,8 +683,14 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>nieobsługiwane (nie znaleziono GDCM podczas kompilacji)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
+        <source>supported (reduced mode, shown in 8 bits)</source>
+        <translation>obsługiwane (tryb ograniczony, wyświetlane w 8 bitach)</translation>
     </message>
 </context>
 <context>

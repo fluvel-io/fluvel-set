@@ -464,128 +464,128 @@ R: %3  G: %4  B: %5</translation>
         <translation>쓰기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
         <source>Media sources</source>
         <translation>미디어 소스</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>미디어 소스 지원은 Fluvel Set과 Qt Multimedia가 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>사용 가능한 기능은 플랫폼과 멀티미디어 백엔드에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="666"/>
         <source>Local video files</source>
         <translation>로컬 비디오 파일</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Camera devices</source>
         <translation>카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="670"/>
         <source>Video codecs: %1</source>
         <translation>비디오 코덱: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
         <source>Audio codecs: %1</source>
         <translation>오디오 코덱: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>File formats: %1</source>
         <translation>파일 형식: %1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="668"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Video export</source>
         <translation>비디오 내보내기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>비디오 내보내기는 FFmpeg가 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="681"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>사용 가능한 인코더는 애플리케이션에 포함된 FFmpeg 빌드, 플랫폼, 사용 가능한 하드웨어에 따라 다릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
         <source>Encoders</source>
         <translation>인코더</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="691"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
         <source>Environment</source>
         <translation>환경</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="695"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Qt (runtime)</source>
         <translation>Qt (런타임)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="701"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Package</source>
         <translation>패키지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
         <source>Type</source>
         <translation>유형</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="712"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
         <source>Build</source>
         <translation>빌드</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
         <source>Git commit</source>
         <translation>Git 커밋</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
         <source>Build type</source>
         <translation>빌드 유형</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
         <source>Build origin</source>
         <translation>빌드 출처</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="734"/>
         <source>Build date (UTC)</source>
         <translation>빌드 날짜 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="735"/>
         <source>Qt (build)</source>
         <translation>Qt (빌드)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="736"/>
         <source>Compiler</source>
         <translation>컴파일러</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="728"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="737"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="748"/>
         <source>Build fingerprint</source>
         <translation>빌드 지문</translation>
     </message>
@@ -683,8 +683,14 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>지원되지 않음 (빌드 시 GDCM을 찾지 못함)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
+        <source>supported (reduced mode, shown in 8 bits)</source>
+        <translation>지원됨 (축소 모드, 8비트로 표시)</translation>
     </message>
 </context>
 <context>
