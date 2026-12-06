@@ -33,7 +33,7 @@ namespace fluvel
  * Backend errors are reported through errorOccurred(). The caller remains
  * responsible for deciding how these errors affect the application state.
  */
-class CameraVideoSource : public VideoSource
+class CameraVideoSource final : public VideoSource
 {
     Q_OBJECT
 

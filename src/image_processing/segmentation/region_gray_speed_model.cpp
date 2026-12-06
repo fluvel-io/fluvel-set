@@ -158,6 +158,8 @@ void RegionGraySpeedModelND<N>::onStepCycle1()
     {
         if (this->status_ == SpeedModelStatus::Ok)
         {
+            // Two means that are exactly equal cannot be told apart: the model cannot start.
+            // NOLINTNEXTLINE(clang-diagnostic-float-equal)
             if (meanOutside_ == meanInside_)
                 this->status_ = SpeedModelStatus::InitFailed;
 

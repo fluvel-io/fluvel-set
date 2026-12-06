@@ -139,6 +139,9 @@ VoxelType AnyVolume::type() const noexcept
     }
 }
 
+// The accessors below are noexcept on purpose: the variant is never valueless (its alternatives
+// are never moved into it by an operation that throws), so visit() cannot throw.
+// NOLINTNEXTLINE(bugprone-exception-escape)
 bool AnyVolume::isEmpty() const noexcept
 {
     return visit(
@@ -148,6 +151,7 @@ bool AnyVolume::isEmpty() const noexcept
         });
 }
 
+// NOLINTNEXTLINE(bugprone-exception-escape)
 int AnyVolume::width() const noexcept
 {
     return visit(
@@ -157,6 +161,7 @@ int AnyVolume::width() const noexcept
         });
 }
 
+// NOLINTNEXTLINE(bugprone-exception-escape)
 int AnyVolume::height() const noexcept
 {
     return visit(
@@ -166,6 +171,7 @@ int AnyVolume::height() const noexcept
         });
 }
 
+// NOLINTNEXTLINE(bugprone-exception-escape)
 int AnyVolume::depth() const noexcept
 {
     return visit(
@@ -175,6 +181,7 @@ int AnyVolume::depth() const noexcept
         });
 }
 
+// NOLINTNEXTLINE(bugprone-exception-escape)
 const fluvel_ip::VoxelSpacing& AnyVolume::spacing() const noexcept
 {
     return visit(
@@ -272,6 +279,7 @@ double AnyVolume::valueAt(int x, int y, int z) const
         });
 }
 
+// NOLINTNEXTLINE(bugprone-exception-escape)
 int AnyVolume::sliceCount(fluvel_ip::VolumeAxis axis) const noexcept
 {
     return visit(

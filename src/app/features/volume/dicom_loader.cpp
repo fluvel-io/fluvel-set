@@ -516,6 +516,9 @@ void chooseTarget(Plan& plan)
     const bool sameIntercept = std::all_of(plan.intercept.begin(), plan.intercept.end(),
                                            [intercept](double v)
                                            {
+                                               // Copies of one value of the files: exact on
+                                               // purpose.
+                                               // NOLINTNEXTLINE(clang-diagnostic-float-equal)
                                                return v == intercept;
                                            });
 
@@ -577,7 +580,9 @@ void convertSlice(const char* raw, std::size_t count, std::uint32_t mask, bool s
         if constexpr (std::is_unsigned_v<Src>)
             value = static_cast<Src>(value & mask);
 
+        // The sign of the 8-bit voxels is the one that is wanted.
         if (!scaled)
+            // NOLINTNEXTLINE(bugprone-signed-char-misuse)
             out[i] = static_cast<Dst>(value);
         else
             out[i] = static_cast<Dst>(static_cast<double>(value) * slope + intercept);

@@ -39,7 +39,7 @@ namespace fluvel
  * Starting is asynchronous; playback and backend errors are reported
  * through the corresponding signals.
  */
-class MediaVideoSource : public VideoSource
+class MediaVideoSource final : public VideoSource
 {
     Q_OBJECT
 

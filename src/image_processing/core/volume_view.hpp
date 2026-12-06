@@ -37,7 +37,8 @@ struct VoxelSpacing
     double y{1.0};
     double z{1.0};
 
-    bool operator==(const VoxelSpacing&) const = default;
+    // Exact comparison on purpose: a spacing is either the default one or a value read as it is.
+    bool operator==(const VoxelSpacing&) const = default; // NOLINT(clang-diagnostic-float-equal)
 };
 
 /**

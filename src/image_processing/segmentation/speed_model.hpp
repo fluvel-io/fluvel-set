@@ -81,7 +81,9 @@ inline Offset<3> viewExtents(const VolumeView<T>& volume) noexcept
 }
 
 /// Size of any supported volume view along each axis.
+/// The variant is never valueless, so visit() cannot throw.
 [[nodiscard]]
+// NOLINTNEXTLINE(bugprone-exception-escape)
 inline Offset<3> viewExtents(const AnyView<3>& volume) noexcept
 {
     return std::visit(

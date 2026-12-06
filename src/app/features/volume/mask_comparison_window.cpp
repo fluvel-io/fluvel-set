@@ -39,6 +39,8 @@ std::vector<std::uint8_t> binarize(const AnyVolume& volume, std::size_t& inside)
 
                     for (int x = 0; x < view.width(); ++x, ++out)
                     {
+                        // Any value other than zero is inside the mask, a float one too.
+                        // NOLINTNEXTLINE(clang-diagnostic-float-equal)
                         const bool set = row[x] != 0;
                         voxels[out] = set ? 1 : 0;
                         inside += set;

@@ -530,6 +530,8 @@ Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& hea
             }
             else
             {
+                // The sign of the 8-bit voxels is the one that is wanted.
+                // NOLINTNEXTLINE(bugprone-signed-char-misuse)
                 dst[i] = static_cast<Dst>(stored[i]);
             }
         }

@@ -196,6 +196,8 @@ void ContrastControl::moveEdge(Edge edge, double value)
         next.high = std::round(next.high);
     }
 
+    // Exact comparison on purpose: the value is the one that was stored or one rounded.
+    // NOLINTNEXTLINE(clang-diagnostic-float-equal)
     const bool changed = next.low != current_.low || next.high != current_.high;
 
     current_ = next;
@@ -254,6 +256,7 @@ void ContrastControl::dragWindow(int dx, int dy)
         next.high = std::round(next.high);
     }
 
+    // NOLINTNEXTLINE(clang-diagnostic-float-equal)
     if (next.low == current_.low && next.high == current_.high)
         return;
 
@@ -280,6 +283,7 @@ void ContrastControl::shiftWindow(double low)
         next.high = next.low + std::round(width);
     }
 
+    // NOLINTNEXTLINE(clang-diagnostic-float-equal)
     if (next.low == current_.low && next.high == current_.high)
         return;
 
