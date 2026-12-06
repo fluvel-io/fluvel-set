@@ -75,7 +75,7 @@ public:
      *
      * Used to give the views of one volume the same zoom. @p fitted tells that the other view
      * shows its whole slice, so this one does too. A zoomed view is centered on the point of the
-     * cursor, and shows its zoom in the corner. It does not emit zoomChanged().
+     * cursor. It does not emit zoomChanged().
      *
      * @param zoom Scale of the image (1 = one image pixel for one screen pixel).
      */

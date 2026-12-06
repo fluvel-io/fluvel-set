@@ -342,8 +342,6 @@ void VolumeSliceView::setZoom(double zoom, bool fitted)
         }
     }
 
-    viewer_->showCornerMessage(QString("%1%").arg(qRound(viewer_->transform().m11() * 100.0)));
-
     applyingZoom_ = false;
 }
 
