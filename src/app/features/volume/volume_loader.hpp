@@ -170,9 +170,11 @@ Result loadMetaImage(const QString& path, const ProgressCallback& progress = {})
 Result loadNifti(const QString& path, const ProgressCallback& progress = {});
 
 /**
- * @brief Loads a NRRD, MetaImage or NIfTI volume, according to the extension of the file.
+ * @brief Loads a NRRD, MetaImage, NIfTI or DICOM volume, according to the file.
  *
- * Extensions: .nrrd, .nhdr, .mha, .mhd, .nii, .nii.gz. Any other one gives an error.
+ * Extensions: .nrrd, .nhdr, .mha, .mhd, .nii, .nii.gz. A DICOM file (.dcm, .dicom, or any file
+ * that starts like one) is read as dicom_loader::loadFile(): its frames are the slices. Any other
+ * file gives an error.
  */
 Result loadVolumeFile(const QString& path, const ProgressCallback& progress = {});
 

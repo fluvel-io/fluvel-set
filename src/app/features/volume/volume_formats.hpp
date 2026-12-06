@@ -118,6 +118,30 @@ struct Header
     }
 };
 
+/**
+ * @brief How the axes of a file become the axes of the volume, and where they point.
+ *
+ * @c order tells for each axis of the volume (x, y, z) which axis of the file it is (0 for the
+ * columns, 1 for the rows, 2 for the slices).
+ */
+struct AxisAssignment
+{
+    std::array<int, 3> order{0, 1, 2};
+    VolumeOrientation orientation;
+};
+
+/**
+ * @brief Finds the axes of the volume from the direction of each axis of the file.
+ *
+ * @p m gives, for each axis of the file (second index), its direction in the space of the
+ * patient (first index: x to the right, y to the front, z to the head). Each axis of the file
+ * is given the axis of the patient it follows the most, as long as it is within 45 degrees of
+ * it (a scanner often tilts the slices a little): it can differ from the axis of the same rank
+ * (a file of sagittal slices). Nothing is returned when two axes of the file follow the same
+ * axis of the patient, or when one of them is too oblique: the volume is then shown as stored.
+ */
+std::optional<AxisAssignment> assignAxes(const double (&m)[3][3]);
+
 /// Reads the header of a NRRD file (".nrrd" or ".nhdr") from its first bytes.
 Header parseNrrdHeader(const QByteArray& bytes);
 

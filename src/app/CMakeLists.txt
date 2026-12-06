@@ -329,8 +329,13 @@ set(app_src
 
 if(FLUVEL_ENABLE_VOLUME_SESSION)
     list(APPEND app_src
+        ${VOLUME_DIR}/dicom_loader.cpp
+        ${VOLUME_DIR}/dicom_loader.hpp
+        ${VOLUME_DIR}/dicom_series_dialog.cpp
+        ${VOLUME_DIR}/dicom_series_dialog.hpp
         ${VOLUME_DIR}/volume_algo_settings_widget.cpp
         ${VOLUME_DIR}/volume_algo_settings_widget.hpp
+        ${VOLUME_DIR}/volume_axes.hpp
         ${VOLUME_DIR}/volume_cursor.cpp
         ${VOLUME_DIR}/volume_cursor.hpp
         ${VOLUME_DIR}/volume_display_widget.cpp

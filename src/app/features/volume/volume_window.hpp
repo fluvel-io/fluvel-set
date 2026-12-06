@@ -115,6 +115,10 @@ private:
 
     /// Loads what the user asked in the dialogs, or what a recent entry describes.
     bool loadFolderAt(const QString& folder);
+
+    /// Opens the series of a folder of DICOM images (the user chooses when there are several).
+    bool loadDicomFolderAt(const QString& folder);
+
     bool loadVolumeFileAt(const QString& path);
     bool loadRawVolumeAt(const QString& path);
 

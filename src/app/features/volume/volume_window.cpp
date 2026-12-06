@@ -10,6 +10,8 @@
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
+#include "dicom_loader.hpp"
+#include "dicom_series_dialog.hpp"
 #include "focused_view_controls.hpp"
 #include "fullscreen_image_control_bar.hpp"
 #include "mask_comparison_window.hpp"
@@ -113,8 +115,8 @@ constexpr int kView3dVideoSide = 720;
 enum class DropKind
 {
     None,       ///< Nothing that can be opened.
-    Folder,     ///< A folder of images (a series).
-    VolumeFile, ///< A NRRD, MetaImage or NIfTI file.
+    Folder,     ///< A folder of images (a series), or of DICOM images.
+    VolumeFile, ///< A NRRD, MetaImage, NIfTI or DICOM file.
     RawFile,    ///< A raw volume: its sizes are asked.
     Images      ///< One image (maybe multi-page) or several (the slices).
 };
@@ -163,6 +165,11 @@ Drop classifyDrop(const QList<QUrl>& urls)
 
         if (endsWithOneOf(name, {".raw", ".bin", ".vol", ".img", ".dat"}))
             return {DropKind::RawFile, paths};
+
+        // A DICOM file often has no extension: it is recognized by its first bytes.
+        if (info.isFile() && (endsWithOneOf(name, {".dcm", ".dicom"}) ||
+                              dicom_loader::hasDicomPreamble(info.filePath())))
+            return {DropKind::VolumeFile, paths};
     }
 
     // Reading every file of a long series to check it would be slow: the first one is checked
@@ -743,12 +750,13 @@ void VolumeWindow::setupMenus()
         tr("Load several images (or one multi-page TIFF) as a volume, one image per slice."));
 
     openFolderAct_ = new QAction(tr("Open &folder..."), this);
-    openFolderAct_->setStatusTip(tr("Load all the images of a folder as a volume."));
+    openFolderAct_->setStatusTip(
+        tr("Load all the images of a folder (or the DICOM series of a folder) as a volume."));
 
     openVolumeFileAct_ = new QAction(tr("Open &volume file..."), this);
     openVolumeFileAct_->setStatusTip(
-        tr("Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own "
-           "sizes and voxel type."));
+        tr("Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its "
+           "own sizes and voxel type."));
 
     openRawAct_ = new QAction(tr("Open &raw volume..."), this);
     openRawAct_->setStatusTip(
@@ -860,6 +868,10 @@ void VolumeWindow::openFolder()
 
 bool VolumeWindow::loadFolderAt(const QString& folder)
 {
+    // A folder exported by a scanner holds DICOM images, which are not read as plain images.
+    if (dicom_loader::folderHoldsDicom(folder))
+        return loadDicomFolderAt(folder);
+
     const QStringList files = volume_loader::imageFilesInFolder(folder);
 
     if (files.isEmpty())
@@ -869,6 +881,61 @@ bool VolumeWindow::loadFolderAt(const QString& folder)
     }
 
     return loadFiles(files, QFileInfo(folder).fileName());
+}
+
+bool VolumeWindow::loadDicomFolderAt(const QString& folder)
+{
+    // Reading the headers of a long series takes a moment.
+    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+    const dicom_loader::Scan scan = dicom_loader::scanFolder(folder);
+    QGuiApplication::restoreOverrideCursor();
+
+    if (!scan.error.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Error"), scan.error);
+        return false;
+    }
+
+    if (scan.series.empty())
+    {
+        QMessageBox::warning(this, tr("Error"), tr("No supported image found in this folder."));
+        return false;
+    }
+
+    // The series that can be opened come first: when the first one cannot, none can.
+    if (!scan.series.front().canOpen())
+    {
+        QMessageBox::warning(this, tr("Error"), scan.series.front().problem);
+        return false;
+    }
+
+    const auto openable =
+        std::count_if(scan.series.begin(), scan.series.end(),
+                      [](const dicom_loader::Series& s)
+                      {
+                          return s.canOpen();
+                      });
+
+    int index = 0;
+
+    if (openable > 1)
+    {
+        const auto choice = DicomSeriesDialog::ask(scan.series, this);
+
+        if (!choice.has_value())
+            return false;
+
+        index = *choice;
+    }
+
+    const dicom_loader::Series& series = scan.series[static_cast<std::size_t>(index)];
+
+    return runLoad(
+        [&series](const volume_loader::ProgressCallback& progress)
+        {
+            return dicom_loader::loadSeries(series, progress);
+        },
+        series.description.isEmpty() ? QFileInfo(folder).fileName() : series.description);
 }
 
 bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
@@ -898,8 +965,9 @@ void VolumeWindow::openVolumeFile()
     const QString start =
         settings.value("history/last_volume_directory", QDir::homePath()).toString();
 
-    const QString filter = tr("Volumes: NRRD, MetaImage, NIfTI "
-                              "(*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)");
+    const QString filter = tr("Volumes: NRRD, MetaImage, NIfTI, DICOM "
+                              "(*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;"
+                              "All files (*)");
 
     const QString path = QFileDialog::getOpenFileName(this, tr("Open volume file"), start, filter);
 

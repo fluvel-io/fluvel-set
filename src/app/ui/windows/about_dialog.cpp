@@ -544,6 +544,13 @@ QString AboutDialog::volumeFormatsSection()
     html += tr("Compressed (gzip)") + ": " + tr("not supported (zlib not found at build time)");
 #endif
 
+    // DICOM is read with GDCM, which is optional at build time.
+#ifdef FLUVEL_HAS_GDCM
+    html += "<br>DICOM: " + tr("supported");
+#else
+    html += "<br>DICOM: " + tr("not supported (GDCM not found at build time)");
+#endif
+
     html += "</div>";
 
     return html;

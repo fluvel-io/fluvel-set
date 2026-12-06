@@ -108,155 +108,164 @@ R: %3  G: %4  B: %5</translation>
         <translation> · Отброшено кадров: %1% (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="730"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="695"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>Размеры объёма должны быть строго положительными.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="679"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="736"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="862"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="941"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="704"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1125"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="644"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="701"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="827"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="911"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>Объём слишком велик (%1 x %2 x %3 вокселей).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="274"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="845"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1184"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="276"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 короче, чем ожидалось.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="362"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="364"/>
         <source>The compressed data of %1 is damaged.</source>
         <translation>Сжатые данные %1 повреждены.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="693"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="744"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="790"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="806"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="822"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="658"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="709"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="755"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="771"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="787"/>
         <source>Cannot open %1: %2</source>
         <translation>Не удалось открыть %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="293"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="331"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="708"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="778"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="796"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="812"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="852"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="857"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="932"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="811"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="853"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1094"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1187"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="295"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="673"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="743"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="761"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="777"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="817"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="822"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="902"/>
         <source>Cannot read %1: %2</source>
         <translation>Не удалось прочитать %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="589"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="554"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
         <translation>64-битные числа с плавающей запятой из файла были преобразованы в 32-битные.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="720"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="837"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="685"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="802"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>Данные %1 сжаты, и эта версия не может их прочитать.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="751"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="716"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>Размер файла — %1 байт, но для %3 x %4 x %5 вокселей по %6 бит ожидается %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="767"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="732"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>Размер файла соответствует вокселям по %1 бит.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="898"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="868"/>
         <source>Unsupported volume format: %1</source>
         <translation>Неподдерживаемый формат объёма: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="904"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="874"/>
         <source>No image to load.</source>
         <translation>Нет изображений для загрузки.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="951"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="826"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="921"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>Размер %1 — %2 x %3, а первого изображения — %4 x %5. Все изображения должны быть одного размера.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="34"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="74"/>
         <source>The header has no &quot;%1&quot; field.</source>
         <translation>В заголовке нет поля «%1».</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="39"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="79"/>
         <source>The value &quot;%2&quot; of the field &quot;%1&quot; is not supported.</source>
         <translation>Значение «%2» поля «%1» не поддерживается.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="423"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="401"/>
         <source>This is not a NRRD file.</source>
         <translation>Это не файл NRRD.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="519"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="752"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="497"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="730"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
         <translation>Объём должен иметь 3 измерения, у этого их %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="591"/>
         <source>The end of the header was not found.</source>
         <translation>Конец заголовка не найден.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="878"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="856"/>
         <source>The file is too short to be a NIfTI file.</source>
         <translation>Файл слишком короткий для файла NIfTI.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="886"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="864"/>
         <source>The NIfTI-2 format is not supported.</source>
         <translation>Формат NIfTI-2 не поддерживается.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="889"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="900"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="867"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="878"/>
         <source>This is not a NIfTI-1 file.</source>
         <translation>Это не файл NIfTI-1.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="897"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="875"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
         <translation>Файлы NIfTI, состоящие из пары (.hdr и .img), не поддерживаются.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="911"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="889"/>
         <source>The number of dimensions (%1) is not valid.</source>
         <translation>Число измерений (%1) недопустимо.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="921"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="899"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
         <translation>Размер по измерению %1 недопустим (%2).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="926"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="904"/>
         <source>The files of more than 3 dimensions are not supported.</source>
         <translation>Файлы с более чем 3 измерениями не поддерживаются.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="971"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="949"/>
         <source>The voxel type (code %1) is not supported.</source>
         <translation>Тип вокселей (код %1) не поддерживается.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="992"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="970"/>
         <source>The position of the voxels (%1) is not valid.</source>
         <translation>Положение вокселей (%1) недопустимо.</translation>
     </message>
@@ -285,6 +294,53 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/features/volume/volume_writer.cpp" line="276"/>
         <source>The volume is too large for this format.</source>
         <translation>Объём слишком велик для этого формата.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="92"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="99"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="104"/>
+        <source>This version was built without DICOM support (GDCM).</source>
+        <translation>Эта версия собрана без поддержки DICOM (GDCM).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="269"/>
+        <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
+        <translation>Изображения DICOM не являются полутоновыми: поддерживаются только полутоновые изображения.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="274"/>
+        <source>The images of this series are in a format that is not supported.</source>
+        <translation>Изображения этой серии имеют неподдерживаемый формат.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="394"/>
+        <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
+        <translation>Несколько изображений этой серии находятся в одном положении (серию с несколькими объёмами открыть нельзя).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="406"/>
+        <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
+        <translation>Срезы расположены неравномерно (не хватает срезов?): используется средний шаг.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="422"/>
+        <source>The images have no position in space: the slices are in the order of their numbers.</source>
+        <translation>У изображений нет положения в пространстве: срезы идут в порядке их номеров.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="551"/>
+        <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
+        <translation>Значения были масштабированы (наклон и смещение рескейла): объём состоит из 32-битных чисел с плавающей запятой.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="720"/>
+        <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
+        <translation>Изображения в формате MONOCHROME1 (большое значение означает тёмный): они показаны так, как сохранены.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="922"/>
+        <source>The images of this series do not all have the same size.</source>
+        <translation>Изображения этой серии имеют разные размеры.</translation>
     </message>
 </context>
 <context>
@@ -366,170 +422,170 @@ R: %3  G: %4  B: %5</translation>
         <translation>Поддержка</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="587"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="594"/>
         <source>Technical information</source>
         <translation>Техническая информация</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="593"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
         <source>Application</source>
         <translation>Приложение</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="598"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="605"/>
         <source>Version</source>
         <translation>Версия</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="601"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
         <source>Configuration directory</source>
         <translation>Каталог конфигурации</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Поддержка форматов изображений обеспечивается плагинами форматов изображений Qt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="615"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>Доступные форматы зависят от установки Qt и платформы.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
         <source>Read</source>
         <translation>Чтение</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
         <source>Write</source>
         <translation>Запись</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
         <source>Media sources</source>
         <translation>Источники мультимедиа</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="640"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Поддержка источников мультимедиа обеспечивается Fluvel Set и Qt Multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Доступные возможности зависят от платформы и мультимедийного бэкенда.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
         <source>Local video files</source>
         <translation>Локальные видеофайлы</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="639"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
         <source>Camera devices</source>
         <translation>Камеры</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
         <source>Video codecs: %1</source>
         <translation>Видеокодеки: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
         <source>Audio codecs: %1</source>
         <translation>Аудиокодеки: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="656"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>File formats: %1</source>
         <translation>Форматы файлов: %1</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="668"/>
         <source>Video export</source>
         <translation>Экспорт видео</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Экспорт видео обеспечивается FFmpeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="665"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Доступные кодировщики зависят от сборки FFmpeg, входящей в приложение, платформы и доступного оборудования.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>Encoders</source>
         <translation>Кодировщики</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="684"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="691"/>
         <source>Environment</source>
         <translation>Окружение</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="688"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="695"/>
         <source>Qt (runtime)</source>
         <translation>Qt (выполнение)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="701"/>
         <source>Package</source>
         <translation>Пакет</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="712"/>
         <source>Build</source>
         <translation>Сборка</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="715"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
         <source>Git commit</source>
         <translation>Коммит Git</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="716"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="723"/>
         <source>Build type</source>
         <translation>Тип сборки</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="724"/>
         <source>Build origin</source>
         <translation>Источник сборки</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="725"/>
         <source>Build date (UTC)</source>
         <translation>Дата сборки (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="719"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="726"/>
         <source>Qt (build)</source>
         <translation>Qt (сборка)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="727"/>
         <source>Compiler</source>
         <translation>Компилятор</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="728"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
         <source>Build fingerprint</source>
         <translation>Отпечаток сборки</translation>
     </message>
@@ -566,6 +622,7 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
         <source>supported</source>
         <translation>поддерживается</translation>
     </message>
@@ -595,7 +652,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Возможности</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="609"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="616"/>
         <source>Formats</source>
         <translation>Форматы</translation>
     </message>
@@ -615,7 +672,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Источник медиа</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="618"/>
         <source>Images</source>
         <translation>Изображения</translation>
     </message>
@@ -623,6 +680,11 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="523"/>
         <source>Volumes</source>
         <translation>Объёмы</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <source>not supported (GDCM not found at build time)</source>
+        <translation>не поддерживается (GDCM не найдена при сборке)</translation>
     </message>
 </context>
 <context>
@@ -983,6 +1045,44 @@ R: %3  G: %4  B: %5</translation>
         <location filename="../src/app/ui/components/contrast_control.cpp" line="69"/>
         <source>Maximum</source>
         <translation>Максимум</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::DicomSeriesDialog</name>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="52"/>
+        <source>Choose a DICOM series</source>
+        <translation>Выберите серию DICOM</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="54"/>
+        <source>This folder holds several series of images. Choose the one to open:</source>
+        <translation>В этой папке несколько серий изображений. Выберите серию для открытия:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="61"/>
+        <source>Series</source>
+        <translation>Серия</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="61"/>
+        <source>Description</source>
+        <translation>Описание</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="61"/>
+        <source>Modality</source>
+        <translation>Модальность</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="61"/>
+        <source>Images</source>
+        <translation>Изображения</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/dicom_series_dialog.cpp" line="61"/>
+        <source>Size</source>
+        <translation>Размер</translation>
     </message>
 </context>
 <context>
@@ -1698,128 +1798,128 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindowBase</name>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="66"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="67"/>
         <source>Compare masks</source>
         <translation>Сравнение масок</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="84"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="423"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="85"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="424"/>
         <source>No file. Drop one here or click Open...</source>
         <translation>Нет файла. Перетащите файл сюда или нажмите «Открыть...».</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="144"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="145"/>
         <source>Mask %1</source>
         <translation>Маска %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="155"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="495"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="508"/>
         <source>Compare</source>
         <translation>Сравнить</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="175"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="176"/>
         <source>Duration of the computation.</source>
         <translation>Время вычисления.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="178"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
         <source>Dice coefficient:</source>
         <translation>Коэффициент Дайса:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="180"/>
         <source>Jaccard index:</source>
         <translation>Индекс Жаккара:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="183"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="184"/>
         <source>Overlap</source>
         <translation>Перекрытие</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="187"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="188"/>
         <source>Hausdorff distance:</source>
         <translation>Расстояние Хаусдорфа:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="188"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="189"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>Расстояние Хаусдорфа (95 %):</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="190"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="191"/>
         <source>Time:</source>
         <translation>Время:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="323"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="324"/>
         <source>Open mask %1</source>
         <translation>Открыть маску %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="365"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
         <source>The masks do not match</source>
         <translation>Маски не совпадают</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="367"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 нельзя сравнить с другой маской:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="398"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="399"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>Маски должны иметь одинаковый шаг вокселей.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="402"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="403"/>
         <source>The masks must have the same orientation.</source>
         <translation>Маски должны иметь одинаковую ориентацию.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="412"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>Маски начинаются в разных точках пространства.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="91"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="92"/>
         <source>Open...</source>
         <translation>Открыть...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="338"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="339"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="350"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="455"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="456"/>
         <source>Computing...</source>
         <translation>Вычисление...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="224"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="521"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="225"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="537"/>
         <source>%1 s</source>
         <translation>%1 с</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="106"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="107"/>
         <source>Recent masks</source>
         <translation>Недавние маски</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="113"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="114"/>
         <source>No recent mask</source>
         <translation>Нет недавних масок</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="118"/>
         <source>Clear recent files</source>
         <translation>Очистить список недавних файлов</translation>
     </message>
@@ -3664,342 +3764,346 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="456"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="463"/>
         <source>Axial</source>
         <translation>Аксиальная</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="457"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
         <source>Coronal</source>
         <translation>Корональная</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="459"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
         <source>Sagittal</source>
         <translation>Сагиттальная</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="473"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>Проекция максимальной интенсивности: наибольшее значение вдоль каждой линии вокселей.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="478"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="485"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="501"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1839"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="508"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1907"/>
         <source>Intensity window</source>
         <translation>Окно интенсивности</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="695"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D-вид не может показать этот объём: вместо него показан MIP.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="707"/>
         <source>&amp;Display panel</source>
         <translation>Панель &amp;отображения</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="718"/>
         <source>&amp;View</source>
         <translation>&amp;Вид</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="725"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Связать масштаб срезов</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="728"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Масштабирование одного вида среза так же масштабирует два других.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="740"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
         <source>Open image &amp;series...</source>
         <translation>Открыть &amp;серию изображений...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="743"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Загрузить несколько изображений (или многостраничный TIFF) как объём, по одному изображению на срез.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
         <source>Open &amp;folder...</source>
         <translation>Открыть &amp;папку...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="746"/>
-        <source>Load all the images of a folder as a volume.</source>
-        <translation>Загрузить все изображения из папки как объём.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="748"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="756"/>
         <source>Open &amp;volume file...</source>
         <translation>Открыть файл &amp;объёма...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
-        <source>Load a volume stored as a NRRD, MetaImage or NIfTI file, which describes its own sizes and voxel type.</source>
-        <translation>Загружает объём, сохранённый в файле NRRD, MetaImage или NIfTI, который сам описывает свои размеры и тип вокселей.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="783"/>
         <source>Clear recent files</source>
         <translation>Очистить список недавних файлов</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
-        <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
-        <translation>Объёмы: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;Все файлы (*)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="904"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="972"/>
         <source>Open volume file</source>
         <translation>Открыть файл объёма</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1046"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1114"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Объём загружен: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1078"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1146"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (демо)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1102"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1295"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1170"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1363"/>
         <source>Start</source>
         <translation>Пуск</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1103"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1296"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1171"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1364"/>
         <source>Run the active contour.</source>
         <translation>Запустить активный контур.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1106"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1311"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1174"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1379"/>
         <source>Resume</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1109"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1312"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1177"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1380"/>
         <source>Resume the active contour execution.</source>
         <translation>Продолжить выполнение активного контура.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1180"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
         <source>Step</source>
         <translation>Шаг</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1113"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1181"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Выполнить одну итерацию активного контура.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1120"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1188"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
         <source>Converge</source>
         <translation>Сходимость</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1189"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Выполнить до конца без показа промежуточных шагов.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1300"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1368"/>
         <source>Restart</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1306"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1374"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1155"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1223"/>
         <source>Segmentation</source>
         <translation>Сегментация</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1271"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1339"/>
         <source>Preparing the segmentation...</source>
         <translation>Подготовка сегментации...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1301"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1369"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Сбросить активный контур в исходное состояние.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1307"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1375"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Приостановить выполнение и показать текущее состояние.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="753"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
         <source>Open &amp;raw volume...</source>
         <translation>Открыть &amp;необработанный объём...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="235"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="242"/>
         <source>Volume</source>
         <translation>Объём</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="318"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="325"/>
         <source>Iteration %1</source>
         <translation>Итерация %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="330"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Итерация %1 (%2), %3 с, среднее внутри %4, среднее снаружи %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
         <source>Segmentation failed: %1</source>
         <translation>Сбой сегментации: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="755"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="763"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Загружает необработанный файл вокселей. Размеры и тип вокселей запрашиваются, так как в файле их нет.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="766"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="774"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="821"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="829"/>
         <source>Images (%1)</source>
         <translation>Изображения (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="824"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="832"/>
         <source>Open image series</source>
         <translation>Открыть серию изображений</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="850"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Open folder</source>
         <translation>Открыть папку</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="919"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="954"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="995"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1033"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="895"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="908"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1063"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1101"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1724"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1790"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="867"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
         <source>No supported image found in this folder.</source>
         <translation>В этой папке не найдено поддерживаемых изображений.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="937"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Необработанные объёмы (*.raw *.bin *.vol *.img *.dat);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="939"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1007"/>
         <source>Open raw volume</source>
         <translation>Открыть необработанный объём</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1081"/>
         <source>Loading the volume...</source>
         <translation>Загрузка объёма...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1013"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1081"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1858"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1926"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Воксель (%1, %2, %3)   Значение: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="787"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>&amp;Экспортировать сегментацию (маску)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Сохраняет внутреннюю часть поверхности как объём (1 внутри, 0 снаружи) с геометрией загруженного объёма.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1634"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1702"/>
         <source>Export segmentation</source>
         <translation>Экспорт сегментации</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1656"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1724"/>
         <source>This version cannot write compressed files.</source>
         <translation>Эта версия не может записывать сжатые файлы.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1726"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1794"/>
         <source>Segmentation exported: %1</source>
         <translation>Сегментация экспортирована: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1426"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1494"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Автоматически начинать запись при начале сегментации.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Сравнить маски...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="799"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="807"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>Сравнивает две маски (например, сегментацию и эталон) по коэффициенту Дайса и расстояниям между их поверхностями.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="811"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Анализ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="531"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="538"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>Окно интенсивности: ширина (W) и уровень (L), то есть центр, диапазона значений, отображаемого от чёрного до белого.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
+        <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
+        <translation>Загрузить все изображения из папки (или серию DICOM из папки) как объём.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
+        <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
+        <translation>Загружает объём, сохранённый в файле NRRD, MetaImage, NIfTI или DICOM, который сам описывает свои размеры и тип вокселей.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="968"/>
+        <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
+        <translation>Объёмы: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;Все файлы (*)</translation>
     </message>
 </context>
 </TS>

@@ -3,7 +3,9 @@
 
 #include "volume_loader.hpp"
 
+#include "dicom_loader.hpp"
 #include "file_utils.hpp"
+#include "volume_axes.hpp"
 #include "volume_formats.hpp"
 
 #include <QByteArray>
@@ -387,47 +389,10 @@ private:
 
 #endif // FLUVEL_HAS_ZLIB
 
-/// Size of the volume made from a file whose axes are put in @p order (see Header::axisOrder).
-std::array<int, 3> volumeSizes(int width, int height, int depth, const std::array<int, 3>& order)
-{
-    const std::array<int, 3> file{width, height, depth};
-    return {file[static_cast<std::size_t>(order[0])], file[static_cast<std::size_t>(order[1])],
-            file[static_cast<std::size_t>(order[2])]};
-}
-
-/// Spacing of the volume made from a file whose axes are put in @p order.
-fluvel_ip::VoxelSpacing volumeSpacing(const fluvel_ip::VoxelSpacing& spacing,
-                                      const std::array<int, 3>& order)
-{
-    const std::array<double, 3> file{spacing.x, spacing.y, spacing.z};
-    return {file[static_cast<std::size_t>(order[0])], file[static_cast<std::size_t>(order[1])],
-            file[static_cast<std::size_t>(order[2])]};
-}
-
-bool isIdentity(const std::array<int, 3>& order)
-{
-    return order[0] == 0 && order[1] == 1 && order[2] == 2;
-}
-
-/// Puts slice @p slice of a file (@p width x @p height voxels) in a volume whose axes are the
-/// ones of the file put in @p order.
-template <fluvel_ip::Voxel T>
-void placeSlice(fluvel_ip::VolumeOwner<T>& volume, const std::array<int, 3>& order, int width,
-                int height, int slice, const T* voxels)
-{
-    for (int j = 0; j < height; ++j)
-    {
-        for (int i = 0; i < width; ++i)
-        {
-            const std::array<int, 3> file{i, j, slice};
-            volume.at(file[static_cast<std::size_t>(order[0])],
-                      file[static_cast<std::size_t>(order[1])],
-                      file[static_cast<std::size_t>(order[2])]) =
-                voxels[static_cast<std::size_t>(j) * static_cast<std::size_t>(width) +
-                       static_cast<std::size_t>(i)];
-        }
-    }
-}
+using volume_axes::isIdentity;
+using volume_axes::placeSlice;
+using volume_axes::volumeSizes;
+using volume_axes::volumeSpacing;
 
 /// Reads the voxels, slice by slice, from a source positioned on the first voxel.
 template <fluvel_ip::Voxel T>
@@ -894,6 +859,11 @@ Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
 
     if (name.endsWith(QLatin1String(".nii")) || name.endsWith(QLatin1String(".nii.gz")))
         return loadNifti(path, progress);
+
+    // A DICOM file often has no extension: it is recognized by its first bytes.
+    if (suffix == QLatin1String("dcm") || suffix == QLatin1String("dicom") ||
+        dicom_loader::hasDicomPreamble(path))
+        return dicom_loader::loadFile(path, progress);
 
     return failure(QObject::tr("Unsupported volume format: %1").arg(QFileInfo(path).fileName()));
 }
