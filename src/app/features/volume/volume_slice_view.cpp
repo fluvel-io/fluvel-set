@@ -156,7 +156,7 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
             [this]
             {
                 if (!applyingZoom_)
-                    emit zoomChanged(zoomRatio());
+                    emit zoomChanged(viewer_->transform().m11(), viewer_->isAutoFitEnabled());
             });
 
     slider_ = new QSlider(Qt::Horizontal, this);
@@ -321,19 +321,7 @@ std::pair<fluvel_ip::VolumeAxis, fluvel_ip::VolumeAxis> cuttingPlanes(fluvel_ip:
 }
 } // namespace
 
-double VolumeSliceView::zoomRatio() const
-{
-    if (viewer_->isAutoFitEnabled() || columns_ <= 0 || rows_ <= 0)
-        return 1.0;
-
-    // fitInView() keeps a margin of 2 pixels around the image.
-    const double fit = std::min((viewer_->viewport()->width() - 4.0) / (columns_ * columnScale_),
-                                (viewer_->viewport()->height() - 4.0) / rows_);
-
-    return fit > 0.0 ? viewer_->transform().m11() / fit : 1.0;
-}
-
-void VolumeSliceView::setZoomRatio(double ratio)
+void VolumeSliceView::setZoom(double zoom, bool fitted)
 {
     if (!volume_ || volume_->isEmpty() || columns_ <= 0)
         return;
@@ -342,13 +330,19 @@ void VolumeSliceView::setZoomRatio(double ratio)
 
     viewer_->applyAutoFit();
 
-    // A ratio below 1 is a view smaller than its frame: the others follow it too.
-    if (std::abs(ratio - 1.0) > 1e-3)
+    if (!fitted)
     {
-        viewer_->scaleView(ratio, ratio);
-        viewer_->userInteracted();
-        viewer_->centerOn(cursorScenePos());
+        const double fit = viewer_->transform().m11();
+
+        if (fit > 0.0 && std::abs(zoom / fit - 1.0) > 1e-3)
+        {
+            viewer_->scaleView(zoom / fit, zoom / fit);
+            viewer_->userInteracted();
+            viewer_->centerOn(cursorScenePos());
+        }
     }
+
+    viewer_->showCornerMessage(QString("%1%").arg(qRound(viewer_->transform().m11() * 100.0)));
 
     applyingZoom_ = false;
 }

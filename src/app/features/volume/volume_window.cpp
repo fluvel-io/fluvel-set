@@ -552,7 +552,7 @@ void VolumeWindow::setupDocks()
     for (VolumeSliceView* source : {axialView_, coronalView_, sagittalView_})
     {
         connect(source, &VolumeSliceView::zoomChanged, this,
-                [this, source](double ratio)
+                [this, source](double zoom, bool fitted)
                 {
                     if (!linkZoomAct_->isChecked())
                         return;
@@ -560,7 +560,7 @@ void VolumeWindow::setupDocks()
                     for (VolumeSliceView* view : {axialView_, coronalView_, sagittalView_})
                     {
                         if (view != source)
-                            view->setZoomRatio(ratio);
+                            view->setZoom(zoom, fitted);
                     }
                 });
     }

@@ -71,13 +71,15 @@ public:
     QWidget* controlsWidget() const;
 
     /**
-     * @brief Zooms to the given ratio of the fitted size (1 shows the whole slice, less than 1
-     * shows it smaller than the view).
+     * @brief Gives the view the zoom of another one (same size of a pixel on the screen).
      *
-     * Used to give the views of one volume the same zoom. A zoomed view is centered on the
-     * point of the cursor. It does not emit zoomChanged().
+     * Used to give the views of one volume the same zoom. @p fitted tells that the other view
+     * shows its whole slice, so this one does too. A zoomed view is centered on the point of the
+     * cursor, and shows its zoom in the corner. It does not emit zoomChanged().
+     *
+     * @param zoom Scale of the image (1 = one image pixel for one screen pixel).
      */
-    void setZoomRatio(double ratio);
+    void setZoom(double zoom, bool fitted);
 
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
@@ -102,8 +104,9 @@ signals:
     /// Emitted when the displayed slice changes.
     void sliceChanged(int index);
 
-    /// Emitted when the user zooms this view: its zoom as a ratio of the fitted size (1 = fitted).
-    void zoomChanged(double ratio);
+    /// Emitted when the user zooms this view: its scale (1 = one image pixel for one screen
+    /// pixel) and whether it shows the whole slice.
+    void zoomChanged(double zoom, bool fitted);
 
     /// Emitted while the middle button is dragged on the image, with the movement in pixels.
     void windowDragged(int dx, int dy);
@@ -124,9 +127,6 @@ private:
     void pick(const QPoint& pos);
 
     void updateCrosshair();
-
-    /// Zoom of the viewer as a ratio of the size that shows the whole slice.
-    double zoomRatio() const;
 
     /// Position of the cursor in the scene of the viewer.
     QPointF cursorScenePos() const;
