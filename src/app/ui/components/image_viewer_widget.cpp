@@ -182,6 +182,11 @@ void ImageViewerWidget::setupGlobalOverlays()
     notificationOverlayController_ =
         new HudOverlayController(notificationOverlayItem_, HudPreset::Notification, this);
     notificationOverlayItem_->hide();
+
+    cornerOverlayItem_ = createOverlayItem();
+    cornerOverlayController_ =
+        new HudOverlayController(cornerOverlayItem_, HudPreset::Corner, this);
+    cornerOverlayItem_->hide();
 }
 
 OverlayTextItem* ImageViewerWidget::createOverlayItem()
@@ -1319,6 +1324,18 @@ void ImageViewerWidget::showCursorMessage(const QString& text)
     cursorOverlayController_->show(text);
 
     positionCursorOverlay();
+}
+
+void ImageViewerWidget::showCornerMessage(const QString& text)
+{
+    assert(cornerOverlayController_);
+
+    cornerOverlayController_->show(text);
+
+    anchorOverlay(cornerOverlayItem_, OverlayPosition::TopLeft);
+
+    // As for the notification: no artifact when a visible text is replaced.
+    viewport()->update();
 }
 
 void ImageViewerWidget::showZoomHud(int percent)

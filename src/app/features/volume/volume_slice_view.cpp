@@ -114,9 +114,9 @@ VolumeSliceView::VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent)
                                                                 emit windowDragged(dx, dy);
 
                                                                 // The window is already the new
-                                                                // one: shown near the cursor for
-                                                                // a moment, as the zoom is.
-                                                                viewer_->showCursorMessage(
+                                                                // one: shown in a corner, so that
+                                                                // it does not move with the mouse.
+                                                                viewer_->showCornerMessage(
                                                                     windowDescription(window_));
                                                             }));
 

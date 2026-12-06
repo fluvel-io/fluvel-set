@@ -242,6 +242,17 @@ public:
     void showCursorMessage(const QString& text);
 
     /**
+     * @brief Displays a temporary message in the top-left corner of the visible part.
+     *
+     * Shows a transient HUD message using the corner preset. Unlike the cursor message, it does
+     * not follow the mouse: it suits a value that changes while the mouse is dragged, such as
+     * the display window of a volume.
+     *
+     * @param text Message to display.
+     */
+    void showCornerMessage(const QString& text);
+
+    /**
      * @brief Displays the current zoom level.
      *
      * Shows a transient HUD message near the mouse cursor containing the
@@ -534,6 +545,9 @@ private:
 
     OverlayTextItem* notificationOverlayItem_{nullptr};
     HudOverlayController* notificationOverlayController_{nullptr};
+
+    OverlayTextItem* cornerOverlayItem_{nullptr};
+    HudOverlayController* cornerOverlayController_{nullptr};
 
     MiniMapWidget* miniMap_{nullptr};
     QImage thumbnail_;

@@ -92,6 +92,18 @@ void HudOverlayController::applyPreset(HudPreset preset)
             fadeDurationMs_ = 180;
 
             break;
+
+        case HudPreset::Corner:
+
+            font.setPointSize(13);
+            font.setBold(true);
+
+            item_->setFont(font);
+
+            displayDurationMs_ = 800;
+            fadeDurationMs_ = 150;
+
+            break;
     }
 }
 

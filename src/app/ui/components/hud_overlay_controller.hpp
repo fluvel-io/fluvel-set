@@ -27,7 +27,16 @@ enum class HudPreset
      *
      * Intended for keyboard actions and other transient user notifications.
      */
-    Notification
+    Notification,
+
+    /**
+     * @brief Small overlay for a value that changes while the mouse moves.
+     *
+     * Same size as the cursor one, but meant to be placed at a fixed place of the view (a
+     * corner), so that it does not move with the mouse. Stays a little longer, as it is read
+     * after the movement.
+     */
+    Corner
 };
 
 class OverlayTextItem;
