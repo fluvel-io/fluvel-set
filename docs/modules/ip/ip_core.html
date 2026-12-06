@@ -3139,7 +3139,12 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <dt class="sig sig-object cpp" id="_CPPv4I_iEN9fluvel_ip6OffsetE">
 <span id="_CPPv3I_iEN9fluvel_ip6OffsetE"></span><span id="_CPPv2I_iEN9fluvel_ip6OffsetE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1ace0ad0af1d001de3298f22bdba6dff24"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Offset</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Relative offset of a neighbor in a grid of N dimensions. </p>
-<p>Component i is the displacement along axis i (axis 0 is x, axis 1 is y, axis 2 is z). </p>
+<p>Component i is the displacement along axis i (axis 0 is x, axis 1 is y, axis 2 is z).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>
@@ -3170,7 +3175,12 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <dt class="sig sig-object cpp" id="_CPPv4I_iEN9fluvel_ip11faceOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEmlL2E1NEEEv">
 <span id="_CPPv3I_iEN9fluvel_ip11faceOffsetsEv"></span><span id="_CPPv2I_iEN9fluvel_ip11faceOffsetsEv"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1af324415f40cda4991815b37e6953d986"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip11faceOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEmlL2E1NEEEv" title="fluvel_ip::faceOffsets::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="m"><span class="pre">2</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip11faceOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEmlL2E1NEEEv" title="fluvel_ip::faceOffsets::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">faceOffsets</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_iEN9fluvel_ip11faceOffsetsENSt5arrayI6OffsetI1NEXscNSt6size_tEmlL2E1NEEEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Face-adjacent neighbors in N dimensions (2N offsets). </p>
-<p>Generalizes kNeighbors4: for each axis, the negative then the positive displacement. In 2D this gives left, right, up, down, in the same order as kNeighbors4. In 3D it gives the 6 face neighbors. </p>
+<p>Generalizes kNeighbors4: for each axis, the negative then the positive displacement. In 2D this gives left, right, up, down, in the same order as kNeighbors4. In 3D it gives the 6 face neighbors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -3183,7 +3193,15 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <li><p>M = 3: plus the neighbors sharing a corner (26 in 3D).</p></li>
 </ul>
 </p>
-<p>The face neighbors come first, in the order of <a class="reference internal" href="#namespacefluvel__ip_1af324415f40cda4991815b37e6953d986"><span class="std std-ref">faceOffsets()</span></a>, then the ones with 2 non-zero components, then 3, and so on. Inside a group the axis 0 varies fastest. In 2D, neighborOffsets&lt;2, 2&gt;() is kNeighbors4 followed by kNeighbors4Diag, which is the order in which the algorithm visits them. </p>
+<p>The face neighbors come first, in the order of <a class="reference internal" href="#namespacefluvel__ip_1af324415f40cda4991815b37e6953d986"><span class="std std-ref">faceOffsets()</span></a>, then the ones with 2 non-zero components, then 3, and so on. Inside a group the axis 0 varies fastest. In 2D, neighborOffsets&lt;2, 2&gt;() is kNeighbors4 followed by kNeighbors4Diag, which is the order in which the algorithm visits them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p></li>
+<li><p><strong>M</strong> – Largest number of non-zero components of an offset (1 = faces, 2 = edges too, 3 = corners too). </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -3192,8 +3210,11 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <dd><p>Check if a point is strictly inside the domain on every axis. </p>
 <p>Generalizes fullyInside8: all the neighbors of the point, whatever the connectivity, lie within the bounds when this returns true.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>point</strong> – Coordinates of the point. </p></li>
 <li><p><strong>size</strong> – Size of the domain along each axis. </p></li>
 </ul>
@@ -3206,8 +3227,11 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <span id="_CPPv3I_iEN9fluvel_ip7shiftedERK6OffsetI1NERK6OffsetI1NE"></span><span id="_CPPv2I_iEN9fluvel_ip7shiftedERK6OffsetI1NERK6OffsetI1NE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1ada700edeef5c1d7cda08892e8bbda4b5"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip7shiftedE6OffsetI1NERK6OffsetI1NERK6OffsetI1NE" title="fluvel_ip::shifted::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shifted</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip7shiftedE6OffsetI1NERK6OffsetI1NERK6OffsetI1NE" title="fluvel_ip::shifted::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip7shiftedE6OffsetI1NERK6OffsetI1NERK6OffsetI1NE" title="fluvel_ip::shifted::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_iEN9fluvel_ip7shiftedE6OffsetI1NERK6OffsetI1NERK6OffsetI1NE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Translate a point by an offset. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>point</strong> – Coordinates of the point. </p></li>
 <li><p><strong>offset</strong> – Offset to add along each axis. </p></li>
 </ul>
@@ -3220,8 +3244,11 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <span id="_CPPv3I_iEN9fluvel_ip8inBoundsERK6OffsetI1NERK6OffsetI1NE"></span><span id="_CPPv2I_iEN9fluvel_ip8inBoundsERK6OffsetI1NERK6OffsetI1NE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacefluvel__ip_1a51f79cdcd43989989187595005a5b50d"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inBounds</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip8inBoundsEbRK6OffsetI1NERK6OffsetI1NE" title="fluvel_ip::inBounds::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip6OffsetE" title="fluvel_ip::Offset"><span class="n"><span class="pre">Offset</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN9fluvel_ip8inBoundsEbRK6OffsetI1NERK6OffsetI1NE" title="fluvel_ip::inBounds::N"><span class="n"><span class="pre">N</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">size</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_iEN9fluvel_ip8inBoundsEbRK6OffsetI1NERK6OffsetI1NE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Check if a point lies within the domain on every axis. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of dimensions of the grid: 2 for an image, 3 for a volume. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>point</strong> – Coordinates of the point. </p></li>
 <li><p><strong>size</strong> – Size of the domain along each axis. </p></li>
 </ul>

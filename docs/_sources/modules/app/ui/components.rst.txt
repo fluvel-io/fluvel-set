@@ -208,6 +208,8 @@ UI Infrastructure
 
 .. doxygenfile:: qt_utils.hpp
 
+.. doxygenfile:: font_scale.hpp
+
 .. doxygenfile:: ui_appearance.hpp
 
 ..
