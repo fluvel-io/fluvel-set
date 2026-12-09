@@ -268,6 +268,7 @@ void ImageWindow::setupActions()
     imageSessionAct_->setEnabled(true);
     imageSessionAct_->setStatusTip(tr("Switch to the image session."));
 
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     videoSessionAct_ = new QAction(tr("&Video"), this);
     videoSessionAct_->setEnabled(true);
     videoSessionAct_->setShortcut(tr("Ctrl+V"));
@@ -279,6 +280,7 @@ void ImageWindow::setupActions()
     videoSessionAct_->setCheckable(true);
     videoSessionAct_->setChecked(false);
     videoSessionAct_->setStatusTip(tr("Open a video session."));
+#endif
 
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     volumeSessionAct_ = new QAction(tr("Vo&lume"), this);
@@ -336,7 +338,9 @@ void ImageWindow::setupMenus()
 {
     sessionMenu_ = new QMenu(tr("&Session"), this);
     sessionMenu_->addAction(imageSessionAct_);
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     sessionMenu_->addAction(videoSessionAct_);
+#endif
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     sessionMenu_->addAction(volumeSessionAct_);
 #endif
@@ -935,6 +939,7 @@ void ImageWindow::onStateChanged(WorkerState state)
     updateButtonIcons(state);
 }
 
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 void ImageWindow::onVideoWindowShown()
 {
     videoSessionAct_->setChecked(true);
@@ -944,6 +949,7 @@ void ImageWindow::onVideoWindowClosed()
 {
     videoSessionAct_->setChecked(false);
 }
+#endif
 
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
 void ImageWindow::onVolumeWindowShown()

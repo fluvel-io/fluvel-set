@@ -143,8 +143,10 @@ private:
     void onInputImageReady(const QImage& input);
     void onFileOpened(const QString& path);
     void onStateChanged(fluvel::WorkerState state);
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     void onVideoWindowShown();
     void onVideoWindowClosed();
+#endif
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     void onVolumeWindowShown();
     void onVolumeWindowClosed();
@@ -246,7 +248,9 @@ private:
     QAction* quitAct_{nullptr};
 
     QAction* imageSessionAct_{nullptr};
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
     QAction* videoSessionAct_{nullptr};
+#endif
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     QAction* volumeSessionAct_{nullptr};
 #endif
