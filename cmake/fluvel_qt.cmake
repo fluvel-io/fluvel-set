@@ -12,8 +12,6 @@ endif()
 set(QT_COMPONENTS
     Core
     Gui
-    Multimedia
-    MultimediaWidgets
     Widgets
     Svg
     LinguistTools
@@ -27,6 +25,23 @@ if(FLUVEL_USE_QML)
 endif()
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS ${QT_COMPONENTS})
+
+# Qt Multimedia is only needed by the video session (camera and media sources). The video export
+# goes through FFmpeg and does not need it. When it is missing, both video sources are switched
+# off (the option variables are overridden for the rest of the configuration).
+if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
+    find_package(Qt6 6.7 QUIET OPTIONAL_COMPONENTS Multimedia)
+
+    if(NOT TARGET Qt6::Multimedia)
+        fluvel_optional_missing(
+            "Qt Multimedia was not found: the video session (camera and media sources) is "
+            "disabled.")
+        set(FLUVEL_ENABLE_CAMERA_SOURCE OFF)
+        set(FLUVEL_ENABLE_MEDIA_SOURCE OFF)
+    endif()
+endif()
+
+message(STATUS "Video session: camera=${FLUVEL_ENABLE_CAMERA_SOURCE}, media=${FLUVEL_ENABLE_MEDIA_SOURCE}")
 
 # The 3D rendering of a volume is an optional part of the volume session. It relies on QRhi
 # (Qt GuiPrivate) and on the Qt Shader Tools: when the option is ON but one of them is missing,

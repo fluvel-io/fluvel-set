@@ -15,10 +15,33 @@
 #include <QSize>
 #include <QString>
 #include <QUrl>
+#include <QVideoFrame>
 #include <QVideoFrameFormat>
+
+#include <cstdint>
 
 namespace fluvel
 {
+
+/**
+ * @brief Frame received from the active video source.
+ *
+ * Represents a raw frame delivered by the multimedia backend,
+ * together with the timestamp at which it was received by the
+ * application.
+ */
+struct ReceivedFrame
+{
+    /**
+     * @brief Raw frame provided by the multimedia backend.
+     */
+    QVideoFrame frame;
+
+    /**
+     * @brief Timestamp when the frame was received (ns).
+     */
+    int64_t receiveTimestampNs{0};
+};
 
 /**
  * @brief Configuration of a camera video source.

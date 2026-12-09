@@ -82,8 +82,8 @@ include(cmake/fluvel_platforms.cmake)
 include(cmake/fluvel_build_config.cmake)
 
 option(FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES
-       "Fail the configuration when a wanted optional dependency (FFmpeg, QRhi, zlib, GDCM) is missing, \
-instead of disabling its feature with a warning (used by the CI and the releases)"
+       "Fail the configuration when a wanted optional dependency (Qt Multimedia, FFmpeg, QRhi, zlib, \
+GDCM) is missing, instead of disabling its feature with a warning (used by the CI and the releases)"
        ${FLUVEL_IS_CI})
 
 include(cmake/fluvel_target_config.cmake)

@@ -22,33 +22,13 @@
 #include "point_layer.hpp"
 
 #include <QImage>
-#include <QVideoFrame>
 #include <QtCore/qglobal.h>
 
+#include <cstdint>
 #include <optional>
 
 namespace fluvel
 {
-
-/**
- * @brief Frame received from the active video source.
- *
- * Represents a raw frame delivered by the multimedia backend,
- * together with the timestamp at which it was received by the
- * application.
- */
-struct ReceivedFrame
-{
-    /**
-     * @brief Raw frame provided by the multimedia backend.
-     */
-    QVideoFrame frame;
-
-    /**
-     * @brief Timestamp when the frame was received (ns).
-     */
-    int64_t receiveTimestampNs{0};
-};
 
 /**
  * @brief Frame representation produced by the processing stage.

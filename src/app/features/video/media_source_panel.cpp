@@ -8,6 +8,7 @@
 #include "audio_volume_slider.hpp"
 #include "clickable_label.hpp"
 #include "file_utils.hpp"
+#include "media_format_utils.hpp"
 #include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "media_video_source.hpp"
@@ -477,7 +478,7 @@ bool MediaSourcePanel::canStart() const
         return false;
 
     if (url.isLocalFile())
-        return file_utils::isSupportedVideoFile(url.toLocalFile());
+        return media_format_utils::isSupportedVideoFile(url.toLocalFile());
 
     return true;
 }
@@ -576,7 +577,7 @@ void MediaSourcePanel::save()
 void MediaSourcePanel::openFile()
 {
     QString filename = QFileDialog::getOpenFileName(
-        dialogParent_, tr("Open Video File"), lastVideoDirectory(), file_utils::buildVideoFilter());
+        dialogParent_, tr("Open Video File"), lastVideoDirectory(), media_format_utils::buildVideoFilter());
 
     openMediaFile(filename);
 }
@@ -592,7 +593,7 @@ void MediaSourcePanel::openMediaFile(const QString& filename)
         return;
     }
 
-    if (!file_utils::isSupportedVideoFile(filename))
+    if (!media_format_utils::isSupportedVideoFile(filename))
     {
         QMessageBox::warning(
             dialogParent_, tr("Open Video File"),

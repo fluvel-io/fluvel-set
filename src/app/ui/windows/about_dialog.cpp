@@ -3,10 +3,13 @@
 
 #include "about_dialog.hpp"
 #include "application_settings.hpp"
-#include "file_utils.hpp"
 #include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "video_exporter_utils.hpp"
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+#include "media_format_utils.hpp"
+#endif
 
 #ifdef FLUVEL_USE_FFMPEG
 #include "ffmpeg_codec_utils.hpp"
@@ -672,9 +675,9 @@ QString AboutDialog::buildTechnicalSection()
 
     html += "<div style='font-family:monospace; white-space:normal; word-wrap:break-word; "
             "margin-bottom:8px;'>";
-    html += tr("Video codecs: %1").arg(file_utils::supportedVideoCodecs()) + "<br>";
-    html += tr("Audio codecs: %1").arg(file_utils::supportedAudioCodecs()) + "<br>";
-    html += tr("File formats: %1").arg(file_utils::supportedMediaContainers());
+    html += tr("Video codecs: %1").arg(media_format_utils::supportedVideoCodecs()) + "<br>";
+    html += tr("Audio codecs: %1").arg(media_format_utils::supportedAudioCodecs()) + "<br>";
+    html += tr("File formats: %1").arg(media_format_utils::supportedMediaContainers());
     html += "</div>";
 #endif
 

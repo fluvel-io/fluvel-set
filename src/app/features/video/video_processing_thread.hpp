@@ -12,6 +12,7 @@
 #endif
 
 #include "frame_pipeline.hpp"
+#include "video_types.hpp"
 
 #include <QVideoFrame>
 #include <QThread>

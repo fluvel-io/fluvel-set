@@ -4,6 +4,10 @@
 #include "drag_drop_behavior.hpp"
 #include "file_utils.hpp"
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+#include "media_format_utils.hpp"
+#endif
+
 #include <QDragEnterEvent>
 #include <QDragLeaveEvent>
 #include <QDragMoveEvent>
@@ -98,12 +102,10 @@ bool DragDropBehavior::acceptsFile(const QString& filename) const
         case DragDropContent::Images:
             return file_utils::isSupportedImage(filename);
 
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
         case DragDropContent::Videos:
-            return file_utils::isSupportedVideoFile(filename);
-
-        case DragDropContent::ImagesAndVideos:
-            return file_utils::isSupportedImage(filename) ||
-                   file_utils::isSupportedVideoFile(filename);
+            return media_format_utils::isSupportedVideoFile(filename);
+#endif
     }
 
     return false;

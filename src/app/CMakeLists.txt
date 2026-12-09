@@ -46,9 +46,6 @@ set(app_src
     ${UI_WIN_DIR}/settings_dialog.cpp
     ${UI_WIN_DIR}/settings_dialog.hpp
 
-    ${VIDEO_DIR}/video_settings_dialog.cpp
-    ${VIDEO_DIR}/video_settings_dialog.hpp
-
     ${UI_WIN_DIR}/preferences_dialog.cpp
     ${UI_WIN_DIR}/preferences_dialog.hpp
 
@@ -133,17 +130,8 @@ set(app_src
     ${UI_COMP_DIR}/styled_slider.cpp
     ${UI_COMP_DIR}/styled_slider.hpp
 
-    ${VIDEO_DIR}/timeline_slider.cpp
-    ${VIDEO_DIR}/timeline_slider.hpp
-
-    ${VIDEO_DIR}/audio_volume_slider.cpp
-    ${VIDEO_DIR}/audio_volume_slider.hpp
-
     ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
     ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
-
-    ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
-    ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
 
     ${UI_COMP_DIR}/image_viewer_listener.hpp
 
@@ -156,9 +144,6 @@ set(app_src
     ${UI_COMP_DIR}/qt_utils.cpp
     ${UI_COMP_DIR}/qt_utils.hpp
     ${UI_COMP_DIR}/font_scale.hpp
-
-    ${VIDEO_DIR}/audio_volume_controller.cpp
-    ${VIDEO_DIR}/audio_volume_controller.hpp
 
     ${UI_COMP_DIR}/styled_tool_button.cpp
     ${UI_COMP_DIR}/styled_tool_button.hpp
@@ -180,9 +165,6 @@ set(app_src
     ${UI_COMP_DIR}/checked_animation.hpp
 
     ${UI_COMP_DIR}/animated_types.hpp
-
-    ${VIDEO_DIR}/video_shortcut_manager.cpp
-    ${VIDEO_DIR}/video_shortcut_manager.hpp
 
     ${UI_COMP_DIR}/hud_overlay_controller.cpp
     ${UI_COMP_DIR}/hud_overlay_controller.hpp
@@ -218,26 +200,12 @@ set(app_src
     ${CORE_DIR}/image_settings_controller.cpp
     ${CORE_DIR}/image_settings_controller.hpp
 
-    ${VIDEO_DIR}/video_controller.cpp
-    ${VIDEO_DIR}/video_controller.hpp
-
-    ${VIDEO_DIR}/stream_watchdog.cpp
-    ${VIDEO_DIR}/stream_watchdog.hpp
-
     ${CORE_DIR}/capture_controller.cpp
     ${CORE_DIR}/capture_controller.hpp
-
-    ${VIDEO_DIR}/video_types.cpp
-    ${VIDEO_DIR}/video_types.hpp
-    ${VIDEO_DIR}/video_source.hpp
-    ${VIDEO_DIR}/video_source_panel.hpp
 
     ${CORE_DIR}/image_processing_worker.cpp
     ${CORE_DIR}/image_processing_worker.hpp
     ${CORE_DIR}/processing_worker_types.hpp
-
-    ${VIDEO_DIR}/video_processing_thread.cpp
-    ${VIDEO_DIR}/video_processing_thread.hpp
 
     ${CORE_DIR}/frame_pipeline.hpp
     ${CORE_DIR}/point_layer.hpp
@@ -247,9 +215,6 @@ set(app_src
 
     ${CORE_DIR}/frame_clock.cpp
     ${CORE_DIR}/frame_clock.hpp
-
-    ${VIDEO_DIR}/frame_stats_collector.cpp
-    ${VIDEO_DIR}/frame_stats_collector.hpp
 
     ${CORE_DIR}/application_settings.cpp
     ${CORE_DIR}/application_settings.hpp
@@ -280,12 +245,6 @@ set(app_src
     ${CORE_DIR}/qcolor_utils.hpp
 
     ${CORE_DIR}/device_id_utils.hpp
-
-    ${VIDEO_DIR}/camera_format_utils.cpp
-    ${VIDEO_DIR}/camera_format_utils.hpp
-
-    ${VIDEO_DIR}/video_format_utils.cpp
-    ${VIDEO_DIR}/video_format_utils.hpp
 
     ${CORE_DIR}/time_utils.cpp
     ${CORE_DIR}/time_utils.hpp
@@ -389,6 +348,8 @@ endif()
 
 if(FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
+        ${VIDEO_DIR}/media_format_utils.cpp
+        ${VIDEO_DIR}/media_format_utils.hpp
         ${VIDEO_DIR}/media_resume_store.cpp
         ${VIDEO_DIR}/media_resume_store.hpp
         ${VIDEO_DIR}/media_video_source.cpp
@@ -398,10 +359,40 @@ if(FLUVEL_ENABLE_MEDIA_SOURCE)
     )
 endif()
 
+# The video session (common part of the sources). It is the only part of the application that
+# uses Qt Multimedia.
 if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
         ${VIDEO_DIR}/video_window.cpp
         ${VIDEO_DIR}/video_window.hpp
+        ${VIDEO_DIR}/video_settings_dialog.cpp
+        ${VIDEO_DIR}/video_settings_dialog.hpp
+        ${VIDEO_DIR}/timeline_slider.cpp
+        ${VIDEO_DIR}/timeline_slider.hpp
+        ${VIDEO_DIR}/audio_volume_slider.cpp
+        ${VIDEO_DIR}/audio_volume_slider.hpp
+        ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
+        ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
+        ${VIDEO_DIR}/audio_volume_controller.cpp
+        ${VIDEO_DIR}/audio_volume_controller.hpp
+        ${VIDEO_DIR}/video_shortcut_manager.cpp
+        ${VIDEO_DIR}/video_shortcut_manager.hpp
+        ${VIDEO_DIR}/video_controller.cpp
+        ${VIDEO_DIR}/video_controller.hpp
+        ${VIDEO_DIR}/stream_watchdog.cpp
+        ${VIDEO_DIR}/stream_watchdog.hpp
+        ${VIDEO_DIR}/video_types.cpp
+        ${VIDEO_DIR}/video_types.hpp
+        ${VIDEO_DIR}/video_source.hpp
+        ${VIDEO_DIR}/video_source_panel.hpp
+        ${VIDEO_DIR}/video_processing_thread.cpp
+        ${VIDEO_DIR}/video_processing_thread.hpp
+        ${VIDEO_DIR}/frame_stats_collector.cpp
+        ${VIDEO_DIR}/frame_stats_collector.hpp
+        ${VIDEO_DIR}/camera_format_utils.cpp
+        ${VIDEO_DIR}/camera_format_utils.hpp
+        ${VIDEO_DIR}/video_format_utils.cpp
+        ${VIDEO_DIR}/video_format_utils.hpp
     )
 endif()
 
@@ -628,11 +619,15 @@ fluvel_configure_target(${APP_TARGET_NAME})
 set(APP_QT_LIBS
     Qt6::Core
     Qt6::Gui
-    Qt6::Multimedia
-    Qt6::MultimediaWidgets
     Qt6::Widgets
     Qt6::Svg
 )
+
+if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
+    list(APPEND APP_QT_LIBS
+        Qt6::Multimedia
+    )
+endif()
 
 if(FLUVEL_USE_QML)
     list(APPEND APP_QT_LIBS

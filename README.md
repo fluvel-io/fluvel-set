@@ -221,11 +221,12 @@ Some components (such as additional UI technologies and language integrations) a
 
 Additional dependencies:
 
-- Qt6 (Core, Gui, Widgets, Multimedia, MultimediaWidgets, Svg, LinguistTools),
+- Qt6 (Core, Gui, Widgets, Svg, LinguistTools),
   Qt 6.7 or later (required for `QIcon::ThemeIcon`), tested with Qt 6.9 and 6.11
 
 Optional (see [Build options](#build-options)):
 
+- Qt Multimedia, for the video session (camera and media sources).
 - Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
   On Linux, GuiPrivate also needs `libxkbcommon` development files.
 - zlib, to read the compressed (gzip) NRRD and MetaImage volumes.
@@ -272,16 +273,20 @@ They are all `ON` by default.
 | Option | Feature when `ON` | Needs |
 |---|---|---|
 | `FLUVEL_ENABLE_CAMERA_SOURCE` | Camera video source | Qt Multimedia |
-| `FLUVEL_ENABLE_MEDIA_SOURCE` | Video file source | Qt Multimedia |
-| `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib (optional) |
-| `FLUVEL_ENABLE_DICOM` | DICOM reading in the volume session | GDCM |
-| `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools |
+| `FLUVEL_ENABLE_MEDIA_SOURCE` | Media source: video file or network stream (HTTP, HLS, RTSP) | Qt Multimedia |
+| `FLUVEL_ENABLE_VOLUME_SESSION` | Volume session (slices, projection) | zlib, for the compressed volumes only |
+| `FLUVEL_ENABLE_DICOM` | DICOM reading in the volume session | GDCM, and the volume session |
+| `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools, and the volume session |
 | `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
 
 A feature that is switched `ON` but whose library is not found is **disabled with a
 CMake warning**, so that the project still builds on a minimal setup (for example in
-Qt Creator). The 3D rendering is only available with the volume session, and the video
-window needs both video sources.
+Qt Creator). Without zlib, the volume session is still built, but the compressed (gzip)
+NRRD and MetaImage volumes cannot be read.
+
+The video session is built as soon as one of the two video sources is `ON`. It is the only
+part of the application that uses Qt Multimedia: with both sources `OFF`, Qt Multimedia is
+not needed at all, and the video export (FFmpeg) still works in the other sessions.
 
 `FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES` turns this warning into a configuration error.
 It is `ON` when the `CI` environment variable is set, and is passed explicitly by the

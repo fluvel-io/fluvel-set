@@ -279,8 +279,11 @@ void VideoWindow::setupView()
     interaction->addBehavior(std::make_unique<FullscreenBehavior>());
     interaction->addBehavior(std::make_unique<PanBehavior>());
     interaction->addBehavior(std::make_unique<PixelInfoBehavior>());
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    // Only the media source opens a dropped video file.
     interaction->addBehavior(std::make_unique<DragDropBehavior>(
         DragDropContent::Videos, tr("Drop a video here\n\nor click Open...")));
+#endif
     imageViewer_->setInteraction(interaction.release());
 
     const auto& config = ApplicationSettings::instance().videoSettings();

@@ -33,7 +33,6 @@
 #include "image_controller.hpp"
 
 #include <QApplication>
-#include <QCameraDevice>
 #include <QCloseEvent>
 #include <QDir>
 #include <QFileDialog>

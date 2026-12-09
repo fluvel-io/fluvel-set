@@ -20,9 +20,10 @@ namespace fluvel
  */
 enum class DragDropContent
 {
-    Images,         ///< Accept image files only.
-    Videos,         ///< Accept video files only.
-    ImagesAndVideos ///< Accept both image and video files.
+    Images, ///< Accept image files only.
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    Videos, ///< Accept video files only.
+#endif
 };
 
 /**
