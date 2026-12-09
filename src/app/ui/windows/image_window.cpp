@@ -383,7 +383,7 @@ void ImageWindow::setupControllers()
         connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
                 &CaptureController::setSnapshotPreferences);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
         captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
         captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
@@ -396,7 +396,7 @@ void ImageWindow::setupControllers()
     }
     captureWidget_->setCaptureController(captureController_);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     // Here the recording follows the processing, not the display of an image.
     captureController_->setAutoRecordOnStream(false);
 
@@ -486,7 +486,7 @@ void ImageWindow::setupConnections()
                     captureController_->setStreaming(true);
             });
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     // Record video with the evolving contour.
     connect(

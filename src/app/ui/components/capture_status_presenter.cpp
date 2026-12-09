@@ -5,7 +5,7 @@
 
 #include "capture_controller.hpp"
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "capture_stats_utils.hpp"
 #endif
 
@@ -30,7 +30,7 @@ CaptureStatusPresenter::CaptureStatusPresenter(QMainWindow* window, CaptureContr
     assert(window_ && controller_);
     assert(window_->statusBar());
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     recordingStatsLabel_ = new QLabel(window_);
     recordingStatsLabel_->hide();
     window_->statusBar()->addPermanentWidget(recordingStatsLabel_);
@@ -72,7 +72,7 @@ void CaptureStatusPresenter::onSnapshotError(const QString& message)
     window_->statusBar()->showMessage(message, kStatusMessageTimeoutMs);
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void CaptureStatusPresenter::clearStatsLabel()
 {

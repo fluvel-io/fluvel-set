@@ -3,7 +3,7 @@
 
 #pragma once
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "recording_types.hpp"
 #endif
 
@@ -55,7 +55,7 @@ public:
      */
     void setCaptureController(CaptureController* controller);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Shows or hides the automatic recording option.
@@ -75,7 +75,7 @@ public:
 
 private slots:
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Starts or stops video recording.
@@ -111,7 +111,7 @@ private:
      */
     void updateSnapshotButton();
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Returns whether video recording is available.
@@ -136,7 +136,7 @@ private:
 
     AnimatedPushButton* snapshotButton_{nullptr};
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     MorphButton* recordingButton_{nullptr};
     QCheckBox* autoRecordCheck_{nullptr};

@@ -168,7 +168,7 @@ private:
     void setPanelControlsVisible(bool visible);
 
     void onToggleStreaming();
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     void onToggleRecording();
 #endif
     void onApplySelection();
@@ -188,7 +188,7 @@ private:
     void onStreamingStarted(const StreamingInfo& info);
     void onStreamingStopped();
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     void connectFrameToCapture();
 
     void onRecordingStateChanged(RecorderState state);

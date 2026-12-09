@@ -5,7 +5,7 @@
 
 #include "file_utils.hpp"
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "video_exporter_utils.hpp"
 #endif
 
@@ -15,7 +15,7 @@ namespace fluvel
 CaptureController::CaptureController(QObject* parent)
     : QObject(parent)
 {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     connect(&recorder_, &VideoRecorderWorker::stateChanged, this,
             &CaptureController::onRecordingStateChanged);
@@ -49,7 +49,7 @@ CaptureController::CaptureController(QObject* parent)
 
 void CaptureController::submitFrame(const fluvel::VideoFrame& frame)
 {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     if (recorder_.isAcceptingFrames())
         recorder_.addFrame(frame);
@@ -67,7 +67,7 @@ void CaptureController::setStreaming(bool streaming)
 
     streaming_ = streaming;
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     // The stream is gone (stopped by the user or lost): finalize the output
     // file now instead of waiting for frames that may never come, or may come
@@ -82,7 +82,7 @@ void CaptureController::setStreaming(bool streaming)
 
     emit streamingChanged(streaming_);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     // Automatic recording: one new recording per new stream.
     if (streaming_ && autoRecordOnStream_)
@@ -96,7 +96,7 @@ bool CaptureController::isStreaming() const noexcept
     return streaming_;
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void CaptureController::setVideoRecordingPreferences(const VideoRecordingPreferences& preferences)
 {

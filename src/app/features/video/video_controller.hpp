@@ -198,7 +198,7 @@ signals:
     /// Emitted when the active source reports an error, or cannot be started.
     void sourceError(const fluvel::SourceErrorInfo& errorInfo);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Emitted when the recorder state changes.
@@ -301,7 +301,7 @@ private:
     /// Update internal diagnostics.
     void updateDiagnostics();
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Submits a video frame for recording.

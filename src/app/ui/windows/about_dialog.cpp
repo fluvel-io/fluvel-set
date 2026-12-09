@@ -11,7 +11,7 @@
 #include "media_format_utils.hpp"
 #endif
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "ffmpeg_codec_utils.hpp"
 
 extern "C"
@@ -150,7 +150,7 @@ QString buildFingerprint()
     return hash.toHex().left(16).toUpper();
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 QString ffmpegVersionString()
 {
@@ -161,7 +161,7 @@ QString availableVideoEncoders()
 {
     QStringList encoders;
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     for (const CodecInfo& codec : FFmpegCodecUtils::availableCodecs())
     {
@@ -180,7 +180,7 @@ QString availableVideoEncoders()
     // No usable encoder: append a detection report to help diagnose why.
     QString report = QObject::tr("None");
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     report += QStringLiteral("<br><pre>%1</pre>")
                   .arg(FFmpegCodecUtils::diagnostics().toHtmlEscaped());
 #endif
@@ -498,7 +498,7 @@ QString AboutDialog::featuresSection()
     constexpr bool media = false;
 #endif
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     constexpr bool videoExport = true;
 #else
     constexpr bool videoExport = false;
@@ -551,7 +551,7 @@ QString AboutDialog::volumeFormatsSection()
 #endif
 
     // DICOM is read with GDCM, which is optional at build time.
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     html += "<br>DICOM: " + tr("supported");
 #else
     html += "<br>DICOM: " + tr("not supported (GDCM not found at build time)");
@@ -638,7 +638,7 @@ QString AboutDialog::buildTechnicalSection()
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
     // The image session also opens a DICOM file, in a reduced mode (GDCM is optional).
     html += "<div style='margin-bottom:8px;'>DICOM: ";
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     html += tr("supported (reduced mode, shown in 8 bits)");
 #else
     html += tr("not supported (GDCM not found at build time)");
@@ -681,7 +681,7 @@ QString AboutDialog::buildTechnicalSection()
     html += "</div>";
 #endif
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     html += "<div style='margin-bottom:4px;'><b>" + tr("Video export") + "</b></div>";
 
     html += "<div style='margin-left:12px; font-size:" + font_scale::css(0.9) +

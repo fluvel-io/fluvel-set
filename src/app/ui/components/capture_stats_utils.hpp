@@ -3,7 +3,7 @@
 
 #pragma once
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 #include "recording_types.hpp"
 

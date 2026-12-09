@@ -6,7 +6,7 @@
 #include "contour_layers.hpp"
 #include "file_utils.hpp"
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
 #include "dicom_loader.hpp"
 #endif
 
@@ -86,7 +86,7 @@ void ImageController::loadImage(const QString& path)
         return;
     }
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     // DICOM is made for volumes: here a reduced mode, one image brought to 8 bits.
     if (dicom_loader::isDicomFile(path))
     {

@@ -5,17 +5,17 @@ if(NOT FLUVEL_BUILD_APP)
     return()
 endif()
 
-set(FLUVEL_USE_FFMPEG OFF)
+set(FLUVEL_USE_VIDEO_EXPORT OFF)
 
 if(WIN32)
     find_package(ffmpeg CONFIG QUIET)
 
     if(ffmpeg_FOUND)
-        set(FLUVEL_USE_FFMPEG ON)
+        set(FLUVEL_USE_VIDEO_EXPORT ON)
     endif()
 endif()
 
-if(NOT FLUVEL_USE_FFMPEG)
+if(NOT FLUVEL_USE_VIDEO_EXPORT)
 
     find_package(PkgConfig QUIET)
 
@@ -29,13 +29,13 @@ if(NOT FLUVEL_USE_FFMPEG)
         )
 
         if(FFMPEG_FOUND)
-            set(FLUVEL_USE_FFMPEG ON)
+            set(FLUVEL_USE_VIDEO_EXPORT ON)
         endif()
 
     endif()
 
 endif()
 
-if(NOT FLUVEL_USE_FFMPEG)
+if(NOT FLUVEL_USE_VIDEO_EXPORT)
     fluvel_optional_missing("FFmpeg was not found: the video export is disabled.")
 endif()

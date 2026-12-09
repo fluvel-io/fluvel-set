@@ -154,7 +154,7 @@ private:
     [[nodiscard]]
     QImage composedSnapshot() const;
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     /// Gives the image of the view shown in the video (with the contour) to the recording.
     void submitRecordingFrame(const QImage& image);
 
@@ -247,7 +247,7 @@ private:
     CaptureController* captureController_{nullptr};
     CaptureControlsWidget* captureWidget_{nullptr};
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     /// Size of the images of the video being recorded (the first one sets it), and the state of
     /// the segmentation before the last change.
     QSize recordingSize_;

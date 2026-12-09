@@ -8,7 +8,7 @@
 
 #include <QHBoxLayout>
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "ffmpeg_codec_utils.hpp"
 #include "morph_button.hpp"
 
@@ -50,7 +50,7 @@ CaptureControlsWidget::CaptureControlsWidget(QWidget* parent)
 
     layout->addWidget(snapshotButton_);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     if (hasRecordingSupport())
     {
@@ -89,7 +89,7 @@ CaptureControlsWidget::CaptureControlsWidget(QWidget* parent)
                     controller_->requestSnapshot();
             });
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     if (recordingButton_ != nullptr)
     {
@@ -119,14 +119,14 @@ void CaptureControlsWidget::setCaptureController(CaptureController* controller)
     if (controller_ == nullptr)
         return;
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     applyAutoRecord();
 #endif
 
     connect(controller_, &CaptureController::streamingChanged, this,
             &CaptureControlsWidget::onStreamingChanged);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     connect(controller_, &CaptureController::recordingStateChanged, this,
             &CaptureControlsWidget::onRecordingStateChanged);
@@ -135,12 +135,12 @@ void CaptureControlsWidget::setCaptureController(CaptureController* controller)
 
     onStreamingChanged(controller_->isStreaming());
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     onRecordingStateChanged(controller_->recordingState());
 #endif
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void CaptureControlsWidget::setAutoRecordAvailable(bool available, const QString& settingsKey,
                                                    const QString& toolTip)
@@ -195,7 +195,7 @@ void CaptureControlsWidget::onToggleRecording()
 
 void CaptureControlsWidget::onStreamingChanged(bool)
 {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     updateRecordingButton();
 #endif
 
@@ -207,7 +207,7 @@ void CaptureControlsWidget::updateSnapshotButton()
     snapshotButton_->setEnabled(controller_ != nullptr && controller_->isStreaming());
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 bool CaptureControlsWidget::hasRecordingSupport() const
 {
@@ -224,7 +224,7 @@ void CaptureControlsWidget::updateRecordingButton()
 
 #endif
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void CaptureControlsWidget::onRecordingStateChanged(RecorderState state)
 {

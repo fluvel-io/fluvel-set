@@ -7,7 +7,7 @@
 #include "frame_pipeline.hpp"
 #include "snapshot_worker.hpp"
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "video_export_settings.hpp"
 #include "video_recorder_worker.hpp"
 #endif
@@ -115,7 +115,7 @@ public:
      */
     void setSnapshotPreferences(const SnapshotPreferences& preferences);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Sets the preferences used for the next recordings.
@@ -214,7 +214,7 @@ public:
 
 signals:
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Emitted whenever the recorder state changes.
@@ -278,7 +278,7 @@ signals:
     void streamingChanged(bool streaming);
 
 private:
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     /**
      * @brief Forwards recorder state changes.

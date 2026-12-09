@@ -301,7 +301,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
                 view3d_->setLevelSet(phi);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
                 // A new level set is a new image of the video, when the 3D view is the one recorded.
                 if (view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
                     !view3dFrameTimer_->isActive())
@@ -345,7 +345,7 @@ VolumeWindow::VolumeWindow(QWidget* parent)
 
                 updateButtonState(state);
                 updateButtonIcons(state);
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
                 followSegmentationState(state);
 #endif
             });
@@ -1475,7 +1475,7 @@ void VolumeWindow::setupCapture()
     connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
             &CaptureController::setSnapshotPreferences);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
     captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
@@ -1620,7 +1620,7 @@ QImage VolumeWindow::composedSnapshot() const
     return result;
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void VolumeWindow::submitRecordingFrame(const QImage& image)
 {
@@ -1905,7 +1905,7 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
 
     if (captureController_)
     {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
         // The video of the previous volume ends here.
         if (captureController_->isRecording())
             captureController_->stopRecording();

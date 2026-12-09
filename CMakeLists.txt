@@ -119,7 +119,7 @@ if(FLUVEL_BUILD_APP)
 
     include(cmake/fluvel_optional.cmake)
 
-    set(FLUVEL_USE_FFMPEG OFF)
+    set(FLUVEL_USE_VIDEO_EXPORT OFF)
 
     if(FLUVEL_ENABLE_VIDEO_EXPORT)
         include(cmake/fluvel_ffmpeg.cmake)
@@ -131,7 +131,7 @@ if(FLUVEL_BUILD_APP)
 endif()
 
 message(STATUS
-    "Video export: requested=${FLUVEL_ENABLE_VIDEO_EXPORT}, enabled=${FLUVEL_USE_FFMPEG}"
+    "Video export: requested=${FLUVEL_ENABLE_VIDEO_EXPORT}, enabled=${FLUVEL_USE_VIDEO_EXPORT}"
 )
 
 if(FLUVEL_BUILD_BIND)

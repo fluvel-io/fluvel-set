@@ -28,7 +28,7 @@
 #include <utility>
 #include <vector>
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
 #include <gdcmAttribute.h>
 #include <gdcmDirectory.h>
 #include <gdcmImage.h>
@@ -92,7 +92,7 @@ bool folderHoldsDicom(const QString& folder)
     return false;
 }
 
-#ifndef FLUVEL_HAS_GDCM
+#ifndef FLUVEL_ENABLE_DICOM
 
 Scan scanFolder(const QString& folder)
 {
@@ -114,7 +114,7 @@ volume_loader::Result loadFile(const QString&, const volume_loader::ProgressCall
     return failure(QObject::tr("This version was built without DICOM support (GDCM)."));
 }
 
-#else // FLUVEL_HAS_GDCM
+#else // FLUVEL_ENABLE_DICOM
 
 namespace
 {
@@ -1216,7 +1216,7 @@ volume_loader::Result loadFile(const QString& path, const volume_loader::Progres
     return finishPlan(plan, source, progress, photometric == QLatin1String("MONOCHROME1"));
 }
 
-#endif // FLUVEL_HAS_GDCM
+#endif // FLUVEL_ENABLE_DICOM
 
 ImageResult loadImage(const QString& path)
 {

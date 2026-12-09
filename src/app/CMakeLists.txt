@@ -398,7 +398,7 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     )
 endif()
 
-if(FLUVEL_USE_FFMPEG)
+if(FLUVEL_USE_VIDEO_EXPORT)
 
     list(APPEND app_src
 
@@ -560,7 +560,7 @@ target_include_directories(${APP_TARGET_NAME} PRIVATE
     ${VIDEO_DIR}
 )
 
-if(FLUVEL_USE_FFMPEG)
+if(FLUVEL_USE_VIDEO_EXPORT)
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE
             ${FFMPEG_DIR}
@@ -598,7 +598,7 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         find_package(GDCM CONFIG QUIET)
 
         if(GDCM_FOUND AND TARGET gdcmMSFF)
-            target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_HAS_GDCM)
+            target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_ENABLE_DICOM)
             target_link_libraries(${APP_TARGET_NAME} PRIVATE gdcmMSFF)
 
             if(GDCM_INCLUDE_DIRS)

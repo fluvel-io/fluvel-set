@@ -228,7 +228,7 @@ void VideoWindow::createUi()
         connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
                 &CaptureController::setSnapshotPreferences);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
         captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
         captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
@@ -242,7 +242,7 @@ void VideoWindow::createUi()
     captureWidget_ = new CaptureControlsWidget(central_);
     captureWidget_->setCaptureController(captureController_);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     captureWidget_->setAutoRecordAvailable(true, "capture/auto_record_video");
 #endif
 
@@ -639,7 +639,7 @@ void VideoWindow::setupConnections()
                 captureController_->setStreaming(false);
             });
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
     connectFrameToCapture();
 
@@ -1325,7 +1325,7 @@ void VideoWindow::updateFullscreenBar()
         panel->updateControls(panel->type() == activeType);
 }
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 void VideoWindow::connectFrameToCapture()
 {

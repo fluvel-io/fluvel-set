@@ -33,7 +33,7 @@ namespace fluvel::dicom_loader
  */
 constexpr bool isAvailable() noexcept
 {
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     return true;
 #else
     return false;

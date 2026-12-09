@@ -3,7 +3,7 @@
 
 #include "file_utils.hpp"
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
 #include "dicom_loader.hpp"
 #endif
 
@@ -38,7 +38,7 @@ QString supportedImageExtensions(bool includeDicom)
         patterns << "*." + QString::fromLatin1(format);
     }
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     if (includeDicom)
         patterns << "*.dcm" << "*.dicom";
 #else
@@ -98,7 +98,7 @@ bool isSupportedImage(const QString& path)
     if (reader.canRead())
         return true;
 
-#ifdef FLUVEL_HAS_GDCM
+#ifdef FLUVEL_ENABLE_DICOM
     return dicom_loader::isDicomFile(path);
 #else
     return false;

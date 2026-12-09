@@ -124,7 +124,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)
 #ifndef FLUVEL_ENABLE_MEDIA_SOURCE
     mediaSection->setVisible(false);
 #endif
-#ifndef FLUVEL_USE_FFMPEG
+#ifndef FLUVEL_ENABLE_VIDEO_EXPORT
     videoRecordingSection->setVisible(false);
     recordingBufferSection->setVisible(false);
 #endif
@@ -395,7 +395,7 @@ void PreferencesDialog::restoreDefaults()
     const MediaResumeMode mediaResumeMode = settings.mediaResumeMode();
 #endif
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     const VideoRecordingPreferences video = ApplicationSettings::defaultVideoRecordingPreferences();
     const RecordingBufferSettings buffer{};
 #else

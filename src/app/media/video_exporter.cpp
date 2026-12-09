@@ -4,7 +4,7 @@
 #include "video_exporter.hpp"
 #include "frame_pipeline.hpp"
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
 #include "ffmpeg_remux.hpp"
 #include "ffmpeg_video_exporter.hpp"
@@ -18,7 +18,7 @@ namespace fluvel
 
 VideoExporter::VideoExporter()
 {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     exporter_ = std::make_unique<FFmpegVideoExporter>();
 #endif
 }
@@ -56,7 +56,7 @@ QList<VideoCodec> VideoExporter::availableCodecs() const
 
 bool VideoExporter::convertToStandardMp4(const QString& path)
 {
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     return ffmpeg_utils::remuxToStandardMp4(path);
 #else
     static_cast<void>(path);

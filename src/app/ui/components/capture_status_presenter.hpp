@@ -43,7 +43,7 @@ private:
     void onSnapshotSaved(const QString& filename);
     void onSnapshotError(const QString& message);
 
-#ifdef FLUVEL_USE_FFMPEG
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     void onRecordingStatsChanged(const RecorderStats& stats);
     void onRecordingStarted(const QString& outputPath);
     void onRecordingConversionStarted();
