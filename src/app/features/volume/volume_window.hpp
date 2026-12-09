@@ -7,6 +7,7 @@
 #include "contour_types.hpp"
 #include "processing_worker_types.hpp"
 #include "volume_loader.hpp"
+#include "volume_processing_worker.hpp"
 
 #include <QIcon>
 #include <QImage>
@@ -48,7 +49,7 @@ class MaskComparisonWindow;
 class RecentFilesMenu;
 class VolumeDisplayWidget;
 class VolumeCursor;
-class VolumeProcessingWorker;
+class VolumeController;
 class VolumeProjectionView;
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
 class Volume3DPanel;
@@ -63,7 +64,10 @@ class VolumeSliceView;
  * range of values shown, and a dock reserved for the future 3D view. The views are dock
  * widgets: they can be moved, floated or closed, and the layout is saved with the window.
  *
- * Until volumes can be loaded, the window displays a synthetic test volume.
+ * The window is the view of the session, as ImageWindow and VideoWindow: the state of the
+ * session (the volume, its geometry, the segmentation and its worker) belongs to
+ * VolumeController. The window asks the controller on the actions of the user and shows what it
+ * sends. It opens with the demo volume.
  */
 class VolumeWindow final : public QMainWindow
 {
@@ -73,9 +77,6 @@ public:
     explicit VolumeWindow(QWidget* parent = nullptr);
 
     ~VolumeWindow() override;
-
-    /// Replaces the displayed volume, which lies as @p geometry tells relative to the patient.
-    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry = {});
 
 signals:
     /// Emitted each time the window is shown.
@@ -116,8 +117,6 @@ private:
     /// Loads what the user asked in the dialogs, or what a recent entry describes.
     bool loadFolderAt(const QString& folder);
 
-    /// Opens the series of a folder of DICOM images (the user chooses when there are several).
-    bool loadDicomFolderAt(const QString& folder);
 
     bool loadVolumeFileAt(const QString& path);
     bool loadRawVolumeAt(const QString& path);
@@ -134,17 +133,20 @@ private:
     /// Opens the dialog of the volume session settings.
     void openSettingsDialog();
 
-    /// Prepares the segmentation of the displayed volume (the initial contour is shown).
-    void initializeSegmentation();
-
     /// Enables the buttons and sets their texts and tooltips according to the worker state.
     void updateButtonState(WorkerState state);
 
     /// Sets the icons of the buttons according to the worker state.
     void updateButtonIcons(WorkerState state);
 
-    /// Removes the contour shown on the slices.
-    void clearSegmentation();
+    /// Creates the controller of the session and shows what it sends.
+    void setupController();
+
+    /// Gives a new state of the segmentation to the views (null: no segmentation).
+    void showLevelSet(const VolumeLevelSet& phi);
+
+    /// Shows the status of the segmentation of the volume.
+    void showDiagnostics(const fluvel_ip::ContourDiagnostics& d, bool streaming);
 
     /// Creates the capture of the views: the snapshot and, with FFmpeg, the video of the
     /// segmentation.
@@ -171,28 +173,30 @@ private:
     void updateExportAction();
 
     /**
-     * @brief Shows on the views the volume chosen by the display settings.
+     * @brief Shows on the views the volume that the controller chose (see
+     *        VolumeController::shownVolumeChanged()).
      *
-     * It is the source volume or, when the volume is downscaled and the display asks for the
-     * preprocessed image, the volume that the algorithm works on. Nothing happens if the views
-     * already show it.
-     *
+     * @param volume The source volume, or the volume that the algorithm works on.
+     * @param geometry Where it lies relative to the patient.
      * @param keepPosition Put the cursor at the same place of the new volume (instead of its
      *                     middle).
      */
-    void updateShownVolume(bool keepPosition);
+    void showVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
+                    bool keepPosition);
 
     /// Loads the files (with a progress dialog) and displays the volume.
     bool loadFiles(const QStringList& files, const QString& sourceName);
 
-    /// Runs a loading job with a progress dialog, then displays the volume or the error.
+    /// Runs a loading of the controller with a progress dialog; the controller reports the
+    /// volume or the error.
     /// @return true when the volume is displayed (not on error or cancel).
-    bool
-    runLoad(const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
-            const QString& sourceName);
+    bool runLoad(const std::function<bool(const volume_loader::ProgressCallback&)>& job);
 
-    /// Loads the embedded demo volume (a synthetic one if it cannot be read).
-    void loadDemoVolume();
+    /// Shows the wait cursor (or the normal one again) while a loading reads without a dialog.
+    void setBusyCursor(bool busy);
+
+    /// Shows the volume that the controller has just loaded: the title and a status message.
+    void onVolumeOpened(const QString& sourceName, const QString& note);
 
     /// Sets the window title from the name of the source and the current volume.
     void setTitleFor(const QString& sourceName);
@@ -221,23 +225,15 @@ private:
     /// Gives the colors of the contour (and which boundaries are shown) to the views.
     void applyContourStyle(const ContourStyleConfig& style);
 
-    /// The volume as loaded.
-    std::shared_ptr<const AnyVolume> volume_;
+    /// The state of the session: the volume, its segmentation and the worker.
+    VolumeController* controller_{nullptr};
 
-    /// The volume that the algorithm works on, sent by the worker: volume_ itself, or the volume
-    /// after the downscale and the noise.
-    std::shared_ptr<const AnyVolume> processed_;
-
-    /// The volume that the views show: volume_ or processed_.
+    /// The volume that the views show (see showVolume()): kept to put the cursor at the same
+    /// place of the next one.
     std::shared_ptr<const AnyVolume> shown_;
 
-    /// Last level set received, given again to the views when the shown volume changes.
-    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> lastPhi_;
-
-    /// Where the volume comes from (file or folder name), and where it lies relative to the
-    /// patient: what the views and the export of the mask need.
-    QString sourceName_;
-    VolumeGeometry geometry_;
+    /// True while the wait cursor is shown (see setBusyCursor()).
+    bool busyCursor_{false};
 
     /// Whether the MIP and 3D views are the ones a tab shows (or are not hidden): the dock of a
     /// view hidden behind another tab still says it is visible.
@@ -329,12 +325,6 @@ private:
 
     /// The four buttons shown over a maximized view.
     FocusedViewControls* focusControls_{nullptr};
-
-    /// Runs the segmentation in its own thread.
-    std::unique_ptr<VolumeProcessingWorker> worker_;
-
-    /// Generation of the segmentation requested last (0 when none is wanted).
-    quint64 requestedGeneration_{0};
 };
 
 } // namespace fluvel

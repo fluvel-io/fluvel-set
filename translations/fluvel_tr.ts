@@ -3354,6 +3354,21 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeController</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="169"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="186"/>
+        <source>No supported image found in this folder.</source>
+        <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="314"/>
+        <source>No segmentation available.</source>
+        <translation>Kullanılabilir segmentasyon yok.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
@@ -4107,12 +4122,6 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>Hata</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
-        <source>No supported image found in this folder.</source>
-        <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>

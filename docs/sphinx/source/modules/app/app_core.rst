@@ -21,6 +21,8 @@ Controllers
 
 .. doxygenfile:: video_controller.hpp
 
+.. doxygenfile:: volume_controller.hpp
+
 .. doxygenfile:: capture_controller.hpp
 
 

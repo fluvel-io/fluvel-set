@@ -16,12 +16,12 @@
 #include "fullscreen_image_control_bar.hpp"
 #include "mask_comparison_window.hpp"
 #include "raw_volume_dialog.hpp"
-#include "raw_volume_store.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
 #include "volume_3d_panel.hpp"
 #endif
+#include "volume_controller.hpp"
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
@@ -186,54 +186,6 @@ Drop classifyDrop(const QList<QUrl>& urls)
     return {};
 }
 
-/// Demo volume embedded in the application (see resources/data/MRHead.README.md).
-constexpr auto kDemoVolumePath = ":/data/MRHead.nrrd";
-
-/**
- * @brief Builds a synthetic volume (a sphere with a cavity and a box).
- *
- * Used when the embedded demo volume cannot be read.
- */
-fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
-{
-    size = std::max(size, 8);
-
-    fluvel_ip::VolumeOwner<std::uint8_t> volume(size, size, size, 20);
-
-    const double c = (size - 1) / 2.0;
-    const double outer = size * 0.36;
-    const double inner = size * 0.20;
-
-    for (int z = 0; z < size; ++z)
-    {
-        for (int y = 0; y < size; ++y)
-        {
-            for (int x = 0; x < size; ++x)
-            {
-                const double dx = x - c;
-                const double dy = y - c;
-                const double dz = z - c;
-                const double r2 = dx * dx + dy * dy + dz * dz;
-
-                std::uint8_t value = 20;
-
-                if (r2 <= inner * inner)
-                    value = 90; // cavity
-                else if (r2 <= outer * outer)
-                    value = 220; // shell
-
-                // Off-center box, to tell the three orientations apart.
-                if (x > size * 0.70 && y < size * 0.35 && z > size * 0.15 && z < size * 0.45)
-                    value = 160;
-
-                volume.at(x, y, z) = value;
-            }
-        }
-    }
-
-    return volume;
-}
-
 } // namespace
 
 VolumeWindow::VolumeWindow(QWidget* parent)
@@ -265,107 +217,17 @@ VolumeWindow::VolumeWindow(QWidget* parent)
     dropOverlay_->setStyleSheet("background-color: rgba(100, 150, 255, 40);");
     dropOverlay_->hide();
 
-    worker_ = std::make_unique<VolumeProcessingWorker>();
-
-    connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
-            [this](const ProcessedVolume& volume, quint64 generation)
-            {
-                // The volume may have been replaced since the request.
-                if (generation != requestedGeneration_)
-                    return;
-
-                processed_ = volume;
-
-                // The choice of the image only matters when the volume has been changed.
-                displayWidget_->setPreprocessingAvailable(processed_ && processed_ != volume_);
-
-                updateShownVolume(true);
-            });
-
-    connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
-            [this](const VolumeLevelSet& phi, quint64 generation)
-            {
-                // The volume may have been replaced since the request.
-                if (generation != requestedGeneration_)
-                {
-                    worker_->acknowledgeFrame();
-                    return;
-                }
-
-                lastPhi_ = phi;
-                updateExportAction();
-
-                axialView_->setLevelSet(phi);
-                coronalView_->setLevelSet(phi);
-                sagittalView_->setLevelSet(phi);
-                projectionView_->setLevelSet(phi);
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-                view3d_->setLevelSet(phi);
-
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-                // A new level set is a new image of the video, when the 3D view is the one recorded.
-                if (view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
-                    !view3dFrameTimer_->isActive())
-                    view3dFrameTimer_->start();
-#endif
-#endif
-
-                // The worker computes the next frame once this one is shown.
-                worker_->acknowledgeFrame();
-            });
-
-    connect(worker_.get(), &VolumeProcessingWorker::diagnosticsUpdated, this,
-            [this](const fluvel_ip::ContourDiagnostics& d, bool streaming, quint64 generation)
-            {
-                if (generation != requestedGeneration_)
-                    return;
-
-                if (streaming)
-                {
-                    iterationLabel_->setText(tr("Iteration %1").arg(d.stepCount));
-                    return;
-                }
-
-                iterationLabel_->setText(
-                    tr("Iteration %1 (%2), %3 s, inside mean %4, outside mean %5")
-                        .arg(d.stepCount)
-                        .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
-                        .arg(d.elapsedSec, 0, 'f', 2)
-                        .arg(d.meanInside.values().front())
-                        .arg(d.meanOutside.values().front()));
-            });
-
-    connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
-            [this](WorkerState state)
-            {
-                // The segmentation is prepared: the message of the preparation is no longer true.
-                // Another message (a failure, an export...) is not touched.
-                if (state == WorkerState::Ready &&
-                    statusBar()->currentMessage() == tr("Preparing the segmentation..."))
-                    statusBar()->clearMessage();
-
-                updateButtonState(state);
-                updateButtonIcons(state);
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-                followSegmentationState(state);
-#endif
-            });
-
-    connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
-            [this](quint64 generation, const QString& message)
-            {
-                if (generation != requestedGeneration_)
-                    return;
-
-                statusBar()->showMessage(tr("Segmentation failed: %1").arg(message));
-            });
+    // The state of the session; the window shows what it sends (see setupController()).
+    controller_ = new VolumeController(ApplicationSettings::instance().volumeSettings(), this);
 
     setupMenus();
     setupControlBar();
     setupDocks();
     setupCapture();
+    setupController();
 
-    loadDemoVolume();
+    if (controller_->loadDemoVolume())
+        setTitleFor(tr("MRHead (demo)"));
 
     QSettings settings;
 
@@ -583,10 +445,11 @@ void VolumeWindow::setupDocks()
                 [this](const DisplayConfig& display)
                 {
                     applyContourStyle(display.contour);
-
-                    // The image behind the contour may have changed.
-                    updateShownVolume(true);
                 });
+
+        // The image behind the contour may have changed.
+        connect(&settings, &ApplicationSettings::volumeDisplaySettingsChanged, controller_,
+                &VolumeController::onDisplaySettingsChanged);
 
         connect(displayWidget_, &VolumeDisplayWidget::displayConfigChanged, &settings,
                 &ApplicationSettings::setVolumeDisplayConfig);
@@ -868,84 +731,38 @@ void VolumeWindow::openFolder()
 
 bool VolumeWindow::loadFolderAt(const QString& folder)
 {
-    // A folder exported by a scanner holds DICOM images, which are not read as plain images.
-    if (dicom_loader::folderHoldsDicom(folder))
-        return loadDicomFolderAt(folder);
+    // Reading the headers of a long series of DICOM images takes a moment: the wait cursor is
+    // shown until a dialog appears (the choice of a series, the progress, an error).
+    setBusyCursor(true);
 
-    const QStringList files = volume_loader::imageFilesInFolder(folder);
-
-    if (files.isEmpty())
+    const auto chooseSeries = [this](const std::vector<dicom_loader::Series>& series)
     {
-        QMessageBox::warning(this, tr("Error"), tr("No supported image found in this folder."));
-        return false;
-    }
+        setBusyCursor(false);
+        return DicomSeriesDialog::ask(series, this);
+    };
 
-    return loadFiles(files, QFileInfo(folder).fileName());
-}
-
-bool VolumeWindow::loadDicomFolderAt(const QString& folder)
-{
-    // Reading the headers of a long series takes a moment.
-    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-    const dicom_loader::Scan scan = dicom_loader::scanFolder(folder);
-    QGuiApplication::restoreOverrideCursor();
-
-    if (!scan.error.isEmpty())
-    {
-        QMessageBox::warning(this, tr("Error"), scan.error);
-        return false;
-    }
-
-    if (scan.series.empty())
-    {
-        QMessageBox::warning(this, tr("Error"), tr("No supported image found in this folder."));
-        return false;
-    }
-
-    // The series that can be opened come first: when the first one cannot, none can.
-    if (!scan.series.front().canOpen())
-    {
-        QMessageBox::warning(this, tr("Error"), scan.series.front().problem);
-        return false;
-    }
-
-    const auto openable =
-        std::count_if(scan.series.begin(), scan.series.end(),
-                      [](const dicom_loader::Series& s)
-                      {
-                          return s.canOpen();
-                      });
-
-    int index = 0;
-
-    if (openable > 1)
-    {
-        const auto choice = DicomSeriesDialog::ask(scan.series, this);
-
-        if (!choice.has_value())
-            return false;
-
-        index = *choice;
-    }
-
-    const dicom_loader::Series& series = scan.series[static_cast<std::size_t>(index)];
-
-    return runLoad(
-        [&series](const volume_loader::ProgressCallback& progress)
+    const bool loaded = runLoad(
+        [this, &folder, &chooseSeries](const volume_loader::ProgressCallback& progress)
         {
-            return dicom_loader::loadSeries(series, progress);
-        },
-        series.description.isEmpty() ? QFileInfo(folder).fileName() : series.description);
+            return controller_->loadFolder(folder, chooseSeries,
+                                           [this, &progress](int done, int total)
+                                           {
+                                               setBusyCursor(false);
+                                               return progress(done, total);
+                                           });
+        });
+
+    setBusyCursor(false);
+    return loaded;
 }
 
 bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
 {
     return runLoad(
-        [&files](const volume_loader::ProgressCallback& progress)
+        [this, &files, &sourceName](const volume_loader::ProgressCallback& progress)
         {
-            return volume_loader::loadImageSeries(files, progress);
-        },
-        sourceName);
+            return controller_->loadImageSeries(files, sourceName, progress);
+        });
 }
 
 void VolumeWindow::showMaskComparison()
@@ -982,18 +799,11 @@ void VolumeWindow::openVolumeFile()
 
 bool VolumeWindow::loadVolumeFileAt(const QString& path)
 {
-    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
-    {
-        QMessageBox::warning(this, tr("Error"), problem);
-        return false;
-    }
-
     return runLoad(
-        [&path](const volume_loader::ProgressCallback& progress)
+        [this, &path](const volume_loader::ProgressCallback& progress)
         {
-            return volume_loader::loadVolumeFile(path, progress);
-        },
-        QFileInfo(path).fileName());
+            return controller_->loadVolumeFile(path, progress);
+        });
 }
 
 void VolumeWindow::openRawVolume()
@@ -1026,23 +836,17 @@ bool VolumeWindow::loadRawVolumeAt(const QString& path)
     // The parameters are always asked: nothing tells that a raw file was read as its author
     // meant. The dialog starts from those of the last loading, so that a wrong voxel type or
     // orientation is fixed without entering the sizes again.
-    const RawVolumeStore store;
-    const auto parameters = RawVolumeDialog::ask(path, store.parametersFor(path), this);
+    const auto parameters =
+        RawVolumeDialog::ask(path, controller_->previousRawParameters(path), this);
 
     if (!parameters.has_value())
         return false;
 
-    const bool loaded = runLoad(
-        [&path, &parameters](const volume_loader::ProgressCallback& progress)
+    return runLoad(
+        [this, &path, &parameters](const volume_loader::ProgressCallback& progress)
         {
-            return volume_loader::loadRaw(path, *parameters, progress);
-        },
-        QFileInfo(path).fileName());
-
-    if (loaded)
-        store.save(path, *parameters);
-
-    return loaded;
+            return controller_->loadRawVolume(path, *parameters, progress);
+        });
 }
 
 void VolumeWindow::openRecentEntry(const QString& entry)
@@ -1065,12 +869,7 @@ void VolumeWindow::openRecentEntry(const QString& entry)
     else if (kind == "raw")
         loaded = loadRawVolumeAt(path);
     else if (kind == "series")
-    {
-        if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
-            QMessageBox::warning(this, tr("Error"), problem);
-        else
-            loaded = loadFiles({path}, QFileInfo(path).fileName());
-    }
+        loaded = loadFiles({path}, QFileInfo(path).fileName());
 
     if (!loaded)
         return;
@@ -1081,15 +880,13 @@ void VolumeWindow::openRecentEntry(const QString& entry)
     recentVolumes_->add(entry);
 }
 
-bool VolumeWindow::runLoad(
-    const std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>& job,
-    const QString& sourceName)
+bool VolumeWindow::runLoad(const std::function<bool(const volume_loader::ProgressCallback&)>& job)
 {
     QProgressDialog progress(tr("Loading the volume..."), tr("Cancel"), 0, 100, this);
     progress.setWindowModality(Qt::WindowModal);
     progress.setMinimumDuration(400);
 
-    const auto result = job(
+    return job(
         [&progress](int done, int total)
         {
             progress.setMaximum(total);
@@ -1097,38 +894,38 @@ bool VolumeWindow::runLoad(
 
             return !progress.wasCanceled();
         });
+}
 
-    progress.close();
+void VolumeWindow::setBusyCursor(bool busy)
+{
+    if (busy == busyCursor_)
+        return;
 
-    if (result.cancelled)
-        return false;
+    busyCursor_ = busy;
 
-    if (!result.ok())
-    {
-        QMessageBox::warning(this, tr("Error"), result.error);
-        return false;
-    }
+    if (busy)
+        QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+    else
+        QGuiApplication::restoreOverrideCursor();
+}
 
-    setVolume(result.volume, result.geometry);
-
-    sourceName_ = sourceName;
-
+void VolumeWindow::onVolumeOpened(const QString& sourceName, const QString& note)
+{
     setTitleFor(sourceName);
 
-    const QString typeName = QString::fromLatin1(voxelTypeName(result.volume->type()));
+    const auto& volume = controller_->volume();
+    const QString typeName = QString::fromLatin1(voxelTypeName(volume->type()));
 
     QString message = tr("Volume loaded: %1 x %2 x %3, %4")
-                          .arg(result.volume->width())
-                          .arg(result.volume->height())
-                          .arg(result.volume->depth())
+                          .arg(volume->width())
+                          .arg(volume->height())
+                          .arg(volume->depth())
                           .arg(typeName);
 
-    if (!result.note.isEmpty())
-        message += QStringLiteral(" - ") + result.note;
+    if (!note.isEmpty())
+        message += QStringLiteral(" - ") + note;
 
     statusBar()->showMessage(message, 12000);
-
-    return true;
 }
 
 void VolumeWindow::setTitleFor(const QString& sourceName)
@@ -1136,25 +933,10 @@ void VolumeWindow::setTitleFor(const QString& sourceName)
     // The name of the application is added by Qt, as for the other sessions.
     setWindowTitle(QString("%1 - %2 x %3 x %4, %5")
                        .arg(sourceName)
-                       .arg(volume_->width())
-                       .arg(volume_->height())
-                       .arg(volume_->depth())
-                       .arg(QString::fromLatin1(voxelTypeName(volume_->type()))));
-}
-
-void VolumeWindow::loadDemoVolume()
-{
-    const auto result = volume_loader::loadVolumeFile(kDemoVolumePath);
-
-    if (result.ok())
-    {
-        setVolume(result.volume, result.geometry);
-        setTitleFor(tr("MRHead (demo)"));
-        return;
-    }
-
-    // The embedded volume cannot be read: start on a synthetic one instead.
-    setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)));
+                       .arg(controller_->volume()->width())
+                       .arg(controller_->volume()->height())
+                       .arg(controller_->volume()->depth())
+                       .arg(QString::fromLatin1(voxelTypeName(controller_->volume()->type()))));
 }
 
 void VolumeWindow::setupControlBar()
@@ -1243,19 +1025,8 @@ void VolumeWindow::setupControlBar()
             });
 
     // New algorithm settings are applied right away: the segmentation starts again.
-    connect(&ApplicationSettings::instance(), &ApplicationSettings::volumeSettingsChanged, this,
-            [this]
-            {
-                if (!volume_ || volume_->isEmpty())
-                    return;
-
-                worker_->cancel();
-                requestedGeneration_ = 0;
-                clearSegmentation();
-
-                // The worker prepares the volume again (downscale, noise) and sends it back.
-                initializeSegmentation();
-            });
+    connect(&ApplicationSettings::instance(), &ApplicationSettings::volumeSettingsChanged,
+            controller_, &VolumeController::onComputeSettingsChanged);
 
     // The buttons over a maximized view do the same as those of the control bar.
     focusControls_ = new FocusedViewControls(this);
@@ -1274,42 +1045,37 @@ void VolumeWindow::setupControlBar()
         button->setEnabled(false); // until the worker is ready
 
     const auto connectButtons = [this](AnimatedPushButton* button, AnimatedPushButton* focusButton,
-                                       void (VolumeProcessingWorker::*action)())
+                                       void (VolumeController::*action)())
     {
-        const auto run = [this, action]
-        {
-            (worker_.get()->*action)();
-        };
-
-        connect(button, &QPushButton::clicked, this, run);
-        connect(focusButton, &QPushButton::clicked, this, run);
+        connect(button, &QPushButton::clicked, controller_, action);
+        connect(focusButton, &QPushButton::clicked, controller_, action);
     };
 
-    connectButtons(restartButton_, focusBar->restartButton(), &VolumeProcessingWorker::restart);
-    connectButtons(togglePauseButton_, focusBar->pauseButton(),
-                   &VolumeProcessingWorker::togglePause);
-    connectButtons(stepButton_, focusBar->stepButton(), &VolumeProcessingWorker::step);
-    connectButtons(convergeButton_, focusBar->convergeButton(),
-                   &VolumeProcessingWorker::converge);
+    connectButtons(restartButton_, focusBar->restartButton(), &VolumeController::restart);
+    connectButtons(togglePauseButton_, focusBar->pauseButton(), &VolumeController::togglePause);
+    connectButtons(stepButton_, focusBar->stepButton(), &VolumeController::step);
+    connectButtons(convergeButton_, focusBar->convergeButton(), &VolumeController::converge);
 }
 
 void VolumeWindow::openSettingsDialog()
 {
     // A fresh dialog each time: it always starts from the settings in force.
     // The preview shows the slice that the cursor is on.
+    const auto& volume = controller_->volume();
+
     const int slice =
-        volume_ && !volume_->isEmpty() ? cursor_->sliceIndex(fluvel_ip::VolumeAxis::Axial) : 0;
+        volume && !volume->isEmpty() ? cursor_->sliceIndex(fluvel_ip::VolumeAxis::Axial) : 0;
 
     // The point of the views, in voxels of the volume as loaded (the views may show a smaller
     // volume, the one that the segmentation works on).
     std::array<int, 3> cursorVoxel{-1, -1, -1};
 
-    if (volume_ && !volume_->isEmpty() && shown_ && !shown_->isEmpty())
+    if (volume && !volume->isEmpty() && shown_ && !shown_->isEmpty())
     {
         const auto position = cursor_->position();
 
         const std::array<int, 3> shownSize{shown_->width(), shown_->height(), shown_->depth()};
-        const std::array<int, 3> loadedSize{volume_->width(), volume_->height(), volume_->depth()};
+        const std::array<int, 3> loadedSize{volume->width(), volume->height(), volume->depth()};
 
         for (std::size_t axis = 0; axis < 3; ++axis)
         {
@@ -1321,8 +1087,8 @@ void VolumeWindow::openSettingsDialog()
     }
 
     auto* dialog =
-        new VolumeSettingsDialog(ApplicationSettings::instance().volumeSettings().compute, volume_,
-                                 geometry_.orientation, slice, cursorVoxel, this);
+        new VolumeSettingsDialog(ApplicationSettings::instance().volumeSettings().compute, volume,
+                                 controller_->geometry().orientation, slice, cursorVoxel, this);
 
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 
@@ -1330,19 +1096,6 @@ void VolumeWindow::openSettingsDialog()
             &ApplicationSettings::instance(), &ApplicationSettings::setVolumeComputeSettings);
 
     dialog->open();
-}
-
-void VolumeWindow::initializeSegmentation()
-{
-    if (!volume_ || volume_->isEmpty())
-        return;
-
-    // The worker publishes the initial contour once ready: the slices show it.
-    requestedGeneration_ =
-        worker_->initialize(volume_, ApplicationSettings::instance().volumeSettings().compute);
-
-    iterationLabel_->clear();
-    statusBar()->showMessage(tr("Preparing the segmentation..."));
 }
 
 void VolumeWindow::updateButtonState(WorkerState state)
@@ -1412,20 +1165,6 @@ void VolumeWindow::updateButtonIcons(WorkerState state)
         togglePauseButton_->setAnimatedIcon(startResumeIcon_);
         focusBar->pauseButton()->setAnimatedIcon(startResumeIconFs_);
     }
-}
-
-void VolumeWindow::clearSegmentation()
-{
-    lastPhi_.reset();
-    updateExportAction();
-
-    axialView_->setLevelSet(nullptr);
-    coronalView_->setLevelSet(nullptr);
-    sagittalView_->setLevelSet(nullptr);
-    projectionView_->setLevelSet(nullptr);
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    view3d_->setLevelSet(nullptr);
-#endif
 }
 
 namespace
@@ -1679,12 +1418,12 @@ void VolumeWindow::followSegmentationState(WorkerState state)
 void VolumeWindow::updateExportAction()
 {
     if (exportMaskAct_)
-        exportMaskAct_->setEnabled(lastPhi_ != nullptr && volume_ != nullptr);
+        exportMaskAct_->setEnabled(controller_->hasSegmentation());
 }
 
 void VolumeWindow::exportMask()
 {
-    if (!lastPhi_ || !volume_)
+    if (!controller_->hasSegmentation())
         return;
 
     namespace vf = volume_formats;
@@ -1703,14 +1442,15 @@ void VolumeWindow::exportMask()
     filters << niftiFilter;
 
     // The mask is saved in the family of the volume that was read, NRRD for the others.
-    const QString lowerName = sourceName_.toLower();
+    const QString& sourceName = controller_->sourceName();
+    const QString lowerName = sourceName.toLower();
     const bool niftiSource =
         lowerName.endsWith(QLatin1String(".nii")) || lowerName.endsWith(QLatin1String(".nii.gz"));
 
     QString selectedFilter = niftiSource ? (compressed ? niftiGzFilter : niftiFilter) : nrrdFilter;
 
-    const QString baseName = sourceName_.isEmpty() ? QStringLiteral("volume")
-                                                   : QFileInfo(sourceName_).completeBaseName();
+    const QString baseName =
+        sourceName.isEmpty() ? QStringLiteral("volume") : QFileInfo(sourceName).completeBaseName();
 
     // "volume.nii.gz" has the complete base name "volume.nii": the second suffix goes too.
     const QString stem = baseName.endsWith(QLatin1String(".nii"), Qt::CaseInsensitive)
@@ -1759,63 +1499,9 @@ void VolumeWindow::exportMask()
         return;
     }
 
-    const auto& phi = *lastPhi_;
-
-    const int width = volume_->width();
-    const int height = volume_->height();
-    const int depth = volume_->depth();
-
-    if (phi.width() <= 0 || phi.height() <= 0 || phi.depth() <= 0 || phi.width() > width ||
-        phi.height() > height || phi.depth() > depth)
-        return;
-
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
 
-    // The level set can be smaller than the volume (downscale): each of its voxels covers a
-    // block of voxels, found as the views do (see VolumeSliceView::refreshContour()).
-    const auto indexMap = [](int volumeSize, int phiSize)
-    {
-        std::vector<int> map(static_cast<std::size_t>(volumeSize));
-        const double ratio = static_cast<double>(volumeSize) / phiSize;
-
-        for (int i = 0; i < volumeSize; ++i)
-            map[static_cast<std::size_t>(i)] = std::min(phiSize - 1, static_cast<int>(i / ratio));
-
-        return map;
-    };
-
-    const std::vector<int> mapX = indexMap(width, phi.width());
-    const std::vector<int> mapY = indexMap(height, phi.height());
-    const std::vector<int> mapZ = indexMap(depth, phi.depth());
-
-    std::vector<std::uint8_t> mask(static_cast<std::size_t>(width) * height * depth);
-    std::size_t next = 0;
-
-    for (int z = 0; z < depth; ++z)
-    {
-        for (int y = 0; y < height; ++y)
-        {
-            for (int x = 0; x < width; ++x)
-            {
-                // The inside region and its boundary are negative, the outside is positive.
-                const auto value = static_cast<std::int8_t>(
-                    phi.at(mapX[static_cast<std::size_t>(x)], mapY[static_cast<std::size_t>(y)],
-                           mapZ[static_cast<std::size_t>(z)]));
-
-                mask[next++] = value < 0 ? 1 : 0;
-            }
-        }
-    }
-
-    vf::MaskGeometry geometry;
-    geometry.width = width;
-    geometry.height = height;
-    geometry.depth = depth;
-    geometry.spacing = volume_->spacing();
-    geometry.orientation = geometry_.orientation;
-    geometry.origin = geometry_.origin;
-
-    const QString problem = vf::writeMask(path, *format, geometry, mask);
+    const QString problem = controller_->writeMask(path, *format);
 
     QGuiApplication::restoreOverrideCursor();
 
@@ -1825,19 +1511,116 @@ void VolumeWindow::exportMask()
         return;
     }
 
-    statusBar()->showMessage(tr("Segmentation exported: %1").arg(QDir::toNativeSeparators(path)), 12000);
+    statusBar()->showMessage(tr("Segmentation exported: %1").arg(QDir::toNativeSeparators(path)),
+                             12000);
 }
 
-void VolumeWindow::updateShownVolume(bool keepPosition)
+void VolumeWindow::setupController()
 {
-    const bool preprocessed = ApplicationSettings::instance().volumeSettings().display.background ==
-                              BackgroundImage::Preprocessed;
+    connect(controller_, &VolumeController::errorOccurred, this,
+            [this](const QString& message)
+            {
+                setBusyCursor(false);
+                QMessageBox::warning(this, tr("Error"), message);
+            });
 
-    const auto& wanted = (preprocessed && processed_) ? processed_ : volume_;
+    connect(controller_, &VolumeController::volumeOpened, this, &VolumeWindow::onVolumeOpened);
 
-    if (wanted == shown_)
+    connect(controller_, &VolumeController::volumeChanged, this,
+            [this]
+            {
+                if (!captureController_)
+                    return;
+
+                const auto& volume = controller_->volume();
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                // The video of the previous volume ends here.
+                if (captureController_->isRecording())
+                    captureController_->stopRecording();
+#endif
+                captureController_->setStreaming(volume && !volume->isEmpty());
+            });
+
+    connect(controller_, &VolumeController::shownVolumeChanged, this, &VolumeWindow::showVolume);
+
+    connect(controller_, &VolumeController::levelSetUpdated, this, &VolumeWindow::showLevelSet);
+
+    connect(controller_, &VolumeController::preprocessingAvailableChanged, displayWidget_,
+            &VolumeDisplayWidget::setPreprocessingAvailable);
+
+    connect(controller_, &VolumeController::diagnosticsUpdated, this,
+            &VolumeWindow::showDiagnostics);
+
+    connect(controller_, &VolumeController::segmentationPreparing, this,
+            [this]
+            {
+                iterationLabel_->clear();
+                statusBar()->showMessage(tr("Preparing the segmentation..."));
+            });
+
+    connect(controller_, &VolumeController::segmentationFailed, this,
+            [this](const QString& message)
+            {
+                statusBar()->showMessage(tr("Segmentation failed: %1").arg(message));
+            });
+
+    connect(controller_, &VolumeController::stateChanged, this,
+            [this](WorkerState state)
+            {
+                // The segmentation is prepared: the message of the preparation is no longer true.
+                // Another message (a failure, an export...) is not touched.
+                if (state == WorkerState::Ready &&
+                    statusBar()->currentMessage() == tr("Preparing the segmentation..."))
+                    statusBar()->clearMessage();
+
+                updateButtonState(state);
+                updateButtonIcons(state);
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                followSegmentationState(state);
+#endif
+            });
+}
+
+void VolumeWindow::showLevelSet(const VolumeLevelSet& phi)
+{
+    updateExportAction();
+
+    axialView_->setLevelSet(phi);
+    coronalView_->setLevelSet(phi);
+    sagittalView_->setLevelSet(phi);
+    projectionView_->setLevelSet(phi);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setLevelSet(phi);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    // A new level set is a new image of the video, when the 3D view is the one recorded.
+    if (phi && view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
+        !view3dFrameTimer_->isActive())
+        view3dFrameTimer_->start();
+#endif
+#endif
+}
+
+void VolumeWindow::showDiagnostics(const fluvel_ip::ContourDiagnostics& d, bool streaming)
+{
+    if (streaming)
+    {
+        iterationLabel_->setText(tr("Iteration %1").arg(d.stepCount));
         return;
+    }
 
+    iterationLabel_->setText(tr("Iteration %1 (%2), %3 s, inside mean %4, outside mean %5")
+                                 .arg(d.stepCount)
+                                 .arg(QString::fromLatin1(fluvel_ip::toString(d.stoppingStatus)))
+                                 .arg(d.elapsedSec, 0, 'f', 2)
+                                 .arg(d.meanInside.values().front())
+                                 .arg(d.meanOutside.values().front()));
+}
+
+void VolumeWindow::showVolume(std::shared_ptr<const AnyVolume> volume,
+                              const VolumeGeometry& geometry, bool keepPosition)
+{
     // The place of the cursor, as a share of each side of the volume.
     std::array<double, 3> share{0.5, 0.5, 0.5};
     const bool hadVolume = shown_ && !shown_->isEmpty();
@@ -1850,15 +1633,14 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
                  (position[2] + 0.5) / shown_->depth()};
     }
 
-    shown_ = wanted;
+    shown_ = std::move(volume);
 
-    // The preprocessed volume lies as the loaded one: the same geometry is shown.
-    axialView_->setVolume(shown_, geometry_.orientation);
-    coronalView_->setVolume(shown_, geometry_.orientation);
-    sagittalView_->setVolume(shown_, geometry_.orientation);
-    projectionView_->setVolume(shown_, geometry_.orientation);
+    axialView_->setVolume(shown_, geometry.orientation);
+    coronalView_->setVolume(shown_, geometry.orientation);
+    sagittalView_->setVolume(shown_, geometry.orientation);
+    projectionView_->setVolume(shown_, geometry.orientation);
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    view3d_->setVolume(shown_, geometry_.orientation);
+    view3d_->setVolume(shown_, geometry.orientation);
 #endif
 
     if (shown_ && !shown_->isEmpty())
@@ -1889,51 +1671,16 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
     }
 
     // The views forget the segmentation of the previous volume: they get the last one again.
-    if (lastPhi_)
+    if (const auto& phi = controller_->levelSet())
     {
-        axialView_->setLevelSet(lastPhi_);
-        coronalView_->setLevelSet(lastPhi_);
-        sagittalView_->setLevelSet(lastPhi_);
-        projectionView_->setLevelSet(lastPhi_);
+        axialView_->setLevelSet(phi);
+        coronalView_->setLevelSet(phi);
+        sagittalView_->setLevelSet(phi);
+        projectionView_->setLevelSet(phi);
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-        view3d_->setLevelSet(lastPhi_);
+        view3d_->setLevelSet(phi);
 #endif
     }
-}
-
-void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume,
-                             const VolumeGeometry& geometry)
-{
-    // A segmentation of the previous volume is abandoned, and its results are ignored.
-    worker_->cancel();
-    requestedGeneration_ = 0;
-
-    volume_ = std::move(volume);
-    geometry_ = geometry;
-    processed_.reset();
-    shown_.reset();
-
-    if (captureController_)
-    {
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-        // The video of the previous volume ends here.
-        if (captureController_->isRecording())
-            captureController_->stopRecording();
-#endif
-        captureController_->setStreaming(volume_ && !volume_->isEmpty());
-    }
-
-    // The name of the source is set by the loading, once the volume is shown.
-    sourceName_.clear();
-
-    clearSegmentation();
-
-    displayWidget_->setPreprocessingAvailable(false);
-
-    // The source volume is shown until the worker has prepared the volume to segment.
-    updateShownVolume(false);
-
-    initializeSegmentation();
 }
 
 void VolumeWindow::showWindowText(const fluvel_ip::VoxelWindow& window)

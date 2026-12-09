@@ -1,0 +1,438 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "volume_controller.hpp"
+
+#include "file_utils.hpp"
+#include "raw_volume_store.hpp"
+
+#include <QFileInfo>
+
+#include <algorithm>
+#include <cstdint>
+#include <utility>
+
+namespace fluvel
+{
+
+namespace
+{
+
+/// Demo volume embedded in the application (see resources/data/MRHead.README.md).
+constexpr auto kDemoVolumePath = ":/data/MRHead.nrrd";
+
+/**
+ * @brief Builds a synthetic volume (a sphere with a cavity and a box).
+ *
+ * Used when the embedded demo volume cannot be read.
+ */
+fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
+{
+    size = std::max(size, 8);
+
+    fluvel_ip::VolumeOwner<std::uint8_t> volume(size, size, size, 20);
+
+    const double c = (size - 1) / 2.0;
+    const double outer = size * 0.36;
+    const double inner = size * 0.20;
+
+    for (int z = 0; z < size; ++z)
+    {
+        for (int y = 0; y < size; ++y)
+        {
+            for (int x = 0; x < size; ++x)
+            {
+                const double dx = x - c;
+                const double dy = y - c;
+                const double dz = z - c;
+                const double r2 = dx * dx + dy * dy + dz * dz;
+
+                std::uint8_t value = 20;
+
+                if (r2 <= inner * inner)
+                    value = 90; // cavity
+                else if (r2 <= outer * outer)
+                    value = 220; // shell
+
+                // Off-center box, to tell the three orientations apart.
+                if (x > size * 0.70 && y < size * 0.35 && z > size * 0.15 && z < size * 0.45)
+                    value = 160;
+
+                volume.at(x, y, z) = value;
+            }
+        }
+    }
+
+    return volume;
+}
+
+} // namespace
+
+VolumeController::VolumeController(const VolumeSessionSettings& session, QObject* parent)
+    : QObject(parent)
+    , compute_(session.compute)
+    , display_(session.display)
+    , worker_(std::make_unique<VolumeProcessingWorker>())
+{
+    connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
+            [this](const ProcessedVolume& volume, quint64 generation)
+            {
+                // The volume may have been replaced since the request.
+                if (generation != requestedGeneration_)
+                    return;
+
+                processed_ = volume;
+
+                // The choice of the image only matters when the volume has been changed.
+                emit preprocessingAvailableChanged(processed_ && processed_ != volume_);
+
+                updateShownVolume(true);
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
+            [this](const VolumeLevelSet& phi, quint64 generation)
+            {
+                // The volume may have been replaced since the request.
+                if (generation == requestedGeneration_)
+                {
+                    lastPhi_ = phi;
+                    emit levelSetUpdated(phi);
+                }
+
+                // The worker computes the next frame once this one is shown: the receivers of
+                // the signal (direct connections) have shown it.
+                worker_->acknowledgeFrame();
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::diagnosticsUpdated, this,
+            [this](const fluvel_ip::ContourDiagnostics& d, bool streaming, quint64 generation)
+            {
+                if (generation == requestedGeneration_)
+                    emit diagnosticsUpdated(d, streaming);
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::stateChanged, this,
+            &VolumeController::stateChanged);
+
+    connect(worker_.get(), &VolumeProcessingWorker::initializationFailed, this,
+            [this](quint64 generation, const QString& message)
+            {
+                if (generation == requestedGeneration_)
+                    emit segmentationFailed(message);
+            });
+}
+
+VolumeController::~VolumeController() = default;
+
+bool VolumeController::loadVolumeFile(const QString& path,
+                                      const volume_loader::ProgressCallback& progress)
+{
+    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+    {
+        emit errorOccurred(problem);
+        return false;
+    }
+
+    return takeLoaded(volume_loader::loadVolumeFile(path, progress), QFileInfo(path).fileName());
+}
+
+bool VolumeController::loadRawVolume(const QString& path,
+                                     const volume_loader::RawParameters& parameters,
+                                     const volume_loader::ProgressCallback& progress)
+{
+    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+    {
+        emit errorOccurred(problem);
+        return false;
+    }
+
+    if (!takeLoaded(volume_loader::loadRaw(path, parameters, progress), QFileInfo(path).fileName()))
+        return false;
+
+    // Next time, the dialog starts from these parameters: a wrong voxel type or orientation is
+    // fixed without entering the sizes again.
+    RawVolumeStore().save(path, parameters);
+    return true;
+}
+
+bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& chooseSeries,
+                                  const volume_loader::ProgressCallback& progress)
+{
+    // A folder exported by a scanner holds DICOM images, which are not read as plain images.
+    if (!dicom_loader::folderHoldsDicom(folder))
+    {
+        const QStringList files = volume_loader::imageFilesInFolder(folder);
+
+        if (files.isEmpty())
+        {
+            emit errorOccurred(tr("No supported image found in this folder."));
+            return false;
+        }
+
+        return loadImageSeries(files, QFileInfo(folder).fileName(), progress);
+    }
+
+    const dicom_loader::Scan scan = dicom_loader::scanFolder(folder);
+
+    if (!scan.error.isEmpty())
+    {
+        emit errorOccurred(scan.error);
+        return false;
+    }
+
+    if (scan.series.empty())
+    {
+        emit errorOccurred(tr("No supported image found in this folder."));
+        return false;
+    }
+
+    // The series that can be opened come first: when the first one cannot, none can.
+    if (!scan.series.front().canOpen())
+    {
+        emit errorOccurred(scan.series.front().problem);
+        return false;
+    }
+
+    const auto openable = std::count_if(scan.series.begin(), scan.series.end(),
+                                        [](const dicom_loader::Series& s)
+                                        {
+                                            return s.canOpen();
+                                        });
+
+    int index = 0;
+
+    if (openable > 1 && chooseSeries)
+    {
+        const auto choice = chooseSeries(scan.series);
+
+        if (!choice.has_value())
+            return false;
+
+        index = *choice;
+    }
+
+    const dicom_loader::Series& series = scan.series[static_cast<std::size_t>(index)];
+
+    return takeLoaded(dicom_loader::loadSeries(series, progress), series.description.isEmpty()
+                                                                      ? QFileInfo(folder).fileName()
+                                                                      : series.description);
+}
+
+bool VolumeController::loadImageSeries(const QStringList& files, const QString& sourceName,
+                                       const volume_loader::ProgressCallback& progress)
+{
+    if (files.size() == 1)
+    {
+        if (const QString problem = file_utils::readableFileError(files.first());
+            !problem.isEmpty())
+        {
+            emit errorOccurred(problem);
+            return false;
+        }
+    }
+
+    return takeLoaded(volume_loader::loadImageSeries(files, progress), sourceName);
+}
+
+bool VolumeController::loadDemoVolume()
+{
+    const auto result = volume_loader::loadVolumeFile(kDemoVolumePath);
+
+    if (result.ok())
+    {
+        setVolume(result.volume, result.geometry);
+        return true;
+    }
+
+    // The embedded volume cannot be read: start on a synthetic one instead.
+    setVolume(std::make_shared<const AnyVolume>(makeTestVolume(96)), {});
+    return false;
+}
+
+std::optional<volume_loader::RawParameters>
+VolumeController::previousRawParameters(const QString& path) const
+{
+    return RawVolumeStore().parametersFor(path);
+}
+
+bool VolumeController::takeLoaded(const volume_loader::Result& result, const QString& sourceName)
+{
+    if (result.cancelled)
+        return false;
+
+    if (!result.ok())
+    {
+        emit errorOccurred(result.error);
+        return false;
+    }
+
+    setVolume(result.volume, result.geometry, sourceName);
+
+    emit volumeOpened(sourceName, result.note);
+    return true;
+}
+
+void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
+                                 const VolumeGeometry& geometry, const QString& sourceName)
+{
+    // A segmentation of the previous volume is abandoned, and its results are ignored.
+    worker_->cancel();
+    requestedGeneration_ = 0;
+
+    volume_ = std::move(volume);
+    geometry_ = geometry;
+    sourceName_ = sourceName;
+    processed_.reset();
+    shown_.reset();
+
+    emit volumeChanged();
+
+    clearSegmentation();
+
+    emit preprocessingAvailableChanged(false);
+
+    // The source volume is shown until the worker has prepared the volume to segment.
+    updateShownVolume(false);
+
+    initializeSegmentation();
+}
+
+QString VolumeController::writeMask(const QString& path, volume_formats::FileFormat format) const
+{
+    if (!hasSegmentation())
+        return tr("No segmentation available.");
+
+    const auto& phi = *lastPhi_;
+
+    const int width = volume_->width();
+    const int height = volume_->height();
+    const int depth = volume_->depth();
+
+    if (phi.width() <= 0 || phi.height() <= 0 || phi.depth() <= 0 || phi.width() > width ||
+        phi.height() > height || phi.depth() > depth)
+        return tr("No segmentation available.");
+
+    // The level set can be smaller than the volume (downscale): each of its voxels covers a
+    // block of voxels, found as the views do (see VolumeSliceView::refreshContour()).
+    const auto indexMap = [](int volumeSize, int phiSize)
+    {
+        std::vector<int> map(static_cast<std::size_t>(volumeSize));
+        const double ratio = static_cast<double>(volumeSize) / phiSize;
+
+        for (int i = 0; i < volumeSize; ++i)
+            map[static_cast<std::size_t>(i)] = std::min(phiSize - 1, static_cast<int>(i / ratio));
+
+        return map;
+    };
+
+    const std::vector<int> mapX = indexMap(width, phi.width());
+    const std::vector<int> mapY = indexMap(height, phi.height());
+    const std::vector<int> mapZ = indexMap(depth, phi.depth());
+
+    std::vector<std::uint8_t> mask(static_cast<std::size_t>(width) * height * depth);
+    std::size_t next = 0;
+
+    for (int z = 0; z < depth; ++z)
+    {
+        for (int y = 0; y < height; ++y)
+        {
+            for (int x = 0; x < width; ++x)
+            {
+                // The inside region and its boundary are negative, the outside is positive.
+                const auto value = static_cast<std::int8_t>(
+                    phi.at(mapX[static_cast<std::size_t>(x)], mapY[static_cast<std::size_t>(y)],
+                           mapZ[static_cast<std::size_t>(z)]));
+
+                mask[next++] = value < 0 ? 1 : 0;
+            }
+        }
+    }
+
+    volume_formats::MaskGeometry geometry;
+    geometry.width = width;
+    geometry.height = height;
+    geometry.depth = depth;
+    geometry.spacing = volume_->spacing();
+    geometry.orientation = geometry_.orientation;
+    geometry.origin = geometry_.origin;
+
+    return volume_formats::writeMask(path, format, geometry, mask);
+}
+
+void VolumeController::restart()
+{
+    worker_->restart();
+}
+
+void VolumeController::togglePause()
+{
+    worker_->togglePause();
+}
+
+void VolumeController::step()
+{
+    worker_->step();
+}
+
+void VolumeController::converge()
+{
+    worker_->converge();
+}
+
+void VolumeController::onComputeSettingsChanged(const VolumeComputeConfig& compute)
+{
+    compute_ = compute;
+
+    if (!volume_ || volume_->isEmpty())
+        return;
+
+    // New algorithm settings are applied right away: the segmentation starts again.
+    worker_->cancel();
+    requestedGeneration_ = 0;
+    clearSegmentation();
+
+    // The worker prepares the volume again (downscale, noise) and sends it back.
+    initializeSegmentation();
+}
+
+void VolumeController::onDisplaySettingsChanged(const DisplayConfig& display)
+{
+    display_ = display;
+
+    // The image behind the contour may have changed.
+    updateShownVolume(true);
+}
+
+void VolumeController::initializeSegmentation()
+{
+    if (!volume_ || volume_->isEmpty())
+        return;
+
+    // The worker publishes the initial contour once ready: the views show it.
+    requestedGeneration_ = worker_->initialize(volume_, compute_);
+
+    emit segmentationPreparing();
+}
+
+void VolumeController::clearSegmentation()
+{
+    lastPhi_.reset();
+    emit levelSetUpdated(nullptr);
+}
+
+void VolumeController::updateShownVolume(bool keepPosition)
+{
+    const bool preprocessed = display_.background == BackgroundImage::Preprocessed;
+
+    const auto& wanted = (preprocessed && processed_) ? processed_ : volume_;
+
+    if (wanted == shown_)
+        return;
+
+    shown_ = wanted;
+
+    // The preprocessed volume lies as the loaded one: the same geometry is shown.
+    emit shownVolumeChanged(shown_, geometry_, keepPosition);
+}
+
+} // namespace fluvel

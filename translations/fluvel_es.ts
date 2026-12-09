@@ -3354,6 +3354,21 @@ Puede que el flujo de la fuente se haya detenido o ya no esté disponible.</tran
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeController</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="169"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="186"/>
+        <source>No supported image found in this folder.</source>
+        <translation>No se ha encontrado ninguna imagen compatible en esta carpeta.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="314"/>
+        <source>No segmentation available.</source>
+        <translation>No hay ninguna segmentación disponible.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
@@ -4107,12 +4122,6 @@ Rueda para hacer zoom, arrastre con el botón central para desplazar y con el bo
         <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>Error</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
-        <source>No supported image found in this folder.</source>
-        <translation>No se ha encontrado ninguna imagen compatible en esta carpeta.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>

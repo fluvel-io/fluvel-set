@@ -3354,6 +3354,21 @@ De stream van de bron is mogelijk gestopt of niet meer beschikbaar.</translation
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeController</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="169"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="186"/>
+        <source>No supported image found in this folder.</source>
+        <translation>Geen ondersteunde afbeelding gevonden in deze map.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="314"/>
+        <source>No segmentation available.</source>
+        <translation>Geen segmentatie beschikbaar.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
@@ -4107,12 +4122,6 @@ Scrol om te zoomen, sleep met de middelste knop om te verschuiven en met rechts 
         <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>Fout</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
-        <source>No supported image found in this folder.</source>
-        <translation>Geen ondersteunde afbeelding gevonden in deze map.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>

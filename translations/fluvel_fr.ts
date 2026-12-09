@@ -3354,6 +3354,21 @@ Le flux de la source est peut-être bloqué ou devenu indisponible.</translation
     </message>
 </context>
 <context>
+    <name>fluvel::VolumeController</name>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="169"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="186"/>
+        <source>No supported image found in this folder.</source>
+        <translation>Aucune image prise en charge dans ce dossier.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="314"/>
+        <source>No segmentation available.</source>
+        <translation>Aucune segmentation disponible.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::VolumeDisplayWidget</name>
     <message>
         <location filename="../src/app/features/volume/volume_display_widget.cpp" line="50"/>
@@ -4107,12 +4122,6 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>Erreur</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
-        <source>No supported image found in this folder.</source>
-        <translation>Aucune image prise en charge dans ce dossier.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>

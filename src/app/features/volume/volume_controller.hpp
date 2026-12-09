@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#include "processing_worker_types.hpp"
+
+#ifndef Q_MOC_RUN
+#include "any_volume.hpp"
+#include "application_settings_types.hpp"
+#include "dicom_loader.hpp"
+#include "volume_geometry.hpp"
+#include "volume_loader.hpp"
+#include "volume_processing_worker.hpp"
+#include "volume_writer.hpp"
+#endif
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
+#include <functional>
+#include <memory>
+#include <optional>
+#include <vector>
+
+namespace fluvel
+{
+
+/**
+ * @brief Controller of the volume session.
+ *
+ * VolumeController is the bridge between the volume window and the volume backend, as
+ * ImageController is for the image session and VideoController for the video session. It holds
+ * the state of the session and has no widget:
+ * - loading a volume (files, folders, DICOM series, raw files), with its geometry
+ * - choosing the volume shown (the loaded one or the one prepared for the segmentation)
+ * - driving the active contour worker (restart, pause, step, converge)
+ * - writing the segmentation as a mask
+ *
+ * The window shows what the signals send and calls the slots on the actions of the user. What
+ * needs the user during a loading (a progress dialog, the choice of a DICOM series) is given as
+ * callbacks, so that the loading itself stays here.
+ *
+ * The voxels (AnyVolume) never depend on the geometry (VolumeGeometry): the views receive both.
+ *
+ * @note This class is intended to run in the Qt main thread.
+ */
+class VolumeController : public QObject
+{
+    Q_OBJECT
+
+public:
+    /// Chooses one of the series of a DICOM folder (several of them can be opened): its index,
+    /// or std::nullopt to cancel.
+    using SeriesChooser =
+        std::function<std::optional<int>(const std::vector<dicom_loader::Series>& series)>;
+
+    /**
+     * @brief Constructs the controller with the settings of the session.
+     */
+    explicit VolumeController(const VolumeSessionSettings& session, QObject* parent = nullptr);
+
+    ~VolumeController() override;
+
+    /**
+     * @name Loading
+     *
+     * A loading runs in the calling thread. On success the volume becomes the one of the session
+     * and volumeOpened() is emitted; on failure errorOccurred() is emitted. A loading cancelled
+     * through @p progress reports nothing.
+     *
+     * @return True when the volume was loaded.
+     * @{
+     */
+
+    /// Loads a volume file: NRRD, MetaImage, NIfTI or a DICOM file.
+    bool loadVolumeFile(const QString& path, const volume_loader::ProgressCallback& progress);
+
+    /// Loads a raw file, described by @p parameters, which are remembered for the next time.
+    bool loadRawVolume(const QString& path, const volume_loader::RawParameters& parameters,
+                       const volume_loader::ProgressCallback& progress);
+
+    /// Loads the images of a folder as slices, or one of its DICOM series (see SeriesChooser).
+    bool loadFolder(const QString& folder, const SeriesChooser& chooseSeries,
+                    const volume_loader::ProgressCallback& progress);
+
+    /// Loads images (or the pages of a single multi-page file) as slices.
+    bool loadImageSeries(const QStringList& files, const QString& sourceName,
+                         const volume_loader::ProgressCallback& progress);
+
+    /**
+     * @brief Loads the demo volume embedded in the application, or a synthetic one when it
+     *        cannot be read.
+     *
+     * @return True when the demo volume was loaded (false for the synthetic one).
+     */
+    bool loadDemoVolume();
+
+    /** @} */
+
+    /// Parameters a raw file was last loaded with, if any (see RawVolumeStore).
+    [[nodiscard]]
+    std::optional<volume_loader::RawParameters> previousRawParameters(const QString& path) const;
+
+    /**
+     * @brief Replaces the volume of the session.
+     *
+     * The segmentation of the previous volume is abandoned and the new one is prepared.
+     *
+     * @param volume The volume.
+     * @param geometry Where it lies relative to the patient.
+     * @param sourceName Where it comes from (file or folder name), for the name of the mask.
+     */
+    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
+                   const QString& sourceName = {});
+
+    /// The volume as loaded (null before the first one).
+    [[nodiscard]]
+    const std::shared_ptr<const AnyVolume>& volume() const noexcept
+    {
+        return volume_;
+    }
+
+    /// The volume shown: the loaded one, or the one prepared for the segmentation.
+    [[nodiscard]]
+    const std::shared_ptr<const AnyVolume>& shownVolume() const noexcept
+    {
+        return shown_;
+    }
+
+    [[nodiscard]]
+    const VolumeGeometry& geometry() const noexcept
+    {
+        return geometry_;
+    }
+
+    /// Where the volume comes from (file or folder name); empty for the demo volume.
+    [[nodiscard]]
+    const QString& sourceName() const noexcept
+    {
+        return sourceName_;
+    }
+
+    /// The last level set of the segmentation (null when there is none).
+    [[nodiscard]]
+    const VolumeLevelSet& levelSet() const noexcept
+    {
+        return lastPhi_;
+    }
+
+    /// True when there is a segmentation to write (see writeMask()).
+    [[nodiscard]]
+    bool hasSegmentation() const noexcept
+    {
+        return lastPhi_ != nullptr && volume_ != nullptr;
+    }
+
+    /**
+     * @brief Writes the inside of the contour as a volume of 0 and 1, with the size and the
+     *        geometry of the loaded volume.
+     *
+     * @return An empty string on success, else what went wrong.
+     */
+    [[nodiscard]]
+    QString writeMask(const QString& path, volume_formats::FileFormat format) const;
+
+    /// Start again from the initial contour, then run interactively.
+    void restart();
+
+    /// Pause the execution, or resume it.
+    void togglePause();
+
+    /// Advance by one iteration.
+    void step();
+
+    /// Run until a stopping condition.
+    void converge();
+
+    /// New computation settings: the segmentation starts again.
+    void onComputeSettingsChanged(const VolumeComputeConfig& compute);
+
+    /// New display settings: the volume shown may change.
+    void onDisplaySettingsChanged(const DisplayConfig& display);
+
+signals:
+    /// A loading failed.
+    void errorOccurred(const QString& message);
+
+    /**
+     * @brief A volume was loaded and is now the one of the session.
+     *
+     * @param sourceName Where it comes from.
+     * @param note What the user should know about it (empty when nothing).
+     */
+    void volumeOpened(const QString& sourceName, const QString& note);
+
+    /// The volume of the session was replaced (see setVolume()).
+    void volumeChanged();
+
+    /**
+     * @brief The volume to show changed.
+     *
+     * @param volume The volume shown (see shownVolume()).
+     * @param geometry Where it lies relative to the patient.
+     * @param keepPosition True when the views should keep the point they show (the same volume,
+     *                     prepared or not), false for a new volume.
+     */
+    void shownVolumeChanged(std::shared_ptr<const AnyVolume> volume,
+                            const fluvel::VolumeGeometry& geometry, bool keepPosition);
+
+    /// A new state of the segmentation; null when there is none (a new volume, new settings).
+    void levelSetUpdated(fluvel::VolumeLevelSet phi);
+
+    /// The volume prepared for the segmentation differs from the loaded one, or no longer.
+    void preprocessingAvailableChanged(bool available);
+
+    /// The segmentation of the volume is being prepared.
+    void segmentationPreparing();
+
+    /// The preparation of the segmentation failed.
+    void segmentationFailed(const QString& message);
+
+    /// The state of the worker changed.
+    void stateChanged(fluvel::WorkerState state);
+
+    /// Diagnostics of the segmentation (see VolumeProcessingWorker::diagnosticsUpdated()).
+    void diagnosticsUpdated(const fluvel_ip::ContourDiagnostics& diagnostics, bool streaming);
+
+private:
+    /// Makes the volume of a successful loading the one of the session.
+    bool takeLoaded(const volume_loader::Result& result, const QString& sourceName);
+
+    /// Asks the worker to prepare the segmentation of the volume.
+    void initializeSegmentation();
+
+    /// Forgets the segmentation.
+    void clearSegmentation();
+
+    /// Chooses the volume shown from the display settings.
+    void updateShownVolume(bool keepPosition);
+
+    VolumeComputeConfig compute_;
+    DisplayConfig display_;
+
+    std::shared_ptr<const AnyVolume> volume_;
+    VolumeGeometry geometry_;
+    QString sourceName_;
+
+    /// The volume that the algorithm works on, sent by the worker: volume_ itself, or the volume
+    /// prepared for it (downscaled, with noise, filtered).
+    std::shared_ptr<const AnyVolume> processed_;
+
+    /// The volume shown: volume_ or processed_.
+    std::shared_ptr<const AnyVolume> shown_;
+
+    VolumeLevelSet lastPhi_;
+
+    std::unique_ptr<VolumeProcessingWorker> worker_;
+
+    /// Generation of the last request to the worker: the results of older ones are ignored.
+    quint64 requestedGeneration_{0};
+};
+
+} // namespace fluvel
