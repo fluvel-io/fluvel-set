@@ -2438,6 +2438,76 @@ rtsp://192.168.1.110:1935/live</translation>
         <source>The file name suggests a voxel type that is not supported.</source>
         <translation>Der Dateiname deutet auf einen nicht unterstützten Voxeltyp hin.</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="90"/>
+        <source>DICOM (LPS)</source>
+        <translation>DICOM (LPS)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="91"/>
+        <source>RAS (3D Slicer, NIfTI)</source>
+        <translation>RAS (3D Slicer, NIfTI)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="92"/>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="93"/>
+        <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
+        <translation>Seite des Patienten, in deren Richtung jede Achse der Datei verläuft. DICOM und ITK verwenden LPS, 3D Slicer und NIfTI verwenden RAS.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>Left (L)</source>
+        <translation>Links (L)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>Right (R)</source>
+        <translation>Rechts (R)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <source>Back (P)</source>
+        <translation>Hinten (P)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <source>Front (A)</source>
+        <translation>Vorne (A)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <source>Feet (I)</source>
+        <translation>Füße (I)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <source>Head (S)</source>
+        <translation>Kopf (S)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="109"/>
+        <source>Orientation:</source>
+        <translation>Orientierung:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="110"/>
+        <source>x toward:</source>
+        <translation>x in Richtung:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
+        <source>y toward:</source>
+        <translation>y in Richtung:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="112"/>
+        <source>z toward:</source>
+        <translation>z in Richtung:</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::RightPanelToggleButton</name>

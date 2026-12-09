@@ -745,8 +745,8 @@ Result loadRaw(const QString& path, const RawParameters& p, const ProgressCallba
         return failure(QObject::tr("Cannot read %1: %2").arg(path, file.errorString()));
 
     FileSource source(file, path);
-    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {}, {},
-                            progress);
+    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {},
+                            p.orientation, progress);
 }
 
 Result loadNrrd(const QString& path, const ProgressCallback& progress)

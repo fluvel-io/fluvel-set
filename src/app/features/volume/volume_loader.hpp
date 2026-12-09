@@ -88,6 +88,9 @@ struct RawParameters
     /// Byte order of the voxels of 16 bits or more (false = little endian).
     bool bigEndian{false};
 
+    /// Side of the patient toward which each axis goes (a raw file does not say it).
+    VolumeOrientation orientation{};
+
     /// Size in bytes the file must have for these parameters.
     qint64 expectedFileSize() const
     {

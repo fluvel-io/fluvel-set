@@ -27,6 +27,9 @@ namespace fluvel
  * example "tooth_103x94x161_uint16.raw"). The dialog compares the size announced by the fields with
  * the size of the file and enables OK only when they match, which avoids loading a skewed volume
  * because of a wrong dimension.
+ *
+ * The orientation tells toward which side of the patient each axis goes. A preset (DICOM or RAS)
+ * fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
  */
 class RawVolumeDialog final : public QDialog
 {
@@ -53,6 +56,15 @@ private:
     void updateStatus();
     void updateByteOrderEnabled();
 
+    /// Orientation given by the three axis combo boxes.
+    VolumeOrientation orientation() const;
+
+    /// Fills the axis combo boxes from the selected preset (nothing for "Custom").
+    void applyOrientationPreset();
+
+    /// Selects the preset matching the axis combo boxes, or "Custom".
+    void updateOrientationPreset();
+
     qint64 fileSize_{0};
     bool unsupportedTypeSuspected_{false};
 
@@ -62,6 +74,10 @@ private:
     QSpinBox* headerSpin_{nullptr};
     QComboBox* typeCombo_{nullptr};
     QComboBox* byteOrderCombo_{nullptr};
+    QComboBox* orientationCombo_{nullptr};
+    QComboBox* xAxisCombo_{nullptr};
+    QComboBox* yAxisCombo_{nullptr};
+    QComboBox* zAxisCombo_{nullptr};
     QLabel* statusLabel_{nullptr};
     QDialogButtonBox* buttons_{nullptr};
 };

@@ -9,9 +9,11 @@
 #include <QFormLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include <array>
 #include <limits>
 
 namespace fluvel
@@ -27,6 +29,25 @@ QSpinBox* makeSizeSpin(QWidget* parent)
     spin->setGroupSeparatorShown(false);
     return spin;
 }
+
+/// Combo box choosing the direction of one axis: @p negative is stored as false, @p positive as
+/// true (the value of the matching VolumeOrientation field).
+QComboBox* makeAxisCombo(const QString& negative, const QString& positive, QWidget* parent)
+{
+    auto* combo = new QComboBox(parent);
+    combo->addItem(negative, false);
+    combo->addItem(positive, true);
+    return combo;
+}
+
+/// Presets of the orientation combo box, in the order of its items ("Custom" comes after them).
+/// DICOM is LPS: x toward the left, y toward the back, z toward the head.
+constexpr std::array<VolumeOrientation, 2> kOrientationPresets{
+    VolumeOrientation{false, false, true}, // DICOM (LPS)
+    VolumeOrientation{true, true, true},   // RAS
+};
+
+constexpr int kCustomOrientation = static_cast<int>(kOrientationPresets.size());
 
 } // namespace
 
@@ -65,6 +86,18 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     byteOrderCombo_->addItem(tr("Big endian"), true);
     byteOrderCombo_->setToolTip(tr("Order of the bytes of the voxels of 16 bits or more."));
 
+    orientationCombo_ = new QComboBox(this);
+    orientationCombo_->addItem(tr("DICOM (LPS)"));
+    orientationCombo_->addItem(tr("RAS (3D Slicer, NIfTI)"));
+    orientationCombo_->addItem(tr("Custom"));
+    orientationCombo_->setToolTip(tr("Side of the patient toward which each axis of the file "
+                                     "goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use "
+                                     "RAS."));
+
+    xAxisCombo_ = makeAxisCombo(tr("Left (L)"), tr("Right (R)"), this);
+    yAxisCombo_ = makeAxisCombo(tr("Back (P)"), tr("Front (A)"), this);
+    zAxisCombo_ = makeAxisCombo(tr("Feet (I)"), tr("Head (S)"), this);
+
     auto* form = new QFormLayout;
     form->addRow(tr("File:"), nameLabel);
     form->addRow(tr("Width:"), widthSpin_);
@@ -73,6 +106,10 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     form->addRow(tr("Header:"), headerSpin_);
     form->addRow(tr("Data type:"), typeCombo_);
     form->addRow(tr("Byte order:"), byteOrderCombo_);
+    form->addRow(tr("Orientation:"), orientationCombo_);
+    form->addRow(tr("x toward:"), xAxisCombo_);
+    form->addRow(tr("y toward:"), yAxisCombo_);
+    form->addRow(tr("z toward:"), zAxisCombo_);
 
     statusLabel_ = new QLabel(this);
     statusLabel_->setWordWrap(true);
@@ -104,9 +141,17 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     connect(typeCombo_, &QComboBox::currentIndexChanged, this,
             &RawVolumeDialog::updateByteOrderEnabled);
 
+    connect(orientationCombo_, &QComboBox::currentIndexChanged, this,
+            &RawVolumeDialog::applyOrientationPreset);
+
+    for (QComboBox* axis : {xAxisCombo_, yAxisCombo_, zAxisCombo_})
+        connect(axis, &QComboBox::currentIndexChanged, this,
+                &RawVolumeDialog::updateOrientationPreset);
+
     connect(buttons_, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons_, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
+    applyOrientationPreset();
     updateByteOrderEnabled();
     updateStatus();
 }
@@ -120,6 +165,7 @@ volume_loader::RawParameters RawVolumeDialog::parameters() const
     p.headerBytes = headerSpin_->value();
     p.type = static_cast<VoxelType>(typeCombo_->currentData().toInt());
     p.bigEndian = byteOrderCombo_->currentData().toBool();
+    p.orientation = orientation();
     return p;
 }
 
@@ -161,6 +207,46 @@ void RawVolumeDialog::updateByteOrderEnabled()
     // The byte order only matters for the voxels of 2 bytes or more.
     const auto type = static_cast<VoxelType>(typeCombo_->currentData().toInt());
     byteOrderCombo_->setEnabled(bytesPerVoxel(type) > 1);
+}
+
+VolumeOrientation RawVolumeDialog::orientation() const
+{
+    return {xAxisCombo_->currentData().toBool(), yAxisCombo_->currentData().toBool(),
+            zAxisCombo_->currentData().toBool()};
+}
+
+void RawVolumeDialog::applyOrientationPreset()
+{
+    const int index = orientationCombo_->currentIndex();
+
+    if (index < 0 || index >= kCustomOrientation)
+        return;
+
+    const VolumeOrientation& preset = kOrientationPresets[static_cast<std::size_t>(index)];
+
+    // The axes are set together: each change would otherwise select the preset again.
+    const QSignalBlocker blockX(xAxisCombo_);
+    const QSignalBlocker blockY(yAxisCombo_);
+    const QSignalBlocker blockZ(zAxisCombo_);
+
+    xAxisCombo_->setCurrentIndex(xAxisCombo_->findData(preset.xToRight));
+    yAxisCombo_->setCurrentIndex(yAxisCombo_->findData(preset.yToAnterior));
+    zAxisCombo_->setCurrentIndex(zAxisCombo_->findData(preset.zToSuperior));
+}
+
+void RawVolumeDialog::updateOrientationPreset()
+{
+    const VolumeOrientation current = orientation();
+    int index = kCustomOrientation;
+
+    for (std::size_t i = 0; i < kOrientationPresets.size(); ++i)
+    {
+        if (kOrientationPresets[i] == current)
+            index = static_cast<int>(i);
+    }
+
+    const QSignalBlocker block(orientationCombo_);
+    orientationCombo_->setCurrentIndex(index);
 }
 
 std::optional<volume_loader::RawParameters> RawVolumeDialog::ask(const QString& filePath,

@@ -40,8 +40,9 @@ enum class VoxelType
  *
  * Only the case where the axes are aligned with the patient is described: x runs along the
  * left-right axis, y along the front-back axis and z along the head-feet axis. The default value
- * (nothing set) is the one of the DICOM standard (x to the left, y to the back, z to the head),
- * which is also what a file without orientation is assumed to use.
+ * (nothing set) is x to the left, y to the back and z to the feet, which is what a file without
+ * orientation is assumed to use. The DICOM standard (LPS) differs from it on z, which goes toward
+ * the head: {false, false, true}.
  */
 struct VolumeOrientation
 {
