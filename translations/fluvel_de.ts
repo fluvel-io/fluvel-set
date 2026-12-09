@@ -1301,7 +1301,14 @@ R: %3  G: %4  B: %5</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="389"/>
+        <location filename="../src/app/core/image_controller.cpp" line="390"/>
+        <source>Hausdorff: —
+</source>
+        <translation>Hausdorff: —
+</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/image_controller.cpp" line="392"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1 %

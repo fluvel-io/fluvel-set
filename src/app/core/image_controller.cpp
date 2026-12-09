@@ -384,8 +384,11 @@ void ImageController::onDiagnosticsUpdated(const fluvel_ip::ContourDiagnostics& 
     }
 
     // The distance is a variation between two successive steps: it is NaN until
-    // the first measure, so the line is skipped instead of showing "nan".
-    if (!std::isnan(diag.hausdorffDistance))
+    // the first measure. The line is still shown, with a dash instead of "nan",
+    // so that the lines below it do not move when the first measure comes.
+    if (std::isnan(diag.hausdorffDistance))
+        s += tr("Hausdorff: —\n");
+    else
         s += QString(tr("Hausdorff: %1 %\n")).arg(diag.hausdorffDistance, 0, 'f', 2);
 
     // Time spent computing iterations (waits and pauses excluded).
