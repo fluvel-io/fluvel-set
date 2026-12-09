@@ -6,7 +6,9 @@
 #include "histogram_window.hpp"
 #include "image_mask_comparison_window.hpp"
 #include "image_processing_worker.hpp"
+#if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
 #include "video_window.hpp"
+#endif
 #ifdef FLUVEL_ENABLE_VOLUME_SESSION
 #include "volume_window.hpp"
 #endif
