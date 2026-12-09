@@ -2,11 +2,13 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "raw_volume_dialog.hpp"
+#include "icon_loader.hpp"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QFileInfo>
 #include <QFormLayout>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QSignalBlocker>
@@ -116,11 +118,22 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     statusLabel_->setMinimumHeight(statusLabel_->fontMetrics().lineSpacing() * 3);
     statusLabel_->setAlignment(Qt::AlignLeft | Qt::AlignTop);
 
+    // Same colors as the status disk of the camera in the video session.
+    matchIcon_ = il::createDisk(QColor::fromRgb(0x4FC98A));
+    mismatchIcon_ = il::createDisk(QColor::fromRgb(0xFF9F0A));
+
+    statusIcon_ = new QLabel(this);
+    statusIcon_->setAlignment(Qt::AlignCenter);
+
+    auto* statusLayout = new QHBoxLayout;
+    statusLayout->addWidget(statusIcon_, 0, Qt::AlignTop);
+    statusLayout->addWidget(statusLabel_, 1);
+
     buttons_ = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
 
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(form);
-    layout->addWidget(statusLabel_);
+    layout->addLayout(statusLayout);
     layout->addWidget(buttons_);
 
     // Pre-fill from the file name ("name_103x94x161_uint8.raw").
@@ -197,6 +210,11 @@ void RawVolumeDialog::updateStatus()
                                        "supported.");
 
     statusLabel_->setText(text);
+
+    // The disk has the height of a line of text, so that it stays beside the first line.
+    const int side = statusLabel_->fontMetrics().height();
+    statusIcon_->setPixmap((matches ? matchIcon_ : mismatchIcon_)
+                               .pixmap(QSize(side, side), devicePixelRatioF()));
 
     if (auto* ok = buttons_->button(QDialogButtonBox::Ok))
         ok->setEnabled(matches);

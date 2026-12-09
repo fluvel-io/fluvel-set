@@ -6,6 +6,7 @@
 #include "volume_loader.hpp"
 
 #include <QDialog>
+#include <QIcon>
 #include <QString>
 
 #include <optional>
@@ -26,7 +27,8 @@ namespace fluvel
  * be read from it. The fields are pre-filled from the file name when it contains them (for
  * example "tooth_103x94x161_uint16.raw"). The dialog compares the size announced by the fields with
  * the size of the file and enables OK only when they match, which avoids loading a skewed volume
- * because of a wrong dimension.
+ * because of a wrong dimension. A green disk shows that the sizes match, an orange one that they
+ * do not, like the status disk of the camera.
  *
  * The orientation tells toward which side of the patient each axis goes. A preset (DICOM or RAS)
  * fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
@@ -78,7 +80,10 @@ private:
     QComboBox* xAxisCombo_{nullptr};
     QComboBox* yAxisCombo_{nullptr};
     QComboBox* zAxisCombo_{nullptr};
+    QLabel* statusIcon_{nullptr};
     QLabel* statusLabel_{nullptr};
+    QIcon matchIcon_;
+    QIcon mismatchIcon_;
     QDialogButtonBox* buttons_{nullptr};
 };
 
