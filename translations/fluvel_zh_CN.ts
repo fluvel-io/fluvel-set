@@ -4,59 +4,59 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="26"/>
+        <location filename="../src/app/core/file_utils.cpp" line="27"/>
         <source>Image Files (%1)</source>
         <translation>图像文件 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="112"/>
+        <location filename="../src/app/core/file_utils.cpp" line="113"/>
         <source>File not found: %1</source>
         <translation>未找到文件：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="115"/>
+        <location filename="../src/app/core/file_utils.cpp" line="116"/>
         <source>%1 is not a file.</source>
         <translation>%1 不是文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="118"/>
+        <location filename="../src/app/core/file_utils.cpp" line="119"/>
         <source>Cannot read %1: permission denied.</source>
         <translation>无法读取 %1：权限被拒绝。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="184"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="51"/>
         <source>Video Files (%1)</source>
         <translation>视频文件 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="263"/>
-        <location filename="../src/app/core/file_utils.cpp" line="325"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="130"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="192"/>
         <source>Unspecified</source>
         <translation>未指定</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="16"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="17"/>
         <source>(0000, 0000)
 R: 888  G: 888  B: 888</source>
         <translation>(0000, 0000)
 R: 888  G: 888  B: 888</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="21"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="22"/>
         <source>(0000, 0000)
 Intensity: 888</source>
         <translation>(0000, 0000)
 强度：888</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="66"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="67"/>
         <source>(%1, %2)
 Intensity: %3</source>
         <translation>(%1, %2)
 强度：%3</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="72"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="73"/>
         <source>(%1, %2)
 R: %3  G: %4  B: %5</source>
         <translation>(%1, %2)
@@ -78,7 +78,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>自动调整</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="177"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="181"/>
         <source>None</source>
         <translation>无</translation>
     </message>
@@ -108,24 +108,24 @@ R: %3  G: %4  B: %5</translation>
         <translation> · 丢弃帧：%1% (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="695"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="697"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>体数据的尺寸必须为正数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="714"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1135"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="644"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="701"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="827"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="909"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="720"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1141"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="646"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="703"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="829"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="911"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>体数据过大（%1 x %2 x %3 体素）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="855"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1194"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="276"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="861"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1200"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 比预期的短。</translation>
     </message>
@@ -135,65 +135,65 @@ R: %3  G: %4  B: %5</translation>
         <translation>%1 的压缩数据已损坏。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="658"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="709"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="755"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="771"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="787"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="660"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="757"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="773"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="789"/>
         <source>Cannot open %1: %2</source>
         <translation>无法打开 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="821"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="863"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1104"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1197"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="295"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="827"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="869"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1110"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1203"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="673"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="743"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="761"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="777"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="817"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="822"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="900"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="675"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="763"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="779"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="819"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="824"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="902"/>
         <source>Cannot read %1: %2</source>
         <translation>无法读取 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="554"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="556"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
         <translation>文件中的 64 位浮点数已转换为 32 位。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="685"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="802"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="804"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>%1 的数据已压缩，此版本无法读取。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="716"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>文件有 %1 字节，但 %3 x %4 x %5 个 %6 位体素需要 %2 字节。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="734"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>文件大小与 %1 位体素相符。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="866"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="868"/>
         <source>Unsupported volume format: %1</source>
         <translation>不支持的体数据格式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="874"/>
         <source>No image to load.</source>
         <translation>没有要加载的图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="836"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="919"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="842"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="921"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 的尺寸为 %2 x %3，而第一张图像为 %4 x %5。所有图像的尺寸必须相同。</translation>
     </message>
@@ -214,84 +214,84 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_formats.cpp" line="497"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="730"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="729"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
         <translation>体数据必须是 3 维的，此体数据为 %1 维。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="591"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="590"/>
         <source>The end of the header was not found.</source>
         <translation>未找到文件头的结尾。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="856"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="855"/>
         <source>The file is too short to be a NIfTI file.</source>
         <translation>文件太短，不是 NIfTI 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="864"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="863"/>
         <source>The NIfTI-2 format is not supported.</source>
         <translation>不支持 NIfTI-2 格式。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="867"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="878"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="866"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="877"/>
         <source>This is not a NIfTI-1 file.</source>
         <translation>这不是 NIfTI-1 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="875"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="874"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
         <translation>不支持由一对文件（.hdr 和 .img）组成的 NIfTI 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="889"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="888"/>
         <source>The number of dimensions (%1) is not valid.</source>
         <translation>维数（%1）无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="899"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="898"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
         <translation>第 %1 维的大小无效（%2）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="904"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="903"/>
         <source>The files of more than 3 dimensions are not supported.</source>
         <translation>不支持超过 3 维的文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="949"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="948"/>
         <source>The voxel type (code %1) is not supported.</source>
         <translation>不支持体素类型（代码 %1）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="970"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="969"/>
         <source>The position of the voxels (%1) is not valid.</source>
         <translation>体素的位置（%1）无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="204"/>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="209"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="203"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="208"/>
         <source>Cannot write %1: %2</source>
         <translation>无法写入 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="226"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="225"/>
         <source>The data could not be compressed.</source>
         <translation>无法压缩数据。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="231"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="230"/>
         <source>This version cannot write compressed files.</source>
         <translation>此版本无法写入压缩文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="268"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="267"/>
         <source>The mask does not have the size of the volume.</source>
         <translation>掩码的大小与体数据不一致。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="275"/>
         <source>The volume is too large for this format.</source>
         <translation>体数据对于此格式来说太大。</translation>
     </message>
@@ -303,42 +303,42 @@ R: %3  G: %4  B: %5</translation>
         <translation>此版本构建时未包含 DICOM（GDCM）支持。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="279"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="285"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>DICOM 图像不是灰度图像：仅支持灰度图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="284"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="290"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>此序列的图像格式不受支持。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="404"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="410"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>此序列中有多幅图像位于同一位置（无法打开包含多个体数据的序列）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="416"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="422"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>切片间距不均匀（缺少切片？）：将使用平均间距。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="432"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="438"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>图像没有空间位置：切片按其编号顺序排列。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="561"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="570"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>数值已缩放（重缩放斜率和截距）：体数据由 32 位浮点数组成。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="730"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="736"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>图像为 MONOCHROME1（值越高越暗）：按存储原样显示。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="932"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="938"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>此序列的图像尺寸并不全部相同。</translation>
     </message>
@@ -346,349 +346,349 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::AboutDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="200"/>
         <source>About Fluvel Set</source>
         <translation>关于 Fluvel Set</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="231"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="236"/>
         <source>Version </source>
         <translation>版本 </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="246"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="272"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="277"/>
         <source>License</source>
         <translation>许可证</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
         <source>Documentation</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
         <source>Home</source>
         <translation>主页</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="331"/>
         <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; 是一款面向研究的应用程序，使用基于水平集（level-set）的主动轮廓方法分割图像、实时视频和 3D 体数据，专为快速、交互式的试验而设计。&lt;/p&gt;&lt;p&gt;它包含预处理工具和定量评估指标，是用于科研、教学和实验验证的自由软件。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="346"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;科学背景&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set 集成了多种基础的图像分割方法，包括离散水平集近似（Shi &amp; Karl, 2008）、基于区域的主动轮廓（Chan &amp; Vese, 2001）、各向异性扩散滤波（Perona &amp; Malik, 1990），以及使用标准重叠度量和距离度量对分割结果进行的定量评估。&lt;/p&gt;&lt;p&gt;这些方法在计算效率、拓扑灵活性和严谨的分割评估之间取得了平衡。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="369"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;本项目最初于 2010 年在图尔弗朗索瓦·拉伯雷大学计算机科学实验室（LIFAT）的模式识别与图像分析研究团队开发，属于医学影像硕士课程的一部分。&lt;/p&gt;&lt;p&gt;该项目已于 2024–2026 年进行了现代化改造和扩展。&lt;/p&gt;&lt;p&gt;联系方式：&lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="392"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="397"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;支持 Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set 是一个独立开发和维护的、面向研究的项目。&lt;/p&gt;&lt;p&gt;如果这款软件对您的研究、教学或实验有所帮助，您可以通过自愿捐赠来支持其持续开发。&lt;/p&gt;&lt;p&gt;您的支持有助于项目的长期维护、改进和未来扩展。&lt;/p&gt;&lt;p&gt;&lt;i&gt;所有功能均不受限制。捐赠完全出于自愿。&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="406"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="411"/>
         <source>Donate via PayPal</source>
         <translation>通过 PayPal 捐赠</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="445"/>
         <source>Overview</source>
         <translation>概览</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="446"/>
         <source>Scientific</source>
         <translation>科学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="447"/>
         <source>Author</source>
         <translation>作者</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="448"/>
         <source>Technical</source>
         <translation>技术</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="449"/>
         <source>Support</source>
         <translation>支持</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="594"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
         <source>Technical information</source>
         <translation>技术信息</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="607"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="605"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
         <source>Configuration directory</source>
         <translation>配置目录</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>图像格式支持由 Qt 图像格式插件提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>可用格式取决于 Qt 的安装情况和平台。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Read</source>
         <translation>读取</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
         <source>Write</source>
         <translation>写入</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
         <source>Media sources</source>
         <translation>媒体源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>媒体源支持由 Fluvel Set 和 Qt Multimedia 提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="658"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>可用功能取决于平台和多媒体后端。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="666"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="674"/>
         <source>Local video files</source>
         <translation>本地视频文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>Camera devices</source>
         <translation>摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="670"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
         <source>Video codecs: %1</source>
         <translation>视频编解码器：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="679"/>
         <source>Audio codecs: %1</source>
         <translation>音频编解码器：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>File formats: %1</source>
         <translation>文件格式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="685"/>
         <source>Video export</source>
         <translation>视频导出</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>视频导出由 FFmpeg 提供。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="681"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="690"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>可用的编码器取决于应用程序内置的 FFmpeg 构建、平台以及可用的硬件。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Encoders</source>
         <translation>编码器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Environment</source>
         <translation>环境</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
         <source>Qt (runtime)</source>
         <translation>Qt（运行时）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
         <source>Package</source>
         <translation>软件包</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
         <source>Build</source>
         <translation>构建</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
         <source>Git commit</source>
         <translation>Git 提交</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
         <source>Build type</source>
         <translation>构建类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
         <source>Build origin</source>
         <translation>构建来源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="734"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="743"/>
         <source>Build date (UTC)</source>
         <translation>构建日期 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="735"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="744"/>
         <source>Qt (build)</source>
         <translation>Qt（构建）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="736"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="745"/>
         <source>Compiler</source>
         <translation>编译器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="737"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="746"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="748"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="757"/>
         <source>Build fingerprint</source>
         <translation>构建指纹</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>体数据由 Fluvel Set 读取，分割结果可以写成掩码。图像序列和文件夹使用上面的图像格式。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>仅掩码（每个体素 8 位）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="539"/>
         <source>raw (sizes asked)</source>
         <translation>原始（需指定尺寸）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>Voxel types</source>
         <translation>体素类型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>is converted to float32</source>
         <translation>会转换为 float32</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>Compressed (gzip)</source>
         <translation>压缩 (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="555"/>
         <source>supported</source>
         <translation>支持</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>不支持（编译时未找到 zlib）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="514"/>
         <source>3D rendering</source>
         <translation>3D 渲染</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
         <source>available</source>
         <translation>可用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
         <source>not available in this build</source>
         <translation>此版本中不可用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="505"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
         <source>Features</source>
         <translation>功能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="616"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
         <source>Formats</source>
         <translation>格式</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="513"/>
         <source>Volume session</source>
         <translation>体数据会话</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
         <source>Camera source</source>
         <translation>相机源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
         <source>Media source</source>
         <translation>媒体源</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="618"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="624"/>
         <source>Images</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="523"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="528"/>
         <source>Volumes</source>
         <translation>体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>不支持（编译时未找到 GDCM）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>支持（简化模式，以 8 位显示）</translation>
     </message>
@@ -1094,77 +1094,77 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::DisplaySettingsWidget</name>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="29"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="30"/>
         <source>Image:</source>
         <translation>图像：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="30"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="31"/>
         <source>Source</source>
         <translation>原始</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="31"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="32"/>
         <source>Preprocessed</source>
         <translation>已预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="50"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="51"/>
         <source>Outer Contour</source>
         <translation>外轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="62"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="63"/>
         <source>Inner Contour</source>
         <translation>内轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="70"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="71"/>
         <source>Selfie Mirror</source>
         <translation>镜像（自拍）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="73"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="74"/>
         <source>Smooth Display</source>
         <translation>平滑显示</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="101"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="102"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="104"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="105"/>
         <source>Contrast</source>
         <translation>对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="95"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="96"/>
         <source>Auto contrast</source>
         <translation>自动对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="98"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="99"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="114"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="115"/>
         <source>Rendering:</source>
         <translation>渲染：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="123"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="124"/>
         <source>Overlay</source>
         <translation>叠加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="126"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="127"/>
         <source>Mini-map</source>
         <translation>小地图</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="129"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="130"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
@@ -1172,7 +1172,7 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::DragDropBehavior</name>
     <message>
-        <location filename="../src/app/ui/components/drag_drop_behavior.cpp" line="80"/>
+        <location filename="../src/app/ui/components/drag_drop_behavior.cpp" line="84"/>
         <source>Several files dropped: only the first one is opened.</source>
         <translation>拖入了多个文件：仅打开第一个。</translation>
     </message>
@@ -1315,24 +1315,24 @@ R: %3  G: %4  B: %5</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="392"/>
+        <location filename="../src/app/core/image_controller.cpp" line="395"/>
         <source>Compute time: %1 s
 </source>
         <translation>计算时间：%1 秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="439"/>
-        <location filename="../src/app/core/image_controller.cpp" line="453"/>
-        <location filename="../src/app/core/image_controller.cpp" line="455"/>
+        <location filename="../src/app/core/image_controller.cpp" line="442"/>
+        <location filename="../src/app/core/image_controller.cpp" line="456"/>
+        <location filename="../src/app/core/image_controller.cpp" line="458"/>
         <source>Speed: %1 it/s
 </source>
         <translation>速度：%1 次/秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="440"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
+        <location filename="../src/app/core/image_controller.cpp" line="443"/>
+        <location filename="../src/app/core/image_controller.cpp" line="460"/>
         <source>Contour: %1 pts</source>
         <translation>轮廓：%1 点</translation>
     </message>
@@ -1434,27 +1434,27 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="505"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="510"/>
         <source>Auto Fit</source>
         <translation>自动调整</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1098"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
         <source>Mirror On</source>
         <translation>镜像已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1098"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
         <source>Mirror Off</source>
         <translation>镜像已禁用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Smooth Display On</source>
         <translation>平滑显示已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
         <source>Smooth Display Off</source>
         <translation>平滑显示已禁用</translation>
     </message>
@@ -1462,59 +1462,59 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="105"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1100"/>
         <source>Run the active contour.</source>
         <translation>运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1115"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
         <source>Resume the active contour execution.</source>
         <translation>继续运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="116"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>使主动轮廓前进一次迭代。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1132"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1135"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>运行至结束，不显示中间步骤。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="200"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="199"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -1523,87 +1523,87 @@ or choose File → Open</source>
 或选择 文件 → 打开</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
         <source>&amp;Image</source>
         <translation>图像(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="262"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="269"/>
         <source>Switch to the image session.</source>
         <translation>切换到图像会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
         <source>Vo&amp;lume</source>
         <translation>体数据(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="287"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
         <source>Open a volume session.</source>
         <translation>打开体数据会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
         <source>&amp;Quit</source>
         <translation>退出(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="302"/>
         <source>&amp;Open...</source>
         <translation>打开(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="353"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="356"/>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>&amp;Histogram</source>
         <translation>直方图(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>显示当前图像的直方图。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="402"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="405"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>处理开始时自动开始录制。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="893"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="896"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="305"/>
         <source>Supported image formats: %1</source>
         <translation>支持的图像格式：%1</translation>
     </message>
@@ -1623,89 +1623,89 @@ or choose File → Open</source>
         <translation>打开视频会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="354"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
         <source>Application information, license and home page.</source>
         <translation>应用程序信息、许可证和主页。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="339"/>
         <source>&amp;Session</source>
         <translation>会话(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="350"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="715"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="718"/>
         <source>Open Image</source>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="970"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="975"/>
         <source>Information</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="872"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="875"/>
         <source>Opened image: %1</source>
         <translation>已打开图像：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="917"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="920"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1092"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1094"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>将主动轮廓重置为初始状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1111"/>
         <source>Suspend execution and display the current state.</source>
         <translation>暂停运行并显示当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="963"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="572"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="575"/>
         <source>No segmentation available.</source>
         <translation>没有可用的分割结果。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>&amp;Compare masks...</source>
         <translation>比较掩码(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="314"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>用 Dice 系数和轮廓之间的距离比较两个掩码（例如一个分割结果和一个参考）。</translation>
     </message>
@@ -1713,103 +1713,103 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="64"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>打开 NRRD、MetaImage 或 NIfTI 文件。值不为 0 的体素位于掩码内。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="69"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>公共体素数的两倍除以两个掩码的体素数之和（1 = 掩码相同，0 = 没有交集）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>公共体素数除以至少属于一个掩码的体素数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="76"/>
         <source>Volume of the first mask.</source>
         <translation>第一个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
         <source>Volume of the second mask.</source>
         <translation>第二个掩码的体积。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="78"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="80"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>一个掩码表面上的点到另一个掩码表面的最大距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="83"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>一个表面 95 % 的点到另一个表面的距离不超过该值（取较差的方向）：比豪斯多夫距离更不易受孤立点影响。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="85"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="87"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>表面之间的平均距离（双向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="72"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
         <source>Volume of mask 1:</source>
         <translation>掩码 1 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
         <source>Volume of mask 2:</source>
         <translation>掩码 2 的体积：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="84"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="86"/>
         <source>Mean surface distance:</source>
         <translation>平均表面距离：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="79"/>
         <source>Distance between the surfaces</source>
         <translation>表面之间的距离</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="94"/>
         <source>Loading the mask...</source>
         <translation>正在加载掩码...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="151"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="153"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>两个掩码的大小必须相同：%1 x %2 x %3 和 %4 x %5 x %6。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="143"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 体素，内部 %4 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="177"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
         <source>%1 voxels</source>
         <translation>%1 体素</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="181"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³（%2 体素）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="94"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="68"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>体数据：NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;所有文件 (*)</translation>
     </message>
@@ -1823,7 +1823,7 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="85"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="424"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="426"/>
         <source>No file. Drop one here or click Open...</source>
         <translation>没有文件。将文件拖放到此处，或单击“打开...”。</translation>
     </message>
@@ -1834,7 +1834,7 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="513"/>
         <source>Compare</source>
         <translation>比较</translation>
     </message>
@@ -1874,34 +1874,34 @@ or choose File → Open</source>
         <translation>时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="326"/>
         <source>Open mask %1</source>
         <translation>打开掩码 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="368"/>
         <source>The masks do not match</source>
         <translation>掩码不匹配</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="367"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="369"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 无法与另一个掩码比较：
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="399"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="401"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>两个掩码的体素间距必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="403"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="405"/>
         <source>The masks must have the same orientation.</source>
         <translation>两个掩码的方向必须相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="414"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>两个掩码在空间中的起始位置不同。</translation>
     </message>
@@ -1911,19 +1911,19 @@ or choose File → Open</source>
         <translation>打开...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="339"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="352"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="461"/>
         <source>Computing...</source>
         <translation>正在计算...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="225"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="542"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
@@ -1964,17 +1964,17 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MediaSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="67"/>
         <source>Open...</source>
         <translation>打开...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="70"/>
         <source>Select a local video file.</source>
         <translation>选择本地视频文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="85"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="87"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2005,85 +2005,85 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="443"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="445"/>
         <source>File / URL</source>
         <translation>文件 / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="527"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="529"/>
         <source>Opened video: %1</source>
         <translation>视频已打开：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="578"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="590"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="597"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="580"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="592"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="599"/>
         <source>Open Video File</source>
         <translation>打开视频文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="600"/>
         <source>Unsupported video format: %1</source>
         <translation>不支持的视频格式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="741"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="998"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="743"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1000"/>
         <source>Volume %1%</source>
         <translation>音量：%1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="772"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
         <source>Clear source history</source>
         <translation>清除源历史记录</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="879"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="881"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="883"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="885"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="897"/>
         <source>Resume playback</source>
         <translation>继续播放</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="896"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="898"/>
         <source>Resume from %1?</source>
         <translation>从 %1 继续播放？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="901"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="903"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="902"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="904"/>
         <source>Start over</source>
         <translation>从头开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
         <source>Muted</source>
         <translation>已静音</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
         <source>Unmuted</source>
         <translation>声音已开启</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1039"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1041"/>
         <source>Volume: %1%</source>
         <translation>音量：%1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="556"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="558"/>
         <source>Media error</source>
         <translation>多媒体错误</translation>
     </message>
@@ -2096,227 +2096,227 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>首选项</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="141"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="138"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="148"/>
         <source>System (%1)</source>
         <translation>系统 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="151"/>
         <source>English</source>
         <translation>英语</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="142"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="152"/>
         <source>French</source>
         <translation>法语</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="168"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="178"/>
         <source>The language change will take effect after restarting the application.</source>
         <translation>语言更改将在重启应用程序后生效。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="180"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
         <source>Snapshots</source>
         <translation>截图</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="258"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="268"/>
         <source>Append timestamp</source>
         <translation>添加时间戳</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="276"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
         <source>Convert to standard MP4 when recording ends</source>
         <translation>录制结束后转换为标准 MP4</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
         <source>MP4 files are recorded in a fragmented form so they stay playable after a crash. This option rewrites them as standard MP4 files when the recording ends, which improves compatibility with some players and editors. The conversion does not re-encode the video, but it rewrites the whole file: it takes extra time and extra disk writes, especially for long recordings.</source>
         <translation>MP4 文件以分片方式录制，以便在发生故障后仍可播放。此选项会在录制结束后将其重写为标准 MP4 文件，从而提高与某些播放器和编辑器的兼容性。转换不会重新编码视频，但会重写整个文件：需要额外的时间和更多的磁盘写入，对长时间录制尤其如此。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="207"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="271"/>
         <source>Browse...</source>
         <translation>浏览...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="210"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="220"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="310"/>
         <source>Directory:</source>
         <translation>目录：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="211"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="221"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="311"/>
         <source>Base name:</source>
         <translation>基本名称：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="212"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="222"/>
         <source>Format:</source>
         <translation>格式：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="215"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="225"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="314"/>
         <source>Preview:</source>
         <translation>预览：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="233"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="243"/>
         <source>Media playback</source>
         <translation>媒体播放</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="246"/>
         <source>Ask</source>
         <translation>询问</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="237"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="247"/>
         <source>Always resume</source>
         <translation>始终继续</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="238"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="248"/>
         <source>Never</source>
         <translation>从不</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="240"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="250"/>
         <source>What to do when a media file that was left unfinished is opened again. With &quot;Never&quot;, playback positions are not remembered.</source>
         <translation>重新打开未播放完的媒体文件时的处理方式。选择“从不”时，不会记住播放位置。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="254"/>
         <source>Resume playback:</source>
         <translation>继续播放：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
         <source>Video recording</source>
         <translation>视频录制</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="295"/>
         <source>Single file</source>
         <translation>单个文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="296"/>
         <source>Circular</source>
         <translation>循环</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="298"/>
         <source>Retention time:</source>
         <translation>保留时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
         <source> min</source>
         <translation> 分钟</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="303"/>
         <source>Segments:</source>
         <translation>分段：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="307"/>
         <source>Segment duration:</source>
         <translation>分段时长：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="302"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="312"/>
         <source>Codec:</source>
         <translation>编解码器：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="315"/>
         <source>Recording mode:</source>
         <translation>录制模式：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="342"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
         <source>Recording buffer</source>
         <translation>录制缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="348"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
         <source> GiB</source>
         <translation> GiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="365"/>
         <source>Stop recording</source>
         <translation>停止录制</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="368"/>
         <source>Discard oldest frames</source>
         <translation>丢弃最旧的帧</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="371"/>
         <source>Maximum RAM usage:</source>
         <translation>最大内存使用量：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="372"/>
         <source>Maximum temporary storage usage:</source>
         <translation>最大临时存储使用量：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="373"/>
         <source>When buffer is full:</source>
         <translation>缓冲区已满时：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="508"/>
         <source>Select snapshot directory</source>
         <translation>选择截图目录</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="490"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="517"/>
         <source>Select video recording directory</source>
         <translation>选择视频录制目录</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="609"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="637"/>
         <source>%1 min</source>
         <translation>%1 分钟</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="612"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="640"/>
         <source> %1 s</source>
         <translation> %1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="616"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="644"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="200"/>
         <source>Also save the segmentation mask</source>
         <translation>同时保存分割掩码</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="192"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="202"/>
         <source>Saves, next to each snapshot, the segmentation as a PNG image (255 inside the contour, 0 outside) named after it with a &quot;_mask&quot; suffix. The mask has the size of the image processed by the algorithm and does not depend on the display settings.</source>
         <translation>在每张快照旁边，将分割结果保存为同名并带“_mask”后缀的 PNG 图像（轮廓内为 255，轮廓外为 0）。掩码的大小与算法处理的图像相同，不受显示设置影响。</translation>
     </message>
@@ -2324,187 +2324,187 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::RawVolumeDialog</name>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="36"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="62"/>
         <source>Open raw volume</source>
         <translation>打开原始体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="51"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="77"/>
         <source> bytes</source>
         <translation> 字节</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="52"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="78"/>
         <source>Number of bytes to skip at the beginning of the file.</source>
         <translation>从文件开头跳过的字节数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="55"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="81"/>
         <source>8-bit unsigned</source>
         <translation>8 位无符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="82"/>
         <source>8-bit signed</source>
         <translation>8 位有符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="83"/>
         <source>16-bit unsigned</source>
         <translation>16 位无符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="58"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="84"/>
         <source>16-bit signed</source>
         <translation>16 位有符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="85"/>
         <source>32-bit unsigned</source>
         <translation>32 位无符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="86"/>
         <source>32-bit signed</source>
         <translation>32 位有符号</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="61"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="87"/>
         <source>32-bit float</source>
         <translation>32 位浮点</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="64"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="90"/>
         <source>Little endian (most files)</source>
         <translation>小端序（大多数文件）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="65"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="91"/>
         <source>Big endian</source>
         <translation>大端序</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="66"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="92"/>
         <source>Order of the bytes of the voxels of 16 bits or more.</source>
         <translation>16 位及以上体素的字节顺序。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="69"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="107"/>
         <source>File:</source>
         <translation>文件：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="70"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="116"/>
         <source>Width:</source>
         <translation>宽度：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="71"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="117"/>
         <source>Height:</source>
         <translation>高度：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="72"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="118"/>
         <source>Depth (number of slices):</source>
         <translation>深度（切片数）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="73"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="119"/>
         <source>Header:</source>
         <translation>文件头：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="74"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="120"/>
         <source>Data type:</source>
         <translation>数据类型：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="75"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="121"/>
         <source>Byte order:</source>
         <translation>字节顺序：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="140"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="217"/>
         <source>The sizes match the file (%1 bytes).</source>
         <translation>尺寸与文件匹配（%1 字节）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="144"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="221"/>
         <source>The sizes do not match the file: %1 bytes expected, %2 bytes in the file.</source>
         <translation>尺寸与文件不匹配：应为 %1 字节，文件为 %2 字节。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="150"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="227"/>
         <source>The file name suggests a voxel type that is not supported.</source>
         <translation>文件名表明了不受支持的体素类型。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="90"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="95"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="91"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="96"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="92"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="93"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
         <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>文件的每个轴所朝向的患者一侧。DICOM 和 ITK 使用 LPS，3D Slicer 和 NIfTI 使用 RAS。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
         <source>Left (L)</source>
         <translation>左 (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
         <source>Right (R)</source>
         <translation>右 (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="103"/>
         <source>Back (P)</source>
         <translation>后 (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="103"/>
         <source>Front (A)</source>
         <translation>前 (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="104"/>
         <source>Feet (I)</source>
         <translation>足 (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="104"/>
         <source>Head (S)</source>
         <translation>头 (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="109"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="122"/>
         <source>Orientation:</source>
         <translation>方向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="110"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="123"/>
         <source>x toward:</source>
         <translation>x 朝向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="124"/>
         <source>y toward:</source>
         <translation>y 朝向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="112"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="125"/>
         <source>z toward:</source>
         <translation>z 朝向：</translation>
     </message>
@@ -2530,313 +2530,313 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::SettingsDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="39"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="37"/>
         <source>Image session settings</source>
         <translation>图像会话设置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="97"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
         <source>Downscale</source>
         <translation>缩小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="98"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="559"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
         <source>Processing</source>
         <translation>处理</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="99"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="60"/>
         <source>Initialization</source>
         <translation>初始化</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="100"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="61"/>
         <source>Algorithm</source>
         <translation>算法</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="164"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
         <source>Shape</source>
         <translation>形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="168"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="170"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>鼠标中键：在矩形和椭圆之间切换</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="167"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
         <source>Rectangle</source>
         <translation>矩形</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="169"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Ellipse</source>
         <translation>椭圆</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="182"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="183"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>在图像上按住 Ctrl 并滚动鼠标滚轮可更改形状大小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="189"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="241"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
         <source> % image width</source>
         <translation>% 图像宽度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="193"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
         <source>Width: </source>
         <translation>宽度：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="213"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
         <source>Height: </source>
         <translation>高度：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="234"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Position (x,y)</source>
         <translation>位置 (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="235"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>将光标移到图像上以设置位置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
         <source> % image height</source>
         <translation>% 图像高度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
         <source>Active contour modification</source>
         <translation>修改主动轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Add</source>
         <translation>添加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>在图像上单击鼠标左键：添加形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Subtract</source>
         <translation>减去</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>在图像上单击鼠标右键：移除形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="295"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
         <source>Gaussian Noise</source>
         <translation>高斯噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>逐像素独立施加的加性（白）高斯噪声。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="356"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
         <source>Standard deviation.</source>
         <translation>标准差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="359"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
         <source>σ: </source>
         <translation>σ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>每个像素的脉冲噪声密度或概率。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="375"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
         <source>d: </source>
         <translation>d：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="486"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>White top-hat</source>
         <translation>白顶帽</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="488"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Black top-hat</source>
         <translation>黑顶帽</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>λ: </source>
         <translation>λ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>κ: </source>
         <translation>κ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="463"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="476"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="495"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>结构元素是以其原点为中心的正方形。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="466"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="479"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="500"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
         <source>SE size: </source>
         <translation>结构元素大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
         <source>Impulsive Noise</source>
         <translation>脉冲噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
         <source>Factor: </source>
         <translation>系数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>随机破坏像素。灰度图：椒盐噪声（黑色或白色像素）。彩色图：每个通道可被独立破坏。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
         <source>Speckle Noise</source>
         <translation>斑点噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="379"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>作用于像素强度的乘性噪声。基于伽马分布（常用于对成像系统中的斑点进行建模）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="403"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
         <source>Mean filter</source>
         <translation>均值滤波</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
         <source>Kernel size: </source>
         <translation>核大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
         <source>Median filter</source>
         <translation>中值滤波</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Perona-Malik 各向异性扩散</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>Iterations: </source>
         <translation>迭代次数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 1: </source>
         <translation>函数 1：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="451"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
         <source>Function 2: </source>
         <translation>函数 2：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
         <source>Opening</source>
         <translation>开运算</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
         <source>Closing</source>
         <translation>闭运算</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="483"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
         <source>Top-hat transform</source>
         <translation>顶帽变换</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="487"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>输入图像与开运算结果之间的差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="489"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>闭运算结果与输入图像之间的差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="552"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Linear</source>
         <translation>线性</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="553"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Edge preserving</source>
         <translation>保持边缘</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="554"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
         <source>Math morpho</source>
         <translation>数学形态学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="556"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Noise generators</source>
         <translation>噪声生成器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="557"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
         <source>Filters</source>
         <translation>滤波器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="564"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Time: </source>
         <translation>时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="565"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
         <source>Processing time</source>
         <translation>处理时间</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="817"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
@@ -2857,7 +2857,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="261"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2912,37 +2912,37 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="29"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="27"/>
         <source>Video session settings</source>
         <translation>视频会话设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="77"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="37"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>空间平滑 (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="78"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="38"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>运动自适应平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="57"/>
         <source>Preprocess</source>
         <translation>预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="58"/>
         <source>Algorithm</source>
         <translation>算法</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="118"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="72"/>
         <source>Downscale</source>
         <translation>缩小</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="82"/>
         <source>Factor: </source>
         <translation>系数：</translation>
     </message>
@@ -2950,27 +2950,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="214"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="162"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
         <source>Source: </source>
         <translation>来源：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="172"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>选择摄像头、视频文件或网络流。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="215"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>使用所选设置重新启动当前源。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="281"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="285"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2979,17 +2979,17 @@ or click Open...</source>
 或点击“打开”...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="936"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="949"/>
         <source>Started</source>
         <translation>已启动</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="993"/>
         <source>Stopped</source>
         <translation>已停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1012"/>
         <source>Source: %1
 
 %2</source>
@@ -2998,67 +2998,67 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1062"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
         <source>Start selected source.</source>
         <translation>启动所选源。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1074"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
         <source>Stop active source.</source>
         <translation>停止当前源。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="952"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="965"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1165"/>
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1010"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1023"/>
         <source>Source startup failed</source>
         <translation>启动源时出错</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1011"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1024"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>该源在 %1 秒内未产生任何有效帧。
 该源可能不可用或没有响应。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1028"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1041"/>
         <source>Source stream lost</source>
         <translation>源流丢失</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1029"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1042"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>已有 %1 秒未收到任何有效帧。
 源的流可能已停止或不再可用。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1073"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1086"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1083"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1096"/>
         <source>Starting...</source>
         <translation>正在启动...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1084"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1097"/>
         <source>Camera startup in progress.</source>
         <translation>摄像头正在启动。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="677"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="690"/>
         <source>No segmentation available.</source>
         <translation>没有可用的分割结果。</translation>
     </message>
@@ -3790,52 +3790,52 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="38"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="35"/>
         <source>Volume session settings</source>
         <translation>体数据会话设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="58"/>
         <source>Preprocess</source>
         <translation>预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="94"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="60"/>
         <source>Algorithm</source>
         <translation>算法</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="108"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="74"/>
         <source>Source</source>
         <translation>原始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="109"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="75"/>
         <source>Preprocessed</source>
         <translation>已预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="126"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>预处理前后体数据的一个轴向切片。每次更改时噪声都会重新生成。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="179"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="140"/>
         <source>Computing...</source>
         <translation>正在计算...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="197"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="158"/>
         <source>Slice %1 – %2 ms</source>
         <translation>切片 %1 – %2 毫秒</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="93"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="59"/>
         <source>Initialization</source>
         <translation>初始化</translation>
     </message>
@@ -3843,14 +3843,14 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="100"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>左键单击或拖动可移动三个视图中显示的点。
 滚轮缩放，中键拖动平移，右键拖动调整对比度。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="105"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="102"/>
         <source>Double-click to maximize the view.</source>
         <translation>双击以最大化视图。</translation>
     </message>
@@ -3858,344 +3858,344 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="461"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="463"/>
         <source>Axial</source>
         <translation>轴位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="462"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
         <source>Coronal</source>
         <translation>冠状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
         <source>Sagittal</source>
         <translation>矢状位</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="469"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="473"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>最大强度投影：沿每条体素线取最大值。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="485"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="506"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1905"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="508"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1942"/>
         <source>Intensity window</source>
         <translation>强度窗口</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D 视图无法显示此体数据：改为显示 MIP。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="705"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="707"/>
         <source>&amp;Display panel</source>
         <translation>显示面板(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="716"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="718"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="730"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>联动切片缩放(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="733"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>缩放一个切片视图时，另外两个视图同步缩放。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
         <source>Open image &amp;series...</source>
         <translation>打开图像序列(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="748"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>将多张图像（或一个多页 TIFF）加载为体数据，每张图像对应一个切片。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
         <source>Open &amp;folder...</source>
         <translation>打开文件夹(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="756"/>
         <source>Open &amp;volume file...</source>
         <translation>打开体数据文件(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="783"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="970"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="972"/>
         <source>Open volume file</source>
         <translation>打开体数据文件</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>已加载体数据：%1 x %2 x %3，%4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1144"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1153"/>
         <source>MRHead (demo)</source>
         <translation>MRHead（演示）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1168"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1361"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1177"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1370"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1169"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1362"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1178"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1371"/>
         <source>Run the active contour.</source>
         <translation>运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1172"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1377"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1181"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1175"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1378"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1184"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1387"/>
         <source>Resume the active contour execution.</source>
         <translation>继续运行主动轮廓。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1178"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1187"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1179"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1188"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>使主动轮廓前进一次迭代。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1186"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1187"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1196"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>运行至结束，不显示中间步骤。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1366"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1375"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1372"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1381"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1221"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1230"/>
         <source>Segmentation</source>
         <translation>分割</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1346"/>
         <source>Preparing the segmentation...</source>
         <translation>正在准备分割……</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1367"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1376"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>将主动轮廓重置为初始状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1373"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1382"/>
         <source>Suspend execution and display the current state.</source>
         <translation>暂停运行并显示当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="759"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
         <source>Open &amp;raw volume...</source>
         <translation>打开原始体数据(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="240"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="242"/>
         <source>Volume</source>
         <translation>体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="325"/>
         <source>Iteration %1</source>
         <translation>迭代 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="330"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>迭代 %1（%2），%3 秒，内部均值 %4，外部均值 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="358"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
         <source>Segmentation failed: %1</source>
         <translation>分割失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="763"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>加载体素原始文件。由于文件不包含尺寸和体素类型，需要手动输入。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="772"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="774"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="827"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="829"/>
         <source>Images (%1)</source>
         <translation>图像 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="832"/>
         <source>Open image series</source>
         <translation>打开图像序列</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="856"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="877"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="899"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="906"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="985"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1020"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1061"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1099"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1788"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="895"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="908"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1108"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1759"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="877"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="899"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
         <source>No supported image found in this folder.</source>
         <translation>此文件夹中未找到受支持的图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>原始体数据 (*.raw *.bin *.vol *.img *.dat);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1007"/>
         <source>Open raw volume</source>
         <translation>打开原始体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1079"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <source>Loading the volume...</source>
         <translation>正在加载体数据...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1079"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1924"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1961"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>体素 (%1, %2, %3)   值：%4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="793"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>导出分割（掩码）(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>将表面内部保存为体数据（内部为 1，外部为 0），几何信息与已加载的体数据相同。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1733"/>
         <source>Export segmentation</source>
         <translation>导出分割</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1759"/>
         <source>This version cannot write compressed files.</source>
         <translation>此版本无法写入压缩文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1792"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1829"/>
         <source>Segmentation exported: %1</source>
         <translation>已导出分割：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1492"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1501"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>分割开始时自动开始录制。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
         <source>&amp;Compare masks...</source>
         <translation>比较掩码(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="807"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>用 Dice 系数和表面之间的距离比较两个掩码（例如分割结果和参考）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="809"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="811"/>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="536"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="538"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>强度窗口：从黑到白所显示数值范围的宽度（W）和中心（L，窗位）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>将文件夹中的所有图像（或文件夹中的 DICOM 序列）加载为体数据。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="756"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>加载保存为 NRRD、MetaImage、NIfTI 或 DICOM 文件的体数据，其尺寸和体素类型由文件自身描述。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="966"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="968"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>体数据：NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;所有文件 (*)</translation>
     </message>

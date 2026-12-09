@@ -4,59 +4,59 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="26"/>
+        <location filename="../src/app/core/file_utils.cpp" line="27"/>
         <source>Image Files (%1)</source>
         <translation>画像ファイル (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="112"/>
+        <location filename="../src/app/core/file_utils.cpp" line="113"/>
         <source>File not found: %1</source>
         <translation>ファイルが見つかりません: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="115"/>
+        <location filename="../src/app/core/file_utils.cpp" line="116"/>
         <source>%1 is not a file.</source>
         <translation>%1 はファイルではありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="118"/>
+        <location filename="../src/app/core/file_utils.cpp" line="119"/>
         <source>Cannot read %1: permission denied.</source>
         <translation>%1 を読み取れません: アクセスが拒否されました。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="184"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="51"/>
         <source>Video Files (%1)</source>
         <translation>動画ファイル (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="263"/>
-        <location filename="../src/app/core/file_utils.cpp" line="325"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="130"/>
+        <location filename="../src/app/features/video/media_format_utils.cpp" line="192"/>
         <source>Unspecified</source>
         <translation>指定なし</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="16"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="17"/>
         <source>(0000, 0000)
 R: 888  G: 888  B: 888</source>
         <translation>(0000, 0000)
 R: 888  G: 888  B: 888</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="21"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="22"/>
         <source>(0000, 0000)
 Intensity: 888</source>
         <translation>(0000, 0000)
 強度：888</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="66"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="67"/>
         <source>(%1, %2)
 Intensity: %3</source>
         <translation>(%1, %2)
 強度：%3</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="72"/>
+        <location filename="../src/app/ui/components/pixel_info_overlay.cpp" line="73"/>
         <source>(%1, %2)
 R: %3  G: %4  B: %5</source>
         <translation>(%1, %2)
@@ -78,7 +78,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>自動フィット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="177"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="181"/>
         <source>None</source>
         <translation>なし</translation>
     </message>
@@ -108,24 +108,24 @@ R: %3  G: %4  B: %5</translation>
         <translation> · 破棄フレーム：%1% (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="695"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="697"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>ボリュームのサイズは正の値である必要があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="714"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1135"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="644"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="701"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="827"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="909"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="720"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1141"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="646"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="703"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="829"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="911"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>ボリュームが大きすぎます（%1 x %2 x %3 ボクセル）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="855"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1194"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="276"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="861"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1200"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 が想定より短いです。</translation>
     </message>
@@ -135,65 +135,65 @@ R: %3  G: %4  B: %5</translation>
         <translation>%1 の圧縮データが破損しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="658"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="709"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="755"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="771"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="787"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="660"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="757"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="773"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="789"/>
         <source>Cannot open %1: %2</source>
         <translation>%1 を開けません: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="821"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="863"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1104"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1197"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="295"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="827"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="869"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1110"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1203"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="673"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="743"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="761"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="777"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="817"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="822"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="900"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="675"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="763"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="779"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="819"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="824"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="902"/>
         <source>Cannot read %1: %2</source>
         <translation>%1 を読み取れません: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="554"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="556"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
         <translation>ファイルの 64 ビット浮動小数点数は 32 ビットに変換されました。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="685"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="802"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="804"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>%1 のデータは圧縮されており、このバージョンでは読み込めません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="716"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="718"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>ファイルは %1 バイトですが、%3 x %4 x %5 ボクセル（%6 ビット）には %2 バイトが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="732"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="734"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>ファイルサイズは %1 ビットのボクセルと一致します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="866"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="868"/>
         <source>Unsupported volume format: %1</source>
         <translation>サポートされていないボリューム形式です: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="874"/>
         <source>No image to load.</source>
         <translation>読み込む画像がありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="836"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="919"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="842"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="921"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 のサイズは %2 x %3 ですが、最初の画像は %4 x %5 です。すべての画像は同じサイズである必要があります。</translation>
     </message>
@@ -214,84 +214,84 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_formats.cpp" line="497"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="730"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="729"/>
         <source>The volume must have 3 dimensions, this one has %1.</source>
         <translation>ボリュームは 3 次元である必要がありますが、このボリュームは %1 次元です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="591"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="590"/>
         <source>The end of the header was not found.</source>
         <translation>ヘッダーの終わりが見つかりませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="856"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="855"/>
         <source>The file is too short to be a NIfTI file.</source>
         <translation>ファイルが短すぎて NIfTI ファイルではありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="864"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="863"/>
         <source>The NIfTI-2 format is not supported.</source>
         <translation>NIfTI-2 形式はサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="867"/>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="878"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="866"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="877"/>
         <source>This is not a NIfTI-1 file.</source>
         <translation>NIfTI-1 ファイルではありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="875"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="874"/>
         <source>The NIfTI files made of a pair (.hdr and .img) are not supported.</source>
         <translation>2 つのファイル (.hdr と .img) で構成される NIfTI ファイルはサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="889"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="888"/>
         <source>The number of dimensions (%1) is not valid.</source>
         <translation>次元数 (%1) が正しくありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="899"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="898"/>
         <source>The size along the dimension %1 is not valid (%2).</source>
         <translation>次元 %1 のサイズが正しくありません (%2)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="904"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="903"/>
         <source>The files of more than 3 dimensions are not supported.</source>
         <translation>4 次元以上のファイルはサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="949"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="948"/>
         <source>The voxel type (code %1) is not supported.</source>
         <translation>ボクセル型 (コード %1) はサポートされていません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_formats.cpp" line="970"/>
+        <location filename="../src/app/features/volume/volume_formats.cpp" line="969"/>
         <source>The position of the voxels (%1) is not valid.</source>
         <translation>ボクセルの位置 (%1) が正しくありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="204"/>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="209"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="203"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="208"/>
         <source>Cannot write %1: %2</source>
         <translation>%1 に書き込めません: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="226"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="225"/>
         <source>The data could not be compressed.</source>
         <translation>データを圧縮できませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="231"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="230"/>
         <source>This version cannot write compressed files.</source>
         <translation>このバージョンでは圧縮ファイルを書き出せません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="268"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="267"/>
         <source>The mask does not have the size of the volume.</source>
         <translation>マスクのサイズがボリュームと一致しません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="275"/>
         <source>The volume is too large for this format.</source>
         <translation>ボリュームがこの形式には大きすぎます。</translation>
     </message>
@@ -303,42 +303,42 @@ R: %3  G: %4  B: %5</translation>
         <translation>このバージョンは DICOM（GDCM）のサポートなしでビルドされています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="279"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="285"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>DICOM 画像がグレースケールではありません。グレースケール画像のみ対応しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="284"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="290"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>このシリーズの画像は未対応の形式です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="404"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="410"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>このシリーズの複数の画像が同じ位置にあります（複数のボリュームを含むシリーズは開けません）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="416"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="422"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>スライスが等間隔ではありません（スライスの欠落？）。平均間隔を使用します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="432"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="438"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>画像に空間内の位置情報がありません。スライスは番号順に並べられます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="561"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="570"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>値がスケーリングされました（リスケールの傾きと切片）。ボリュームは 32 ビット浮動小数点で構成されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="730"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="736"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>画像は MONOCHROME1（値が大きいほど暗い）です。保存されたままの状態で表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="932"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="938"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>このシリーズの画像のサイズがすべて同じではありません。</translation>
     </message>
@@ -346,349 +346,349 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::AboutDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="200"/>
         <source>About Fluvel Set</source>
         <translation>Fluvel Set について</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="231"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="236"/>
         <source>Version </source>
         <translation>バージョン </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="246"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="272"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="277"/>
         <source>License</source>
         <translation>ライセンス</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
         <source>Documentation</source>
         <translation>ドキュメント</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
         <source>Home</source>
         <translation>ホーム</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="331"/>
         <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; は、レベルセット法に基づく能動的輪郭モデルで画像、リアルタイム動画、3D ボリュームをセグメンテーションする研究向けアプリケーションで、素早く対話的に実験できるよう設計されています。&lt;/p&gt;&lt;p&gt;前処理ツールと定量的評価指標を備え、研究、教育、実験的検証のためのフリーソフトウェアです。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="346"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;科学的背景&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set は、離散レベルセット近似 (Shi &amp; Karl, 2008)、領域ベースの能動的輪郭 (Chan &amp; Vese, 2001)、異方性拡散フィルタリング (Perona &amp; Malik, 1990)、重なりと距離の標準的な指標によるセグメンテーション結果の定量的評価など、いくつかの基本的な画像セグメンテーション手法を統合しています。&lt;/p&gt;&lt;p&gt;これらの手法は、計算効率、位相的な柔軟性、厳密なセグメンテーション評価のバランスを提供します。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="369"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;このプロジェクトは、2010 年にトゥール市のフランソワ・ラブレー大学情報科学研究所 (LIFAT) のパターン認識・画像解析研究チームで、医用画像修士課程の一環として開発されました。&lt;/p&gt;&lt;p&gt;2024–2026 年に刷新・拡張されました。&lt;/p&gt;&lt;p&gt;連絡先：&lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="392"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="397"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set を支援する&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set は、研究を目的とした独立プロジェクトとして開発・保守されています。&lt;/p&gt;&lt;p&gt;このソフトウェアが研究、教育、実験のお役に立てた場合は、任意の寄付で継続的な開発を支援していただけます。&lt;/p&gt;&lt;p&gt;皆様の支援は、プロジェクトの長期的な保守、改善、将来の拡張に役立てられます。&lt;/p&gt;&lt;p&gt;&lt;i&gt;機能の制限は一切ありません。寄付はまったくの任意です。&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="406"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="411"/>
         <source>Donate via PayPal</source>
         <translation>PayPal で寄付</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="445"/>
         <source>Overview</source>
         <translation>概要</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="441"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="446"/>
         <source>Scientific</source>
         <translation>科学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="442"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="447"/>
         <source>Author</source>
         <translation>作者</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="443"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="448"/>
         <source>Technical</source>
         <translation>技術</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="449"/>
         <source>Support</source>
         <translation>サポート</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="594"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
         <source>Technical information</source>
         <translation>技術情報</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="607"/>
         <source>Application</source>
         <translation>アプリケーション</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="605"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="608"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
         <source>Configuration directory</source>
         <translation>設定ディレクトリ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="621"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>画像形式のサポートは、Qt の画像形式プラグインによって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>利用可能な形式は、Qt のインストール状況とプラットフォームによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Read</source>
         <translation>読み取り</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
         <source>Write</source>
         <translation>書き込み</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="646"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
         <source>Media sources</source>
         <translation>メディアソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>メディアソースのサポートは、Fluvel Set と Qt Multimedia によって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="650"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="658"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>利用可能な機能は、プラットフォームとマルチメディアバックエンドによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="666"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="674"/>
         <source>Local video files</source>
         <translation>ローカル動画ファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>Camera devices</source>
         <translation>カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="670"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
         <source>Video codecs: %1</source>
         <translation>ビデオコーデック：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="671"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="679"/>
         <source>Audio codecs: %1</source>
         <translation>オーディオコーデック：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
         <source>File formats: %1</source>
         <translation>ファイル形式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="512"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="685"/>
         <source>Video export</source>
         <translation>動画のエクスポート</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>動画のエクスポートは FFmpeg によって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="681"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="690"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>利用可能なエンコーダは、アプリケーションに同梱された FFmpeg のビルド、プラットフォーム、および利用可能なハードウェアによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Encoders</source>
         <translation>エンコーダ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Environment</source>
         <translation>環境</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
         <source>Qt (runtime)</source>
         <translation>Qt (実行時)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
         <source>Package</source>
         <translation>パッケージ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
         <source>Type</source>
         <translation>種類</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="721"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
         <source>Build</source>
         <translation>ビルド</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="731"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
         <source>Git commit</source>
         <translation>Git コミット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
         <source>Build type</source>
         <translation>ビルドの種類</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
         <source>Build origin</source>
         <translation>ビルドの出所</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="734"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="743"/>
         <source>Build date (UTC)</source>
         <translation>ビルド日 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="735"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="744"/>
         <source>Qt (build)</source>
         <translation>Qt (ビルド)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="736"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="745"/>
         <source>Compiler</source>
         <translation>コンパイラ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="737"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="746"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="748"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="757"/>
         <source>Build fingerprint</source>
         <translation>ビルドのフィンガープリント</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>ボリュームは Fluvel Set が読み込み、セグメンテーション結果はマスクとして書き出せます。画像シリーズとフォルダーは上の画像形式を使います。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>マスクのみ（1 ボクセルあたり 8 ビット）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="539"/>
         <source>raw (sizes asked)</source>
         <translation>生データ（サイズを指定）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
         <source>Voxel types</source>
         <translation>ボクセルの型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
         <source>is converted to float32</source>
         <translation>は float32 に変換されます</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>Compressed (gzip)</source>
         <translation>圧縮 (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="542"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="549"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="555"/>
         <source>supported</source>
         <translation>対応</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>非対応（ビルド時に zlib が見つかりませんでした）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="509"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="514"/>
         <source>3D rendering</source>
         <translation>3D レンダリング</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
         <source>available</source>
         <translation>利用可能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
         <source>not available in this build</source>
         <translation>このビルドでは利用できません</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="505"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
         <source>Features</source>
         <translation>機能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="616"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
         <source>Formats</source>
         <translation>形式</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="513"/>
         <source>Volume session</source>
         <translation>ボリュームセッション</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
         <source>Camera source</source>
         <translation>カメラソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="511"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
         <source>Media source</source>
         <translation>メディアソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="618"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="624"/>
         <source>Images</source>
         <translation>画像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="523"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="528"/>
         <source>Volumes</source>
         <translation>ボリューム</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="637"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>非対応（ビルド時に GDCM が見つかりませんでした）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>対応（簡易モード、8 ビットで表示）</translation>
     </message>
@@ -1094,77 +1094,77 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::DisplaySettingsWidget</name>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="29"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="30"/>
         <source>Image:</source>
         <translation>画像：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="30"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="31"/>
         <source>Source</source>
         <translation>元画像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="31"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="32"/>
         <source>Preprocessed</source>
         <translation>前処理済み</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="50"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="51"/>
         <source>Outer Contour</source>
         <translation>外側の輪郭</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="62"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="63"/>
         <source>Inner Contour</source>
         <translation>内側の輪郭</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="70"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="71"/>
         <source>Selfie Mirror</source>
         <translation>ミラー (自撮り)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="73"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="74"/>
         <source>Smooth Display</source>
         <translation>スムーズ表示</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="101"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="102"/>
         <source>Brightness</source>
         <translation>明るさ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="104"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="105"/>
         <source>Contrast</source>
         <translation>コントラスト</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="95"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="96"/>
         <source>Auto contrast</source>
         <translation>自動コントラスト</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="98"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="99"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="114"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="115"/>
         <source>Rendering:</source>
         <translation>レンダリング：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="123"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="124"/>
         <source>Overlay</source>
         <translation>オーバーレイ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="126"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="127"/>
         <source>Mini-map</source>
         <translation>ミニマップ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="129"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="130"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
@@ -1172,7 +1172,7 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::DragDropBehavior</name>
     <message>
-        <location filename="../src/app/ui/components/drag_drop_behavior.cpp" line="80"/>
+        <location filename="../src/app/ui/components/drag_drop_behavior.cpp" line="84"/>
         <source>Several files dropped: only the first one is opened.</source>
         <translation>複数のファイルがドロップされました。最初のファイルのみ開きます。</translation>
     </message>
@@ -1315,24 +1315,24 @@ R: %3  G: %4  B: %5</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="392"/>
+        <location filename="../src/app/core/image_controller.cpp" line="395"/>
         <source>Compute time: %1 s
 </source>
         <translation>計算時間：%1 秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="439"/>
-        <location filename="../src/app/core/image_controller.cpp" line="453"/>
-        <location filename="../src/app/core/image_controller.cpp" line="455"/>
+        <location filename="../src/app/core/image_controller.cpp" line="442"/>
+        <location filename="../src/app/core/image_controller.cpp" line="456"/>
+        <location filename="../src/app/core/image_controller.cpp" line="458"/>
         <source>Speed: %1 it/s
 </source>
         <translation>速度：%1 回/秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="440"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
+        <location filename="../src/app/core/image_controller.cpp" line="443"/>
+        <location filename="../src/app/core/image_controller.cpp" line="460"/>
         <source>Contour: %1 pts</source>
         <translation>輪郭：%1 点</translation>
     </message>
@@ -1434,27 +1434,27 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="505"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="510"/>
         <source>Auto Fit</source>
         <translation>自動フィット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1098"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
         <source>Mirror On</source>
         <translation>ミラーを有効にしました</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1098"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
         <source>Mirror Off</source>
         <translation>ミラーを無効にしました</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Smooth Display On</source>
         <translation>スムーズ表示を有効にしました</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
         <source>Smooth Display Off</source>
         <translation>スムーズ表示を無効にしました</translation>
     </message>
@@ -1462,59 +1462,59 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1093"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="105"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="107"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1095"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1100"/>
         <source>Run the active contour.</source>
         <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1115"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
         <source>Resume the active contour execution.</source>
         <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1119"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="116"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1132"/>
         <source>Converge</source>
         <translation>収束</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="130"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1135"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="200"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="199"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -1523,87 +1523,87 @@ or choose File → Open</source>
 または [ファイル] → [開く] を選択</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
         <source>&amp;Image</source>
         <translation>画像(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="262"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="270"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="269"/>
         <source>Switch to the image session.</source>
         <translation>画像セッションに切り替えます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
         <source>Vo&amp;lume</source>
         <translation>ボリューム(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="287"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
         <source>Open a volume session.</source>
         <translation>ボリュームセッションを開きます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
         <source>&amp;Quit</source>
         <translation>終了(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="302"/>
         <source>&amp;Open...</source>
         <translation>開く(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="353"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="356"/>
         <source>&amp;Analysis</source>
         <translation>解析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>&amp;Histogram</source>
         <translation>ヒストグラム(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>表示中の画像のヒストグラムを表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>&amp;About</source>
         <translation>バージョン情報(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="402"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="405"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>処理の開始時に録画を自動的に開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="893"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="896"/>
         <source>Image</source>
         <translation>画像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="305"/>
         <source>Supported image formats: %1</source>
         <translation>サポートされている画像形式：%1</translation>
     </message>
@@ -1623,89 +1623,89 @@ or choose File → Open</source>
         <translation>動画セッションを開きます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="351"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="354"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
         <source>Application information, license and home page.</source>
         <translation>アプリケーション情報、ライセンス、ホームページ。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="339"/>
         <source>&amp;Session</source>
         <translation>セッション(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="350"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="715"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="718"/>
         <source>Open Image</source>
         <translation>画像を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="970"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="975"/>
         <source>Information</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="872"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="875"/>
         <source>Opened image: %1</source>
         <translation>画像を開きました：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="917"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="920"/>
         <source>Gray</source>
         <translation>グレー</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1087"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1092"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1089"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1094"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1111"/>
         <source>Suspend execution and display the current state.</source>
         <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="963"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="572"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="575"/>
         <source>No segmentation available.</source>
         <translation>利用できるセグメンテーションがありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="311"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>&amp;Compare masks...</source>
         <translation>マスクを比較(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="313"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="314"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>2 つのマスク（例：セグメンテーション結果と基準）を、Dice 係数と輪郭間の距離で比較します。</translation>
     </message>
@@ -1713,103 +1713,103 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MaskComparisonWindow</name>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="64"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
         <source>Open a NRRD, MetaImage or NIfTI file. A voxel is inside the mask when its value is not 0.</source>
         <translation>NRRD、MetaImage、NIfTI のファイルを開きます。値が 0 でないボクセルがマスクの内側です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="69"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
         <source>Twice the common voxels divided by the voxels of both masks (1 = identical masks, 0 = nothing in common).</source>
         <translation>共通するボクセル数の 2 倍を、両方のマスクのボクセル数の合計で割った値（1 = 同一のマスク、0 = 共通部分なし）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="71"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
         <source>Common voxels divided by the voxels of at least one mask.</source>
         <translation>共通するボクセル数を、少なくとも一方のマスクに含まれるボクセル数で割った値。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="76"/>
         <source>Volume of the first mask.</source>
         <translation>1 つ目のマスクの体積。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
         <source>Volume of the second mask.</source>
         <translation>2 つ目のマスクの体積。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="78"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="80"/>
         <source>Largest distance from a point of the surface of a mask to the surface of the other one, in both directions.</source>
         <translation>一方のマスクの表面上の点から他方の表面までの距離の最大値（両方向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="81"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="83"/>
         <source>The distance under which 95 % of the points of a surface are from the other surface, in the worse direction: less sensitive to isolated points than the Hausdorff distance.</source>
         <translation>一方の表面の点の 95 % が他方の表面から収まる距離（悪い方の向き）。ハウスドルフ距離よりも孤立した点の影響を受けにくい指標です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="85"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="87"/>
         <source>Mean distance between the surfaces, in both directions.</source>
         <translation>表面間の平均距離（両方向）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="72"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="74"/>
         <source>Volume of mask 1:</source>
         <translation>マスク 1 の体積：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="73"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="75"/>
         <source>Volume of mask 2:</source>
         <translation>マスク 2 の体積：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="84"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="86"/>
         <source>Mean surface distance:</source>
         <translation>平均表面距離：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="77"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="79"/>
         <source>Distance between the surfaces</source>
         <translation>表面間の距離</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="94"/>
         <source>Loading the mask...</source>
         <translation>マスクを読み込み中...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="151"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="153"/>
         <source>The masks must have the same size: %1 x %2 x %3 and %4 x %5 x %6.</source>
         <translation>マスクのサイズが同じである必要があります：%1 x %2 x %3 と %4 x %5 x %6。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="141"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="143"/>
         <source>%1 x %2 x %3 voxels, %4 voxels inside</source>
         <translation>%1 x %2 x %3 ボクセル、内側 %4 ボクセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
         <source>%1 mm</source>
         <translation>%1 mm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="171"/>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="177"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="173"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
         <source>%1 voxels</source>
         <translation>%1 ボクセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="179"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="181"/>
         <source>%1 mm³ (%2 voxels)</source>
         <translation>%1 mm³（%2 ボクセル）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="92"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="94"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="66"/>
+        <location filename="../src/app/features/volume/mask_comparison_window.cpp" line="68"/>
         <source>Volumes: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)</source>
         <translation>ボリューム: NRRD, MetaImage, NIfTI (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;すべてのファイル (*)</translation>
     </message>
@@ -1823,7 +1823,7 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="85"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="424"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="426"/>
         <source>No file. Drop one here or click Open...</source>
         <translation>ファイルがありません。ここにドロップするか、「開く...」をクリックしてください。</translation>
     </message>
@@ -1834,7 +1834,7 @@ or choose File → Open</source>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="508"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="513"/>
         <source>Compare</source>
         <translation>比較</translation>
     </message>
@@ -1874,34 +1874,34 @@ or choose File → Open</source>
         <translation>時間：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="326"/>
         <source>Open mask %1</source>
         <translation>マスク %1 を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="366"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="368"/>
         <source>The masks do not match</source>
         <translation>マスクが一致しません</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="367"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="369"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 は他方のマスクと比較できません：
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="399"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="401"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>マスクのボクセル間隔が同じである必要があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="403"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="405"/>
         <source>The masks must have the same orientation.</source>
         <translation>マスクの向きが同じである必要があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="414"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>マスクの空間上の開始位置が一致しません。</translation>
     </message>
@@ -1911,19 +1911,19 @@ or choose File → Open</source>
         <translation>開く...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="339"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="341"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="352"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="461"/>
         <source>Computing...</source>
         <translation>計算中...</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="225"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="542"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
@@ -1964,17 +1964,17 @@ or choose File → Open</source>
 <context>
     <name>fluvel::MediaSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="65"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="67"/>
         <source>Open...</source>
         <translation>開く...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="70"/>
         <source>Select a local video file.</source>
         <translation>ローカルの動画ファイルを選択します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="85"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="87"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2005,85 +2005,85 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="443"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="445"/>
         <source>File / URL</source>
         <translation>ファイル / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="527"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="529"/>
         <source>Opened video: %1</source>
         <translation>動画を開きました：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="578"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="590"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="597"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="580"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="592"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="599"/>
         <source>Open Video File</source>
         <translation>動画ファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="600"/>
         <source>Unsupported video format: %1</source>
         <translation>サポートされていない動画形式です: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="741"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="998"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="743"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1000"/>
         <source>Volume %1%</source>
         <translation>音量：%1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="772"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
         <source>Clear source history</source>
         <translation>ソースの履歴を消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="879"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="881"/>
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="883"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="885"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="895"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="897"/>
         <source>Resume playback</source>
         <translation>再生の再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="896"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="898"/>
         <source>Resume from %1?</source>
         <translation>%1 から再開しますか？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="901"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="903"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="902"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="904"/>
         <source>Start over</source>
         <translation>最初から再生</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
         <source>Muted</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1013"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
         <source>Unmuted</source>
         <translation>サウンドオン</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1039"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1041"/>
         <source>Volume: %1%</source>
         <translation>音量：%1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="556"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="558"/>
         <source>Media error</source>
         <translation>マルチメディアエラー</translation>
     </message>
@@ -2096,227 +2096,227 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>環境設定</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="141"/>
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="138"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="148"/>
         <source>System (%1)</source>
         <translation>システム (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="151"/>
         <source>English</source>
         <translation>英語</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="142"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="152"/>
         <source>French</source>
         <translation>フランス語</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="168"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="178"/>
         <source>The language change will take effect after restarting the application.</source>
         <translation>言語の変更は、アプリケーションの再起動後に反映されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="180"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
         <source>Snapshots</source>
         <translation>スナップショット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="187"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="258"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="268"/>
         <source>Append timestamp</source>
         <translation>タイムスタンプを追加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="276"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
         <source>Convert to standard MP4 when recording ends</source>
         <translation>録画終了時に標準の MP4 に変換</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="278"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
         <source>MP4 files are recorded in a fragmented form so they stay playable after a crash. This option rewrites them as standard MP4 files when the recording ends, which improves compatibility with some players and editors. The conversion does not re-encode the video, but it rewrites the whole file: it takes extra time and extra disk writes, especially for long recordings.</source>
         <translation>MP4 ファイルは、クラッシュ後も再生できるように断片化された形式で録画されます。このオプションを使うと、録画の終了時に標準の MP4 ファイルとして書き直され、一部のプレーヤーやエディタとの互換性が向上します。変換で動画の再エンコードは行われませんが、ファイル全体が書き直されます。そのため、特に長時間の録画では追加の時間とディスクへの書き込みが必要になります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="197"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="207"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="271"/>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="210"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="300"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="220"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="310"/>
         <source>Directory:</source>
         <translation>ディレクトリ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="211"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="221"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="311"/>
         <source>Base name:</source>
         <translation>ベース名：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="212"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="222"/>
         <source>Format:</source>
         <translation>形式：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="215"/>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="304"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="225"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="314"/>
         <source>Preview:</source>
         <translation>プレビュー：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="233"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="243"/>
         <source>Media playback</source>
         <translation>メディア再生</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="236"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="246"/>
         <source>Ask</source>
         <translation>確認する</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="237"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="247"/>
         <source>Always resume</source>
         <translation>常に再開する</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="238"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="248"/>
         <source>Never</source>
         <translation>再開しない</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="240"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="250"/>
         <source>What to do when a media file that was left unfinished is opened again. With &quot;Never&quot;, playback positions are not remembered.</source>
         <translation>途中まで再生したメディアファイルを再び開いたときの動作です。「再開しない」を選ぶと、再生位置は記憶されません。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="244"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="254"/>
         <source>Resume playback:</source>
         <translation>再生の再開:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="261"/>
         <source>Video recording</source>
         <translation>動画の録画</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="285"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="295"/>
         <source>Single file</source>
         <translation>単一ファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="296"/>
         <source>Circular</source>
         <translation>循環</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="298"/>
         <source>Retention time:</source>
         <translation>保持時間：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="301"/>
         <source> min</source>
         <translation> 分</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="303"/>
         <source>Segments:</source>
         <translation>セグメント：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="297"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="307"/>
         <source>Segment duration:</source>
         <translation>セグメントの長さ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="302"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="312"/>
         <source>Codec:</source>
         <translation>コーデック：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="315"/>
         <source>Recording mode:</source>
         <translation>録画モード：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="342"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
         <source>Recording buffer</source>
         <translation>録画バッファ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="348"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="352"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
         <source> GiB</source>
         <translation> GiB</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="355"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="365"/>
         <source>Stop recording</source>
         <translation>録画を停止</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="358"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="368"/>
         <source>Discard oldest frames</source>
         <translation>最も古いフレームを破棄</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="371"/>
         <source>Maximum RAM usage:</source>
         <translation>RAM の最大使用量：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="362"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="372"/>
         <source>Maximum temporary storage usage:</source>
         <translation>一時ストレージの最大使用量：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="373"/>
         <source>When buffer is full:</source>
         <translation>バッファがいっぱいのとき：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="481"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="508"/>
         <source>Select snapshot directory</source>
         <translation>スナップショットのディレクトリを選択</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="490"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="517"/>
         <source>Select video recording directory</source>
         <translation>動画録画のディレクトリを選択</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="609"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="637"/>
         <source>%1 min</source>
         <translation>%1 分</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="612"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="640"/>
         <source> %1 s</source>
         <translation> %1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="616"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="644"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="190"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="200"/>
         <source>Also save the segmentation mask</source>
         <translation>セグメンテーションのマスクも保存する</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="192"/>
+        <location filename="../src/app/ui/windows/preferences_dialog.cpp" line="202"/>
         <source>Saves, next to each snapshot, the segmentation as a PNG image (255 inside the contour, 0 outside) named after it with a &quot;_mask&quot; suffix. The mask has the size of the image processed by the algorithm and does not depend on the display settings.</source>
         <translation>各スナップショットの横に、同じ名前に「_mask」を付けた PNG 画像として、セグメンテーション（輪郭の内側が 255、外側が 0）を保存します。マスクのサイズはアルゴリズムが処理した画像と同じで、表示設定には依存しません。</translation>
     </message>
@@ -2324,187 +2324,187 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::RawVolumeDialog</name>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="36"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="62"/>
         <source>Open raw volume</source>
         <translation>生ボリュームを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="51"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="77"/>
         <source> bytes</source>
         <translation> バイト</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="52"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="78"/>
         <source>Number of bytes to skip at the beginning of the file.</source>
         <translation>ファイルの先頭でスキップするバイト数。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="55"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="81"/>
         <source>8-bit unsigned</source>
         <translation>8 ビット符号なし</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="56"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="82"/>
         <source>8-bit signed</source>
         <translation>8 ビット符号付き</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="57"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="83"/>
         <source>16-bit unsigned</source>
         <translation>16 ビット符号なし</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="58"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="84"/>
         <source>16-bit signed</source>
         <translation>16 ビット符号付き</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="59"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="85"/>
         <source>32-bit unsigned</source>
         <translation>32 ビット符号なし</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="60"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="86"/>
         <source>32-bit signed</source>
         <translation>32 ビット符号付き</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="61"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="87"/>
         <source>32-bit float</source>
         <translation>32 ビット浮動小数点</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="64"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="90"/>
         <source>Little endian (most files)</source>
         <translation>リトルエンディアン（ほとんどのファイル）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="65"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="91"/>
         <source>Big endian</source>
         <translation>ビッグエンディアン</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="66"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="92"/>
         <source>Order of the bytes of the voxels of 16 bits or more.</source>
         <translation>16 ビット以上のボクセルのバイト順です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="69"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="107"/>
         <source>File:</source>
         <translation>ファイル:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="70"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="116"/>
         <source>Width:</source>
         <translation>幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="71"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="117"/>
         <source>Height:</source>
         <translation>高さ:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="72"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="118"/>
         <source>Depth (number of slices):</source>
         <translation>奥行き（スライス数）:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="73"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="119"/>
         <source>Header:</source>
         <translation>ヘッダー:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="74"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="120"/>
         <source>Data type:</source>
         <translation>データ型:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="75"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="121"/>
         <source>Byte order:</source>
         <translation>バイト順:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="140"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="217"/>
         <source>The sizes match the file (%1 bytes).</source>
         <translation>サイズはファイルと一致しています（%1 バイト）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="144"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="221"/>
         <source>The sizes do not match the file: %1 bytes expected, %2 bytes in the file.</source>
         <translation>サイズがファイルと一致しません: 必要なバイト数は %1、ファイルは %2 バイトです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="150"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="227"/>
         <source>The file name suggests a voxel type that is not supported.</source>
         <translation>ファイル名から、サポートされていないボクセル型と思われます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="90"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="95"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="91"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="96"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="92"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="93"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
         <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>ファイルの各軸が向かう患者の側。DICOM と ITK は LPS、3D Slicer と NIfTI は RAS を使います。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
         <source>Left (L)</source>
         <translation>左 (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
         <source>Right (R)</source>
         <translation>右 (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="103"/>
         <source>Back (P)</source>
         <translation>後ろ (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="103"/>
         <source>Front (A)</source>
         <translation>前 (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="104"/>
         <source>Feet (I)</source>
         <translation>足 (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="99"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="104"/>
         <source>Head (S)</source>
         <translation>頭 (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="109"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="122"/>
         <source>Orientation:</source>
         <translation>向き:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="110"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="123"/>
         <source>x toward:</source>
         <translation>x の向き:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="124"/>
         <source>y toward:</source>
         <translation>y の向き:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="112"/>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="125"/>
         <source>z toward:</source>
         <translation>z の向き:</translation>
     </message>
@@ -2530,313 +2530,313 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::SettingsDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="39"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="37"/>
         <source>Image session settings</source>
         <translation>画像セッションの設定</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="97"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
         <source>Downscale</source>
         <translation>サイズの縮小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="98"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="559"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
         <source>Processing</source>
         <translation>処理</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="99"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="60"/>
         <source>Initialization</source>
         <translation>初期化</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="100"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="61"/>
         <source>Algorithm</source>
         <translation>アルゴリズム</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="164"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
         <source>Shape</source>
         <translation>図形</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="168"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="170"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>マウスの中ボタン：長方形 / 楕円を切り替え</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="167"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
         <source>Rectangle</source>
         <translation>長方形</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="169"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Ellipse</source>
         <translation>楕円</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="182"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Size</source>
         <translation>サイズ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="183"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>画像上で Ctrl + マウスホイールで図形のサイズを変更</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="189"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="241"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
         <source> % image width</source>
         <translation> % (画像の幅)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="193"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
         <source>Width: </source>
         <translation>幅：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="213"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
         <source>Height: </source>
         <translation>高さ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="234"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Position (x,y)</source>
         <translation>位置 (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="235"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>画像上にカーソルを移動して位置を設定</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
         <source> % image height</source>
         <translation> % (画像の高さ)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
         <source>Active contour modification</source>
         <translation>能動的輪郭の変更</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Add</source>
         <translation>追加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>画像上でマウスの左ボタン：図形を追加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Subtract</source>
         <translation>減算</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>画像上でマウスの右ボタン：図形を削除</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="295"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
         <source>Clear</source>
         <translation>クリア</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
         <source>Gaussian Noise</source>
         <translation>ガウシアンノイズ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>各ピクセルに独立して加えられる加法性 (白色) ガウシアンノイズ。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="356"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
         <source>Standard deviation.</source>
         <translation>標準偏差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="359"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
         <source>σ: </source>
         <translation>σ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>ピクセルあたりのインパルスノイズの密度または確率。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="375"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
         <source>d: </source>
         <translation>d：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="486"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>White top-hat</source>
         <translation>ホワイトトップハット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="488"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Black top-hat</source>
         <translation>ブラックトップハット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>λ: </source>
         <translation>λ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>κ: </source>
         <translation>κ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="463"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="476"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="495"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>構造要素は、その原点を中心とする正方形です。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="466"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="479"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="500"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
         <source>SE size: </source>
         <translation>構造要素のサイズ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
         <source>Impulsive Noise</source>
         <translation>インパルスノイズ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
         <source>Factor: </source>
         <translation>係数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>ピクセルのランダムな破損。グレースケール：ソルト＆ペッパー (黒または白のピクセル)。カラー：各チャンネルを独立して破損できます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
         <source>Speckle Noise</source>
         <translation>スペックルノイズ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="379"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>ピクセルの強度に加えられる乗法性ノイズ。ガンマ分布に基づいています (撮像システムのスペックルのモデル化によく使われます)。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="403"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
         <source>Mean filter</source>
         <translation>平均フィルタ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
         <source>Kernel size: </source>
         <translation>カーネルサイズ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
         <source>Median filter</source>
         <translation>メディアンフィルタ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Perona-Malik 異方性拡散</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>Iterations: </source>
         <translation>反復回数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 1: </source>
         <translation>関数 1：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="451"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
         <source>Function 2: </source>
         <translation>関数 2：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
         <source>Opening</source>
         <translation>オープニング</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
         <source>Closing</source>
         <translation>クロージング</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="483"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
         <source>Top-hat transform</source>
         <translation>トップハット変換</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="487"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>入力画像とオープニング結果の差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="489"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>クロージング結果と入力画像の差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="552"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Linear</source>
         <translation>線形</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="553"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Edge preserving</source>
         <translation>エッジ保存</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="554"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
         <source>Math morpho</source>
         <translation>数理形態学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="556"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Noise generators</source>
         <translation>ノイズ生成</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="557"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
         <source>Filters</source>
         <translation>フィルタ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="564"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Time: </source>
         <translation>時間：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="565"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
         <source>Processing time</source>
         <translation>処理時間</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="817"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
@@ -2857,7 +2857,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="261"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -2912,37 +2912,37 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="29"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="27"/>
         <source>Video session settings</source>
         <translation>動画セッションの設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="77"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="37"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>空間スムージング (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="78"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="38"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>動き適応型スムージング</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="97"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="57"/>
         <source>Preprocess</source>
         <translation>前処理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="98"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="58"/>
         <source>Algorithm</source>
         <translation>アルゴリズム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="118"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="72"/>
         <source>Downscale</source>
         <translation>サイズの縮小</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/features/video/video_settings_dialog.cpp" line="82"/>
         <source>Factor: </source>
         <translation>係数：</translation>
     </message>
@@ -2950,27 +2950,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="214"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
         <source>Apply</source>
         <translation>適用</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="162"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
         <source>Source: </source>
         <translation>ソース：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="172"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>カメラ、動画ファイル、またはネットワークストリームを選択します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="215"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>選択した設定でアクティブなソースを再起動します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="281"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="285"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -2979,17 +2979,17 @@ or click Open...</source>
 または [開く] をクリック...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="936"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="949"/>
         <source>Started</source>
         <translation>開始しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="980"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="993"/>
         <source>Stopped</source>
         <translation>停止しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="999"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1012"/>
         <source>Source: %1
 
 %2</source>
@@ -2998,67 +2998,67 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1062"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
         <source>Start selected source.</source>
         <translation>選択したソースを開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1074"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
         <source>Stop active source.</source>
         <translation>アクティブなソースを停止します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="952"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="965"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1165"/>
         <source>Video</source>
         <translation>動画</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1010"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1023"/>
         <source>Source startup failed</source>
         <translation>ソースの開始エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1011"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1024"/>
         <source>The source did not produce a valid frame within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>ソースは %1 秒以内に有効なフレームを生成しませんでした。
 ソースが利用できないか、応答していない可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1028"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1041"/>
         <source>Source stream lost</source>
         <translation>ソースのストリームが失われました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1029"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1042"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1 秒間、有効なフレームを受信していません。
 ソースのストリームが停止したか、利用できなくなった可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1073"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1086"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1083"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1096"/>
         <source>Starting...</source>
         <translation>開始しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1084"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1097"/>
         <source>Camera startup in progress.</source>
         <translation>カメラを開始しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="677"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="690"/>
         <source>No segmentation available.</source>
         <translation>利用できるセグメンテーションがありません。</translation>
     </message>
@@ -3790,52 +3790,52 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSettingsDialog</name>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="38"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="35"/>
         <source>Volume session settings</source>
         <translation>ボリュームセッションの設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="58"/>
         <source>Preprocess</source>
         <translation>前処理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="94"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="60"/>
         <source>Algorithm</source>
         <translation>アルゴリズム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="108"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="74"/>
         <source>Source</source>
         <translation>元画像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="109"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="75"/>
         <source>Preprocessed</source>
         <translation>前処理済み</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="91"/>
         <source>Preview</source>
         <translation>プレビュー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="126"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="92"/>
         <source>An axial slice of the volume, before and after the preprocessing. The noises are drawn again at each change.</source>
         <translation>前処理前と前処理後のボリュームの軸位断面。ノイズは変更のたびに引き直されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="179"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="140"/>
         <source>Computing...</source>
         <translation>計算中...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="197"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="158"/>
         <source>Slice %1 – %2 ms</source>
         <translation>スライス %1 – %2 ms</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="93"/>
+        <location filename="../src/app/features/volume/volume_settings_dialog.cpp" line="59"/>
         <source>Initialization</source>
         <translation>初期化</translation>
     </message>
@@ -3843,14 +3843,14 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="100"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>左クリックまたはドラッグで、3つのビューに表示される点を移動します。
 ホイールで拡大縮小、中ボタンのドラッグで移動、右ドラッグでコントラストを調整します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="105"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="102"/>
         <source>Double-click to maximize the view.</source>
         <translation>ダブルクリックでビューを最大化します。</translation>
     </message>
@@ -3858,344 +3858,344 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="461"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="463"/>
         <source>Axial</source>
         <translation>アキシャル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="462"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
         <source>Coronal</source>
         <translation>コロナル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="464"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="466"/>
         <source>Sagittal</source>
         <translation>サジタル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="469"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="471"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="473"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>最大値投影：各ボクセル列に沿った最大の値を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="483"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="485"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="506"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1905"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="508"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1942"/>
         <source>Intensity window</source>
         <translation>強度ウィンドウ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="702"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D ビューではこのボリュームを表示できません。代わりに MIP を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="705"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="707"/>
         <source>&amp;Display panel</source>
         <translation>表示パネル(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="716"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="718"/>
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="730"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="732"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>スライスのズームを連動(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="733"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="735"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>1つのスライスビューを拡大縮小すると、他の2つも同じように拡大縮小されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="745"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="747"/>
         <source>Open image &amp;series...</source>
         <translation>画像シリーズを開く(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="748"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>複数の画像（または複数ページの TIFF）をボリュームとして読み込みます。1 枚の画像が 1 スライスになります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="750"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
         <source>Open &amp;folder...</source>
         <translation>フォルダーを開く(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="756"/>
         <source>Open &amp;volume file...</source>
         <translation>ボリュームファイルを開く(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="781"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="783"/>
         <source>Clear recent files</source>
         <translation>最近使ったファイルを消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="970"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="972"/>
         <source>Open volume file</source>
         <translation>ボリュームファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1112"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>ボリュームを読み込みました: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1144"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1153"/>
         <source>MRHead (demo)</source>
         <translation>MRHead（デモ）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1168"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1361"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1177"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1370"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1169"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1362"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1178"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1371"/>
         <source>Run the active contour.</source>
         <translation>能動的輪郭を実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1172"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1377"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1181"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1175"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1378"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1184"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1387"/>
         <source>Resume the active contour execution.</source>
         <translation>能動的輪郭の実行を再開します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1178"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1187"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1179"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1188"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>能動的輪郭を 1 回反復します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1186"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1195"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
         <source>Converge</source>
         <translation>収束</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1187"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1196"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>途中経過を表示せずに最後まで実行します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1366"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1375"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1193"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1372"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1202"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1381"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1221"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1230"/>
         <source>Segmentation</source>
         <translation>セグメンテーション</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1346"/>
         <source>Preparing the segmentation...</source>
         <translation>セグメンテーションを準備しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1367"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1376"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>能動的輪郭を初期状態にリセットします。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1373"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1382"/>
         <source>Suspend execution and display the current state.</source>
         <translation>実行を一時停止して現在の状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="759"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
         <source>Open &amp;raw volume...</source>
         <translation>生ボリュームを開く(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="240"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="242"/>
         <source>Volume</source>
         <translation>ボリューム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="325"/>
         <source>Iteration %1</source>
         <translation>反復 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="330"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>反復 %1 (%2)、%3 秒、内側の平均 %4、外側の平均 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="358"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="360"/>
         <source>Segmentation failed: %1</source>
         <translation>セグメンテーションに失敗しました: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="761"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="763"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>ボクセルの生ファイルを読み込みます。ファイルにサイズとボクセル型が含まれていないため、入力が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="772"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="774"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="827"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="829"/>
         <source>Images (%1)</source>
         <translation>画像 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="830"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="832"/>
         <source>Open image series</source>
         <translation>画像シリーズを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="856"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="858"/>
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="877"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="893"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="899"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="906"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="985"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1020"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1061"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1099"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1788"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="895"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="908"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1022"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1070"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1108"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1759"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1825"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="877"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="899"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="879"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="901"/>
         <source>No supported image found in this folder.</source>
         <translation>このフォルダーにサポートされている画像が見つかりません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>生ボリューム (*.raw *.bin *.vol *.img *.dat);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1005"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1007"/>
         <source>Open raw volume</source>
         <translation>生ボリュームを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1079"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <source>Loading the volume...</source>
         <translation>ボリュームを読み込んでいます...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1079"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1088"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1924"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1961"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>ボクセル (%1, %2, %3)   値: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="793"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>セグメンテーション（マスク）をエクスポート(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="795"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="797"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>表面の内側をボリュームとして保存します（内側が 1、外側が 0）。読み込んだボリュームと同じジオメトリになります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1733"/>
         <source>Export segmentation</source>
         <translation>セグメンテーションをエクスポート</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1722"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1759"/>
         <source>This version cannot write compressed files.</source>
         <translation>このバージョンでは圧縮ファイルを書き出せません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1792"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1829"/>
         <source>Segmentation exported: %1</source>
         <translation>セグメンテーションをエクスポートしました: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1492"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1501"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>セグメンテーションの開始時に録画を自動的に開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
         <source>&amp;Compare masks...</source>
         <translation>マスクを比較(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="807"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>2 つのマスク（たとえばセグメンテーションと基準）を、Dice 係数と表面間の距離で比較します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="809"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="811"/>
         <source>&amp;Analysis</source>
         <translation>解析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="536"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="538"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>強度ウィンドウ：黒から白で表示される値の範囲の幅（W）と中心（L、レベル）。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="752"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="754"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>フォルダー内のすべての画像（またはフォルダー内の DICOM シリーズ）をボリュームとして読み込みます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="756"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="758"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>NRRD、MetaImage、NIfTI、または DICOM ファイルとして保存されたボリュームを読み込みます。サイズとボクセル型はファイル自体に記述されています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="966"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="968"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>ボリューム: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;すべてのファイル (*)</translation>
     </message>
