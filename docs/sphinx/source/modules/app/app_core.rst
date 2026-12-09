@@ -85,6 +85,8 @@ Video Processing
 
 .. doxygenfile:: video_format_utils.hpp
 
+.. doxygenfile:: media_format_utils.hpp
+
 .. doxygenfile:: frame_rendering_utils.hpp
 
 .. doxygenfile:: frame_pipeline.hpp
@@ -134,6 +136,8 @@ Volumes
 .. doxygenfile:: any_volume.hpp
 
 .. doxygenfile:: volume_formats.hpp
+
+.. doxygenfile:: volume_axes.hpp
 
 .. doxygenfile:: volume_loader.hpp
 

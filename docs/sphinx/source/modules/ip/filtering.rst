@@ -66,6 +66,13 @@ Morphology
 
 .. doxygenfile:: van_herk_morpho.hpp
 
+Volume Filters
+--------------
+
+The filters of the volume preprocessing: Gaussian, median and anisotropic diffusion in 3D.
+
+.. doxygenfile:: volume_filters.hpp
+
 Processing Pipeline
 -------------------
 

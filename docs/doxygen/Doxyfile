@@ -14,6 +14,18 @@ INCLUDE_PATH           = src
 
 EXCLUDE_PATTERNS       = */build/* */.qt/* */moc_*
 
+# The full build: without these macros, the code under #ifdef (video export, video sources,
+# volume session, DICOM...) would be missing from the documentation.
+PREDEFINED             = FLUVEL_USE_QT \
+                         FLUVEL_USE_FFMPEG \
+                         FLUVEL_ENABLE_CAMERA_SOURCE \
+                         FLUVEL_ENABLE_MEDIA_SOURCE \
+                         FLUVEL_ENABLE_VOLUME_SESSION \
+                         FLUVEL_ENABLE_VOLUME_RENDERING_3D \
+                         FLUVEL_HAS_GDCM \
+                         FLUVEL_HAS_ZLIB \
+                         FLUVEL_PLATFORM_DESKTOP
+
 USE_MDFILE_AS_MAINPAGE = README.md
 
 # --------------------------------------------------
