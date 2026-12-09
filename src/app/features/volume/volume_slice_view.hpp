@@ -53,6 +53,10 @@ public:
     /// tells relative to the patient. The slider goes to the middle.
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
+    /// The volume lies otherwise relative to the patient: the slice is shown again, at the same
+    /// place and with the same window.
+    void setOrientation(const VolumeOrientation& orientation);
+
     int sliceIndex() const;
 
     /**

@@ -88,6 +88,9 @@ struct Header
 
     VolumeOrientation orientation;
 
+    /// True when the file gives the orientation (else @c orientation is the default one).
+    bool orientationGiven{false};
+
     /**
      * @brief Position in millimeters of the center of the first voxel (x right, y anterior,
      * z superior), when the file gives it and its orientation is known.

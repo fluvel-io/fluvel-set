@@ -149,6 +149,19 @@ void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume,
     update();
 }
 
+void Volume3DView::setOrientation(const VolumeOrientation& orientation)
+{
+    if (orientation == orientation_)
+        return;
+
+    orientation_ = orientation;
+
+    // The frame of the volume is set with its texture.
+    volumeDirty_ = true;
+
+    update();
+}
+
 void Volume3DView::updateCompass()
 {
     if (!volume_ || volume_->isEmpty())

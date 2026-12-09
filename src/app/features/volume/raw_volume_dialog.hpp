@@ -20,6 +20,8 @@ class QWidget;
 namespace fluvel
 {
 
+class OrientationFields;
+
 /**
  * @brief Dialog asking the layout of a raw volume file.
  *
@@ -73,15 +75,6 @@ private:
     void updateStatus();
     void updateByteOrderEnabled();
 
-    /// Orientation given by the three axis combo boxes.
-    VolumeOrientation orientation() const;
-
-    /// Fills the axis combo boxes from the selected preset (nothing for "Custom").
-    void applyOrientationPreset();
-
-    /// Selects the preset matching the axis combo boxes, or "Custom".
-    void updateOrientationPreset();
-
     /// Fills the fields from parameters (a previous loading of the file).
     void setParameters(const volume_loader::RawParameters& p);
 
@@ -94,10 +87,7 @@ private:
     QSpinBox* headerSpin_{nullptr};
     QComboBox* typeCombo_{nullptr};
     QComboBox* byteOrderCombo_{nullptr};
-    QComboBox* orientationCombo_{nullptr};
-    QComboBox* xAxisCombo_{nullptr};
-    QComboBox* yAxisCombo_{nullptr};
-    QComboBox* zAxisCombo_{nullptr};
+    OrientationFields* orientationFields_{nullptr};
     QLabel* statusIcon_{nullptr};
     QLabel* statusLabel_{nullptr};
     QIcon matchIcon_;

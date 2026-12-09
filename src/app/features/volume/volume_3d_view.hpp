@@ -65,6 +65,9 @@ public:
     /// relative to the patient.
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
+    /// The volume lies otherwise relative to the patient: it is drawn again.
+    void setOrientation(const VolumeOrientation& orientation);
+
     /// Sets the range of values shown from black to white (it is also the transfer function of
     /// the Transparent mode).
     void setWindow(const fluvel_ip::VoxelWindow& window);

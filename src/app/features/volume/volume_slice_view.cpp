@@ -240,6 +240,18 @@ void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume,
     onCursorMoved();
 }
 
+void VolumeSliceView::setOrientation(const VolumeOrientation& orientation)
+{
+    if (orientation == orientation_)
+        return;
+
+    orientation_ = orientation;
+    lastPixel_ = {-1, -1};
+
+    refresh();
+    updateCrosshair();
+}
+
 void VolumeSliceView::onCursorMoved()
 {
     if (!volume_ || volume_->isEmpty())

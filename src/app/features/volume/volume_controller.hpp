@@ -36,6 +36,7 @@ namespace fluvel
  * - loading a volume (files, folders, DICOM series, raw files), with its geometry
  * - choosing the volume shown (the loaded one or the one prepared for the segmentation)
  * - driving the active contour worker (restart, pause, step, converge)
+ * - the orientation of the volume, which the user can change after the loading
  * - writing the segmentation as a mask
  *
  * The window shows what the signals send and calls the slots on the actions of the user. What
@@ -142,6 +143,31 @@ public:
         return sourceName_;
     }
 
+    /// True when the file gave the orientation of the volume (else it is shown as stored until
+    /// the user chooses one).
+    [[nodiscard]]
+    bool orientationGiven() const noexcept
+    {
+        return orientationGiven_;
+    }
+
+    /// True when the orientation chosen with setOrientation() is remembered for the next opening
+    /// of the same file or folder (not for a DICOM series, whose orientation is reliable).
+    [[nodiscard]]
+    bool orientationRemembered() const noexcept
+    {
+        return !sourcePath_.isEmpty();
+    }
+
+    /**
+     * @brief Changes where the volume lies relative to the patient.
+     *
+     * Only the display and the geometry of a written mask change: the voxels and the
+     * segmentation, which works on their indices, are kept. The orientation is remembered for
+     * the file or folder of the volume (see orientationRemembered()).
+     */
+    void setOrientation(const VolumeOrientation& orientation);
+
     /// The last level set of the segmentation (null when there is none).
     [[nodiscard]]
     const VolumeLevelSet& levelSet() const noexcept
@@ -209,6 +235,10 @@ signals:
     void shownVolumeChanged(std::shared_ptr<const AnyVolume> volume,
                             const fluvel::VolumeGeometry& geometry, bool keepPosition);
 
+    /// The orientation of the volume changed (see setOrientation()): the views show the same
+    /// volume, which lies otherwise.
+    void orientationChanged(const fluvel::VolumeOrientation& orientation);
+
     /// A new state of the segmentation; null when there is none (a new volume, new settings).
     void levelSetUpdated(fluvel::VolumeLevelSet phi);
 
@@ -228,8 +258,22 @@ signals:
     void diagnosticsUpdated(const fluvel_ip::ContourDiagnostics& diagnostics, bool streaming);
 
 private:
-    /// Makes the volume of a successful loading the one of the session.
-    bool takeLoaded(const volume_loader::Result& result, const QString& sourceName);
+    /// Where a loaded volume comes from, to remember the orientation chosen for it.
+    enum class SourceKind
+    {
+        None,   ///< Nothing to remember (a DICOM series, the demo volume).
+        File,   ///< A volume file or a single image file (see VolumeOrientationStore).
+        Folder, ///< A folder of images (see VolumeOrientationStore).
+        Raw     ///< A raw file (see RawVolumeStore, which keeps its other parameters).
+    };
+
+    /**
+     * @brief Makes the volume of a successful loading the one of the session.
+     *
+     * The orientation chosen before for the source replaces the one of the file.
+     */
+    bool takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
+                    const QString& sourcePath);
 
     /// Asks the worker to prepare the segmentation of the volume.
     void initializeSegmentation();
@@ -246,6 +290,11 @@ private:
     std::shared_ptr<const AnyVolume> volume_;
     VolumeGeometry geometry_;
     QString sourceName_;
+    bool orientationGiven_{false};
+
+    /// The file or folder that the orientation is remembered for (empty: none), and its kind.
+    QString sourcePath_;
+    SourceKind sourceKind_{SourceKind::None};
 
     /// The volume that the algorithm works on, sent by the worker: volume_ itself, or the volume
     /// prepared for it (downscaled, with noise, filtered).

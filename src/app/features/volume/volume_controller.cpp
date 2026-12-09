@@ -5,6 +5,7 @@
 
 #include "file_utils.hpp"
 #include "raw_volume_store.hpp"
+#include "volume_orientation_store.hpp"
 
 #include <QFileInfo>
 
@@ -133,7 +134,11 @@ bool VolumeController::loadVolumeFile(const QString& path,
         return false;
     }
 
-    return takeLoaded(volume_loader::loadVolumeFile(path, progress), QFileInfo(path).fileName());
+    // The orientation of a DICOM file is reliable: what the user chooses is not remembered.
+    const SourceKind kind = dicom_loader::isDicomFile(path) ? SourceKind::None : SourceKind::File;
+
+    return takeLoaded(volume_loader::loadVolumeFile(path, progress), QFileInfo(path).fileName(),
+                      kind, path);
 }
 
 bool VolumeController::loadRawVolume(const QString& path,
@@ -146,7 +151,8 @@ bool VolumeController::loadRawVolume(const QString& path,
         return false;
     }
 
-    if (!takeLoaded(volume_loader::loadRaw(path, parameters, progress), QFileInfo(path).fileName()))
+    if (!takeLoaded(volume_loader::loadRaw(path, parameters, progress), QFileInfo(path).fileName(),
+                    SourceKind::Raw, path))
         return false;
 
     // Next time, the dialog starts from these parameters: a wrong voxel type or orientation is
@@ -169,7 +175,8 @@ bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& ch
             return false;
         }
 
-        return loadImageSeries(files, QFileInfo(folder).fileName(), progress);
+        return takeLoaded(volume_loader::loadImageSeries(files, progress),
+                          QFileInfo(folder).fileName(), SourceKind::Folder, folder);
     }
 
     const dicom_loader::Scan scan = dicom_loader::scanFolder(folder);
@@ -213,9 +220,10 @@ bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& ch
 
     const dicom_loader::Series& series = scan.series[static_cast<std::size_t>(index)];
 
-    return takeLoaded(dicom_loader::loadSeries(series, progress), series.description.isEmpty()
-                                                                      ? QFileInfo(folder).fileName()
-                                                                      : series.description);
+    const QString name =
+        series.description.isEmpty() ? QFileInfo(folder).fileName() : series.description;
+
+    return takeLoaded(dicom_loader::loadSeries(series, progress), name, SourceKind::None, {});
 }
 
 bool VolumeController::loadImageSeries(const QStringList& files, const QString& sourceName,
@@ -231,7 +239,13 @@ bool VolumeController::loadImageSeries(const QStringList& files, const QString& 
         }
     }
 
-    return takeLoaded(volume_loader::loadImageSeries(files, progress), sourceName);
+    // A single file is a multi-page file; several files are kept as their folder (see the recent
+    // entries of the window).
+    const bool single = files.size() == 1;
+    const QString sourcePath = single ? files.first() : QFileInfo(files.first()).absolutePath();
+
+    return takeLoaded(volume_loader::loadImageSeries(files, progress), sourceName,
+                      single ? SourceKind::File : SourceKind::Folder, sourcePath);
 }
 
 bool VolumeController::loadDemoVolume()
@@ -241,6 +255,7 @@ bool VolumeController::loadDemoVolume()
     if (result.ok())
     {
         setVolume(result.volume, result.geometry);
+        orientationGiven_ = result.orientationGiven;
         return true;
     }
 
@@ -255,7 +270,8 @@ VolumeController::previousRawParameters(const QString& path) const
     return RawVolumeStore().parametersFor(path);
 }
 
-bool VolumeController::takeLoaded(const volume_loader::Result& result, const QString& sourceName)
+bool VolumeController::takeLoaded(volume_loader::Result result, const QString& sourceName,
+                                  SourceKind kind, const QString& sourcePath)
 {
     if (result.cancelled)
         return false;
@@ -266,7 +282,19 @@ bool VolumeController::takeLoaded(const volume_loader::Result& result, const QSt
         return false;
     }
 
+    // The orientation that the user chose for this file or folder replaces the one it gives (a
+    // raw file is loaded with the orientation of its parameters).
+    if (kind == SourceKind::File || kind == SourceKind::Folder)
+    {
+        if (const auto chosen = VolumeOrientationStore().orientationFor(sourcePath))
+            result.geometry.orientation = *chosen;
+    }
+
     setVolume(result.volume, result.geometry, sourceName);
+
+    orientationGiven_ = result.orientationGiven;
+    sourceKind_ = kind;
+    sourcePath_ = kind == SourceKind::None ? QString() : sourcePath;
 
     emit volumeOpened(sourceName, result.note);
     return true;
@@ -282,6 +310,11 @@ void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
     volume_ = std::move(volume);
     geometry_ = geometry;
     sourceName_ = sourceName;
+
+    // Set by the loading, after this.
+    orientationGiven_ = false;
+    sourceKind_ = SourceKind::None;
+    sourcePath_.clear();
     processed_.reset();
     shown_.reset();
 
@@ -357,6 +390,40 @@ QString VolumeController::writeMask(const QString& path, volume_formats::FileFor
     geometry.origin = geometry_.origin;
 
     return volume_formats::writeMask(path, format, geometry, mask);
+}
+
+void VolumeController::setOrientation(const VolumeOrientation& orientation)
+{
+    if (!volume_ || orientation == geometry_.orientation)
+        return;
+
+    geometry_.orientation = orientation;
+
+    switch (sourceKind_)
+    {
+        case SourceKind::File:
+        case SourceKind::Folder:
+            VolumeOrientationStore().save(sourcePath_, orientation);
+            break;
+
+        case SourceKind::Raw:
+        {
+            // The raw dialog shows it the next time, with the other parameters.
+            const RawVolumeStore store;
+
+            if (auto parameters = store.parametersFor(sourcePath_))
+            {
+                parameters->orientation = orientation;
+                store.save(sourcePath_, *parameters);
+            }
+            break;
+        }
+
+        case SourceKind::None:
+            break;
+    }
+
+    emit orientationChanged(orientation);
 }
 
 void VolumeController::restart()

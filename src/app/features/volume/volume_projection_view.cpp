@@ -539,6 +539,20 @@ void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume,
     requestImage(true);
 }
 
+void VolumeProjectionView::setOrientation(const VolumeOrientation& orientation)
+{
+    if (orientation == orientation_)
+        return;
+
+    stopWorker();
+
+    orientation_ = orientation;
+    projection_ = {};
+
+    updateCanvas();
+    requestImage(true);
+}
+
 void VolumeProjectionView::setWindow(const fluvel_ip::VoxelWindow& window)
 {
     window_ = window;

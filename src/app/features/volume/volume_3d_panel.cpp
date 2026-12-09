@@ -412,6 +412,11 @@ void Volume3DPanel::setVolume(std::shared_ptr<const AnyVolume> volume,
     view_->setVolume(std::move(volume), orientation);
 }
 
+void Volume3DPanel::setOrientation(const VolumeOrientation& orientation)
+{
+    view_->setOrientation(orientation);
+}
+
 void Volume3DPanel::setWindow(const fluvel_ip::VoxelWindow& window)
 {
     view_->setWindow(window);

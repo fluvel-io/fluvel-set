@@ -318,6 +318,8 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_slice_view.hpp
         ${VOLUME_DIR}/raw_volume_dialog.cpp
         ${VOLUME_DIR}/raw_volume_dialog.hpp
+        ${VOLUME_DIR}/orientation_fields.cpp
+        ${VOLUME_DIR}/orientation_fields.hpp
         ${VOLUME_DIR}/raw_volume_store.cpp
         ${VOLUME_DIR}/raw_volume_store.hpp
         ${VOLUME_DIR}/volume_window.cpp
@@ -331,6 +333,10 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_geometry.hpp
         ${VOLUME_DIR}/volume_controller.cpp
         ${VOLUME_DIR}/volume_controller.hpp
+        ${VOLUME_DIR}/volume_orientation_store.cpp
+        ${VOLUME_DIR}/volume_orientation_store.hpp
+        ${VOLUME_DIR}/volume_orientation_dialog.cpp
+        ${VOLUME_DIR}/volume_orientation_dialog.hpp
         ${VOLUME_DIR}/volume_formats.cpp
         ${VOLUME_DIR}/volume_formats.hpp
         ${VOLUME_DIR}/mask_comparison_window.cpp

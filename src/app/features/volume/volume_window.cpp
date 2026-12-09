@@ -25,6 +25,7 @@
 #include "volume_cursor.hpp"
 #include "volume_display_widget.hpp"
 #include "volume_loader.hpp"
+#include "volume_orientation_dialog.hpp"
 #include "volume_palette.hpp"
 #include "volume_plane_style.hpp"
 #include "volume_processing_worker.hpp"
@@ -603,6 +604,16 @@ void VolumeWindow::setupDocks()
             {
                 QSettings().setValue("volume/link_zoom", linked);
             });
+
+    viewMenu->addSeparator();
+
+    // A file may give no orientation, or a wrong one: the user sets it here.
+    orientationAct_ = new QAction(tr("Volume &orientation..."), this);
+    orientationAct_->setStatusTip(
+        tr("Choose toward which side of the patient each axis of the volume goes."));
+    viewMenu->addAction(orientationAct_);
+
+    connect(orientationAct_, &QAction::triggered, this, &VolumeWindow::openOrientationDialog);
 }
 
 void VolumeWindow::setupMenus()
@@ -1544,6 +1555,9 @@ void VolumeWindow::setupController()
 
     connect(controller_, &VolumeController::shownVolumeChanged, this, &VolumeWindow::showVolume);
 
+    connect(controller_, &VolumeController::orientationChanged, this,
+            &VolumeWindow::showOrientation);
+
     connect(controller_, &VolumeController::levelSetUpdated, this, &VolumeWindow::showLevelSet);
 
     connect(controller_, &VolumeController::preprocessingAvailableChanged, displayWidget_,
@@ -1580,6 +1594,27 @@ void VolumeWindow::setupController()
                 followSegmentationState(state);
 #endif
             });
+}
+
+void VolumeWindow::openOrientationDialog()
+{
+    const auto orientation = VolumeOrientationDialog::ask(
+        controller_->geometry().orientation, controller_->orientationGiven(),
+        controller_->orientationRemembered(), this);
+
+    if (orientation.has_value())
+        controller_->setOrientation(*orientation);
+}
+
+void VolumeWindow::showOrientation(const VolumeOrientation& orientation)
+{
+    axialView_->setOrientation(orientation);
+    coronalView_->setOrientation(orientation);
+    sagittalView_->setOrientation(orientation);
+    projectionView_->setOrientation(orientation);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setOrientation(orientation);
+#endif
 }
 
 void VolumeWindow::showLevelSet(const VolumeLevelSet& phi)

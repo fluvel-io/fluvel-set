@@ -633,6 +633,7 @@ Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header
                                       header.orientation, progress, header.axisOrder);
 
     r.geometry.origin = header.origin;
+    r.orientationGiven = header.orientationGiven;
     return r;
 }
 
@@ -847,6 +848,7 @@ Result loadNifti(const QString& path, const ProgressCallback& progress)
 
     Result r = readNiftiVoxelsOfType(*source, header, progress);
     r.geometry.origin = header.origin;
+    r.orientationGiven = header.orientationGiven;
     return r;
 }
 

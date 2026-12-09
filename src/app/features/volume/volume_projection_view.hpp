@@ -85,6 +85,10 @@ public:
     /// tells relative to the patient. The direction is kept.
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
+    /// The volume lies otherwise relative to the patient: the image is made again, with the same
+    /// direction, window and segmentation.
+    void setOrientation(const VolumeOrientation& orientation);
+
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
 

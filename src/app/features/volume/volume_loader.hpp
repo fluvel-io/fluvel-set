@@ -35,6 +35,10 @@ struct Result
     /// does not): used by the views and to write a mask that has the geometry of the volume.
     VolumeGeometry geometry;
 
+    /// True when the file gives the orientation of the volume (else the volume is shown as
+    /// stored, see VolumeOrientation).
+    bool orientationGiven{false};
+
     bool cancelled{false};
 
     bool ok() const

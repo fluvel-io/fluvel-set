@@ -49,6 +49,9 @@ public:
     /// See Volume3DView::setVolume().
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
+    /// See Volume3DView::setOrientation().
+    void setOrientation(const VolumeOrientation& orientation);
+
     /// See Volume3DView::setWindow().
     void setWindow(const fluvel_ip::VoxelWindow& window);
 

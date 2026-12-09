@@ -565,6 +565,7 @@ Header parseNrrdHeader(const QByteArray& bytes)
     if (const auto axes = nrrdOrientation(space, directions))
     {
         h.orientation = axes->orientation;
+        h.orientationGiven = true;
         h.axisOrder = axes->order;
 
         // The origin is in the space of the file: turned to right, anterior and superior.
@@ -775,6 +776,7 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     if (const auto axes = metaImageOrientation(anatomicalOrientation))
     {
         h.orientation = axes->orientation;
+        h.orientationGiven = true;
         h.axisOrder = axes->order;
 
         // MetaImage positions are in the LPS space of ITK: x and y are turned to right and
@@ -1033,6 +1035,7 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
         if (const auto axes = assignAxes(m))
         {
             h.orientation = axes->orientation;
+            h.orientationGiven = true;
             h.axisOrder = axes->order;
 
             // The offsets are in millimeters (or in the unit of the file) and already in the
