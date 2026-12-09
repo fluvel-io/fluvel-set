@@ -4,6 +4,7 @@
 #include "preferences_dialog.hpp"
 
 #include "application_settings.hpp"
+#include "dialog_utils.hpp"
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
 #include "recording_buffer_settings.hpp"
@@ -24,7 +25,6 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QPushButton>
-#include <QSettings>
 #include <QSpinBox>
 #include <QVBoxLayout>
 #include <QVariant>
@@ -94,16 +94,12 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)
     // the taskbar).
     il::applyWindowIcon(this);
 
-    QSettings settings;
-
-    const auto geometry = settings.value("ui_geometry/preferences_dialog").toByteArray();
-
-    if (!geometry.isEmpty())
-        restoreGeometry(geometry);
+    dialog_utils::restoreGeometry(this, "ui_geometry/preferences_dialog");
 
     auto* dialogButtons = new QDialogButtonBox(
         QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::RestoreDefaults, this);
     dialogButtons->setCenterButtons(true);
+    dialog_utils::useTextOnlyButtonsInAppImage(dialogButtons);
 
     connect(dialogButtons, &QDialogButtonBox::accepted, this, &PreferencesDialog::accept);
     connect(dialogButtons, &QDialogButtonBox::rejected, this, &PreferencesDialog::reject);
@@ -622,8 +618,7 @@ void PreferencesDialog::accept()
 
 void PreferencesDialog::closeEvent(QCloseEvent* event)
 {
-    QSettings settings;
-    settings.setValue("ui_geometry/preferences_dialog", saveGeometry());
+    dialog_utils::saveGeometry(this, "ui_geometry/preferences_dialog");
 
     QDialog::closeEvent(event);
 }

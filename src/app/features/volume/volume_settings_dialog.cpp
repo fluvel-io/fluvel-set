@@ -4,22 +4,19 @@
 #include "volume_settings_dialog.hpp"
 
 #include "animated_tab_widget.hpp"
+#include "dialog_utils.hpp"
 #include "volume_algo_settings_widget.hpp"
 #include "volume_init_settings_widget.hpp"
 #include "volume_preprocess_widget.hpp"
 #include "volume_preview_worker.hpp"
 
-#include <QAbstractButton>
 #include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPixmap>
-#include <QPushButton>
 #include <QScrollArea>
-#include <QSettings>
-#include <QTabBar>
 #include <QVBoxLayout>
 
 namespace fluvel
@@ -37,32 +34,9 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
 {
     setWindowTitle(tr("Volume session settings"));
 
-    const QSettings settings;
+    dialog_utils::restoreGeometry(this, "ui_geometry/volume_settings_dialog", QSize(900, 560));
 
-    if (settings.contains("ui_geometry/volume_settings_dialog"))
-        restoreGeometry(settings.value("ui_geometry/volume_settings_dialog").toByteArray());
-    else
-        resize(900, 560);
-
-    dialogButtons_ = new QDialogButtonBox(this);
-    dialogButtons_->addButton(QDialogButtonBox::Ok);
-    dialogButtons_->addButton(QDialogButtonBox::Cancel);
-    dialogButtons_->addButton(QDialogButtonBox::RestoreDefaults);
-
-#ifdef Q_OS_LINUX
-
-    // AppImage may use inconsistent platform dialog icons.
-    // Use text-only dialog buttons for a cleaner cross-platform UI.
-
-    if (qEnvironmentVariableIsSet("APPIMAGE"))
-    {
-        const auto buttons = dialogButtons_->buttons();
-
-        for (QAbstractButton* button : buttons)
-            button->setIcon(QIcon());
-    }
-
-#endif
+    dialogButtons_ = dialog_utils::createSettingsButtons(this, [this] { restoreToDefaults(); });
 
     preprocessWidget_ = new VolumePreprocessWidget(editedConfig_, this);
     initWidget_ = new VolumeInitSettingsWidget(editedConfig_, this);
@@ -79,15 +53,7 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
     preprocessScroll->setWidget(preprocessWidget_);
 
     // Same tabs as the image and video session dialogs.
-    auto* tabs = new AnimatedTabWidget(this);
-
-    tabs->setDocumentMode(true);
-    tabs->setUsesScrollButtons(false);
-
-    QTabBar* tabBar = tabs->tabBar();
-    tabBar->setExpanding(false);
-    tabBar->setUsesScrollButtons(false);
-    tabBar->setElideMode(Qt::ElideNone);
+    auto* tabs = dialog_utils::createSettingsTabs(this);
 
     tabs->addTab(preprocessScroll, tr("Preprocess"));
     tabs->addTab(initWidget_, tr("Initialization"));
@@ -159,11 +125,6 @@ VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
         previewTimer_.start(0);
     }
 
-    connect(dialogButtons_, &QDialogButtonBox::accepted, this, &VolumeSettingsDialog::accept);
-    connect(dialogButtons_, &QDialogButtonBox::rejected, this, &VolumeSettingsDialog::reject);
-
-    connect(dialogButtons_->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this,
-            &VolumeSettingsDialog::restoreToDefaults);
 }
 
 VolumeSettingsDialog::~VolumeSettingsDialog() = default;
@@ -261,9 +222,7 @@ void VolumeSettingsDialog::restoreToDefaults()
 
 void VolumeSettingsDialog::closeEvent(QCloseEvent* event)
 {
-    QSettings settings;
-
-    settings.setValue("ui_geometry/volume_settings_dialog", saveGeometry());
+    dialog_utils::saveGeometry(this, "ui_geometry/volume_settings_dialog");
 
     QDialog::closeEvent(event);
 }

@@ -7,12 +7,12 @@
 #include "application_settings.hpp"
 #include "color_adapters.hpp"
 #include "animated_tab_widget.hpp"
+#include "dialog_utils.hpp"
 #include "image_viewer_widget.hpp"
 #include "initialization_behavior.hpp"
 #include "interaction_set.hpp"
 #include "kernel_size_spinbox.hpp"
 
-#include <QAbstractButton>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -21,9 +21,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QRadioButton>
-#include <QSettings>
 #include <QSlider>
-#include <QTabBar>
 #include <QVBoxLayout>
 
 #include <utility>
@@ -38,42 +36,13 @@ SettingsDialog::SettingsDialog(const ImageComputeConfig& config, QWidget* parent
 {
     setWindowTitle(tr("Image session settings"));
 
-    QSettings settings;
-
-    if (settings.contains("ui_geometry/settings_dialog"))
-    {
-        restoreGeometry(settings.value("ui_geometry/settings_dialog").toByteArray());
-    }
-    else
-    {
-        resize(980, 660);
-    }
+    dialog_utils::restoreGeometry(this, "ui_geometry/settings_dialog", QSize(980, 660));
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // Dialog buttons
     ////////////////////////////////////////////////////////////////////////////////////////////////
 
-    dialogButtons_ = new QDialogButtonBox(this);
-    dialogButtons_->addButton(QDialogButtonBox::Ok);
-    dialogButtons_->addButton(QDialogButtonBox::Cancel);
-    dialogButtons_->addButton(QDialogButtonBox::RestoreDefaults);
-
-#ifdef Q_OS_LINUX
-
-    // AppImage may use inconsistent platform dialog icons.
-    // Use text-only dialog buttons for a cleaner cross-platform UI.
-
-    if (qEnvironmentVariableIsSet("APPIMAGE"))
-    {
-        const auto buttons = dialogButtons_->buttons();
-
-        for (QAbstractButton* button : buttons)
-        {
-            button->setIcon(QIcon());
-        }
-    }
-
-#endif
+    dialogButtons_ = dialog_utils::createSettingsButtons(this, [this] { restoreDefaults(); });
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // Tabs
@@ -84,15 +53,7 @@ SettingsDialog::SettingsDialog(const ImageComputeConfig& config, QWidget* parent
     setupUiInitTab();
     setupUiAlgoTab();
 
-    tabs_ = new AnimatedTabWidget(this);
-
-    tabs_->setDocumentMode(true);
-    tabs_->setUsesScrollButtons(false);
-
-    QTabBar* tabBar = tabs_->tabBar();
-    tabBar->setExpanding(false);
-    tabBar->setUsesScrollButtons(false);
-    tabBar->setElideMode(Qt::ElideNone);
+    tabs_ = dialog_utils::createSettingsTabs(this);
 
     tabs_->addTab(downscalePage_, tr("Downscale"));
     tabs_->addTab(processPage_, tr("Processing"));
@@ -577,14 +538,6 @@ void SettingsDialog::setupConnections()
 {
     // connect( tabs, SIGNAL(currentChanged(int)), this, SLOT(tab_visu(int)) );
 
-    connect(dialogButtons_, &QDialogButtonBox::accepted, this, &SettingsDialog::accept);
-
-    connect(dialogButtons_, &QDialogButtonBox::rejected, this, &SettingsDialog::reject);
-
-    auto* restoreBtn = dialogButtons_->button(QDialogButtonBox::RestoreDefaults);
-
-    connect(restoreBtn, &QPushButton::clicked, this, &SettingsDialog::restoreDefaults);
-
     connect(widthSlider_, &QSlider::valueChanged, widthShapeSpin_, &QSpinBox::setValue);
 
     connect(widthShapeSpin_, QOverload<int>::of(&QSpinBox::valueChanged), widthSlider_,
@@ -1043,9 +996,7 @@ void SettingsDialog::showEvent(QShowEvent* event)
 
 void SettingsDialog::closeEvent(QCloseEvent* event)
 {
-    QSettings settings;
-
-    settings.setValue("ui_geometry/settings_dialog", saveGeometry());
+    dialog_utils::saveGeometry(this, "ui_geometry/settings_dialog");
 
     QDialog::closeEvent(event);
 }

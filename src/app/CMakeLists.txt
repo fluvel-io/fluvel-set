@@ -180,6 +180,8 @@ set(app_src
 
     ${UI_COMP_DIR}/capture_stats_utils.cpp
     ${UI_COMP_DIR}/capture_stats_utils.hpp
+    ${UI_COMP_DIR}/dialog_utils.cpp
+    ${UI_COMP_DIR}/dialog_utils.hpp
 
     ${UI_COMP_DIR}/capture_status_presenter.cpp
     ${UI_COMP_DIR}/capture_status_presenter.hpp

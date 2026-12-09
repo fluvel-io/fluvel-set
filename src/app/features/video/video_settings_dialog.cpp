@@ -4,16 +4,14 @@
 #include "video_settings_dialog.hpp"
 #include "algo_settings_widget.hpp"
 #include "animated_tab_widget.hpp"
+#include "dialog_utils.hpp"
 
-#include <QAbstractButton>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QLabel>
-#include <QPushButton>
-#include <QSettings>
 #include <QSpinBox>
 #include <QTabWidget>
 #include <QVBoxLayout>
@@ -28,49 +26,11 @@ VideoSettingsDialog::VideoSettingsDialog(const VideoComputeConfig& config, QWidg
 {
     setWindowTitle(tr("Video session settings"));
 
-    QSettings settings;
+    dialog_utils::restoreGeometry(this, "ui_geometry/video_settings_dialog", QSize(350, 650));
 
-    if (settings.contains("ui_geometry/video_settings_dialog"))
-    {
-        restoreGeometry(settings.value("ui_geometry/video_settings_dialog").toByteArray());
-    }
-    else
-    {
-        resize(350, 650);
-    }
+    dialogButtons_ = dialog_utils::createSettingsButtons(this, [this] { restoreToDefaults(); });
 
-    dialogButtons_ = new QDialogButtonBox(this);
-    dialogButtons_->addButton(QDialogButtonBox::Ok);
-    dialogButtons_->addButton(QDialogButtonBox::Cancel);
-    dialogButtons_->addButton(QDialogButtonBox::RestoreDefaults);
-
-#ifdef Q_OS_LINUX
-
-    // AppImage may use inconsistent platform dialog icons.
-    // Use text-only dialog buttons for a cleaner cross-platform UI.
-
-    if (qEnvironmentVariableIsSet("APPIMAGE"))
-    {
-        const auto buttons = dialogButtons_->buttons();
-
-        for (QAbstractButton* button : buttons)
-        {
-            button->setIcon(QIcon());
-        }
-    }
-
-#endif
-
-    tabs_ = new AnimatedTabWidget(this);
-
-    tabs_->setDocumentMode(true);
-    tabs_->setUsesScrollButtons(false);
-
-    auto* tabBar = tabs_->tabBar();
-
-    tabBar->setExpanding(false);
-    tabBar->setUsesScrollButtons(false);
-    tabBar->setElideMode(Qt::ElideNone);
+    tabs_ = dialog_utils::createSettingsTabs(this);
 
     setupDownscaleGroup();
 
@@ -105,12 +65,6 @@ VideoSettingsDialog::VideoSettingsDialog(const VideoComputeConfig& config, QWidg
 
     updateUIFromConfig();
 
-    connect(dialogButtons_, &QDialogButtonBox::accepted, this, &VideoSettingsDialog::accept);
-
-    connect(dialogButtons_, &QDialogButtonBox::rejected, this, &VideoSettingsDialog::reject);
-
-    connect(dialogButtons_->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this,
-            &VideoSettingsDialog::restoreToDefaults);
 }
 
 void VideoSettingsDialog::setupDownscaleGroup()
@@ -177,9 +131,7 @@ void VideoSettingsDialog::restoreToDefaults()
 
 void VideoSettingsDialog::closeEvent(QCloseEvent* event)
 {
-    QSettings settings;
-
-    settings.setValue("ui_geometry/video_settings_dialog", saveGeometry());
+    dialog_utils::saveGeometry(this, "ui_geometry/video_settings_dialog");
 
     QDialog::closeEvent(event);
 }
