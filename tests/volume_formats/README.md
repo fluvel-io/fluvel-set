@@ -23,3 +23,5 @@ that they all give the same volume.
 `MRHead.raw` has no header: it must stay next to `MRHead.mhd` and `MRHead_detached.nhdr` (the
 headers name it). All the files give the same geometry (sizes, spacing, origin), so the loaded
 volumes can be compared voxel by voxel, apart from the conversions of the 8-bit and float files.
+The MetaImage files give the origin in the LPS space of ITK (`Offset = 86.64 121.07 -138.21`),
+the NRRD files in RAS (`space origin: (-86.64,-121.07,-138.21)`): it is the same point.
