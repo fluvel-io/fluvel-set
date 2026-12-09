@@ -1109,10 +1109,9 @@ bool VolumeWindow::runLoad(
         return false;
     }
 
-    setVolume(result.volume);
+    setVolume(result.volume, result.geometry);
 
     sourceName_ = sourceName;
-    volumeOrigin_ = result.origin;
 
     setTitleFor(sourceName);
 
@@ -1149,7 +1148,7 @@ void VolumeWindow::loadDemoVolume()
 
     if (result.ok())
     {
-        setVolume(result.volume);
+        setVolume(result.volume, result.geometry);
         setTitleFor(tr("MRHead (demo)"));
         return;
     }
@@ -1813,8 +1812,8 @@ void VolumeWindow::exportMask()
     geometry.height = height;
     geometry.depth = depth;
     geometry.spacing = volume_->spacing();
-    geometry.orientation = volume_->orientation();
-    geometry.origin = volumeOrigin_;
+    geometry.orientation = geometry_.orientation;
+    geometry.origin = geometry_.origin;
 
     const QString problem = vf::writeMask(path, *format, geometry, mask);
 
@@ -1901,13 +1900,15 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
     }
 }
 
-void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
+void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume,
+                             const VolumeGeometry& geometry)
 {
     // A segmentation of the previous volume is abandoned, and its results are ignored.
     worker_->cancel();
     requestedGeneration_ = 0;
 
     volume_ = std::move(volume);
+    geometry_ = geometry;
     processed_.reset();
     shown_.reset();
 
@@ -1921,9 +1922,8 @@ void VolumeWindow::setVolume(std::shared_ptr<const AnyVolume> volume)
         captureController_->setStreaming(volume_ && !volume_->isEmpty());
     }
 
-    // What comes with a loaded volume is set by the loading, once the volume is shown.
+    // The name of the source is set by the loading, once the volume is shown.
     sourceName_.clear();
-    volumeOrigin_.reset();
 
     clearSegmentation();
 

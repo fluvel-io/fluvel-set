@@ -135,6 +135,8 @@ Volumes
 
 .. doxygenfile:: any_volume.hpp
 
+.. doxygenfile:: volume_geometry.hpp
+
 .. doxygenfile:: volume_formats.hpp
 
 .. doxygenfile:: volume_axes.hpp

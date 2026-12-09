@@ -328,6 +328,7 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_processing_worker.hpp
         ${VOLUME_DIR}/any_volume.cpp
         ${VOLUME_DIR}/any_volume.hpp
+        ${VOLUME_DIR}/volume_geometry.hpp
         ${VOLUME_DIR}/volume_formats.cpp
         ${VOLUME_DIR}/volume_formats.hpp
         ${VOLUME_DIR}/mask_comparison_window.cpp

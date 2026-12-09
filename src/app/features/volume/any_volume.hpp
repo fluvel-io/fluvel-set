@@ -6,6 +6,7 @@
 #include "image_owner.hpp"
 #include "volume_display.hpp"
 #include "volume_filters.hpp"
+#include "volume_geometry.hpp"
 #include "volume_noise.hpp"
 #include "volume_owner.hpp"
 #include "volume_rendering.hpp"
@@ -33,24 +34,6 @@ enum class VoxelType
     Float32,
     Int8,
     UInt32
-};
-
-/**
- * @brief Direction of the three axes of a volume relative to the patient.
- *
- * Only the case where the axes are aligned with the patient is described: x runs along the
- * left-right axis, y along the front-back axis and z along the head-feet axis. The default value
- * (nothing set) is x to the left, y to the back and z to the feet, which is what a file without
- * orientation is assumed to use. The DICOM standard (LPS) differs from it on z, which goes toward
- * the head: {false, false, true}.
- */
-struct VolumeOrientation
-{
-    bool xToRight{false};    ///< x increases toward the right of the patient (else the left).
-    bool yToAnterior{false}; ///< y increases toward the front of the patient (else the back).
-    bool zToSuperior{false}; ///< z increases toward the head of the patient (else the feet).
-
-    bool operator==(const VolumeOrientation&) const = default;
 };
 
 /// Size in bytes of one voxel of the given type.

@@ -128,9 +128,10 @@ MaskReadResult MaskComparisonWindow::readMask(const QString& path)
     mask.height = volume.height();
     mask.depth = volume.depth();
     mask.spacing = volume.spacing();
-    mask.orientation = {volume.orientation().xToRight, volume.orientation().yToAnterior,
-                        volume.orientation().zToSuperior};
-    mask.origin = result.origin;
+    mask.orientation = {result.geometry.orientation.xToRight,
+                        result.geometry.orientation.yToAnterior,
+                        result.geometry.orientation.zToSuperior};
+    mask.origin = result.geometry.origin;
     mask.voxels = std::make_shared<const std::vector<std::uint8_t>>(binarize(volume, mask.inside));
 
     read.mask = std::move(mask);

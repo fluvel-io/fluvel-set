@@ -673,7 +673,8 @@ volume_loader::Result buildVolume(const Plan& plan, const SliceSource& source,
 
     volume_loader::Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume), plan.geometry.axes.orientation);
-    r.origin = plan.geometry.origin;
+    r.geometry.orientation = plan.geometry.axes.orientation;
+    r.geometry.origin = plan.geometry.origin;
     r.note = plan.note;
     return r;
 }

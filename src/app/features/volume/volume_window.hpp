@@ -74,8 +74,8 @@ public:
 
     ~VolumeWindow() override;
 
-    /// Replaces the displayed volume.
-    void setVolume(std::shared_ptr<const AnyVolume> volume);
+    /// Replaces the displayed volume, which lies as @p geometry tells relative to the patient.
+    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry = {});
 
 signals:
     /// Emitted each time the window is shown.
@@ -234,10 +234,10 @@ private:
     /// Last level set received, given again to the views when the shown volume changes.
     std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> lastPhi_;
 
-    /// Where the volume comes from (file or folder name), and where its first voxel is when the
-    /// file says it: what the export of the mask needs to name and place its file.
+    /// Where the volume comes from (file or folder name), and where it lies relative to the
+    /// patient: what the views and the export of the mask need.
     QString sourceName_;
-    std::optional<std::array<double, 3>> volumeOrigin_;
+    VolumeGeometry geometry_;
 
     /// Whether the MIP and 3D views are the ones a tab shows (or are not hidden): the dock of a
     /// view hidden behind another tab still says it is visible.

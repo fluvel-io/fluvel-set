@@ -31,9 +31,9 @@ struct Result
     /// example that the voxels were converted to another type.
     QString note;
 
-    /// Position in millimeters of the first voxel (x right, y anterior, z superior), when the
-    /// file gives it: used to write a mask that has the geometry of the volume.
-    std::optional<std::array<double, 3>> origin;
+    /// Where the volume lies relative to the patient, as the file tells it (nothing set when it
+    /// does not): used by the views and to write a mask that has the geometry of the volume.
+    VolumeGeometry geometry;
 
     bool cancelled{false};
 

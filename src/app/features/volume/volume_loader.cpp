@@ -440,6 +440,7 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
 
     Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume), orientation);
+    r.geometry.orientation = orientation;
     return r;
 }
 
@@ -551,6 +552,7 @@ Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& hea
 
     Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume), header.orientation);
+    r.geometry.orientation = header.orientation;
 
     if constexpr (std::is_same_v<Src, double>)
         r.note = QObject::tr("The 64-bit floats of the file were converted to 32-bit floats.");
@@ -630,7 +632,7 @@ Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header
                                       header.depth, header.bigEndian, header.spacing,
                                       header.orientation, progress, header.axisOrder);
 
-    r.origin = header.origin;
+    r.geometry.origin = header.origin;
     return r;
 }
 
@@ -843,7 +845,9 @@ Result loadNifti(const QString& path, const ProgressCallback& progress)
         left -= n;
     }
 
-    return readNiftiVoxelsOfType(*source, header, progress);
+    Result r = readNiftiVoxelsOfType(*source, header, progress);
+    r.geometry.origin = header.origin;
+    return r;
 }
 
 Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
