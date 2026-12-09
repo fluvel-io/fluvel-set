@@ -2455,8 +2455,8 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
-        <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
-        <translation>ファイルの各軸が向かう患者の側。DICOM と ITK は LPS、3D Slicer と NIfTI は RAS を使います。</translation>
+        <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
+        <translation>ファイルの各軸が向かう患者の側。「保存されたまま」では、表示時にどの軸も反転しません。DICOM と ITK は LPS、3D Slicer と NIfTI は RAS を使います。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
@@ -2512,6 +2512,11 @@ rtsp://192.168.1.110:1935/live</translation>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
         <source>Values of the last opening of this file.</source>
         <translation>このファイルを前回開いたときの値です。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>As stored</source>
+        <translation>保存されたまま</translation>
     </message>
 </context>
 <context>

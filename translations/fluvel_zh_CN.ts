@@ -2455,8 +2455,8 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
-        <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
-        <translation>文件的每个轴所朝向的患者一侧。DICOM 和 ITK 使用 LPS，3D Slicer 和 NIfTI 使用 RAS。</translation>
+        <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
+        <translation>文件的每个轴所朝向的患者一侧。按存储方式时，显示时不翻转任何轴。DICOM 和 ITK 使用 LPS，3D Slicer 和 NIfTI 使用 RAS。</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
@@ -2512,6 +2512,11 @@ rtsp://192.168.1.110:1935/live</translation>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
         <source>Values of the last opening of this file.</source>
         <translation>上次打开此文件时的值。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>As stored</source>
+        <translation>按存储方式</translation>
     </message>
 </context>
 <context>

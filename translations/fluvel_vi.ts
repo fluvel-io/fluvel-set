@@ -2455,8 +2455,8 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
-        <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
-        <translation>Phía của bệnh nhân mà mỗi trục của tệp hướng tới. DICOM và ITK dùng LPS, 3D Slicer và NIfTI dùng RAS.</translation>
+        <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
+        <translation>Phía của bệnh nhân mà mỗi trục của tệp hướng tới. Với Như khi lưu, không trục nào bị lật khi hiển thị. DICOM và ITK dùng LPS, 3D Slicer và NIfTI dùng RAS.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
@@ -2512,6 +2512,11 @@ rtsp://192.168.1.110:1935/live</translation>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
         <source>Values of the last opening of this file.</source>
         <translation>Giá trị của lần mở tệp này gần nhất.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>As stored</source>
+        <translation>Như khi lưu</translation>
     </message>
 </context>
 <context>

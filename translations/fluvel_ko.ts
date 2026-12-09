@@ -2455,8 +2455,8 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="98"/>
-        <source>Side of the patient toward which each axis of the file goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
-        <translation>파일의 각 축이 향하는 환자 쪽 방향입니다. DICOM과 ITK는 LPS, 3D Slicer와 NIfTI는 RAS를 사용합니다.</translation>
+        <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
+        <translation>파일의 각 축이 향하는 환자 쪽 방향입니다. 저장된 그대로에서는 표시할 때 어떤 축도 뒤집지 않습니다. DICOM과 ITK는 LPS, 3D Slicer와 NIfTI는 RAS를 사용합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="102"/>
@@ -2512,6 +2512,11 @@ rtsp://192.168.1.110:1935/live</translation>
         <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
         <source>Values of the last opening of this file.</source>
         <translation>이 파일을 마지막으로 열었을 때의 값입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="97"/>
+        <source>As stored</source>
+        <translation>저장된 그대로</translation>
     </message>
 </context>
 <context>

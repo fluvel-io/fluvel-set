@@ -33,8 +33,8 @@ namespace fluvel
  * When the file was loaded before, the fields start from the parameters of that time (see
  * RawVolumeStore) rather than from the file name, and a note says so.
  *
- * The orientation tells toward which side of the patient each axis goes. A preset (DICOM or RAS)
- * fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
+ * The orientation tells toward which side of the patient each axis goes. A preset (as stored,
+ * DICOM or RAS) fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
  */
 class RawVolumeDialog final : public QDialog
 {

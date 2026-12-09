@@ -44,8 +44,10 @@ QComboBox* makeAxisCombo(const QString& negative, const QString& positive, QWidg
 }
 
 /// Presets of the orientation combo box, in the order of its items ("Custom" comes after them).
-/// DICOM is LPS: x toward the left, y toward the back, z toward the head.
-constexpr std::array<VolumeOrientation, 2> kOrientationPresets{
+/// "As stored" is the default value of VolumeOrientation, with which no axis is flipped on
+/// display. DICOM is LPS: x toward the left, y toward the back, z toward the head.
+constexpr std::array<VolumeOrientation, 3> kOrientationPresets{
+    VolumeOrientation{},                   // As stored
     VolumeOrientation{false, false, true}, // DICOM (LPS)
     VolumeOrientation{true, true, true},   // RAS
 };
@@ -92,12 +94,13 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath,
     byteOrderCombo_->setToolTip(tr("Order of the bytes of the voxels of 16 bits or more."));
 
     orientationCombo_ = new QComboBox(this);
+    orientationCombo_->addItem(tr("As stored"));
     orientationCombo_->addItem(tr("DICOM (LPS)"));
     orientationCombo_->addItem(tr("RAS (3D Slicer, NIfTI)"));
     orientationCombo_->addItem(tr("Custom"));
     orientationCombo_->setToolTip(tr("Side of the patient toward which each axis of the file "
-                                     "goes. DICOM and ITK use LPS, 3D Slicer and NIfTI use "
-                                     "RAS."));
+                                     "goes. As stored, no axis is flipped on display. DICOM and "
+                                     "ITK use LPS, 3D Slicer and NIfTI use RAS."));
 
     xAxisCombo_ = makeAxisCombo(tr("Left (L)"), tr("Right (R)"), this);
     yAxisCombo_ = makeAxisCombo(tr("Back (P)"), tr("Front (A)"), this);
@@ -179,7 +182,7 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath,
     connect(buttons_, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons_, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
-    // Without a previous loading, the selected preset (DICOM) gives the axes.
+    // Without a previous loading, the selected preset (as stored) gives the axes.
     if (!previous.has_value())
         applyOrientationPreset();
 
