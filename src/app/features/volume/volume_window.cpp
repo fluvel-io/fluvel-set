@@ -16,6 +16,7 @@
 #include "fullscreen_image_control_bar.hpp"
 #include "mask_comparison_window.hpp"
 #include "raw_volume_dialog.hpp"
+#include "raw_volume_store.hpp"
 #include "recent_files_menu.hpp"
 #include "ui_theme.hpp"
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
@@ -1022,19 +1023,26 @@ bool VolumeWindow::loadRawVolumeAt(const QString& path)
         return false;
     }
 
-    // The sizes and the voxel type are always asked: nothing tells that a raw file was read as
-    // its author meant, so a wrong entry is never kept for the next time.
-    const auto parameters = RawVolumeDialog::ask(path, this);
+    // The parameters are always asked: nothing tells that a raw file was read as its author
+    // meant. The dialog starts from those of the last loading, so that a wrong voxel type or
+    // orientation is fixed without entering the sizes again.
+    const RawVolumeStore store;
+    const auto parameters = RawVolumeDialog::ask(path, store.parametersFor(path), this);
 
     if (!parameters.has_value())
         return false;
 
-    return runLoad(
+    const bool loaded = runLoad(
         [&path, &parameters](const volume_loader::ProgressCallback& progress)
         {
             return volume_loader::loadRaw(path, *parameters, progress);
         },
         QFileInfo(path).fileName());
+
+    if (loaded)
+        store.save(path, *parameters);
+
+    return loaded;
 }
 
 void VolumeWindow::openRecentEntry(const QString& entry)

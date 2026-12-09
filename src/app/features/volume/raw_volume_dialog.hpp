@@ -30,6 +30,9 @@ namespace fluvel
  * because of a wrong dimension. A green disk shows that the sizes match, an orange one that they
  * do not, like the status disk of the camera.
  *
+ * When the file was loaded before, the fields start from the parameters of that time (see
+ * RawVolumeStore) rather than from the file name, and a note says so.
+ *
  * The orientation tells toward which side of the patient each axis goes. A preset (DICOM or RAS)
  * fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
  */
@@ -38,7 +41,15 @@ class RawVolumeDialog final : public QDialog
     Q_OBJECT
 
 public:
-    explicit RawVolumeDialog(const QString& filePath, QWidget* parent = nullptr);
+    /**
+     * @param filePath Raw file to describe.
+     * @param previous Parameters the file was last loaded with, if any: they fill the fields
+     *                 instead of the guess from the file name.
+     * @param parent Parent widget.
+     */
+    explicit RawVolumeDialog(const QString& filePath,
+                             const std::optional<volume_loader::RawParameters>& previous = {},
+                             QWidget* parent = nullptr);
 
     /// Parameters currently entered in the dialog.
     volume_loader::RawParameters parameters() const;
@@ -49,10 +60,14 @@ public:
     /**
      * @brief Shows the dialog.
      *
+     * @param filePath Raw file to describe.
+     * @param previous Parameters the file was last loaded with, if any.
+     * @param parent Parent widget.
      * @return The parameters if the user accepted, std::nullopt if the dialog was cancelled.
      */
-    static std::optional<volume_loader::RawParameters> ask(const QString& filePath,
-                                                           QWidget* parent = nullptr);
+    static std::optional<volume_loader::RawParameters>
+    ask(const QString& filePath, const std::optional<volume_loader::RawParameters>& previous = {},
+        QWidget* parent = nullptr);
 
 private:
     void updateStatus();
@@ -66,6 +81,9 @@ private:
 
     /// Selects the preset matching the axis combo boxes, or "Custom".
     void updateOrientationPreset();
+
+    /// Fills the fields from parameters (a previous loading of the file).
+    void setParameters(const volume_loader::RawParameters& p);
 
     qint64 fileSize_{0};
     bool unsupportedTypeSuspected_{false};

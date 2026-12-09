@@ -318,6 +318,8 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_slice_view.hpp
         ${VOLUME_DIR}/raw_volume_dialog.cpp
         ${VOLUME_DIR}/raw_volume_dialog.hpp
+        ${VOLUME_DIR}/raw_volume_store.cpp
+        ${VOLUME_DIR}/raw_volume_store.hpp
         ${VOLUME_DIR}/volume_window.cpp
         ${VOLUME_DIR}/volume_window.hpp
         ${VOLUME_DIR}/volume_preview_worker.cpp

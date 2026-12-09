@@ -15,6 +15,7 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <array>
 #include <limits>
 
@@ -53,7 +54,9 @@ constexpr int kCustomOrientation = static_cast<int>(kOrientationPresets.size());
 
 } // namespace
 
-RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
+RawVolumeDialog::RawVolumeDialog(const QString& filePath,
+                                 const std::optional<volume_loader::RawParameters>& previous,
+                                 QWidget* parent)
     : QDialog(parent)
 {
     setWindowTitle(tr("Open raw volume"));
@@ -102,6 +105,14 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
 
     auto* form = new QFormLayout;
     form->addRow(tr("File:"), nameLabel);
+
+    if (previous.has_value())
+    {
+        auto* previousLabel = new QLabel(tr("Values of the last opening of this file."), this);
+        previousLabel->setEnabled(false); // Secondary text, shown dimmed.
+        form->addRow(QString(), previousLabel);
+    }
+
     form->addRow(tr("Width:"), widthSpin_);
     form->addRow(tr("Height:"), heightSpin_);
     form->addRow(tr("Depth (number of slices):"), depthSpin_);
@@ -136,8 +147,12 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     layout->addLayout(statusLayout);
     layout->addWidget(buttons_);
 
-    // Pre-fill from the file name ("name_103x94x161_uint8.raw").
-    if (const auto guess = volume_loader::guessRawParameters(filePath); guess.has_value())
+    // Pre-fill from the last loading of the file, else from its name ("name_103x94x161_uint8.raw").
+    if (previous.has_value())
+    {
+        setParameters(*previous);
+    }
+    else if (const auto guess = volume_loader::guessRawParameters(filePath); guess.has_value())
     {
         widthSpin_->setValue(guess->width);
         heightSpin_->setValue(guess->height);
@@ -164,7 +179,10 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath, QWidget* parent)
     connect(buttons_, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons_, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
-    applyOrientationPreset();
+    // Without a previous loading, the selected preset (DICOM) gives the axes.
+    if (!previous.has_value())
+        applyOrientationPreset();
+
     updateByteOrderEnabled();
     updateStatus();
 }
@@ -233,6 +251,25 @@ VolumeOrientation RawVolumeDialog::orientation() const
             zAxisCombo_->currentData().toBool()};
 }
 
+void RawVolumeDialog::setParameters(const volume_loader::RawParameters& p)
+{
+    widthSpin_->setValue(p.width);
+    heightSpin_->setValue(p.height);
+    depthSpin_->setValue(p.depth);
+    headerSpin_->setValue(static_cast<int>(
+        std::min<qint64>(p.headerBytes, std::numeric_limits<int>::max())));
+
+    if (const int index = typeCombo_->findData(static_cast<int>(p.type)); index >= 0)
+        typeCombo_->setCurrentIndex(index);
+
+    byteOrderCombo_->setCurrentIndex(byteOrderCombo_->findData(p.bigEndian));
+
+    xAxisCombo_->setCurrentIndex(xAxisCombo_->findData(p.orientation.xToRight));
+    yAxisCombo_->setCurrentIndex(yAxisCombo_->findData(p.orientation.yToAnterior));
+    zAxisCombo_->setCurrentIndex(zAxisCombo_->findData(p.orientation.zToSuperior));
+    updateOrientationPreset();
+}
+
 void RawVolumeDialog::applyOrientationPreset()
 {
     const int index = orientationCombo_->currentIndex();
@@ -267,10 +304,11 @@ void RawVolumeDialog::updateOrientationPreset()
     orientationCombo_->setCurrentIndex(index);
 }
 
-std::optional<volume_loader::RawParameters> RawVolumeDialog::ask(const QString& filePath,
-                                                                 QWidget* parent)
+std::optional<volume_loader::RawParameters>
+RawVolumeDialog::ask(const QString& filePath,
+                     const std::optional<volume_loader::RawParameters>& previous, QWidget* parent)
 {
-    RawVolumeDialog dialog(filePath, parent);
+    RawVolumeDialog dialog(filePath, previous, parent);
 
     if (dialog.exec() != QDialog::Accepted)
         return std::nullopt;

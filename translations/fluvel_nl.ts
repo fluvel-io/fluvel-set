@@ -2508,6 +2508,11 @@ rtsp://192.168.1.110:1935/live</translation>
         <source>z toward:</source>
         <translation>z richting:</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/volume/raw_volume_dialog.cpp" line="111"/>
+        <source>Values of the last opening of this file.</source>
+        <translation>Waarden van de laatste keer dat dit bestand werd geopend.</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::RightPanelToggleButton</name>
