@@ -5,6 +5,7 @@
 
 #ifndef Q_MOC_RUN
 #include "application_settings_types.hpp"
+#include "volume_geometry.hpp"
 #endif
 
 #include <QDialog>
@@ -51,13 +52,15 @@ public:
      *
      * @param config Initial volume compute configuration.
      * @param volume Volume used for the preview of the preprocessing (none: no preview).
+     * @param orientation How the volume lies relative to the patient, for the preview.
      * @param slice Index of the axial slice shown by the preview.
      * @param cursor Point that the slice views show, in voxels of the volume (for the center of
      *               the custom start).
      * @param parent Optional parent widget.
      */
     explicit VolumeSettingsDialog(const VolumeComputeConfig& config,
-                                  std::shared_ptr<const AnyVolume> volume = nullptr, int slice = 0,
+                                  std::shared_ptr<const AnyVolume> volume = nullptr,
+                                  const VolumeOrientation& orientation = {}, int slice = 0,
                                   const std::array<int, 3>& cursor = {-1, -1, -1},
                                   QWidget* parent = nullptr);
 
@@ -111,6 +114,7 @@ private:
     QTimer previewTimer_;
     std::unique_ptr<VolumePreviewWorker> previewWorker_;
     std::shared_ptr<const AnyVolume> volume_;
+    VolumeOrientation orientation_;
     int slice_{0};
     quint64 previewId_{0};
     QImage sourceImage_;

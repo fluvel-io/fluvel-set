@@ -406,9 +406,10 @@ void Volume3DPanel::applyMode()
     view_->setRenderMode(mode(), percent);
 }
 
-void Volume3DPanel::setVolume(std::shared_ptr<const AnyVolume> volume)
+void Volume3DPanel::setVolume(std::shared_ptr<const AnyVolume> volume,
+                              const VolumeOrientation& orientation)
 {
-    view_->setVolume(std::move(volume));
+    view_->setVolume(std::move(volume), orientation);
 }
 
 void Volume3DPanel::setWindow(const fluvel_ip::VoxelWindow& window)

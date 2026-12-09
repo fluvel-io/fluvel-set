@@ -234,11 +234,12 @@ int sliceAxisOf(fluvel_ip::VolumeAxis axis)
 }
 } // namespace
 
-std::array<int, 3> AnyVolume::voxelAt(fluvel_ip::VolumeAxis axis, int slice, int column,
+std::array<int, 3> AnyVolume::voxelAt(const VolumeOrientation& orientation,
+                                      fluvel_ip::VolumeAxis axis, int slice, int column,
                                       int row) const
 {
     const std::array<int, 3> size{width(), height(), depth()};
-    const SliceFrame f = sliceFrame(axis, orientation_);
+    const SliceFrame f = sliceFrame(axis, orientation);
 
     const auto clampTo = [&size](int axisIndex, int value)
     {
@@ -257,11 +258,12 @@ std::array<int, 3> AnyVolume::voxelAt(fluvel_ip::VolumeAxis axis, int slice, int
     return voxel;
 }
 
-std::array<int, 2> AnyVolume::pixelOf(fluvel_ip::VolumeAxis axis, int x, int y, int z) const
+std::array<int, 2> AnyVolume::pixelOf(const VolumeOrientation& orientation,
+                                      fluvel_ip::VolumeAxis axis, int x, int y, int z) const
 {
     const std::array<int, 3> size{width(), height(), depth()};
     const std::array<int, 3> voxel{x, y, z};
-    const SliceFrame f = sliceFrame(axis, orientation_);
+    const SliceFrame f = sliceFrame(axis, orientation);
 
     const int column =
         f.flipColumns ? size[f.columnAxis] - 1 - voxel[f.columnAxis] : voxel[f.columnAxis];
@@ -322,7 +324,8 @@ void AnyVolume::computeDefaultWindow()
         defaultWindow_ = {low, high};
 }
 
-fluvel_ip::ImageOwner AnyVolume::sliceToGray8(fluvel_ip::VolumeAxis axis, int index,
+fluvel_ip::ImageOwner AnyVolume::sliceToGray8(const VolumeOrientation& orientation,
+                                              fluvel_ip::VolumeAxis axis, int index,
                                               const fluvel_ip::VoxelWindow& window) const
 {
     auto image = visit(
@@ -331,7 +334,7 @@ fluvel_ip::ImageOwner AnyVolume::sliceToGray8(fluvel_ip::VolumeAxis axis, int in
             return fluvel_ip::sliceToGray8(v.view(), axis, index, window);
         });
 
-    toRadiological(image, axis, orientation_);
+    toRadiological(image, axis, orientation);
 
     return image;
 }
@@ -361,16 +364,17 @@ fluvel_ip::VolumeRenderFrame radiologicalFrame(const fluvel::VolumeOrientation& 
 }
 } // namespace
 
-fluvel_ip::VolumeRenderFrame AnyVolume::renderFrame() const
+fluvel_ip::VolumeRenderFrame AnyVolume::renderFrame(const VolumeOrientation& orientation) const
 {
-    return radiologicalFrame(orientation_);
+    return radiologicalFrame(orientation);
 }
 
 fluvel_ip::VoxelProjection
-AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width, int height,
+AnyVolume::renderProjection(const VolumeOrientation& orientation,
+                            const fluvel_ip::ProjectionCamera& camera, int width, int height,
                             double pixelSize, const fluvel_ip::RenderOptions& options) const
 {
-    const fluvel_ip::VolumeRenderFrame frame = radiologicalFrame(orientation_);
+    const fluvel_ip::VolumeRenderFrame frame = radiologicalFrame(orientation);
 
     return visit(
         [&](const auto& v)
@@ -380,11 +384,12 @@ AnyVolume::renderProjection(const fluvel_ip::ProjectionCamera& camera, int width
         });
 }
 
-std::array<double, 2> AnyVolume::projectPoint(const fluvel_ip::ProjectionCamera& camera, int width,
+std::array<double, 2> AnyVolume::projectPoint(const VolumeOrientation& orientation,
+                                              const fluvel_ip::ProjectionCamera& camera, int width,
                                               int height, double pixelSize, double x, double y,
                                               double z) const
 {
-    const auto point = fluvel_ip::projectIndexPoint(radiologicalFrame(orientation_), spacing(),
+    const auto point = fluvel_ip::projectIndexPoint(radiologicalFrame(orientation), spacing(),
                                                     this->width(), this->height(), depth(), camera,
                                                     width, height, pixelSize, x, y, z);
 
@@ -392,24 +397,24 @@ std::array<double, 2> AnyVolume::projectPoint(const fluvel_ip::ProjectionCamera&
 }
 
 std::vector<std::uint8_t>
-AnyVolume::renderPlanes(const fluvel_ip::ProjectionCamera& camera, int width, int height,
+AnyVolume::renderPlanes(const VolumeOrientation& orientation,
+                        const fluvel_ip::ProjectionCamera& camera, int width, int height,
                         double pixelSize, const std::array<double, 3>& at,
                         const std::array<std::array<std::uint8_t, 3>, 3>& colors,
                         const fluvel_ip::VoxelProjection* surface) const
 {
-    return fluvel_ip::renderPlaneOverlay(radiologicalFrame(orientation_), spacing(), this->width(),
+    return fluvel_ip::renderPlaneOverlay(radiologicalFrame(orientation), spacing(), this->width(),
                                          this->height(), depth(), camera, width, height, pixelSize,
                                          at, colors, surface);
 }
 
-std::vector<std::uint8_t>
-AnyVolume::renderVoxelSurface(const fluvel_ip::ProjectionCamera& camera, int width, int height,
-                              double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
-                              const std::array<std::uint8_t, 3>& color, int layer, double alpha,
-                              std::size_t stride, const fluvel_ip::VoxelProjection* surface,
-                              double voxelScale) const
+std::vector<std::uint8_t> AnyVolume::renderVoxelSurface(
+    const VolumeOrientation& orientation, const fluvel_ip::ProjectionCamera& camera, int width,
+    int height, double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
+    const std::array<std::uint8_t, 3>& color, int layer, double alpha, std::size_t stride,
+    const fluvel_ip::VoxelProjection* surface, double voxelScale) const
 {
-    return fluvel_ip::renderVoxelSurface(radiologicalFrame(orientation_), spacing(), this->width(),
+    return fluvel_ip::renderVoxelSurface(radiologicalFrame(orientation), spacing(), this->width(),
                                          this->height(), depth(), camera, width, height, pixelSize,
                                          voxels, color, layer, alpha, stride, surface, voxelScale);
 }
@@ -473,7 +478,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::downscaledByMean(int factor) const
                 }
             }
 
-            return AnyVolume(std::move(out), orientation_);
+            return AnyVolume(std::move(out));
         });
 
     return std::make_shared<const AnyVolume>(std::move(reduced));
@@ -526,7 +531,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::withNoise(const fluvel_ip::VolumeNoi
             if (params.ricianEnabled)
                 fluvel_ip::noise::addRician(data, count, params.ricianSigma / 100.0 * range);
 
-            return AnyVolume(std::move(copy), orientation_);
+            return AnyVolume(std::move(copy));
         });
 
     return std::make_shared<const AnyVolume>(std::move(noisy));
@@ -564,7 +569,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::axialSlab(int first, int last) const
                 std::copy(from, from + planeSize, out.sliceData(z - first));
             }
 
-            return AnyVolume(std::move(out), orientation_);
+            return AnyVolume(std::move(out));
         });
 
     return std::make_shared<const AnyVolume>(std::move(slab));
@@ -625,7 +630,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilt
             if (params.gaussianEnabled)
                 fluvel_ip::filter::gaussian(copy, params.gaussianSigma);
 
-            return AnyVolume(std::move(copy), orientation_);
+            return AnyVolume(std::move(copy));
         });
 
     return std::make_shared<const AnyVolume>(std::move(result));
@@ -642,7 +647,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<b
     auto reduced = visit(
         [&](const auto& v)
         {
-            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel, low, high), orientation_);
+            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel, low, high));
         });
 
     if (cancel != nullptr && cancel->load(std::memory_order_relaxed))
@@ -651,13 +656,14 @@ std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<b
     return std::make_shared<const AnyVolume>(std::move(reduced));
 }
 
-fluvel_ip::ImageOwner AnyVolume::projectionToGray8(const fluvel_ip::VoxelProjection& projection,
+fluvel_ip::ImageOwner AnyVolume::projectionToGray8(const VolumeOrientation& orientation,
+                                                   const fluvel_ip::VoxelProjection& projection,
                                                    fluvel_ip::VolumeAxis axis,
                                                    const fluvel_ip::VoxelWindow& window) const
 {
     auto image = fluvel_ip::projectionToGray8(projection, window);
 
-    toRadiological(image, axis, orientation_);
+    toRadiological(image, axis, orientation);
 
     return image;
 }

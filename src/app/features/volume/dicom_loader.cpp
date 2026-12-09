@@ -672,7 +672,7 @@ volume_loader::Result buildVolume(const Plan& plan, const SliceSource& source,
     }
 
     volume_loader::Result r;
-    r.volume = std::make_shared<const AnyVolume>(std::move(volume), plan.geometry.axes.orientation);
+    r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     r.geometry.orientation = plan.geometry.axes.orientation;
     r.geometry.origin = plan.geometry.origin;
     r.note = plan.note;
@@ -1243,7 +1243,8 @@ ImageResult loadImage(const QString& path)
             axis = candidate;
     }
 
-    out.image = toQImageCopy(volume.sliceToGray8(axis, 0, volume.defaultWindow()));
+    out.image = toQImageCopy(
+        volume.sliceToGray8(loaded.geometry.orientation, axis, 0, volume.defaultWindow()));
     out.firstFrameOnly = volume.sliceCount(axis) > 1;
     out.reducedTo8Bits = volume.type() != VoxelType::UInt8;
 

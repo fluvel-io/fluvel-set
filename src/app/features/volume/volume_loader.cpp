@@ -439,7 +439,7 @@ Result readVoxels(ByteSource& source, int width, int height, int depth, bool big
     }
 
     Result r;
-    r.volume = std::make_shared<const AnyVolume>(std::move(volume), orientation);
+    r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     r.geometry.orientation = orientation;
     return r;
 }
@@ -551,7 +551,7 @@ Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& hea
     }
 
     Result r;
-    r.volume = std::make_shared<const AnyVolume>(std::move(volume), header.orientation);
+    r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     r.geometry.orientation = header.orientation;
 
     if constexpr (std::is_same_v<Src, double>)

@@ -138,9 +138,11 @@ Volume3DView::Volume3DView(QWidget* parent)
 
 Volume3DView::~Volume3DView() = default;
 
-void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume)
+void Volume3DView::setVolume(std::shared_ptr<const AnyVolume> volume,
+                             const VolumeOrientation& orientation)
 {
     volume_ = std::move(volume);
+    orientation_ = orientation;
     volumeDirty_ = true;
 
     updateCompass();
@@ -376,7 +378,7 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     halfExtent_[1] = static_cast<float>(0.5 * sizeZ / longest);
     halfExtent_[2] = static_cast<float>(0.5 * sizeY / longest);
 
-    frame_ = volume_->renderFrame();
+    frame_ = volume_->renderFrame(orientation_);
 
     samples_ = std::clamp(std::max({w, h, d}), kMinSamples, kMaxSamples);
 

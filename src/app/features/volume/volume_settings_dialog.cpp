@@ -23,11 +23,12 @@ namespace fluvel
 {
 
 VolumeSettingsDialog::VolumeSettingsDialog(const VolumeComputeConfig& config,
-                                           std::shared_ptr<const AnyVolume> volume, int slice,
-                                           const std::array<int, 3>& cursor,
-                                           QWidget* parent)
+                                           std::shared_ptr<const AnyVolume> volume,
+                                           const VolumeOrientation& orientation, int slice,
+                                           const std::array<int, 3>& cursor, QWidget* parent)
     : QDialog(parent)
     , volume_(std::move(volume))
+    , orientation_(orientation)
     , slice_(slice)
     , committedConfig_(config)
     , editedConfig_(config)
@@ -139,7 +140,7 @@ void VolumeSettingsDialog::requestPreview()
 
     previewInfoLabel_->setText(tr("Computing..."));
 
-    previewWorker_->submit(++previewId_, volume_, slice_, editedConfig_);
+    previewWorker_->submit(++previewId_, volume_, orientation_, slice_, editedConfig_);
 }
 
 void VolumeSettingsDialog::onPreviewReady(quint64 id, const QImage& source, const QImage& processed,

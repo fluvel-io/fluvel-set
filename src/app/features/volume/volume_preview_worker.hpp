@@ -50,11 +50,13 @@ public:
      *
      * @param id Identifier of the request, given back with the result.
      * @param volume Source volume.
+     * @param orientation How the volume lies relative to the patient, for the display of the
+     *                    slices.
      * @param slice Index of the axial slice to show.
      * @param config Settings of the volume session (the preprocessing is used).
      */
-    void submit(quint64 id, std::shared_ptr<const AnyVolume> volume, int slice,
-                const VolumeComputeConfig& config);
+    void submit(quint64 id, std::shared_ptr<const AnyVolume> volume,
+                const VolumeOrientation& orientation, int slice, const VolumeComputeConfig& config);
 
 signals:
     /**
@@ -73,6 +75,7 @@ private:
     {
         quint64 id{0};
         std::shared_ptr<const AnyVolume> volume;
+        VolumeOrientation orientation;
         int slice{0};
         VolumeComputeConfig config;
     };

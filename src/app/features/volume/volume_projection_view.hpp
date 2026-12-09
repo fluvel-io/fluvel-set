@@ -81,8 +81,9 @@ public:
     [[nodiscard]]
     QWidget* controlsWidget() const;
 
-    /// Gives the view the volume to display (shared, not copied). The direction is kept.
-    void setVolume(std::shared_ptr<const AnyVolume> volume);
+    /// Gives the view the volume to display (shared, not copied), which lies as @p orientation
+    /// tells relative to the patient. The direction is kept.
+    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
     /// Sets the range of voxel values shown from black to white.
     void setWindow(const fluvel_ip::VoxelWindow& window);
@@ -225,6 +226,7 @@ private:
     fluvel_ip::VoxelWindow window_;
     VolumePalette palette_{VolumePalette::Gray};
     std::shared_ptr<const AnyVolume> volume_;
+    VolumeOrientation orientation_;
 
     /// Light copy of a large volume for the fast images (built by the worker, on demand).
     std::shared_ptr<const AnyVolume> reduced_;

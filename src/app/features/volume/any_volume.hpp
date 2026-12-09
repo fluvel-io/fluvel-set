@@ -50,6 +50,10 @@ const char* voxelTypeName(VoxelType type) noexcept;
  * The algorithms are written once as templates on fluvel_ip::VolumeView<T>. A volume read
  * from a file has a type given by the file, so the application holds it in an AnyVolume and
  * calls visit() at one place to reach the right instantiation.
+ *
+ * The voxels are stored as in the file and do not depend on where the volume lies relative to
+ * the patient: the methods that show the volume in the radiological convention take that
+ * orientation as a parameter (see VolumeGeometry), so that it can change without a new volume.
  */
 class AnyVolume
 {
@@ -65,9 +69,8 @@ public:
 
     /// Take the ownership of a typed volume.
     template <fluvel_ip::Voxel T>
-    explicit AnyVolume(fluvel_ip::VolumeOwner<T> volume, VolumeOrientation orientation = {})
+    explicit AnyVolume(fluvel_ip::VolumeOwner<T> volume)
         : storage_(std::move(volume))
-        , orientation_(orientation)
     {
         range_ = visit(
             [](const auto& v)
@@ -102,12 +105,6 @@ public:
     [[nodiscard]]
     const fluvel_ip::VoxelSpacing& spacing() const noexcept;
 
-    [[nodiscard]]
-    const VolumeOrientation& orientation() const noexcept
-    {
-        return orientation_;
-    }
-
     /// Number of slices along @p axis (0 for an empty volume).
     [[nodiscard]]
     int sliceCount(fluvel_ip::VolumeAxis axis) const noexcept;
@@ -121,7 +118,8 @@ public:
      * @return The voxel indices {x, y, z}.
      */
     [[nodiscard]]
-    std::array<int, 3> voxelAt(fluvel_ip::VolumeAxis axis, int slice, int column, int row) const;
+    std::array<int, 3> voxelAt(const VolumeOrientation& orientation, fluvel_ip::VolumeAxis axis,
+                               int slice, int column, int row) const;
 
     /**
      * @brief Pixel of the slice image of @p axis showing a voxel: the inverse of voxelAt().
@@ -129,7 +127,8 @@ public:
      * @return The pair {column, row}.
      */
     [[nodiscard]]
-    std::array<int, 2> pixelOf(fluvel_ip::VolumeAxis axis, int x, int y, int z) const;
+    std::array<int, 2> pixelOf(const VolumeOrientation& orientation, fluvel_ip::VolumeAxis axis,
+                               int x, int y, int z) const;
 
     /// Value of a voxel (converted to double). @pre The indices lie inside the volume.
     [[nodiscard]]
@@ -190,7 +189,8 @@ public:
      * @pre !isEmpty() and 0 <= index < sliceCount(axis)
      */
     [[nodiscard]]
-    fluvel_ip::ImageOwner sliceToGray8(fluvel_ip::VolumeAxis axis, int index,
+    fluvel_ip::ImageOwner sliceToGray8(const VolumeOrientation& orientation,
+                                       fluvel_ip::VolumeAxis axis, int index,
                                        const fluvel_ip::VoxelWindow& window) const;
 
     /**
@@ -218,13 +218,15 @@ public:
      * @pre !isEmpty()
      */
     [[nodiscard]]
-    fluvel_ip::VoxelProjection renderProjection(const fluvel_ip::ProjectionCamera& camera,
+    fluvel_ip::VoxelProjection renderProjection(const VolumeOrientation& orientation,
+                                                const fluvel_ip::ProjectionCamera& camera,
                                                 int width, int height, double pixelSize,
                                                 const fluvel_ip::RenderOptions& options = {}) const;
 
     /**
      * @brief Where a point of the volume appears on an image made by renderProjection().
      *
+     * @param orientation How the volume lies relative to the patient (see VolumeGeometry).
      * @param x Position along x, in voxels (the center of voxel i is at i).
      * @param y Position along y.
      * @param z Position along z.
@@ -232,13 +234,14 @@ public:
      * @see renderProjection() for the other parameters.
      */
     [[nodiscard]]
-    std::array<double, 2> projectPoint(const fluvel_ip::ProjectionCamera& camera, int width,
-                                       int height, double pixelSize, double x, double y,
-                                       double z) const;
+    std::array<double, 2>
+    projectPoint(const VolumeOrientation& orientation, const fluvel_ip::ProjectionCamera& camera,
+                 int width, int height, double pixelSize, double x, double y, double z) const;
 
     /**
      * @brief Draws three planes of the volume over an image made by renderProjection().
      *
+     * @param orientation How the volume lies relative to the patient (see VolumeGeometry).
      * @param at Position of the planes along x, y and z, in voxels.
      * @param colors Red, green and blue of the planes perpendicular to x, y and z.
      * @param surface The rendering with its depths (RenderOptions::recordDepth), so that the
@@ -247,16 +250,17 @@ public:
      * @see renderProjection() for the other parameters.
      */
     [[nodiscard]]
-    std::vector<std::uint8_t> renderPlanes(const fluvel_ip::ProjectionCamera& camera, int width,
-                                           int height, double pixelSize,
-                                           const std::array<double, 3>& at,
-                                           const std::array<std::array<std::uint8_t, 3>, 3>& colors,
-                                           const fluvel_ip::VoxelProjection* surface) const;
+    std::vector<std::uint8_t>
+    renderPlanes(const VolumeOrientation& orientation, const fluvel_ip::ProjectionCamera& camera,
+                 int width, int height, double pixelSize, const std::array<double, 3>& at,
+                 const std::array<std::array<std::uint8_t, 3>, 3>& colors,
+                 const fluvel_ip::VoxelProjection* surface) const;
 
     /**
      * @brief Draws a surface made of voxels (the boundary of a segmentation) as a translucent lit
      *        shell over an image made by renderProjection().
      *
+     * @param orientation How the volume lies relative to the patient (see VolumeGeometry).
      * @param voxels The voxels of the surface.
      * @param color Red, green and blue of the shell.
      * @param layer The layer of the surface to draw: 0 is the nearest to the viewer, 1 the next
@@ -273,17 +277,18 @@ public:
      */
     [[nodiscard]]
     std::vector<std::uint8_t> renderVoxelSurface(
-        const fluvel_ip::ProjectionCamera& camera, int width, int height, double pixelSize,
-        const std::vector<fluvel_ip::VoxelIndex>& voxels, const std::array<std::uint8_t, 3>& color,
-        int layer = 0, double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1,
+        const VolumeOrientation& orientation, const fluvel_ip::ProjectionCamera& camera, int width,
+        int height, double pixelSize, const std::vector<fluvel_ip::VoxelIndex>& voxels,
+        const std::array<std::uint8_t, 3>& color, int layer = 0,
+        double alpha = fluvel_ip::kVoxelSurfaceAlpha, std::size_t stride = 1,
         const fluvel_ip::VoxelProjection* surface = nullptr, double voxelScale = 1.0) const;
 
     /**
      * @brief Copy with @p factor times fewer voxels along each axis, each voxel being the mean of
      *        a block of the volume (the blocks at the far sides may be smaller).
      *
-     * The spacing is multiplied by the factor, so the volume keeps its physical size, and the
-     * orientation is kept. Meant to run the segmentation on a smaller volume.
+     * The spacing is multiplied by the factor, so the volume keeps its physical size. Meant to run
+     * the segmentation on a smaller volume.
      *
      * @param factor Reduction factor along each axis (at least 2).
      * @return The reduced volume; null when the volume is empty or the factor is lower than 2.
@@ -326,7 +331,7 @@ public:
     /**
      * @brief Copy of the axial slices from @p first (included) to @p last (excluded).
      *
-     * The spacing and the orientation are kept. Slices are those of the stored volume, which
+     * The spacing is kept. Slices are those of the stored volume, which
      * are the axial ones (see VolumeAxis::Axial).
      *
      * @return The slab; null when the volume is empty or the range is empty.
@@ -337,7 +342,7 @@ public:
     /// How the axes of the volume lie on the screen in the radiological display (the one of
     /// renderProjection()).
     [[nodiscard]]
-    fluvel_ip::VolumeRenderFrame renderFrame() const;
+    fluvel_ip::VolumeRenderFrame renderFrame(const VolumeOrientation& orientation) const;
 
     /**
      * @brief Voxels as 16-bit numbers, for a 3D texture: @p low becomes 0 and @p high 65535.
@@ -369,7 +374,7 @@ public:
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
-     *        2 x 2 x 2), with the same orientation: a light version for a fast preview.
+     *        2 x 2 x 2): a light version for a fast preview.
      *
      * @param cancel Stops the work early when it becomes true (not used when null).
      * @param ignorePadding Leaves out the values outside displayRange() (a padding value) when
@@ -389,7 +394,8 @@ public:
      * The image follows the same radiological convention as sliceToGray8().
      */
     [[nodiscard]]
-    fluvel_ip::ImageOwner projectionToGray8(const fluvel_ip::VoxelProjection& projection,
+    fluvel_ip::ImageOwner projectionToGray8(const VolumeOrientation& orientation,
+                                            const fluvel_ip::VoxelProjection& projection,
                                             fluvel_ip::VolumeAxis axis,
                                             const fluvel_ip::VoxelWindow& window) const;
 
@@ -406,7 +412,6 @@ private:
     void computeDefaultWindow();
 
     Storage storage_;
-    VolumeOrientation orientation_;
     std::pair<double, double> range_{0.0, 0.0};
     std::pair<double, double> displayRange_{0.0, 0.0};
     fluvel_ip::VoxelHistogram histogram_;

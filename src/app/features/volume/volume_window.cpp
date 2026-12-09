@@ -1320,9 +1320,9 @@ void VolumeWindow::openSettingsDialog()
         }
     }
 
-    auto* dialog = new VolumeSettingsDialog(
-        ApplicationSettings::instance().volumeSettings().compute, volume_, slice, cursorVoxel,
-        this);
+    auto* dialog =
+        new VolumeSettingsDialog(ApplicationSettings::instance().volumeSettings().compute, volume_,
+                                 geometry_.orientation, slice, cursorVoxel, this);
 
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 
@@ -1852,12 +1852,13 @@ void VolumeWindow::updateShownVolume(bool keepPosition)
 
     shown_ = wanted;
 
-    axialView_->setVolume(shown_);
-    coronalView_->setVolume(shown_);
-    sagittalView_->setVolume(shown_);
-    projectionView_->setVolume(shown_);
+    // The preprocessed volume lies as the loaded one: the same geometry is shown.
+    axialView_->setVolume(shown_, geometry_.orientation);
+    coronalView_->setVolume(shown_, geometry_.orientation);
+    sagittalView_->setVolume(shown_, geometry_.orientation);
+    projectionView_->setVolume(shown_, geometry_.orientation);
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    view3d_->setVolume(shown_);
+    view3d_->setVolume(shown_, geometry_.orientation);
 #endif
 
     if (shown_ && !shown_->isEmpty())

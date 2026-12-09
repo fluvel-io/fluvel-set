@@ -49,8 +49,9 @@ class VolumeSliceView final : public QWidget
 public:
     explicit VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent = nullptr);
 
-    /// Gives the view the volume to display (shared, not copied). The slider goes to the middle.
-    void setVolume(std::shared_ptr<const AnyVolume> volume);
+    /// Gives the view the volume to display (shared, not copied), which lies as @p orientation
+    /// tells relative to the patient. The slider goes to the middle.
+    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
     int sliceIndex() const;
 
@@ -140,6 +141,7 @@ private:
     fluvel_ip::VolumeAxis axis_;
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
+    VolumeOrientation orientation_;
     std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi_;
     ContourStyleConfig contourStyle_{};
 

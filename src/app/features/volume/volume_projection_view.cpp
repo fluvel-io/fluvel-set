@@ -184,14 +184,16 @@ ImageGeometry imageGeometry(const AnyVolume& volume, int maxSide)
 /// Renders an image of @p side pixels where each pixel is the mean of @p supersampling squared
 /// rays (a larger image is rendered, then reduced). Same extent as an image without it.
 fluvel_ip::VoxelProjection
-renderAntialiased(const AnyVolume& source, const fluvel_ip::ProjectionCamera& camera, int side,
-                  double pixelSize, const fluvel_ip::RenderOptions& options, int supersampling)
+renderAntialiased(const AnyVolume& source, const VolumeOrientation& orientation,
+                  const fluvel_ip::ProjectionCamera& camera, int side, double pixelSize,
+                  const fluvel_ip::RenderOptions& options, int supersampling)
 {
     if (supersampling <= 1)
-        return source.renderProjection(camera, side, side, pixelSize, options);
+        return source.renderProjection(orientation, camera, side, side, pixelSize, options);
 
-    const auto large = source.renderProjection(camera, side * supersampling, side * supersampling,
-                                               pixelSize / supersampling, options);
+    const auto large =
+        source.renderProjection(orientation, camera, side * supersampling, side * supersampling,
+                                pixelSize / supersampling, options);
 
     // A surface is black where there is nothing: its edge is softened by the mean. The other
     // modes keep the values of the rays that met the volume.
@@ -517,11 +519,13 @@ void VolumeProjectionView::stopWorker()
     previewOnly_ = false;
 }
 
-void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume)
+void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume,
+                                     const VolumeOrientation& orientation)
 {
     stopWorker();
 
     volume_ = std::move(volume);
+    orientation_ = orientation;
     reduced_.reset();
     projection_ = {};
     window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
@@ -753,13 +757,15 @@ void VolumeProjectionView::requestImage(bool finalImage)
     const quint64 generation = ++generation_;
     const auto cancel = cancel_;
     const auto volume = volume_;
+    const auto orientation = orientation_;
     const auto reducedAtStart = reduced_;
     const auto camera = camera_;
     const auto modeSettings = modeOptions();
     const bool large = voxelCount(*volume) >= kReduceFromVoxels;
 
     worker_ = std::thread(
-        [this, generation, cancel, volume, reducedAtStart, camera, modeSettings, finalImage, large]
+        [this, generation, cancel, volume, orientation, reducedAtStart, camera, modeSettings,
+         finalImage, large]
         {
             auto reduced = reducedAtStart;
 
@@ -785,9 +791,10 @@ void VolumeProjectionView::requestImage(bool finalImage)
                 options.stepScale = large ? 1.0 : 2.0;
                 options.cancel = cancel.get();
 
-                auto projection = renderAntialiased(
-                    source, camera, side, fullGeometry.pixelSize * fullGeometry.side / side,
-                    options, kPreviewSupersampling);
+                auto projection =
+                    renderAntialiased(source, orientation, camera, side,
+                                      fullGeometry.pixelSize * fullGeometry.side / side, options,
+                                      kPreviewSupersampling);
 
                 if (cancelled())
                     return;
@@ -812,8 +819,8 @@ void VolumeProjectionView::requestImage(bool finalImage)
             fluvel_ip::RenderOptions options = modeSettings;
             options.cancel = cancel.get();
 
-            auto projection = renderAntialiased(*volume, camera, geometry.side, geometry.pixelSize,
-                                                options, kFinalSupersampling);
+            auto projection = renderAntialiased(*volume, orientation, camera, geometry.side,
+                                                geometry.pixelSize, options, kFinalSupersampling);
 
             if (cancelled())
                 return;
@@ -947,7 +954,7 @@ void VolumeProjectionView::updatePlanes()
         };
 
         const auto pixels = volume_->renderPlanes(
-            projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
+            orientation_, projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
             {static_cast<double>(cx), static_cast<double>(cy), static_cast<double>(cz)},
             {rgb(fluvel_ip::VolumeAxis::Sagittal), rgb(fluvel_ip::VolumeAxis::Coronal),
              rgb(fluvel_ip::VolumeAxis::Axial)},
@@ -987,8 +994,9 @@ void VolumeProjectionView::updatePlanes()
             p[a] = corner[0];
             p[b] = corner[1];
 
-            const auto s = volume_->projectPoint(camera_, geometry.side, geometry.side,
-                                                 geometry.pixelSize, p[0], p[1], p[2]);
+            const auto s =
+                volume_->projectPoint(orientation_, camera_, geometry.side, geometry.side,
+                                      geometry.pixelSize, p[0], p[1], p[2]);
             polygon << QPointF(s[0], s[1]);
         }
 
@@ -1140,7 +1148,8 @@ void VolumeProjectionView::updateContour()
     // The camera of the image shown: the shell must agree with it, not with a camera that has
     // moved since.
     const auto pixels = volume_->renderVoxelSurface(
-        projectionCamera_, geometry.side, geometry.side, geometry.pixelSize, contourVoxels_,
+        orientation_, projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
+        contourVoxels_,
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},
         contourLayerCombo_->currentData().toInt(), alpha, stride,

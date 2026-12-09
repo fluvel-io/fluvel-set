@@ -61,8 +61,9 @@ public:
     explicit Volume3DView(QWidget* parent = nullptr);
     ~Volume3DView() override;
 
-    /// Sets the volume to show (null to show nothing).
-    void setVolume(std::shared_ptr<const AnyVolume> volume);
+    /// Sets the volume to show (null to show nothing), which lies as @p orientation tells
+    /// relative to the patient.
+    void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
     /// Sets the range of values shown from black to white (it is also the transfer function of
     /// the Transparent mode).
@@ -165,6 +166,7 @@ private:
     void setBindings();
 
     std::shared_ptr<const AnyVolume> volume_;
+    VolumeOrientation orientation_;
     fluvel_ip::VoxelWindow window_{0.0, 255.0};
     bool volumeDirty_{false};
 

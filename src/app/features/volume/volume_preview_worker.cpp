@@ -59,12 +59,13 @@ VolumePreviewWorker::~VolumePreviewWorker()
     thread_.wait();
 }
 
-void VolumePreviewWorker::submit(quint64 id, std::shared_ptr<const AnyVolume> volume, int slice,
+void VolumePreviewWorker::submit(quint64 id, std::shared_ptr<const AnyVolume> volume,
+                                 const VolumeOrientation& orientation, int slice,
                                  const VolumeComputeConfig& config)
 {
     {
         const QMutexLocker lock(&mutex_);
-        pending_ = Request{id, std::move(volume), slice, config};
+        pending_ = Request{id, std::move(volume), orientation, slice, config};
     }
 
     QMetaObject::invokeMethod(
@@ -102,8 +103,8 @@ void VolumePreviewWorker::run()
 
     const auto window = volume->defaultWindow();
 
-    const QImage source =
-        toQImageCopy(volume->sliceToGray8(fluvel_ip::VolumeAxis::Axial, slice, window));
+    const QImage source = toQImageCopy(
+        volume->sliceToGray8(request->orientation, fluvel_ip::VolumeAxis::Axial, slice, window));
 
     const auto& config = request->config;
 
@@ -142,8 +143,8 @@ void VolumePreviewWorker::run()
     const int processedSlice = std::clamp(reducedSlice - firstReduced, 0, processed->depth() - 1);
 
     // The window of the source volume, so the two images can be compared.
-    const QImage result =
-        toQImageCopy(processed->sliceToGray8(fluvel_ip::VolumeAxis::Axial, processedSlice, window));
+    const QImage result = toQImageCopy(processed->sliceToGray8(
+        request->orientation, fluvel_ip::VolumeAxis::Axial, processedSlice, window));
 
     emit previewReady(request->id, source, result, elapsedSec);
 }
