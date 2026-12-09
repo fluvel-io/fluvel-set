@@ -112,7 +112,8 @@ private:
                     const SnapshotPreferences& snapshot, const VideoRecordingPreferences& video,
                     const RecordingBufferSettings& buffer);
 
-    /// Fills every widget with the factory values (applied only on OK).
+    /// Fills the visible widgets with the factory values (applied only on OK). The sections of
+    /// a feature that is not built keep their current values.
     void restoreDefaults();
 
     /// Shows the MP4 conversion option only for codecs that record to MP4.

@@ -113,11 +113,25 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)
 
     auto* layout = new QVBoxLayout(this);
 
+    auto* mediaSection = createMediaSection();
+    auto* videoRecordingSection = createVideoRecordingSection();
+    auto* recordingBufferSection = createRecordingBufferSection();
+
     layout->addWidget(createLanguageSection());
-    layout->addWidget(createMediaSection());
+    layout->addWidget(mediaSection);
     layout->addWidget(createSnapshotSection());
-    layout->addWidget(createVideoRecordingSection());
-    layout->addWidget(createRecordingBufferSection());
+    layout->addWidget(videoRecordingSection);
+    layout->addWidget(recordingBufferSection);
+
+    // The sections of a feature that is not built are hidden, but their preferences are still
+    // loaded and saved unchanged: the settings file can be shared with a full build.
+#ifndef FLUVEL_ENABLE_MEDIA_SOURCE
+    mediaSection->setVisible(false);
+#endif
+#ifndef FLUVEL_USE_FFMPEG
+    videoRecordingSection->setVisible(false);
+    recordingBufferSection->setVisible(false);
+#endif
 
     layout->addWidget(dialogButtons);
 
@@ -375,11 +389,28 @@ void PreferencesDialog::loadFromSettings()
 
 void PreferencesDialog::restoreDefaults()
 {
+    // Only the visible sections are reset: the hidden ones (feature not built) keep their
+    // current values.
+    [[maybe_unused]] const auto& settings = ApplicationSettings::instance();
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    const MediaResumeMode mediaResumeMode = MediaResumeMode::Ask;
+#else
+    const MediaResumeMode mediaResumeMode = settings.mediaResumeMode();
+#endif
+
+#ifdef FLUVEL_USE_FFMPEG
+    const VideoRecordingPreferences video = ApplicationSettings::defaultVideoRecordingPreferences();
+    const RecordingBufferSettings buffer{};
+#else
+    const VideoRecordingPreferences video = settings.videoRecordingPreferences();
+    const RecordingBufferSettings buffer = settings.recordingBufferSettings();
+#endif
+
     // The language goes back to the system one; as for any language change,
     // it only takes effect after restarting the application.
-    showValues(Language::System, MediaResumeMode::Ask,
-               ApplicationSettings::defaultSnapshotPreferences(),
-               ApplicationSettings::defaultVideoRecordingPreferences(), RecordingBufferSettings{});
+    showValues(Language::System, mediaResumeMode,
+               ApplicationSettings::defaultSnapshotPreferences(), video, buffer);
 }
 
 void PreferencesDialog::showValues(Language language, MediaResumeMode mediaResumeMode,
@@ -548,7 +579,9 @@ void PreferencesDialog::accept()
 
     settings.setSnapshotPreferences(snapshotPreferences);
 
-    VideoRecordingPreferences videoPreferences;
+    // Start from the current preferences: a value that the dialog cannot show (a codec that
+    // this build does not offer) is kept as it is.
+    auto videoPreferences = settings.videoRecordingPreferences();
     videoPreferences.directory = videoDirectoryEdit_->text();
     videoPreferences.baseName = videoBaseNameEdit_->text();
 
