@@ -138,6 +138,8 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     connect(orientationFields_, &OrientationFields::orientationChanged, this,
             [this]
             {
+                updateGeometryNote();
+
                 if (!showingOrientation_)
                     emit orientationChosen(orientationFields_->orientation());
             });
@@ -224,6 +226,7 @@ void VolumeDisplayWidget::setSpacing(const fluvel_ip::VoxelSpacing& spacing)
 {
     spacing_ = spacing;
     setSpacingFields(spacing);
+    updateGeometryNote();
 }
 
 void VolumeDisplayWidget::setSpacingFields(const fluvel_ip::VoxelSpacing& spacing)
@@ -262,6 +265,7 @@ void VolumeDisplayWidget::applySpacing()
         return;
 
     spacing_ = spacing;
+    updateGeometryNote();
     emit spacingChosen(spacing);
 }
 
@@ -296,6 +300,32 @@ void VolumeDisplayWidget::updateFileSpacingButton()
     fileSpacingButton_->show();
 }
 
+void VolumeDisplayWidget::updateGeometryNote()
+{
+    // What the file gives. The value used in its place is told only while it is the one in force:
+    // once the user chose another, it would be wrong.
+    QString orientationSource = tr("The file gives an orientation.");
+
+    if (!fileOrientation_.has_value())
+    {
+        orientationSource = orientationFields_->orientation() == VolumeOrientation{}
+                                ? tr("The file gives no orientation: the volume is shown as "
+                                     "stored.")
+                                : tr("The file gives no orientation.");
+    }
+
+    QString spacingSource = tr("The file gives a spacing.");
+
+    if (!fileSpacing_.has_value())
+    {
+        spacingSource = spacing_ == fluvel_ip::VoxelSpacing{}
+                            ? tr("The file gives no spacing: 1 mm along each axis.")
+                            : tr("The file gives no spacing.");
+    }
+
+    geometryNote_->setText(orientationSource + QLatin1Char(' ') + spacingSource);
+}
+
 void VolumeDisplayWidget::setGeometrySource(
     const std::optional<VolumeOrientation>& fileOrientation,
     const std::optional<fluvel_ip::VoxelSpacing>& fileSpacing, bool remembered)
@@ -304,19 +334,10 @@ void VolumeDisplayWidget::setGeometrySource(
     orientationFields_->setFileOrientation(fileOrientation);
     showingOrientation_ = false;
 
+    fileOrientation_ = fileOrientation;
     fileSpacing_ = fileSpacing;
     updateFileSpacingButton();
-
-    const QString orientationSource =
-        fileOrientation.has_value()
-            ? tr("The file gives an orientation.")
-            : tr("The file gives no orientation: the volume is shown as stored.");
-
-    const QString spacingSource = fileSpacing.has_value()
-                                      ? tr("The file gives a spacing.")
-                                      : tr("The file gives no spacing: 1 mm along each axis.");
-
-    geometryNote_->setText(orientationSource + QLatin1Char(' ') + spacingSource);
+    updateGeometryNote();
 
     // What a change does, and whether it lasts.
     const QString lasting = remembered

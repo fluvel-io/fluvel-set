@@ -3424,22 +3424,22 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
         <translation>Thể tích hiển thị</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="312"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="307"/>
         <source>The file gives an orientation.</source>
         <translation>Tệp có cho biết hướng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="313"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="312"/>
         <source>The file gives no orientation: the volume is shown as stored.</source>
         <translation>Tệp không cho biết hướng: khối được hiển thị như khi lưu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="323"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="344"/>
         <source>The choice is remembered for this volume and applied when it is opened again.</source>
         <translation>Lựa chọn được ghi nhớ cho khối này và áp dụng khi mở lại.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="325"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="346"/>
         <source>The choice is kept until another volume is opened.</source>
         <translation>Lựa chọn được giữ cho đến khi mở một khối khác.</translation>
     </message>
@@ -3464,24 +3464,34 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
         <translation>Hình học của khối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="283"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="287"/>
         <source>From the file (%1 × %2 × %3)</source>
         <translation>Theo tệp (%1 × %2 × %3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="316"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="317"/>
         <source>The file gives a spacing.</source>
         <translation>Tệp có cho biết khoảng cách.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="317"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="322"/>
         <source>The file gives no spacing: 1 mm along each axis.</source>
         <translation>Tệp không cho biết khoảng cách: 1 mm theo mỗi trục.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="327"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="348"/>
         <source>Where the volume lies relative to the patient. A new orientation only changes the display and the exported mask; a new spacing also prepares the segmentation again.</source>
         <translation>Vị trí của khối so với bệnh nhân. Hướng mới chỉ thay đổi phần hiển thị và mặt nạ xuất ra; khoảng cách mới còn chuẩn bị lại phân đoạn.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="314"/>
+        <source>The file gives no orientation.</source>
+        <translation>Tệp không cho biết hướng.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="323"/>
+        <source>The file gives no spacing.</source>
+        <translation>Tệp không cho biết khoảng cách.</translation>
     </message>
 </context>
 <context>
@@ -3865,12 +3875,12 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
         <translation>Bề mặt đầu tiên vượt ngưỡng, được chiếu sáng như một vật rắn: da hoặc xương trong ảnh chụp.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="651"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="650"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Độ sáng, tính theo tỷ lệ của cửa sổ tương phản, mà một cấu trúc phải đạt để che những gì ở phía sau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="653"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="652"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Mức độ làm tối các voxel ở phía sau.</translation>
     </message>
@@ -3977,67 +3987,67 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="370"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1728"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1733"/>
         <source>Intensity window</source>
         <translation>Cửa sổ cường độ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="565"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="553"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>Chế độ xem 3D không thể hiển thị thể tích này: MIP được hiển thị thay thế.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="570"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="558"/>
         <source>&amp;Display panel</source>
         <translation>Bảng &amp;hiển thị</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="581"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="569"/>
         <source>&amp;View</source>
         <translation>&amp;Xem</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="595"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="583"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Liên kết thu phóng các lát cắt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="598"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="586"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Thu phóng một khung nhìn lát cắt cũng thu phóng hai khung còn lại theo cách tương tự.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="610"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="598"/>
         <source>Open image &amp;series...</source>
         <translation>Mở &amp;chuỗi ảnh...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="601"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Tải nhiều ảnh (hoặc một TIFF nhiều trang) thành khối, mỗi ảnh là một lát cắt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="603"/>
         <source>Open &amp;folder...</source>
         <translation>Mở &amp;thư mục...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="619"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="607"/>
         <source>Open &amp;volume file...</source>
         <translation>Mở tệp &amp;khối...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="646"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="634"/>
         <source>Clear recent files</source>
         <translation>Xóa các tệp gần đây</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="789"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="777"/>
         <source>Open volume file</source>
         <translation>Mở tệp khối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="919"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="907"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Đã tải thể tích: %1 x %2 x %3, %4</translation>
     </message>
@@ -4047,88 +4057,88 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>MRHead (demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="958"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1122"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="946"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1110"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="959"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1123"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="947"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1111"/>
         <source>Run the active contour.</source>
         <translation>Chạy đường viền chủ động.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="962"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1138"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="950"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1126"/>
         <source>Resume</source>
         <translation>Tiếp tục</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="965"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1139"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="953"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
         <source>Resume the active contour execution.</source>
         <translation>Tiếp tục chạy đường viền chủ động.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="968"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="956"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
         <source>Step</source>
         <translation>Bước</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="969"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="957"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Tiến đường viền chủ động thêm một lần lặp.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="976"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="964"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
         <source>Converge</source>
         <translation>Hội tụ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="965"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Chạy đến cuối mà không hiển thị các bước trung gian.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1115"/>
         <source>Restart</source>
         <translation>Đặt lại</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1133"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="971"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1121"/>
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1011"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="999"/>
         <source>Segmentation</source>
         <translation>Phân đoạn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1584"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1599"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1572"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1587"/>
         <source>Preparing the segmentation...</source>
         <translation>Đang chuẩn bị phân đoạn...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1128"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1116"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Đặt lại đường viền chủ động về trạng thái ban đầu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1134"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1122"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Tạm dừng thực thi và hiển thị trạng thái hiện tại.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="624"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="612"/>
         <source>Open &amp;raw volume...</source>
         <translation>Mở khối &amp;thô...</translation>
     </message>
@@ -4138,120 +4148,120 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>Thể tích</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1647"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1648"/>
         <source>Iteration %1</source>
         <translation>Lần lặp %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1651"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1652"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Lần lặp %1 (%2), %3 giây, trung bình bên trong %4, trung bình bên ngoài %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1578"/>
         <source>Segmentation failed: %1</source>
         <translation>Phân đoạn thất bại: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="626"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="614"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Tải tệp thô chứa voxel. Kích thước và kiểu voxel sẽ được hỏi vì tệp không chứa chúng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="637"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="625"/>
         <source>&amp;File</source>
         <translation>&amp;Tệp</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="692"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="680"/>
         <source>Images (%1)</source>
         <translation>Ảnh (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="695"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="683"/>
         <source>Open image series</source>
         <translation>Mở chuỗi ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="721"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="709"/>
         <source>Open folder</source>
         <translation>Mở thư mục</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="832"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="820"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1486"/>
         <location filename="../src/app/features/volume/volume_window.cpp" line="1498"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1510"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1524"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1512"/>
         <source>Error</source>
         <translation>Lỗi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="815"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Khối thô (*.raw *.bin *.vol *.img *.dat);;Tất cả tệp (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="817"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
         <source>Open raw volume</source>
         <translation>Mở khối thô</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="885"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Loading the volume...</source>
         <translation>Đang tải khối...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="885"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1747"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1752"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Giá trị: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="658"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="646"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>&amp;Xuất phân đoạn (mặt nạ)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="648"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Lưu phần bên trong bề mặt thành một thể tích (1 bên trong, 0 bên ngoài) với hình học của thể tích đã tải.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1472"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1460"/>
         <source>Export segmentation</source>
         <translation>Xuất phân đoạn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1498"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1486"/>
         <source>This version cannot write compressed files.</source>
         <translation>Phiên bản này không thể ghi tệp nén.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1514"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1502"/>
         <source>Segmentation exported: %1</source>
         <translation>Đã xuất phân đoạn: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1239"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1227"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Tự động bắt đầu ghi khi quá trình phân đoạn bắt đầu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="668"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="656"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;So sánh mặt nạ...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="670"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="658"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>So sánh hai mặt nạ (ví dụ một kết quả phân đoạn và một mẫu tham chiếu) bằng hệ số Dice và khoảng cách giữa các bề mặt của chúng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="674"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="662"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Phân tích</translation>
     </message>
@@ -4261,17 +4271,17 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>Cửa sổ cường độ: độ rộng (W) và mức (L), tức là tâm, của khoảng giá trị được hiển thị từ đen đến trắng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="617"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>Tải tất cả ảnh trong một thư mục (hoặc chuỗi DICOM trong thư mục) thành khối.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="621"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="609"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>Tải một khối được lưu dưới dạng tệp NRRD, MetaImage, NIfTI hoặc DICOM, tự mô tả kích thước và kiểu voxel của nó.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="785"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="773"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>Khối: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;Tất cả tệp (*)</translation>
     </message>

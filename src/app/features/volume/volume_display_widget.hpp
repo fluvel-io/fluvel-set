@@ -102,6 +102,10 @@ private:
     /// Emits spacingChosen() when the fields differ from the spacing of the volume.
     void applySpacing();
 
+    /// Tells, in the dimmed line, what the file gives, and the value used when it gives nothing
+    /// while this value is in force.
+    void updateGeometryNote();
+
     /// Enables the button of the spacing of the file when the fields differ from it.
     void updateFileSpacingButton();
 
@@ -114,6 +118,9 @@ private:
     /// The spacing of the volume shown, and the one that the file gives, if any.
     fluvel_ip::VoxelSpacing spacing_;
     std::optional<fluvel_ip::VoxelSpacing> fileSpacing_;
+
+    /// The orientation that the file gives, if any.
+    std::optional<VolumeOrientation> fileOrientation_;
 
     /// True while setOrientation() shows an orientation: it is not a choice of the user.
     bool showingOrientation_{false};
