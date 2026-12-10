@@ -181,14 +181,13 @@ int AnyVolume::depth() const noexcept
         });
 }
 
-// NOLINTNEXTLINE(bugprone-exception-escape)
-const fluvel_ip::VoxelSpacing& AnyVolume::spacing() const noexcept
+std::shared_ptr<const AnyVolume>
+AnyVolume::withSpacing(const fluvel_ip::VoxelSpacing& spacing) const
 {
-    return visit(
-        [](const auto& v) -> const fluvel_ip::VoxelSpacing&
-        {
-            return v.spacing();
-        });
+    // The voxels are shared; the statistics do not depend on the spacing.
+    auto volume = std::make_shared<AnyVolume>(*this);
+    volume->spacing_ = spacing;
+    return volume;
 }
 
 namespace
@@ -277,7 +276,7 @@ double AnyVolume::valueAt(int x, int y, int z) const
     return visit(
         [x, y, z](const auto& v)
         {
-            return static_cast<double>(v.view().at(x, y, z));
+            return static_cast<double>(v.at(x, y, z));
         });
 }
 
@@ -287,7 +286,7 @@ int AnyVolume::sliceCount(fluvel_ip::VolumeAxis axis) const noexcept
     return visit(
         [axis](const auto& v)
         {
-            return v.view().sliceCount(axis);
+            return v.sliceCount(axis);
         });
 }
 
@@ -331,7 +330,7 @@ fluvel_ip::ImageOwner AnyVolume::sliceToGray8(const VolumeOrientation& orientati
     auto image = visit(
         [&](const auto& v)
         {
-            return fluvel_ip::sliceToGray8(v.view(), axis, index, window);
+            return fluvel_ip::sliceToGray8(v, axis, index, window);
         });
 
     toRadiological(image, axis, orientation);
@@ -344,7 +343,7 @@ fluvel_ip::VoxelProjection AnyVolume::maximumProjection(fluvel_ip::VolumeAxis ax
     return visit(
         [axis](const auto& v)
         {
-            return fluvel_ip::maximumProjection(v.view(), axis);
+            return fluvel_ip::maximumProjection(v, axis);
         });
 }
 
@@ -379,8 +378,8 @@ AnyVolume::renderProjection(const VolumeOrientation& orientation,
     return visit(
         [&](const auto& v)
         {
-            return fluvel_ip::renderMaximumProjection(v.view(), frame, camera, width, height,
-                                                      pixelSize, options);
+            return fluvel_ip::renderMaximumProjection(v, frame, camera, width, height, pixelSize,
+                                                      options);
         });
 }
 
@@ -443,7 +442,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::downscaledByMean(int factor) const
                 rw, rh, rd, Voxel{},
                 fluvel_ip::VoxelSpacing{s.x * factor, s.y * factor, s.z * factor});
 
-            const auto in = owner.view();
+            const auto& in = owner;
 
             for (int rz = 0; rz < rd; ++rz)
             {
@@ -506,12 +505,10 @@ std::shared_ptr<const AnyVolume> AnyVolume::withNoise(const fluvel_ip::VolumeNoi
     const double high = contentRange.second;
     const double range = high > low ? high - low : 1.0;
 
-    auto noisy = visit(
-        [&](const auto& owner)
+    auto noisy = visitCopy(
+        [&](auto copy)
         {
-            auto copy = owner;
-
-            using Voxel = std::decay_t<decltype(owner.at(0, 0, 0))>;
+            using Voxel = std::decay_t<decltype(copy.at(0, 0, 0))>;
 
             Voxel* data = copy.sliceData(0);
 
@@ -556,7 +553,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::axialSlab(int first, int last) const
             fluvel_ip::VolumeOwner<Voxel> out(owner.width(), owner.height(), last - first, Voxel{},
                                               owner.spacing());
 
-            const auto in = owner.view();
+            const auto& in = owner;
 
             const std::size_t planeSize =
                 static_cast<std::size_t>(owner.width()) * static_cast<std::size_t>(owner.height());
@@ -587,7 +584,7 @@ std::vector<std::uint16_t> AnyVolume::toNormalizedU16(double low, double high) c
                                       static_cast<std::size_t>(owner.height()) *
                                       static_cast<std::size_t>(owner.depth());
 
-            const auto* voxels = owner.view().data();
+            const auto* voxels = owner.data();
 
             const double scale = 65535.0 / (high - low);
 
@@ -611,11 +608,9 @@ std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilt
     if (isEmpty() || !params.isActive())
         return nullptr;
 
-    auto result = visit(
-        [&](const auto& owner)
+    auto result = visitCopy(
+        [&](auto copy)
         {
-            auto copy = owner;
-
             if (params.medianEnabled)
                 fluvel_ip::filter::median(copy, params.medianRadius);
 
@@ -647,7 +642,7 @@ std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<b
     auto reduced = visit(
         [&](const auto& v)
         {
-            return AnyVolume(fluvel_ip::reduceByMaximum(v.view(), cancel, low, high));
+            return AnyVolume(fluvel_ip::reduceByMaximum(v, cancel, low, high));
         });
 
     if (cancel != nullptr && cancel->load(std::memory_order_relaxed))

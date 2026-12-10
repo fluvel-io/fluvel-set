@@ -164,7 +164,7 @@ ImageGeometry imageGeometry(const AnyVolume& volume, int maxSide)
     const auto [w, h, d] = volume.visit(
         [](const auto& v)
         {
-            return std::array<int, 3>{v.view().width(), v.view().height(), v.view().depth()};
+            return std::array<int, 3>{v.width(), v.height(), v.depth()};
         });
 
     const auto& s = volume.spacing();
@@ -206,9 +206,8 @@ std::size_t voxelCount(const AnyVolume& volume)
     return volume.visit(
         [](const auto& v)
         {
-            return static_cast<std::size_t>(v.view().width()) *
-                   static_cast<std::size_t>(v.view().height()) *
-                   static_cast<std::size_t>(v.view().depth());
+            return static_cast<std::size_t>(v.width()) * static_cast<std::size_t>(v.height()) *
+                   static_cast<std::size_t>(v.depth());
         });
 }
 

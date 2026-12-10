@@ -25,7 +25,7 @@ std::vector<std::uint8_t> binarize(const AnyVolume& volume, std::size_t& inside)
     return volume.visit(
         [&inside](const auto& owner)
         {
-            const auto view = owner.view();
+            const auto view = owner;
 
             std::vector<std::uint8_t> voxels(static_cast<std::size_t>(view.width()) *
                                              view.height() * view.depth());

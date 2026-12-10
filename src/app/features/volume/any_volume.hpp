@@ -51,6 +51,11 @@ const char* voxelTypeName(VoxelType type) noexcept;
  * from a file has a type given by the file, so the application holds it in an AnyVolume and
  * calls visit() at one place to reach the right instantiation.
  *
+ * The voxels are shared, behind a pointer to constant data, by the volumes that differ by their
+ * spacing only (see withSpacing()): an AnyVolume has a spacing of its own, given to the views
+ * that visit() passes. Nothing changes the voxels once they are in an AnyVolume, so threads can
+ * read them at the same time.
+ *
  * The voxels are stored as in the file and do not depend on where the volume lies relative to
  * the patient: the methods that show the volume in the radiological convention take that
  * orientation as a parameter (see VolumeGeometry), so that it can change without a new volume.
@@ -58,11 +63,14 @@ const char* voxelTypeName(VoxelType type) noexcept;
 class AnyVolume
 {
 public:
+    /// The voxels, shared (and never changed) by the volumes that differ by their spacing only.
+    template <fluvel_ip::Voxel T>
+    using SharedVoxels = std::shared_ptr<const fluvel_ip::VolumeOwner<T>>;
+
     using Storage =
-        std::variant<fluvel_ip::VolumeOwner<std::uint8_t>, fluvel_ip::VolumeOwner<std::uint16_t>,
-                     fluvel_ip::VolumeOwner<std::int16_t>, fluvel_ip::VolumeOwner<std::int32_t>,
-                     fluvel_ip::VolumeOwner<float>, fluvel_ip::VolumeOwner<std::int8_t>,
-                     fluvel_ip::VolumeOwner<std::uint32_t>>;
+        std::variant<SharedVoxels<std::uint8_t>, SharedVoxels<std::uint16_t>,
+                     SharedVoxels<std::int16_t>, SharedVoxels<std::int32_t>, SharedVoxels<float>,
+                     SharedVoxels<std::int8_t>, SharedVoxels<std::uint32_t>>;
 
     /// Empty volume.
     AnyVolume() = default;
@@ -70,18 +78,19 @@ public:
     /// Take the ownership of a typed volume.
     template <fluvel_ip::Voxel T>
     explicit AnyVolume(fluvel_ip::VolumeOwner<T> volume)
-        : storage_(std::move(volume))
+        : spacing_(volume.spacing())
+        , storage_(std::make_shared<const fluvel_ip::VolumeOwner<T>>(std::move(volume)))
     {
         range_ = visit(
             [](const auto& v)
             {
-                return fluvel_ip::valueRange(v.view());
+                return fluvel_ip::valueRange(v);
             });
 
         histogram_ = visit(
             [this](const auto& v)
             {
-                return fluvel_ip::voxelHistogram(v.view(), range_.first, range_.second);
+                return fluvel_ip::voxelHistogram(v, range_.first, range_.second);
             });
 
         computeDefaultWindow();
@@ -103,7 +112,19 @@ public:
     int depth() const noexcept;
 
     [[nodiscard]]
-    const fluvel_ip::VoxelSpacing& spacing() const noexcept;
+    const fluvel_ip::VoxelSpacing& spacing() const noexcept
+    {
+        return spacing_;
+    }
+
+    /**
+     * @brief The same volume with another spacing.
+     *
+     * The voxels are shared, not copied: only the spacing differs. Both volumes stay valid and
+     * unchanged, so a thread that reads one of them is not disturbed.
+     */
+    [[nodiscard]]
+    std::shared_ptr<const AnyVolume> withSpacing(const fluvel_ip::VoxelSpacing& spacing) const;
 
     /// Number of slices along @p axis (0 for an empty volume).
     [[nodiscard]]
@@ -400,17 +421,59 @@ public:
                                             const fluvel_ip::VoxelWindow& window) const;
 
     /**
-     * @brief Call @p visitor with the typed volume (a fluvel_ip::VolumeOwner<T>).
+     * @brief Call @p visitor with a view of the typed volume (a fluvel_ip::VolumeView<T>), which
+     *        has the spacing of this volume.
+     *
+     * The view reads the voxels of this volume: it is valid as long as the volume is.
      */
     template <typename Visitor>
     decltype(auto) visit(Visitor&& visitor) const
     {
-        return std::visit(std::forward<Visitor>(visitor), storage_);
+        return std::visit(
+            [&](const auto& voxels) -> decltype(auto)
+            {
+                using View = decltype(voxels->view());
+
+                // An empty volume (built by default) has no voxels.
+                if (!voxels)
+                    return visitor(View());
+
+                const View own = voxels->view();
+
+                if (own.isEmpty())
+                    return visitor(own);
+
+                // The same voxels, with the spacing of this volume.
+                return visitor(
+                    View(own.data(), own.width(), own.height(), own.depth(), 0, 0, spacing_));
+            },
+            storage_);
     }
 
 private:
+    /**
+     * @brief Call @p visitor with a copy of the typed voxels (a fluvel_ip::VolumeOwner<T>) that
+     *        has the spacing of this volume, for an operation that changes them in place.
+     *
+     * @pre The volume is not empty.
+     */
+    template <typename Visitor>
+    decltype(auto) visitCopy(Visitor&& visitor) const
+    {
+        return std::visit(
+            [&](const auto& voxels) -> decltype(auto)
+            {
+                auto copy = *voxels;
+                copy.setSpacing(spacing_);
+                return visitor(std::move(copy));
+            },
+            storage_);
+    }
+
     void computeDefaultWindow();
 
+    // The spacing comes first: the constructor reads it before it moves the voxels.
+    fluvel_ip::VoxelSpacing spacing_;
     Storage storage_;
     std::pair<double, double> range_{0.0, 0.0};
     std::pair<double, double> displayRange_{0.0, 0.0};

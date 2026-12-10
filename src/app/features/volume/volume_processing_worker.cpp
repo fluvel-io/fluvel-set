@@ -252,7 +252,7 @@ void VolumeProcessingWorker::initializeActiveContour()
     volume_->visit(
         [&](const auto& owner)
         {
-            const auto view = owner.view();
+            const auto view = owner;
 
             // Only the voxel types of the 3D speed model are accepted.
             if constexpr (std::is_constructible_v<fluvel_ip::AnyView<3>, decltype(view)>)
