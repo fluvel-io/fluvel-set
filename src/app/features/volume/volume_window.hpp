@@ -31,6 +31,7 @@ class QDockWidget;
 class QGroupBox;
 class QShortcut;
 class QLabel;
+class QProgressDialog;
 class QShowEvent;
 class QVariantAnimation;
 
@@ -117,11 +118,36 @@ private:
     /// Shows the window that compares two masks.
     void showMaskComparison();
 
-    /// Loads what the user asked in the dialogs, or what a recent entry describes.
-    bool loadFolderAt(const QString& folder);
+    /// What to remember once a loading succeeds: its recent entry, and the folder where the next
+    /// file dialog opens (empty: unchanged).
+    struct AfterLoad
+    {
+        QString recentEntry;
+        QString directory;
+    };
 
-    bool loadVolumeFileAt(const QString& path);
-    bool loadRawVolumeAt(const QString& path);
+    /**
+     * @name Loading
+     *
+     * Loads what the user asked in the dialogs, or what a recent entry describes. The controller
+     * reads the files in another thread (see VolumeController); the window shows the progress,
+     * and remembers @p after once the volume is loaded. Nothing is done during another loading.
+     * @{
+     */
+    void loadFolderAt(const QString& folder, const AfterLoad& after);
+    void loadVolumeFileAt(const QString& path, const AfterLoad& after);
+    void loadRawVolumeAt(const QString& path, const AfterLoad& after);
+    void loadFiles(const QStringList& files, const QString& sourceName, const AfterLoad& after);
+    /** @} */
+
+    /// A loading starts: the wait cursor, then the progress dialog after a moment.
+    void onLoadingStarted();
+
+    /// Shows the progress of the reading.
+    void onLoadingProgress(int done, int total);
+
+    /// A loading ended: hides the progress, and remembers the entry when it succeeded.
+    void onLoadingFinished(bool loaded);
 
     /// Opens a recent entry: its kind (folder, series, volume, raw) then a colon and its path.
     void openRecentEntry(const QString& entry);
@@ -197,14 +223,6 @@ private:
     void showVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
                     bool keepPosition);
 
-    /// Loads the files (with a progress dialog) and displays the volume.
-    bool loadFiles(const QStringList& files, const QString& sourceName);
-
-    /// Runs a loading of the controller with a progress dialog; the controller reports the
-    /// volume or the error.
-    /// @return true when the volume is displayed (not on error or cancel).
-    bool runLoad(const std::function<bool(const volume_loader::ProgressCallback&)>& job);
-
     /// Shows the wait cursor (or the normal one again) while a loading reads without a dialog.
     void setBusyCursor(bool busy);
 
@@ -247,6 +265,11 @@ private:
 
     /// True while the wait cursor is shown (see setBusyCursor()).
     bool busyCursor_{false};
+
+    /// The progress of a loading (one dialog, shown again for each loading), and what to
+    /// remember once it succeeds.
+    QProgressDialog* loadProgress_{nullptr};
+    AfterLoad afterLoad_;
 
     /// Whether the MIP and 3D views are the ones a tab shows (or are not hidden): the dock of a
     /// view hidden behind another tab still says it is visible.

@@ -15,6 +15,7 @@
 #include "volume_writer.hpp"
 #endif
 
+#include <QFutureWatcher>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -82,32 +83,54 @@ public:
     /**
      * @name Loading
      *
-     * A loading runs in the calling thread. On success the volume becomes the one of the session
-     * and volumeOpened() is emitted; on failure errorOccurred() is emitted. A loading cancelled
-     * through @p progress reports nothing.
+     * A loading reads the files in a thread of the pool (QPromise, QFuture), so that the
+     * interface stays responsive on a large volume. Each call is followed by loadingStarted(),
+     * loadingProgress() while the files are read, then loadingFinished(); on success the volume
+     * has become the one of the session and volumeOpened() was emitted before, on failure
+     * errorOccurred() follows. A cancelled loading (see cancelLoading()) reports nothing else.
      *
-     * @return True when the volume was loaded.
+     * One loading at a time: a call during a loading is ignored (see isLoading()).
      * @{
      */
 
     /// Loads a volume file: NRRD, MetaImage, NIfTI or a DICOM file.
-    bool loadVolumeFile(const QString& path, const volume_loader::ProgressCallback& progress);
+    void loadVolumeFile(const QString& path);
 
     /// Loads a raw file, described by @p parameters, which are remembered for the next time.
-    bool loadRawVolume(const QString& path, const volume_loader::RawParameters& parameters,
-                       const volume_loader::ProgressCallback& progress);
+    void loadRawVolume(const QString& path, const volume_loader::RawParameters& parameters);
 
-    /// Loads the images of a folder as slices, or one of its DICOM series (see SeriesChooser).
-    bool loadFolder(const QString& folder, const SeriesChooser& chooseSeries,
-                    const volume_loader::ProgressCallback& progress);
+    /**
+     * @brief Loads the images of a folder as slices, or one of its DICOM series.
+     *
+     * The folder is looked through in the thread too (the headers of a long DICOM series take a
+     * moment); @p chooseSeries is then called in the thread of the controller, when several series
+     * can be opened, before the series is read.
+     */
+    void loadFolder(const QString& folder, const SeriesChooser& chooseSeries);
 
     /// Loads images (or the pages of a single multi-page file) as slices.
-    bool loadImageSeries(const QStringList& files, const QString& sourceName,
-                         const volume_loader::ProgressCallback& progress);
+    void loadImageSeries(const QStringList& files, const QString& sourceName);
+
+    /**
+     * @brief Stops the loading in progress: the volume of the session stays.
+     *
+     * The reading stops at its next slice. Looking through a DICOM folder cannot be stopped: its
+     * result is then ignored.
+     */
+    void cancelLoading();
+
+    /// True from loadingStarted() to loadingFinished().
+    [[nodiscard]]
+    bool isLoading() const noexcept
+    {
+        return loading_;
+    }
 
     /**
      * @brief Loads the demo volume embedded in the application, or a synthetic one when it
      *        cannot be read.
+     *
+     * Read at once, in the calling thread: it is small, and the window starts with it.
      *
      * @return True when the demo volume was loaded (false for the synthetic one).
      */
@@ -275,6 +298,15 @@ signals:
     /// A loading failed.
     void errorOccurred(const QString& message);
 
+    /// A loading starts (see the Loading group).
+    void loadingStarted();
+
+    /// The files of a loading are being read: @p done slices out of @p total.
+    void loadingProgress(int done, int total);
+
+    /// A loading ended: @p loaded is true when its volume is the one of the session.
+    void loadingFinished(bool loaded);
+
     /**
      * @brief A volume was loaded and is now the one of the session.
      *
@@ -339,13 +371,52 @@ private:
         Raw     ///< A raw file (see RawVolumeStore, which keeps its other parameters).
     };
 
+    /// What a loading has to know once its files are read.
+    struct PendingLoad
+    {
+        QString sourceName;
+        SourceKind kind{SourceKind::None};
+        QString sourcePath;
+
+        /// The parameters of a raw file, remembered once it is loaded.
+        std::optional<volume_loader::RawParameters> raw;
+    };
+
+    /// What the thread finds in a folder (see loadFolder()).
+    struct FolderScan
+    {
+        bool dicom{false};
+        QStringList images;
+        dicom_loader::Scan scan;
+    };
+
+    /// A reading of the files (see the Loading group): run in a thread of the pool.
+    using ReadJob = std::function<volume_loader::Result(const volume_loader::ProgressCallback&)>;
+
+    /// Starts a loading: loadingStarted(). False when one is already in progress.
+    bool beginLoading();
+
+    /// Ends a loading: loadingFinished(), then errorOccurred() when @p error is not empty.
+    void endLoading(bool loaded, const QString& error = {});
+
+    /// Reads the files in a thread of the pool, then takes the volume (see onReadFinished()).
+    void startReading(ReadJob read, PendingLoad pending);
+
+    /// The files are read: the volume becomes the one of the session.
+    void onReadFinished();
+
+    /// The folder was looked through (see loadFolder()): reads its images or a DICOM series.
+    void onScanFinished();
+
     /**
      * @brief Makes the volume of a successful loading the one of the session.
      *
      * The orientation chosen before for the source replaces the one of the file.
+     *
+     * @return An empty string on success, else what went wrong.
      */
-    bool takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
-                    const QString& sourcePath);
+    QString takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
+                       const QString& sourcePath);
 
     /// See setVolume(), with where the volume comes from (see fileOrientation(), fileSpacing()
     /// and orientationRemembered()).
@@ -405,6 +476,14 @@ private:
     std::optional<PendingExport> pendingExport_;
 
     std::unique_ptr<VolumeProcessingWorker> worker_;
+
+    // Loading (see the Loading group).
+    bool loading_{false};
+    PendingLoad pending_;
+    QFutureWatcher<volume_loader::Result> readWatcher_;
+    QFutureWatcher<FolderScan> scanWatcher_;
+    QString scannedFolder_;
+    SeriesChooser chooseSeries_;
 
     /// Generation of the last request to the worker: the results of older ones are ignored.
     quint64 requestedGeneration_{0};

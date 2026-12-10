@@ -8,6 +8,9 @@
 #include "volume_geometry_store.hpp"
 
 #include <QFileInfo>
+#include <QFuture>
+#include <QPromise>
+#include <QThreadPool>
 
 #include <algorithm>
 #include <cstdint>
@@ -93,6 +96,16 @@ VolumeController::VolumeController(const VolumeSessionSettings& session, QObject
     , display_(session.display)
     , worker_(std::make_unique<VolumeProcessingWorker>())
 {
+    // The results of the loadings come back in this thread (see the Loading group).
+    connect(&readWatcher_, &QFutureWatcherBase::progressValueChanged, this,
+            [this](int done)
+            {
+                emit loadingProgress(done, readWatcher_.progressMaximum());
+            });
+
+    connect(&readWatcher_, &QFutureWatcherBase::finished, this, &VolumeController::onReadFinished);
+    connect(&scanWatcher_, &QFutureWatcherBase::finished, this, &VolumeController::onScanFinished);
+
     connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
             [this](const ProcessedVolume& volume, quint64 generation)
             {
@@ -154,81 +167,241 @@ VolumeController::VolumeController(const VolumeSessionSettings& session, QObject
             });
 }
 
-VolumeController::~VolumeController() = default;
-
-bool VolumeController::loadVolumeFile(const QString& path,
-                                      const volume_loader::ProgressCallback& progress)
+VolumeController::~VolumeController()
 {
+    // A reading in progress stops at its next slice; its thread only holds its promise, not this
+    // controller, so nothing waits for it.
+    readWatcher_.cancel();
+    scanWatcher_.cancel();
+}
+
+namespace
+{
+
+/**
+ * @brief Runs @p job in a thread of the pool, which gives its result to the promise.
+ *
+ * QFuture, QPromise and QThreadPool belong to Qt Core: no other module is needed.
+ */
+template <typename T, typename Job>
+QFuture<T> runInPool(Job job)
+{
+    // Shared: the task of the pool is copied, and a promise cannot be.
+    auto promise = std::make_shared<QPromise<T>>();
+    QFuture<T> future = promise->future();
+
+    QThreadPool::globalInstance()->start(
+        [promise, job = std::move(job)]() mutable
+        {
+            promise->start();
+            job(*promise);
+            promise->finish();
+        });
+
+    return future;
+}
+
+} // namespace
+
+bool VolumeController::beginLoading()
+{
+    if (loading_)
+        return false;
+
+    loading_ = true;
+    emit loadingStarted();
+    return true;
+}
+
+void VolumeController::endLoading(bool loaded, const QString& error)
+{
+    loading_ = false;
+    pending_ = {};
+    chooseSeries_ = {};
+
+    emit loadingFinished(loaded);
+
+    if (!error.isEmpty())
+        emit errorOccurred(error);
+}
+
+void VolumeController::cancelLoading()
+{
+    readWatcher_.cancel();
+    scanWatcher_.cancel();
+}
+
+void VolumeController::startReading(ReadJob read, PendingLoad pending)
+{
+    pending_ = std::move(pending);
+
+    readWatcher_.setFuture(runInPool<volume_loader::Result>(
+        [read = std::move(read)](QPromise<volume_loader::Result>& promise)
+        {
+            // Called by the loader after each slice, in this thread: it reports the progress
+            // and stops the reading once the loading is cancelled.
+            const volume_loader::ProgressCallback progress = [&promise](int done, int total)
+            {
+                promise.setProgressRange(0, total);
+                promise.setProgressValue(done);
+
+                return !promise.isCanceled();
+            };
+
+            promise.addResult(read(progress));
+        }));
+}
+
+void VolumeController::onReadFinished()
+{
+    const QFuture<volume_loader::Result> future = readWatcher_.future();
+
+    // Cancelled: the result, if any, is not wanted.
+    if (future.isCanceled() || future.resultCount() == 0)
+    {
+        endLoading(false);
+        return;
+    }
+
+    volume_loader::Result result = future.result();
+
+    if (result.cancelled)
+    {
+        endLoading(false);
+        return;
+    }
+
+    const PendingLoad pending = pending_;
+
+    const QString problem =
+        takeLoaded(std::move(result), pending.sourceName, pending.kind, pending.sourcePath);
+
+    // Next time, the dialog starts from these parameters: a wrong voxel type or orientation is
+    // fixed without entering the sizes again.
+    if (problem.isEmpty() && pending.raw.has_value())
+        RawVolumeStore().save(pending.sourcePath, *pending.raw);
+
+    endLoading(problem.isEmpty(), problem);
+}
+
+void VolumeController::loadVolumeFile(const QString& path)
+{
+    if (!beginLoading())
+        return;
+
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
-        emit errorOccurred(problem);
-        return false;
+        endLoading(false, problem);
+        return;
     }
 
     // The orientation of a DICOM file is reliable: what the user chooses is not remembered.
     const SourceKind kind = dicom_loader::isDicomFile(path) ? SourceKind::None : SourceKind::File;
 
-    return takeLoaded(volume_loader::loadVolumeFile(path, progress), QFileInfo(path).fileName(),
-                      kind, path);
+    startReading(
+        [path](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadVolumeFile(path, progress);
+        },
+        {QFileInfo(path).fileName(), kind, path, std::nullopt});
 }
 
-bool VolumeController::loadRawVolume(const QString& path,
-                                     const volume_loader::RawParameters& parameters,
-                                     const volume_loader::ProgressCallback& progress)
+void VolumeController::loadRawVolume(const QString& path,
+                                     const volume_loader::RawParameters& parameters)
 {
+    if (!beginLoading())
+        return;
+
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
-        emit errorOccurred(problem);
-        return false;
+        endLoading(false, problem);
+        return;
     }
 
-    if (!takeLoaded(volume_loader::loadRaw(path, parameters, progress), QFileInfo(path).fileName(),
-                    SourceKind::Raw, path))
-        return false;
-
-    // Next time, the dialog starts from these parameters: a wrong voxel type or orientation is
-    // fixed without entering the sizes again.
-    RawVolumeStore().save(path, parameters);
-    return true;
+    startReading(
+        [path, parameters](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadRaw(path, parameters, progress);
+        },
+        {QFileInfo(path).fileName(), SourceKind::Raw, path, parameters});
 }
 
-bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& chooseSeries,
-                                  const volume_loader::ProgressCallback& progress)
+void VolumeController::loadFolder(const QString& folder, const SeriesChooser& chooseSeries)
 {
-    // A folder exported by a scanner holds DICOM images, which are not read as plain images.
-    if (!dicom_loader::folderHoldsDicom(folder))
-    {
-        const QStringList files = volume_loader::imageFilesInFolder(folder);
+    if (!beginLoading())
+        return;
 
-        if (files.isEmpty())
+    scannedFolder_ = folder;
+    chooseSeries_ = chooseSeries;
+
+    // Looking through a long DICOM series reads the header of each image: in the thread too.
+    scanWatcher_.setFuture(runInPool<FolderScan>(
+        [folder](QPromise<FolderScan>& promise)
         {
-            emit errorOccurred(tr("No supported image found in this folder."));
-            return false;
-        }
+            FolderScan found;
 
-        return takeLoaded(volume_loader::loadImageSeries(files, progress),
-                          QFileInfo(folder).fileName(), SourceKind::Folder, folder);
+            // A folder exported by a scanner holds DICOM images, which are not read as plain
+            // images.
+            found.dicom = dicom_loader::folderHoldsDicom(folder);
+
+            if (found.dicom)
+                found.scan = dicom_loader::scanFolder(folder);
+            else
+                found.images = volume_loader::imageFilesInFolder(folder);
+
+            promise.addResult(std::move(found));
+        }));
+}
+
+void VolumeController::onScanFinished()
+{
+    const QFuture<FolderScan> future = scanWatcher_.future();
+
+    if (future.isCanceled() || future.resultCount() == 0)
+    {
+        endLoading(false);
+        return;
     }
 
-    const dicom_loader::Scan scan = dicom_loader::scanFolder(folder);
+    const FolderScan found = future.result();
+    const QString folder = scannedFolder_;
+
+    if (!found.dicom)
+    {
+        if (found.images.isEmpty())
+        {
+            endLoading(false, tr("No supported image found in this folder."));
+            return;
+        }
+
+        startReading(
+            [images = found.images](const volume_loader::ProgressCallback& progress)
+            {
+                return volume_loader::loadImageSeries(images, progress);
+            },
+            {QFileInfo(folder).fileName(), SourceKind::Folder, folder, std::nullopt});
+        return;
+    }
+
+    const dicom_loader::Scan& scan = found.scan;
 
     if (!scan.error.isEmpty())
     {
-        emit errorOccurred(scan.error);
-        return false;
+        endLoading(false, scan.error);
+        return;
     }
 
     if (scan.series.empty())
     {
-        emit errorOccurred(tr("No supported image found in this folder."));
-        return false;
+        endLoading(false, tr("No supported image found in this folder."));
+        return;
     }
 
     // The series that can be opened come first: when the first one cannot, none can.
     if (!scan.series.front().canOpen())
     {
-        emit errorOccurred(scan.series.front().problem);
-        return false;
+        endLoading(false, scan.series.front().problem);
+        return;
     }
 
     const auto openable = std::count_if(scan.series.begin(), scan.series.end(),
@@ -239,12 +412,15 @@ bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& ch
 
     int index = 0;
 
-    if (openable > 1 && chooseSeries)
+    if (openable > 1 && chooseSeries_)
     {
-        const auto choice = chooseSeries(scan.series);
+        const auto choice = chooseSeries_(scan.series);
 
         if (!choice.has_value())
-            return false;
+        {
+            endLoading(false);
+            return;
+        }
 
         index = *choice;
     }
@@ -254,19 +430,33 @@ bool VolumeController::loadFolder(const QString& folder, const SeriesChooser& ch
     const QString name =
         series.description.isEmpty() ? QFileInfo(folder).fileName() : series.description;
 
-    return takeLoaded(dicom_loader::loadSeries(series, progress), name, SourceKind::None, {});
+    // The orientation of a DICOM series is reliable: what the user chooses is not remembered.
+    startReading(
+        [series](const volume_loader::ProgressCallback& progress)
+        {
+            return dicom_loader::loadSeries(series, progress);
+        },
+        {name, SourceKind::None, {}, std::nullopt});
 }
 
-bool VolumeController::loadImageSeries(const QStringList& files, const QString& sourceName,
-                                       const volume_loader::ProgressCallback& progress)
+void VolumeController::loadImageSeries(const QStringList& files, const QString& sourceName)
 {
+    if (!beginLoading())
+        return;
+
+    if (files.isEmpty())
+    {
+        endLoading(false, tr("No supported image found in this folder."));
+        return;
+    }
+
     if (files.size() == 1)
     {
         if (const QString problem = file_utils::readableFileError(files.first());
             !problem.isEmpty())
         {
-            emit errorOccurred(problem);
-            return false;
+            endLoading(false, problem);
+            return;
         }
     }
 
@@ -275,8 +465,12 @@ bool VolumeController::loadImageSeries(const QStringList& files, const QString& 
     const bool single = files.size() == 1;
     const QString sourcePath = single ? files.first() : QFileInfo(files.first()).absolutePath();
 
-    return takeLoaded(volume_loader::loadImageSeries(files, progress), sourceName,
-                      single ? SourceKind::File : SourceKind::Folder, sourcePath);
+    startReading(
+        [files](const volume_loader::ProgressCallback& progress)
+        {
+            return volume_loader::loadImageSeries(files, progress);
+        },
+        {sourceName, single ? SourceKind::File : SourceKind::Folder, sourcePath, std::nullopt});
 }
 
 bool VolumeController::loadDemoVolume()
@@ -301,17 +495,11 @@ VolumeController::previousRawParameters(const QString& path) const
     return RawVolumeStore().parametersFor(path);
 }
 
-bool VolumeController::takeLoaded(volume_loader::Result result, const QString& sourceName,
-                                  SourceKind kind, const QString& sourcePath)
+QString VolumeController::takeLoaded(volume_loader::Result result, const QString& sourceName,
+                                     SourceKind kind, const QString& sourcePath)
 {
-    if (result.cancelled)
-        return false;
-
     if (!result.ok())
-    {
-        emit errorOccurred(result.error);
-        return false;
-    }
+        return result.error;
 
     // Taken before what the user chose replaces them.
     const auto fileOrientation = fileOrientationOf(result);
@@ -335,7 +523,7 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
                   sourcePath);
 
     emit volumeOpened(sourceName, result.note);
-    return true;
+    return {};
 }
 
 void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,

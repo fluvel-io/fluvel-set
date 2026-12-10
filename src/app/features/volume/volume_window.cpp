@@ -694,14 +694,12 @@ void VolumeWindow::openImageSeries()
     // A single file is a multi-page file: its pages are the slices.
     const QStringList ordered = files.size() == 1 ? files : volume_loader::sortedNaturally(files);
 
-    if (!loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
-        return;
-
     // A selection of several files cannot be stored as one path: its folder is kept instead.
-    if (ordered.size() == 1)
-        recentVolumes_->add("series:" + ordered.first());
-    else
-        recentVolumes_->add("folder:" + QFileInfo(ordered.first()).absolutePath());
+    const QString entry = ordered.size() == 1
+                              ? "series:" + ordered.first()
+                              : "folder:" + QFileInfo(ordered.first()).absolutePath();
+
+    loadFiles(ordered, QFileInfo(ordered.first()).fileName(), {entry, {}});
 }
 
 void VolumeWindow::openFolder()
@@ -717,44 +715,41 @@ void VolumeWindow::openFolder()
 
     settings.setValue("history/last_volume_directory", startDirectoryAfter(folder, true));
 
-    if (loadFolderAt(folder))
-        recentVolumes_->add("folder:" + folder);
+    loadFolderAt(folder, {"folder:" + folder, {}});
 }
 
-bool VolumeWindow::loadFolderAt(const QString& folder)
+void VolumeWindow::loadFolderAt(const QString& folder, const AfterLoad& after)
 {
-    // Reading the headers of a long series of DICOM images takes a moment: the wait cursor is
-    // shown until a dialog appears (the choice of a series, the progress, an error).
-    setBusyCursor(true);
+    if (controller_->isLoading())
+        return;
 
+    // Called once the folder is looked through, when several series can be opened: the
+    // progress dialog makes room for the choice.
     const auto chooseSeries = [this](const std::vector<dicom_loader::Series>& series)
     {
         setBusyCursor(false);
-        return DicomSeriesDialog::ask(series, this);
+        loadProgress_->hide();
+
+        const auto choice = DicomSeriesDialog::ask(series, this);
+
+        if (choice.has_value())
+            loadProgress_->show();
+
+        return choice;
     };
 
-    const bool loaded = runLoad(
-        [this, &folder, &chooseSeries](const volume_loader::ProgressCallback& progress)
-        {
-            return controller_->loadFolder(folder, chooseSeries,
-                                           [this, &progress](int done, int total)
-                                           {
-                                               setBusyCursor(false);
-                                               return progress(done, total);
-                                           });
-        });
-
-    setBusyCursor(false);
-    return loaded;
+    afterLoad_ = after;
+    controller_->loadFolder(folder, chooseSeries);
 }
 
-bool VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName)
+void VolumeWindow::loadFiles(const QStringList& files, const QString& sourceName,
+                             const AfterLoad& after)
 {
-    return runLoad(
-        [this, &files, &sourceName](const volume_loader::ProgressCallback& progress)
-        {
-            return controller_->loadImageSeries(files, sourceName, progress);
-        });
+    if (controller_->isLoading())
+        return;
+
+    afterLoad_ = after;
+    controller_->loadImageSeries(files, sourceName);
 }
 
 void VolumeWindow::showMaskComparison()
@@ -785,17 +780,16 @@ void VolumeWindow::openVolumeFile()
 
     settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
 
-    if (loadVolumeFileAt(path))
-        recentVolumes_->add("volume:" + path);
+    loadVolumeFileAt(path, {"volume:" + path, {}});
 }
 
-bool VolumeWindow::loadVolumeFileAt(const QString& path)
+void VolumeWindow::loadVolumeFileAt(const QString& path, const AfterLoad& after)
 {
-    return runLoad(
-        [this, &path](const volume_loader::ProgressCallback& progress)
-        {
-            return controller_->loadVolumeFile(path, progress);
-        });
+    if (controller_->isLoading())
+        return;
+
+    afterLoad_ = after;
+    controller_->loadVolumeFile(path);
 }
 
 void VolumeWindow::openRawVolume()
@@ -813,16 +807,18 @@ void VolumeWindow::openRawVolume()
 
     settings.setValue("history/last_volume_directory", QFileInfo(path).absolutePath());
 
-    if (loadRawVolumeAt(path))
-        recentVolumes_->add("raw:" + path);
+    loadRawVolumeAt(path, {"raw:" + path, {}});
 }
 
-bool VolumeWindow::loadRawVolumeAt(const QString& path)
+void VolumeWindow::loadRawVolumeAt(const QString& path, const AfterLoad& after)
 {
+    if (controller_->isLoading())
+        return;
+
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), problem);
-        return false;
+        return;
     }
 
     // The parameters are always asked: nothing tells that a raw file was read as its author
@@ -832,13 +828,10 @@ bool VolumeWindow::loadRawVolumeAt(const QString& path)
         RawVolumeDialog::ask(path, controller_->previousRawParameters(path), this);
 
     if (!parameters.has_value())
-        return false;
+        return;
 
-    return runLoad(
-        [this, &path, &parameters](const volume_loader::ProgressCallback& progress)
-        {
-            return controller_->loadRawVolume(path, *parameters, progress);
-        });
+    afterLoad_ = after;
+    controller_->loadRawVolume(path, *parameters);
 }
 
 void VolumeWindow::openRecentEntry(const QString& entry)
@@ -852,40 +845,74 @@ void VolumeWindow::openRecentEntry(const QString& entry)
     const QString path = entry.mid(colon + 1);
 
     // On success, the next file dialog opens next to the entry and the entry goes first again.
-    bool loaded = false;
+    const AfterLoad after{entry, startDirectoryAfter(path, kind == "folder")};
 
     if (kind == "folder")
-        loaded = loadFolderAt(path);
+        loadFolderAt(path, after);
     else if (kind == "volume")
-        loaded = loadVolumeFileAt(path);
+        loadVolumeFileAt(path, after);
     else if (kind == "raw")
-        loaded = loadRawVolumeAt(path);
+        loadRawVolumeAt(path, after);
     else if (kind == "series")
-        loaded = loadFiles({path}, QFileInfo(path).fileName());
+        loadFiles({path}, QFileInfo(path).fileName(), after);
+}
+
+void VolumeWindow::onLoadingStarted()
+{
+    // Looking through a folder or opening a file may take a moment before the first slice: the
+    // wait cursor until the progress shows.
+    setBusyCursor(true);
+
+    // One dialog for all the loadings: a progress reported during the processing of the events
+    // of the dialog (see QProgressDialog::setValue()) never finds it deleted.
+    if (!loadProgress_)
+    {
+        loadProgress_ = new QProgressDialog(tr("Loading the volume..."), tr("Cancel"), 0, 0, this);
+        loadProgress_->setWindowModality(Qt::WindowModal);
+        loadProgress_->setMinimumDuration(400);
+
+        connect(loadProgress_, &QProgressDialog::canceled, controller_,
+                &VolumeController::cancelLoading);
+    }
+
+    // No progress yet (a folder is looked through): a busy bar, shown after the minimum
+    // duration.
+    loadProgress_->reset();
+    loadProgress_->setRange(0, 0);
+    loadProgress_->setValue(0);
+}
+
+void VolumeWindow::onLoadingProgress(int done, int total)
+{
+    setBusyCursor(false);
+
+    if (!loadProgress_ || loadProgress_->wasCanceled())
+        return;
+
+    loadProgress_->setRange(0, total);
+    loadProgress_->setValue(done);
+}
+
+void VolumeWindow::onLoadingFinished(bool loaded)
+{
+    setBusyCursor(false);
+
+    if (loadProgress_)
+    {
+        loadProgress_->reset();
+        loadProgress_->hide();
+    }
+
+    const AfterLoad after = std::exchange(afterLoad_, {});
 
     if (!loaded)
         return;
 
-    QSettings().setValue("history/last_volume_directory",
-                         startDirectoryAfter(path, kind == "folder"));
+    if (!after.directory.isEmpty())
+        QSettings().setValue("history/last_volume_directory", after.directory);
 
-    recentVolumes_->add(entry);
-}
-
-bool VolumeWindow::runLoad(const std::function<bool(const volume_loader::ProgressCallback&)>& job)
-{
-    QProgressDialog progress(tr("Loading the volume..."), tr("Cancel"), 0, 100, this);
-    progress.setWindowModality(Qt::WindowModal);
-    progress.setMinimumDuration(400);
-
-    return job(
-        [&progress](int done, int total)
-        {
-            progress.setMaximum(total);
-            progress.setValue(done);
-
-            return !progress.wasCanceled();
-        });
+    if (!after.recentEntry.isEmpty())
+        recentVolumes_->add(after.recentEntry);
 }
 
 void VolumeWindow::setBusyCursor(bool busy)
@@ -1526,6 +1553,12 @@ void VolumeWindow::setupController()
 
     connect(controller_, &VolumeController::volumeOpened, this, &VolumeWindow::onVolumeOpened);
 
+    connect(controller_, &VolumeController::loadingStarted, this, &VolumeWindow::onLoadingStarted);
+    connect(controller_, &VolumeController::loadingProgress, this,
+            &VolumeWindow::onLoadingProgress);
+    connect(controller_, &VolumeController::loadingFinished, this,
+            &VolumeWindow::onLoadingFinished);
+
     connect(controller_, &VolumeController::volumeChanged, this,
             [this]
             {
@@ -1858,8 +1891,8 @@ void VolumeWindow::dropEvent(QDropEvent* event)
                                    QSettings().setValue("history/last_volume_directory", folder);
 
                                    // Several files are stored as their folder.
-                                   if (loadFiles(ordered, QFileInfo(ordered.first()).fileName()))
-                                       recentVolumes_->add("folder:" + folder);
+                                   loadFiles(ordered, QFileInfo(ordered.first()).fileName(),
+                                             {"folder:" + folder, {}});
 
                                    break;
                                }
