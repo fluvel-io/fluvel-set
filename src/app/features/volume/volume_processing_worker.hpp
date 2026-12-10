@@ -206,6 +206,10 @@ private:
 
     std::atomic<bool> frameInFlight_{false};
     std::atomic<bool> shuttingDown_{false};
+
+    /// Stops the preprocessing of the current request (see preprocessVolume()): set by a newer
+    /// request, by cancel() and on destruction.
+    std::atomic<bool> preprocessCancel_{false};
     std::atomic<quint64> initCount_{0};
 
     // Used by the worker thread only.

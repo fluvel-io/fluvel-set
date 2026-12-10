@@ -7,6 +7,7 @@
 #include "volume_owner.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <cstddef>
 #include <vector>
@@ -250,9 +251,11 @@ constexpr int kMaxMedianRadius{3};
  *
  * @param volume Volume to filter, in place.
  * @param radius Half-width of the cube, in voxels (limited to kMaxMedianRadius).
+ * @param cancel Optional flag, checked at each slice: when it becomes true the filter stops and
+ *               leaves @p volume partly filtered (the caller discards it).
  */
 template <typename T>
-void median(VolumeOwner<T>& volume, int radius)
+void median(VolumeOwner<T>& volume, int radius, const std::atomic<bool>* cancel = nullptr)
 {
     if (volume.isEmpty() || radius < 1)
         return;
@@ -277,6 +280,9 @@ void median(VolumeOwner<T>& volume, int radius)
 
     for (int z = 0; z < d; ++z)
     {
+        if (cancel && cancel->load(std::memory_order_relaxed))
+            return;
+
         const int z0 = std::max(z - radius, 0);
         const int z1 = std::min(z + radius, d - 1);
 
@@ -329,9 +335,12 @@ void median(VolumeOwner<T>& volume, int radius)
  * @param volume Volume to filter, in place.
  * @param iterations Number of iterations.
  * @param kappa Conduction coefficient, in the unit of the voxel values.
+ * @param cancel Optional flag, checked at each slice of each iteration: when it becomes true the
+ *               filter stops and leaves @p volume unchanged.
  */
 template <typename T>
-void anisotropicDiffusion(VolumeOwner<T>& volume, int iterations, double kappa)
+void anisotropicDiffusion(VolumeOwner<T>& volume, int iterations, double kappa,
+                          const std::atomic<bool>* cancel = nullptr)
 {
     if (volume.isEmpty() || iterations <= 0 || !(kappa > 0.0))
         return;
@@ -393,6 +402,10 @@ void anisotropicDiffusion(VolumeOwner<T>& volume, int iterations, double kappa)
 
         for (int z = 0; z < d; ++z)
         {
+            // The voxels are written at the end only: stopping here leaves them unchanged.
+            if (cancel && cancel->load(std::memory_order_relaxed))
+                return;
+
             for (int y = 0; y < h; ++y)
             {
                 std::size_t p = static_cast<std::size_t>(z) * planeSize +

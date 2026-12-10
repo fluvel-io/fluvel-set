@@ -42,8 +42,10 @@ VolumeProcessingWorker::VolumeProcessingWorker()
 
 VolumeProcessingWorker::~VolumeProcessingWorker()
 {
-    // No new tick from now on, then stop the timer from its own thread.
+    // No new tick from now on, then stop the timer from its own thread. A preprocessing in
+    // progress stops too: the window does not wait for its filters to close.
     shuttingDown_.store(true, std::memory_order_release);
+    preprocessCancel_.store(true, std::memory_order_relaxed);
 
     if (thread_.isRunning())
     {
@@ -110,10 +112,11 @@ void VolumeProcessingWorker::converge()
 
 void VolumeProcessingWorker::cancel()
 {
-    // A request already posted is ignored as well.
+    // A request already posted is ignored as well, and a preprocessing in progress stops.
     {
         const QMutexLocker lock(&requestMutex_);
         pendingInit_.reset();
+        preprocessCancel_.store(true, std::memory_order_relaxed);
     }
 
     post(
@@ -169,6 +172,9 @@ quint64 VolumeProcessingWorker::initialize(std::shared_ptr<const AnyVolume> volu
     {
         const QMutexLocker lock(&requestMutex_);
         pendingInit_ = InitRequest{std::move(volume), config, generation};
+
+        // The preprocessing of an older request is no longer wanted.
+        preprocessCancel_.store(true, std::memory_order_relaxed);
     }
 
     post(
@@ -187,6 +193,9 @@ void VolumeProcessingWorker::initializeImpl()
     {
         const QMutexLocker lock(&requestMutex_);
         request.swap(pendingInit_);
+
+        // Set again by the next request or by cancel(), under the same lock.
+        preprocessCancel_.store(false, std::memory_order_relaxed);
     }
 
     // Already handled by a previous call: only the latest request is run.
@@ -210,7 +219,13 @@ void VolumeProcessingWorker::initializeImpl()
                                                            request->volume->depth()}
                                      : std::array<int, 3>{0, 0, 0};
 
-    volume_ = preprocessVolume(std::move(request->volume), config_, noiseRange);
+    const bool hasVolume = request->volume != nullptr;
+
+    volume_ = preprocessVolume(std::move(request->volume), config_, noiseRange, &preprocessCancel_);
+
+    // Stopped by a newer request or by cancel(): their own commands follow.
+    if (hasVolume && !volume_)
+        return;
 
     // The window shows it as soon as it is known, before the first level set.
     if (volume_)

@@ -603,24 +603,37 @@ std::vector<std::uint16_t> AnyVolume::toNormalizedU16(double low, double high) c
 }
 
 std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilterParams& params,
-                                                     std::pair<double, double> contentRange) const
+                                                     std::pair<double, double> contentRange,
+                                                     const std::atomic<bool>* cancel) const
 {
     if (isEmpty() || !params.isActive())
         return nullptr;
 
+    const auto cancelled = [cancel]
+    {
+        return cancel && cancel->load(std::memory_order_relaxed);
+    };
+
     auto result = visitCopy(
-        [&](auto copy)
+        [&](auto copy) -> std::optional<AnyVolume>
         {
             if (params.medianEnabled)
-                fluvel_ip::filter::median(copy, params.medianRadius);
+                fluvel_ip::filter::median(copy, params.medianRadius, cancel);
+
+            if (cancelled())
+                return std::nullopt;
 
             if (params.anisoEnabled)
             {
                 const double kappa =
                     params.anisoKappaPercent / 100.0 * (contentRange.second - contentRange.first);
 
-                fluvel_ip::filter::anisotropicDiffusion(copy, params.anisoIterations, kappa);
+                fluvel_ip::filter::anisotropicDiffusion(copy, params.anisoIterations, kappa,
+                                                        cancel);
             }
+
+            if (cancelled())
+                return std::nullopt;
 
             if (params.gaussianEnabled)
                 fluvel_ip::filter::gaussian(copy, params.gaussianSigma);
@@ -628,7 +641,10 @@ std::shared_ptr<const AnyVolume> AnyVolume::filtered(const fluvel_ip::VolumeFilt
             return AnyVolume(std::move(copy));
         });
 
-    return std::make_shared<const AnyVolume>(std::move(result));
+    if (!result.has_value() || cancelled())
+        return nullptr;
+
+    return std::make_shared<const AnyVolume>(std::move(*result));
 }
 
 std::shared_ptr<const AnyVolume> AnyVolume::reducedByMaximum(const std::atomic<bool>* cancel,

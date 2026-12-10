@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 
+#include <atomic>
 #include <memory>
 #include <utility>
 
@@ -24,10 +25,12 @@ namespace fluvel
  *                   AnyVolume::noiseRange()). It comes from the whole source volume, so the
  *                   noise of a part of a volume or of the downscaled volume is the same as the
  *                   one of the whole volume.
- * @return The preprocessed volume.
+ * @param cancel Optional flag, checked between the steps and during the long filters.
+ * @return The preprocessed volume; null when @p cancel became true.
  */
 std::shared_ptr<const AnyVolume> preprocessVolume(std::shared_ptr<const AnyVolume> volume,
                                                   const VolumeComputeConfig& config,
-                                                  std::pair<double, double> noiseRange);
+                                                  std::pair<double, double> noiseRange,
+                                                  const std::atomic<bool>* cancel = nullptr);
 
 } // namespace fluvel

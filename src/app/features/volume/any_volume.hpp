@@ -387,11 +387,15 @@ public:
      * @param contentRange Range of the intensities that gives the conduction coefficient of the
      *                     anisotropic diffusion (a percentage of its width). It should come
      *                     from the whole source volume (see noiseRange()).
-     * @return The filtered volume; null when the volume is empty or no filter is enabled.
+     * @param cancel Optional flag, checked during the long filters (median, anisotropic
+     *               diffusion) and between the filters.
+     * @return The filtered volume; null when the volume is empty, no filter is enabled or
+     *         @p cancel became true.
      */
     [[nodiscard]]
     std::shared_ptr<const AnyVolume> filtered(const fluvel_ip::VolumeFilterParams& params,
-                                              std::pair<double, double> contentRange) const;
+                                              std::pair<double, double> contentRange,
+                                              const std::atomic<bool>* cancel = nullptr) const;
 
     /**
      * @brief Copy with half the voxels along each axis (the maximum of every block of
