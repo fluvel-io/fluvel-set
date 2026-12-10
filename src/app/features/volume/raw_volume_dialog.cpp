@@ -149,6 +149,7 @@ volume_loader::RawParameters RawVolumeDialog::parameters() const
     p.type = static_cast<VoxelType>(typeCombo_->currentData().toInt());
     p.bigEndian = byteOrderCombo_->currentData().toBool();
     p.orientation = orientation_;
+    p.spacing = spacing_;
     return p;
 }
 
@@ -211,6 +212,7 @@ void RawVolumeDialog::setParameters(const volume_loader::RawParameters& p)
     byteOrderCombo_->setCurrentIndex(byteOrderCombo_->findData(p.bigEndian));
 
     orientation_ = p.orientation;
+    spacing_ = p.spacing;
 }
 
 std::optional<volume_loader::RawParameters>

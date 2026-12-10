@@ -634,6 +634,7 @@ Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header
 
     r.geometry.origin = header.origin;
     r.orientationGiven = header.orientationGiven;
+    r.spacingGiven = header.spacingGiven;
     return r;
 }
 
@@ -748,7 +749,7 @@ Result loadRaw(const QString& path, const RawParameters& p, const ProgressCallba
         return failure(QObject::tr("Cannot read %1: %2").arg(path, file.errorString()));
 
     FileSource source(file, path);
-    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, {},
+    return readVoxelsOfType(source, p.type, p.width, p.height, p.depth, p.bigEndian, p.spacing,
                             p.orientation, progress);
 }
 
@@ -849,6 +850,7 @@ Result loadNifti(const QString& path, const ProgressCallback& progress)
     Result r = readNiftiVoxelsOfType(*source, header, progress);
     r.geometry.origin = header.origin;
     r.orientationGiven = header.orientationGiven;
+    r.spacingGiven = header.spacingGiven;
     return r;
 }
 

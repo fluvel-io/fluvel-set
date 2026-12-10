@@ -5,7 +5,7 @@
 
 #include "file_utils.hpp"
 #include "raw_volume_store.hpp"
-#include "volume_orientation_store.hpp"
+#include "volume_geometry_store.hpp"
 
 #include <QFileInfo>
 
@@ -65,6 +65,15 @@ fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
     }
 
     return volume;
+}
+
+/// The spacing that a loaded file gives, if it gives one.
+std::optional<fluvel_ip::VoxelSpacing> fileSpacingOf(const volume_loader::Result& result)
+{
+    if (!result.spacingGiven || !result.volume)
+        return std::nullopt;
+
+    return result.volume->spacing();
 }
 
 /// The orientation that a loaded file gives, if it gives one.
@@ -264,7 +273,7 @@ bool VolumeController::loadDemoVolume()
     if (result.ok())
     {
         replaceVolume(result.volume, result.geometry, {}, fileOrientationOf(result),
-                      SourceKind::None, {});
+                      fileSpacingOf(result), SourceKind::None, {});
         return true;
     }
 
@@ -291,18 +300,26 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
         return false;
     }
 
-    // Taken before the orientation chosen by the user replaces it.
+    // Taken before what the user chose replaces them.
     const auto fileOrientation = fileOrientationOf(result);
+    const auto fileSpacing = fileSpacingOf(result);
 
-    // The orientation that the user chose for this file or folder replaces the one it gives (a
-    // raw file is loaded with the orientation of its parameters).
+    // What the user chose for this file or folder replaces what it gives (a raw file is loaded
+    // with the orientation and the spacing of its parameters).
     if (kind == SourceKind::File || kind == SourceKind::Folder)
     {
-        if (const auto chosen = VolumeOrientationStore().orientationFor(sourcePath))
-            result.geometry.orientation = *chosen;
+        const auto chosen = VolumeGeometryStore().entryFor(sourcePath);
+
+        if (chosen.orientation.has_value())
+            result.geometry.orientation = *chosen.orientation;
+
+        // The voxels are shared, not copied.
+        if (chosen.spacing.has_value())
+            result.volume = result.volume->withSpacing(*chosen.spacing);
     }
 
-    replaceVolume(result.volume, result.geometry, sourceName, fileOrientation, kind, sourcePath);
+    replaceVolume(result.volume, result.geometry, sourceName, fileOrientation, fileSpacing, kind,
+                  sourcePath);
 
     emit volumeOpened(sourceName, result.note);
     return true;
@@ -311,12 +328,14 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
 void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
                                  const VolumeGeometry& geometry, const QString& sourceName)
 {
-    replaceVolume(std::move(volume), geometry, sourceName, std::nullopt, SourceKind::None, {});
+    replaceVolume(std::move(volume), geometry, sourceName, std::nullopt, std::nullopt,
+                  SourceKind::None, {});
 }
 
 void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
                                      const VolumeGeometry& geometry, const QString& sourceName,
                                      const std::optional<VolumeOrientation>& fileOrientation,
+                                     const std::optional<fluvel_ip::VoxelSpacing>& fileSpacing,
                                      SourceKind kind, const QString& sourcePath)
 {
     // A segmentation of the previous volume is abandoned, and its results are ignored.
@@ -329,6 +348,7 @@ void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
 
     // Known before volumeChanged(): the receivers show where the orientation comes from.
     fileOrientation_ = fileOrientation;
+    fileSpacing_ = fileSpacing;
     sourceKind_ = kind;
     sourcePath_ = kind == SourceKind::None ? QString() : sourcePath;
 
@@ -422,9 +442,9 @@ void VolumeController::setOrientation(const VolumeOrientation& orientation)
         case SourceKind::Folder:
             // Back to the orientation of the file: nothing to remember any more.
             if (orientation == fileOrientation_)
-                VolumeOrientationStore().remove(sourcePath_);
+                VolumeGeometryStore().forgetOrientation(sourcePath_);
             else
-                VolumeOrientationStore().save(sourcePath_, orientation);
+                VolumeGeometryStore().saveOrientation(sourcePath_, orientation);
             break;
 
         case SourceKind::Raw:
@@ -445,6 +465,57 @@ void VolumeController::setOrientation(const VolumeOrientation& orientation)
     }
 
     emit orientationChanged(orientation);
+}
+
+void VolumeController::setSpacing(const fluvel_ip::VoxelSpacing& spacing)
+{
+    if (!volume_ || volume_->isEmpty() || spacing == volume_->spacing())
+        return;
+
+    switch (sourceKind_)
+    {
+        case SourceKind::File:
+        case SourceKind::Folder:
+            // Back to the spacing of the file: nothing to remember any more.
+            if (spacing == fileSpacing_)
+                VolumeGeometryStore().forgetSpacing(sourcePath_);
+            else
+                VolumeGeometryStore().saveSpacing(sourcePath_, spacing);
+            break;
+
+        case SourceKind::Raw:
+        {
+            // The file opens with it the next time, with the other parameters.
+            const RawVolumeStore store;
+
+            if (auto parameters = store.parametersFor(sourcePath_))
+            {
+                parameters->spacing = spacing;
+                store.save(sourcePath_, *parameters);
+            }
+            break;
+        }
+
+        case SourceKind::None:
+            break;
+    }
+
+    // The preprocessing depends on the spacing (the size of the Gaussian blur, the weights of
+    // the anisotropic diffusion): the segmentation is prepared again. Its results for the volume
+    // with the previous spacing are ignored.
+    worker_->cancel();
+    requestedGeneration_ = 0;
+
+    // The same voxels, shared, with the new spacing.
+    volume_ = volume_->withSpacing(spacing);
+    processed_.reset();
+
+    clearSegmentation();
+    emit preprocessingAvailableChanged(false);
+    emit spacingChanged(spacing);
+
+    updateShownVolume(true);
+    initializeSegmentation();
 }
 
 void VolumeController::restart()

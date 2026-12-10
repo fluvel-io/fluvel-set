@@ -7,11 +7,18 @@
 #include "color_selector_widget.hpp"
 #include "orientation_fields.hpp"
 
+#include <QDoubleSpinBox>
 #include <QFormLayout>
 #include <QGroupBox>
+#include <QHBoxLayout>
 #include <QLabel>
+#include <QLocale>
+#include <QPushButton>
 #include <QRadioButton>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
+
+#include <cmath>
 
 namespace fluvel
 {
@@ -80,23 +87,50 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     backgroundGroup_->setEnabled(false); // until the window tells that the volume is downscaled
 
     // The orientation is set by looking at the views: each change applies at once.
-    auto* orientationForm = new QFormLayout;
-    orientationFields_ = new OrientationFields(orientationForm, this);
+    auto* geometryForm = new QFormLayout;
+    orientationFields_ = new OrientationFields(geometryForm, this);
 
-    orientationNote_ = new QLabel(this);
-    orientationNote_->setWordWrap(true);
-    orientationNote_->setEnabled(false); // Secondary text, shown dimmed.
-    orientationForm->addRow(orientationNote_);
+    // The spacing along x, y and z, applied when a field is left (it prepares the segmentation
+    // again, which a change at each digit would do too often).
+    auto* spacingLayout = new QHBoxLayout;
+    spacingLayout->setContentsMargins(0, 0, 0, 0);
 
-    orientationGroup_ = new QGroupBox(tr("Orientation of the volume"));
-    orientationGroup_->setLayout(orientationForm);
+    const QString spacingTip = tr("Distance between the centers of two voxels along x, y and z, "
+                                  "in millimeters. A change prepares the segmentation again.");
+
+    for (auto& spin : spacingSpins_)
+    {
+        spin = new QDoubleSpinBox(this);
+        spin->setRange(0.001, 1000.0);
+        spin->setDecimals(3);
+        spin->setSingleStep(0.1);
+        spin->setValue(1.0);
+        spin->setToolTip(spacingTip);
+        spin->setButtonSymbols(QAbstractSpinBox::NoButtons); // The panel stays narrow.
+        spacingLayout->addWidget(spin);
+    }
+
+    geometryForm->addRow(tr("Spacing (mm):"), spacingLayout);
+
+    fileSpacingButton_ = new QPushButton(this);
+    fileSpacingButton_->setToolTip(tr("Use the spacing that the file gives."));
+    fileSpacingButton_->hide(); // until a file gives a spacing
+    geometryForm->addRow(QString(), fileSpacingButton_);
+
+    geometryNote_ = new QLabel(this);
+    geometryNote_->setWordWrap(true);
+    geometryNote_->setEnabled(false); // Secondary text, shown dimmed.
+    geometryForm->addRow(geometryNote_);
+
+    geometryGroup_ = new QGroupBox(tr("Volume geometry"));
+    geometryGroup_->setLayout(geometryForm);
 
     // How the volume is shown comes first (its orientation, then which volume), as the image in
     // the image and video windows, then the contours that are drawn over it. The widget is a part
     // of the display panel, which has its own margins.
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    layout->addWidget(orientationGroup_);
+    layout->addWidget(geometryGroup_);
     layout->addWidget(backgroundGroup_);
     layout->addWidget(outerGroup);
     layout->addWidget(innerGroup);
@@ -106,6 +140,23 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
             {
                 if (!showingOrientation_)
                     emit orientationChosen(orientationFields_->orientation());
+            });
+
+    for (QDoubleSpinBox* spin : spacingSpins_)
+    {
+        connect(spin, &QDoubleSpinBox::editingFinished, this, &VolumeDisplayWidget::applySpacing);
+        connect(spin, &QDoubleSpinBox::valueChanged, this,
+                &VolumeDisplayWidget::updateFileSpacingButton);
+    }
+
+    connect(fileSpacingButton_, &QPushButton::clicked, this,
+            [this]
+            {
+                if (fileSpacing_.has_value())
+                {
+                    setSpacingFields(*fileSpacing_);
+                    applySpacing();
+                }
             });
 
     connect(sourceRadio, &QRadioButton::toggled, this,
@@ -169,18 +220,103 @@ void VolumeDisplayWidget::setOrientation(const VolumeOrientation& orientation)
     showingOrientation_ = false;
 }
 
-void VolumeDisplayWidget::setOrientationSource(
-    const std::optional<VolumeOrientation>& fileOrientation, bool remembered)
+void VolumeDisplayWidget::setSpacing(const fluvel_ip::VoxelSpacing& spacing)
+{
+    spacing_ = spacing;
+    setSpacingFields(spacing);
+}
+
+void VolumeDisplayWidget::setSpacingFields(const fluvel_ip::VoxelSpacing& spacing)
+{
+    const std::array<double, 3> values{spacing.x, spacing.y, spacing.z};
+
+    for (std::size_t i = 0; i < spacingSpins_.size(); ++i)
+    {
+        const QSignalBlocker block(spacingSpins_[i]);
+        spacingSpins_[i]->setValue(values[i]);
+    }
+
+    updateFileSpacingButton();
+}
+
+fluvel_ip::VoxelSpacing VolumeDisplayWidget::shownSpacing() const
+{
+    return {spacingSpins_[0]->value(), spacingSpins_[1]->value(), spacingSpins_[2]->value()};
+}
+
+void VolumeDisplayWidget::applySpacing()
+{
+    const fluvel_ip::VoxelSpacing spacing = shownSpacing();
+
+    // A field left unchanged: the segmentation is not prepared again for nothing. The fields
+    // round the spacing, so it is compared as they show it.
+    const auto rounded = [this](double value)
+    {
+        return QString::number(value, 'f', spacingSpins_[0]->decimals()).toDouble();
+    };
+
+    const fluvel_ip::VoxelSpacing current{rounded(spacing_.x), rounded(spacing_.y),
+                                          rounded(spacing_.z)};
+
+    if (spacing == current)
+        return;
+
+    spacing_ = spacing;
+    emit spacingChosen(spacing);
+}
+
+void VolumeDisplayWidget::updateFileSpacingButton()
+{
+    if (!fileSpacing_.has_value())
+    {
+        fileSpacingButton_->hide();
+        return;
+    }
+
+    const QLocale locale;
+    const auto text = [&locale](double value)
+    {
+        return locale.toString(value, 'g', 4);
+    };
+
+    fileSpacingButton_->setText(
+        tr("From the file (%1 × %2 × %3)")
+            .arg(text(fileSpacing_->x), text(fileSpacing_->y), text(fileSpacing_->z)));
+
+    // Nothing to bring back when the fields already show the spacing of the file.
+    const auto& f = *fileSpacing_;
+    const auto shown = shownSpacing();
+    const auto same = [](double a, double b)
+    {
+        return std::abs(a - b) < 0.0005;
+    };
+
+    fileSpacingButton_->setEnabled(
+        !(same(f.x, shown.x) && same(f.y, shown.y) && same(f.z, shown.z)));
+    fileSpacingButton_->show();
+}
+
+void VolumeDisplayWidget::setGeometrySource(
+    const std::optional<VolumeOrientation>& fileOrientation,
+    const std::optional<fluvel_ip::VoxelSpacing>& fileSpacing, bool remembered)
 {
     showingOrientation_ = true;
     orientationFields_->setFileOrientation(fileOrientation);
     showingOrientation_ = false;
 
-    const bool givenByFile = fileOrientation.has_value();
+    fileSpacing_ = fileSpacing;
+    updateFileSpacingButton();
 
-    orientationNote_->setText(givenByFile ? tr("The file gives an orientation.")
-                                          : tr("The file gives no orientation: the volume is "
-                                               "shown as stored."));
+    const QString orientationSource =
+        fileOrientation.has_value()
+            ? tr("The file gives an orientation.")
+            : tr("The file gives no orientation: the volume is shown as stored.");
+
+    const QString spacingSource = fileSpacing.has_value()
+                                      ? tr("The file gives a spacing.")
+                                      : tr("The file gives no spacing: 1 mm along each axis.");
+
+    geometryNote_->setText(orientationSource + QLatin1Char(' ') + spacingSource);
 
     // What a change does, and whether it lasts.
     const QString lasting = remembered
@@ -188,10 +324,10 @@ void VolumeDisplayWidget::setOrientationSource(
                                      "it is opened again.")
                                 : tr("The choice is kept until another volume is opened.");
 
-    orientationGroup_->setToolTip(tr("Toward which side of the patient each axis of the volume "
-                                     "goes. Only the display and the exported mask change: the "
-                                     "segmentation is kept.") +
-                                  QLatin1Char(' ') + lasting);
+    geometryGroup_->setToolTip(tr("Where the volume lies relative to the patient. A new "
+                                  "orientation only changes the display and the exported mask; a "
+                                  "new spacing also prepares the segmentation again.") +
+                               QLatin1Char(' ') + lasting);
 }
 
 } // namespace fluvel

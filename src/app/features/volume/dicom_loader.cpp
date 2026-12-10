@@ -674,7 +674,8 @@ volume_loader::Result buildVolume(const Plan& plan, const SliceSource& source,
     volume_loader::Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     r.geometry.orientation = plan.geometry.axes.orientation;
-    r.orientationGiven = true; // A DICOM image gives the orientation of its plane.
+    r.orientationGiven = true; // A DICOM image gives the orientation of its plane...
+    r.spacingGiven = true;     // ... and the spacing of its pixels.
     r.geometry.origin = plan.geometry.origin;
     r.note = plan.note;
     return r;

@@ -39,6 +39,9 @@ struct Result
     /// stored, see VolumeOrientation).
     bool orientationGiven{false};
 
+    /// True when the file gives the spacing of the voxels (else it is 1 along each axis).
+    bool spacingGiven{false};
+
     bool cancelled{false};
 
     bool ok() const
@@ -94,6 +97,9 @@ struct RawParameters
 
     /// Side of the patient toward which each axis goes (a raw file does not say it).
     VolumeOrientation orientation{};
+
+    /// Distance between the voxels along each axis, in millimeters (a raw file does not say it).
+    fluvel_ip::VoxelSpacing spacing{};
 
     /// Size in bytes the file must have for these parameters.
     qint64 expectedFileSize() const

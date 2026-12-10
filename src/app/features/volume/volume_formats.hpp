@@ -91,6 +91,9 @@ struct Header
     /// True when the file gives the orientation (else @c orientation is the default one).
     bool orientationGiven{false};
 
+    /// True when the file gives the spacing (else @c spacing is 1 along each axis).
+    bool spacingGiven{false};
+
     /**
      * @brief Position in millimeters of the center of the first voxel (x right, y anterior,
      * z superior), when the file gives it and its orientation is known.

@@ -33,9 +33,9 @@ namespace fluvel
  * When the file was loaded before, the fields start from the parameters of that time (see
  * RawVolumeStore) rather than from the file name, and a note says so.
  *
- * The dialog only asks what reading the bytes needs. The orientation is set in the display panel
- * of the volume window, looking at the views: a raw file opens as stored, or with the orientation
- * remembered for it, which the dialog passes on unchanged.
+ * The dialog only asks what reading the bytes needs. The orientation and the spacing are set in
+ * the display panel of the volume window, looking at the views: a raw file opens as stored with a
+ * spacing of 1, or with those remembered for it, which the dialog passes on unchanged.
  */
 class RawVolumeDialog final : public QDialog
 {
@@ -86,8 +86,10 @@ private:
     QSpinBox* headerSpin_{nullptr};
     QComboBox* typeCombo_{nullptr};
     QComboBox* byteOrderCombo_{nullptr};
-    /// Orientation remembered for the file (as stored when none), passed on unchanged.
+    /// Orientation and spacing remembered for the file (as stored and 1 when none), passed on
+    /// unchanged.
     VolumeOrientation orientation_;
+    fluvel_ip::VoxelSpacing spacing_;
     QLabel* statusIcon_{nullptr};
     QLabel* statusLabel_{nullptr};
     QIcon matchIcon_;

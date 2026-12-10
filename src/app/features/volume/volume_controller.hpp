@@ -46,7 +46,7 @@ namespace fluvel
  * The voxels (AnyVolume) never depend on the geometry (VolumeGeometry): the views receive both.
  *
  * The orientation of a loaded volume is, in this order:
- * - NRRD, MetaImage, NIfTI: the one chosen before for the file (VolumeOrientationStore), else the
+ * - NRRD, MetaImage, NIfTI: the one chosen before for the file (VolumeGeometryStore), else the
  *   one of the file, else as stored (the default VolumeOrientation, no axis flipped)
  * - a folder of images or a multi-page file: the one chosen before, else as stored
  * - a raw file: the one chosen before, kept with its other parameters (RawVolumeStore), else as
@@ -54,6 +54,11 @@ namespace fluvel
  * - DICOM: always the one of the file. The orientation of each image is part of the standard
  *   (Image Orientation (Patient)) and reliable: a choice of the user applies to the session only,
  *   is never remembered, and a DICOM file or series never opens with a remembered one.
+ *
+ * The spacing follows the same rules, with 1 along each axis instead of "as stored" (DICOM: Pixel
+ * Spacing and the distance between the slices). Changing it gives a new volume that shares the
+ * voxels (AnyVolume::withSpacing()), and the segmentation is prepared again, since the
+ * preprocessing depends on it.
  *
  * @note This class is intended to run in the Qt main thread.
  */
@@ -161,8 +166,9 @@ public:
         return fileOrientation_;
     }
 
-    /// True when the orientation chosen with setOrientation() is remembered for the next opening
-    /// of the same file or folder (not for a DICOM series, whose orientation is reliable).
+    /// True when the orientation and the spacing chosen with setOrientation() and setSpacing() are
+    /// remembered for the next opening of the same file or folder (not for DICOM, whose geometry
+    /// is reliable).
     [[nodiscard]]
     bool orientationRemembered() const noexcept
     {
@@ -178,6 +184,23 @@ public:
      * (see fileOrientation()) forgets the one remembered.
      */
     void setOrientation(const VolumeOrientation& orientation);
+
+    /// The spacing that the file gives, if it gives one (else the spacing is 1 along each axis
+    /// until the user chooses one). It may differ from the spacing in force.
+    [[nodiscard]]
+    const std::optional<fluvel_ip::VoxelSpacing>& fileSpacing() const noexcept
+    {
+        return fileSpacing_;
+    }
+
+    /**
+     * @brief Changes the distance between the voxels along each axis, in millimeters.
+     *
+     * The views show the same voxels with the new proportions, and a mask written afterwards has
+     * this spacing. The preprocessing depends on it, so the segmentation is prepared again. The
+     * spacing is remembered like the orientation (see setOrientation()).
+     */
+    void setSpacing(const fluvel_ip::VoxelSpacing& spacing);
 
     /// The last level set of the segmentation (null when there is none).
     [[nodiscard]]
@@ -250,6 +273,9 @@ signals:
     /// volume, which lies otherwise.
     void orientationChanged(const fluvel::VolumeOrientation& orientation);
 
+    /// The spacing of the volume changed (see setSpacing()); the volume to show follows.
+    void spacingChanged(const fluvel_ip::VoxelSpacing& spacing);
+
     /// A new state of the segmentation; null when there is none (a new volume, new settings).
     void levelSetUpdated(fluvel::VolumeLevelSet phi);
 
@@ -273,8 +299,8 @@ private:
     enum class SourceKind
     {
         None,   ///< Nothing to remember (a DICOM series, the demo volume).
-        File,   ///< A volume file or a single image file (see VolumeOrientationStore).
-        Folder, ///< A folder of images (see VolumeOrientationStore).
+        File,   ///< A volume file or a single image file (see VolumeGeometryStore).
+        Folder, ///< A folder of images (see VolumeGeometryStore).
         Raw     ///< A raw file (see RawVolumeStore, which keeps its other parameters).
     };
 
@@ -286,11 +312,12 @@ private:
     bool takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
                     const QString& sourcePath);
 
-    /// See setVolume(), with where the volume comes from (see fileOrientation() and
-    /// orientationRemembered()).
+    /// See setVolume(), with where the volume comes from (see fileOrientation(), fileSpacing()
+    /// and orientationRemembered()).
     void replaceVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
                        const QString& sourceName,
-                       const std::optional<VolumeOrientation>& fileOrientation, SourceKind kind,
+                       const std::optional<VolumeOrientation>& fileOrientation,
+                       const std::optional<fluvel_ip::VoxelSpacing>& fileSpacing, SourceKind kind,
                        const QString& sourcePath);
 
     /// Asks the worker to prepare the segmentation of the volume.
@@ -309,6 +336,7 @@ private:
     VolumeGeometry geometry_;
     QString sourceName_;
     std::optional<VolumeOrientation> fileOrientation_;
+    std::optional<fluvel_ip::VoxelSpacing> fileSpacing_;
 
     /// The file or folder that the orientation is remembered for (empty: none), and its kind.
     QString sourcePath_;

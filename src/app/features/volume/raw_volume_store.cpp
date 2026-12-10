@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <utility>
 #include <vector>
 
@@ -29,6 +30,9 @@ constexpr auto kBigEndianKey = "big_endian";
 constexpr auto kXToRightKey = "x_to_right";
 constexpr auto kYToAnteriorKey = "y_to_anterior";
 constexpr auto kZToSuperiorKey = "z_to_superior";
+constexpr auto kSpacingXKey = "spacing_x";
+constexpr auto kSpacingYKey = "spacing_y";
+constexpr auto kSpacingZKey = "spacing_z";
 constexpr auto kLastSeenKey = "last_seen";
 
 /// Largest size of an axis, as in RawVolumeDialog.
@@ -130,10 +134,21 @@ std::optional<volume_loader::RawParameters> RawVolumeStore::parametersFor(const 
     p.orientation.yToAnterior = settings.value(prefix + kYToAnteriorKey).toBool();
     p.orientation.zToSuperior = settings.value(prefix + kZToSuperiorKey).toBool();
 
+    // An entry written before the spacing was kept has none: 1 along each axis.
+    p.spacing = {settings.value(prefix + kSpacingXKey, 1.0).toDouble(),
+                 settings.value(prefix + kSpacingYKey, 1.0).toDouble(),
+                 settings.value(prefix + kSpacingZKey, 1.0).toDouble()};
+
     // An entry edited by hand could hold values the dialog cannot show.
     const auto validSize = [](int size) { return size >= 1 && size <= kMaxSize; };
 
-    if (!validSize(p.width) || !validSize(p.height) || !validSize(p.depth) || p.headerBytes < 0)
+    const auto validSpacing = [](double s)
+    {
+        return std::isfinite(s) && s > 0.0;
+    };
+
+    if (!validSize(p.width) || !validSize(p.height) || !validSize(p.depth) || p.headerBytes < 0 ||
+        !validSpacing(p.spacing.x) || !validSpacing(p.spacing.y) || !validSpacing(p.spacing.z))
         return std::nullopt;
 
     return p;
@@ -158,6 +173,9 @@ void RawVolumeStore::save(const QString& path, const volume_loader::RawParameter
     settings.setValue(prefix + kXToRightKey, p.orientation.xToRight);
     settings.setValue(prefix + kYToAnteriorKey, p.orientation.yToAnterior);
     settings.setValue(prefix + kZToSuperiorKey, p.orientation.zToSuperior);
+    settings.setValue(prefix + kSpacingXKey, p.spacing.x);
+    settings.setValue(prefix + kSpacingYKey, p.spacing.y);
+    settings.setValue(prefix + kSpacingZKey, p.spacing.z);
     settings.setValue(prefix + kLastSeenKey, QDateTime::currentSecsSinceEpoch());
 
     prune(settings);

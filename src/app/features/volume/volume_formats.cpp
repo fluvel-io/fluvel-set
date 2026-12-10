@@ -555,11 +555,13 @@ Header parseNrrdHeader(const QByteArray& bytes)
     {
         h.spacing = {validSpacing((*lengths)[0]), validSpacing((*lengths)[1]),
                      validSpacing((*lengths)[2])};
+        h.spacingGiven = true;
     }
     else if (const auto numbers = parseNumbers(spacings))
     {
         h.spacing = {validSpacing((*numbers)[0]), validSpacing((*numbers)[1]),
                      validSpacing((*numbers)[2])};
+        h.spacingGiven = true;
     }
 
     if (const auto axes = nrrdOrientation(space, directions))
@@ -771,6 +773,7 @@ Header parseMetaImageHeader(const QByteArray& bytes)
     {
         h.spacing = {validSpacing((*numbers)[0]), validSpacing((*numbers)[1]),
                      validSpacing((*numbers)[2])};
+        h.spacingGiven = true;
     }
 
     if (const auto axes = metaImageOrientation(anatomicalOrientation))
@@ -985,6 +988,9 @@ NiftiHeader parseNiftiHeader(const QByteArray& bytes)
     h.spacing.x = spacingAt(1);
     h.spacing.y = spacingAt(2);
     h.spacing.z = spacingAt(3);
+
+    // A NIfTI header always has pixdim: it counts as given when it holds a size.
+    h.spacingGiven = std::isfinite(r.floatAt(80)) && r.floatAt(80) > 0.0;
 
     // The orientation comes from the sform, else from the qform.
     double m[3][3] = {};

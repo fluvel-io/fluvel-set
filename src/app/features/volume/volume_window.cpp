@@ -1547,14 +1547,22 @@ void VolumeWindow::setupController()
             [this]
             {
                 // The source first: its presets name the orientation shown.
-                displayWidget_->setOrientationSource(controller_->fileOrientation(),
-                                                     controller_->orientationRemembered());
+                displayWidget_->setGeometrySource(controller_->fileOrientation(),
+                                                  controller_->fileSpacing(),
+                                                  controller_->orientationRemembered());
                 displayWidget_->setOrientation(controller_->geometry().orientation);
+
+                if (const auto& volume = controller_->volume())
+                    displayWidget_->setSpacing(volume->spacing());
             });
 
-    // The orientation is set in the panel, looking at the views: it applies at once.
+    // The geometry is set in the panel, looking at the views: it applies at once.
     connect(displayWidget_, &VolumeDisplayWidget::orientationChosen, controller_,
             &VolumeController::setOrientation);
+    connect(displayWidget_, &VolumeDisplayWidget::spacingChosen, controller_,
+            &VolumeController::setSpacing);
+    connect(controller_, &VolumeController::spacingChanged, displayWidget_,
+            &VolumeDisplayWidget::setSpacing);
 
     connect(controller_, &VolumeController::shownVolumeChanged, this, &VolumeWindow::showVolume);
 
