@@ -6,6 +6,7 @@
 #include "mask_comparison.hpp"
 #include "volume_view.hpp"
 
+#include <QFutureWatcher>
 #include <QMainWindow>
 #include <QSize>
 #include <QString>
@@ -13,6 +14,7 @@
 #include <array>
 #include <atomic>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -22,6 +24,7 @@ class QEvent;
 class QGroupBox;
 class QLabel;
 class QObject;
+class QProgressDialog;
 class QShowEvent;
 class QThread;
 class QWidget;
@@ -61,6 +64,20 @@ struct MaskReadResult
 };
 
 /**
+ * @brief Progress of the reading of a mask: @p done steps out of @p total.
+ *
+ * @return false to stop the reading (the user cancelled it).
+ */
+using MaskReadProgress = std::function<bool(int done, int total)>;
+
+/**
+ * @brief Reads a mask file (see MaskComparisonWindowBase::maskReader()).
+ *
+ * Called in a thread of the pool: it must not use a window or a widget.
+ */
+using MaskReader = std::function<MaskReadResult(const QString& path, const MaskReadProgress&)>;
+
+/**
  * @brief What differs between the windows that compare masks: the texts, which speak of
  *        voxels and surfaces or of pixels and contours, and the keys of the settings.
  *
@@ -79,6 +96,10 @@ struct MaskComparisonConfig
 
     QString openToolTip;
     QString fileFilter;
+
+    /// Progress dialog shown while a large mask is read.
+    QString loadingText;
+    QString cancelText;
 
     QString diceToolTip;
     QString jaccardToolTip;
@@ -102,7 +123,7 @@ struct MaskComparisonConfig
  * (sizes, spacing, orientation and origin when the files give it), since a measure on masks that
  * do not cover the same voxels would not be exact.
  *
- * The measures are computed in a separate thread, so the window stays responsive.
+ * The files are read and the measures computed in other threads, so the window stays responsive.
  *
  * This class holds what the windows that compare volumes and images have in common. A derived
  * class gives the texts (see MaskComparisonConfig), reads the files and writes the numbers, and
@@ -124,8 +145,13 @@ protected:
      */
     void initialize(const MaskComparisonConfig& config);
 
-    /// Reads the file @p path. Called in the GUI thread: it may show a progress dialog.
-    virtual MaskReadResult readMask(const QString& path) = 0;
+    /**
+     * @brief How a mask file is read.
+     *
+     * The reader runs in a thread of the pool, while the window shows the progress: it uses its
+     * arguments only, never the window, which may even be closed before it ends.
+     */
+    virtual MaskReader maskReader() const = 0;
 
     /// What is said about a mask under its name (its size and its number of voxels inside).
     virtual QString slotInfoText(const ComparableMask& mask) const = 0;
@@ -168,8 +194,11 @@ private:
     /// Asks for a file and reads it in the slot @p index (0 or 1).
     void openMask(int index);
 
-    /// Reads the file @p path in the slot @p index. Returns false when it was not loaded.
-    bool loadMask(int index, const QString& path);
+    /// Starts reading the file @p path for the slot @p index (nothing during another reading).
+    void loadMask(int index, const QString& path);
+
+    /// The file of loadMask() is read: it goes in its slot, if it fits with the other mask.
+    void onMaskRead();
 
     /// Why the two masks cannot be compared (empty when they can).
     QString incompatibility(const ComparableMask& first, const ComparableMask& second) const;
@@ -193,6 +222,12 @@ private:
     QLabel* quantileLabel_{nullptr};
     QLabel* meanLabel_{nullptr};
     QLabel* timeLabel_{nullptr};
+
+    // The reading of a mask (see loadMask()): one at a time, one progress dialog for all.
+    QFutureWatcher<MaskReadResult> readWatcher_;
+    QProgressDialog* readProgress_{nullptr};
+    int readingIndex_{-1};
+    QString readingPath_;
 
     QThread* thread_{nullptr};
     std::atomic<bool> cancel_{false};

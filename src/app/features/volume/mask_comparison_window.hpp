@@ -23,7 +23,7 @@ public:
     explicit MaskComparisonWindow(QWidget* parent = nullptr);
 
 protected:
-    MaskReadResult readMask(const QString& path) override;
+    MaskReader maskReader() const override;
     QString slotInfoText(const ComparableMask& mask) const override;
     QString sizeProblem(const ComparableMask& first, const ComparableMask& second) const override;
     QString distanceText(double value) const override;

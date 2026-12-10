@@ -5,12 +5,11 @@
 
 #include "file_utils.hpp"
 #include "raw_volume_store.hpp"
+#include "run_in_pool.hpp"
 #include "volume_geometry_store.hpp"
 
 #include <QFileInfo>
-#include <QFuture>
 #include <QPromise>
-#include <QThreadPool>
 
 #include <algorithm>
 #include <cstdint>
@@ -105,6 +104,7 @@ VolumeController::VolumeController(const VolumeSessionSettings& session, QObject
 
     connect(&readWatcher_, &QFutureWatcherBase::finished, this, &VolumeController::onReadFinished);
     connect(&scanWatcher_, &QFutureWatcherBase::finished, this, &VolumeController::onScanFinished);
+    connect(&exportWatcher_, &QFutureWatcherBase::finished, this, &VolumeController::onMaskWritten);
 
     connect(worker_.get(), &VolumeProcessingWorker::processedVolumeReady, this,
             [this](const ProcessedVolume& volume, quint64 generation)
@@ -174,34 +174,6 @@ VolumeController::~VolumeController()
     readWatcher_.cancel();
     scanWatcher_.cancel();
 }
-
-namespace
-{
-
-/**
- * @brief Runs @p job in a thread of the pool, which gives its result to the promise.
- *
- * QFuture, QPromise and QThreadPool belong to Qt Core: no other module is needed.
- */
-template <typename T, typename Job>
-QFuture<T> runInPool(Job job)
-{
-    // Shared: the task of the pool is copied, and a promise cannot be.
-    auto promise = std::make_shared<QPromise<T>>();
-    QFuture<T> future = promise->future();
-
-    QThreadPool::globalInstance()->start(
-        [promise, job = std::move(job)]() mutable
-        {
-            promise->start();
-            job(*promise);
-            promise->finish();
-        });
-
-    return future;
-}
-
-} // namespace
 
 bool VolumeController::beginLoading()
 {
@@ -594,26 +566,59 @@ void VolumeController::onResultReady(const VolumeInside& inside, quint64 generat
     if (!pendingExport_)
         return;
 
+    // Already being written.
+    if (exportWatcher_.isRunning())
+        return;
+
     const PendingExport request = *pendingExport_;
-    pendingExport_.reset();
 
     // The volume may have been replaced since the request: its segmentation is gone.
     if (!inside || generation != request.generation || generation != requestedGeneration_ ||
         !volume_)
     {
+        pendingExport_.reset();
         emit maskExported(request.path, tr("No segmentation available."));
         return;
     }
 
-    emit maskExported(request.path, writeMask(request.path, request.format, *inside));
+    // The size and the geometry of the loaded volume, taken now: the writing does not use the
+    // controller, which may be gone or have another volume before it ends.
+    volume_formats::MaskGeometry geometry;
+    geometry.width = volume_->width();
+    geometry.height = volume_->height();
+    geometry.depth = volume_->depth();
+    geometry.spacing = volume_->spacing();
+    geometry.orientation = geometry_.orientation;
+    geometry.origin = geometry_.origin;
+
+    exportWatcher_.setFuture(runInPool<QString>(
+        [path = request.path, format = request.format, geometry, inside](QPromise<QString>& promise)
+        {
+            promise.addResult(writeMask(path, format, geometry, *inside));
+        }));
+}
+
+void VolumeController::onMaskWritten()
+{
+    if (!pendingExport_)
+        return;
+
+    const QString path = pendingExport_->path;
+    pendingExport_.reset();
+
+    const QFuture<QString> future = exportWatcher_.future();
+
+    emit maskExported(path, future.resultCount() > 0 ? future.result()
+                                                     : tr("No segmentation available."));
 }
 
 QString VolumeController::writeMask(const QString& path, volume_formats::FileFormat format,
-                                    const VolumeInsideData& inside) const
+                                    const volume_formats::MaskGeometry& geometry,
+                                    const VolumeInsideData& inside)
 {
-    const int width = volume_->width();
-    const int height = volume_->height();
-    const int depth = volume_->depth();
+    const int width = geometry.width;
+    const int height = geometry.height;
+    const int depth = geometry.depth;
 
     const auto& extents = inside.extents;
 
@@ -662,14 +667,6 @@ QString VolumeController::writeMask(const QString& path, volume_formats::FileFor
                 mask[next++] = row[mapX[static_cast<std::size_t>(x)]];
         }
     }
-
-    volume_formats::MaskGeometry geometry;
-    geometry.width = width;
-    geometry.height = height;
-    geometry.depth = depth;
-    geometry.spacing = volume_->spacing();
-    geometry.orientation = geometry_.orientation;
-    geometry.origin = geometry_.origin;
 
     return volume_formats::writeMask(path, format, geometry, mask);
 }

@@ -272,7 +272,9 @@ public:
      *
      * Asynchronous, as the result of the image session: the inside of the current state is asked
      * to the worker, so that a mask written while the contour runs is the one of that moment.
-     * The answer is maskExported(). One export at a time: a call during an export is ignored.
+     * It is then brought to the size of the volume and written in a thread of the pool (a large
+     * mask takes a moment to write). The answer is maskExported(). One export at a time: a call
+     * during an export is ignored.
      */
     void exportMask(const QString& path, volume_formats::FileFormat format);
 
@@ -455,13 +457,22 @@ private:
     /// The volume shown: volume_ or processed_.
     std::shared_ptr<const AnyVolume> shown_;
 
-    /// Writes an inside of the segmentation as a mask (see exportMask()).
+    /**
+     * @brief Writes an inside of the segmentation as a mask of the size of the volume (see
+     *        exportMask()). Run in a thread of the pool: it only uses its arguments.
+     *
+     * @return An empty string on success, else what went wrong.
+     */
     [[nodiscard]]
-    QString writeMask(const QString& path, volume_formats::FileFormat format,
-                      const VolumeInsideData& inside) const;
+    static QString writeMask(const QString& path, volume_formats::FileFormat format,
+                             const volume_formats::MaskGeometry& geometry,
+                             const VolumeInsideData& inside);
 
-    /// Answer of the worker to an export (see exportMask()).
+    /// Answer of the worker to an export (see exportMask()): the mask is written.
     void onResultReady(const VolumeInside& inside, quint64 generation);
+
+    /// The mask of an export is written (see exportMask()).
+    void onMaskWritten();
 
     /// An export waiting for the inside of the worker.
     struct PendingExport
@@ -474,6 +485,7 @@ private:
     VolumeContour lastContour_;
     VolumeInside lastInside_;
     std::optional<PendingExport> pendingExport_;
+    QFutureWatcher<QString> exportWatcher_;
 
     std::unique_ptr<VolumeProcessingWorker> worker_;
 

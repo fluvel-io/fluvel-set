@@ -28,6 +28,9 @@ ImageMaskComparisonWindow::ImageMaskComparisonWindow(QWidget* parent)
                             "pixel is inside the mask when its value is not 0.");
     config.fileFilter = tr("Mask images: PNG, BMP, TIFF (*.png *.bmp *.tif *.tiff);;All files (*)");
 
+    config.loadingText = tr("Loading the mask...");
+    config.cancelText = tr("Cancel");
+
     config.diceToolTip = tr("Twice the common pixels divided by the pixels of both masks "
                             "(1 = identical masks, 0 = nothing in common).");
     config.jaccardToolTip = tr("Common pixels divided by the pixels of at least one mask.");
@@ -73,51 +76,56 @@ void ImageMaskComparisonWindow::masksChanged()
                        second ? second->voxels : nullptr);
 }
 
-MaskReadResult ImageMaskComparisonWindow::readMask(const QString& path)
+MaskReader ImageMaskComparisonWindow::maskReader() const
 {
-    MaskReadResult read;
-
-    QImageReader reader(path);
-    reader.setAutoTransform(false);
-
-    QImage image = reader.read();
-
-    if (image.isNull())
+    // Run in a thread of the pool: nothing of the window is used. An image is read at once, with
+    // no progress to report.
+    return [](const QString& path, const MaskReadProgress&)
     {
-        read.error = tr("%1 cannot be read as an image: %2")
-                         .arg(QFileInfo(path).fileName(), reader.errorString());
-        return read;
-    }
+        MaskReadResult read;
 
-    // 16 bits per pixel, so that a value of an image with more than 8 bits is not lost.
-    image = image.convertToFormat(QImage::Format_Grayscale16);
+        QImageReader reader(path);
+        reader.setAutoTransform(false);
 
-    ComparableMask mask;
-    mask.name = QFileInfo(path).fileName();
-    mask.width = image.width();
-    mask.height = image.height();
-    mask.depth = 1;
+        QImage image = reader.read();
 
-    std::vector<std::uint8_t> pixels(static_cast<std::size_t>(mask.width) * mask.height);
-    std::size_t out = 0;
-
-    for (int y = 0; y < mask.height; ++y)
-    {
-        const auto* line = reinterpret_cast<const quint16*>(image.constScanLine(y));
-
-        for (int x = 0; x < mask.width; ++x, ++out)
+        if (image.isNull())
         {
-            const bool set = line[x] != 0;
-            pixels[out] = set ? 1 : 0;
-            mask.inside += set;
+            read.error = tr("%1 cannot be read as an image: %2")
+                             .arg(QFileInfo(path).fileName(), reader.errorString());
+            return read;
         }
-    }
 
-    mask.voxels = std::make_shared<const std::vector<std::uint8_t>>(std::move(pixels));
+        // 16 bits per pixel, so that a value of an image with more than 8 bits is not lost.
+        image = image.convertToFormat(QImage::Format_Grayscale16);
 
-    read.mask = std::move(mask);
+        ComparableMask mask;
+        mask.name = QFileInfo(path).fileName();
+        mask.width = image.width();
+        mask.height = image.height();
+        mask.depth = 1;
 
-    return read;
+        std::vector<std::uint8_t> pixels(static_cast<std::size_t>(mask.width) * mask.height);
+        std::size_t out = 0;
+
+        for (int y = 0; y < mask.height; ++y)
+        {
+            const auto* line = reinterpret_cast<const quint16*>(image.constScanLine(y));
+
+            for (int x = 0; x < mask.width; ++x, ++out)
+            {
+                const bool set = line[x] != 0;
+                pixels[out] = set ? 1 : 0;
+                mask.inside += set;
+            }
+        }
+
+        mask.voxels = std::make_shared<const std::vector<std::uint8_t>>(std::move(pixels));
+
+        read.mask = std::move(mask);
+
+        return read;
+    };
 }
 
 QString ImageMaskComparisonWindow::slotInfoText(const ComparableMask& mask) const

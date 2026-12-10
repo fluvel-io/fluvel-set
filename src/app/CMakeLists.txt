@@ -246,6 +246,8 @@ set(app_src
     ${CORE_DIR}/per_file_store.cpp
     ${CORE_DIR}/per_file_store.hpp
 
+    ${CORE_DIR}/run_in_pool.hpp
+
     ${CORE_DIR}/qcolor_utils.cpp
     ${CORE_DIR}/qcolor_utils.hpp
 

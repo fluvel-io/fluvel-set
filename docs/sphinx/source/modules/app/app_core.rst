@@ -171,6 +171,8 @@ Utilities
 
 .. doxygenfile:: per_file_store.hpp
 
+.. doxygenfile:: run_in_pool.hpp
+
 .. doxygenfile:: qcolor_utils.hpp
 
 .. doxygenfile:: device_id_utils.hpp

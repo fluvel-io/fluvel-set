@@ -7,7 +7,6 @@
 #include "volume_loader.hpp"
 
 #include <QFileInfo>
-#include <QProgressDialog>
 
 #include <utility>
 
@@ -68,6 +67,9 @@ MaskComparisonWindow::MaskComparisonWindow(QWidget* parent)
     config.fileFilter = tr("Volumes: NRRD, MetaImage, NIfTI "
                            "(*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz);;All files (*)");
 
+    config.loadingText = tr("Loading the mask...");
+    config.cancelText = tr("Cancel");
+
     config.diceToolTip = tr("Twice the common voxels divided by the voxels of both masks "
                             "(1 = identical masks, 0 = nothing in common).");
     config.jaccardToolTip = tr("Common voxels divided by the voxels of at least one mask.");
@@ -89,54 +91,46 @@ MaskComparisonWindow::MaskComparisonWindow(QWidget* parent)
     initialize(config);
 }
 
-MaskReadResult MaskComparisonWindow::readMask(const QString& path)
+MaskReader MaskComparisonWindow::maskReader() const
 {
-    QProgressDialog progress(tr("Loading the mask..."), tr("Cancel"), 0, 100, this);
-    progress.setWindowModality(Qt::WindowModal);
-    progress.setMinimumDuration(400);
-
-    const auto result = volume_loader::loadVolumeFile(path,
-                                                      [&progress](int done, int total)
-                                                      {
-                                                          progress.setMaximum(total);
-                                                          progress.setValue(done);
-
-                                                          return !progress.wasCanceled();
-                                                      });
-
-    progress.close();
-
-    MaskReadResult read;
-
-    if (result.cancelled)
+    // Run in a thread of the pool: nothing of the window is used.
+    return [](const QString& path, const MaskReadProgress& progress)
     {
-        read.cancelled = true;
+        const auto result = volume_loader::loadVolumeFile(path, progress);
+
+        MaskReadResult read;
+
+        if (result.cancelled)
+        {
+            read.cancelled = true;
+            return read;
+        }
+
+        if (!result.ok())
+        {
+            read.error = result.error;
+            return read;
+        }
+
+        const AnyVolume& volume = *result.volume;
+
+        ComparableMask mask;
+        mask.name = QFileInfo(path).fileName();
+        mask.width = volume.width();
+        mask.height = volume.height();
+        mask.depth = volume.depth();
+        mask.spacing = volume.spacing();
+        mask.orientation = {result.geometry.orientation.xToRight,
+                            result.geometry.orientation.yToAnterior,
+                            result.geometry.orientation.zToSuperior};
+        mask.origin = result.geometry.origin;
+        mask.voxels =
+            std::make_shared<const std::vector<std::uint8_t>>(binarize(volume, mask.inside));
+
+        read.mask = std::move(mask);
+
         return read;
-    }
-
-    if (!result.ok())
-    {
-        read.error = result.error;
-        return read;
-    }
-
-    const AnyVolume& volume = *result.volume;
-
-    ComparableMask mask;
-    mask.name = QFileInfo(path).fileName();
-    mask.width = volume.width();
-    mask.height = volume.height();
-    mask.depth = volume.depth();
-    mask.spacing = volume.spacing();
-    mask.orientation = {result.geometry.orientation.xToRight,
-                        result.geometry.orientation.yToAnterior,
-                        result.geometry.orientation.zToSuperior};
-    mask.origin = result.geometry.origin;
-    mask.voxels = std::make_shared<const std::vector<std::uint8_t>>(binarize(volume, mask.inside));
-
-    read.mask = std::move(mask);
-
-    return read;
+    };
 }
 
 QString MaskComparisonWindow::slotInfoText(const ComparableMask& mask) const

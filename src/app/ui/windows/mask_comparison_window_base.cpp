@@ -8,6 +8,7 @@
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
 #include "recent_files_menu.hpp"
+#include "run_in_pool.hpp"
 
 #include <QApplication>
 #include <QCloseEvent>
@@ -24,6 +25,8 @@
 #include <QMessageBox>
 #include <QMetaObject>
 #include <QMimeData>
+#include <QProgressDialog>
+#include <QPromise>
 #include <QSettings>
 #include <QShowEvent>
 #include <QThread>
@@ -233,6 +236,9 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
 
 MaskComparisonWindowBase::~MaskComparisonWindowBase()
 {
+    // A reading in progress stops at its next step; its thread does not use the window.
+    readWatcher_.cancel();
+
     cancel_ = true;
 
     if (thread_)
@@ -334,23 +340,88 @@ void MaskComparisonWindowBase::openMask(int index)
     loadMask(index, path);
 }
 
-bool MaskComparisonWindowBase::loadMask(int index, const QString& path)
+void MaskComparisonWindowBase::loadMask(int index, const QString& path)
 {
+    if (readingIndex_ >= 0)
+        return;
+
     if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
     {
         QMessageBox::warning(this, tr("Error"), problem);
-        return false;
+        return;
     }
 
-    MaskReadResult result = readMask(path);
+    readingIndex_ = index;
+    readingPath_ = path;
+
+    // One dialog for all the readings: a progress reported during the processing of the events
+    // of the dialog (see QProgressDialog::setValue()) never finds it deleted.
+    if (!readProgress_)
+    {
+        readProgress_ = new QProgressDialog(config_.loadingText, config_.cancelText, 0, 0, this);
+        readProgress_->setWindowModality(Qt::WindowModal);
+        readProgress_->setMinimumDuration(400);
+
+        connect(readProgress_, &QProgressDialog::canceled, &readWatcher_,
+                &QFutureWatcherBase::cancel);
+
+        connect(&readWatcher_, &QFutureWatcherBase::progressValueChanged, this,
+                [this](int done)
+                {
+                    if (readProgress_->wasCanceled())
+                        return;
+
+                    readProgress_->setRange(0, readWatcher_.progressMaximum());
+                    readProgress_->setValue(done);
+                });
+
+        connect(&readWatcher_, &QFutureWatcherBase::finished, this,
+                &MaskComparisonWindowBase::onMaskRead);
+    }
+
+    // Shown only if the reading lasts: a busy bar until the first step.
+    readProgress_->reset();
+    readProgress_->setRange(0, 0);
+    readProgress_->setValue(0);
+
+    readWatcher_.setFuture(runInPool<MaskReadResult>(
+        [reader = maskReader(), path](QPromise<MaskReadResult>& promise)
+        {
+            const MaskReadProgress progress = [&promise](int done, int total)
+            {
+                promise.setProgressRange(0, total);
+                promise.setProgressValue(done);
+
+                return !promise.isCanceled();
+            };
+
+            promise.addResult(reader(path, progress));
+        }));
+}
+
+void MaskComparisonWindowBase::onMaskRead()
+{
+    const int index = std::exchange(readingIndex_, -1);
+    const QString path = std::exchange(readingPath_, {});
+
+    readProgress_->reset();
+    readProgress_->hide();
+
+    const QFuture<MaskReadResult> future = readWatcher_.future();
+
+    // Cancelled: the result, if any, is not wanted.
+    if (index < 0 || future.isCanceled() || future.resultCount() == 0)
+        return;
+
+    MaskReadResult result = future.result();
 
     if (result.cancelled)
-        return false;
+        return;
 
     if (!result.mask)
     {
         QMessageBox::warning(this, tr("Error"), result.error);
-        return false;
+        return;
     }
 
     ComparableMask loaded = std::move(*result.mask);
@@ -367,7 +438,7 @@ bool MaskComparisonWindowBase::loadMask(int index, const QString& path)
             QMessageBox::warning(
                 this, tr("The masks do not match"),
                 tr("%1 cannot be compared with the other mask:\n%2").arg(loaded.name, problem));
-            return false;
+            return;
         }
     }
 
@@ -382,8 +453,6 @@ bool MaskComparisonWindowBase::loadMask(int index, const QString& path)
     masksChanged();
 
     slots_[index].recent->add(path);
-
-    return true;
 }
 
 QString MaskComparisonWindowBase::incompatibility(const ComparableMask& first,
