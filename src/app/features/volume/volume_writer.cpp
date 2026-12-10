@@ -178,11 +178,9 @@ QByteArray nrrdHeader(const MaskGeometry& g, bool compressed)
                                   "kinds: domain domain domain\n"
                                   "endian: little\n"
                                   "encoding: %7\n")
-                       .arg(g.width)
-                       .arg(g.height)
-                       .arg(g.depth)
-                       .arg(vector(0), vector(1), vector(2))
-                       .arg(compressed ? QStringLiteral("gzip") : QStringLiteral("raw"));
+                       .arg(QString::number(g.width), QString::number(g.height),
+                            QString::number(g.depth), vector(0), vector(1), vector(2),
+                            compressed ? QStringLiteral("gzip") : QStringLiteral("raw"));
 
     if (g.origin)
         text += QStringLiteral("space origin: (%1,%2,%3)\n")

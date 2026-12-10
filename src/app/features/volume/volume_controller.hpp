@@ -328,7 +328,7 @@ signals:
      * @param keepPosition True when the views should keep the point they show (the same volume,
      *                     prepared or not), false for a new volume.
      */
-    void shownVolumeChanged(std::shared_ptr<const AnyVolume> volume,
+    void shownVolumeChanged(std::shared_ptr<const fluvel::AnyVolume> volume,
                             const fluvel::VolumeGeometry& geometry, bool keepPosition);
 
     /// The orientation of the volume changed (see setOrientation()): the views show the same

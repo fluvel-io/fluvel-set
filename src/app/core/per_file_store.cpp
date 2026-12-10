@@ -79,7 +79,9 @@ QVariantMap PerFileStore::read(const QString& key) const
     QSettings settings(filePath_, QSettings::IniFormat);
     settings.beginGroup(key);
 
-    for (const QString& name : settings.childKeys())
+    const QStringList names = settings.childKeys();
+
+    for (const QString& name : names)
     {
         if (name != QLatin1String(kLastSeenKey))
             values.insert(name, settings.value(name));
