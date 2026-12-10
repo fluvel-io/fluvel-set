@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: Test application
+
+# C++ tests of the application (QtTest, run by ctest; see tests/app). Built in Debug so that the
+# asserts are enabled, in the Qt builder image used by the other builds.
+#
+# Not run on main nor on the latest builds: run scripts/test_app.sh locally when needed. It is
+# called by the stable workflow, where a failing test blocks the publication, like the tests of
+# the bindings. It can also be started by hand.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: test-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-docker:
+    uses: ./.github/workflows/docker-image.yml
+
+  test:
+    name: Application tests (Debug)
+    needs: prepare-docker
+
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Docker image
+        run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Pull Docker image
+        run: docker pull ${{ env.QT_BUILDER_IMAGE }}
+
+      - name: Build and run the tests
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            ${{ env.QT_BUILDER_IMAGE }} \
+            bash -c '
+              set -e
+              cd /workspace
+
+              unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH
+
+              rm -rf build-app-tests
+              FLUVEL_TEST_CMAKE_ARGS="-DQt6_DIR=$Qt6_DIR" scripts/test_app.sh
+            '
