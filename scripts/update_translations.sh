@@ -15,13 +15,18 @@ echo "📁 Project root: $ROOT_DIR"
 # =========================
 # Find Qt tools
 # =========================
-LUPDATE=$(command -v lupdate || true)
-LRELEASE=$(command -v lrelease || true)
+# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
+source "${SCRIPT_DIR}/find_qt.sh"
+fluvel_take_qt_option "$@"
+set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+fluvel_find_qt
 
-if [ -z "$LUPDATE" ] || [ -z "$LRELEASE" ]; then
-    echo "❌ Qt tools not found in PATH"
-    echo "👉 You can fix it with:"
-    echo "   export PATH=\$HOME/Qt/6.11.2/gcc_64/bin:\$PATH"
+LUPDATE="$QT_BIN_DIR/lupdate"
+LRELEASE="$QT_BIN_DIR/lrelease"
+
+if [ ! -x "$LUPDATE" ] || [ ! -x "$LRELEASE" ]; then
+    echo "❌ lupdate or lrelease is missing in $QT_BIN_DIR" >&2
+    echo "👉 Install the Qt Linguist tools of this Qt, or give another Qt with --qt <path>." >&2
     exit 1
 fi
 

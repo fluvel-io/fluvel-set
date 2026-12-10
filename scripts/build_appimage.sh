@@ -30,17 +30,23 @@ mkdir -p "$DIST_DIR"
 # -------- Detect Qt --------
 echo "===> Detecting Qt"
 
-if command -v qmake6 >/dev/null 2>&1; then
-  QMAKE=$(which qmake6)
-elif command -v qmake >/dev/null 2>&1; then
-  QMAKE=$(which qmake)
+# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
+source "$SCRIPT_DIR/find_qt.sh"
+fluvel_take_qt_option "$@"
+set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+fluvel_find_qt
+
+QT_ROOT="$QT_PATH"
+
+# The Qt plugin of linuxdeploy finds Qt with QMAKE.
+if [ -x "$QT_BIN_DIR/qmake6" ]; then
+  QMAKE="$QT_BIN_DIR/qmake6"
 else
-  echo "❌ Error: qmake not found"
-  exit 1
+  QMAKE="$QT_BIN_DIR/qmake"
 fi
 
-QT_ROOT="$(dirname "$(dirname "$QMAKE")")"
-export Qt6_DIR="$QT_ROOT/lib/cmake/Qt6"
+export QMAKE
+export Qt6_DIR="$(fluvel_qt_cmake_dir "$QT_ROOT")"
 export CMAKE_PREFIX_PATH="$QT_ROOT/lib/cmake"
 
 echo "QMAKE=$QMAKE"

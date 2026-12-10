@@ -10,7 +10,8 @@
 #   scripts/run_clazy.sh path/to/a.cpp   # only some files
 #
 # Environment (all optional):
-#   QT_PATH         Qt installation (default: $HOME/Qt/6.11.2/gcc_64)
+#   QT_PATH         Qt installation (default: the most recent one in ~/Qt;
+#                   the option --qt <path> does the same)
 #   CLAZY           clazy-standalone executable (default: the one of Qt Creator)
 #   JOBS            number of parallel jobs (default: number of CPU cores)
 #   CLAZY_CHECKS    overrides the checks of scripts/clazy.conf
@@ -31,8 +32,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
+source "${SCRIPT_DIR}/find_qt.sh"
+fluvel_take_qt_option "$@"
+set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+fluvel_find_qt
+
 BUILD_DIR="${PROJECT_ROOT}/build-clang-tidy"
-QT_PATH="${QT_PATH:-$HOME/Qt/6.11.2/gcc_64}"
 CLAZY="${CLAZY:-$HOME/Qt/Tools/QtCreator/libexec/qtcreator/clang/bin/clazy-standalone}"
 JOBS="${JOBS:-$(nproc)}"
 LOG_FILE="${BUILD_DIR}/clazy.log"

@@ -267,6 +267,18 @@ scripts/test_bindings.sh          # uses .venv-bindings
 
 Only `python3` and its `venv` module are needed (`python3-venv` on Debian and Ubuntu).
 
+#### Qt in the scripts
+
+The scripts that need Qt (`test_app.sh`, `update_translations.sh`, `run_clang_tidy.sh`,
+`run_clazy.sh`, the packaging and sanitizer builds) use the most recent Qt of the online
+installer in `~/Qt` (for example `~/Qt/6.11.2/gcc_64`), then the Qt found in `PATH`.
+Another one is given with the option `--qt` or the variable `QT_PATH`:
+
+```bash
+scripts/test_app.sh --qt ~/Qt/6.10.1/gcc_64
+QT_PATH=/opt/Qt/6.11.2/gcc_64 scripts/update_translations.sh
+```
+
 ---
 
 ### Build desktop application

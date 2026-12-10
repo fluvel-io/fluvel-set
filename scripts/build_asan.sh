@@ -19,12 +19,18 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 USE_CLANG=1
 # USE_GCC=1
 
-QT_PATH="$HOME/Qt/6.11.2/gcc_64"
 BUILD_TYPE="Debug"
 
 #######################################
 # AUTO CONFIG
 #######################################
+
+# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
+source "${SCRIPT_DIR}/find_qt.sh"
+fluvel_take_qt_option "$@"
+set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+fluvel_find_qt
+
 
 if [ "$USE_CLANG" = "1" ]; then
     BUILD_DIR="build-asan-clang"
