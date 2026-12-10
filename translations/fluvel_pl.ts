@@ -113,8 +113,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>Wymiary woluminu muszą być dodatnie.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="733"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1155"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="737"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1159"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="650"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="707"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="833"/>
@@ -123,8 +123,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>Wolumin jest zbyt duży (%1 x %2 x %3 vokseli).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="874"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1215"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="878"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1219"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 jest krótszy niż oczekiwano.</translation>
@@ -144,10 +144,10 @@ R: %3  G: %4  B: %5</translation>
         <translation>Nie można otworzyć %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="840"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="882"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1124"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1218"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="844"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="886"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1128"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1222"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="679"/>
@@ -192,7 +192,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Brak obrazów do wczytania.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="855"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="859"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="929"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 ma rozmiar %2 x %3, a pierwszy obraz %4 x %5. Wszystkie obrazy muszą mieć ten sam rozmiar.</translation>
@@ -270,75 +270,75 @@ R: %3  G: %4  B: %5</translation>
         <translation>Położenie wokseli (%1) jest nieprawidłowe.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="203"/>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="208"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="201"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="206"/>
         <source>Cannot write %1: %2</source>
         <translation>Nie można zapisać %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="225"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="223"/>
         <source>The data could not be compressed.</source>
         <translation>Nie udało się skompresować danych.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="228"/>
         <source>This version cannot write compressed files.</source>
         <translation>Ta wersja nie może zapisywać skompresowanych plików.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="267"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="265"/>
         <source>The mask does not have the size of the volume.</source>
         <translation>Maska nie ma rozmiaru woluminu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="273"/>
         <source>The volume is too large for this format.</source>
         <translation>Wolumin jest zbyt duży dla tego formatu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="102"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="109"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="114"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="103"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="110"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="115"/>
         <source>This version was built without DICOM support (GDCM).</source>
         <translation>Ta wersja została zbudowana bez obsługi DICOM (GDCM).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="285"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="286"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>Obrazy DICOM nie są w skali szarości: obsługiwane są tylko obrazy w skali szarości.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="290"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="291"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>Obrazy tej serii są w nieobsługiwanym formacie.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="413"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="417"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>Kilka obrazów tej serii znajduje się w tym samym położeniu (serii z kilkoma wolumenami nie można otworzyć).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="425"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="429"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>Przekroje nie są rozmieszczone równomiernie (brakujące przekroje?): używany jest średni odstęp.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="441"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="445"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>Obrazy nie mają położenia w przestrzeni: przekroje są ułożone według swoich numerów.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="579"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="583"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>Wartości zostały przeskalowane (nachylenie i przesunięcie skalowania): wolumin składa się z 32-bitowych liczb zmiennoprzecinkowych.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="749"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="753"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>Obrazy są w formacie MONOCHROME1 (wysoka wartość oznacza ciemny): są wyświetlane tak, jak zapisano.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="951"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="955"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>Obrazy tej serii nie mają jednakowego rozmiaru.</translation>
     </message>
@@ -3253,17 +3253,17 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
         <translation>4. od końca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Jak bardzo woksele z tyłu są przyciemniane.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="400"/>
         <source>Opacity of the voxels.</source>
         <translation>Nieprzezroczystość wokseli.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="404"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Jasność, jako część okna kontrastu, jaką struktura musi osiągnąć, aby zasłonić to, co za nią.</translation>
     </message>
@@ -3271,7 +3271,7 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
 <context>
     <name>fluvel::Volume3DView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="125"/>
+        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="126"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
         <translation>Projekcja maksymalnej intensywności. Przeciągnij, aby obracać, użyj kółka, aby powiększać, kliknij dwukrotnie, aby zmaksymalizować widok.</translation>
     </message>
@@ -3704,22 +3704,22 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
 <context>
     <name>fluvel::VolumeProcessingWorker</name>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="268"/>
         <source>The volume is empty.</source>
         <translation>Wolumin jest pusty.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="278"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="280"/>
         <source>The connectivity is not valid for a volume.</source>
         <translation>Spójność nie jest prawidłowa dla woluminu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="315"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="317"/>
         <source>This voxel type is not supported by the segmentation.</source>
         <translation>Segmentacja nie obsługuje tego typu woksela.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="324"/>
         <source>The volume is too small to be segmented.</source>
         <translation>Wolumin jest za mały, aby go segmentować.</translation>
     </message>
@@ -3727,172 +3727,172 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="233"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Przeciągnij lewym przyciskiem, aby obrócić wolumin, użyj kółka, aby powiększać, przeciągnij środkowym przyciskiem, aby przesunąć obraz, a prawym, aby dostosować kontrast.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="235"/>
         <source>Double-click to maximize the view.</source>
         <translation>Kliknij dwukrotnie, aby zmaksymalizować widok.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="271"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Oblique</source>
         <translation>Ukośny</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="272"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
         <source>Three-quarter view from above.</source>
         <translation>Widok z trzech czwartych, z góry.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="277"/>
         <source>Axial</source>
         <translation>Poprzeczny</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="278"/>
         <source>Coronal</source>
         <translation>Czołowy</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="279"/>
         <source>Sagittal</source>
         <translation>Strzałkowy</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="305"/>
         <source>Volume</source>
         <translation>Wolumin</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="307"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>Pokazuje wolumin. Ukryj go, aby zobaczyć samą powierzchnię segmentacji.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Planes</source>
         <translation>Płaszczyzny</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>Show the planes of the three slice views.</source>
         <translation>Pokazuje płaszczyzny trzech widoków przekrojów.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="331"/>
         <source>Segmentation</source>
         <translation>Segmentacja</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="329"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>Pokazuje powierzchnię segmentacji, także wewnątrz woluminu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>Warstwa powierzchni do pokazania, gdy linia widzenia przecina kilka z nich (skórę, czaszkę, mózg...), liczona od obserwatora lub od tyłu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
         <source>1st</source>
         <translation>1.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
         <source>2nd</source>
         <translation>2.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
         <source>3rd</source>
         <translation>3.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
         <source>4th</source>
         <translation>4.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
         <source>5th</source>
         <translation>5.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
         <source>6th</source>
         <translation>6.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
         <source>Last</source>
         <translation>Ostatnia</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="348"/>
         <source>2nd from last</source>
         <translation>Przedostatnia</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="349"/>
         <source>3rd from last</source>
         <translation>3. od końca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="350"/>
         <source>4th from last</source>
         <translation>4. od końca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>Maximum</source>
         <translation>Maksimum</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="386"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
         <source>Depth</source>
         <translation>Głębokość</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="390"/>
         <source>Local</source>
         <translation>Lokalny</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
         <source>Surface</source>
         <translation>Powierzchnia</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="392"/>
         <source>The largest value along each line of voxels.</source>
         <translation>Największa wartość wzdłuż każdej linii wokseli.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="394"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>Największa wartość, z przyciemnionymi wokselami z tyłu: to, co jest blisko, nie jest zasłaniane przez jaśniejsze elementy z tyłu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="395"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="398"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>Szczyt pierwszej struktury powyżej progu: jasna struktura z tyłu go nie zasłania.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="399"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="402"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>Pierwsza powierzchnia powyżej progu, oświetlona jak bryła: skóra lub kość ze skanu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="650"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="653"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Jasność, jako część okna kontrastu, jaką struktura musi osiągnąć, aby zasłonić to, co za nią.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="655"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Jak bardzo woksele z tyłu są przyciemniane.</translation>
     </message>
@@ -3953,14 +3953,14 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="100"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="101"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Kliknij lewym przyciskiem lub przeciągnij, aby przesunąć punkt widoczny w trzech widokach.
 Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwanie, prawym – dostosowanie kontrastu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="102"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
         <source>Double-click to maximize the view.</source>
         <translation>Kliknij dwukrotnie, aby zmaksymalizować widok.</translation>
     </message>

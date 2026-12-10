@@ -113,8 +113,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>Kích thước của khối phải là số dương.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="733"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1155"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="737"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1159"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="650"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="707"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="833"/>
@@ -123,8 +123,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>Khối quá lớn (%1 x %2 x %3 voxel).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="874"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1215"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="878"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1219"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 ngắn hơn dự kiến.</translation>
@@ -144,10 +144,10 @@ R: %3  G: %4  B: %5</translation>
         <translation>Không thể mở %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="840"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="882"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1124"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1218"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="844"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="886"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1128"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1222"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="679"/>
@@ -192,7 +192,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Không có ảnh để tải.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="855"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="859"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="929"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 có kích thước %2 x %3 nhưng ảnh đầu tiên là %4 x %5. Tất cả các ảnh phải có cùng kích thước.</translation>
@@ -270,75 +270,75 @@ R: %3  G: %4  B: %5</translation>
         <translation>Vị trí của các voxel (%1) không hợp lệ.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="203"/>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="208"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="201"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="206"/>
         <source>Cannot write %1: %2</source>
         <translation>Không thể ghi %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="225"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="223"/>
         <source>The data could not be compressed.</source>
         <translation>Không thể nén dữ liệu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="228"/>
         <source>This version cannot write compressed files.</source>
         <translation>Phiên bản này không thể ghi tệp nén.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="267"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="265"/>
         <source>The mask does not have the size of the volume.</source>
         <translation>Mặt nạ không có kích thước của thể tích.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="273"/>
         <source>The volume is too large for this format.</source>
         <translation>Thể tích quá lớn đối với định dạng này.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="102"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="109"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="114"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="103"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="110"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="115"/>
         <source>This version was built without DICOM support (GDCM).</source>
         <translation>Phiên bản này được biên dịch không có hỗ trợ DICOM (GDCM).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="285"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="286"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>Ảnh DICOM không phải thang xám: chỉ hỗ trợ ảnh thang xám.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="290"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="291"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>Các ảnh của chuỗi này có định dạng không được hỗ trợ.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="413"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="417"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>Nhiều ảnh của chuỗi này nằm ở cùng một vị trí (không thể mở chuỗi có nhiều khối).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="425"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="429"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>Các lát cắt không cách đều nhau (thiếu lát cắt?): dùng khoảng cách trung bình.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="441"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="445"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>Các ảnh không có vị trí trong không gian: các lát cắt được xếp theo thứ tự số của chúng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="579"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="583"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>Các giá trị đã được chia tỷ lệ (độ dốc và hệ số chặn rescale): khối gồm các số thực 32 bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="749"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="753"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>Các ảnh là MONOCHROME1 (giá trị cao là tối): chúng được hiển thị đúng như đã lưu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="951"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="955"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>Các ảnh của chuỗi này không có cùng kích thước.</translation>
     </message>
@@ -3253,17 +3253,17 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
         <translation>Thứ 4 từ cuối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Mức độ làm tối các voxel ở phía sau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="400"/>
         <source>Opacity of the voxels.</source>
         <translation>Độ đục của các voxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="404"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Độ sáng, tính theo tỷ lệ của cửa sổ tương phản, mà một cấu trúc phải đạt để che những gì ở phía sau.</translation>
     </message>
@@ -3271,7 +3271,7 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
 <context>
     <name>fluvel::Volume3DView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="125"/>
+        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="126"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
         <translation>Phép chiếu cường độ cực đại. Kéo để xoay, dùng con lăn để thu phóng, nhấp đúp để phóng to khung nhìn.</translation>
     </message>
@@ -3704,22 +3704,22 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
 <context>
     <name>fluvel::VolumeProcessingWorker</name>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="268"/>
         <source>The volume is empty.</source>
         <translation>Thể tích trống.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="278"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="280"/>
         <source>The connectivity is not valid for a volume.</source>
         <translation>Tính liên thông không hợp lệ cho thể tích.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="315"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="317"/>
         <source>This voxel type is not supported by the segmentation.</source>
         <translation>Kiểu voxel này không được phân đoạn hỗ trợ.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="324"/>
         <source>The volume is too small to be segmented.</source>
         <translation>Thể tích quá nhỏ để phân đoạn.</translation>
     </message>
@@ -3727,172 +3727,172 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="233"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Kéo bằng nút trái để xoay khối, lăn con lăn để thu phóng, kéo bằng nút giữa để dịch chuyển ảnh, kéo bằng nút phải để chỉnh độ tương phản.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="235"/>
         <source>Double-click to maximize the view.</source>
         <translation>Nhấp đúp để phóng to khung nhìn.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="271"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Oblique</source>
         <translation>Xiên</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="272"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
         <source>Three-quarter view from above.</source>
         <translation>Góc nhìn ba phần tư từ trên xuống.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="277"/>
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="278"/>
         <source>Coronal</source>
         <translation>Coronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="279"/>
         <source>Sagittal</source>
         <translation>Sagittal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="305"/>
         <source>Volume</source>
         <translation>Thể tích</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="307"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>Hiển thị thể tích. Ẩn đi để chỉ thấy bề mặt của phân vùng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Planes</source>
         <translation>Mặt phẳng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>Show the planes of the three slice views.</source>
         <translation>Hiển thị các mặt phẳng của ba khung nhìn lát cắt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="331"/>
         <source>Segmentation</source>
         <translation>Phân đoạn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="329"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>Hiển thị bề mặt phân đoạn, kể cả bên trong thể tích.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>Lớp của bề mặt cần hiển thị khi một tia nhìn cắt qua nhiều lớp (da, hộp sọ, não...), đếm từ người quan sát hoặc từ phía sau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
         <source>1st</source>
         <translation>Thứ 1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
         <source>2nd</source>
         <translation>Thứ 2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
         <source>3rd</source>
         <translation>Thứ 3</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
         <source>4th</source>
         <translation>Thứ 4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
         <source>5th</source>
         <translation>Thứ 5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
         <source>6th</source>
         <translation>Thứ 6</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
         <source>Last</source>
         <translation>Cuối cùng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="348"/>
         <source>2nd from last</source>
         <translation>Áp chót</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="349"/>
         <source>3rd from last</source>
         <translation>Thứ 3 từ cuối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="350"/>
         <source>4th from last</source>
         <translation>Thứ 4 từ cuối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>Maximum</source>
         <translation>Tối đa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="386"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
         <source>Depth</source>
         <translation>Độ sâu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="390"/>
         <source>Local</source>
         <translation>Cục bộ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
         <source>Surface</source>
         <translation>Bề mặt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="392"/>
         <source>The largest value along each line of voxels.</source>
         <translation>Giá trị lớn nhất dọc theo mỗi đường voxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="394"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>Giá trị lớn nhất, với các voxel ở phía sau bị làm tối: vật ở gần không bị che bởi những vật sáng hơn ở phía sau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="395"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="398"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>Đỉnh của cấu trúc đầu tiên vượt ngưỡng: một cấu trúc sáng ở phía sau không che được nó.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="399"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="402"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>Bề mặt đầu tiên vượt ngưỡng, được chiếu sáng như một vật rắn: da hoặc xương trong ảnh chụp.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="650"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="653"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>Độ sáng, tính theo tỷ lệ của cửa sổ tương phản, mà một cấu trúc phải đạt để che những gì ở phía sau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="655"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>Mức độ làm tối các voxel ở phía sau.</translation>
     </message>
@@ -3953,14 +3953,14 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="100"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="101"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>Nhấp trái hoặc kéo để di chuyển điểm hiển thị trong ba khung nhìn.
 Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nút phải để chỉnh độ tương phản.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="102"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
         <source>Double-click to maximize the view.</source>
         <translation>Nhấp đúp để phóng to khung nhìn.</translation>
     </message>

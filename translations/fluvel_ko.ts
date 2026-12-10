@@ -113,8 +113,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>볼륨의 크기는 양수여야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="733"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1155"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="737"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1159"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="650"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="707"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="833"/>
@@ -123,8 +123,8 @@ R: %3  G: %4  B: %5</translation>
         <translation>볼륨이 너무 큽니다(%1 x %2 x %3 복셀).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="874"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1215"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="878"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1219"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1이(가) 예상보다 짧습니다.</translation>
@@ -144,10 +144,10 @@ R: %3  G: %4  B: %5</translation>
         <translation>%1을(를) 열 수 없습니다: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="840"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="882"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1124"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1218"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="844"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="886"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1128"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1222"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="679"/>
@@ -192,7 +192,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>불러올 이미지가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="855"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="859"/>
         <location filename="../src/app/features/volume/volume_loader.cpp" line="929"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1의 크기는 %2 x %3이지만 첫 번째 이미지는 %4 x %5입니다. 모든 이미지의 크기가 같아야 합니다.</translation>
@@ -270,75 +270,75 @@ R: %3  G: %4  B: %5</translation>
         <translation>복셀의 위치(%1)가 올바르지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="203"/>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="208"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="201"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="206"/>
         <source>Cannot write %1: %2</source>
         <translation>%1에 쓸 수 없습니다: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="225"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="223"/>
         <source>The data could not be compressed.</source>
         <translation>데이터를 압축할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="228"/>
         <source>This version cannot write compressed files.</source>
         <translation>이 버전은 압축 파일을 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="267"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="265"/>
         <source>The mask does not have the size of the volume.</source>
         <translation>마스크의 크기가 볼륨과 일치하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_writer.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_writer.cpp" line="273"/>
         <source>The volume is too large for this format.</source>
         <translation>볼륨이 이 형식에 사용하기에는 너무 큽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="102"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="109"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="114"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="103"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="110"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="115"/>
         <source>This version was built without DICOM support (GDCM).</source>
         <translation>이 버전은 DICOM(GDCM) 지원 없이 빌드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="285"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="286"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>DICOM 이미지가 그레이스케일이 아닙니다. 그레이스케일 이미지만 지원됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="290"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="291"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>이 시리즈의 이미지는 지원되지 않는 형식입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="413"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="417"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>이 시리즈의 여러 이미지가 같은 위치에 있습니다(여러 볼륨이 있는 시리즈는 열 수 없습니다).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="425"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="429"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>슬라이스 간격이 일정하지 않습니다(누락된 슬라이스?). 평균 간격을 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="441"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="445"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>이미지에 공간상의 위치가 없습니다. 슬라이스는 번호 순서대로 배치됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="579"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="583"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>값이 스케일되었습니다(리스케일 기울기 및 절편). 볼륨은 32비트 부동 소수점으로 구성됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="749"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="753"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>이미지가 MONOCHROME1입니다(값이 높을수록 어두움). 저장된 그대로 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="951"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="955"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>이 시리즈의 이미지 크기가 모두 같지는 않습니다.</translation>
     </message>
@@ -3253,17 +3253,17 @@ The source stream may have stalled or become unavailable.</source>
         <translation>마지막에서 4번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="394"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>뒤쪽 복셀을 얼마나 어둡게 할지 정합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="397"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="400"/>
         <source>Opacity of the voxels.</source>
         <translation>복셀의 불투명도.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="401"/>
+        <location filename="../src/app/features/volume/volume_3d_panel.cpp" line="404"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>구조가 뒤에 있는 것을 가리기 위해 도달해야 하는 밝기(대비 창에 대한 비율).</translation>
     </message>
@@ -3271,7 +3271,7 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::Volume3DView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="125"/>
+        <location filename="../src/app/features/volume/volume_3d_view.cpp" line="126"/>
         <source>Maximum intensity projection. Drag to turn, wheel to zoom, double click to maximize the view.</source>
         <translation>최대 강도 투영. 끌어서 회전하고, 휠로 확대하며, 두 번 클릭하여 보기를 최대화합니다.</translation>
     </message>
@@ -3704,22 +3704,22 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProcessingWorker</name>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="266"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="268"/>
         <source>The volume is empty.</source>
         <translation>볼륨이 비어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="278"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="280"/>
         <source>The connectivity is not valid for a volume.</source>
         <translation>이 연결성은 볼륨에 유효하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="315"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="317"/>
         <source>This voxel type is not supported by the segmentation.</source>
         <translation>이 복셀 유형은 분할에서 지원되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="322"/>
+        <location filename="../src/app/features/volume/volume_processing_worker.cpp" line="324"/>
         <source>The volume is too small to be segmented.</source>
         <translation>볼륨이 너무 작아서 분할할 수 없습니다.</translation>
     </message>
@@ -3727,172 +3727,172 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeProjectionView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="233"/>
         <source>Left-drag to turn the volume, wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>왼쪽 버튼 드래그로 볼륨 회전, 휠로 확대/축소, 가운데 버튼 드래그로 이미지 이동, 오른쪽 버튼 드래그로 대비를 조정합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="235"/>
         <source>Double-click to maximize the view.</source>
         <translation>두 번 클릭하여 보기를 최대화합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="271"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
         <source>Oblique</source>
         <translation>사선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="272"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
         <source>Three-quarter view from above.</source>
         <translation>위에서 본 3/4 시점.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="274"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="277"/>
         <source>Axial</source>
         <translation>횡단면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="275"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="278"/>
         <source>Coronal</source>
         <translation>관상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="276"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="279"/>
         <source>Sagittal</source>
         <translation>시상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="302"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="305"/>
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="304"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="307"/>
         <source>Show the volume. Hide it to see the surface of the segmentation alone.</source>
         <translation>볼륨을 표시합니다. 숨기면 분할의 표면만 보입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="316"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="319"/>
         <source>Planes</source>
         <translation>평면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="317"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="320"/>
         <source>Show the planes of the three slice views.</source>
         <translation>세 단면 보기의 평면을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="331"/>
         <source>Segmentation</source>
         <translation>분할</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="329"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="332"/>
         <source>Show the surface of the segmentation, even inside the volume.</source>
         <translation>볼륨 내부에서도 분할 표면을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
         <source>Layer of the surface to show when a line of sight crosses several of them (the skin, the skull, the brain...), counted from the viewer or from the back.</source>
         <translation>시선이 여러 표면(피부, 두개골, 뇌 등)을 지날 때 표시할 표면의 층으로, 관찰자 쪽 또는 뒤쪽에서부터 셉니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="338"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
         <source>1st</source>
         <translation>1번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="339"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
         <source>2nd</source>
         <translation>2번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="340"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
         <source>3rd</source>
         <translation>3번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="341"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
         <source>4th</source>
         <translation>4번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="342"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
         <source>5th</source>
         <translation>5번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="343"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
         <source>6th</source>
         <translation>6번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="344"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
         <source>Last</source>
         <translation>마지막</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="345"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="348"/>
         <source>2nd from last</source>
         <translation>마지막에서 2번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="346"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="349"/>
         <source>3rd from last</source>
         <translation>마지막에서 3번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="350"/>
         <source>4th from last</source>
         <translation>마지막에서 4번째</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="385"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
         <source>Maximum</source>
         <translation>최댓값</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="386"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
         <source>Depth</source>
         <translation>깊이</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="387"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="390"/>
         <source>Local</source>
         <translation>국소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="388"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
         <source>Surface</source>
         <translation>표면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="389"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="392"/>
         <source>The largest value along each line of voxels.</source>
         <translation>각 복셀 줄을 따라 가장 큰 값.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="391"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="394"/>
         <source>The largest value, with the voxels at the back darkened: what is near is not hidden by brighter things behind.</source>
         <translation>가장 큰 값이며, 뒤쪽 복셀은 어둡게 처리됩니다. 가까운 것이 뒤쪽의 더 밝은 것에 가려지지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="395"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="398"/>
         <source>The top of the first structure above a threshold: a bright structure behind does not hide it.</source>
         <translation>임계값을 넘는 첫 번째 구조의 꼭대기. 뒤쪽의 밝은 구조에 가려지지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="399"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="402"/>
         <source>The first surface above a threshold, lit as a solid: skin or bone of a scan.</source>
         <translation>임계값을 넘는 첫 번째 표면을 고체처럼 조명하여 표시합니다. 스캔의 피부나 뼈에 적합합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="650"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="653"/>
         <source>Brightness, as a share of the contrast window, that a structure must reach to hide what is behind it.</source>
         <translation>구조가 뒤에 있는 것을 가리기 위해 도달해야 하는 밝기(대비 창에 대한 비율).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_projection_view.cpp" line="655"/>
         <source>How much the voxels at the back are darkened.</source>
         <translation>뒤쪽 복셀을 얼마나 어둡게 할지 정합니다.</translation>
     </message>
@@ -3953,14 +3953,14 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeSliceView</name>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="100"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="101"/>
         <source>Left-click or drag to move the point shown in the three views.
 Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>왼쪽 클릭 또는 드래그로 세 보기에 표시된 점을 이동합니다.
 휠로 확대/축소, 가운데 버튼 드래그로 이동, 오른쪽 버튼 드래그로 대비를 조정합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="102"/>
+        <location filename="../src/app/features/volume/volume_slice_view.cpp" line="103"/>
         <source>Double-click to maximize the view.</source>
         <translation>두 번 클릭하여 보기를 최대화합니다.</translation>
     </message>
