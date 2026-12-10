@@ -131,6 +131,8 @@ Image Editing
 
 .. doxygenfile:: phi_editor.hpp
 
+.. doxygenfile:: phi_view_model.hpp
+
 .. doxygenfile:: shape_type.hpp
 
 
@@ -174,6 +176,10 @@ Utilities
 .. doxygenfile:: qimage_utils.hpp
 
 .. doxygenfile:: file_utils.hpp
+
+.. doxygenfile:: image_file_reader.hpp
+
+.. doxygenfile:: dicom_file.hpp
 
 .. doxygenfile:: per_file_store.hpp
 

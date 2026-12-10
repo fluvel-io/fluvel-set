@@ -4,13 +4,12 @@
 #include "dicom_loader.hpp"
 
 #include "any_volume.hpp"
+#include "dicom_file.hpp"
 #include "image_adapters.hpp"
 #include "volume_axes.hpp"
 #include "volume_drawing.hpp"
 #include "volume_formats.hpp"
 
-#include <QDirIterator>
-#include <QFile>
 #include <QFileInfo>
 
 #include <algorithm>
@@ -57,49 +56,13 @@ volume_loader::Result failure(const QString& message)
 
 } // namespace
 
-bool hasDicomPreamble(const QString& path)
-{
-    QFile file(path);
-
-    if (!file.open(QIODevice::ReadOnly))
-        return false;
-
-    const QByteArray start = file.read(132);
-
-    return start.size() == 132 && start.mid(128, 4) == QByteArrayView("DICM");
-}
-
-bool isDicomFile(const QString& path)
-{
-    const QString suffix = QFileInfo(path).suffix().toLower();
-
-    return suffix == QLatin1String("dcm") || suffix == QLatin1String("dicom") ||
-           hasDicomPreamble(path);
-}
-
-bool folderHoldsDicom(const QString& folder)
-{
-    // A folder of a few thousands of images must not be read file by file to be refused.
-    constexpr int kMaxFilesLooked = 200;
-
-    QDirIterator it(folder, QDir::Files, QDirIterator::Subdirectories);
-
-    for (int looked = 0; it.hasNext() && looked < kMaxFilesLooked; ++looked)
-    {
-        if (hasDicomPreamble(it.next()))
-            return true;
-    }
-
-    return false;
-}
-
 #ifndef FLUVEL_ENABLE_DICOM
 
 Scan scanFolder(const QString& folder)
 {
     Scan scan;
 
-    if (folderHoldsDicom(folder))
+    if (dicom_file::folderHoldsDicom(folder))
         scan.error = QObject::tr("This version was built without DICOM support (GDCM).");
 
     return scan;
@@ -1237,9 +1200,9 @@ volume_loader::Result loadFile(const QString& path, const volume_loader::Progres
 
 #endif // FLUVEL_ENABLE_DICOM
 
-ImageResult loadImage(const QString& path)
+ImageFileResult loadImage(const QString& path)
 {
-    ImageResult out;
+    ImageFileResult out;
 
     const auto loaded = loadFile(path);
 

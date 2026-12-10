@@ -101,6 +101,7 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
 
     fluvel_add_app_test(test_volume_controller
         SOURCES
+            ${APP_DIR}/core/dicom_file.cpp
             ${APP_DIR}/core/file_utils.cpp
             ${APP_DIR}/core/per_file_store.cpp
             ${APP_DIR}/features/volume/any_volume.cpp

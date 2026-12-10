@@ -7,6 +7,7 @@
 
 #ifndef Q_MOC_RUN
 #include "application_settings_types.hpp"
+#include "image_file_reader.hpp"
 #include "point_layer.hpp"
 #endif
 
@@ -49,6 +50,17 @@ public:
      * @brief Construct an ImageController with initial session settings.
      */
     ImageController(const ImageSessionSettings& session, QObject* parent);
+
+    /**
+     * @brief Sets the reader of the DICOM files.
+     *
+     * DICOM is read by the volume session: the image window gives its reader here when the
+     * application is built with it. Without a reader, a DICOM file is read by QImageReader, which
+     * refuses it.
+     *
+     * @param reader Reads a DICOM file as an 8-bit image (may be empty).
+     */
+    void setDicomReader(ImageFileReader reader);
 
     /**
      * @brief Load an image from disk.
@@ -215,6 +227,9 @@ private:
 
     /// Active contour processing worker.
     ImageProcessingWorker processingWorker_;
+
+    /// Reads the DICOM files (see setDicomReader()).
+    ImageFileReader dicomReader_;
 };
 
 } // namespace fluvel

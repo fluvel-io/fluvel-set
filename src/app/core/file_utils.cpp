@@ -4,7 +4,7 @@
 #include "file_utils.hpp"
 
 #ifdef FLUVEL_ENABLE_DICOM
-#include "dicom_loader.hpp"
+#include "dicom_file.hpp"
 #endif
 
 #include <QDateTime>
@@ -99,7 +99,7 @@ bool isSupportedImage(const QString& path)
         return true;
 
 #ifdef FLUVEL_ENABLE_DICOM
-    return dicom_loader::isDicomFile(path);
+    return dicom_file::isDicomFile(path);
 #else
     return false;
 #endif
@@ -167,4 +167,4 @@ QString buildOutputFileName(const QString& directory, const QString& baseName,
 
     return makeUniqueFileName(QDir(directory).filePath(name));
 }
-}
+} // namespace fluvel::file_utils

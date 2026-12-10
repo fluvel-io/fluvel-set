@@ -4,16 +4,14 @@
 #include "image_controller.hpp"
 #include "contour_adapters.hpp"
 #include "contour_layers.hpp"
+#include "dicom_file.hpp"
 #include "file_utils.hpp"
-
-#ifdef FLUVEL_ENABLE_DICOM
-#include "dicom_loader.hpp"
-#endif
 
 #include <QFileInfo>
 #include <QImageReader>
 
 #include <cmath>
+#include <utility>
 
 #ifdef FLUVEL_DEBUG
 #include "image_debug.hpp"
@@ -69,6 +67,11 @@ ImageController::ImageController(const ImageSessionSettings& session, QObject* p
             &ImageController::onDiagnosticsUpdated);
 }
 
+void ImageController::setDicomReader(ImageFileReader reader)
+{
+    dicomReader_ = std::move(reader);
+}
+
 void ImageController::loadImage(const QString& path)
 {
     if (path.isEmpty())
@@ -86,11 +89,10 @@ void ImageController::loadImage(const QString& path)
         return;
     }
 
-#ifdef FLUVEL_ENABLE_DICOM
     // DICOM is made for volumes: here a reduced mode, one image brought to 8 bits.
-    if (dicom_loader::isDicomFile(path))
+    if (dicomReader_ && dicom_file::isDicomFile(path))
     {
-        const auto dicom = dicom_loader::loadImage(path);
+        const ImageFileResult dicom = dicomReader_(path);
 
         if (!dicom.ok())
         {
@@ -109,7 +111,6 @@ void ImageController::loadImage(const QString& path)
         setInputImage(dicom.image, path);
         return;
     }
-#endif
 
     QImageReader reader(path);
 

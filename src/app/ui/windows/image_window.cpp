@@ -32,6 +32,10 @@
 #include "file_utils.hpp"
 #include "image_controller.hpp"
 
+#ifdef FLUVEL_ENABLE_DICOM
+#include "dicom_loader.hpp"
+#endif
+
 #include <QApplication>
 #include <QCloseEvent>
 #include <QDir>
@@ -239,7 +243,7 @@ void ImageWindow::setupUi()
     contentLayout->setSpacing(0);
 
     contentLayout->addWidget(imageViewer_, 1); // takes all the space
-    contentLayout->addWidget(displayBar_, 0); // natural width
+    contentLayout->addWidget(displayBar_, 0);  // natural width
 
     // Assemble the main layout
     vLayout->addWidget(controlBar_);
@@ -371,6 +375,11 @@ void ImageWindow::setupControllers()
     const auto& config = ApplicationSettings::instance().imageSettings();
     imageController_ = new ImageController(config, this);
 
+#ifdef FLUVEL_ENABLE_DICOM
+    // DICOM is read by the volume session.
+    imageController_->setDicomReader(&dicom_loader::loadImage);
+#endif
+
     captureController_ = new CaptureController(this);
 
     // The capture controller does not read the application settings itself:
@@ -390,8 +399,8 @@ void ImageWindow::setupControllers()
         connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged,
                 captureController_, &CaptureController::setVideoRecordingPreferences);
 
-        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged,
-                captureController_, &CaptureController::setRecordingBufferSettings);
+        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
+                &CaptureController::setRecordingBufferSettings);
 #endif
     }
     captureWidget_->setCaptureController(captureController_);
@@ -455,8 +464,8 @@ void ImageWindow::applyInitialSettings()
 
     imageViewer_->applyViewConfig(config.display.view);
 
-    bool preprocessing =
-        config.compute.downscale.downscaleEnabled || config.compute.processing.hasActiveProcessing();
+    bool preprocessing = config.compute.downscale.downscaleEnabled ||
+                         config.compute.processing.hasActiveProcessing();
 
     displayBar_->updateBackgroundAvailability(preprocessing);
 }
@@ -618,8 +627,8 @@ void ImageWindow::setupConnections()
     connect(&ApplicationSettings::instance(), &ApplicationSettings::imgSettingsChanged, this,
             [this](const ImageSessionSettings& conf)
             {
-                bool hasPreprocessing =
-                    conf.compute.downscale.downscaleEnabled || conf.compute.processing.hasActiveProcessing();
+                bool hasPreprocessing = conf.compute.downscale.downscaleEnabled ||
+                                        conf.compute.processing.hasActiveProcessing();
 
                 displayBar_->updateBackgroundAvailability(hasPreprocessing);
 

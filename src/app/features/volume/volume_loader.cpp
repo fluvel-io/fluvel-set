@@ -3,6 +3,7 @@
 
 #include "volume_loader.hpp"
 
+#include "dicom_file.hpp"
 #include "dicom_loader.hpp"
 #include "file_utils.hpp"
 #include "volume_axes.hpp"
@@ -486,7 +487,7 @@ Result readVoxelsOfType(ByteSource& source, VoxelType type, int width, int heigh
  */
 template <typename Src, fluvel_ip::Voxel Dst>
 Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& header,
-                       const ProgressCallback& progress)
+                           const ProgressCallback& progress)
 {
     const bool inPlace = isIdentity(header.axisOrder);
     const auto sizes = volumeSizes(header.width, header.height, header.depth, header.axisOrder);
@@ -563,7 +564,7 @@ Result readConvertedVoxels(ByteSource& source, const volume_formats::Header& hea
 /// Calls readConvertedVoxels() with the type of the volume that is made.
 template <typename Src>
 Result readConvertedAs(ByteSource& source, const volume_formats::Header& header,
-                   const ProgressCallback& progress)
+                       const ProgressCallback& progress)
 {
     switch (header.type)
     {
@@ -622,7 +623,8 @@ QByteArray readHeaderBytes(QFile& file)
     return file.read(kMaxHeaderBytes);
 }
 
-/// Reads the voxels described by a header (converting the 64-bit floats, which a volume cannot hold).
+/// Reads the voxels described by a header (converting the 64-bit floats, which a volume cannot
+/// hold).
 Result readHeaderVoxels(ByteSource& source, const volume_formats::Header& header,
                         const ProgressCallback& progress)
 {
@@ -870,7 +872,7 @@ Result loadVolumeFile(const QString& path, const ProgressCallback& progress)
     if (name.endsWith(QLatin1String(".nii")) || name.endsWith(QLatin1String(".nii.gz")))
         return loadNifti(path, progress);
 
-    if (dicom_loader::isDicomFile(path))
+    if (dicom_file::isDicomFile(path))
         return dicom_loader::loadFile(path, progress);
 
     return failure(QObject::tr("Unsupported volume format: %1").arg(QFileInfo(path).fileName()));

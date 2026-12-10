@@ -115,8 +115,6 @@ set(app_src
     ${UI_COMP_DIR}/contour_point_item.cpp
     ${UI_COMP_DIR}/contour_point_item.hpp
 
-    ${UI_COMP_DIR}/phi_view_model.cpp
-    ${UI_COMP_DIR}/phi_view_model.hpp
 
     ${UI_COMP_DIR}/overlay_text_item.cpp
     ${UI_COMP_DIR}/overlay_text_item.hpp
@@ -231,6 +229,9 @@ set(app_src
     ${CORE_DIR}/phi_editor.cpp
     ${CORE_DIR}/phi_editor.hpp
 
+    ${CORE_DIR}/phi_view_model.cpp
+    ${CORE_DIR}/phi_view_model.hpp
+
     ${CORE_DIR}/shape_type.hpp
     ${CORE_DIR}/streaming_stats.hpp
 
@@ -242,6 +243,11 @@ set(app_src
 
     ${CORE_DIR}/file_utils.cpp
     ${CORE_DIR}/file_utils.hpp
+
+    ${CORE_DIR}/dicom_file.cpp
+    ${CORE_DIR}/dicom_file.hpp
+
+    ${CORE_DIR}/image_file_reader.hpp
 
     ${CORE_DIR}/per_file_store.cpp
     ${CORE_DIR}/per_file_store.hpp

@@ -10,6 +10,7 @@
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
+#include "dicom_file.hpp"
 #include "dicom_loader.hpp"
 #include "dicom_series_dialog.hpp"
 #include "focused_view_controls.hpp"
@@ -168,7 +169,7 @@ Drop classifyDrop(const QList<QUrl>& urls)
         if (endsWithOneOf(name, {".raw", ".bin", ".vol", ".img", ".dat"}))
             return {DropKind::RawFile, paths};
 
-        if (info.isFile() && dicom_loader::isDicomFile(info.filePath()))
+        if (info.isFile() && dicom_file::isDicomFile(info.filePath()))
             return {DropKind::VolumeFile, paths};
     }
 

@@ -3,6 +3,7 @@
 
 #include "volume_controller.hpp"
 
+#include "dicom_file.hpp"
 #include "file_utils.hpp"
 #include "raw_volume_store.hpp"
 #include "run_in_pool.hpp"
@@ -268,7 +269,7 @@ void VolumeController::loadVolumeFile(const QString& path)
     }
 
     // The orientation of a DICOM file is reliable: what the user chooses is not remembered.
-    const SourceKind kind = dicom_loader::isDicomFile(path) ? SourceKind::None : SourceKind::File;
+    const SourceKind kind = dicom_file::isDicomFile(path) ? SourceKind::None : SourceKind::File;
 
     startReading(
         [path](const volume_loader::ProgressCallback& progress)
@@ -314,7 +315,7 @@ void VolumeController::loadFolder(const QString& folder, const SeriesChooser& ch
 
             // A folder exported by a scanner holds DICOM images, which are not read as plain
             // images.
-            found.dicom = dicom_loader::folderHoldsDicom(folder);
+            found.dicom = dicom_file::folderHoldsDicom(folder);
 
             if (found.dicom)
                 found.scan = dicom_loader::scanFolder(folder);
