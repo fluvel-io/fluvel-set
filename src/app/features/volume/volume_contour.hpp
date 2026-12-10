@@ -39,6 +39,11 @@ struct VolumeContourData
 
     /// Inner boundary (Lin): the voxels just inside the surface.
     std::vector<fluvel_ip::Offset<3>> inner;
+
+    /// True for a frame of a running contour, which the next one replaces soon; false when the
+    /// contour stops (initial contour, pause, step, end of the run). A view can then prepare
+    /// what it draws often, such as the points of each slice (see VolumeSliceView::setContour()).
+    bool running{false};
 };
 
 /**

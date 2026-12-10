@@ -97,8 +97,12 @@ public:
      * @brief Draws the boundaries of a contour over the slices (shared, not copied).
      *
      * The inner and the outer boundary are drawn like the 2D contour. A null pointer, or a
-     * contour whose grid is larger than the volume, removes them. The points are grouped by slice
-     * once here: drawing a slice only goes through the points of that slice.
+     * contour whose grid is larger than the volume, removes them.
+     *
+     * The points of a running contour are filtered when the slice is drawn: the next contour
+     * comes soon, sorting them would cost more. The points of a still contour (pause, step, end)
+     * are sorted by slice once here: moving through the slices then only goes through the points
+     * of the slice shown.
      */
     void setContour(VolumeContour contour);
 
@@ -164,8 +168,10 @@ private:
         std::vector<fluvel_ip::Offset<3>> points;
     };
 
-    /// The outer and the inner boundary, grouped by slice (see setContour()).
+    /// The outer and the inner boundary, grouped by slice for a still contour (see
+    /// setContour()); empty for a running one.
     std::array<SliceBuckets, 2> buckets_;
+    bool sorted_{false};
     ContourStyleConfig contourStyle_{};
 
     VolumeCursor* ownCursor_{nullptr};

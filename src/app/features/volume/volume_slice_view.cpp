@@ -487,7 +487,8 @@ void VolumeSliceView::setContour(VolumeContour contour)
     const int axis = cutAxis();
     const int count = contour_ ? contour_->extents[static_cast<std::size_t>(axis)] : 0;
 
-    // A counting sort by slice: one pass to count, one pass to place.
+    // A counting sort by slice: one pass to count, one pass to place. Used for a still contour
+    // only, which is drawn on many slices before it changes.
     const auto group =
         [axis, count](const std::vector<fluvel_ip::Offset<3>>& points, SliceBuckets& buckets)
     {
@@ -518,10 +519,17 @@ void VolumeSliceView::setContour(VolumeContour contour)
         }
     };
 
-    static const std::vector<fluvel_ip::Offset<3>> kNone;
+    // A running contour is filtered when drawn (see refreshContour()): the sorted points of the
+    // previous still one are released.
+    sorted_ = contour_ && !contour_->running;
 
-    group(contour_ ? contour_->outer : kNone, buckets_[0]);
-    group(contour_ ? contour_->inner : kNone, buckets_[1]);
+    if (sorted_)
+    {
+        group(contour_->outer, buckets_[0]);
+        group(contour_->inner, buckets_[1]);
+    }
+    else
+        buckets_ = {};
 
     refreshContour();
 }
@@ -634,21 +642,10 @@ void VolumeSliceView::refreshContour()
         if (!visible[static_cast<std::size_t>(layer)])
             continue;
 
-        const SliceBuckets& buckets = buckets_[static_cast<std::size_t>(layer)];
-
-        if (static_cast<std::size_t>(cutIndex) + 1 >= buckets.start.size())
-            continue;
-
-        const std::size_t first = buckets.start[static_cast<std::size_t>(cutIndex)];
-        const std::size_t last = buckets.start[static_cast<std::size_t>(cutIndex) + 1];
-
         auto& points = layers[layer].points;
-        points.reserve(static_cast<qsizetype>(last - first));
 
-        for (std::size_t i = first; i < last; ++i)
+        const auto add = [&](const fluvel_ip::Offset<3>& p)
         {
-            const auto& p = buckets.points[i];
-
             // The displayed slice is the one of the cursor, not the center of the block.
             const int vx = cut == 0 ? shownIndex_ : centerOf(0, p[0]);
             const int vy = cut == 1 ? shownIndex_ : centerOf(1, p[1]);
@@ -659,6 +656,34 @@ void VolumeSliceView::refreshContour()
             // The image is stretched along x when the voxels are not cubic.
             points.emplace_back((column + kPixelCenterOffset) * columnScale_,
                                 row + kPixelCenterOffset);
+        };
+
+        if (sorted_)
+        {
+            // A still contour: only the points of the slice are gone through.
+            const SliceBuckets& buckets = buckets_[static_cast<std::size_t>(layer)];
+
+            if (static_cast<std::size_t>(cutIndex) + 1 >= buckets.start.size())
+                continue;
+
+            const std::size_t first = buckets.start[static_cast<std::size_t>(cutIndex)];
+            const std::size_t last = buckets.start[static_cast<std::size_t>(cutIndex) + 1];
+
+            points.reserve(static_cast<qsizetype>(last - first));
+
+            for (std::size_t i = first; i < last; ++i)
+                add(buckets.points[i]);
+        }
+        else
+        {
+            // A running contour: the points of the slice are picked out of the whole boundary.
+            const auto& boundary = layer == kOuter ? contour_->outer : contour_->inner;
+
+            for (const auto& p : boundary)
+            {
+                if (p[cutSize] == cutIndex)
+                    add(p);
+            }
         }
     }
 

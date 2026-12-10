@@ -210,8 +210,8 @@ private:
      */
     void publish(bool streaming = false);
 
-    /// The boundaries of the current contour.
-    VolumeContour makeContour() const;
+    /// The boundaries of the current contour (see VolumeContourData::running).
+    VolumeContour makeContour(bool running) const;
 
     /// The inside of the current contour.
     VolumeInside makeInside() const;

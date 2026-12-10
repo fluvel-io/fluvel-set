@@ -648,7 +648,7 @@ void VolumeProcessingWorker::publish(bool streaming)
     emit diagnosticsUpdated(diag, streaming, generation_);
 
     // The receivers share these copies, which nobody modifies.
-    emit contourUpdated(makeContour(), generation_);
+    emit contourUpdated(makeContour(streaming), generation_);
 
     // The inside of a still contour is always sent: the last one received is then exact. While
     // the contour runs, it is only sent to a view that draws it, a few times per second.
@@ -664,9 +664,10 @@ void VolumeProcessingWorker::publish(bool streaming)
     }
 }
 
-VolumeContour VolumeProcessingWorker::makeContour() const
+VolumeContour VolumeProcessingWorker::makeContour(bool running) const
 {
     auto contour = std::make_shared<VolumeContourData>();
+    contour->running = running;
 
     const auto& extents = activeContour_->phi().extents();
     contour->extents = {extents[0], extents[1], extents[2]};
