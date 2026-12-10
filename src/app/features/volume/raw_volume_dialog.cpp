@@ -3,7 +3,6 @@
 
 #include "raw_volume_dialog.hpp"
 #include "icon_loader.hpp"
-#include "orientation_fields.hpp"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -88,9 +87,6 @@ RawVolumeDialog::RawVolumeDialog(const QString& filePath,
     form->addRow(tr("Data type:"), typeCombo_);
     form->addRow(tr("Byte order:"), byteOrderCombo_);
 
-    // A raw file says nothing about its orientation: it starts as stored.
-    orientationFields_ = new OrientationFields(form, this);
-
     statusLabel_ = new QLabel(this);
     statusLabel_->setWordWrap(true);
     statusLabel_->setMinimumHeight(statusLabel_->fontMetrics().lineSpacing() * 3);
@@ -152,7 +148,7 @@ volume_loader::RawParameters RawVolumeDialog::parameters() const
     p.headerBytes = headerSpin_->value();
     p.type = static_cast<VoxelType>(typeCombo_->currentData().toInt());
     p.bigEndian = byteOrderCombo_->currentData().toBool();
-    p.orientation = orientationFields_->orientation();
+    p.orientation = orientation_;
     return p;
 }
 
@@ -214,7 +210,7 @@ void RawVolumeDialog::setParameters(const volume_loader::RawParameters& p)
 
     byteOrderCombo_->setCurrentIndex(byteOrderCombo_->findData(p.bigEndian));
 
-    orientationFields_->setOrientation(p.orientation);
+    orientation_ = p.orientation;
 }
 
 std::optional<volume_loader::RawParameters>

@@ -49,7 +49,8 @@ namespace fluvel
  * - NRRD, MetaImage, NIfTI: the one chosen before for the file (VolumeOrientationStore), else the
  *   one of the file, else as stored (the default VolumeOrientation, no axis flipped)
  * - a folder of images or a multi-page file: the one chosen before, else as stored
- * - a raw file: the one of its parameters, asked in RawVolumeDialog (RawVolumeStore)
+ * - a raw file: the one chosen before, kept with its other parameters (RawVolumeStore), else as
+ *   stored
  * - DICOM: always the one of the file. The orientation of each image is part of the standard
  *   (Image Orientation (Patient)) and reliable: a choice of the user applies to the session only,
  *   is never remembered, and a DICOM file or series never opens with a remembered one.

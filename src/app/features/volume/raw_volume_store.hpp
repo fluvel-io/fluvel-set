@@ -17,8 +17,10 @@ namespace fluvel
  *
  * A raw file does not describe its voxels, so the user enters them in RawVolumeDialog. When the
  * same file is opened again, the dialog starts from these parameters, and the user only has to fix
- * the field that was wrong (the orientation or the voxel type, for example) instead of entering
- * everything again.
+ * the field that was wrong (the voxel type, for example) instead of entering everything again.
+ *
+ * The orientation is kept with them: it is chosen in the display panel of the volume window (see
+ * VolumeController::setOrientation()), and the file opens with it again.
  *
  * The parameters are kept in a small INI file stored next to the other settings files, like the
  * playback positions of MediaResumeStore. A file is identified by a hash of its canonical path and

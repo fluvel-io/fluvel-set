@@ -25,8 +25,8 @@ namespace fluvel
  * preset it matches, or "Custom", so that the convention in force is always visible. When the
  * file gives an orientation, "From the file" comes first and brings it back.
  *
- * Used by the dialog of a raw file, which says nothing about its orientation, and by the display
- * panel of the volume window, where the orientation of the volume shown changes at once.
+ * Used by the display panel of the volume window, where the orientation of the volume shown
+ * changes at once.
  */
 class OrientationFields : public QObject
 {

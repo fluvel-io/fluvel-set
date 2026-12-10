@@ -20,8 +20,6 @@ class QWidget;
 namespace fluvel
 {
 
-class OrientationFields;
-
 /**
  * @brief Dialog asking the layout of a raw volume file.
  *
@@ -35,8 +33,9 @@ class OrientationFields;
  * When the file was loaded before, the fields start from the parameters of that time (see
  * RawVolumeStore) rather than from the file name, and a note says so.
  *
- * The orientation tells toward which side of the patient each axis goes. A preset (as stored,
- * DICOM or RAS) fills the three axes; changing an axis by hand selects the preset it matches, or "Custom".
+ * The dialog only asks what reading the bytes needs. The orientation is set in the display panel
+ * of the volume window, looking at the views: a raw file opens as stored, or with the orientation
+ * remembered for it, which the dialog passes on unchanged.
  */
 class RawVolumeDialog final : public QDialog
 {
@@ -87,7 +86,8 @@ private:
     QSpinBox* headerSpin_{nullptr};
     QComboBox* typeCombo_{nullptr};
     QComboBox* byteOrderCombo_{nullptr};
-    OrientationFields* orientationFields_{nullptr};
+    /// Orientation remembered for the file (as stored when none), passed on unchanged.
+    VolumeOrientation orientation_;
     QLabel* statusIcon_{nullptr};
     QLabel* statusLabel_{nullptr};
     QIcon matchIcon_;
