@@ -108,20 +108,33 @@ VolumeController::VolumeController(const VolumeSessionSettings& session, QObject
                 updateShownVolume(true);
             });
 
-    connect(worker_.get(), &VolumeProcessingWorker::levelSetUpdated, this,
-            [this](const VolumeLevelSet& phi, quint64 generation)
+    connect(worker_.get(), &VolumeProcessingWorker::contourUpdated, this,
+            [this](const VolumeContour& contour, quint64 generation)
             {
                 // The volume may have been replaced since the request.
                 if (generation == requestedGeneration_)
                 {
-                    lastPhi_ = phi;
-                    emit levelSetUpdated(phi);
+                    lastContour_ = contour;
+                    emit contourUpdated(contour);
                 }
 
                 // The worker computes the next frame once this one is shown: the receivers of
                 // the signal (direct connections) have shown it.
                 worker_->acknowledgeFrame();
             });
+
+    connect(worker_.get(), &VolumeProcessingWorker::insideUpdated, this,
+            [this](const VolumeInside& inside, quint64 generation)
+            {
+                if (generation == requestedGeneration_)
+                {
+                    lastInside_ = inside;
+                    emit insideUpdated(inside);
+                }
+            });
+
+    connect(worker_.get(), &VolumeProcessingWorker::resultReady, this,
+            &VolumeController::onResultReady);
 
     connect(worker_.get(), &VolumeProcessingWorker::diagnosticsUpdated, this,
             [this](const fluvel_ip::ContourDiagnostics& d, bool streaming, quint64 generation)
@@ -367,54 +380,98 @@ void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
     initializeSegmentation();
 }
 
-QString VolumeController::writeMask(const QString& path, volume_formats::FileFormat format) const
+void VolumeController::setInsideWhileRunning(bool wanted)
 {
+    worker_->setInsideWhileRunning(wanted);
+}
+
+void VolumeController::exportMask(const QString& path, volume_formats::FileFormat format)
+{
+    if (pendingExport_)
+        return;
+
     if (!hasSegmentation())
-        return tr("No segmentation available.");
+    {
+        emit maskExported(path, tr("No segmentation available."));
+        return;
+    }
 
-    const auto& phi = *lastPhi_;
+    pendingExport_ = PendingExport{path, format, requestedGeneration_};
 
+    worker_->requestResult();
+}
+
+void VolumeController::onResultReady(const VolumeInside& inside, quint64 generation)
+{
+    if (!pendingExport_)
+        return;
+
+    const PendingExport request = *pendingExport_;
+    pendingExport_.reset();
+
+    // The volume may have been replaced since the request: its segmentation is gone.
+    if (!inside || generation != request.generation || generation != requestedGeneration_ ||
+        !volume_)
+    {
+        emit maskExported(request.path, tr("No segmentation available."));
+        return;
+    }
+
+    emit maskExported(request.path, writeMask(request.path, request.format, *inside));
+}
+
+QString VolumeController::writeMask(const QString& path, volume_formats::FileFormat format,
+                                    const VolumeInsideData& inside) const
+{
     const int width = volume_->width();
     const int height = volume_->height();
     const int depth = volume_->depth();
 
-    if (phi.width() <= 0 || phi.height() <= 0 || phi.depth() <= 0 || phi.width() > width ||
-        phi.height() > height || phi.depth() > depth)
+    const auto& extents = inside.extents;
+
+    if (extents[0] <= 0 || extents[1] <= 0 || extents[2] <= 0 || extents[0] > width ||
+        extents[1] > height || extents[2] > depth ||
+        inside.voxels.size() != static_cast<std::size_t>(extents[0]) *
+                                    static_cast<std::size_t>(extents[1]) *
+                                    static_cast<std::size_t>(extents[2]))
         return tr("No segmentation available.");
 
-    // The level set can be smaller than the volume (downscale): each of its voxels covers a
+    // The segmentation can be smaller than the volume (downscale): each of its voxels covers a
     // block of voxels, found as the views do (see VolumeSliceView::refreshContour()).
-    const auto indexMap = [](int volumeSize, int phiSize)
+    const auto indexMap = [](int volumeSize, int gridSize)
     {
         std::vector<int> map(static_cast<std::size_t>(volumeSize));
-        const double ratio = static_cast<double>(volumeSize) / phiSize;
+        const double ratio = static_cast<double>(volumeSize) / gridSize;
 
         for (int i = 0; i < volumeSize; ++i)
-            map[static_cast<std::size_t>(i)] = std::min(phiSize - 1, static_cast<int>(i / ratio));
+            map[static_cast<std::size_t>(i)] = std::min(gridSize - 1, static_cast<int>(i / ratio));
 
         return map;
     };
 
-    const std::vector<int> mapX = indexMap(width, phi.width());
-    const std::vector<int> mapY = indexMap(height, phi.height());
-    const std::vector<int> mapZ = indexMap(depth, phi.depth());
+    const std::vector<int> mapX = indexMap(width, extents[0]);
+    const std::vector<int> mapY = indexMap(height, extents[1]);
+    const std::vector<int> mapZ = indexMap(depth, extents[2]);
+
+    const std::size_t rowSize = static_cast<std::size_t>(extents[0]);
+    const std::size_t planeSize = rowSize * static_cast<std::size_t>(extents[1]);
 
     std::vector<std::uint8_t> mask(static_cast<std::size_t>(width) * height * depth);
     std::size_t next = 0;
 
     for (int z = 0; z < depth; ++z)
     {
+        const std::size_t plane =
+            static_cast<std::size_t>(mapZ[static_cast<std::size_t>(z)]) * planeSize;
+
         for (int y = 0; y < height; ++y)
         {
-            for (int x = 0; x < width; ++x)
-            {
-                // The inside region and its boundary are negative, the outside is positive.
-                const auto value = static_cast<std::int8_t>(
-                    phi.at(mapX[static_cast<std::size_t>(x)], mapY[static_cast<std::size_t>(y)],
-                           mapZ[static_cast<std::size_t>(z)]));
+            const std::uint8_t* row =
+                inside.voxels.data() + plane +
+                static_cast<std::size_t>(mapY[static_cast<std::size_t>(y)]) * rowSize;
 
-                mask[next++] = value < 0 ? 1 : 0;
-            }
+            for (int x = 0; x < width; ++x)
+                mask[next++] = row[mapX[static_cast<std::size_t>(x)]];
         }
     }
 
@@ -575,8 +632,10 @@ void VolumeController::initializeSegmentation()
 
 void VolumeController::clearSegmentation()
 {
-    lastPhi_.reset();
-    emit levelSetUpdated(nullptr);
+    lastContour_.reset();
+    lastInside_.reset();
+    emit contourUpdated(nullptr);
+    emit insideUpdated(nullptr);
 }
 
 void VolumeController::updateShownVolume(bool keepPosition)

@@ -328,6 +328,7 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_preview_worker.hpp
         ${VOLUME_DIR}/volume_processing_worker.cpp
         ${VOLUME_DIR}/volume_processing_worker.hpp
+        ${VOLUME_DIR}/volume_contour.hpp
         ${VOLUME_DIR}/any_volume.cpp
         ${VOLUME_DIR}/any_volume.hpp
         ${VOLUME_DIR}/volume_geometry.hpp

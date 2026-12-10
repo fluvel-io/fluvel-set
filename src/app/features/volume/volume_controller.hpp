@@ -202,28 +202,56 @@ public:
      */
     void setSpacing(const fluvel_ip::VoxelSpacing& spacing);
 
-    /// The last level set of the segmentation (null when there is none).
+    /// The boundaries of the last state of the segmentation (null when there is none).
     [[nodiscard]]
-    const VolumeLevelSet& levelSet() const noexcept
+    const VolumeContour& contour() const noexcept
     {
-        return lastPhi_;
+        return lastContour_;
     }
 
-    /// True when there is a segmentation to write (see writeMask()).
+    /**
+     * @brief The inside of the contour last received (null when there is none).
+     *
+     * It is the one of the contour shown when the contour is still. While it runs, it is only
+     * kept up to date when it is wanted (see setInsideWhileRunning()).
+     */
+    [[nodiscard]]
+    const VolumeInside& inside() const noexcept
+    {
+        return lastInside_;
+    }
+
+    /// True when there is a segmentation to write (see exportMask()).
     [[nodiscard]]
     bool hasSegmentation() const noexcept
     {
-        return lastPhi_ != nullptr && volume_ != nullptr;
+        return lastContour_ != nullptr && volume_ != nullptr;
     }
+
+    /// True while a mask is being exported (see exportMask()).
+    [[nodiscard]]
+    bool isExporting() const noexcept
+    {
+        return pendingExport_.has_value();
+    }
+
+    /**
+     * @brief Whether the inside of the contour is wanted while the contour runs.
+     *
+     * The window wants it while it shows the 3D view, which draws it. Otherwise the worker only
+     * sends it when the contour stops (see VolumeProcessingWorker).
+     */
+    void setInsideWhileRunning(bool wanted);
 
     /**
      * @brief Writes the inside of the contour as a volume of 0 and 1, with the size and the
      *        geometry of the loaded volume.
      *
-     * @return An empty string on success, else what went wrong.
+     * Asynchronous, as the result of the image session: the inside of the current state is asked
+     * to the worker, so that a mask written while the contour runs is the one of that moment.
+     * The answer is maskExported(). One export at a time: a call during an export is ignored.
      */
-    [[nodiscard]]
-    QString writeMask(const QString& path, volume_formats::FileFormat format) const;
+    void exportMask(const QString& path, volume_formats::FileFormat format);
 
     /// Start again from the initial contour, then run interactively.
     void restart();
@@ -276,8 +304,15 @@ signals:
     /// The spacing of the volume changed (see setSpacing()); the volume to show follows.
     void spacingChanged(const fluvel_ip::VoxelSpacing& spacing);
 
-    /// A new state of the segmentation; null when there is none (a new volume, new settings).
-    void levelSetUpdated(fluvel::VolumeLevelSet phi);
+    /// The boundaries of a new state of the segmentation; null when there is none (a new
+    /// volume, new settings).
+    void contourUpdated(fluvel::VolumeContour contour);
+
+    /// The inside of the contour of a new state (see inside()); null when there is none.
+    void insideUpdated(fluvel::VolumeInside inside);
+
+    /// Answer to exportMask(): @p problem is empty on success, else what went wrong.
+    void maskExported(const QString& path, const QString& problem);
 
     /// The volume prepared for the segmentation differs from the loaded one, or no longer.
     void preprocessingAvailableChanged(bool available);
@@ -349,7 +384,25 @@ private:
     /// The volume shown: volume_ or processed_.
     std::shared_ptr<const AnyVolume> shown_;
 
-    VolumeLevelSet lastPhi_;
+    /// Writes an inside of the segmentation as a mask (see exportMask()).
+    [[nodiscard]]
+    QString writeMask(const QString& path, volume_formats::FileFormat format,
+                      const VolumeInsideData& inside) const;
+
+    /// Answer of the worker to an export (see exportMask()).
+    void onResultReady(const VolumeInside& inside, quint64 generation);
+
+    /// An export waiting for the inside of the worker.
+    struct PendingExport
+    {
+        QString path;
+        volume_formats::FileFormat format;
+        quint64 generation{0};
+    };
+
+    VolumeContour lastContour_;
+    VolumeInside lastInside_;
+    std::optional<PendingExport> pendingExport_;
 
     std::unique_ptr<VolumeProcessingWorker> worker_;
 

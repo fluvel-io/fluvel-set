@@ -7,6 +7,7 @@
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
 #include "point_layer.hpp"
+#include "volume_contour.hpp"
 
 #include <QImage>
 #include <QPoint>
@@ -16,7 +17,9 @@
 #include <QWidget>
 
 #include <array>
+#include <cstddef>
 #include <memory>
+#include <vector>
 
 class QGraphicsLineItem;
 class QGraphicsRectItem;
@@ -91,12 +94,13 @@ public:
     void setWindow(const fluvel_ip::VoxelWindow& window);
 
     /**
-     * @brief Draws the boundaries of a level set over the slices (shared, not copied).
+     * @brief Draws the boundaries of a contour over the slices (shared, not copied).
      *
      * The inner and the outer boundary are drawn like the 2D contour. A null pointer, or a
-     * level set that does not have the size of the volume, removes them.
+     * contour whose grid is larger than the volume, removes them. The points are grouped by slice
+     * once here: drawing a slice only goes through the points of that slice.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
+    void setContour(VolumeContour contour);
 
     /// Sets the colors of the boundaries, and whether each of them is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -123,8 +127,11 @@ signals:
 private:
     void refresh();
 
-    /// Shows the boundaries of the level set that cross the displayed slice.
+    /// Shows the boundaries of the contour that cross the displayed slice.
     void refreshContour();
+
+    /// The axis of the volume that the slices cut (x = 0, y = 1, z = 2).
+    int cutAxis() const noexcept;
 
     /// Follows the cursor: shows the right slice and places the crosshair.
     void onCursorMoved();
@@ -147,7 +154,18 @@ private:
     fluvel_ip::VoxelWindow window_;
     std::shared_ptr<const AnyVolume> volume_;
     VolumeOrientation orientation_;
-    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi_;
+    VolumeContour contour_;
+
+    /// The points of a boundary grouped by slice of the grid of the segmentation: those of the
+    /// slice i are points[start[i]] to points[start[i + 1]] (excluded).
+    struct SliceBuckets
+    {
+        std::vector<std::size_t> start;
+        std::vector<fluvel_ip::Offset<3>> points;
+    };
+
+    /// The outer and the inner boundary, grouped by slice (see setContour()).
+    std::array<SliceBuckets, 2> buckets_;
     ContourStyleConfig contourStyle_{};
 
     VolumeCursor* ownCursor_{nullptr};

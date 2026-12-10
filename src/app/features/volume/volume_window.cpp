@@ -354,6 +354,10 @@ void VolumeWindow::setupDocks()
             [this](bool visible)
             {
                 view3dShown_ = visible;
+
+                // The 3D view draws the inside of the contour: it follows a running contour
+                // only while it is shown.
+                controller_->setInsideWhileRunning(visible);
             });
 #endif
 
@@ -1069,8 +1073,8 @@ void VolumeWindow::openSettingsDialog()
         {
             const double share = (position[axis] + 0.5) / shownSize[axis];
 
-            cursorVoxel[axis] = std::clamp(static_cast<int>(share * loadedSize[axis]), 0,
-                                           loadedSize[axis] - 1);
+            cursorVoxel[axis] =
+                std::clamp(static_cast<int>(share * loadedSize[axis]), 0, loadedSize[axis] - 1);
         }
     }
 
@@ -1387,7 +1391,7 @@ void VolumeWindow::followSegmentationState(WorkerState state)
     if (state != WorkerState::Running && state != WorkerState::Suspended)
         captureController_->cancelAutoRecording();
 
-    // The last shell is drawn a moment after the last level set: the video waits for it.
+    // The last shell is drawn a moment after the last contour: the video waits for it.
     if (state == WorkerState::Finished && captureController_->isRecording())
     {
         QTimer::singleShot(kLastFrameDelayMs, this,
@@ -1406,12 +1410,12 @@ void VolumeWindow::followSegmentationState(WorkerState state)
 void VolumeWindow::updateExportAction()
 {
     if (exportMaskAct_)
-        exportMaskAct_->setEnabled(controller_->hasSegmentation());
+        exportMaskAct_->setEnabled(controller_->hasSegmentation() && !controller_->isExporting());
 }
 
 void VolumeWindow::exportMask()
 {
-    if (!controller_->hasSegmentation())
+    if (!controller_->hasSegmentation() || controller_->isExporting())
         return;
 
     namespace vf = volume_formats;
@@ -1487,11 +1491,19 @@ void VolumeWindow::exportMask()
         return;
     }
 
+    // The inside of the current state is asked to the worker: the answer ends the export.
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
 
-    const QString problem = controller_->writeMask(path, *format);
+    controller_->exportMask(path, *format);
 
+    updateExportAction();
+}
+
+void VolumeWindow::onMaskExported(const QString& path, const QString& problem)
+{
     QGuiApplication::restoreOverrideCursor();
+
+    updateExportAction();
 
     if (!problem.isEmpty())
     {
@@ -1557,7 +1569,9 @@ void VolumeWindow::setupController()
     connect(controller_, &VolumeController::orientationChanged, this,
             &VolumeWindow::showOrientation);
 
-    connect(controller_, &VolumeController::levelSetUpdated, this, &VolumeWindow::showLevelSet);
+    connect(controller_, &VolumeController::contourUpdated, this, &VolumeWindow::showContour);
+    connect(controller_, &VolumeController::insideUpdated, this, &VolumeWindow::showInside);
+    connect(controller_, &VolumeController::maskExported, this, &VolumeWindow::onMaskExported);
 
     connect(controller_, &VolumeController::preprocessingAvailableChanged, displayWidget_,
             &VolumeDisplayWidget::setPreprocessingAvailable);
@@ -1621,20 +1635,24 @@ void VolumeWindow::showOrientation(const VolumeOrientation& orientation)
 #endif
 }
 
-void VolumeWindow::showLevelSet(const VolumeLevelSet& phi)
+void VolumeWindow::showContour(const VolumeContour& contour)
 {
     updateExportAction();
 
-    axialView_->setLevelSet(phi);
-    coronalView_->setLevelSet(phi);
-    sagittalView_->setLevelSet(phi);
-    projectionView_->setLevelSet(phi);
+    axialView_->setContour(contour);
+    coronalView_->setContour(contour);
+    sagittalView_->setContour(contour);
+    projectionView_->setContour(contour);
+}
+
+void VolumeWindow::showInside([[maybe_unused]] const VolumeInside& inside)
+{
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-    view3d_->setLevelSet(phi);
+    view3d_->setInside(inside);
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-    // A new level set is a new image of the video, when the 3D view is the one recorded.
-    if (phi && view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
+    // A new inside is a new image of the video, when the 3D view is the one recorded.
+    if (inside && view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
         !view3dFrameTimer_->isActive())
         view3dFrameTimer_->start();
 #endif
@@ -1714,16 +1732,11 @@ void VolumeWindow::showVolume(std::shared_ptr<const AnyVolume> volume,
     }
 
     // The views forget the segmentation of the previous volume: they get the last one again.
-    if (const auto& phi = controller_->levelSet())
-    {
-        axialView_->setLevelSet(phi);
-        coronalView_->setLevelSet(phi);
-        sagittalView_->setLevelSet(phi);
-        projectionView_->setLevelSet(phi);
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-        view3d_->setLevelSet(phi);
-#endif
-    }
+    if (const auto& contour = controller_->contour())
+        showContour(contour);
+
+    if (const auto& inside = controller_->inside())
+        showInside(inside);
 }
 
 void VolumeWindow::showWindowText(const fluvel_ip::VoxelWindow& window)

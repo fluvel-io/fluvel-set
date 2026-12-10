@@ -139,6 +139,8 @@ Volumes
 
 .. doxygenfile:: volume_geometry.hpp
 
+.. doxygenfile:: volume_contour.hpp
+
 .. doxygenfile:: volume_formats.hpp
 
 .. doxygenfile:: volume_axes.hpp

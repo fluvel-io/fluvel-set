@@ -21,12 +21,12 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QGraphicsPixmapItem>
-#include <QPainter>
 #include <QGraphicsPolygonItem>
 #include <QGraphicsScene>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMetaObject>
+#include <QPainter>
 #include <QRadioButton>
 #include <QSettings>
 #include <QShowEvent>
@@ -75,7 +75,7 @@ constexpr auto kModeKey = "volume/mip_mode";
 constexpr auto kDepthKey = "volume/mip_depth";
 constexpr auto kThresholdKey = "volume/mip_threshold";
 
-/// Time between two shells of a running segmentation (the level sets in between are dropped).
+/// Time between two shells of a running segmentation (the contours in between are dropped).
 constexpr int kContourMilliseconds = 100;
 
 /// A surface of more voxels is drawn with a part of them, to bound the time of an image.
@@ -529,7 +529,7 @@ void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume,
     projection_ = {};
 
     // A segmentation belongs to the previous volume.
-    phi_.reset();
+    contour_.reset();
     contourVoxels_.clear();
     contourStale_ = false;
 
@@ -1016,11 +1016,11 @@ void VolumeProjectionView::updatePlanes()
     }
 }
 
-void VolumeProjectionView::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
+void VolumeProjectionView::setContour(VolumeContour contour)
 {
-    phi_ = std::move(phi);
+    contour_ = std::move(contour);
 
-    if (!phi_)
+    if (!contour_)
     {
         contourTimer_->stop();
         contourVoxels_.clear();
@@ -1030,7 +1030,7 @@ void VolumeProjectionView::setLevelSet(std::shared_ptr<const fluvel_ip::Discrete
     }
 
     // Nothing is done for a hidden shell. Otherwise the next one is made after a short time,
-    // from the last level set: the ones that come before are dropped.
+    // from the last contour: the ones that come before are dropped.
     contourStale_ = true;
 
     if (contourCheck_->isChecked() && !contourTimer_->isActive())
@@ -1071,46 +1071,44 @@ void VolumeProjectionView::collectContour()
 
     contourVoxelScale_ = 1.0;
 
-    // The level set may come from a downscaled volume: it is then smaller than the volume shown,
-    // and each of its voxels stands for a block of voxels of the volume.
-    if (!phi_ || !volume_ || volume_->isEmpty() || phi_->width() <= 0 || phi_->height() <= 0 ||
-        phi_->depth() <= 0 || phi_->width() > volume_->width() ||
-        phi_->height() > volume_->height() || phi_->depth() > volume_->depth())
+    // The contour may come from a downscaled volume: its grid is then smaller than the volume
+    // shown, and each of its voxels stands for a block of voxels of the volume.
+    if (!contour_ || !volume_ || volume_->isEmpty())
         return;
 
-    const double rx = static_cast<double>(volume_->width()) / phi_->width();
-    const double ry = static_cast<double>(volume_->height()) / phi_->height();
-    const double rz = static_cast<double>(volume_->depth()) / phi_->depth();
+    const std::array<int, 3>& grid = contour_->extents;
+
+    if (grid[0] <= 0 || grid[1] <= 0 || grid[2] <= 0 || grid[0] > volume_->width() ||
+        grid[1] > volume_->height() || grid[2] > volume_->depth())
+        return;
+
+    const double rx = static_cast<double>(volume_->width()) / grid[0];
+    const double ry = static_cast<double>(volume_->height()) / grid[1];
+    const double rz = static_cast<double>(volume_->depth()) / grid[2];
 
     contourVoxelScale_ = std::max({rx, ry, rz});
 
     const bool scaled = contourVoxelScale_ > 1.0;
 
-    // Index in the volume of the center of the block of a voxel of the level set.
+    // Index in the volume of the center of the block of a voxel of the grid.
     const auto centerOf = [](int index, double ratio, int size)
     {
         return std::min(size - 1, static_cast<int>((index + 0.5) * ratio));
     };
 
-    for (int z = 0; z < phi_->depth(); ++z)
-    {
-        for (int y = 0; y < phi_->height(); ++y)
-        {
-            for (int x = 0; x < phi_->width(); ++x)
-            {
-                const fluvel_ip::PhiValue value = phi_->at(x, y, z);
+    // The shell is made of both boundaries: only their points are gone through.
+    contourVoxels_.reserve(contour_->outer.size() + contour_->inner.size());
 
-                if (value == fluvel_ip::PhiValue::ExteriorBoundary ||
-                    value == fluvel_ip::PhiValue::InteriorBoundary)
-                {
-                    if (scaled)
-                        contourVoxels_.push_back({centerOf(x, rx, volume_->width()),
-                                                  centerOf(y, ry, volume_->height()),
-                                                  centerOf(z, rz, volume_->depth())});
-                    else
-                        contourVoxels_.push_back({x, y, z});
-                }
-            }
+    for (const auto* boundary : {&contour_->outer, &contour_->inner})
+    {
+        for (const auto& p : *boundary)
+        {
+            if (scaled)
+                contourVoxels_.push_back({centerOf(p[0], rx, volume_->width()),
+                                          centerOf(p[1], ry, volume_->height()),
+                                          centerOf(p[2], rz, volume_->depth())});
+            else
+                contourVoxels_.push_back({p[0], p[1], p[2]});
         }
     }
 }

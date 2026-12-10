@@ -480,11 +480,65 @@ void VolumeSliceView::refresh()
     refreshContour();
 }
 
-void VolumeSliceView::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
+void VolumeSliceView::setContour(VolumeContour contour)
 {
-    phi_ = std::move(phi);
+    contour_ = std::move(contour);
+
+    const int axis = cutAxis();
+    const int count = contour_ ? contour_->extents[static_cast<std::size_t>(axis)] : 0;
+
+    // A counting sort by slice: one pass to count, one pass to place.
+    const auto group =
+        [axis, count](const std::vector<fluvel_ip::Offset<3>>& points, SliceBuckets& buckets)
+    {
+        buckets.start.assign(static_cast<std::size_t>(std::max(count, 0)) + 1, 0);
+        buckets.points.resize(points.size());
+
+        if (count <= 0)
+        {
+            buckets.points.clear();
+            return;
+        }
+
+        for (const auto& point : points)
+        {
+            const int slice = std::clamp(point[static_cast<std::size_t>(axis)], 0, count - 1);
+            ++buckets.start[static_cast<std::size_t>(slice) + 1];
+        }
+
+        for (std::size_t i = 1; i < buckets.start.size(); ++i)
+            buckets.start[i] += buckets.start[i - 1];
+
+        std::vector<std::size_t> next(buckets.start.begin(), buckets.start.end() - 1);
+
+        for (const auto& point : points)
+        {
+            const int slice = std::clamp(point[static_cast<std::size_t>(axis)], 0, count - 1);
+            buckets.points[next[static_cast<std::size_t>(slice)]++] = point;
+        }
+    };
+
+    static const std::vector<fluvel_ip::Offset<3>> kNone;
+
+    group(contour_ ? contour_->outer : kNone, buckets_[0]);
+    group(contour_ ? contour_->inner : kNone, buckets_[1]);
 
     refreshContour();
+}
+
+int VolumeSliceView::cutAxis() const noexcept
+{
+    switch (axis_)
+    {
+        case fluvel_ip::VolumeAxis::Axial:
+            return 2;
+        case fluvel_ip::VolumeAxis::Coronal:
+            return 1;
+        case fluvel_ip::VolumeAxis::Sagittal:
+            return 0;
+    }
+
+    return 2;
 }
 
 QImage VolumeSliceView::nativeImage() const
@@ -525,12 +579,13 @@ void VolumeSliceView::setContourStyle(const ContourStyleConfig& style)
 
 void VolumeSliceView::refreshContour()
 {
-    // The level set may come from a downscaled volume: it is then smaller than the volume shown,
-    // and each of its voxels covers a block of voxels of the volume.
-    const bool matches = phi_ && volume_ && !volume_->isEmpty() && shownIndex_ >= 0 &&
-                         phi_->width() > 0 && phi_->height() > 0 && phi_->depth() > 0 &&
-                         phi_->width() <= volume_->width() && phi_->height() <= volume_->height() &&
-                         phi_->depth() <= volume_->depth();
+    // The contour may come from a downscaled volume: its grid is then smaller than the volume
+    // shown, and each of its voxels covers a block of voxels of the volume.
+    const bool matches = contour_ && volume_ && !volume_->isEmpty() && shownIndex_ >= 0 &&
+                         contour_->extents[0] > 0 && contour_->extents[1] > 0 &&
+                         contour_->extents[2] > 0 && contour_->extents[0] <= volume_->width() &&
+                         contour_->extents[1] <= volume_->height() &&
+                         contour_->extents[2] <= volume_->depth();
 
     if (!matches)
     {
@@ -548,92 +603,69 @@ void VolumeSliceView::refreshContour()
     constexpr qreal kPixelCenterOffset{0.5};
 
     const std::array<int, 3> volumeSize{volume_->width(), volume_->height(), volume_->depth()};
-    const std::array<int, 3> phiSize{phi_->width(), phi_->height(), phi_->depth()};
+    const std::array<int, 3>& gridSize = contour_->extents;
 
-    // Voxels of the volume per voxel of the level set, along each axis (1 without downscale).
-    const std::array<double, 3> ratio{static_cast<double>(volumeSize[0]) / phiSize[0],
-                                      static_cast<double>(volumeSize[1]) / phiSize[1],
-                                      static_cast<double>(volumeSize[2]) / phiSize[2]};
+    // Voxels of the volume per voxel of the grid, along each axis (1 without downscale).
+    const std::array<double, 3> ratio{static_cast<double>(volumeSize[0]) / gridSize[0],
+                                      static_cast<double>(volumeSize[1]) / gridSize[1],
+                                      static_cast<double>(volumeSize[2]) / gridSize[2]};
 
     // The axis fixed by the slice, and the axes along the columns and the rows of the image.
-    int cutAxis = 2;
-    int columnAxis = 0;
-    int rowAxis = 1;
+    const int cut = cutAxis();
+    const int columnAxis = cut == 0 ? 1 : 0;
+    const int rowAxis = cut == 2 ? 1 : 2;
 
-    switch (axis_)
-    {
-        case fluvel_ip::VolumeAxis::Axial:
-            cutAxis = 2;
-            columnAxis = 0;
-            rowAxis = 1;
-            break;
-        case fluvel_ip::VolumeAxis::Coronal:
-            cutAxis = 1;
-            columnAxis = 0;
-            rowAxis = 2;
-            break;
-        case fluvel_ip::VolumeAxis::Sagittal:
-            cutAxis = 0;
-            columnAxis = 1;
-            rowAxis = 2;
-            break;
-    }
-
-    // The voxels of the level set under the displayed slice (the cutting axis is fixed, the two
-    // others are scanned).
+    // The slice of the grid under the displayed slice.
+    const auto cutSize = static_cast<std::size_t>(cut);
     const int cutIndex =
-        std::min(phiSize[cutAxis] - 1, static_cast<int>(shownIndex_ / ratio[cutAxis]));
+        std::min(gridSize[cutSize] - 1, static_cast<int>(shownIndex_ / ratio[cutSize]));
 
-    std::array<int, 3> begin{0, 0, 0};
-    std::array<int, 3> end = phiSize;
-    begin[cutAxis] = cutIndex;
-    end[cutAxis] = cutIndex + 1;
-
-    // Index in the volume of the center of the block of a voxel of the level set.
+    // Index in the volume of the center of the block of a voxel of the grid.
     const auto centerOf = [&](int axis, int index)
     {
-        return std::min(volumeSize[axis] - 1, static_cast<int>((index + 0.5) * ratio[axis]));
+        return std::min(volumeSize[static_cast<std::size_t>(axis)] - 1,
+                        static_cast<int>((index + 0.5) * ratio[static_cast<std::size_t>(axis)]));
     };
 
-    for (int z = begin[2]; z < end[2]; ++z)
+    const std::array<bool, 2> visible{contourStyle_.outerVisible, contourStyle_.innerVisible};
+
+    for (int layer : {kOuter, kInner})
     {
-        for (int y = begin[1]; y < end[1]; ++y)
+        if (!visible[static_cast<std::size_t>(layer)])
+            continue;
+
+        const SliceBuckets& buckets = buckets_[static_cast<std::size_t>(layer)];
+
+        if (static_cast<std::size_t>(cutIndex) + 1 >= buckets.start.size())
+            continue;
+
+        const std::size_t first = buckets.start[static_cast<std::size_t>(cutIndex)];
+        const std::size_t last = buckets.start[static_cast<std::size_t>(cutIndex) + 1];
+
+        auto& points = layers[layer].points;
+        points.reserve(static_cast<qsizetype>(last - first));
+
+        for (std::size_t i = first; i < last; ++i)
         {
-            for (int x = begin[0]; x < end[0]; ++x)
-            {
-                const fluvel_ip::PhiValue value = phi_->at(x, y, z);
+            const auto& p = buckets.points[i];
 
-                int layer = -1;
+            // The displayed slice is the one of the cursor, not the center of the block.
+            const int vx = cut == 0 ? shownIndex_ : centerOf(0, p[0]);
+            const int vy = cut == 1 ? shownIndex_ : centerOf(1, p[1]);
+            const int vz = cut == 2 ? shownIndex_ : centerOf(2, p[2]);
 
-                if (value == fluvel_ip::PhiValue::ExteriorBoundary && contourStyle_.outerVisible)
-                    layer = kOuter;
-                else if (value == fluvel_ip::PhiValue::InteriorBoundary &&
-                         contourStyle_.innerVisible)
-                    layer = kInner;
+            const auto [column, row] = volume_->pixelOf(orientation_, axis_, vx, vy, vz);
 
-                if (layer < 0)
-                    continue;
-
-                // The displayed slice is the one of the cursor, not the center of the block.
-                const int vx =
-                    axis_ == fluvel_ip::VolumeAxis::Sagittal ? shownIndex_ : centerOf(0, x);
-                const int vy =
-                    axis_ == fluvel_ip::VolumeAxis::Coronal ? shownIndex_ : centerOf(1, y);
-                const int vz = axis_ == fluvel_ip::VolumeAxis::Axial ? shownIndex_ : centerOf(2, z);
-
-                const auto [column, row] = volume_->pixelOf(orientation_, axis_, vx, vy, vz);
-
-                // The image is stretched along x when the voxels are not cubic.
-                layers[layer].points.emplace_back((column + kPixelCenterOffset) * columnScale_,
-                                                  row + kPixelCenterOffset);
-            }
+            // The image is stretched along x when the voxels are not cubic.
+            points.emplace_back((column + kPixelCenterOffset) * columnScale_,
+                                row + kPixelCenterOffset);
         }
     }
 
     layers[kOuter].color = toQColor(contourStyle_.outerColor);
     layers[kInner].color = toQColor(contourStyle_.innerColor);
 
-    // A point is a voxel of the level set: as wide as the stretched image shows it, so that the
+    // A point is a voxel of the grid: as wide as the stretched image shows it, so that the
     // boundary of a slice is not a dotted line when the voxels are not cubic. After a downscale
     // it covers a whole block.
     const QSizeF pointSize{columnScale_ * ratio[columnAxis], ratio[rowAxis]};

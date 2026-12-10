@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
+#include "volume_contour.hpp"
 #include "volume_palette.hpp"
 
 #include <QImage>
@@ -49,7 +50,7 @@ class VolumeCursor;
  * surface above a threshold, lit as a solid. A slider sets the fade or the threshold. These choices
  * are remembered between two runs.
  *
- * The planes of the slice views and the surface of the segmentation (see setLevelSet()) are drawn
+ * The planes of the slice views and the surface of the segmentation (see setContour()) are drawn
  * over the image; a check box hides each of them, and a list chooses the layer of the surface that
  * is drawn. A check box also hides the image itself (the display is black), to see the surface of
  * the segmentation alone. The choices are remembered too.
@@ -119,12 +120,13 @@ public:
     /**
      * @brief Gives the segmentation to draw (null to remove it).
      *
-     * The boundary of the level set is drawn as a translucent lit shell over the image, whatever
-     * the mode: it lies inside the body, so a surface rendering would otherwise hide it. A check
-     * box hides it. The level sets of a running segmentation come faster than they can be drawn:
-     * the shell is made for the last one every few tenths of a second, the others are dropped.
+     * The boundaries of the contour are drawn as a translucent lit shell over the image, whatever
+     * the mode: they lie inside the body, so a surface rendering would otherwise hide them. A
+     * check box hides it. The contours of a running segmentation come faster than they can be
+     * drawn: the shell is made for the last one every few tenths of a second, the others are
+     * dropped.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
+    void setContour(VolumeContour contour);
 
     /// Sets the color of the shell (the one of the outer boundary), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -150,7 +152,7 @@ public:
     bool isBusy() const;
 
 signals:
-    /// Emitted when the shell of the segmentation has been drawn again from a new level set.
+    /// Emitted when the shell of the segmentation has been drawn again from a new contour.
     void contourRefreshed();
 
     /// Emitted by a double click on the image: the window maximizes this view (or restores it).
@@ -209,7 +211,7 @@ private:
      */
     void updateContour();
 
-    /// Lists the boundary voxels of the last level set received (if it has not been done yet).
+    /// Lists the boundary voxels of the last contour received (if it has not been done yet).
     void collectContour();
     /// Checks the button of the given view (none after the volume has been turned by hand).
     void updateButtons(std::optional<fluvel_ip::VolumeAxis> checked, bool obliqueChecked = false);
@@ -285,13 +287,13 @@ private:
     /// The shell of the segmentation, as an image.
     QGraphicsPixmapItem* contourItem_{nullptr};
 
-    /// Groups the level sets of a running segmentation (only the last one is drawn).
+    /// Groups the contours of a running segmentation (only the last one is drawn).
     QTimer* contourTimer_{nullptr};
 
-    /// Last level set received, and its boundary once listed (collectContour()).
-    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi_;
+    /// Last contour received, and its voxels in the volume once listed (collectContour()).
+    VolumeContour contour_;
     std::vector<fluvel_ip::VoxelIndex> contourVoxels_;
-    /// Voxels of the volume per voxel of the level set (1 without downscale).
+    /// Voxels of the volume per voxel of the grid of the contour (1 without downscale).
     double contourVoxelScale_{1.0};
     bool contourStale_{false};
     ContourStyleConfig contourStyle_{};

@@ -111,12 +111,14 @@ private:
     /// Asks where to save, then writes the inside of the contour as a volume of 0 and 1.
     void exportMask();
 
+    /// Shows the end of an export (see VolumeController::exportMask()).
+    void onMaskExported(const QString& path, const QString& problem);
+
     /// Shows the window that compares two masks.
     void showMaskComparison();
 
     /// Loads what the user asked in the dialogs, or what a recent entry describes.
     bool loadFolderAt(const QString& folder);
-
 
     bool loadVolumeFileAt(const QString& path);
     bool loadRawVolumeAt(const QString& path);
@@ -148,8 +150,12 @@ private:
     /// Gives the new orientation of the volume to the views.
     void showOrientation(const VolumeOrientation& orientation);
 
-    /// Gives a new state of the segmentation to the views (null: no segmentation).
-    void showLevelSet(const VolumeLevelSet& phi);
+    /// Gives the boundaries of a new state of the segmentation to the slice views and to the
+    /// MIP (null: no segmentation).
+    void showContour(const VolumeContour& contour);
+
+    /// Gives the inside of the contour to the 3D view (null: no segmentation).
+    void showInside(const VolumeInside& inside);
 
     /// Shows the status of the segmentation of the volume.
     void showDiagnostics(const fluvel_ip::ContourDiagnostics& d, bool streaming);

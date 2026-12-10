@@ -422,9 +422,9 @@ void Volume3DPanel::setWindow(const fluvel_ip::VoxelWindow& window)
     view_->setWindow(window);
 }
 
-void Volume3DPanel::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
+void Volume3DPanel::setInside(VolumeInside inside)
 {
-    view_->setLevelSet(std::move(phi));
+    view_->setInside(std::move(inside));
 }
 
 void Volume3DPanel::setContourStyle(const ContourStyleConfig& style)

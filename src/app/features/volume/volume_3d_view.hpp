@@ -6,10 +6,10 @@
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
+#include "volume_contour.hpp"
 #include "volume_palette.hpp"
 
 #include <QRhiWidget>
-#include <QTimer>
 
 #include <array>
 #include <cstdint>
@@ -96,14 +96,14 @@ public:
     void setShellOpacity(int percent);
 
     /**
-     * @brief Gives the segmentation to show (null to remove it).
+     * @brief Gives the inside of the contour to show (null to remove it).
      *
-     * The inside of the level set is a 3D texture, drawn as a lit surface over the MIP. The level
-     * sets of a running segmentation come faster than they can be sent to the graphics card: the
-     * last one is sent a few times per second, the others are dropped. It may be coarser than the
-     * volume (a downscaled segmentation): it covers the same box.
+     * The inside is a 3D texture, drawn as a lit surface over the MIP. The worker sends it a few
+     * times per second while the contour runs (see VolumeProcessingWorker), and each time it
+     * stops. It may be coarser than the volume (a downscaled segmentation): it covers the same
+     * box.
      */
-    void setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi);
+    void setInside(VolumeInside inside);
 
     /// Sets the color of the surface (the one of the outer contour), and whether it is shown.
     void setContourStyle(const ContourStyleConfig& style);
@@ -163,7 +163,7 @@ private:
 
     /// Makes the texture of the inside of the segmentation (a texel of 0 when there is none) and
     /// sends it. Returns true if the texture is a new one (the bindings must be made again).
-    bool uploadLevelSet(QRhiResourceUpdateBatch* updates);
+    bool uploadInside(QRhiResourceUpdateBatch* updates);
 
     /// The bindings of the shader resources, with the current textures.
     void setBindings();
@@ -201,10 +201,9 @@ private:
     float halfExtent_[3]{0.5f, 0.5f, 0.5f};
     int samples_{256};
 
-    std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> levelSet_;
-    bool levelSetDirty_{false};
+    VolumeInside inside_;
+    bool insideDirty_{false};
     ContourStyleConfig contourStyle_;
-    QTimer levelSetTimer_;
     std::array<int, 3> insideSize_{0, 0, 0};
 
     QRhi* rhi_{nullptr};

@@ -25,7 +25,8 @@ VolumeProcessingWorker::VolumeProcessingWorker()
     : QObject(nullptr)
 {
     // Needed to queue these types across threads.
-    qRegisterMetaType<fluvel::VolumeLevelSet>("fluvel::VolumeLevelSet");
+    qRegisterMetaType<fluvel::VolumeContour>("fluvel::VolumeContour");
+    qRegisterMetaType<fluvel::VolumeInside>("fluvel::VolumeInside");
     qRegisterMetaType<fluvel::ProcessedVolume>("fluvel::ProcessedVolume");
     qRegisterMetaType<fluvel_ip::ContourDiagnostics>("fluvel_ip::ContourDiagnostics");
     qRegisterMetaType<fluvel::WorkerState>("fluvel::WorkerState");
@@ -72,6 +73,20 @@ void VolumeProcessingWorker::post(F&& f)
 void VolumeProcessingWorker::acknowledgeFrame() noexcept
 {
     frameInFlight_.store(false, std::memory_order_release);
+}
+
+void VolumeProcessingWorker::setInsideWhileRunning(bool wanted) noexcept
+{
+    insideWhileRunning_.store(wanted, std::memory_order_relaxed);
+}
+
+void VolumeProcessingWorker::requestResult()
+{
+    post(
+        [this]
+        {
+            requestResultImpl();
+        });
 }
 
 void VolumeProcessingWorker::restart()
@@ -155,8 +170,8 @@ fluvel_ip::ContourDataND<3> makeInitialContour(const fluvel_ip::Offset<3>& exten
         center[axis] = std::clamp(static_cast<int>(std::lround(scaled)), 0, size - 1);
 
         // The size is the diameter, as a percentage of the size of the volume.
-        radii[axis] = std::max(
-            1, static_cast<int>(std::lround(0.005 * start.sizePercent * static_cast<double>(size))));
+        radii[axis] = std::max(1, static_cast<int>(std::lround(0.005 * start.sizePercent *
+                                                               static_cast<double>(size))));
     }
 
     return fluvel_ip::ContourDataND<3>(extents, center, radii, connectivity);
@@ -206,6 +221,8 @@ void VolumeProcessingWorker::initializeImpl()
 
     activeContour_.reset();
     resetMeasurement();
+    publishedInside_.reset();
+    finalInside_.reset();
 
     config_ = request->config;
     generation_ = request->generation;
@@ -214,10 +231,10 @@ void VolumeProcessingWorker::initializeImpl()
     const auto noiseRange = request->volume ? request->volume->noiseRange() : std::pair{0.0, 0.0};
 
     // The start of the user is given in voxels of the source volume.
-    sourceExtents_ = request->volume ? std::array<int, 3>{request->volume->width(),
-                                                           request->volume->height(),
-                                                           request->volume->depth()}
-                                     : std::array<int, 3>{0, 0, 0};
+    sourceExtents_ = request->volume
+                         ? std::array<int, 3>{request->volume->width(), request->volume->height(),
+                                              request->volume->depth()}
+                         : std::array<int, 3>{0, 0, 0};
 
     const bool hasVolume = request->volume != nullptr;
 
@@ -322,6 +339,8 @@ void VolumeProcessingWorker::cancelImpl()
     activeContour_.reset();
     volume_.reset();
     resetMeasurement();
+    publishedInside_.reset();
+    finalInside_.reset();
     initialShown_ = false;
 
     frameInFlight_.store(false, std::memory_order_release);
@@ -336,6 +355,9 @@ void VolumeProcessingWorker::restartImpl()
         return;
 
     setMode(RunMode::Interactive);
+
+    // The result of the previous run is no longer the one shown.
+    finalInside_.reset();
 
     initializeActiveContour();
 
@@ -457,6 +479,7 @@ bool VolumeProcessingWorker::stepOnceAlgo()
     {
         if (activeContour_->isFirstIteration())
         {
+            finalInside_.reset();
             isMeasuring_ = true;
             computeSec_ = 0.0;
         }
@@ -472,11 +495,35 @@ bool VolumeProcessingWorker::stepOnceAlgo()
     return activeContour_ && !activeContour_->isStopped();
 }
 
+void VolumeProcessingWorker::requestResultImpl()
+{
+    // At the end of a run the contour has already started again from the initial one: the
+    // result is the one of the end of the run, until the next run starts.
+    if (finalInside_)
+    {
+        emit resultReady(finalInside_, generation_);
+        return;
+    }
+
+    if (state_ == WorkerState::Uninitialized || state_ == WorkerState::Initializing ||
+        !activeContour_)
+    {
+        emit resultReady(nullptr, generation_);
+        return;
+    }
+
+    emit resultReady(makeInside(), generation_);
+}
+
 void VolumeProcessingWorker::finalizeAndPrepareNextRun()
 {
     setState(WorkerState::Finished);
 
+    // A stop: the inside of the end of the run is sent with its boundaries.
     publish();
+
+    // The next line replaces the active contour by a new one: keep the result.
+    finalInside_ = publishedInside_;
 
     initializeActiveContour();
 }
@@ -600,10 +647,67 @@ void VolumeProcessingWorker::publish(bool streaming)
 
     emit diagnosticsUpdated(diag, streaming, generation_);
 
-    // The receivers share this copy, which nobody modifies.
-    emit levelSetUpdated(
-        std::make_shared<const fluvel_ip::DiscreteLevelSetND<3>>(activeContour_->phi()),
-        generation_);
+    // The receivers share these copies, which nobody modifies.
+    emit contourUpdated(makeContour(), generation_);
+
+    // The inside of a still contour is always sent: the last one received is then exact. While
+    // the contour runs, it is only sent to a view that draws it, a few times per second.
+    const bool insideDue = !streaming || (insideWhileRunning_.load(std::memory_order_relaxed) &&
+                                          lastPublish_ - lastInsidePublish_ >= kInsideIntervalMs);
+
+    if (insideDue)
+    {
+        lastInsidePublish_ = lastPublish_;
+        publishedInside_ = makeInside();
+
+        emit insideUpdated(publishedInside_, generation_);
+    }
+}
+
+VolumeContour VolumeProcessingWorker::makeContour() const
+{
+    auto contour = std::make_shared<VolumeContourData>();
+
+    const auto& extents = activeContour_->phi().extents();
+    contour->extents = {extents[0], extents[1], extents[2]};
+
+    const auto copy =
+        [](const fluvel_ip::ContourPointsND<3>& boundary, std::vector<fluvel_ip::Offset<3>>& points)
+    {
+        points.reserve(boundary.size());
+
+        for (const auto& point : boundary)
+            points.push_back(point.position());
+    };
+
+    copy(activeContour_->outerBoundary(), contour->outer);
+    copy(activeContour_->innerBoundary(), contour->inner);
+
+    return contour;
+}
+
+VolumeInside VolumeProcessingWorker::makeInside() const
+{
+    auto inside = std::make_shared<VolumeInsideData>();
+
+    const auto& phi = activeContour_->phi();
+    const auto& extents = phi.extents();
+    inside->extents = {extents[0], extents[1], extents[2]};
+
+    const std::size_t count = static_cast<std::size_t>(extents[0]) *
+                              static_cast<std::size_t>(extents[1]) *
+                              static_cast<std::size_t>(extents[2]);
+
+    inside->voxels.resize(count);
+
+    // The surface (value 0 of the level set) lies between the inner boundary (-1) and the outer
+    // one (+1): the inside is made of the negative values.
+    const fluvel_ip::PhiValue* values = phi.data();
+
+    for (std::size_t i = 0; i < count; ++i)
+        inside->voxels[i] = static_cast<std::int8_t>(values[i]) < 0 ? 1 : 0;
+
+    return inside;
 }
 
 void VolumeProcessingWorker::setMode(RunMode mode)

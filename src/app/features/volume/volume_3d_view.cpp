@@ -118,16 +118,6 @@ Volume3DView::Volume3DView(QWidget* parent)
 {
     setMinimumSize(120, 120);
 
-    // The segmentation is sent to the graphics card at most a few times per second.
-    levelSetTimer_.setSingleShot(true);
-    levelSetTimer_.setInterval(200);
-
-    connect(&levelSetTimer_, &QTimer::timeout, this,
-            [this]
-            {
-                update();
-            });
-
     connect(this, &QRhiWidget::renderFailed, this, &Volume3DView::unavailable);
 
     compass_ = new CompassOverlay(this);
@@ -208,17 +198,13 @@ void Volume3DView::setShellOpacity(int percent)
     update();
 }
 
-void Volume3DView::setLevelSet(std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>> phi)
+void Volume3DView::setInside(VolumeInside inside)
 {
-    const bool removed = !phi;
+    // The worker already sends it at most a few times per second: each one is drawn.
+    inside_ = std::move(inside);
+    insideDirty_ = true;
 
-    levelSet_ = std::move(phi);
-    levelSetDirty_ = true;
-
-    if (removed)
-        update();
-    else if (!levelSetTimer_.isActive())
-        levelSetTimer_.start();
+    update();
 }
 
 void Volume3DView::setContourStyle(const ContourStyleConfig& style)
@@ -303,7 +289,7 @@ void Volume3DView::releaseResources()
 
     // The textures are lost: they are made again from the volume and the segmentation.
     volumeDirty_ = true;
-    levelSetDirty_ = true;
+    insideDirty_ = true;
 }
 
 void Volume3DView::initialize(QRhiCommandBuffer*)
@@ -412,11 +398,11 @@ void Volume3DView::createPipeline()
     insideTexture_.reset();
 
     bindings_.reset(rhi()->newShaderResourceBindings());
-    uploadLevelSet(nullptr);
+    uploadInside(nullptr);
     setBindings();
 
     // The voxels of the segmentation are sent by the next rendering.
-    levelSetDirty_ = true;
+    insideDirty_ = true;
 
     pipeline_.reset(rhi()->newGraphicsPipeline());
 
@@ -445,17 +431,20 @@ void Volume3DView::setBindings()
     bindings_->create();
 }
 
-bool Volume3DView::uploadLevelSet(QRhiResourceUpdateBatch* updates)
+bool Volume3DView::uploadInside(QRhiResourceUpdateBatch* updates)
 {
-    levelSetDirty_ = false;
+    insideDirty_ = false;
 
     const bool present =
-        levelSet_ && levelSet_->width() > 0 && levelSet_->height() > 0 && levelSet_->depth() > 0;
+        inside_ && inside_->extents[0] > 0 && inside_->extents[1] > 0 && inside_->extents[2] > 0 &&
+        inside_->voxels.size() == static_cast<std::size_t>(inside_->extents[0]) *
+                                      static_cast<std::size_t>(inside_->extents[1]) *
+                                      static_cast<std::size_t>(inside_->extents[2]);
 
     // Without segmentation (or before the first one) the texture is a single voxel of 0.
-    const int w = present ? levelSet_->width() : 1;
-    const int h = present ? levelSet_->height() : 1;
-    const int d = present ? levelSet_->depth() : 1;
+    const int w = present ? inside_->extents[0] : 1;
+    const int h = present ? inside_->extents[1] : 1;
+    const int d = present ? inside_->extents[2] : 1;
 
     const int limit = rhi()->resourceLimit(QRhi::TextureSizeMax);
 
@@ -492,17 +481,16 @@ bool Volume3DView::uploadLevelSet(QRhiResourceUpdateBatch* updates)
     {
         QByteArray plane(static_cast<qsizetype>(planeSize), 0);
 
-        // The surface (value 0 of the level set) lies between the interior boundary (-1) and the
-        // exterior one (+1): the inside is made of the negative values.
+        // The shader finds the surface where the texture goes from 1 (inside) to 0.
         if (present)
         {
-            const fluvel_ip::PhiValue* phi =
-                levelSet_->data() + static_cast<std::size_t>(z) * planeSize;
+            const std::uint8_t* in =
+                inside_->voxels.data() + static_cast<std::size_t>(z) * planeSize;
 
             char* out = plane.data();
 
             for (std::size_t i = 0; i < planeSize; ++i)
-                out[i] = static_cast<std::int8_t>(phi[i]) < 0 ? '\xFF' : '\0';
+                out[i] = in[i] != 0 ? '\xFF' : '\0';
         }
 
         entries.emplace_back(z, 0, QRhiTextureSubresourceUploadDescription(plane));
@@ -545,7 +533,7 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
     }
 
     // The pipeline exists once the volume is on the graphics card: the segmentation follows it.
-    if (pipeline_ && levelSetDirty_ && uploadLevelSet(updates))
+    if (pipeline_ && insideDirty_ && uploadInside(updates))
         setBindings();
 
     const QSize size = renderTarget()->pixelSize();
@@ -582,7 +570,7 @@ void Volume3DView::render(QRhiCommandBuffer* cb)
         params.shell[1] = static_cast<float>(shell.greenF());
         params.shell[2] = static_cast<float>(shell.blueF());
 
-        params.shell[3] = contourStyle_.outerVisible && contourVisible_ && levelSet_
+        params.shell[3] = contourStyle_.outerVisible && contourVisible_ && inside_
                               ? static_cast<float>(shellPercent_) / 100.f
                               : 0.f;
 

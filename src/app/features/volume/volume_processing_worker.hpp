@@ -12,6 +12,7 @@
 
 // Plain enums, with no dependency: also read by moc.
 #include "processing_worker_types.hpp"
+#include "volume_contour.hpp"
 
 #ifndef Q_MOC_RUN
 
@@ -21,19 +22,16 @@
 #include "contour_diagnostics.hpp"
 #include "contour_types.hpp"
 
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <memory>
-#include <array>
 #include <optional>
 
 #endif
 
 namespace fluvel
 {
-
-/// Level set of a volume, shared with the receivers of the signals.
-using VolumeLevelSet = std::shared_ptr<const fluvel_ip::DiscreteLevelSetND<3>>;
 
 /// Volume that the algorithm works on, shared with the receivers of the signals.
 using ProcessedVolume = std::shared_ptr<const AnyVolume>;
@@ -54,7 +52,15 @@ using ProcessedVolume = std::shared_ptr<const AnyVolume>;
  *   (see acknowledgeFrame()).
  * - Converge: full speed, nothing is published until the end.
  *
- * @note A frame carries a copy of the level set (one byte per voxel).
+ * As in the image and video sessions, a frame carries the boundaries of the contour (see
+ * contourUpdated()), not the level set. The inside of the contour (one byte per voxel, see
+ * insideUpdated()) is only sent where it is needed:
+ * - each time the contour stops (initial contour, pause, step, end of the run), so that the last
+ *   inside received is always the one of the contour shown once it is still;
+ * - while it runs, at most every kInsideIntervalMs, and only if someone draws it (see
+ *   setInsideWhileRunning()).
+ *
+ * The inside of the current state can also be asked for at any time (see requestResult()).
  */
 class VolumeProcessingWorker : public QObject
 {
@@ -122,6 +128,23 @@ public:
      */
     void acknowledgeFrame() noexcept;
 
+    /**
+     * @brief Whether the inside of the contour is also sent while the contour runs.
+     *
+     * Thread-safe. It is wanted while a view draws it (the 3D view); otherwise it is only sent
+     * when the contour stops, which spares a copy of the whole grid at each frame.
+     */
+    void setInsideWhileRunning(bool wanted) noexcept;
+
+    /**
+     * @brief Ask for the inside of the contour of the current state.
+     *
+     * Asynchronous: the answer is sent by resultReady(). At the end of a run the contour starts
+     * again from the initial one; the inside given is then the one of the end of the run, as in
+     * the image session.
+     */
+    void requestResult();
+
 signals:
     /**
      * @brief The volume that the algorithm works on is ready.
@@ -131,8 +154,14 @@ signals:
      */
     void processedVolumeReady(fluvel::ProcessedVolume volume, quint64 generation);
 
-    /// Level set of a frame (initial, intermediate or final), for the given generation.
-    void levelSetUpdated(fluvel::VolumeLevelSet phi, quint64 generation);
+    /// Boundaries of a frame (initial, intermediate or final), for the given generation.
+    void contourUpdated(fluvel::VolumeContour contour, quint64 generation);
+
+    /// Inside of the contour of a frame (see the class description), for the given generation.
+    void insideUpdated(fluvel::VolumeInside inside, quint64 generation);
+
+    /// Answer to requestResult(): null when there is no segmentation.
+    void resultReady(fluvel::VolumeInside inside, quint64 generation);
 
     /// State of the worker.
     void stateChanged(fluvel::WorkerState state);
@@ -161,6 +190,7 @@ private:
     void stepImpl();
     void convergeImpl();
     void cancelImpl();
+    void requestResultImpl();
 
     /// Post a command to the worker thread.
     template <typename F>
@@ -172,8 +202,19 @@ private:
     /// Run a slice of work: some iterations, then publication.
     void onTick();
 
-    /// Send the diagnostics and the level set.
+    /**
+     * @brief Send the diagnostics, the boundaries and, when it is due, the inside.
+     *
+     * @param streaming True for a frame of a running contour, false when the contour stops: the
+     *        inside is then always sent.
+     */
     void publish(bool streaming = false);
+
+    /// The boundaries of the current contour.
+    VolumeContour makeContour() const;
+
+    /// The inside of the current contour.
+    VolumeInside makeInside() const;
 
     void suspend();
     void resume();
@@ -205,6 +246,7 @@ private:
     std::array<int, 3> sourceExtents_{0, 0, 0};
 
     std::atomic<bool> frameInFlight_{false};
+    std::atomic<bool> insideWhileRunning_{false};
     std::atomic<bool> shuttingDown_{false};
 
     /// Stops the preprocessing of the current request (see preprocessVolume()): set by a newer
@@ -241,7 +283,15 @@ private:
     /// Without acknowledgement after this delay, the worker goes on anyway.
     static constexpr std::chrono::milliseconds kAckTimeoutMs{250};
 
+    /// Interval between two insides sent while the contour runs (see setInsideWhileRunning()).
+    static constexpr std::chrono::milliseconds kInsideIntervalMs{200};
+
     Clock::time_point lastPublish_{};
+    Clock::time_point lastInsidePublish_{};
+
+    /// The last inside sent, and the one of the end of the last run (see requestResult()).
+    VolumeInside publishedInside_;
+    VolumeInside finalInside_;
     Clock::time_point nextFrameDue_{};
 
     bool tickScheduled_{false};
@@ -255,5 +305,4 @@ private:
 
 } // namespace fluvel
 
-Q_DECLARE_METATYPE(fluvel::VolumeLevelSet)
 Q_DECLARE_METATYPE(fluvel::ProcessedVolume)
