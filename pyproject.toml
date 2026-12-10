@@ -28,6 +28,29 @@ dependencies = ["numpy>=1.23"]
 # Needed by the scripts of the examples/ directory to read and show images.
 examples = ["opencv-python"]
 
+# Tools of the development of Fluvel Set, installed by scripts/setup_venv.sh
+# (and by the workflows) in one environment per group. They are not
+# dependencies of the package. The versions are ranges: a lower bound that is
+# known to work, and an upper bound only before the next major version of the
+# packages known to break their users.
+[dependency-groups]
+docs = [
+    "sphinx>=7.4,<9",
+    "pydata-sphinx-theme>=0.15,<0.17",
+    "breathe>=4.36",
+    "myst-parser>=3",
+    "sphinx-design>=0.6",
+]
+bindings = [
+    "pybind11>=2.13",
+    "numpy>=1.23",
+    "pytest>=8",
+]
+examples = [
+    "numpy>=1.23",
+    "opencv-python",
+]
+
 [project.urls]
 Homepage = "https://github.com/fluvel-io/fluvel-set"
 Repository = "https://github.com/fluvel-io/fluvel-set"

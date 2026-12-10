@@ -15,4 +15,4 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 "${SCRIPT_DIR}/build_bindings.sh"
 
 PYTHONPATH="${PROJECT_ROOT}/build-bindings/python" \
-    python3 -m pytest "${PROJECT_ROOT}/tests/python" -q "$@"
+    "${PROJECT_ROOT}/.venv-bindings/bin/python" -m pytest "${PROJECT_ROOT}/tests/python" -q "$@"

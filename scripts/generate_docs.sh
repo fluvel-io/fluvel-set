@@ -4,7 +4,8 @@
 
 set -euo pipefail
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 SPHINX_SOURCE="$PROJECT_ROOT/docs/sphinx/source"
 SPHINX_BUILD="$PROJECT_ROOT/docs/sphinx/build"
@@ -33,21 +34,10 @@ sed -i \
 's|assets/logo/|../../../assets/logo/|g' \
 "$SPHINX_SOURCE/README.md"
 
-echo "🐍 Activating Python virtual environment..."
+# Sphinx and its extensions (the group "docs" of pyproject.toml).
+"$SCRIPT_DIR/setup_venv.sh" docs
 
-source "$PROJECT_ROOT/.venv/bin/activate"
-
-echo "📚 Checking Python dependencies..."
-
-python -m pip install --quiet --upgrade pip
-
-python -m pip install \
-    sphinx==7.4.7 \
-    pydata-sphinx-theme==0.15.4 \
-    breathe==4.36.0 \
-    myst-parser==3.0.1 \
-    sphinx-design==0.6.1 \
-    docutils==0.21.2
+VENV="$PROJECT_ROOT/.venv-docs"
 
 echo "📘 Generating Doxygen XML..."
 
@@ -65,7 +55,7 @@ fi
 
 echo "🌐 Building Sphinx documentation..."
 
-sphinx-build \
+"$VENV/bin/sphinx-build" \
     -E \
     -a \
     -b html \

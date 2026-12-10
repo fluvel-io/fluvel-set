@@ -39,21 +39,11 @@ jobs:
           sudo apt-get install -y doxygen graphviz
 
       - name: Install Python dependencies
-        run: |
-          python3 -m venv .venv
-          source .venv/bin/activate
-          pip install --upgrade pip
-          pip install \
-            sphinx==7.4.7 \
-            pydata-sphinx-theme==0.15.4 \
-            breathe==4.36.0 \
-            myst-parser==3.0.1 \
-            sphinx-design==0.6.1 \
-            docutils==0.21.2
+        run: scripts/setup_venv.sh docs
 
       - name: Build documentation
         run: |
-          source .venv/bin/activate
+          source .venv-docs/bin/activate
 
           rm -rf docs/xml public
           cp README.md docs/sphinx/source/README.md
