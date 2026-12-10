@@ -62,9 +62,15 @@ data can be stored.
        has acknowledged the previous one (back-pressure).
    * - Volume session
      - worker -> display
-     - **Wait** as in the image session. In the projection view, the images are
-       **latest wins** and the shell of the segmentation is **dropped** to one
-       every 100 ms.
+     - **Wait** as in the image session, for the contour of each frame. The
+       inside of the contour is **dropped** to one every 200 ms while the
+       contour runs, and only sent when the 3D view shows it. In the projection
+       view, the images are **latest wins** and the shell of the segmentation
+       is **dropped** to one every 100 ms.
+   * - Reading a volume or a mask, writing a mask
+     - GUI thread -> thread of the pool
+     - **One at a time**: a new reading during a reading is ignored; the
+       reading in progress can be cancelled.
    * - Settings preview
      - window -> worker
      - **Latest wins**: only the latest request is computed. Each request has
@@ -143,24 +149,126 @@ ignored, so it can never replace the current image.
 Volume session
 --------------
 
-The volume worker follows the same principle as the image worker. It lives in
-its own thread, the window only posts commands to it, and the 3D active
-contour starts from the default ellipsoid of the volume. In interactive mode it
-publishes at most one level set every 16 ms and never computes ahead of the
-display: the window acknowledges each level set after showing it. In converge
-mode it runs at full speed and publishes only the final result. Each
-initialization has a number, so a level set that belongs to a previous volume
-is acknowledged and ignored.
+The volume session is the most complex one: a volume is made of millions of
+voxels of a type known only when the file is read, it is shown in three slice
+views, a projection and a 3D view, each in the radiological convention whatever
+the orientation of the file, and its segmentation runs in 3D. The code is cut
+along these concerns, so that each part has one role.
 
-The window gives the level set to the three slice views and to the projection
-view. The projection (maximum intensity, depth, local maximum or surface) is
-computed in a thread of its own, so the window stays responsive while the
-volume is turned: a fast and coarse image is shown during the movement and the
-full one when the mouse is released, and the image of a direction that is no
-longer current is cancelled. The segmentation is drawn over the projection as a
-shell with its own depth buffer, in the GUI thread, from the last level set
-only: the ones that come in between are dropped, and nothing is computed while
-the shell is hidden.
+Layers
+~~~~~~
+
+.. raw:: html
+
+   <div style="text-align:center;">
+     <a href="../../_static/volume_layers.svg" target="_blank">
+       <img src="../../_static/volume_layers.svg"
+            style="max-width:760px; width:100%; height:auto;">
+     </a>
+   </div>
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Part
+     - Role
+   * - Fluvel IP (``volume_owner``, ``volume_display``, ``volume_rendering``,
+       ``volume_filters``, ``volume_noise``, active contour)
+     - **The algorithms**, written once as templates on the voxel type, with no
+       Qt.
+   * - ``AnyVolume``
+     - **The data**: voxels of any type (shared, never changed, so that threads
+       read them at the same time), the spacing, and **their statistics**,
+       computed once when the volume is built (range of the values, range worth
+       showing, histogram, window shown by default). ``visit()`` reaches the
+       typed voxels.
+   * - ``VolumeGeometry``
+     - **Where the volume lies** relative to the patient: orientation and
+       origin. It is kept beside the volume, so that the orientation can change
+       without a new volume.
+   * - ``volume_processing``
+     - **New volumes** from a volume: downscale (mean or maximum), noise,
+       filters, axial slab. ``volume_preprocess`` chains them before the
+       segmentation.
+   * - ``volume_drawing``
+     - **The images of the views**, from the volume and its orientation:
+       slices and the mapping between their pixels and the voxels, projections
+       and what goes over them (planes, shell of the segmentation), the 3D
+       texture.
+   * - ``volume_loader``, ``dicom_loader``, ``volume_formats``,
+       ``volume_writer``
+     - **Files**: reading a volume with its geometry, writing a mask with the
+       geometry of its volume.
+   * - ``raw_volume_store``, ``volume_geometry_store``, ``volume_store_fields``
+       (on ``PerFileStore``)
+     - **Choices remembered per file**: the parameters of a raw file, the
+       orientation and the spacing chosen for a file or a folder.
+   * - ``VolumeController``
+     - **The state of the session**, with no widget: the volume loaded and the
+       one shown, the geometry and the choices of the user, the loading, the
+       segmentation, the export.
+   * - ``VolumeProcessingWorker``
+     - **The segmentation** in its own thread.
+   * - ``VolumeWindow`` and the views
+     - **The view**: the window connects the controller to the views and the
+       panels; the views draw what they receive, through ``volume_drawing``.
+
+Loading
+~~~~~~~
+
+The files are read in a thread of the pool (``QPromise``, ``QFuture``,
+``QFutureWatcher``, all in Qt Core), so the interface stays responsive on a
+large volume. The controller reports the start, the progress and the end; the
+window shows a progress dialog after a moment, whose Cancel stops the reading
+at its next slice, and keeps the volume of the session. One loading runs at a
+time. A folder is looked through in the pool too (the headers of a long DICOM
+series take a while), then, when several series can be opened, the choice is
+asked in the GUI thread before the series is read.
+
+The orientation and the spacing come from the file. When the file gives none,
+the volume is shown as stored, with a spacing of 1 along each axis. The user
+can change them in the display panel at any time: the volume is the same, only
+how it lies changes. The choice is remembered for the file or the folder and
+replaces what the file gives the next time it is opened; a raw file keeps them
+with its other parameters. A DICOM series never gets a remembered choice: its
+geometry is part of the standard and reliable.
+
+.. raw:: html
+
+   <div style="text-align:center;">
+     <a href="../../_static/volume_loading_sequence.svg" target="_blank">
+       <img src="../../_static/volume_loading_sequence.svg"
+            style="max-width:760px; width:100%; height:auto;">
+     </a>
+   </div>
+
+Segmentation
+~~~~~~~~~~~~
+
+The volume worker follows the same principle as the image worker. It lives in
+its own thread, the controller only posts commands to it, and the 3D active
+contour starts from the default ellipsoid of the volume (or the one chosen in
+the settings), on the volume prepared for it (downscaled, with noise,
+filtered). In interactive mode it publishes at most one frame every 16 ms and
+never computes ahead of the display: the controller acknowledges each frame.
+In converge mode it runs at full speed and publishes only the final result.
+Each initialization has a number, so a result that belongs to a previous
+volume is ignored.
+
+A frame carries the two boundaries of the contour (Lin and Lout), as in the
+image and video sessions, not the level set: they are a few voxels thick, much
+smaller than the volume. The inside of the contour (one byte per voxel), which
+the 3D view draws and a mask is written from, is sent only when it is needed:
+each time the contour stops (initial contour, pause, step, end of the run), and
+while it runs at most every 200 ms if the 3D view is shown.
+
+The export of a mask asks the worker for the inside of the current state, so a
+mask written while the contour runs is the one of that moment. At the end of a
+run the worker keeps the inside of the end, since the contour starts again from
+the initial one. The inside is then brought to the size of the volume and
+written in a thread of the pool. An export whose volume was replaced meanwhile
+is refused.
 
 .. raw:: html
 
@@ -170,6 +278,33 @@ the shell is hidden.
             style="max-width:760px; width:100%; height:auto;">
      </a>
    </div>
+
+Display
+~~~~~~~
+
+The views get the volume and its orientation, and draw through
+``volume_drawing``.
+
+* **Slices**: each view shows the slice of the shared cursor, with the
+  boundaries of the contour over it. While the contour runs, a new contour
+  comes at each frame: the view picks the points of its slice out of the
+  boundaries when it draws. When the contour stops, the view sorts the points
+  by slice once, so that moving through the slices only goes through the
+  points of the slice shown.
+* **Projection (MIP view)**: the projection (maximum intensity, depth, local
+  maximum or surface) is computed in a thread of its own, so the window stays
+  responsive while the volume is turned: a fast and coarse image is shown
+  during the movement and the full one when the mouse is released, and the
+  image of a direction that is no longer current is cancelled. The
+  segmentation is drawn over it as a shell with its own depth buffer, from the
+  points of the boundaries of the last contour only: one every 100 ms while
+  the contour runs, the others are dropped, and nothing is computed while the
+  shell is hidden.
+* **3D view**: the volume is a 3D texture on the graphics card, and the inside
+  of the contour a second one, drawn as a lit surface over the projection.
+* **Intensity window**: a choice of the user, kept when the same volume is shown
+  otherwise (another spacing, the volume prepared for the segmentation); a new
+  volume starts with its default window.
 
 Settings preview
 ----------------
@@ -223,14 +358,19 @@ Mask comparison
 ---------------
 
 The windows that compare two masks, one for the volumes and one for the images,
-share a base class. Opening a mask is done in the GUI thread (with a progress
-dialog for a volume) and checks that the two masks have the same grid. The
-measures (overlap and distances) can take a while on large masks, so they are
-computed in a thread of their own, created for each comparison: the button
-stays disabled until it ends, closing the window cancels it, and a result that
-no longer matches the masks (another mask has been opened meanwhile) is
-ignored. The image window also draws the two masks one over the other in three
-colors. The masks come from the snapshots (see Snapshot) or from other tools.
+share a base class, which is the view, and a controller,
+``MaskComparisonController``, which holds the two masks. The controller reads a
+mask file in a thread of the pool, with a progress dialog shown by the window
+when it lasts and a Cancel that stops it, one reading at a time; the format is
+the one of the reader that each window gives it (volumes or images). It keeps
+a mask only when it has the same grid as the other one (size, spacing,
+orientation, origin), and otherwise tells the window why, which says it in its
+own words. The measures (overlap and distances) can take a while on large
+masks, so they are computed in a thread of the pool too: the button stays
+disabled until they end, closing the window stops them, and a result that no
+longer matches the masks (another mask has been opened meanwhile) is dropped.
+The image window also draws the two masks one over the other in three colors.
+The masks come from the snapshots (see Snapshot) or from other tools.
 
 Recording
 ---------
