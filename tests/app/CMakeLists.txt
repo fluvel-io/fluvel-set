@@ -9,16 +9,17 @@
 #
 # Run them: scripts/test_app.sh, or ctest --test-dir <build directory> --output-on-failure.
 
-find_package(Qt6 REQUIRED COMPONENTS Core Test)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Test)
 
 set(APP_DIR ${FLUVEL_ROOT_DIR}/src/app)
 
-# fluvel_add_app_test(<name> SOURCES <application sources> [LIBRARIES <libraries>])
+# fluvel_add_app_test(<name> SOURCES <application sources> [LIBRARIES <libraries>]
+#                     [DEFINITIONS <definitions>] [INCLUDES <directories>])
 #
 # Builds tests/app/<name>.cpp with the given sources of the application into an executable,
 # and registers it for ctest.
 function(fluvel_add_app_test name)
-    cmake_parse_arguments(ARG "" "" "SOURCES;LIBRARIES" ${ARGN})
+    cmake_parse_arguments(ARG "" "" "SOURCES;LIBRARIES;DEFINITIONS;INCLUDES" ${ARGN})
 
     qt_add_executable(${name} ${name}.cpp ${ARG_SOURCES})
 
@@ -28,8 +29,15 @@ function(fluvel_add_app_test name)
         ${APP_DIR}/core
         ${APP_DIR}/features/volume
         ${APP_DIR}/features/video
+        ${APP_DIR}/interop
+        ${APP_DIR}/media
     )
 
+    if(ARG_INCLUDES)
+        target_include_directories(${name} SYSTEM PRIVATE ${ARG_INCLUDES})
+    endif()
+
+    target_compile_definitions(${name} PRIVATE ${ARG_DEFINITIONS})
     target_link_libraries(${name} PRIVATE Qt6::Core Qt6::Test ${ARG_LIBRARIES})
 
     add_test(NAME ${name} COMMAND ${name})
@@ -60,6 +68,58 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
             ${APP_DIR}/features/volume/volume_store_fields.cpp
         LIBRARIES
             fluvel::image_processing
+    )
+endif()
+
+if(FLUVEL_ENABLE_VOLUME_SESSION)
+    # The same optional readers as the application (see src/app/CMakeLists.txt): the compressed
+    # volumes with zlib, DICOM with GDCM.
+    set(VOLUME_TEST_DEFINITIONS FLUVEL_USE_QT
+        FLUVEL_TEST_DICOM_DIR="${FLUVEL_ROOT_DIR}/tests/dicom")
+    set(VOLUME_TEST_LIBRARIES fluvel::image_processing Qt6::Gui)
+    set(VOLUME_TEST_INCLUDES "")
+
+    find_package(ZLIB QUIET)
+
+    if(ZLIB_FOUND)
+        list(APPEND VOLUME_TEST_DEFINITIONS FLUVEL_HAS_ZLIB)
+        list(APPEND VOLUME_TEST_LIBRARIES ZLIB::ZLIB)
+    endif()
+
+    if(FLUVEL_ENABLE_DICOM)
+        find_package(GDCM CONFIG QUIET)
+
+        if(GDCM_FOUND AND TARGET gdcmMSFF)
+            list(APPEND VOLUME_TEST_DEFINITIONS FLUVEL_ENABLE_DICOM)
+            list(APPEND VOLUME_TEST_LIBRARIES gdcmMSFF)
+
+            if(GDCM_INCLUDE_DIRS)
+                list(APPEND VOLUME_TEST_INCLUDES ${GDCM_INCLUDE_DIRS})
+            endif()
+        endif()
+    endif()
+
+    fluvel_add_app_test(test_volume_controller
+        SOURCES
+            ${APP_DIR}/core/file_utils.cpp
+            ${APP_DIR}/core/per_file_store.cpp
+            ${APP_DIR}/features/volume/any_volume.cpp
+            ${APP_DIR}/features/volume/dicom_loader.cpp
+            ${APP_DIR}/features/volume/raw_volume_store.cpp
+            ${APP_DIR}/features/volume/volume_controller.cpp
+            ${APP_DIR}/features/volume/volume_formats.cpp
+            ${APP_DIR}/features/volume/volume_geometry_store.cpp
+            ${APP_DIR}/features/volume/volume_loader.cpp
+            ${APP_DIR}/features/volume/volume_preprocess.cpp
+            ${APP_DIR}/features/volume/volume_processing_worker.cpp
+            ${APP_DIR}/features/volume/volume_store_fields.cpp
+            ${APP_DIR}/features/volume/volume_writer.cpp
+        LIBRARIES
+            ${VOLUME_TEST_LIBRARIES}
+        DEFINITIONS
+            ${VOLUME_TEST_DEFINITIONS}
+        INCLUDES
+            ${VOLUME_TEST_INCLUDES}
     )
 endif()
 
