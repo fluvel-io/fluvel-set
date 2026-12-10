@@ -325,6 +325,9 @@ struct Geometry
 
     volume_formats::AxisAssignment axes;
 
+    /// True when the orientation of the images gave the axes (else they are the default ones).
+    bool axesGiven{false};
+
     /// Position of the first voxel (x right, y anterior, z superior).
     std::optional<Vec3> origin;
 
@@ -457,7 +460,10 @@ Geometry computeGeometry(const std::vector<std::optional<Vec3>>& positions,
         }
 
         if (const auto axes = volume_formats::assignAxes(m))
+        {
             g.axes = *axes;
+            g.axesGiven = true;
+        }
     }
 
     const auto first = positions[static_cast<std::size_t>(g.order.front())];
@@ -492,6 +498,9 @@ struct Plan
 
     Geometry geometry;
     fluvel_ip::VoxelSpacing spacing; ///< Of the axes of the images (columns, rows, slices).
+
+    /// True when the images give the spacing of their pixels (else it is 1).
+    bool spacingGiven{false};
 
     QString note;
 };
@@ -674,8 +683,9 @@ volume_loader::Result buildVolume(const Plan& plan, const SliceSource& source,
     volume_loader::Result r;
     r.volume = std::make_shared<const AnyVolume>(std::move(volume));
     r.geometry.orientation = plan.geometry.axes.orientation;
-    r.orientationGiven = true; // A DICOM image gives the orientation of its plane...
-    r.spacingGiven = true;     // ... and the spacing of its pixels.
+    // What the images give (a secondary capture may give neither).
+    r.orientationGiven = plan.geometry.axesGiven;
+    r.spacingGiven = plan.spacingGiven;
     r.geometry.origin = plan.geometry.origin;
     r.note = plan.note;
     return r;
@@ -1023,6 +1033,7 @@ volume_loader::Result loadSeries(const Series& series,
     // PixelSpacing is the distance between the rows then between the columns.
     plan.spacing.x = pixelSpacing.size() == 2 && pixelSpacing[1] > 0.0 ? pixelSpacing[1] : 1.0;
     plan.spacing.y = pixelSpacing.size() == 2 && pixelSpacing[0] > 0.0 ? pixelSpacing[0] : 1.0;
+    plan.spacingGiven = pixelSpacing.size() == 2 && pixelSpacing[0] > 0.0 && pixelSpacing[1] > 0.0;
 
     double fallback = numberOr(valueOf(headers.scanner, first, kSpacingBetweenSlices), 0.0);
 
@@ -1150,6 +1161,7 @@ volume_loader::Result loadFile(const QString& path, const volume_loader::Progres
     // GDCM puts the spacing between the columns first.
     plan.spacing.x = image.GetSpacing(0) > 0.0 ? image.GetSpacing(0) : 1.0;
     plan.spacing.y = image.GetSpacing(1) > 0.0 ? image.GetSpacing(1) : 1.0;
+    plan.spacingGiven = image.GetSpacing(0) > 0.0 && image.GetSpacing(1) > 0.0;
 
     const double* cosines = image.GetDirectionCosines();
     const std::array<double, 6> orientation{cosines[0], cosines[1], cosines[2],
