@@ -482,19 +482,7 @@ void VolumeWindow::setupDocks()
     connect(view3d_, &Volume3DPanel::paletteChanged, this, choosePalette);
 #endif
 
-    connect(contrastControl_, &ContrastControl::windowChanged, this,
-            [this](const fluvel_ip::VoxelWindow& window)
-            {
-                showWindowText(window);
-
-                axialView_->setWindow(window);
-                coronalView_->setWindow(window);
-                sagittalView_->setWindow(window);
-                projectionView_->setWindow(window);
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-                view3d_->setWindow(window);
-#endif
-            });
+    connect(contrastControl_, &ContrastControl::windowChanged, this, &VolumeWindow::applyWindow);
 
     // Default layout, in the area on the left of the panel: the three slices in a column, and
     // the projection (the 3D view or the MIP) taking the rest of the width.
@@ -1607,6 +1595,19 @@ void VolumeWindow::setupController()
             });
 }
 
+void VolumeWindow::applyWindow(const fluvel_ip::VoxelWindow& window)
+{
+    showWindowText(window);
+
+    axialView_->setWindow(window);
+    coronalView_->setWindow(window);
+    sagittalView_->setWindow(window);
+    projectionView_->setWindow(window);
+#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
+    view3d_->setWindow(window);
+#endif
+}
+
 void VolumeWindow::showOrientation(const VolumeOrientation& orientation)
 {
     displayWidget_->setOrientation(orientation);
@@ -1693,19 +1694,23 @@ void VolumeWindow::showVolume(std::shared_ptr<const AnyVolume> volume,
     else
         cursor_->setShape(0, 0, 0);
 
-    // The views start with the default window of the volume: the control must show the same.
+    // The intensity window is a choice of the user, not a property of the volume: the same
+    // volume shown otherwise (another spacing, prepared or not) keeps it; a new volume starts
+    // with its default window.
     if (shown_ && !shown_->isEmpty())
     {
+        std::optional<fluvel_ip::VoxelWindow> kept;
+
+        if (keepPosition && hadVolume)
+            kept = contrastControl_->window();
+
         const auto [lowest, highest] = shown_->displayRange();
         contrastControl_->setLimits(lowest, highest, shown_->defaultWindow(),
-                                    shown_->type() != VoxelType::Float32, shown_->histogram());
+                                    shown_->type() != VoxelType::Float32, shown_->histogram(),
+                                    kept);
 
-        // No signal when the window does not change: the status bar is set here too.
-        showWindowText(contrastControl_->window());
-
-#ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
-        view3d_->setWindow(shown_->defaultWindow());
-#endif
+        // The control emits no signal here: the views and the status bar get the window.
+        applyWindow(contrastControl_->window());
     }
 
     // The views forget the segmentation of the previous volume: they get the last one again.

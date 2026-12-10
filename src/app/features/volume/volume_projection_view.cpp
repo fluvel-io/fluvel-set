@@ -527,7 +527,6 @@ void VolumeProjectionView::setVolume(std::shared_ptr<const AnyVolume> volume,
     orientation_ = orientation;
     reduced_.reset();
     projection_ = {};
-    window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
 
     // A segmentation belongs to the previous volume.
     phi_.reset();

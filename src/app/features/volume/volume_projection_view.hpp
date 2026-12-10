@@ -82,7 +82,8 @@ public:
     QWidget* controlsWidget() const;
 
     /// Gives the view the volume to display (shared, not copied), which lies as @p orientation
-    /// tells relative to the patient. The direction is kept.
+    /// tells relative to the patient. The direction and the intensity window are kept: the window
+    /// is not a property of the volume, the owner of the view gives it with setWindow().
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
     /// The volume lies otherwise relative to the patient: the image is made again, with the same

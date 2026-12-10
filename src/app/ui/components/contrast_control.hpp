@@ -7,6 +7,8 @@
 
 #include <QWidget>
 
+#include <optional>
+
 class QCheckBox;
 class QDoubleSpinBox;
 class QPushButton;
@@ -37,17 +39,19 @@ public:
     /**
      * @brief Sets the values the sliders can reach and the range shown by default.
      *
-     * The current range becomes @p defaultWindow. The control is disabled when
-     * @p lowest >= @p highest (nothing to adjust).
+     * The current range becomes @p window, or @p defaultWindow when none is given. The control is
+     * disabled when @p lowest >= @p highest (nothing to adjust). No signal is emitted.
      *
-     * @param lowest Smallest value to reach (widened to include @p defaultWindow).
-     * @param highest Largest value to reach (widened to include @p defaultWindow).
+     * @param lowest Smallest value to reach (widened to include the default and current ranges).
+     * @param highest Largest value to reach (widened to include the default and current ranges).
      * @param defaultWindow Range restored by the reset button.
      * @param integerValues True to show whole numbers (integer voxels).
      * @param histogram Number of voxels for each value, drawn above the slider.
+     * @param window Range to keep (the one chosen for the previous values of the same data).
      */
     void setLimits(double lowest, double highest, const fluvel_ip::VoxelWindow& defaultWindow,
-                   bool integerValues, const fluvel_ip::VoxelHistogram& histogram);
+                   bool integerValues, const fluvel_ip::VoxelHistogram& histogram,
+                   const std::optional<fluvel_ip::VoxelWindow>& window = std::nullopt);
 
     /// Range currently chosen.
     fluvel_ip::VoxelWindow window() const;

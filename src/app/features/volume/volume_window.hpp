@@ -142,6 +142,9 @@ private:
     /// Creates the controller of the session and shows what it sends.
     void setupController();
 
+    /// Gives the intensity window to the views and to the status bar.
+    void applyWindow(const fluvel_ip::VoxelWindow& window);
+
     /// Gives the new orientation of the volume to the views.
     void showOrientation(const VolumeOrientation& orientation);
 
@@ -181,8 +184,9 @@ private:
      *
      * @param volume The source volume, or the volume that the algorithm works on.
      * @param geometry Where it lies relative to the patient.
-     * @param keepPosition Put the cursor at the same place of the new volume (instead of its
-     *                     middle).
+     * @param keepPosition The same volume shown otherwise (another spacing, prepared or not): the
+     *                     cursor stays at the same place and the intensity window is kept,
+     *                     instead of the middle and the default window of a new volume.
      */
     void showVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
                     bool keepPosition);

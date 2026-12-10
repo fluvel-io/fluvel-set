@@ -116,18 +116,21 @@ ContrastControl::ContrastControl(QWidget* parent)
 
 void ContrastControl::setLimits(double lowest, double highest,
                                 const fluvel_ip::VoxelWindow& defaultWindow, bool integerValues,
-                                const fluvel_ip::VoxelHistogram& histogram)
+                                const fluvel_ip::VoxelHistogram& histogram,
+                                const std::optional<fluvel_ip::VoxelWindow>& window)
 {
+    const fluvel_ip::VoxelWindow current = window.value_or(defaultWindow);
+
     // The sliders must reach the default range too (0..255 for an 8-bit volume whose values
-    // only span a part of it).
-    lowest = std::min(lowest, defaultWindow.low);
-    highest = std::max(highest, defaultWindow.high);
+    // only span a part of it), and the range kept.
+    lowest = std::min({lowest, defaultWindow.low, current.low});
+    highest = std::max({highest, defaultWindow.high, current.high});
 
     lowest_ = lowest;
     highest_ = highest;
     integerValues_ = integerValues;
     default_ = defaultWindow;
-    current_ = defaultWindow;
+    current_ = current;
 
     const double span = highest - lowest;
 

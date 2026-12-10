@@ -225,7 +225,6 @@ void VolumeSliceView::setVolume(std::shared_ptr<const AnyVolume> volume,
     lastPixel_ = {-1, -1};
 
     const int count = volume_ ? volume_->sliceCount(axis_) : 0;
-    window_ = volume_ ? volume_->defaultWindow() : fluvel_ip::VoxelWindow{};
 
     // Block the signals so the display is refreshed only once, after the new range is set.
     slider_->blockSignals(true);

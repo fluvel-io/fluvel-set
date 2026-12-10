@@ -50,7 +50,8 @@ public:
     explicit VolumeSliceView(fluvel_ip::VolumeAxis axis, QWidget* parent = nullptr);
 
     /// Gives the view the volume to display (shared, not copied), which lies as @p orientation
-    /// tells relative to the patient. The slider goes to the middle.
+    /// tells relative to the patient. The slider goes to the middle. The intensity window is kept:
+    /// it is not a property of the volume, the owner of the view gives it with setWindow().
     void setVolume(std::shared_ptr<const AnyVolume> volume, const VolumeOrientation& orientation);
 
     /// The volume lies otherwise relative to the patient: the slice is shown again, at the same
