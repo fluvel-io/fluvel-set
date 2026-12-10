@@ -156,8 +156,10 @@ void Volume3DView::setOrientation(const VolumeOrientation& orientation)
 
     orientation_ = orientation;
 
-    // The frame of the volume is set with its texture.
-    volumeDirty_ = true;
+    // Only the signs of the axes change, given to the shader at each frame: the texture of the
+    // voxels is kept. A texture still to upload sets the frame itself.
+    if (volume_ && !volumeDirty_)
+        frame_ = volume_->renderFrame(orientation_);
 
     update();
 }
