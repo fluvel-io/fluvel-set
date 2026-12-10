@@ -53,6 +53,13 @@ VolumeOrientationDialog::VolumeOrientationDialog(const VolumeOrientation& orient
 
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+
+    // The height of the wrapped texts depends on the width of the dialog, which Qt does not take
+    // into account when it first sizes a window: it could open with the texts squeezed. A width
+    // of about 60 characters, then the height that the texts need at this width, avoid it.
+    setMinimumWidth(fontMetrics().averageCharWidth() * 60);
+    adjustSize();
+    setMinimumHeight(height());
 }
 
 VolumeOrientation VolumeOrientationDialog::orientation() const
