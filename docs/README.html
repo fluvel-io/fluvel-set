@@ -550,11 +550,12 @@ Qt is used only for visualization and interaction.</p>
 <h4>Desktop application<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
 <p>Additional dependencies:</p>
 <ul class="simple">
-<li><p>Qt6 (Core, Gui, Widgets, Multimedia, MultimediaWidgets, Svg, LinguistTools),
+<li><p>Qt6 (Core, Gui, Widgets, Svg, LinguistTools),
 Qt 6.7 or later (required for <code class="docutils literal notranslate"><span class="pre">QIcon::ThemeIcon</span></code>), tested with Qt 6.9 and 6.11</p></li>
 </ul>
 <p>Optional (see <a class="reference internal" href="#build-options"><span class="xref myst">Build options</span></a>):</p>
 <ul class="simple">
+<li><p>Qt Multimedia, for the video session (camera and media sources).</p></li>
 <li><p>Qt GuiPrivate and Qt Shader Tools (QRhi), for the 3D rendering of a volume.
 On Linux, GuiPrivate also needs <code class="docutils literal notranslate"><span class="pre">libxkbcommon</span></code> development files.</p></li>
 <li><p>zlib, to read the compressed (gzip) NRRD and MetaImage volumes.</p></li>
@@ -611,20 +612,20 @@ They are all <code class="docutils literal notranslate"><span class="pre">ON</sp
 <td><p>Qt Multimedia</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_MEDIA_SOURCE</span></code></p></td>
-<td><p>Video file source</p></td>
+<td><p>Media source: video file or network stream (HTTP, HLS, RTSP)</p></td>
 <td><p>Qt Multimedia</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_SESSION</span></code></p></td>
 <td><p>Volume session (slices, projection)</p></td>
-<td><p>zlib (optional)</p></td>
+<td><p>zlib, for the compressed volumes only</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_DICOM</span></code></p></td>
 <td><p>DICOM reading in the volume session</p></td>
-<td><p>GDCM</p></td>
+<td><p>GDCM, and the volume session</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VOLUME_RENDERING_3D</span></code></p></td>
 <td><p>3D rendering of a volume</p></td>
-<td><p>Qt GuiPrivate, Qt Shader Tools</p></td>
+<td><p>Qt GuiPrivate, Qt Shader Tools, and the volume session</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_VIDEO_EXPORT</span></code></p></td>
 <td><p>Video recording and export</p></td>
@@ -635,8 +636,11 @@ They are all <code class="docutils literal notranslate"><span class="pre">ON</sp
 </div>
 <p>A feature that is switched <code class="docutils literal notranslate"><span class="pre">ON</span></code> but whose library is not found is <strong>disabled with a
 CMake warning</strong>, so that the project still builds on a minimal setup (for example in
-Qt Creator). The 3D rendering is only available with the volume session, and the video
-window needs both video sources.</p>
+Qt Creator). Without zlib, the volume session is still built, but the compressed (gzip)
+NRRD and MetaImage volumes cannot be read.</p>
+<p>The video session is built as soon as one of the two video sources is <code class="docutils literal notranslate"><span class="pre">ON</span></code>. It is the only
+part of the application that uses Qt Multimedia: with both sources <code class="docutils literal notranslate"><span class="pre">OFF</span></code>, Qt Multimedia is
+not needed at all, and the video export (FFmpeg) still works in the other sessions.</p>
 <p><code class="docutils literal notranslate"><span class="pre">FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES</span></code> turns this warning into a configuration error.
 It is <code class="docutils literal notranslate"><span class="pre">ON</span></code> when the <code class="docutils literal notranslate"><span class="pre">CI</span></code> environment variable is set, and is passed explicitly by the
 repository workflows, which always build the complete application: a missing library
@@ -702,6 +706,16 @@ rank) and the larger value is kept.</p></li>
 <span class="w">    </span>-DFLUVEL_BUILD_BIND<span class="o">=</span>ON
 
 cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="application-tests">
+<h3>Application tests<a class="headerlink" href="#application-tests" title="Link to this heading">#</a></h3>
+<p>The C++ tests of the application (QtTest, in <code class="docutils literal notranslate"><span class="pre">tests/app</span></code>) are built with
+<code class="docutils literal notranslate"><span class="pre">-DFLUVEL_BUILD_TESTS=ON</span></code> and run by ctest. This script builds them in Debug, without the
+application, and runs them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/test_app.sh
 </pre></div>
 </div>
 </section>
@@ -796,6 +810,7 @@ widely used in research and academic software.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">Build options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-python-bindings">Build Python bindings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-everything">Build everything</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#application-tests">Application tests</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-data">🧪 Test data</a></li>

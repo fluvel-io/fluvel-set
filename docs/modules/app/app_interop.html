@@ -404,7 +404,107 @@ external dependencies and the core processing components.</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv46fluvel">
 <span id="_CPPv36fluvel"></span><span id="_CPPv26fluvel"></span><span id="fluvel"></span><span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel19imageViewFromQImageERK6QImage">
+<span id="_CPPv3N6fluvel19imageViewFromQImageERK6QImage"></span><span id="_CPPv2N6fluvel19imageViewFromQImageERK6QImage"></span><span id="fluvel::imageViewFromQImage__QImageCR"></span><span class="target" id="namespacefluvel_1afb7a3c7b80eed1456cdd13f33c895ead"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">imageViewFromQImage</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">img</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel19imageViewFromQImageERK6QImage" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create a non-owning ImageView from a QImage. </p>
+<p>This function provides a lightweight view over the pixel data stored in a QImage. No data copy is performed. The returned ImageView directly references the internal buffer of the QImage.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is intended for read-only usage in image processing pipelines. Modifying the underlying QImage while the view is in use may lead to undefined behavior. </p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The returned ImageView is only valid as long as the QImage remains alive and its data is not modified or reallocated.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> – Source QImage. </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The image must not be null and its format must be one of Grayscale8, RGB888, ARGB32 or RGB32 (see VideoProcessingThread::convertFrame()).</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ImageView referencing the QImage pixel data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip9ImageViewE">
+<span id="_CPPv3N6fluvel12toQImageCopyERKN9fluvel_ip9ImageViewE"></span><span id="_CPPv2N6fluvel12toQImageCopyERKN9fluvel_ip9ImageViewE"></span><span id="fluvel::toQImageCopy__fluvel_ip::ImageViewCR"></span><span class="target" id="namespacefluvel_1a97858c1d6782e290efd2392910f923af"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toQImageCopy</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip9ImageViewE" title="fluvel_ip::ImageView"><span class="n"><span class="pre">ImageView</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip9ImageViewE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert an ImageView to a QImage by performing a deep copy. </p>
+<p>This function allocates a new QImage and copies all pixel data from the provided ImageView. The resulting QImage owns its memory and is completely independent from the source.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is the safest conversion method. No lifetime constraints. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>view</strong> – Non-owning image view to convert. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage owning its internal buffer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14toQImageUnsafeERKN9fluvel_ip10ImageOwnerE">
+<span id="_CPPv3N6fluvel14toQImageUnsafeERKN9fluvel_ip10ImageOwnerE"></span><span id="_CPPv2N6fluvel14toQImageUnsafeERKN9fluvel_ip10ImageOwnerE"></span><span id="fluvel::toQImageUnsafe__fluvel_ip::ImageOwnerCR"></span><span class="target" id="namespacefluvel_1a9bedcb68c97221a2ae647c4aeb210a28"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toQImageUnsafe</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">img</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel14toQImageUnsafeERKN9fluvel_ip10ImageOwnerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert an ImageOwner to a QImage without copying (unsafe). </p>
+<p>The returned QImage directly references the memory owned by the ImageOwner. No data copy is performed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use this function only in performance-critical paths where lifetime is strictly controlled. </p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The caller must ensure that the ImageOwner outlives the QImage. Using this function incorrectly may lead to undefined behavior.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> – ImageOwner providing the underlying buffer. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage referencing external memory.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel14toQImageSharedENSt10shared_ptrIN9fluvel_ip10ImageOwnerEEE">
+<span id="_CPPv3N6fluvel14toQImageSharedENSt10shared_ptrIN9fluvel_ip10ImageOwnerEEE"></span><span id="_CPPv2N6fluvel14toQImageSharedENSt10shared_ptrIN9fluvel_ip10ImageOwnerEEE"></span><span id="fluvel::toQImageShared__std::shared_ptr:fluvel_ip::ImageOwner:"></span><span class="target" id="namespacefluvel_1ad2576014f27b13721502e0358828a936"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toQImageShared</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">img</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel14toQImageSharedENSt10shared_ptrIN9fluvel_ip10ImageOwnerEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert an ImageOwner to a QImage using shared ownership (safe zero-copy). </p>
+<p>This function avoids copying pixel data while ensuring safe lifetime management. The QImage references the underlying buffer and keeps it alive through a shared_ptr.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Suitable for multi-threaded or asynchronous pipelines. Provides zero-copy with safe lifetime management. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> – Shared pointer to the ImageOwner. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage referencing shared memory.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel20imageOwnerFromQImageERK6QImage">
+<span id="_CPPv3N6fluvel20imageOwnerFromQImageERK6QImage"></span><span id="_CPPv2N6fluvel20imageOwnerFromQImageERK6QImage"></span><span id="fluvel::imageOwnerFromQImage__QImageCR"></span><span class="target" id="namespacefluvel_1aaeef260d35b6a9f8f6ced3f9d653869c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">imageOwnerFromQImage</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">img</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel20imageOwnerFromQImageERK6QImage" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip10ImageOwnerE">
+<span id="_CPPv3N6fluvel12toQImageCopyERKN9fluvel_ip10ImageOwnerE"></span><span id="_CPPv2N6fluvel12toQImageCopyERKN9fluvel_ip10ImageOwnerE"></span><span id="fluvel::toQImageCopy__fluvel_ip::ImageOwnerCR"></span><span class="target" id="namespacefluvel_1a3f7126f1519ba0c59af2ac4d522c2764"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toQImageCopy</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../ip/ip_core.html#_CPPv4N9fluvel_ip10ImageOwnerE" title="fluvel_ip::ImageOwner"><span class="n"><span class="pre">ImageOwner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">owner</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip10ImageOwnerE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
@@ -531,7 +631,15 @@ external dependencies and the core processing components.</p>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv46fluvel"><code class="docutils literal notranslate"><span class="pre">fluvel</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv46fluvel"><code class="docutils literal notranslate"><span class="pre">fluvel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel19imageViewFromQImageERK6QImage"><code class="docutils literal notranslate"><span class="pre">imageViewFromQImage()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip9ImageViewE"><code class="docutils literal notranslate"><span class="pre">toQImageCopy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14toQImageUnsafeERKN9fluvel_ip10ImageOwnerE"><code class="docutils literal notranslate"><span class="pre">toQImageUnsafe()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel14toQImageSharedENSt10shared_ptrIN9fluvel_ip10ImageOwnerEEE"><code class="docutils literal notranslate"><span class="pre">toQImageShared()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel20imageOwnerFromQImageERK6QImage"><code class="docutils literal notranslate"><span class="pre">imageOwnerFromQImage()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12toQImageCopyERKN9fluvel_ip10ImageOwnerE"><code class="docutils literal notranslate"><span class="pre">toQImageCopy()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel8toQColorERKN9fluvel_ip6Rgb_ucE"><code class="docutils literal notranslate"><span class="pre">toQColor()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel7toRgbUcERK6QColor"><code class="docutils literal notranslate"><span class="pre">toRgbUc()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel7toRgbUcE4QRgb"><code class="docutils literal notranslate"><span class="pre">toRgbUc()</span></code></a></li>

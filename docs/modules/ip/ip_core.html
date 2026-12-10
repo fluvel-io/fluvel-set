@@ -1436,7 +1436,7 @@ Voxel (x, y, z) is stored at z * sliceStride + y * rowStride + x. The strides ar
 <dd><p>Axial slice (fixed z) as a view, without copy (8-bit volumes only). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Pre<span class="colon">:</span></dt>
-<dd class="field-odd"><p>!isEmpty() and 0 &lt;= z &lt; <a class="reference internal" href="#classfluvel__ip_1_1VolumeView_1a3031c00da8e26c4fb5533bfb4edf72f0"><span class="std std-ref">depth()</span></a></p>
+<dd class="field-odd"><p>!isEmpty() and 0 &lt;= z &lt; depth() </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1448,7 +1448,7 @@ Voxel (x, y, z) is stored at z * sliceStride + y * rowStride + x. The strides ar
 <p>The rows of the image are the axial slices, hence the stride equals <a class="reference internal" href="#classfluvel__ip_1_1VolumeView_1a2b935d9827f0b612a3716354cc85cd5d"><span class="std std-ref">sliceStride()</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Pre<span class="colon">:</span></dt>
-<dd class="field-odd"><p>!isEmpty() and 0 &lt;= y &lt; <a class="reference internal" href="#classfluvel__ip_1_1VolumeView_1a4ae0e67e0ccc68e4a0b424a6580594b8"><span class="std std-ref">height()</span></a></p>
+<dd class="field-odd"><p>!isEmpty() and 0 &lt;= y &lt; height() </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1459,7 +1459,7 @@ Voxel (x, y, z) is stored at z * sliceStride + y * rowStride + x. The strides ar
 <dd><p>Sagittal slice (fixed x), copied into a new image (8-bit volumes only). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Pre<span class="colon">:</span></dt>
-<dd class="field-odd"><p>!isEmpty() and 0 &lt;= x &lt; <a class="reference internal" href="#classfluvel__ip_1_1VolumeView_1adb1eb532060505a4770ba0c8ec507a03"><span class="std std-ref">width()</span></a></p>
+<dd class="field-odd"><p>!isEmpty() and 0 &lt;= x &lt; width() </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1622,7 +1622,7 @@ The volume is tightly packed: rowStride = width and sliceStride = width * height
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip11VolumeOwner9sliceDataEi">
 <span id="_CPPv3N9fluvel_ip11VolumeOwner9sliceDataEi"></span><span id="_CPPv2N9fluvel_ip11VolumeOwner9sliceDataEi"></span><span id="fluvel_ip::VolumeOwner::sliceData__i"></span><span class="target" id="classfluvel__ip_1_1VolumeOwner_1a00fbcc15128e334d4c555bf4eca26c00"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_5VoxelEN9fluvel_ip11VolumeOwnerE" title="fluvel_ip::VolumeOwner::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">sliceData</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip11VolumeOwner9sliceDataEi" title="Link to this definition">#</a><br /></dt>
 <dd><p>Pointer to the first voxel of the axial slice <code class="docutils literal notranslate"><span class="pre">z</span></code> (mutable). </p>
-<p>The slice holds <a class="reference internal" href="#classfluvel__ip_1_1VolumeOwner_1adb1eb532060505a4770ba0c8ec507a03"><span class="std std-ref">width()</span></a> * <a class="reference internal" href="#classfluvel__ip_1_1VolumeOwner_1a4ae0e67e0ccc68e4a0b424a6580594b8"><span class="std std-ref">height()</span></a> tightly packed voxels, row by row. </p>
+<p>The slice holds width() * height() tightly packed voxels, row by row. </p>
 </dd></dl>
 
 <dl class="cpp function">

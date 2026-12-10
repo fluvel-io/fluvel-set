@@ -6,9 +6,9 @@ flowchart TB
         Win["Windows<br/>wiring only"]
     end
 
-    Ctl["Controllers (ImageController, VideoController)<br/>orchestrate the session and prepare what is displayed"]
+    Ctl["Controllers (ImageController, VideoController, VolumeController,<br/>MaskComparisonController)<br/>orchestrate the session and prepare what is displayed"]
 
-    Exe["Execution (ImageProcessingWorker, VideoProcessingThread)<br/>run the algorithm outside the interface"]
+    Exe["Execution (ImageProcessingWorker, VideoProcessingThread,<br/>VolumeProcessingWorker, thread pool)<br/>run the algorithm outside the interface"]
 
     Algo["Fluvel IP (no Qt)<br/>filters, active contour, speed models, analysis"]
 

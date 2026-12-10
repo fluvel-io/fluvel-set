@@ -21,7 +21,11 @@ Controllers
 
 .. doxygenfile:: video_controller.hpp
 
+.. doxygenfile:: volume_controller.hpp
+
 .. doxygenfile:: capture_controller.hpp
+
+.. doxygenfile:: mask_comparison_controller.hpp
 
 
 Execution
@@ -85,6 +89,8 @@ Video Processing
 
 .. doxygenfile:: video_format_utils.hpp
 
+.. doxygenfile:: media_format_utils.hpp
+
 .. doxygenfile:: frame_rendering_utils.hpp
 
 .. doxygenfile:: frame_pipeline.hpp
@@ -133,13 +139,29 @@ Volumes
 
 .. doxygenfile:: any_volume.hpp
 
+.. doxygenfile:: volume_processing.hpp
+
+.. doxygenfile:: volume_drawing.hpp
+
+.. doxygenfile:: volume_geometry.hpp
+
+.. doxygenfile:: volume_contour.hpp
+
 .. doxygenfile:: volume_formats.hpp
+
+.. doxygenfile:: volume_axes.hpp
 
 .. doxygenfile:: volume_loader.hpp
 
 .. doxygenfile:: dicom_loader.hpp
 
 .. doxygenfile:: volume_writer.hpp
+
+.. doxygenfile:: raw_volume_store.hpp
+
+.. doxygenfile:: volume_geometry_store.hpp
+
+.. doxygenfile:: volume_store_fields.hpp
 
 .. doxygenfile:: volume_preprocess.hpp
 
@@ -152,6 +174,10 @@ Utilities
 .. doxygenfile:: qimage_utils.hpp
 
 .. doxygenfile:: file_utils.hpp
+
+.. doxygenfile:: per_file_store.hpp
+
+.. doxygenfile:: run_in_pool.hpp
 
 .. doxygenfile:: qcolor_utils.hpp
 

@@ -430,22 +430,29 @@ has acknowledged the previous one (back-pressure).</p></td>
 </tr>
 <tr class="row-even"><td><p>Volume session</p></td>
 <td><p>worker -&gt; display</p></td>
-<td><p><strong>Wait</strong> as in the image session. In the projection view, the images are
-<strong>latest wins</strong> and the shell of the segmentation is <strong>dropped</strong> to one
-every 100 ms.</p></td>
+<td><p><strong>Wait</strong> as in the image session, for the contour of each frame. The
+inside of the contour is <strong>dropped</strong> to one every 200 ms while the
+contour runs, and only sent when the 3D view shows it. In the projection
+view, the images are <strong>latest wins</strong> and the shell of the segmentation
+is <strong>dropped</strong> to one every 100 ms.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Settings preview</p></td>
+<tr class="row-odd"><td><p>Reading a volume or a mask, writing a mask</p></td>
+<td><p>GUI thread -&gt; thread of the pool</p></td>
+<td><p><strong>One at a time</strong>: a new reading during a reading is ignored; the
+reading in progress can be cancelled.</p></td>
+</tr>
+<tr class="row-even"><td><p>Settings preview</p></td>
 <td><p>window -&gt; worker</p></td>
 <td><p><strong>Latest wins</strong>: only the latest request is computed. Each request has
 a number, and an answer that no longer matches the last request is
 ignored.</p></td>
 </tr>
-<tr class="row-even"><td><p>Recording</p></td>
+<tr class="row-odd"><td><p>Recording</p></td>
 <td><p>GUI thread -&gt; encoder thread</p></td>
 <td><p><strong>Store</strong>: the buffer keeps the frames in memory and spills them to
 disk when its limit is reached, so no frame is lost.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Snapshot</p></td>
+<tr class="row-even"><td><p>Snapshot</p></td>
 <td><p>GUI thread -&gt; writer thread</p></td>
 <td><p><strong>Bounded queue</strong>: the files are written one at a time, in order.</p></td>
 </tr>
@@ -504,29 +511,163 @@ ignored, so it can never replace the current image.</p>
 </div></section>
 <section id="volume-session">
 <h2>Volume session<a class="headerlink" href="#volume-session" title="Link to this heading">#</a></h2>
+<p>The volume session is the most complex one: a volume is made of millions of
+voxels of a type known only when the file is read, it is shown in three slice
+views, a projection and a 3D view, each in the radiological convention whatever
+the orientation of the file, and its segmentation runs in 3D. The code is cut
+along these concerns, so that each part has one role.</p>
+<section id="layers">
+<h3>Layers<a class="headerlink" href="#layers" title="Link to this heading">#</a></h3>
+<div style="text-align:center;">
+  <a href="../../_static/volume_layers.svg" target="_blank">
+    <img src="../../_static/volume_layers.svg"
+         style="max-width:760px; width:100%; height:auto;">
+  </a>
+</div><div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fluvel IP (<code class="docutils literal notranslate"><span class="pre">volume_owner</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_display</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_rendering</span></code>,
+<code class="docutils literal notranslate"><span class="pre">volume_filters</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_noise</span></code>, active contour)</p></td>
+<td><p><strong>The algorithms</strong>, written once as templates on the voxel type, with no
+Qt.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AnyVolume</span></code></p></td>
+<td><p><strong>The data</strong>: voxels of any type (shared, never changed, so that threads
+read them at the same time), the spacing, and <strong>their statistics</strong>,
+computed once when the volume is built (range of the values, range worth
+showing, histogram, window shown by default). <code class="docutils literal notranslate"><span class="pre">visit()</span></code> reaches the
+typed voxels.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VolumeGeometry</span></code></p></td>
+<td><p><strong>Where the volume lies</strong> relative to the patient: orientation and
+origin. It is kept beside the volume, so that the orientation can change
+without a new volume.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">volume_processing</span></code></p></td>
+<td><p><strong>New volumes</strong> from a volume: downscale (mean or maximum), noise,
+filters, axial slab. <code class="docutils literal notranslate"><span class="pre">volume_preprocess</span></code> chains them before the
+segmentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume_drawing</span></code></p></td>
+<td><p><strong>The images of the views</strong>, from the volume and its orientation:
+slices and the mapping between their pixels and the voxels, projections
+and what goes over them (planes, shell of the segmentation), the 3D
+texture.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">volume_loader</span></code>, <code class="docutils literal notranslate"><span class="pre">dicom_loader</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_formats</span></code>,
+<code class="docutils literal notranslate"><span class="pre">volume_writer</span></code></p></td>
+<td><p><strong>Files</strong>: reading a volume with its geometry, writing a mask with the
+geometry of its volume.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">raw_volume_store</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_geometry_store</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_store_fields</span></code>
+(on <code class="docutils literal notranslate"><span class="pre">PerFileStore</span></code>)</p></td>
+<td><p><strong>Choices remembered per file</strong>: the parameters of a raw file, the
+orientation and the spacing chosen for a file or a folder.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VolumeController</span></code></p></td>
+<td><p><strong>The state of the session</strong>, with no widget: the volume loaded and the
+one shown, the geometry and the choices of the user, the loading, the
+segmentation, the export.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VolumeProcessingWorker</span></code></p></td>
+<td><p><strong>The segmentation</strong> in its own thread.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VolumeWindow</span></code> and the views</p></td>
+<td><p><strong>The view</strong>: the window connects the controller to the views and the
+panels; the views draw what they receive, through <code class="docutils literal notranslate"><span class="pre">volume_drawing</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="loading">
+<h3>Loading<a class="headerlink" href="#loading" title="Link to this heading">#</a></h3>
+<p>The files are read in a thread of the pool (<code class="docutils literal notranslate"><span class="pre">QPromise</span></code>, <code class="docutils literal notranslate"><span class="pre">QFuture</span></code>,
+<code class="docutils literal notranslate"><span class="pre">QFutureWatcher</span></code>, all in Qt Core), so the interface stays responsive on a
+large volume. The controller reports the start, the progress and the end; the
+window shows a progress dialog after a moment, whose Cancel stops the reading
+at its next slice, and keeps the volume of the session. One loading runs at a
+time. A folder is looked through in the pool too (the headers of a long DICOM
+series take a while), then, when several series can be opened, the choice is
+asked in the GUI thread before the series is read.</p>
+<p>The orientation and the spacing come from the file. When the file gives none,
+the volume is shown as stored, with a spacing of 1 along each axis. The user
+can change them in the display panel at any time: the volume is the same, only
+how it lies changes. The choice is remembered for the file or the folder and
+replaces what the file gives the next time it is opened; a raw file keeps them
+with its other parameters. A DICOM series never gets a remembered choice: its
+geometry is part of the standard and reliable.</p>
+<div style="text-align:center;">
+  <a href="../../_static/volume_loading_sequence.svg" target="_blank">
+    <img src="../../_static/volume_loading_sequence.svg"
+         style="max-width:760px; width:100%; height:auto;">
+  </a>
+</div></section>
+<section id="segmentation">
+<h3>Segmentation<a class="headerlink" href="#segmentation" title="Link to this heading">#</a></h3>
 <p>The volume worker follows the same principle as the image worker. It lives in
-its own thread, the window only posts commands to it, and the 3D active
-contour starts from the default ellipsoid of the volume. In interactive mode it
-publishes at most one level set every 16 ms and never computes ahead of the
-display: the window acknowledges each level set after showing it. In converge
-mode it runs at full speed and publishes only the final result. Each
-initialization has a number, so a level set that belongs to a previous volume
-is acknowledged and ignored.</p>
-<p>The window gives the level set to the three slice views and to the projection
-view. The projection (maximum intensity, depth, local maximum or surface) is
-computed in a thread of its own, so the window stays responsive while the
-volume is turned: a fast and coarse image is shown during the movement and the
-full one when the mouse is released, and the image of a direction that is no
-longer current is cancelled. The segmentation is drawn over the projection as a
-shell with its own depth buffer, in the GUI thread, from the last level set
-only: the ones that come in between are dropped, and nothing is computed while
-the shell is hidden.</p>
+its own thread, the controller only posts commands to it, and the 3D active
+contour starts from the default ellipsoid of the volume (or the one chosen in
+the settings), on the volume prepared for it (downscaled, with noise,
+filtered). In interactive mode it publishes at most one frame every 16 ms and
+never computes ahead of the display: the controller acknowledges each frame.
+In converge mode it runs at full speed and publishes only the final result.
+Each initialization has a number, so a result that belongs to a previous
+volume is ignored.</p>
+<p>A frame carries the two boundaries of the contour (Lin and Lout), as in the
+image and video sessions, not the level set: they are a few voxels thick, much
+smaller than the volume. The inside of the contour (one byte per voxel), which
+the 3D view draws and a mask is written from, is sent only when it is needed:
+each time the contour stops (initial contour, pause, step, end of the run), and
+while it runs at most every 200 ms if the 3D view is shown.</p>
+<p>The export of a mask asks the worker for the inside of the current state, so a
+mask written while the contour runs is the one of that moment. At the end of a
+run the worker keeps the inside of the end, since the contour starts again from
+the initial one. The inside is then brought to the size of the volume and
+written in a thread of the pool. An export whose volume was replaced meanwhile
+is refused.</p>
 <div style="text-align:center;">
   <a href="../../_static/volume_session_sequence.svg" target="_blank">
     <img src="../../_static/volume_session_sequence.svg"
          style="max-width:760px; width:100%; height:auto;">
   </a>
 </div></section>
+<section id="display">
+<h3>Display<a class="headerlink" href="#display" title="Link to this heading">#</a></h3>
+<p>The views get the volume and its orientation, and draw through
+<code class="docutils literal notranslate"><span class="pre">volume_drawing</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Slices</strong>: each view shows the slice of the shared cursor, with the
+boundaries of the contour over it. While the contour runs, a new contour
+comes at each frame: the view picks the points of its slice out of the
+boundaries when it draws. When the contour stops, the view sorts the points
+by slice once, so that moving through the slices only goes through the
+points of the slice shown.</p></li>
+<li><p><strong>Projection (MIP view)</strong>: the projection (maximum intensity, depth, local
+maximum or surface) is computed in a thread of its own, so the window stays
+responsive while the volume is turned: a fast and coarse image is shown
+during the movement and the full one when the mouse is released, and the
+image of a direction that is no longer current is cancelled. The
+segmentation is drawn over it as a shell with its own depth buffer, from the
+points of the boundaries of the last contour only: one every 100 ms while
+the contour runs, the others are dropped, and nothing is computed while the
+shell is hidden.</p></li>
+<li><p><strong>3D view</strong>: the volume is a 3D texture on the graphics card, and the inside
+of the contour a second one, drawn as a lit surface over the projection.</p></li>
+<li><p><strong>Intensity window</strong>: a choice of the user, kept when the same volume is shown
+otherwise (another spacing, the volume prepared for the segmentation); a new
+volume starts with its default window.</p></li>
+</ul>
+</section>
+</section>
 <section id="settings-preview">
 <h2>Settings preview<a class="headerlink" href="#settings-preview" title="Link to this heading">#</a></h2>
 <p>The settings dialog shows a preview of the image after the downscale and the
@@ -571,14 +712,19 @@ volume made of one image.</p>
 <section id="mask-comparison">
 <h2>Mask comparison<a class="headerlink" href="#mask-comparison" title="Link to this heading">#</a></h2>
 <p>The windows that compare two masks, one for the volumes and one for the images,
-share a base class. Opening a mask is done in the GUI thread (with a progress
-dialog for a volume) and checks that the two masks have the same grid. The
-measures (overlap and distances) can take a while on large masks, so they are
-computed in a thread of their own, created for each comparison: the button
-stays disabled until it ends, closing the window cancels it, and a result that
-no longer matches the masks (another mask has been opened meanwhile) is
-ignored. The image window also draws the two masks one over the other in three
-colors. The masks come from the snapshots (see Snapshot) or from other tools.</p>
+share a base class, which is the view, and a controller,
+<code class="docutils literal notranslate"><span class="pre">MaskComparisonController</span></code>, which holds the two masks. The controller reads a
+mask file in a thread of the pool, with a progress dialog shown by the window
+when it lasts and a Cancel that stops it, one reading at a time; the format is
+the one of the reader that each window gives it (volumes or images). It keeps
+a mask only when it has the same grid as the other one (size, spacing,
+orientation, origin), and otherwise tells the window why, which says it in its
+own words. The measures (overlap and distances) can take a while on large
+masks, so they are computed in a thread of the pool too: the button stays
+disabled until they end, closing the window stops them, and a result that no
+longer matches the masks (another mask has been opened meanwhile) is dropped.
+The image window also draws the two masks one over the other in three colors.
+The masks come from the snapshots (see Snapshot) or from other tools.</p>
 </section>
 <section id="recording">
 <h2>Recording<a class="headerlink" href="#recording" title="Link to this heading">#</a></h2>
@@ -786,7 +932,13 @@ apply to this dialog.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#threads-and-data-flow">Threads and data flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-session">Video session</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-session">Image session</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-session">Volume session</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-session">Volume session</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layers">Layers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loading">Loading</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentation">Segmentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#display">Display</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-preview">Settings preview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dicom">DICOM</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mask-comparison">Mask comparison</a></li>
