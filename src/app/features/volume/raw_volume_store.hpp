@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "per_file_store.hpp"
 #include "volume_loader.hpp"
 
 #include <QString>
@@ -22,11 +23,11 @@ namespace fluvel
  * The orientation is kept with them: it is chosen in the display panel of the volume window (see
  * VolumeController::setOrientation()), and the file opens with it again.
  *
- * The parameters are kept in a small INI file stored next to the other settings files, like the
- * playback positions of MediaResumeStore. A file is identified by a hash of its canonical path and
- * of its size, so the INI file holds no path. The modification time is not part of the identity:
- * copying or touching a raw file does not change its layout, and a file whose size changed would
- * not match the stored parameters anyway.
+ * The parameters are kept in a small INI file next to the other settings files (see
+ * PerFileStore), like the playback positions of MediaResumeStore. A file is identified by its
+ * canonical path and its size. The modification time is not part of the identity: copying or
+ * touching a raw file does not change its layout, and a file whose size changed would not match
+ * the stored parameters anyway.
  *
  * The store is a plain value type: every call opens, updates and closes the file.
  */
@@ -61,7 +62,7 @@ private:
     /// Key of a file in the INI file, empty when the file does not exist.
     [[nodiscard]] static QString keyFor(const QString& path);
 
-    QString filePath_;
+    PerFileStore store_;
 };
 
 } // namespace fluvel

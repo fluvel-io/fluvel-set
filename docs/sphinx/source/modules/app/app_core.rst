@@ -151,6 +151,12 @@ Volumes
 
 .. doxygenfile:: volume_writer.hpp
 
+.. doxygenfile:: raw_volume_store.hpp
+
+.. doxygenfile:: volume_geometry_store.hpp
+
+.. doxygenfile:: volume_store_fields.hpp
+
 .. doxygenfile:: volume_preprocess.hpp
 
 
@@ -162,6 +168,8 @@ Utilities
 .. doxygenfile:: qimage_utils.hpp
 
 .. doxygenfile:: file_utils.hpp
+
+.. doxygenfile:: per_file_store.hpp
 
 .. doxygenfile:: qcolor_utils.hpp
 

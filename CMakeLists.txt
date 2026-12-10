@@ -67,6 +67,14 @@ option(FLUVEL_ENABLE_VIDEO_EXPORT
        ON)
 
 # =========================
+# Tests
+# =========================
+
+option(FLUVEL_BUILD_TESTS
+       "Build the C++ tests of the application (QtTest, run by ctest; see tests/app)"
+       OFF)
+
+# =========================
 # Experimental UI options
 # =========================
 
@@ -128,6 +136,11 @@ if(FLUVEL_BUILD_APP)
     include(cmake/fluvel_qt.cmake)
     set(CMAKE_AUTOMOC_VERBOSE ON)
     add_subdirectory(src/app)
+
+    if(FLUVEL_BUILD_TESTS)
+        enable_testing()
+        add_subdirectory(tests/app)
+    endif()
 endif()
 
 message(STATUS

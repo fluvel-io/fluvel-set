@@ -369,6 +369,18 @@ cmake --build build
 
 ---
 
+### Application tests
+
+The C++ tests of the application (QtTest, in `tests/app`) are built with
+`-DFLUVEL_BUILD_TESTS=ON` and run by ctest. This script builds them in Debug, without the
+application, and runs them:
+
+```bash
+scripts/test_app.sh
+```
+
+---
+
 ## 🧪 Test data
 
 The sample data to test the reading of volumes is in `tests/data`. It holds no patient data and

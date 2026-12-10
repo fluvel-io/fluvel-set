@@ -101,8 +101,14 @@ jobs:
     needs: validate-release
     uses: ./.github/workflows/test-bindings.yml
 
+  # The application tests block it too.
+  app-tests:
+    needs: validate-release
+    uses: ./.github/workflows/test-app.yml
+    secrets: inherit
+
   publish:
-    needs: [prepare, tests]
+    needs: [prepare, tests, app-tests]
     runs-on: ubuntu-latest
 
     permissions:

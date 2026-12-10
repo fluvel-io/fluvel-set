@@ -243,6 +243,9 @@ set(app_src
     ${CORE_DIR}/file_utils.cpp
     ${CORE_DIR}/file_utils.hpp
 
+    ${CORE_DIR}/per_file_store.cpp
+    ${CORE_DIR}/per_file_store.hpp
+
     ${CORE_DIR}/qcolor_utils.cpp
     ${CORE_DIR}/qcolor_utils.hpp
 
@@ -336,6 +339,8 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_controller.hpp
         ${VOLUME_DIR}/volume_geometry_store.cpp
         ${VOLUME_DIR}/volume_geometry_store.hpp
+        ${VOLUME_DIR}/volume_store_fields.cpp
+        ${VOLUME_DIR}/volume_store_fields.hpp
         ${VOLUME_DIR}/volume_formats.cpp
         ${VOLUME_DIR}/volume_formats.hpp
         ${VOLUME_DIR}/mask_comparison_window.cpp

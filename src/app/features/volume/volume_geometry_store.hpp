@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "per_file_store.hpp"
 #include "volume_geometry.hpp"
 #include "volume_view.hpp"
 
@@ -27,9 +28,9 @@ namespace fluvel
  * remembered for it (see VolumeController). A raw file keeps them with its other parameters in
  * RawVolumeStore.
  *
- * They are kept in a small INI file next to the other settings files, like the parameters of
- * RawVolumeStore. A file is identified by a hash of its canonical path and of its size, a folder
- * by a hash of its canonical path, so the INI file holds no path.
+ * They are kept in a small INI file next to the other settings files (see PerFileStore), like
+ * the parameters of RawVolumeStore. A file is identified by its canonical path and its size, a
+ * folder by its canonical path.
  *
  * The store is a plain value type: every call opens, updates and closes the file.
  */
@@ -75,10 +76,7 @@ private:
     /// Key of a file or folder in the INI file, empty when it does not exist.
     [[nodiscard]] static QString keyFor(const QString& path);
 
-    /// Removes @p names of the entry of @p path, and the entry itself when nothing is left.
-    void forget(const QString& path, const QStringList& names) const;
-
-    QString filePath_;
+    PerFileStore store_;
 };
 
 } // namespace fluvel

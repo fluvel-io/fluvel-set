@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "per_file_store.hpp"
+
 #include <QString>
 #include <QUrl>
 #include <QtGlobal>
@@ -15,9 +17,10 @@ namespace fluvel
  * @brief Remembers the last playback position of seekable media.
  *
  * Positions are kept in a small INI file stored next to the other settings
- * files. A media is identified by a hash, so the file holds neither paths nor
- * titles. For a local file the hash covers the canonical path, the size and the
- * modification time, so a modified or moved file is not resumed by mistake.
+ * files (see PerFileStore). A media is identified by a hash, so the file holds
+ * neither paths nor titles. For a local file the hash covers the canonical
+ * path, the size and the modification time, so a modified or moved file is not
+ * resumed by mistake.
  *
  * The store is a plain value type: every call opens, updates and closes the
  * file. It is meant to be called from the main thread a few times per minute,
@@ -89,7 +92,7 @@ private:
     /// Returns the entry key of a media, or an empty string if it has none.
     [[nodiscard]] static QString keyFor(const QUrl& url);
 
-    QString filePath_;
+    PerFileStore store_;
 };
 
 } // namespace fluvel
