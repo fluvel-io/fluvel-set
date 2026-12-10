@@ -8,6 +8,7 @@
 #include "region_gray_speed_model.hpp"
 #include "speed_model.hpp"
 #include "volume_preprocess.hpp"
+#include "volume_processing.hpp"
 
 #include <QMetaObject>
 #include <QMutexLocker>
@@ -228,7 +229,8 @@ void VolumeProcessingWorker::initializeImpl()
     generation_ = request->generation;
 
     // The noise is relative to the range of the source volume, not of the downscaled one.
-    const auto noiseRange = request->volume ? request->volume->noiseRange() : std::pair{0.0, 0.0};
+    const auto noiseRange =
+        request->volume ? volume_processing::noiseRange(*request->volume) : std::pair{0.0, 0.0};
 
     // The start of the user is given in voxels of the source volume.
     sourceExtents_ = request->volume

@@ -14,6 +14,7 @@
 #include "pan_behavior.hpp"
 #include "point_layer.hpp"
 #include "volume_cursor.hpp"
+#include "volume_drawing.hpp"
 #include "volume_plane_style.hpp"
 
 #include <QGraphicsLineItem>
@@ -306,7 +307,8 @@ void VolumeSliceView::pick(const QPoint& pos)
     if (column < 0 || column >= columns_ || row < 0 || row >= rows_)
         return;
 
-    const auto voxel = volume_->voxelAt(orientation_, axis_, shownIndex_, column, row);
+    const auto voxel =
+        volume_drawing::voxelAt(*volume_, orientation_, axis_, shownIndex_, column, row);
 
     picking_ = true;
     cursor_->setPosition(voxel[0], voxel[1], voxel[2]);
@@ -361,7 +363,7 @@ void VolumeSliceView::setZoom(double zoom, bool fitted)
 QPointF VolumeSliceView::cursorScenePos() const
 {
     const auto [x, y, z] = cursor_->position();
-    const auto pixel = volume_->pixelOf(orientation_, axis_, x, y, z);
+    const auto pixel = volume_drawing::pixelOf(*volume_, orientation_, axis_, x, y, z);
 
     return {(pixel[0] + 0.5) * columnScale_, pixel[1] + 0.5};
 }
@@ -372,7 +374,7 @@ void VolumeSliceView::keepCursorVisible()
         return;
 
     const auto [x, y, z] = cursor_->position();
-    const auto pixel = volume_->pixelOf(orientation_, axis_, x, y, z);
+    const auto pixel = volume_drawing::pixelOf(*volume_, orientation_, axis_, x, y, z);
 
     // Only a move of the point inside this slice can take it out of the view.
     const bool moved = pixel != lastPixel_;
@@ -430,7 +432,7 @@ void VolumeSliceView::updateCrosshair()
         return;
 
     const auto [x, y, z] = cursor_->position();
-    const auto pixel = volume_->pixelOf(orientation_, axis_, x, y, z);
+    const auto pixel = volume_drawing::pixelOf(*volume_, orientation_, axis_, x, y, z);
 
     const double width = columns_ * columnScale_;
     const double height = rows_;
@@ -459,7 +461,8 @@ void VolumeSliceView::refresh()
 
     shownIndex_ = std::clamp(cursor_->sliceIndex(axis_), 0, volume_->sliceCount(axis_) - 1);
 
-    QImage image = toQImageCopy(volume_->sliceToGray8(orientation_, axis_, shownIndex_, window_));
+    QImage image = toQImageCopy(
+        volume_drawing::sliceToGray8(*volume_, orientation_, axis_, shownIndex_, window_));
     columns_ = image.width();
     rows_ = image.height();
 
@@ -651,7 +654,8 @@ void VolumeSliceView::refreshContour()
             const int vy = cut == 1 ? shownIndex_ : centerOf(1, p[1]);
             const int vz = cut == 2 ? shownIndex_ : centerOf(2, p[2]);
 
-            const auto [column, row] = volume_->pixelOf(orientation_, axis_, vx, vy, vz);
+            const auto [column, row] =
+                volume_drawing::pixelOf(*volume_, orientation_, axis_, vx, vy, vz);
 
             // The image is stretched along x when the voxels are not cubic.
             points.emplace_back((column + kPixelCenterOffset) * columnScale_,

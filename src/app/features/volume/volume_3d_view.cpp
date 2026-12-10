@@ -8,6 +8,7 @@
 
 #include "color_adapters.hpp"
 #include "compass_overlay.hpp"
+#include "volume_drawing.hpp"
 #include "volume_palette.hpp"
 #include "volume_plane_style.hpp"
 #include <QFile>
@@ -149,7 +150,7 @@ void Volume3DView::setOrientation(const VolumeOrientation& orientation)
     // Only the signs of the axes change, given to the shader at each frame: the texture of the
     // voxels is kept. A texture still to upload sets the frame itself.
     if (volume_ && !volumeDirty_)
-        frame_ = volume_->renderFrame(orientation_);
+        frame_ = volume_drawing::renderFrame(orientation_);
 
     update();
 }
@@ -336,7 +337,8 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     if (!(highest_ > lowest_))
         highest_ = lowest_ + 1.0;
 
-    const std::vector<std::uint16_t> voxels = volume_->toNormalizedU16(lowest_, highest_);
+    const std::vector<std::uint16_t> voxels =
+        volume_drawing::toNormalizedU16(*volume_, lowest_, highest_);
 
     texture_.reset(rhi()->newTexture(QRhiTexture::R16, w, h, d, 1, QRhiTexture::ThreeDimensional));
 
@@ -379,7 +381,7 @@ bool Volume3DView::uploadVolume(QRhiResourceUpdateBatch* updates)
     halfExtent_[1] = static_cast<float>(0.5 * sizeZ / longest);
     halfExtent_[2] = static_cast<float>(0.5 * sizeY / longest);
 
-    frame_ = volume_->renderFrame(orientation_);
+    frame_ = volume_drawing::renderFrame(orientation_);
 
     samples_ = std::clamp(std::max({w, h, d}), kMinSamples, kMaxSamples);
 

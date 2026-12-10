@@ -105,12 +105,14 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
             ${APP_DIR}/core/per_file_store.cpp
             ${APP_DIR}/features/volume/any_volume.cpp
             ${APP_DIR}/features/volume/dicom_loader.cpp
+            ${APP_DIR}/features/volume/volume_drawing.cpp
             ${APP_DIR}/features/volume/raw_volume_store.cpp
             ${APP_DIR}/features/volume/volume_controller.cpp
             ${APP_DIR}/features/volume/volume_formats.cpp
             ${APP_DIR}/features/volume/volume_geometry_store.cpp
             ${APP_DIR}/features/volume/volume_loader.cpp
             ${APP_DIR}/features/volume/volume_preprocess.cpp
+            ${APP_DIR}/features/volume/volume_processing.cpp
             ${APP_DIR}/features/volume/volume_processing_worker.cpp
             ${APP_DIR}/features/volume/volume_store_fields.cpp
             ${APP_DIR}/features/volume/volume_writer.cpp

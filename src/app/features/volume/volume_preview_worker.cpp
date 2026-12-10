@@ -5,7 +5,9 @@
 
 #include "elapsed_timer.hpp"
 #include "image_adapters.hpp"
+#include "volume_drawing.hpp"
 #include "volume_preprocess.hpp"
+#include "volume_processing.hpp"
 
 #include <QMetaObject>
 #include <QMutexLocker>
@@ -103,8 +105,8 @@ void VolumePreviewWorker::run()
 
     const auto window = volume->defaultWindow();
 
-    const QImage source = toQImageCopy(
-        volume->sliceToGray8(request->orientation, fluvel_ip::VolumeAxis::Axial, slice, window));
+    const QImage source = toQImageCopy(volume_drawing::sliceToGray8(
+        *volume, request->orientation, fluvel_ip::VolumeAxis::Axial, slice, window));
 
     const auto& config = request->config;
 
@@ -124,7 +126,7 @@ void VolumePreviewWorker::run()
     const int firstSlice = firstReduced * factor;
     const int lastSlice = std::min((lastReduced + 1) * factor, depth);
 
-    const auto slab = volume->axialSlab(firstSlice, lastSlice);
+    const auto slab = volume_processing::axialSlab(*volume, firstSlice, lastSlice);
 
     if (!slab)
     {
@@ -136,15 +138,15 @@ void VolumePreviewWorker::run()
     timer.start();
 
     // The strength of the noises comes from the whole volume.
-    const auto processed = preprocessVolume(slab, config, volume->noiseRange());
+    const auto processed = preprocessVolume(slab, config, volume_processing::noiseRange(*volume));
 
     const double elapsedSec = timer.elapsedSec();
 
     const int processedSlice = std::clamp(reducedSlice - firstReduced, 0, processed->depth() - 1);
 
     // The window of the source volume, so the two images can be compared.
-    const QImage result = toQImageCopy(processed->sliceToGray8(
-        request->orientation, fluvel_ip::VolumeAxis::Axial, processedSlice, window));
+    const QImage result = toQImageCopy(volume_drawing::sliceToGray8(
+        *processed, request->orientation, fluvel_ip::VolumeAxis::Axial, processedSlice, window));
 
     emit previewReady(request->id, source, result, elapsedSec);
 }

@@ -14,8 +14,10 @@
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
 #include "volume_cursor.hpp"
+#include "volume_drawing.hpp"
 #include "volume_palette.hpp"
 #include "volume_plane_style.hpp"
+#include "volume_processing.hpp"
 #include "volume_slice_view.hpp"
 
 #include <QCheckBox>
@@ -189,11 +191,12 @@ renderAntialiased(const AnyVolume& source, const VolumeOrientation& orientation,
                   const fluvel_ip::RenderOptions& options, int supersampling)
 {
     if (supersampling <= 1)
-        return source.renderProjection(orientation, camera, side, side, pixelSize, options);
+        return volume_drawing::renderProjection(source, orientation, camera, side, side, pixelSize,
+                                                options);
 
     const auto large =
-        source.renderProjection(orientation, camera, side * supersampling, side * supersampling,
-                                pixelSize / supersampling, options);
+        volume_drawing::renderProjection(source, orientation, camera, side * supersampling,
+                                         side * supersampling, pixelSize / supersampling, options);
 
     // A surface is black where there is nothing: its edge is softened by the mean. The other
     // modes keep the values of the rays that met the volume.
@@ -789,7 +792,7 @@ void VolumeProjectionView::requestImage(bool finalImage)
             // 1. The fast and coarse image, from a reduced copy when the volume is large.
             {
                 if (large && !reduced)
-                    reduced = volume->reducedByMaximum(cancel.get(), true);
+                    reduced = volume_processing::reducedByMaximum(*volume, cancel.get(), true);
 
                 if (cancelled())
                     return;
@@ -965,8 +968,9 @@ void VolumeProjectionView::updatePlanes()
                                                static_cast<std::uint8_t>(color.blue())};
         };
 
-        const auto pixels = volume_->renderPlanes(
-            orientation_, projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
+        const auto pixels = volume_drawing::renderPlanes(
+            *volume_, orientation_, projectionCamera_, geometry.side, geometry.side,
+            geometry.pixelSize,
             {static_cast<double>(cx), static_cast<double>(cy), static_cast<double>(cz)},
             {rgb(fluvel_ip::VolumeAxis::Sagittal), rgb(fluvel_ip::VolumeAxis::Coronal),
              rgb(fluvel_ip::VolumeAxis::Axial)},
@@ -1007,8 +1011,8 @@ void VolumeProjectionView::updatePlanes()
             p[b] = corner[1];
 
             const auto s =
-                volume_->projectPoint(orientation_, camera_, geometry.side, geometry.side,
-                                      geometry.pixelSize, p[0], p[1], p[2]);
+                volume_drawing::projectPoint(*volume_, orientation_, camera_, geometry.side,
+                                             geometry.side, geometry.pixelSize, p[0], p[1], p[2]);
             polygon << QPointF(s[0], s[1]);
         }
 
@@ -1157,8 +1161,8 @@ void VolumeProjectionView::updateContour()
 
     // The camera of the image shown: the shell must agree with it, not with a camera that has
     // moved since.
-    const auto pixels = volume_->renderVoxelSurface(
-        orientation_, projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
+    const auto pixels = volume_drawing::renderVoxelSurface(
+        *volume_, orientation_, projectionCamera_, geometry.side, geometry.side, geometry.pixelSize,
         contourVoxels_,
         {static_cast<std::uint8_t>(color.red()), static_cast<std::uint8_t>(color.green()),
          static_cast<std::uint8_t>(color.blue())},

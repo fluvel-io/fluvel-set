@@ -139,6 +139,10 @@ Volumes
 
 .. doxygenfile:: any_volume.hpp
 
+.. doxygenfile:: volume_processing.hpp
+
+.. doxygenfile:: volume_drawing.hpp
+
 .. doxygenfile:: volume_geometry.hpp
 
 .. doxygenfile:: volume_contour.hpp

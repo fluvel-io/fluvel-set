@@ -6,6 +6,7 @@
 #include "any_volume.hpp"
 #include "image_adapters.hpp"
 #include "volume_axes.hpp"
+#include "volume_drawing.hpp"
 #include "volume_formats.hpp"
 
 #include <QDirIterator>
@@ -1257,8 +1258,8 @@ ImageResult loadImage(const QString& path)
             axis = candidate;
     }
 
-    out.image = toQImageCopy(
-        volume.sliceToGray8(loaded.geometry.orientation, axis, 0, volume.defaultWindow()));
+    out.image = toQImageCopy(volume_drawing::sliceToGray8(volume, loaded.geometry.orientation, axis,
+                                                          0, volume.defaultWindow()));
     out.firstFrameOnly = volume.sliceCount(axis) > 1;
     out.reducedTo8Bits = volume.type() != VoxelType::UInt8;
 

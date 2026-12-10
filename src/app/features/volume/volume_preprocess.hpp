@@ -22,7 +22,7 @@ namespace fluvel
  * @param volume Volume to preprocess (the whole volume, or a part of it for a preview).
  * @param config Settings of the volume session.
  * @param noiseRange Range that gives the strength of the additive noises (see
- *                   AnyVolume::noiseRange()). It comes from the whole source volume, so the
+ *                   volume_processing::noiseRange()). It comes from the whole source volume, so the
  *                   noise of a part of a volume or of the downscaled volume is the same as the
  *                   one of the whole volume.
  * @param cancel Optional flag, checked between the steps and during the long filters.
