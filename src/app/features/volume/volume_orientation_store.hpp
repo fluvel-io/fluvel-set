@@ -17,7 +17,9 @@ namespace fluvel
  *
  * A file may give no orientation, or a wrong one: the user changes it after the loading (see
  * VolumeController::setOrientation()). When the same file or folder is opened again, its
- * orientation is the one chosen then, instead of the one of the file.
+ * orientation is the one chosen then, instead of the one of the file. DICOM is left out: its
+ * orientation is reliable, and a choice of the user is never remembered for it (see
+ * VolumeController).
  *
  * The orientations are kept in a small INI file next to the other settings files, like the
  * parameters of RawVolumeStore (which keeps the orientation of a raw file with its other
@@ -47,6 +49,9 @@ public:
 
     /// Remembers the orientation chosen for the file or folder.
     void save(const QString& path, const VolumeOrientation& orientation) const;
+
+    /// Forgets the orientation chosen for the file or folder: it opens with its own again.
+    void remove(const QString& path) const;
 
 private:
     /// Key of a file or folder in the INI file, empty when it does not exist.

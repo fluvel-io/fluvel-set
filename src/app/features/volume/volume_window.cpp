@@ -1546,9 +1546,10 @@ void VolumeWindow::setupController()
     connect(controller_, &VolumeController::volumeChanged, this,
             [this]
             {
-                displayWidget_->setOrientation(controller_->geometry().orientation);
-                displayWidget_->setOrientationSource(controller_->orientationGiven(),
+                // The source first: its presets name the orientation shown.
+                displayWidget_->setOrientationSource(controller_->fileOrientation(),
                                                      controller_->orientationRemembered());
+                displayWidget_->setOrientation(controller_->geometry().orientation);
             });
 
     // The orientation is set in the panel, looking at the views: it applies at once.

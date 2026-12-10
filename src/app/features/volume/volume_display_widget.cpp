@@ -169,8 +169,15 @@ void VolumeDisplayWidget::setOrientation(const VolumeOrientation& orientation)
     showingOrientation_ = false;
 }
 
-void VolumeDisplayWidget::setOrientationSource(bool givenByFile, bool remembered)
+void VolumeDisplayWidget::setOrientationSource(
+    const std::optional<VolumeOrientation>& fileOrientation, bool remembered)
 {
+    showingOrientation_ = true;
+    orientationFields_->setFileOrientation(fileOrientation);
+    showingOrientation_ = false;
+
+    const bool givenByFile = fileOrientation.has_value();
+
     orientationNote_->setText(givenByFile ? tr("The file gives an orientation.")
                                           : tr("The file gives no orientation: the volume is "
                                                "shown as stored."));

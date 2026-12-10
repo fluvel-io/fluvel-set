@@ -67,6 +67,15 @@ fluvel_ip::VolumeOwner<std::uint8_t> makeTestVolume(int size)
     return volume;
 }
 
+/// The orientation that a loaded file gives, if it gives one.
+std::optional<VolumeOrientation> fileOrientationOf(const volume_loader::Result& result)
+{
+    if (!result.orientationGiven)
+        return std::nullopt;
+
+    return result.geometry.orientation;
+}
+
 } // namespace
 
 VolumeController::VolumeController(const VolumeSessionSettings& session, QObject* parent)
@@ -254,8 +263,8 @@ bool VolumeController::loadDemoVolume()
 
     if (result.ok())
     {
-        replaceVolume(result.volume, result.geometry, {}, result.orientationGiven, SourceKind::None,
-                      {});
+        replaceVolume(result.volume, result.geometry, {}, fileOrientationOf(result),
+                      SourceKind::None, {});
         return true;
     }
 
@@ -282,6 +291,9 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
         return false;
     }
 
+    // Taken before the orientation chosen by the user replaces it.
+    const auto fileOrientation = fileOrientationOf(result);
+
     // The orientation that the user chose for this file or folder replaces the one it gives (a
     // raw file is loaded with the orientation of its parameters).
     if (kind == SourceKind::File || kind == SourceKind::Folder)
@@ -290,8 +302,7 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
             result.geometry.orientation = *chosen;
     }
 
-    replaceVolume(result.volume, result.geometry, sourceName, result.orientationGiven, kind,
-                  sourcePath);
+    replaceVolume(result.volume, result.geometry, sourceName, fileOrientation, kind, sourcePath);
 
     emit volumeOpened(sourceName, result.note);
     return true;
@@ -300,13 +311,13 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
 void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
                                  const VolumeGeometry& geometry, const QString& sourceName)
 {
-    replaceVolume(std::move(volume), geometry, sourceName, false, SourceKind::None, {});
+    replaceVolume(std::move(volume), geometry, sourceName, std::nullopt, SourceKind::None, {});
 }
 
 void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
                                      const VolumeGeometry& geometry, const QString& sourceName,
-                                     bool orientationGiven, SourceKind kind,
-                                     const QString& sourcePath)
+                                     const std::optional<VolumeOrientation>& fileOrientation,
+                                     SourceKind kind, const QString& sourcePath)
 {
     // A segmentation of the previous volume is abandoned, and its results are ignored.
     worker_->cancel();
@@ -317,7 +328,7 @@ void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
     sourceName_ = sourceName;
 
     // Known before volumeChanged(): the receivers show where the orientation comes from.
-    orientationGiven_ = orientationGiven;
+    fileOrientation_ = fileOrientation;
     sourceKind_ = kind;
     sourcePath_ = kind == SourceKind::None ? QString() : sourcePath;
 
@@ -409,7 +420,11 @@ void VolumeController::setOrientation(const VolumeOrientation& orientation)
     {
         case SourceKind::File:
         case SourceKind::Folder:
-            VolumeOrientationStore().save(sourcePath_, orientation);
+            // Back to the orientation of the file: nothing to remember any more.
+            if (orientation == fileOrientation_)
+                VolumeOrientationStore().remove(sourcePath_);
+            else
+                VolumeOrientationStore().save(sourcePath_, orientation);
             break;
 
         case SourceKind::Raw:

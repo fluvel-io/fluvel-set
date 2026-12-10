@@ -45,6 +45,15 @@ namespace fluvel
  *
  * The voxels (AnyVolume) never depend on the geometry (VolumeGeometry): the views receive both.
  *
+ * The orientation of a loaded volume is, in this order:
+ * - NRRD, MetaImage, NIfTI: the one chosen before for the file (VolumeOrientationStore), else the
+ *   one of the file, else as stored (the default VolumeOrientation, no axis flipped)
+ * - a folder of images or a multi-page file: the one chosen before, else as stored
+ * - a raw file: the one of its parameters, asked in RawVolumeDialog (RawVolumeStore)
+ * - DICOM: always the one of the file. The orientation of each image is part of the standard
+ *   (Image Orientation (Patient)) and reliable: a choice of the user applies to the session only,
+ *   is never remembered, and a DICOM file or series never opens with a remembered one.
+ *
  * @note This class is intended to run in the Qt main thread.
  */
 class VolumeController : public QObject
@@ -143,12 +152,12 @@ public:
         return sourceName_;
     }
 
-    /// True when the file gave the orientation of the volume (else it is shown as stored until
-    /// the user chooses one).
+    /// The orientation that the file gives, if it gives one (else the volume is shown as stored
+    /// until the user chooses one). It may differ from the orientation in force (see geometry()).
     [[nodiscard]]
-    bool orientationGiven() const noexcept
+    const std::optional<VolumeOrientation>& fileOrientation() const noexcept
     {
-        return orientationGiven_;
+        return fileOrientation_;
     }
 
     /// True when the orientation chosen with setOrientation() is remembered for the next opening
@@ -164,7 +173,8 @@ public:
      *
      * Only the display and the geometry of a written mask change: the voxels and the
      * segmentation, which works on their indices, are kept. The orientation is remembered for
-     * the file or folder of the volume (see orientationRemembered()).
+     * the file or folder of the volume (see orientationRemembered()); the orientation of the file
+     * (see fileOrientation()) forgets the one remembered.
      */
     void setOrientation(const VolumeOrientation& orientation);
 
@@ -275,10 +285,11 @@ private:
     bool takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
                     const QString& sourcePath);
 
-    /// See setVolume(), with where the volume comes from (see orientationGiven() and
+    /// See setVolume(), with where the volume comes from (see fileOrientation() and
     /// orientationRemembered()).
     void replaceVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
-                       const QString& sourceName, bool orientationGiven, SourceKind kind,
+                       const QString& sourceName,
+                       const std::optional<VolumeOrientation>& fileOrientation, SourceKind kind,
                        const QString& sourcePath);
 
     /// Asks the worker to prepare the segmentation of the volume.
@@ -296,7 +307,7 @@ private:
     std::shared_ptr<const AnyVolume> volume_;
     VolumeGeometry geometry_;
     QString sourceName_;
-    bool orientationGiven_{false};
+    std::optional<VolumeOrientation> fileOrientation_;
 
     /// The file or folder that the orientation is remembered for (empty: none), and its kind.
     QString sourcePath_;

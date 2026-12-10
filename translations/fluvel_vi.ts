@@ -2091,79 +2091,84 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::OrientationFields</name>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="45"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="76"/>
         <source>As stored</source>
         <translation>Như khi lưu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="46"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="78"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="47"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="80"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="82"/>
         <source>Custom</source>
         <translation>Tùy chỉnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="49"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
         <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>Phía của bệnh nhân mà mỗi trục của tệp hướng tới. Với Như khi lưu, không trục nào bị lật khi hiển thị. DICOM và ITK dùng LPS, 3D Slicer và NIfTI dùng RAS.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Left (L)</source>
         <translation>Trái (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Right (R)</source>
         <translation>Phải (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Back (P)</source>
         <translation>Sau (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Front (A)</source>
         <translation>Trước (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Feet (I)</source>
         <translation>Chân (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Head (S)</source>
         <translation>Đầu (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="56"/>
         <source>Orientation:</source>
         <translation>Hướng:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
         <source>x toward:</source>
         <translation>x hướng về:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
         <source>y toward:</source>
         <translation>y hướng về:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="60"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
         <source>z toward:</source>
         <translation>z hướng về:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="107"/>
+        <source>From the file (%1)</source>
+        <translation>Theo tệp (%1)</translation>
     </message>
 </context>
 <context>
@@ -3359,14 +3364,14 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
 <context>
     <name>fluvel::VolumeController</name>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="174"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="192"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="183"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="201"/>
         <source>No supported image found in this folder.</source>
         <translation>Không tìm thấy ảnh được hỗ trợ trong thư mục này.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="352"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="363"/>
         <source>No segmentation available.</source>
         <translation>Không có kết quả phân đoạn.</translation>
     </message>
@@ -3424,27 +3429,27 @@ Luồng của nguồn có thể đã dừng hoặc không còn khả dụng.</tr
         <translation>Hướng của khối</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="174"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="181"/>
         <source>The file gives an orientation.</source>
         <translation>Tệp có cho biết hướng.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="175"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
         <source>The file gives no orientation: the volume is shown as stored.</source>
         <translation>Tệp không cho biết hướng: khối được hiển thị như khi lưu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="180"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="187"/>
         <source>The choice is remembered for this volume and applied when it is opened again.</source>
         <translation>Lựa chọn được ghi nhớ cho khối này và áp dụng khi mở lại.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="189"/>
         <source>The choice is kept until another volume is opened.</source>
         <translation>Lựa chọn được giữ cho đến khi mở một khối khác.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="184"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="191"/>
         <source>Toward which side of the patient each axis of the volume goes. Only the display and the exported mask change: the segmentation is kept.</source>
         <translation>Phía của bệnh nhân mà mỗi trục của khối hướng tới. Chỉ phần hiển thị và mặt nạ xuất ra thay đổi: kết quả phân đoạn được giữ nguyên.</translation>
     </message>
@@ -3942,7 +3947,7 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="370"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1719"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1720"/>
         <source>Intensity window</source>
         <translation>Cửa sổ cường độ</translation>
     </message>
@@ -4077,8 +4082,8 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>Phân đoạn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1575"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1576"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1591"/>
         <source>Preparing the segmentation...</source>
         <translation>Đang chuẩn bị phân đoạn...</translation>
     </message>
@@ -4103,17 +4108,17 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>Thể tích</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1638"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1639"/>
         <source>Iteration %1</source>
         <translation>Lần lặp %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1643"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Lần lặp %1 (%2), %3 giây, trung bình bên trong %4, trung bình bên ngoài %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1581"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1582"/>
         <source>Segmentation failed: %1</source>
         <translation>Phân đoạn thất bại: %1</translation>
     </message>
@@ -4171,7 +4176,7 @@ Lăn con lăn để thu phóng, kéo nút giữa để dịch chuyển, kéo nú
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1739"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Giá trị: %4</translation>
     </message>

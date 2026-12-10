@@ -34,7 +34,9 @@ constexpr std::array<VolumeOrientation, 3> kPresets{
     VolumeOrientation{true, true, true},   // RAS
 };
 
+/// Codes of the items of the combo box (their data): a preset of kPresets is its index.
 constexpr int kCustom = static_cast<int>(kPresets.size());
+constexpr int kFromFile = -1;
 
 } // namespace
 
@@ -42,10 +44,7 @@ OrientationFields::OrientationFields(QFormLayout* form, QWidget* parent)
     : QObject(parent)
 {
     presetCombo_ = new QComboBox(parent);
-    presetCombo_->addItem(tr("As stored"));
-    presetCombo_->addItem(tr("DICOM (LPS)"));
-    presetCombo_->addItem(tr("RAS (3D Slicer, NIfTI)"));
-    presetCombo_->addItem(tr("Custom"));
+    fillPresets();
     presetCombo_->setToolTip(tr("Side of the patient toward which each axis of the file goes. "
                                 "As stored, no axis is flipped on display. DICOM and ITK use "
                                 "LPS, 3D Slicer and NIfTI use RAS."));
@@ -65,7 +64,63 @@ OrientationFields::OrientationFields(QFormLayout* form, QWidget* parent)
         connect(axis, &QComboBox::currentIndexChanged, this, &OrientationFields::updatePreset);
 
     // The first preset (as stored) gives the axes.
+    presetCombo_->setCurrentIndex(presetCombo_->findData(0));
     applyPreset();
+}
+
+QString OrientationFields::presetName(int code) const
+{
+    switch (code)
+    {
+        case 0:
+            return tr("As stored");
+        case 1:
+            return tr("DICOM (LPS)");
+        case 2:
+            return tr("RAS (3D Slicer, NIfTI)");
+        default:
+            return tr("Custom");
+    }
+}
+
+void OrientationFields::fillPresets()
+{
+    const QSignalBlocker block(presetCombo_);
+    presetCombo_->clear();
+
+    // The orientation of the file comes first, with the convention it matches.
+    if (fileOrientation_.has_value())
+    {
+        int match = kCustom;
+
+        for (std::size_t i = 0; i < kPresets.size(); ++i)
+        {
+            if (kPresets[i] == *fileOrientation_)
+                match = static_cast<int>(i);
+        }
+
+        // The short name of the convention: the item stays narrow.
+        const QString convention = match == 1   ? QStringLiteral("LPS")
+                                   : match == 2 ? QStringLiteral("RAS")
+                                                : presetName(match);
+
+        presetCombo_->addItem(tr("From the file (%1)").arg(convention), kFromFile);
+    }
+
+    for (int code = 0; code <= kCustom; ++code)
+        presetCombo_->addItem(presetName(code), code);
+}
+
+void OrientationFields::setFileOrientation(const std::optional<VolumeOrientation>& orientation)
+{
+    if (orientation == fileOrientation_)
+        return;
+
+    fileOrientation_ = orientation;
+    fillPresets();
+
+    // The axes are kept: only the preset that names them may change.
+    selectPreset();
 }
 
 VolumeOrientation OrientationFields::orientation() const
@@ -92,12 +147,16 @@ void OrientationFields::setOrientation(const VolumeOrientation& orientation)
 
 void OrientationFields::applyPreset()
 {
-    const int index = presetCombo_->currentIndex();
+    const int code = presetCombo_->currentData().toInt();
 
-    if (index < 0 || index >= kCustom)
-        return;
+    VolumeOrientation preset;
 
-    const VolumeOrientation& preset = kPresets[static_cast<std::size_t>(index)];
+    if (code == kFromFile && fileOrientation_.has_value())
+        preset = *fileOrientation_;
+    else if (code >= 0 && code < kCustom)
+        preset = kPresets[static_cast<std::size_t>(code)];
+    else
+        return; // Custom: the axes are set by hand.
 
     {
         // The axes are set together: each change would otherwise select the preset again.
@@ -113,22 +172,33 @@ void OrientationFields::applyPreset()
     emit orientationChanged();
 }
 
-void OrientationFields::updatePreset()
+void OrientationFields::selectPreset()
 {
     const VolumeOrientation current = orientation();
-    int index = kCustom;
 
-    for (std::size_t i = 0; i < kPresets.size(); ++i)
+    // The orientation of the file is named as such, before the preset it matches.
+    int code = kCustom;
+
+    if (fileOrientation_.has_value() && *fileOrientation_ == current)
     {
-        if (kPresets[i] == current)
-            index = static_cast<int>(i);
+        code = kFromFile;
+    }
+    else
+    {
+        for (std::size_t i = 0; i < kPresets.size(); ++i)
+        {
+            if (kPresets[i] == current)
+                code = static_cast<int>(i);
+        }
     }
 
-    {
-        const QSignalBlocker block(presetCombo_);
-        presetCombo_->setCurrentIndex(index);
-    }
+    const QSignalBlocker block(presetCombo_);
+    presetCombo_->setCurrentIndex(presetCombo_->findData(code));
+}
 
+void OrientationFields::updatePreset()
+{
+    selectPreset();
     emit orientationChanged();
 }
 

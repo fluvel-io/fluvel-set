@@ -2091,79 +2091,84 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::OrientationFields</name>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="45"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="76"/>
         <source>As stored</source>
         <translation>按存储方式</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="46"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="78"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="47"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="80"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="82"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="49"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
         <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>文件的每个轴所朝向的患者一侧。按存储方式时，显示时不翻转任何轴。DICOM 和 ITK 使用 LPS，3D Slicer 和 NIfTI 使用 RAS。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Left (L)</source>
         <translation>左 (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Right (R)</source>
         <translation>右 (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Back (P)</source>
         <translation>后 (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Front (A)</source>
         <translation>前 (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Feet (I)</source>
         <translation>足 (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Head (S)</source>
         <translation>头 (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="56"/>
         <source>Orientation:</source>
         <translation>方向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
         <source>x toward:</source>
         <translation>x 朝向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
         <source>y toward:</source>
         <translation>y 朝向：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="60"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
         <source>z toward:</source>
         <translation>z 朝向：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="107"/>
+        <source>From the file (%1)</source>
+        <translation>来自文件 (%1)</translation>
     </message>
 </context>
 <context>
@@ -3359,14 +3364,14 @@ The source stream may have stalled or become unavailable.</source>
 <context>
     <name>fluvel::VolumeController</name>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="174"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="192"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="183"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="201"/>
         <source>No supported image found in this folder.</source>
         <translation>此文件夹中未找到受支持的图像。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="352"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="363"/>
         <source>No segmentation available.</source>
         <translation>没有可用的分割结果。</translation>
     </message>
@@ -3424,27 +3429,27 @@ The source stream may have stalled or become unavailable.</source>
         <translation>体数据方向</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="174"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="181"/>
         <source>The file gives an orientation.</source>
         <translation>文件给出了方向。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="175"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
         <source>The file gives no orientation: the volume is shown as stored.</source>
         <translation>文件未给出方向：体数据按存储方式显示。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="180"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="187"/>
         <source>The choice is remembered for this volume and applied when it is opened again.</source>
         <translation>此选择会针对该体数据记住，并在再次打开时应用。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="189"/>
         <source>The choice is kept until another volume is opened.</source>
         <translation>此选择会保留到打开另一个体数据为止。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="184"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="191"/>
         <source>Toward which side of the patient each axis of the volume goes. Only the display and the exported mask change: the segmentation is kept.</source>
         <translation>体数据每个轴朝向的患者一侧。只有显示和导出的掩膜会改变：分割结果保留。</translation>
     </message>
@@ -3942,7 +3947,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="370"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1719"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1720"/>
         <source>Intensity window</source>
         <translation>强度窗口</translation>
     </message>
@@ -4077,8 +4082,8 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>分割</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1575"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1576"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1591"/>
         <source>Preparing the segmentation...</source>
         <translation>正在准备分割……</translation>
     </message>
@@ -4103,17 +4108,17 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>体数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1638"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1639"/>
         <source>Iteration %1</source>
         <translation>迭代 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1643"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>迭代 %1（%2），%3 秒，内部均值 %4，外部均值 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1581"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1582"/>
         <source>Segmentation failed: %1</source>
         <translation>分割失败：%1</translation>
     </message>
@@ -4171,7 +4176,7 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1739"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>体素 (%1, %2, %3)   值：%4</translation>
     </message>

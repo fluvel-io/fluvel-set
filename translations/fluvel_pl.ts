@@ -2091,79 +2091,84 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::OrientationFields</name>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="45"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="76"/>
         <source>As stored</source>
         <translation>Tak jak zapisano</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="46"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="78"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="47"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="80"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="82"/>
         <source>Custom</source>
         <translation>Niestandardowa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="49"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
         <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>Strona pacjenta, w którą biegnie każda oś pliku. Tak jak zapisano: żadna oś nie jest odwracana przy wyświetlaniu. DICOM i ITK używają LPS, 3D Slicer i NIfTI używają RAS.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Left (L)</source>
         <translation>Lewo (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Right (R)</source>
         <translation>Prawo (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Back (P)</source>
         <translation>Tył (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Front (A)</source>
         <translation>Przód (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Feet (I)</source>
         <translation>Stopy (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Head (S)</source>
         <translation>Głowa (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="56"/>
         <source>Orientation:</source>
         <translation>Orientacja:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
         <source>x toward:</source>
         <translation>x w kierunku:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
         <source>y toward:</source>
         <translation>y w kierunku:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="60"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
         <source>z toward:</source>
         <translation>z w kierunku:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="107"/>
+        <source>From the file (%1)</source>
+        <translation>Z pliku (%1)</translation>
     </message>
 </context>
 <context>
@@ -3359,14 +3364,14 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
 <context>
     <name>fluvel::VolumeController</name>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="174"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="192"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="183"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="201"/>
         <source>No supported image found in this folder.</source>
         <translation>W tym folderze nie znaleziono obsługiwanych obrazów.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="352"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="363"/>
         <source>No segmentation available.</source>
         <translation>Brak dostępnej segmentacji.</translation>
     </message>
@@ -3424,27 +3429,27 @@ Strumień źródła mógł zostać zatrzymany lub przestać być dostępny.</tra
         <translation>Orientacja wolumenu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="174"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="181"/>
         <source>The file gives an orientation.</source>
         <translation>Plik podaje orientację.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="175"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
         <source>The file gives no orientation: the volume is shown as stored.</source>
         <translation>Plik nie podaje orientacji: wolumen jest wyświetlany tak, jak zapisano.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="180"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="187"/>
         <source>The choice is remembered for this volume and applied when it is opened again.</source>
         <translation>Wybór jest zapamiętywany dla tego wolumenu i stosowany przy ponownym otwarciu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="189"/>
         <source>The choice is kept until another volume is opened.</source>
         <translation>Wybór obowiązuje do otwarcia innego wolumenu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="184"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="191"/>
         <source>Toward which side of the patient each axis of the volume goes. Only the display and the exported mask change: the segmentation is kept.</source>
         <translation>Strona pacjenta, w którą biegnie każda oś wolumenu. Zmienia się tylko wyświetlanie i eksportowana maska: segmentacja zostaje zachowana.</translation>
     </message>
@@ -3942,7 +3947,7 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="370"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1719"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1720"/>
         <source>Intensity window</source>
         <translation>Okno intensywności</translation>
     </message>
@@ -4077,8 +4082,8 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
         <translation>Segmentacja</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1575"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1576"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1591"/>
         <source>Preparing the segmentation...</source>
         <translation>Przygotowywanie segmentacji...</translation>
     </message>
@@ -4103,17 +4108,17 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
         <translation>Wolumin</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1638"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1639"/>
         <source>Iteration %1</source>
         <translation>Iteracja %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1643"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Iteracja %1 (%2), %3 s, średnia wewnątrz %4, średnia na zewnątrz %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1581"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1582"/>
         <source>Segmentation failed: %1</source>
         <translation>Segmentacja nie powiodła się: %1</translation>
     </message>
@@ -4171,7 +4176,7 @@ Kółko – powiększanie, przeciągnięcie środkowym przyciskiem – przesuwan
         <translation>Anuluj</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1739"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Woksel (%1, %2, %3)   Wartość: %4</translation>
     </message>

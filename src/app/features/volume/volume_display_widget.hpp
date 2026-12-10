@@ -10,6 +10,8 @@
 
 #include <QWidget>
 
+#include <optional>
+
 class QGroupBox;
 class QLabel;
 
@@ -59,10 +61,12 @@ public:
     /**
      * @brief Tells where the orientation of the volume comes from.
      *
-     * @param givenByFile True when the file gave the orientation.
+     * @param fileOrientation The orientation that the file gives, if it gives one: "From the
+     *                        file" brings it back.
      * @param remembered True when a choice is remembered for the file or folder.
      */
-    void setOrientationSource(bool givenByFile, bool remembered);
+    void setOrientationSource(const std::optional<VolumeOrientation>& fileOrientation,
+                              bool remembered);
 
 signals:
     /// Emitted when the configuration changes, with the whole configuration.

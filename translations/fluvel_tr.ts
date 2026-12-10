@@ -2091,79 +2091,84 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::OrientationFields</name>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="45"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="76"/>
         <source>As stored</source>
         <translation>Saklandığı gibi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="46"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="78"/>
         <source>DICOM (LPS)</source>
         <translation>DICOM (LPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="47"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="80"/>
         <source>RAS (3D Slicer, NIfTI)</source>
         <translation>RAS (3D Slicer, NIfTI)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="82"/>
         <source>Custom</source>
         <translation>Özel</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="49"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="48"/>
         <source>Side of the patient toward which each axis of the file goes. As stored, no axis is flipped on display. DICOM and ITK use LPS, 3D Slicer and NIfTI use RAS.</source>
         <translation>Dosyanın her ekseninin yöneldiği hasta tarafı. Saklandığı gibi seçeneğinde görüntülemede hiçbir eksen çevrilmez. DICOM ve ITK LPS, 3D Slicer ve NIfTI RAS kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Left (L)</source>
         <translation>Sol (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="52"/>
         <source>Right (R)</source>
         <translation>Sağ (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Back (P)</source>
         <translation>Arka (P)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="53"/>
         <source>Front (A)</source>
         <translation>Ön (A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Feet (I)</source>
         <translation>Ayaklar (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="55"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="54"/>
         <source>Head (S)</source>
         <translation>Baş (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="56"/>
         <source>Orientation:</source>
         <translation>Yönelim:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="57"/>
         <source>x toward:</source>
         <translation>x yönü:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="58"/>
         <source>y toward:</source>
         <translation>y yönü:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/orientation_fields.cpp" line="60"/>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="59"/>
         <source>z toward:</source>
         <translation>z yönü:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/volume/orientation_fields.cpp" line="107"/>
+        <source>From the file (%1)</source>
+        <translation>Dosyadan (%1)</translation>
     </message>
 </context>
 <context>
@@ -3359,14 +3364,14 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
 <context>
     <name>fluvel::VolumeController</name>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="174"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="192"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="183"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="201"/>
         <source>No supported image found in this folder.</source>
         <translation>Bu klasörde desteklenen görüntü bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="342"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="352"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="353"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="363"/>
         <source>No segmentation available.</source>
         <translation>Kullanılabilir segmentasyon yok.</translation>
     </message>
@@ -3424,27 +3429,27 @@ Kaynağın akışı durmuş veya artık kullanılamıyor olabilir.</translation>
         <translation>Hacmin yönelimi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="174"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="181"/>
         <source>The file gives an orientation.</source>
         <translation>Dosya bir yönelim belirtiyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="175"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
         <source>The file gives no orientation: the volume is shown as stored.</source>
         <translation>Dosya yönelim belirtmiyor: hacim saklandığı gibi gösteriliyor.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="180"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="187"/>
         <source>The choice is remembered for this volume and applied when it is opened again.</source>
         <translation>Seçim bu hacim için hatırlanır ve yeniden açıldığında uygulanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="182"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="189"/>
         <source>The choice is kept until another volume is opened.</source>
         <translation>Seçim başka bir hacim açılana kadar korunur.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="184"/>
+        <location filename="../src/app/features/volume/volume_display_widget.cpp" line="191"/>
         <source>Toward which side of the patient each axis of the volume goes. Only the display and the exported mask change: the segmentation is kept.</source>
         <translation>Hacmin her ekseninin yöneldiği hasta tarafı. Yalnızca görüntü ve dışa aktarılan maske değişir: bölütleme korunur.</translation>
     </message>
@@ -3942,7 +3947,7 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="370"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1719"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1720"/>
         <source>Intensity window</source>
         <translation>Yoğunluk penceresi</translation>
     </message>
@@ -4077,8 +4082,8 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <translation>Bölütleme</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1575"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1576"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1591"/>
         <source>Preparing the segmentation...</source>
         <translation>Bölütleme hazırlanıyor...</translation>
     </message>
@@ -4103,17 +4108,17 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <translation>Hacim</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1638"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1639"/>
         <source>Iteration %1</source>
         <translation>Yineleme %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1642"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1643"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Yineleme %1 (%2), %3 sn, iç ortalama %4, dış ortalama %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1581"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1582"/>
         <source>Segmentation failed: %1</source>
         <translation>Bölütleme başarısız: %1</translation>
     </message>
@@ -4171,7 +4176,7 @@ Tekerlek yakınlaştırır, orta tuşla sürükleme kaydırır, sağ tuşla sür
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1738"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1739"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voksel (%1, %2, %3)   Değer: %4</translation>
     </message>

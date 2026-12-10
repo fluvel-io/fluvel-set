@@ -113,4 +113,15 @@ void VolumeOrientationStore::save(const QString& path, const VolumeOrientation& 
     prune(settings);
 }
 
+void VolumeOrientationStore::remove(const QString& path) const
+{
+    const QString key = keyFor(path);
+
+    if (key.isEmpty())
+        return;
+
+    QSettings settings(filePath_, QSettings::IniFormat);
+    settings.remove(key);
+}
+
 } // namespace fluvel
