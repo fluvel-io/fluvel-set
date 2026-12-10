@@ -5,8 +5,11 @@
 
 #include "color_adapters.hpp"
 #include "color_selector_widget.hpp"
+#include "orientation_fields.hpp"
 
+#include <QFormLayout>
 #include <QGroupBox>
+#include <QLabel>
 #include <QRadioButton>
 #include <QVBoxLayout>
 
@@ -76,13 +79,34 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
     backgroundGroup_->setLayout(backgroundLayout);
     backgroundGroup_->setEnabled(false); // until the window tells that the volume is downscaled
 
-    // The volume comes first, as the image in the image and video windows, then the contours that
-    // are drawn over it. The widget is a part of the display panel, which has its own margins.
+    // The orientation is set by looking at the views: each change applies at once.
+    auto* orientationForm = new QFormLayout;
+    orientationFields_ = new OrientationFields(orientationForm, this);
+
+    orientationNote_ = new QLabel(this);
+    orientationNote_->setWordWrap(true);
+    orientationNote_->setEnabled(false); // Secondary text, shown dimmed.
+    orientationForm->addRow(orientationNote_);
+
+    orientationGroup_ = new QGroupBox(tr("Orientation of the volume"));
+    orientationGroup_->setLayout(orientationForm);
+
+    // How the volume is shown comes first (its orientation, then which volume), as the image in
+    // the image and video windows, then the contours that are drawn over it. The widget is a part
+    // of the display panel, which has its own margins.
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(orientationGroup_);
     layout->addWidget(backgroundGroup_);
     layout->addWidget(outerGroup);
     layout->addWidget(innerGroup);
+
+    connect(orientationFields_, &OrientationFields::orientationChanged, this,
+            [this]
+            {
+                if (!showingOrientation_)
+                    emit orientationChosen(orientationFields_->orientation());
+            });
 
     connect(sourceRadio, &QRadioButton::toggled, this,
             [this](bool checked)
@@ -136,6 +160,31 @@ VolumeDisplayWidget::VolumeDisplayWidget(const DisplayConfig& config, QWidget* p
 void VolumeDisplayWidget::setPreprocessingAvailable(bool available)
 {
     backgroundGroup_->setEnabled(available);
+}
+
+void VolumeDisplayWidget::setOrientation(const VolumeOrientation& orientation)
+{
+    showingOrientation_ = true;
+    orientationFields_->setOrientation(orientation);
+    showingOrientation_ = false;
+}
+
+void VolumeDisplayWidget::setOrientationSource(bool givenByFile, bool remembered)
+{
+    orientationNote_->setText(givenByFile ? tr("The file gives an orientation.")
+                                          : tr("The file gives no orientation: the volume is "
+                                               "shown as stored."));
+
+    // What a change does, and whether it lasts.
+    const QString lasting = remembered
+                                ? tr("The choice is remembered for this volume and applied when "
+                                     "it is opened again.")
+                                : tr("The choice is kept until another volume is opened.");
+
+    orientationGroup_->setToolTip(tr("Toward which side of the patient each axis of the volume "
+                                     "goes. Only the display and the exported mask change: the "
+                                     "segmentation is kept.") +
+                                  QLatin1Char(' ') + lasting);
 }
 
 } // namespace fluvel

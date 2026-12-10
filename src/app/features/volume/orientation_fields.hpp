@@ -15,14 +15,14 @@ namespace fluvel
 {
 
 /**
- * @brief Fields that choose the orientation of a volume, added to the form of a dialog.
+ * @brief Fields that choose the orientation of a volume, added to a form.
  *
  * A preset (as stored, DICOM, RAS) and one combo box per axis, which tells toward which side of
  * the patient the axis goes. A preset fills the three axes; changing an axis by hand selects the
  * preset it matches, or "Custom", so that the convention in force is always visible.
  *
- * Used by the dialog of a raw file, which says nothing about its orientation, and by the dialog
- * that changes the orientation of the volume shown.
+ * Used by the dialog of a raw file, which says nothing about its orientation, and by the display
+ * panel of the volume window, where the orientation of the volume shown changes at once.
  */
 class OrientationFields : public QObject
 {
@@ -32,8 +32,8 @@ public:
     /**
      * @brief Adds the rows of the fields to @p form.
      *
-     * @param form Form of the dialog.
-     * @param parent Widget that owns the combo boxes (the dialog).
+     * @param form Form that receives the rows.
+     * @param parent Widget that owns the combo boxes.
      */
     OrientationFields(QFormLayout* form, QWidget* parent);
 

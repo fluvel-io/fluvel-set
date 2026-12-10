@@ -142,9 +142,6 @@ private:
     /// Creates the controller of the session and shows what it sends.
     void setupController();
 
-    /// Asks the orientation of the volume, then gives it to the controller.
-    void openOrientationDialog();
-
     /// Gives the new orientation of the volume to the views.
     void showOrientation(const VolumeOrientation& orientation);
 
@@ -291,7 +288,6 @@ private:
     /// export...) which would otherwise be overwritten by each iteration.
     QLabel* iterationLabel_{nullptr};
     QAction* linkZoomAct_{nullptr};
-    QAction* orientationAct_{nullptr};
 
     VolumeSliceView* axialView_{nullptr};
     VolumeSliceView* coronalView_{nullptr};

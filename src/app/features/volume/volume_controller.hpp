@@ -275,6 +275,12 @@ private:
     bool takeLoaded(volume_loader::Result result, const QString& sourceName, SourceKind kind,
                     const QString& sourcePath);
 
+    /// See setVolume(), with where the volume comes from (see orientationGiven() and
+    /// orientationRemembered()).
+    void replaceVolume(std::shared_ptr<const AnyVolume> volume, const VolumeGeometry& geometry,
+                       const QString& sourceName, bool orientationGiven, SourceKind kind,
+                       const QString& sourcePath);
+
     /// Asks the worker to prepare the segmentation of the volume.
     void initializeSegmentation();
 

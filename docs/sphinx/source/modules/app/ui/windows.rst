@@ -46,8 +46,6 @@ Dialogs
 
 .. doxygenfile:: orientation_fields.hpp
 
-.. doxygenfile:: volume_orientation_dialog.hpp
-
 .. doxygenfile:: volume_orientation_store.hpp
 
 .. doxygenfile:: dicom_series_dialog.hpp

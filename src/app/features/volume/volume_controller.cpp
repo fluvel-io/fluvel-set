@@ -254,8 +254,8 @@ bool VolumeController::loadDemoVolume()
 
     if (result.ok())
     {
-        setVolume(result.volume, result.geometry);
-        orientationGiven_ = result.orientationGiven;
+        replaceVolume(result.volume, result.geometry, {}, result.orientationGiven, SourceKind::None,
+                      {});
         return true;
     }
 
@@ -290,11 +290,8 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
             result.geometry.orientation = *chosen;
     }
 
-    setVolume(result.volume, result.geometry, sourceName);
-
-    orientationGiven_ = result.orientationGiven;
-    sourceKind_ = kind;
-    sourcePath_ = kind == SourceKind::None ? QString() : sourcePath;
+    replaceVolume(result.volume, result.geometry, sourceName, result.orientationGiven, kind,
+                  sourcePath);
 
     emit volumeOpened(sourceName, result.note);
     return true;
@@ -302,6 +299,14 @@ bool VolumeController::takeLoaded(volume_loader::Result result, const QString& s
 
 void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
                                  const VolumeGeometry& geometry, const QString& sourceName)
+{
+    replaceVolume(std::move(volume), geometry, sourceName, false, SourceKind::None, {});
+}
+
+void VolumeController::replaceVolume(std::shared_ptr<const AnyVolume> volume,
+                                     const VolumeGeometry& geometry, const QString& sourceName,
+                                     bool orientationGiven, SourceKind kind,
+                                     const QString& sourcePath)
 {
     // A segmentation of the previous volume is abandoned, and its results are ignored.
     worker_->cancel();
@@ -311,10 +316,11 @@ void VolumeController::setVolume(std::shared_ptr<const AnyVolume> volume,
     geometry_ = geometry;
     sourceName_ = sourceName;
 
-    // Set by the loading, after this.
-    orientationGiven_ = false;
-    sourceKind_ = SourceKind::None;
-    sourcePath_.clear();
+    // Known before volumeChanged(): the receivers show where the orientation comes from.
+    orientationGiven_ = orientationGiven;
+    sourceKind_ = kind;
+    sourcePath_ = kind == SourceKind::None ? QString() : sourcePath;
+
     processed_.reset();
     shown_.reset();
 
