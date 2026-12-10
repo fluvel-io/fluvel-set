@@ -8,6 +8,7 @@
 #include "contour_types.hpp"
 #include "point_layer.hpp"
 #include "volume_contour.hpp"
+#include "volume_geometry.hpp"
 
 #include <QImage>
 #include <QPoint>

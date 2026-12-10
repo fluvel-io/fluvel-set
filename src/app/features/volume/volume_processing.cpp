@@ -3,6 +3,8 @@
 
 #include "volume_processing.hpp"
 
+#include "volume_rendering.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>

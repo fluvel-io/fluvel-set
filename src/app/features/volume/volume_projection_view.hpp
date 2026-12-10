@@ -7,7 +7,9 @@
 #include "application_settings_types.hpp"
 #include "contour_types.hpp"
 #include "volume_contour.hpp"
+#include "volume_geometry.hpp"
 #include "volume_palette.hpp"
+#include "volume_rendering.hpp"
 
 #include <QImage>
 #include <QWidget>

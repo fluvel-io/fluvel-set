@@ -12,6 +12,7 @@
 
 #include "any_volume.hpp"
 #include "application_settings_types.hpp"
+#include "volume_geometry.hpp"
 
 #include <memory>
 #include <optional>

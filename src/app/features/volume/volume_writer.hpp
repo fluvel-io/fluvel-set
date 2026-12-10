@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "volume_geometry.hpp"
 #include "volume_view.hpp"
 
 #include <QString>

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "any_volume.hpp"
+#include "volume_geometry.hpp"
 
 #include <QString>
 #include <QStringList>
@@ -143,10 +144,10 @@ Result loadRaw(const QString& path, const RawParameters& parameters,
  * @brief Loads a NRRD volume (".nrrd", or ".nhdr" with its data file).
  *
  * Supports 3D volumes of 8, 16 or 32-bit integers (signed or not) and of 32 and 64-bit floats
- * (read as 32-bit ones), raw or gzip-compressed (gzip needs zlib, see the CMake option), in both byte orders. The voxel
- * spacing is read from the header, and so is the orientation in space when each axis of the
- * array follows an axis of the patient: the axes are then put in the order of the patient (see
- * volume_formats::Header::axisOrder).
+ * (read as 32-bit ones), raw or gzip-compressed (gzip needs zlib, see the CMake option), in both
+ * byte orders. The voxel spacing is read from the header, and so is the orientation in space when
+ * each axis of the array follows an axis of the patient: the axes are then put in the order of the
+ * patient (see volume_formats::Header::axisOrder).
  *
  * @param path NRRD file.
  * @param progress Optional progress and cancellation callback (called after each slice).
@@ -172,10 +173,10 @@ Result loadMetaImage(const QString& path, const ProgressCallback& progress = {})
  * 32 and 64-bit floats, in both byte orders, with the gzip compression (which needs zlib, see
  * the CMake option; it is recognized from the content of the file). A volume is made of the same
  * type of voxels when it can hold it: 64-bit floats become 32-bit floats (Result::note says
- * so), and so do the values that the file asks to scale (scl_slope and scl_inter). The spacing is read in millimeters, and the orientation
- * from the sform or the qform when each axis of the voxels follows an axis of the patient: the
- * axes are put in the order of the patient, as for loadNrrd(). The files of
- * more than 3 dimensions, NIfTI-2 and the pairs ".hdr" and ".img" are not supported.
+ * so), and so do the values that the file asks to scale (scl_slope and scl_inter). The spacing is
+ * read in millimeters, and the orientation from the sform or the qform when each axis of the voxels
+ * follows an axis of the patient: the axes are put in the order of the patient, as for loadNrrd().
+ * The files of more than 3 dimensions, NIfTI-2 and the pairs ".hdr" and ".img" are not supported.
  *
  * @param path NIfTI file.
  * @param progress Optional progress and cancellation callback (called after each slice).

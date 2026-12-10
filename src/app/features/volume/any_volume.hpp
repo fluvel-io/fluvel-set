@@ -3,13 +3,9 @@
 
 #pragma once
 
-#include "image_owner.hpp"
 #include "volume_display.hpp"
-#include "volume_geometry.hpp"
 #include "volume_owner.hpp"
-#include "volume_rendering.hpp"
 
-#include <array>
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -42,21 +38,29 @@ int bytesPerVoxel(VoxelType type) noexcept;
 const char* voxelTypeName(VoxelType type) noexcept;
 
 /**
- * @brief Volume whose voxel type is only known at run time (type erasure).
+ * @brief The data of a volume whose voxel type is only known at run time (type erasure): its
+ *        voxels, its spacing, and their statistics.
  *
  * The algorithms are written once as templates on fluvel_ip::VolumeView<T>. A volume read
  * from a file has a type given by the file, so the application holds it in an AnyVolume and
  * calls visit() at one place to reach the right instantiation.
+ *
+ * An AnyVolume only holds the data; what is done with them lives elsewhere:
+ * - volume_processing makes a new volume from a volume (downscale, noise, filters...);
+ * - volume_drawing makes the images of the views (slices, projections, 3D texture);
+ * - the algorithms themselves are in fluvel_ip.
  *
  * The voxels are shared, behind a pointer to constant data, by the volumes that differ by their
  * spacing only (see withSpacing()): an AnyVolume has a spacing of its own, given to the views
  * that visit() passes. Nothing changes the voxels once they are in an AnyVolume, so threads can
  * read them at the same time.
  *
+ * The statistics (the range of the values, the histogram, the window shown by default) are
+ * computed once, when the volume is built: they describe the data and are shared by every view.
+ *
  * The voxels are stored as in the file and do not depend on where the volume lies relative to
- * the patient: what shows the volume in the radiological convention (see volume_drawing) takes
- * that orientation as a parameter (see VolumeGeometry), so that it can change without a new
- * volume.
+ * the patient: that is its orientation (see VolumeGeometry), kept beside it and given to what
+ * draws it (see volume_drawing), so that it can change without a new volume.
  */
 class AnyVolume
 {
@@ -93,6 +97,11 @@ public:
 
         computeDefaultWindow();
     }
+
+    /**
+     * @name Voxels
+     * @{
+     */
 
     [[nodiscard]]
     VoxelType type() const noexcept;
@@ -131,6 +140,13 @@ public:
     /// Value of a voxel (converted to double). @pre The indices lie inside the volume.
     [[nodiscard]]
     double valueAt(int x, int y, int z) const;
+
+    /** @} */
+
+    /**
+     * @name Statistics, computed once at construction
+     * @{
+     */
 
     /// Smallest and largest voxel values, computed once at construction.
     [[nodiscard]]
@@ -176,6 +192,13 @@ public:
     {
         return defaultWindow_;
     }
+
+    /** @} */
+
+    /**
+     * @name Typed access, for the algorithms (see volume_processing and volume_drawing)
+     * @{
+     */
 
     /**
      * @brief Call @p visitor with a view of the typed volume (a fluvel_ip::VolumeView<T>), which
@@ -225,6 +248,8 @@ public:
             },
             storage_);
     }
+
+    /** @} */
 
 private:
     void computeDefaultWindow();
