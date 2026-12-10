@@ -4,11 +4,9 @@
 #include "mask_comparison_window_base.hpp"
 
 #include "animated_push_button.hpp"
-#include "elapsed_timer.hpp"
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
 #include "recent_files_menu.hpp"
-#include "run_in_pool.hpp"
 
 #include <QApplication>
 #include <QCloseEvent>
@@ -23,13 +21,10 @@
 #include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
-#include <QMetaObject>
 #include <QMimeData>
 #include <QProgressDialog>
-#include <QPromise>
 #include <QSettings>
 #include <QShowEvent>
-#include <QThread>
 #include <QTimer>
 #include <QToolButton>
 #include <QUrl>
@@ -46,15 +41,8 @@ namespace fluvel
 namespace
 {
 
-constexpr double kQuantile = 0.95;
-
 /// Masks kept in the list of the recent ones (shared by the two slots of the window).
 constexpr qsizetype kMaxRecentMasks = 10;
-
-bool nearlyEqual(double a, double b)
-{
-    return std::abs(a - b) <= 1e-3 * std::max(std::abs(a), std::abs(b));
-}
 
 } // namespace
 
@@ -66,6 +54,18 @@ MaskComparisonWindowBase::MaskComparisonWindowBase(QWidget* parent)
 void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
 {
     config_ = config;
+
+    // The reader of the derived window, behind a check that the file can be read at all: the
+    // controller only knows the reader it is given.
+    MaskReader reader = [read = maskReader()](const QString& path, const MaskReadProgress& progress)
+    {
+        if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
+            return MaskReadResult{std::nullopt, problem, false};
+
+        return read(path, progress);
+    };
+
+    controller_ = new MaskComparisonController(std::move(reader), this);
 
     setWindowTitle(tr("Compare masks"));
 
@@ -132,7 +132,7 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
         connect(slot.recent, &RecentFilesMenu::entryChosen, this,
                 [this, index](const QString& path)
                 {
-                    loadMask(index, path);
+                    controller_->loadMask(index, path);
                 });
 
         auto* openRow = new QHBoxLayout;
@@ -159,7 +159,7 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     compareButton_ = new AnimatedPushButton(tr("Compare"));
     compareButton_->setIcon(il::loadIcon(":/icons/actions/measure-symbolic.svg"));
     compareButton_->setEnabled(false);
-    connect(compareButton_, &QPushButton::clicked, this, &MaskComparisonWindowBase::compute);
+    connect(compareButton_, &QPushButton::clicked, controller_, &MaskComparisonController::compare);
 
     const auto makeLabel = [this](const QString& toolTip)
     {
@@ -232,18 +232,51 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     showPlaceholders(QStringLiteral("--"));
     showSlot(0);
     showSlot(1);
+
+    setupController();
 }
 
-MaskComparisonWindowBase::~MaskComparisonWindowBase()
+void MaskComparisonWindowBase::setupController()
 {
-    // A reading in progress stops at its next step; its thread does not use the window.
-    readWatcher_.cancel();
+    // One dialog for all the readings: a progress reported during the processing of the events
+    // of the dialog (see QProgressDialog::setValue()) never finds it deleted.
+    readProgress_ = new QProgressDialog(config_.loadingText, config_.cancelText, 0, 0, this);
+    readProgress_->setWindowModality(Qt::WindowModal);
+    readProgress_->setMinimumDuration(400);
+    readProgress_->reset();
 
-    cancel_ = true;
+    connect(readProgress_, &QProgressDialog::canceled, controller_,
+            &MaskComparisonController::cancelLoading);
 
-    if (thread_)
-        thread_->wait();
+    connect(controller_, &MaskComparisonController::loadingStarted, this,
+            &MaskComparisonWindowBase::onLoadingStarted);
+    connect(controller_, &MaskComparisonController::loadingProgress, this,
+            &MaskComparisonWindowBase::onLoadingProgress);
+    connect(controller_, &MaskComparisonController::loadingFinished, this,
+            [this]
+            {
+                readProgress_->reset();
+                readProgress_->hide();
+            });
+
+    connect(controller_, &MaskComparisonController::maskLoaded, this,
+            &MaskComparisonWindowBase::onMaskLoaded);
+    connect(controller_, &MaskComparisonController::loadFailed, this,
+            [this](const QString& message)
+            {
+                QMessageBox::warning(this, tr("Error"), message);
+            });
+    connect(controller_, &MaskComparisonController::masksMismatch, this,
+            &MaskComparisonWindowBase::onMasksMismatch);
+
+    connect(controller_, &MaskComparisonController::comparingChanged, this,
+            &MaskComparisonWindowBase::onComparingChanged);
+    connect(controller_, &MaskComparisonController::measuresReady, this,
+            &MaskComparisonWindowBase::showResults);
 }
+
+// The controller, a child of the window, stops a reading or a computation in progress.
+MaskComparisonWindowBase::~MaskComparisonWindowBase() = default;
 
 QWidget* MaskComparisonWindowBase::createPreview()
 {
@@ -256,9 +289,7 @@ void MaskComparisonWindowBase::masksChanged()
 
 const ComparableMask* MaskComparisonWindowBase::mask(int index) const
 {
-    const auto& mask = slots_[index].mask;
-
-    return mask ? &*mask : nullptr;
+    return controller_->mask(index);
 }
 
 void MaskComparisonWindowBase::closeEvent(QCloseEvent* event)
@@ -317,7 +348,7 @@ bool MaskComparisonWindowBase::eventFilter(QObject* watched, QEvent* event)
         QTimer::singleShot(0, this,
                            [this, index, path]
                            {
-                               loadMask(index, path);
+                               controller_->loadMask(index, path);
                            });
     }
 
@@ -337,115 +368,29 @@ void MaskComparisonWindowBase::openMask(int index)
 
     settings.setValue(config_.directoryKey, QFileInfo(path).absolutePath());
 
-    loadMask(index, path);
+    controller_->loadMask(index, path);
 }
 
-void MaskComparisonWindowBase::loadMask(int index, const QString& path)
+void MaskComparisonWindowBase::onLoadingStarted()
 {
-    if (readingIndex_ >= 0)
-        return;
-
-    if (const QString problem = file_utils::readableFileError(path); !problem.isEmpty())
-    {
-        QMessageBox::warning(this, tr("Error"), problem);
-        return;
-    }
-
-    readingIndex_ = index;
-    readingPath_ = path;
-
-    // One dialog for all the readings: a progress reported during the processing of the events
-    // of the dialog (see QProgressDialog::setValue()) never finds it deleted.
-    if (!readProgress_)
-    {
-        readProgress_ = new QProgressDialog(config_.loadingText, config_.cancelText, 0, 0, this);
-        readProgress_->setWindowModality(Qt::WindowModal);
-        readProgress_->setMinimumDuration(400);
-
-        connect(readProgress_, &QProgressDialog::canceled, &readWatcher_,
-                &QFutureWatcherBase::cancel);
-
-        connect(&readWatcher_, &QFutureWatcherBase::progressValueChanged, this,
-                [this](int done)
-                {
-                    if (readProgress_->wasCanceled())
-                        return;
-
-                    readProgress_->setRange(0, readWatcher_.progressMaximum());
-                    readProgress_->setValue(done);
-                });
-
-        connect(&readWatcher_, &QFutureWatcherBase::finished, this,
-                &MaskComparisonWindowBase::onMaskRead);
-    }
-
     // Shown only if the reading lasts: a busy bar until the first step.
     readProgress_->reset();
     readProgress_->setRange(0, 0);
     readProgress_->setValue(0);
-
-    readWatcher_.setFuture(runInPool<MaskReadResult>(
-        [reader = maskReader(), path](QPromise<MaskReadResult>& promise)
-        {
-            const MaskReadProgress progress = [&promise](int done, int total)
-            {
-                promise.setProgressRange(0, total);
-                promise.setProgressValue(done);
-
-                return !promise.isCanceled();
-            };
-
-            promise.addResult(reader(path, progress));
-        }));
 }
 
-void MaskComparisonWindowBase::onMaskRead()
+void MaskComparisonWindowBase::onLoadingProgress(int done, int total)
 {
-    const int index = std::exchange(readingIndex_, -1);
-    const QString path = std::exchange(readingPath_, {});
-
-    readProgress_->reset();
-    readProgress_->hide();
-
-    const QFuture<MaskReadResult> future = readWatcher_.future();
-
-    // Cancelled: the result, if any, is not wanted.
-    if (index < 0 || future.isCanceled() || future.resultCount() == 0)
+    if (readProgress_->wasCanceled())
         return;
 
-    MaskReadResult result = future.result();
+    readProgress_->setRange(0, total);
+    readProgress_->setValue(done);
+}
 
-    if (result.cancelled)
-        return;
-
-    if (!result.mask)
-    {
-        QMessageBox::warning(this, tr("Error"), result.error);
-        return;
-    }
-
-    ComparableMask loaded = std::move(*result.mask);
-
-    const Slot& other = slots_[1 - index];
-
-    if (other.mask)
-    {
-        const QString problem = index == 0 ? incompatibility(loaded, *other.mask)
-                                           : incompatibility(*other.mask, loaded);
-
-        if (!problem.isEmpty())
-        {
-            QMessageBox::warning(
-                this, tr("The masks do not match"),
-                tr("%1 cannot be compared with the other mask:\n%2").arg(loaded.name, problem));
-            return;
-        }
-    }
-
-    slots_[index].mask = std::move(loaded);
-
+void MaskComparisonWindowBase::onMaskLoaded(int index, const QString& path)
+{
     // The measures shown were those of the previous masks.
-    ++requestId_;
     showPlaceholders(QStringLiteral("--"));
 
     showSlot(index);
@@ -455,55 +400,55 @@ void MaskComparisonWindowBase::onMaskRead()
     slots_[index].recent->add(path);
 }
 
-QString MaskComparisonWindowBase::incompatibility(const ComparableMask& first,
-                                                  const ComparableMask& second) const
+void MaskComparisonWindowBase::onMasksMismatch(const ComparableMask& first,
+                                               const ComparableMask& second, int readIndex,
+                                               MaskMismatch reason)
 {
-    if (first.width != second.width || first.height != second.height || first.depth != second.depth)
+    QString problem;
+
+    switch (reason)
     {
-        return sizeProblem(first, second);
+        case MaskMismatch::Size:
+            problem = sizeProblem(first, second);
+            break;
+        case MaskMismatch::Spacing:
+            problem = tr("The masks must have the same voxel spacing.");
+            break;
+        case MaskMismatch::Orientation:
+            problem = tr("The masks must have the same orientation.");
+            break;
+        case MaskMismatch::Origin:
+            problem = tr("The masks do not start at the same position in space.");
+            break;
+        case MaskMismatch::None:
+            return;
     }
 
-    if (!nearlyEqual(first.spacing.x, second.spacing.x) ||
-        !nearlyEqual(first.spacing.y, second.spacing.y) ||
-        !nearlyEqual(first.spacing.z, second.spacing.z))
-    {
-        return tr("The masks must have the same voxel spacing.");
-    }
+    const QString& name = readIndex == 0 ? first.name : second.name;
 
-    if (first.orientation != second.orientation)
-        return tr("The masks must have the same orientation.");
-
-    if (first.origin && second.origin)
-    {
-        const double tolerance =
-            0.5 * std::min({first.spacing.x, first.spacing.y, first.spacing.z});
-
-        for (std::size_t i = 0; i < 3; ++i)
-            if (std::abs((*first.origin)[i] - (*second.origin)[i]) > tolerance)
-                return tr("The masks do not start at the same position in space.");
-    }
-
-    return {};
+    QMessageBox::warning(this, tr("The masks do not match"),
+                         tr("%1 cannot be compared with the other mask:\n%2").arg(name, problem));
 }
 
 void MaskComparisonWindowBase::showSlot(int index)
 {
     Slot& slot = slots_[index];
+    const ComparableMask* shown = controller_->mask(index);
 
-    if (!slot.mask)
+    if (!shown)
     {
         slot.nameLabel->setText(tr("No file. Drop one here or click Open..."));
         slot.infoLabel->clear();
         return;
     }
 
-    slot.nameLabel->setText(slot.mask->name);
-    slot.infoLabel->setText(slotInfoText(*slot.mask));
+    slot.nameLabel->setText(shown->name);
+    slot.infoLabel->setText(slotInfoText(*shown));
 }
 
 void MaskComparisonWindowBase::updateCompareButton()
 {
-    compareButton_->setEnabled(slots_[0].mask && slots_[1].mask && !thread_);
+    compareButton_->setEnabled(controller_->canCompare());
 }
 
 void MaskComparisonWindowBase::showPlaceholders(const QString& mark)
@@ -513,80 +458,36 @@ void MaskComparisonWindowBase::showPlaceholders(const QString& mark)
         label->setText(mark);
 }
 
-void MaskComparisonWindowBase::compute()
+void MaskComparisonWindowBase::onComparingChanged(bool comparing)
 {
-    const auto& firstMask = slots_[0].mask;
-    const auto& secondMask = slots_[1].mask;
-
-    if (!firstMask || !secondMask || thread_)
-        return;
-
-    const ComparableMask first = *firstMask;
-    const ComparableMask second = *secondMask;
-
-    const quint64 id = ++requestId_;
-
-    showPlaceholders(QStringLiteral("..."));
-    compareButton_->setText(tr("Computing..."));
-
-    // A disabled button gives its focus to the next widget of the window (here the first button
-    // to open a mask, which would be highlighted): the focus is taken back when the button is
-    // enabled again.
-    const bool hadFocus = compareButton_->hasFocus();
-
-    compareButton_->setEnabled(false);
-
-    if (hadFocus)
+    if (comparing)
     {
-        if (QWidget* focused = QApplication::focusWidget())
-            focused->clearFocus();
+        showPlaceholders(QStringLiteral("..."));
+        compareButton_->setText(tr("Computing..."));
+
+        // A disabled button gives its focus to the next widget of the window (here the first
+        // button to open a mask, which would be highlighted): the focus is taken back when the
+        // button is enabled again.
+        compareHadFocus_ = compareButton_->hasFocus();
+
+        compareButton_->setEnabled(false);
+
+        if (compareHadFocus_)
+        {
+            if (QWidget* focused = QApplication::focusWidget())
+                focused->clearFocus();
+        }
+
+        return;
     }
 
-    cancel_ = false;
+    compareButton_->setText(tr("Compare"));
+    updateCompareButton();
 
-    thread_ = QThread::create(
-        [this, first, second, id]
-        {
-            fluvel_ip::ElapsedTimer timer;
-            timer.start();
+    if (compareHadFocus_ && compareButton_->isEnabled() && !QApplication::focusWidget())
+        compareButton_->setFocus();
 
-            const auto result =
-                fluvel_ip::compareMasks(first.voxels->data(), second.voxels->data(), first.width,
-                                        first.height, first.depth, first.spacing, kQuantile,
-                                        [this]
-                                        {
-                                            return !cancel_.load();
-                                        });
-
-            const double elapsed = timer.elapsedSec();
-
-            if (!result.completed)
-                return;
-
-            QMetaObject::invokeMethod(
-                this,
-                [this, measures = result.measures, elapsed, id]
-                {
-                    if (id == requestId_)
-                        showResults(measures, elapsed);
-                },
-                Qt::QueuedConnection);
-        });
-
-    connect(thread_, &QThread::finished, this,
-            [this, hadFocus]
-            {
-                thread_->deleteLater();
-                thread_ = nullptr;
-
-                compareButton_->setText(tr("Compare"));
-                updateCompareButton();
-
-                if (hadFocus && compareButton_->isEnabled() && !QApplication::focusWidget())
-                    compareButton_->setFocus();
-            });
-
-    thread_->start();
+    compareHadFocus_ = false;
 }
 
 void MaskComparisonWindowBase::showResults(const fluvel_ip::MaskComparison& m, double elapsedSec)

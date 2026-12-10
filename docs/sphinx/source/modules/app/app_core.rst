@@ -25,6 +25,8 @@ Controllers
 
 .. doxygenfile:: capture_controller.hpp
 
+.. doxygenfile:: mask_comparison_controller.hpp
+
 
 Execution
 ---------

@@ -248,6 +248,9 @@ set(app_src
 
     ${CORE_DIR}/run_in_pool.hpp
 
+    ${CORE_DIR}/mask_comparison_controller.cpp
+    ${CORE_DIR}/mask_comparison_controller.hpp
+
     ${CORE_DIR}/qcolor_utils.cpp
     ${CORE_DIR}/qcolor_utils.hpp
 

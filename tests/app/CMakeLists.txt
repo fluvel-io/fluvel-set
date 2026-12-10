@@ -43,6 +43,13 @@ fluvel_add_app_test(test_per_file_store
         ${APP_DIR}/core/per_file_store.cpp
 )
 
+fluvel_add_app_test(test_mask_comparison_controller
+    SOURCES
+        ${APP_DIR}/core/mask_comparison_controller.cpp
+    LIBRARIES
+        fluvel::image_processing
+)
+
 if(FLUVEL_ENABLE_VOLUME_SESSION)
     fluvel_add_app_test(test_volume_stores
         SOURCES
