@@ -8,13 +8,60 @@ It is responsible for user interaction, session management, camera and
 image workflows, and integration with the underlying Fluvel IP image
 processing library.
 
-The application is organized into four main areas:
+Source layout
+-------------
 
-- **UI**: windows, dialogs and reusable user interface components.
-- **Application Core**: controllers, settings management and execution workflows.
-- **Media**: video export infrastructure and media backend integrations.
-- **Interoperability**: adapters and integration layers connecting the application
-  to external libraries and processing backends.
+The sources of the application (``src/app``) are organized in two ways.
+What every session shares is organized by technical layer; what belongs to
+one session only is organized by feature. The image session is the base of
+the application, not a feature: it is the window that opens at start, it
+uses the shared layers and it opens the other sessions.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Folder
+     - Content
+   * - ``core/``
+     - Application core: the controllers of the image session and the
+       shared ones (capture, mask comparison), the workers, the settings,
+       the recording, the display layers and the utilities (files, stores,
+       thread pool).
+   * - ``ui/components/``
+     - Reusable widgets and behaviors of the viewers (zoom, pan, drag and
+       drop, full screen...).
+   * - ``ui/windows/``
+     - The windows and dialogs of the image session, and the ones shared by
+       the sessions (preferences, about, mask comparison base).
+   * - ``interop/``
+     - Adapters between the Qt types and the Fluvel IP types (QImage,
+       QColor, QPointF).
+   * - ``media/``
+     - Video export, with FFmpeg as backend.
+   * - ``features/video/``
+     - The video session: video files and camera, their sources, their
+       controller and their window.
+   * - ``features/volume/``
+     - The volume session: volume formats and DICOM, the volume and its
+       processing, the controller, the views and the window.
+
+The dependencies go in one direction only:
+
+- **A feature depends on the shared layers, never the reverse.** What two
+  sessions need goes down into a shared layer (for example the per-file
+  stores and the thread pool helper).
+- **A feature does not depend on another feature.**
+- **The image session opens the features.** Its window creates the video and
+  volume windows, and gives a feature to the core when the core needs it:
+  DICOM images are read by the volume session, and the image window gives
+  this reader to ``ImageController`` (see ``ImageController::setDicomReader()``).
+
+One exception is accepted: the drag and drop behavior and the About dialog
+ask the video session which video formats can be read
+(``media_format_utils``), to accept the dropped videos and to list the
+formats. Both only do it when the video files are built
+(``FLUVEL_ENABLE_MEDIA_SOURCE``).
 
 Architecture
 ------------
