@@ -172,7 +172,11 @@ const ComparableMask* MaskComparisonController::mask(int index) const
 
 void MaskComparisonController::compare()
 {
-    if (!canCompare())
+    // As canCompare(), written here so that the masks are seen as checked where they are read.
+    const auto& firstMask = masks_[0];
+    const auto& secondMask = masks_[1];
+
+    if (!firstMask || !secondMask || comparing_)
         return;
 
     comparing_ = true;
@@ -182,7 +186,7 @@ void MaskComparisonController::compare()
 
     // Copies of the descriptions: the voxels are shared, never modified.
     computeWatcher_.setFuture(runInPool<Computed>(
-        [first = *masks_[0], second = *masks_[1]](QPromise<Computed>& promise)
+        [first = *firstMask, second = *secondMask](QPromise<Computed>& promise)
         {
             fluvel_ip::ElapsedTimer timer;
             timer.start();
@@ -201,7 +205,7 @@ void MaskComparisonController::compare()
             if (result.completed)
                 computed.measures = result.measures;
 
-            promise.addResult(std::move(computed));
+            promise.addResult(computed);
         }));
 }
 

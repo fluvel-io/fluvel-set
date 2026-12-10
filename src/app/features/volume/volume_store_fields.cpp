@@ -77,13 +77,16 @@ std::optional<fluvel_ip::VoxelSpacing> readSpacing(const QVariantMap& values)
     const auto y = number(values, kSpacingYKey);
     const auto z = number(values, kSpacingZKey);
 
+    if (!x || !y || !z)
+        return std::nullopt;
+
     // An entry edited by hand could hold a spacing that means nothing.
-    const auto valid = [](const std::optional<double>& s)
+    const auto valid = [](double s)
     {
-        return s.has_value() && std::isfinite(*s) && *s > 0.0;
+        return std::isfinite(s) && s > 0.0;
     };
 
-    if (!valid(x) || !valid(y) || !valid(z))
+    if (!valid(*x) || !valid(*y) || !valid(*z))
         return std::nullopt;
 
     return fluvel_ip::VoxelSpacing{*x, *y, *z};

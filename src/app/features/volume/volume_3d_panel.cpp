@@ -327,10 +327,13 @@ Volume3DPanel::Volume3DPanel(QWidget* parent)
 
 void Volume3DPanel::checkDirection(QRadioButton* checked)
 {
-    obliqueButton_->setChecked(obliqueButton_ == checked);
-
-    for (QRadioButton* button : axisButtons_)
-        button->setChecked(button == checked);
+    // The buttons are made by the constructor, before any call; @p checked is null when the
+    // camera was turned by hand (no standard direction).
+    for (QRadioButton* button : {obliqueButton_, axisButtons_[0], axisButtons_[1], axisButtons_[2]})
+    {
+        if (button != nullptr)
+            button->setChecked(button == checked);
+    }
 }
 
 void Volume3DPanel::setCursor(VolumeCursor* cursor)

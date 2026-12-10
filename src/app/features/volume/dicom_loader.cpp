@@ -382,8 +382,11 @@ Geometry computeGeometry(const std::vector<std::optional<Vec3>>& positions,
         std::vector<double> key(static_cast<std::size_t>(count));
 
         for (int i = 0; i < count; ++i)
-            key[static_cast<std::size_t>(i)] =
-                dot(positions[static_cast<std::size_t>(i)].value(), *normal);
+        {
+            // Every position is given (allPositions).
+            if (const auto& position = positions[static_cast<std::size_t>(i)])
+                key[static_cast<std::size_t>(i)] = dot(*position, *normal);
+        }
 
         std::stable_sort(g.order.begin(), g.order.end(),
                          [&key](int a, int b)

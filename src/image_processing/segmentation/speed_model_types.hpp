@@ -38,21 +38,17 @@ struct RegionParams
     /**
      * @brief Weight of the inside homogeneity term (λ₁ in Chan-Vese).
      */
-    int lambdaIn;
+    int lambdaIn{kDefaultLambdaIn};
 
     /**
      * @brief Weight of the outside homogeneity term (λ₂ in Chan-Vese).
      */
-    int lambdaOut;
+    int lambdaOut{kDefaultLambdaOut};
 
     /**
-     * @brief Default constructor.
+     * @brief Default constructor: the default weights.
      */
-    RegionParams()
-        : lambdaIn(kDefaultLambdaIn)
-        , lambdaOut(kDefaultLambdaOut)
-    {
-    }
+    RegionParams() = default;
 
     /**
      * @brief Destructor.
@@ -189,14 +185,14 @@ struct RegionColorParams : public RegionParams
     /**
      * @brief Color space used for computation.
      */
-    ColorSpaceOption colorSpace;
+    ColorSpaceOption colorSpace{kDefaultColorSpace};
 
     /**
      * @brief Per-channel weights for the energy computation.
      *
      * These weights control the influence of each channel (e.g. R/G/B or Y/U/V).
      */
-    Components_3i weights;
+    Components_3i weights{kDefaultWeights};
 
     /**
      * @brief Normalize channel weights.
@@ -209,14 +205,9 @@ struct RegionColorParams : public RegionParams
     }
 
     /**
-     * @brief Default constructor.
+     * @brief Default constructor: the default color space and weights.
      */
-    RegionColorParams()
-        : RegionParams()
-        , colorSpace(kDefaultColorSpace)
-        , weights{kDefaultWeights}
-    {
-    }
+    RegionColorParams() = default;
 
     /**
      * @brief Copy constructor.
