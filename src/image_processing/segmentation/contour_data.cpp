@@ -421,12 +421,9 @@ bool ContourDataND<N>::isValid() const
             return false;
     }
 
-    ContourPointsND<N> result;
-    result.reserve(outerBoundary_.size() + innerBoundary_.size());
-    result.insert(result.end(), outerBoundary_.begin(), outerBoundary_.end());
-    result.insert(result.end(), innerBoundary_.begin(), innerBoundary_.end());
-
-    if (hasDuplicates(result))
+    // A point of Lout and a point of Lin cannot coincide: their values of phi differ (checked
+    // above). Only a point listed twice in the same boundary remains to be found.
+    if (hasDuplicates(outerBoundary_) || hasDuplicates(innerBoundary_))
         return false;
 
     return true;

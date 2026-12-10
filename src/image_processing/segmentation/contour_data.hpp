@@ -6,6 +6,7 @@
 #include "contour_types.hpp"
 #include "image_view.hpp"
 
+#include <algorithm>
 #include <vector>
 
 namespace fluvel_ip
@@ -346,16 +347,17 @@ template <int N>
 template <typename T>
 bool ContourDataND<N>::hasDuplicates(const std::vector<T>& v)
 {
-    for (std::size_t i = 0; i < v.size(); ++i)
-    {
-        for (std::size_t j = i + 1; j < v.size(); ++j)
-        {
-            if (v[i] == v[j])
-                return true;
-        }
-    }
+    // Sorted positions put the duplicates side by side: O(n log n), where comparing every pair
+    // took O(n^2) (minutes for the boundaries of a volume in a debug build).
+    std::vector<Offset<N>> positions;
+    positions.reserve(v.size());
 
-    return false;
+    for (const auto& point : v)
+        positions.push_back(point.position());
+
+    std::ranges::sort(positions);
+
+    return std::ranges::adjacent_find(positions) != positions.end();
 }
 
 /// Contour data of a 2D image.
