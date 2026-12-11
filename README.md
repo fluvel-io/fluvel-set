@@ -304,6 +304,30 @@ To make a `.deb` without installing the development packages it needs, run the
 
 ---
 
+### Build a given version
+
+There are no versioned releases yet: a version of Fluvel Set is a commit of the repository.
+Its commit is given:
+
+- for the desktop application, in its About dialog (*Git commit*) and, for the latest
+  builds, at the bottom of the [download page](https://fluvel-io.github.io/fluvel-set/);
+- for the Python package, by `fluvel.__commit__`;
+- for the documentation, at the bottom of each page.
+
+To build that version, clone the repository at this commit, then follow the instructions
+of this README in the clone:
+
+```bash
+git clone https://github.com/fluvel-io/fluvel-set.git
+cd fluvel-set
+git checkout <commit>
+```
+
+The README, the scripts and the requirements of an older commit can differ from the
+current ones: those of the commit checked out are the ones to follow.
+
+---
+
 ### Build desktop application
 
 ```bash
