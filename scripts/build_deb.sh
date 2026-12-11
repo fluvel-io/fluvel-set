@@ -78,18 +78,31 @@ if ! dpkg -S "$(fluvel_qt_cmake_dir "$QT_PATH")/Qt6Config.cmake" > /dev/null 2>&
 fi
 
 # The application uses private headers of Qt (QtGui), whose binary interface
-# changes with each version of Qt: the package depends on the exact version it
-# is built with. Debian and Ubuntu name it with the virtual package qt6-base-abi,
-# provided by the package of QtCore.
+# changes with each version of Qt: the package depends on the exact version of
+# Qt it is built with. Debian and Ubuntu give it as a virtual package (such as
+# qt6-base-abi) provided by the packages of Qt, whose name changed between
+# versions; without one, the package of QtGui is limited to this version of Qt.
 qt_lib_dir="$(dirname "$(dirname "$(fluvel_qt_cmake_dir "$QT_PATH")")")"
-qt_core="$(dpkg -S "$(readlink -f "${qt_lib_dir}/libQt6Core.so.6")" 2> /dev/null |
-    head -n 1 | cut -d: -f1 || true)"
-qt_abi="$(dpkg-query -W -f='${Provides}' "$qt_core" 2> /dev/null |
-    grep -oE 'qt6-base-abi \(= [^)]+\)' || true)"
+
+package_of() {
+    dpkg -S "$(readlink -f "${qt_lib_dir}/$1")" 2> /dev/null | head -n 1 | cut -d: -f1 || true
+}
+
+qt_core="$(package_of libQt6Core.so.6)"
+qt_gui="$(package_of libQt6Gui.so.6)"
+
+qt_abi="$(dpkg-query -W -f='${Provides}\n' $qt_core $qt_gui 2> /dev/null |
+    tr ',' '\n' | grep -oE '[a-z0-9.+-]*abi[a-z0-9.+-]* \(= [^)]+\)' | head -n 1 || true)"
 
 if [ -z "$qt_abi" ]; then
-    echo "❌ The package of QtCore (${qt_core:-not found}) gives no qt6-base-abi version." >&2
-    exit 1
+    if [ -z "$qt_gui" ]; then
+        echo "❌ No package installed QtGui (${qt_lib_dir}/libQt6Gui.so.6)." >&2
+        exit 1
+    fi
+
+    # 6.10.2 -> from 6.10.2 to before 6.10.3.
+    next_version="$(echo "$QT_VERSION" | awk -F. '{ printf "%d.%d.%d", $1, $2, $3 + 1 }')"
+    qt_abi="${qt_gui} (>= ${QT_VERSION}), ${qt_gui} (<< ${next_version}~)"
 fi
 
 echo "🔗 Depends on ${qt_abi} (private headers of Qt)"
