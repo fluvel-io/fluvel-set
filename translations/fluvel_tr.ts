@@ -344,6 +344,122 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="12"/>
+        <source>Settings</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="17"/>
+        <source>Cycle 1: data</source>
+        <translation>Döngü 1: veri</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="21"/>
+        <source>Iterations (Na):</source>
+        <translation>Yineleme (Na):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <source>Color space:</source>
+        <translation>Renk uzayı:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="37"/>
+        <source>Cycle 2: smoothing</source>
+        <translation>Döngü 2: yumuşatma</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="41"/>
+        <source>Smoothing:</source>
+        <translation>Yumuşatma:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="47"/>
+        <source>Iterations (Ns):</source>
+        <translation>Yineleme (Ns):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="56"/>
+        <source>Disk radius:</source>
+        <translation>Disk yarıçapı:</translation>
+    </message>
+</context>
+<context>
+    <name>VideoPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="14"/>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Start</source>
+        <translation>Başlat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Stop</source>
+        <translation>Durdur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Resume</source>
+        <translation>Sürdür</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Pause</source>
+        <translation>Duraklat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="49"/>
+        <source>Settings</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="59"/>
+        <source>Open a video</source>
+        <translation>Video aç</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Camera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Video file</source>
+        <translation>Video dosyası</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="98"/>
+        <source>Choose a video…</source>
+        <translation>Video seç…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="120"/>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
+        <source>Starting…</source>
+        <translation>Başlatılıyor…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
+        <source>No video</source>
+        <translation>Video yok</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="148"/>
+        <source>Choose a source, then press Start.</source>
+        <translation>Bir kaynak seçin, ardından Başlat&apos;a basın.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::AboutDialog</name>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="202"/>
@@ -2934,6 +3050,19 @@ Kontur: %7 nokta</translation>
         <location filename="../src/app/core/video_recorder_worker.cpp" line="204"/>
         <source>Some video files could not be converted to standard MP4. They were kept as fragmented MP4 and remain playable.</source>
         <translation>Bazı video dosyaları standart MP4&apos;e dönüştürülemedi. Parçalı MP4 olarak korundular ve oynatılabilir durumdalar.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VideoSessionModel</name>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="102"/>
+        <source>The source did not start within %1 s.</source>
+        <translation>Kaynak %1 sn içinde başlamadı.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="107"/>
+        <source>The video stream was lost.</source>
+        <translation>Video akışı kesildi.</translation>
     </message>
 </context>
 <context>

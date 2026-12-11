@@ -344,6 +344,122 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="12"/>
+        <source>Settings</source>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="17"/>
+        <source>Cycle 1: data</source>
+        <translation>Ciclo 1: dados</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="21"/>
+        <source>Iterations (Na):</source>
+        <translation>Iterações (Na):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <source>Color space:</source>
+        <translation>Espaço de cores:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="37"/>
+        <source>Cycle 2: smoothing</source>
+        <translation>Ciclo 2: suavização</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="41"/>
+        <source>Smoothing:</source>
+        <translation>Suavização:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="47"/>
+        <source>Iterations (Ns):</source>
+        <translation>Iterações (Ns):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="56"/>
+        <source>Disk radius:</source>
+        <translation>Raio do disco:</translation>
+    </message>
+</context>
+<context>
+    <name>VideoPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="14"/>
+        <source>Video</source>
+        <translation>Vídeo</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="49"/>
+        <source>Settings</source>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="59"/>
+        <source>Open a video</source>
+        <translation>Abrir um vídeo</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Camera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Video file</source>
+        <translation>Arquivo de vídeo</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="98"/>
+        <source>Choose a video…</source>
+        <translation>Escolher um vídeo…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="120"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
+        <source>Starting…</source>
+        <translation>Iniciando…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
+        <source>No video</source>
+        <translation>Nenhum vídeo</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="148"/>
+        <source>Choose a source, then press Start.</source>
+        <translation>Escolha uma fonte e pressione Iniciar.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::AboutDialog</name>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="202"/>
@@ -2934,6 +3050,19 @@ Contorno: %7 pts</translation>
         <location filename="../src/app/core/video_recorder_worker.cpp" line="204"/>
         <source>Some video files could not be converted to standard MP4. They were kept as fragmented MP4 and remain playable.</source>
         <translation>Alguns arquivos de vídeo não puderam ser convertidos para MP4 padrão. Eles foram mantidos como MP4 fragmentado e continuam reproduzíveis.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VideoSessionModel</name>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="102"/>
+        <source>The source did not start within %1 s.</source>
+        <translation>A fonte não iniciou em %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="107"/>
+        <source>The video stream was lost.</source>
+        <translation>O fluxo de vídeo foi perdido.</translation>
     </message>
 </context>
 <context>

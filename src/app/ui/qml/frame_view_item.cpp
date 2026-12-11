@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "frame_view_item.hpp"
+
+#include "frame_clock.hpp"
+
+#include <QPainter>
+#include <QTimer>
+
+#include <algorithm>
+
+namespace fluvel
+{
+
+namespace
+{
+
+// A point smaller than this on screen could vanish when the image is shown reduced.
+constexpr qreal kMinPointScreenSize = 1.0;
+
+} // namespace
+
+FrameViewItem::FrameViewItem(QQuickItem* parent)
+    : QQuickPaintedItem(parent)
+{
+    setAntialiasing(false);
+    setOpaquePainting(false);
+}
+
+bool FrameViewItem::hasImage() const
+{
+    return !image_.isNull();
+}
+
+bool FrameViewItem::mirrored() const
+{
+    return mirrored_;
+}
+
+void FrameViewItem::setMirrored(bool mirrored)
+{
+    if (mirrored_ == mirrored)
+        return;
+
+    mirrored_ = mirrored;
+    update();
+    emit mirroredChanged();
+}
+
+QRectF FrameViewItem::displayRect() const
+{
+    if (image_.isNull() || image_.width() <= 0 || image_.height() <= 0)
+        return {};
+
+    const QRectF target = boundingRect();
+    const qreal scale = std::min(target.width() / image_.width(),
+                                 target.height() / image_.height());
+
+    const QSizeF size(image_.width() * scale, image_.height() * scale);
+
+    return {target.center() - QPointF(size.width() / 2.0, size.height() / 2.0), size};
+}
+
+void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
+{
+    const bool hadImage = hasImage();
+
+    image_ = frame.image;
+
+    if (!frame.keepLayers)
+        layers_ = frame.layers;
+
+    update();
+
+    if (hadImage != hasImage())
+        emit imageChanged();
+
+    // The frame is drawn at the next rendering of the window: report it from the event loop,
+    // like the widget viewer does.
+    QTimer::singleShot(0, this,
+                       [this, receive = frame.receiveTimestampNs,
+                        process = frame.processTimestampNs]()
+                       {
+                           emit frameDisplayed(
+                               FrameTimestamps{receive, process, FrameClock::nowNs()});
+                       });
+}
+
+void FrameViewItem::setLayers(const QVector<PointLayer>& layers)
+{
+    layers_ = layers;
+    update();
+}
+
+void FrameViewItem::clear()
+{
+    const bool hadImage = hasImage();
+
+    image_ = {};
+    layers_.clear();
+    update();
+
+    if (hadImage)
+        emit imageChanged();
+}
+
+void FrameViewItem::paint(QPainter* painter)
+{
+    const QRectF target = displayRect();
+
+    if (target.isEmpty())
+        return;
+
+    painter->save();
+
+    if (mirrored_)
+    {
+        painter->translate(target.center().x() * 2.0, 0.0);
+        painter->scale(-1.0, 1.0);
+    }
+
+    painter->setRenderHint(QPainter::SmoothPixmapTransform, true);
+    painter->drawImage(target, image_);
+
+    for (const PointLayer& layer : layers_)
+    {
+        if (layer.visible && !layer.points.isEmpty())
+            drawLayer(painter, layer, target);
+    }
+
+    painter->restore();
+}
+
+void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
+                              const QRectF& target) const
+{
+    // From the layer coordinates to the item coordinates.
+    const qreal toImage = layer.scale;
+    const qreal toItem = target.width() / image_.width();
+    const qreal k = toImage * toItem;
+
+    const qreal width = std::max(layer.pointSize.width() * k, kMinPointScreenSize);
+    const qreal height = std::max(layer.pointSize.height() * k, kMinPointScreenSize);
+
+    QVector<QRectF> rects;
+    rects.reserve(layer.points.size());
+
+    for (const QPointF& p : layer.points)
+    {
+        // A point is the center of its pixel: (x + 0.5, y + 0.5) in image coordinates.
+        const QPointF center = target.topLeft() + QPointF((p.x() + 0.5) * k, (p.y() + 0.5) * k);
+        rects.push_back(QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
+    }
+
+    painter->setRenderHint(QPainter::Antialiasing, false);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(layer.color);
+    painter->drawRects(rects.constData(), static_cast<int>(rects.size()));
+}
+
+} // namespace fluvel

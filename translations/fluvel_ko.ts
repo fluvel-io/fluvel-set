@@ -344,6 +344,122 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="12"/>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="17"/>
+        <source>Cycle 1: data</source>
+        <translation>사이클 1: 데이터</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="21"/>
+        <source>Iterations (Na):</source>
+        <translation>반복 횟수 (Na):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <source>Color space:</source>
+        <translation>색 공간:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="37"/>
+        <source>Cycle 2: smoothing</source>
+        <translation>사이클 2: 평활화</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="41"/>
+        <source>Smoothing:</source>
+        <translation>평활화:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="47"/>
+        <source>Iterations (Ns):</source>
+        <translation>반복 횟수 (Ns):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="56"/>
+        <source>Disk radius:</source>
+        <translation>원판 반지름:</translation>
+    </message>
+</context>
+<context>
+    <name>VideoPage</name>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="14"/>
+        <source>Video</source>
+        <translation>비디오</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Start</source>
+        <translation>시작</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <source>Stop</source>
+        <translation>중지</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Resume</source>
+        <translation>재개</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <source>Pause</source>
+        <translation>일시 정지</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="49"/>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="59"/>
+        <source>Open a video</source>
+        <translation>비디오 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Camera</source>
+        <translation>카메라</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <source>Video file</source>
+        <translation>비디오 파일</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="98"/>
+        <source>Choose a video…</source>
+        <translation>비디오 선택…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="120"/>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
+        <source>Starting…</source>
+        <translation>시작하는 중…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
+        <source>No video</source>
+        <translation>비디오 없음</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="148"/>
+        <source>Choose a source, then press Start.</source>
+        <translation>소스를 선택한 다음 시작을 누르세요.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::AboutDialog</name>
     <message>
         <location filename="../src/app/ui/windows/about_dialog.cpp" line="202"/>
@@ -2934,6 +3050,19 @@ Contour: %7 pts</source>
         <location filename="../src/app/core/video_recorder_worker.cpp" line="204"/>
         <source>Some video files could not be converted to standard MP4. They were kept as fragmented MP4 and remain playable.</source>
         <translation>일부 비디오 파일을 표준 MP4로 변환하지 못했습니다. 조각난 MP4로 유지되었으며 계속 재생할 수 있습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>fluvel::VideoSessionModel</name>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="102"/>
+        <source>The source did not start within %1 s.</source>
+        <translation>소스가 %1초 안에 시작되지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="107"/>
+        <source>The video stream was lost.</source>
+        <translation>비디오 스트림이 끊겼습니다.</translation>
     </message>
 </context>
 <context>

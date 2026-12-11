@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "video_qml_app.hpp"
+
+#include "camera_permission.hpp"
+#include "video_session_model.hpp"
+
+#include <QApplication>
+#include <QQmlApplicationEngine>
+#include <QtQml>
+
+#include <memory>
+
+namespace fluvel
+{
+
+int runVideoQmlApp(QApplication& app)
+{
+    std::unique_ptr<VideoSessionModel> session;
+    std::unique_ptr<QQmlApplicationEngine> engine;
+
+    // The camera can only be opened once the user allowed it: the session and the
+    // interface are created after the answer.
+    CameraPermission permission;
+
+    permission.request(
+        [&](bool cameraAllowed)
+        {
+            session = std::make_unique<VideoSessionModel>(cameraAllowed);
+
+            qmlRegisterSingletonInstance("FluvelSet", 1, 0, "VideoSession", session.get());
+
+            engine = std::make_unique<QQmlApplicationEngine>();
+
+            QObject::connect(
+                engine.get(), &QQmlApplicationEngine::objectCreationFailed, &app,
+                []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+            engine->loadFromModule("FluvelSet", "Main");
+        });
+
+    const int code = QApplication::exec();
+
+    // The interface goes before the session it shows.
+    engine.reset();
+    session.reset();
+
+    return code;
+}
+
+} // namespace fluvel

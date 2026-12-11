@@ -7,13 +7,10 @@
 #endif
 
 // clang-format off
-#if defined(FLUVEL_PLATFORM_MOBILE)
-    #if defined(FLUVEL_UI_DESKTOP)
-        #include "video_window.hpp"
-    #else
-        #include <QQmlApplicationEngine>
-        #include <QQmlContext>
-    #endif
+#if defined(FLUVEL_ENABLE_QML_UI)
+    #include "video_qml_app.hpp"
+#elif defined(FLUVEL_PLATFORM_MOBILE)
+    #include "video_window.hpp"
 #else
     #include "image_window.hpp"
 #endif
@@ -30,10 +27,10 @@
 
 int main(int argc, char* argv[])
 {
-#if defined(FLUVEL_PLATFORM_MOBILE) && !defined(FLUVEL_UI_DESKTOP)
-    QGuiApplication app(argc, argv);
-#else
     QApplication app(argc, argv);
+
+#if !defined(FLUVEL_ENABLE_QML_UI)
+    // The widget windows of the sessions open and close each other.
     QApplication::setQuitOnLastWindowClosed(false);
 #endif
 
@@ -62,22 +59,9 @@ int main(int argc, char* argv[])
     QApplication::setWindowIcon(fluvel::il::desktopAppIcon());
 #endif
 
-#if defined(FLUVEL_PLATFORM_MOBILE) && !defined(FLUVEL_UI_DESKTOP)
+#if defined(FLUVEL_ENABLE_QML_UI)
 
-    QQmlApplicationEngine engine;
-    engine.load(QUrl("qrc:/qml/Main.qml"));
-
-    QObject::connect(
-        &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
-        []()
-        {
-            qDebug() << "QML CREATION FAILED";
-            QCoreApplication::exit(-1);
-        },
-        Qt::QueuedConnection);
-
-    if (engine.rootObjects().isEmpty())
-        return -1;
+    return fluvel::runVideoQmlApp(app);
 
 #else
 
@@ -89,7 +73,7 @@ int main(int argc, char* argv[])
 
     root->show();
 
-#endif
+    return QApplication::exec();
 
-    return app.exec();
+#endif
 }

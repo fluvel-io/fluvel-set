@@ -5,6 +5,7 @@ set(APP_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 set(UI_WIN_DIR ${APP_DIR}/ui/windows)
 set(UI_COMP_DIR ${APP_DIR}/ui/components)
+set(UI_QML_DIR ${APP_DIR}/ui/qml)
 set(CORE_DIR ${APP_DIR}/core)
 set(INTEROP_DIR ${APP_DIR}/interop)
 set(MEDIA_DIR ${APP_DIR}/media)
@@ -463,20 +464,47 @@ set_target_properties(${APP_TARGET_NAME} PROPERTIES
     OUTPUT_NAME ${FLUVEL_OUTPUT_NAME}
 )
 
-#if(FLUVEL_PLATFORM_ANDROID)
-    # qt_add_qml_module(${APP_TARGET_NAME}
-    #     URI fluvel
-    #     VERSION 1.0
-    #     QML_FILES
-    #         qml/Main.qml
-    # )
-    # qt_add_resources(${APP_TARGET_NAME} "qml"
-    #     PREFIX "/"
-    #     FILES
-    #         qml/Main.qml
-    #         qml/lenna.bmp
-    # )
-#endif()
+# --- QML user interface (Kirigami): the video session ---
+if(FLUVEL_ENABLE_QML_UI)
+    target_sources(${APP_TARGET_NAME} PRIVATE
+        ${VIDEO_DIR}/video_qml_app.cpp
+        ${VIDEO_DIR}/video_qml_app.hpp
+        ${VIDEO_DIR}/video_session_model.cpp
+        ${VIDEO_DIR}/video_session_model.hpp
+        ${UI_QML_DIR}/camera_permission.cpp
+        ${UI_QML_DIR}/camera_permission.hpp
+    )
+
+    qt_add_qml_module(${APP_TARGET_NAME}
+        URI FluvelSet
+        VERSION 1.0
+        RESOURCE_PREFIX /qt/qml
+        SOURCES
+            ${UI_QML_DIR}/frame_view_item.cpp
+            ${UI_QML_DIR}/frame_view_item.hpp
+        QML_FILES
+            ${VIDEO_DIR}/qml/Main.qml
+            ${VIDEO_DIR}/qml/VideoPage.qml
+            ${VIDEO_DIR}/qml/SettingsPage.qml
+    )
+
+    target_include_directories(${APP_TARGET_NAME} PRIVATE
+        ${UI_QML_DIR}
+    )
+
+    target_link_libraries(${APP_TARGET_NAME} PRIVATE
+        Qt6::Qml
+        Qt6::Quick
+        Qt6::QuickControls2
+        KF6::Kirigami
+    )
+
+    # On Android, the Kirigami QML module is installed with the other dependencies.
+    if(FLUVEL_PLATFORM_ANDROID)
+        set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY
+            QT_QML_IMPORT_PATH "${CMAKE_INSTALL_PREFIX}/lib/qml")
+    endif()
+endif()
 
 # --- Translations (.ts -> .qm, embedded under :/i18n) ---
 qt_add_translations(${APP_TARGET_NAME}
@@ -658,13 +686,6 @@ set(APP_QT_LIBS
 if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND APP_QT_LIBS
         Qt6::Multimedia
-    )
-endif()
-
-if(FLUVEL_USE_QML)
-    list(APPEND APP_QT_LIBS
-        Qt6::Qml
-        Qt6::Quick
     )
 endif()
 

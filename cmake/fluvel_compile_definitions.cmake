@@ -60,9 +60,9 @@ if(FLUVEL_USE_VIDEO_EXPORT)
         FLUVEL_ENABLE_VIDEO_EXPORT)
 endif()
 
-if(FLUVEL_UI_DESKTOP)
+if(FLUVEL_ENABLE_QML_UI)
     target_compile_definitions(${APP_TARGET_NAME} PRIVATE
-        FLUVEL_UI_DESKTOP)
+        FLUVEL_ENABLE_QML_UI)
 endif()
 
 if(ENABLE_ASAN)

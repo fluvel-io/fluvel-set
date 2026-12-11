@@ -74,19 +74,30 @@ option(FLUVEL_BUILD_TESTS
        "Build the C++ tests of the application (QtTest, run by ctest; see tests/app)"
        OFF)
 
-# =========================
-# Experimental UI options
-# =========================
-
-option(FLUVEL_USE_QML
-       "Enable experimental QML UI"
-       OFF)
-
-option(FLUVEL_UI_DESKTOP
-       "Use QWidget UI on Mobile"
-       ON)
-
 include(cmake/fluvel_platforms.cmake)
+
+# =========================
+# User interface
+# =========================
+
+# The QML user interface (Kirigami) has the video session only, for now. It is the default on
+# Android and iOS; on the desktop it can be built to develop it, in place of the widgets one.
+if(FLUVEL_PLATFORM_MOBILE)
+    set(FLUVEL_DEFAULT_QML_UI ON)
+else()
+    set(FLUVEL_DEFAULT_QML_UI OFF)
+endif()
+
+option(FLUVEL_ENABLE_QML_UI
+       "Build the QML user interface (Kirigami, video session only) instead of the widgets one"
+       ${FLUVEL_DEFAULT_QML_UI})
+
+# The QML user interface has no volume session: it is switched off (the option variable is
+# overridden for the rest of the configuration).
+if(FLUVEL_ENABLE_QML_UI AND FLUVEL_ENABLE_VOLUME_SESSION)
+    message(STATUS "QML user interface: the volume session is not available, it is disabled")
+    set(FLUVEL_ENABLE_VOLUME_SESSION OFF)
+endif()
 include(cmake/fluvel_build_config.cmake)
 
 option(FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES

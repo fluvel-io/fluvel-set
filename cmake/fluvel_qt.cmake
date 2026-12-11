@@ -17,10 +17,11 @@ set(QT_COMPONENTS
     LinguistTools
 )
 
-if(FLUVEL_USE_QML)
+if(FLUVEL_ENABLE_QML_UI)
     list(APPEND QT_COMPONENTS
         Qml
         Quick
+        QuickControls2
     )
 endif()
 
@@ -42,6 +43,19 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
 endif()
 
 message(STATUS "Video session: camera=${FLUVEL_ENABLE_CAMERA_SOURCE}, media=${FLUVEL_ENABLE_MEDIA_SOURCE}")
+
+# The QML user interface shows the video session, with the Kirigami components of KDE.
+if(FLUVEL_ENABLE_QML_UI)
+    if(NOT FLUVEL_ENABLE_CAMERA_SOURCE AND NOT FLUVEL_ENABLE_MEDIA_SOURCE)
+        message(FATAL_ERROR
+            "The QML user interface needs the video session: enable the camera or the media "
+            "source (they need Qt Multimedia).")
+    endif()
+
+    find_package(KF6Kirigami REQUIRED)
+endif()
+
+message(STATUS "QML user interface: ${FLUVEL_ENABLE_QML_UI}")
 
 # The 3D rendering of a volume is an optional part of the volume session. It relies on QRhi
 # (Qt GuiPrivate) and on the Qt Shader Tools: when the option is ON but one of them is missing,

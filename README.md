@@ -364,6 +364,11 @@ The video session is built as soon as one of the two video sources is `ON`. It i
 part of the application that uses Qt Multimedia: with both sources `OFF`, Qt Multimedia is
 not needed at all, and the video export (FFmpeg) still works in the other sessions.
 
+`FLUVEL_ENABLE_QML_UI` builds a QML user interface made with the Kirigami components of KDE
+(`KF6Kirigami`), in place of the widgets one. It is `ON` by default on Android and iOS, and
+`OFF` on the desktop, where it can be switched on to develop it. It only has the video
+session for now: the volume session is switched off with it.
+
 `FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES` turns this warning into a configuration error.
 It is `ON` when the `CI` environment variable is set, and is passed explicitly by the
 repository workflows, which always build the complete application: a missing library
