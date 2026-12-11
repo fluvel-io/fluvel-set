@@ -279,6 +279,25 @@ scripts/test_app.sh --qt ~/Qt/6.10.1/gcc_64
 QT_PATH=/opt/Qt/6.11.2/gcc_64 scripts/update_translations.sh
 ```
 
+#### Linux packages
+
+The Linux packages are made by scripts, which the workflows also run (in the Qt builder
+image); locally they run on the machine itself, without Docker:
+
+```bash
+scripts/build_flatpak.sh             # dist/FluvelSet-linux.flatpak (--install to install it)
+scripts/build_appimage.sh            # dist/FluvelSet-linux.AppImage
+scripts/build_deb.sh                 # dist/fluvel-set_<version>_amd64.deb
+```
+
+The Flatpak is built in the KDE runtime, so a local one is the same as the published one.
+The AppImage takes the C and C++ libraries of the host: it needs a distribution at least as
+recent as the one it is built on. The `.deb` is built with the Qt of the distribution, for the
+version of Debian or Ubuntu it is built on. The header of each script lists what it needs.
+To make a `.deb` without installing the development packages it needs, run the
+*Build Debian Package* workflow by hand (Actions tab): it runs `build_deb.sh` in an Ubuntu
+26.04 container and gives the package, for Ubuntu 26.04, as an artifact.
+
 ---
 
 ### Build desktop application

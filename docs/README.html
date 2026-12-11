@@ -587,6 +587,23 @@ Another one is given with the option <code class="docutils literal notranslate">
 </pre></div>
 </div>
 </section>
+<section id="linux-packages">
+<h4>Linux packages<a class="headerlink" href="#linux-packages" title="Link to this heading">#</a></h4>
+<p>The Linux packages are made by scripts, which the workflows also run (in the Qt builder
+image); locally they run on the machine itself, without Docker:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/build_flatpak.sh<span class="w">             </span><span class="c1"># dist/FluvelSet-linux.flatpak (--install to install it)</span>
+scripts/build_appimage.sh<span class="w">            </span><span class="c1"># dist/FluvelSet-linux.AppImage</span>
+scripts/build_deb.sh<span class="w">                 </span><span class="c1"># dist/fluvel-set_&lt;version&gt;_amd64.deb</span>
+</pre></div>
+</div>
+<p>The Flatpak is built in the KDE runtime, so a local one is the same as the published one.
+The AppImage takes the C and C++ libraries of the host: it needs a distribution at least as
+recent as the one it is built on. The <code class="docutils literal notranslate"><span class="pre">.deb</span></code> is built with the Qt of the distribution, for the
+version of Debian or Ubuntu it is built on. The header of each script lists what it needs.
+To make a <code class="docutils literal notranslate"><span class="pre">.deb</span></code> without installing the development packages it needs, run the
+<em>Build Debian Package</em> workflow by hand (Actions tab): it runs <code class="docutils literal notranslate"><span class="pre">build_deb.sh</span></code> in an Ubuntu
+26.04 container and gives the package, for Ubuntu 26.04, as an artifact.</p>
+</section>
 </section>
 <hr class="docutils" />
 <section id="build-desktop-application">
@@ -813,6 +830,7 @@ widely used in research and academic software.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#python-bindings">Python bindings</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#python-tools">Python tools</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qt-in-the-scripts">Qt in the scripts</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-packages">Linux packages</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-desktop-application">Build desktop application</a></li>
