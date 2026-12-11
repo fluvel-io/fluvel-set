@@ -263,13 +263,38 @@ void VideoSessionModel::refreshCameras()
     int defaultIndex = -1;
     const QCameraDevice defaultDevice = QMediaDevices::defaultVideoInput();
 
+    // A phone names its cameras by their position, translated; when it has several on one
+    // side (wide angle, telephoto), the next ones are numbered. A camera without position (a
+    // webcam) keeps the name given by the system.
+    int frontCount = 0;
+    int rearCount = 0;
+
     for (const QCameraDevice& device : QMediaDevices::videoInputs())
     {
         if (device.id() == defaultDevice.id())
             defaultIndex = static_cast<int>(cameraIds_.size());
 
+        QString name;
+
+        switch (device.position())
+        {
+            case QCameraDevice::FrontFace:
+                ++frontCount;
+                name = frontCount == 1 ? tr("Front camera") : tr("Front camera %1").arg(frontCount);
+                break;
+
+            case QCameraDevice::BackFace:
+                ++rearCount;
+                name = rearCount == 1 ? tr("Rear camera") : tr("Rear camera %1").arg(rearCount);
+                break;
+
+            case QCameraDevice::UnspecifiedPosition:
+                name = device.description();
+                break;
+        }
+
         cameraIds_.push_back(device.id());
-        cameraNames_.push_back(device.description());
+        cameraNames_.push_back(name);
     }
 
     int index = static_cast<int>(cameraIds_.indexOf(currentId));

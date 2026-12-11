@@ -3081,6 +3081,26 @@ Contour: %7 pts</source>
         <source>The video stream was lost.</source>
         <translation>비디오 스트림이 끊겼습니다.</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera</source>
+        <translation>전면 카메라</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera %1</source>
+        <translation>전면 카메라 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera</source>
+        <translation>후면 카메라</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera %1</source>
+        <translation>후면 카메라 %1</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::VideoSettingsDialog</name>

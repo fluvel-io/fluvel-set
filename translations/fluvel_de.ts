@@ -3081,6 +3081,26 @@ Kontur: %7 Pkt.</translation>
         <source>The video stream was lost.</source>
         <translation>Der Videostream ist abgebrochen.</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera</source>
+        <translation>Frontkamera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera %1</source>
+        <translation>Frontkamera %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera</source>
+        <translation>Rückkamera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera %1</source>
+        <translation>Rückkamera %1</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::VideoSettingsDialog</name>

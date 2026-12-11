@@ -3081,6 +3081,26 @@ Contorno: %7 pts</translation>
         <source>The video stream was lost.</source>
         <translation>O fluxo de vídeo perdeu-se.</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera</source>
+        <translation>Câmara frontal</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="283"/>
+        <source>Front camera %1</source>
+        <translation>Câmara frontal %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera</source>
+        <translation>Câmara traseira</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="288"/>
+        <source>Rear camera %1</source>
+        <translation>Câmara traseira %1</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::VideoSettingsDialog</name>
