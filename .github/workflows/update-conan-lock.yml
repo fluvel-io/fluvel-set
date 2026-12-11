@@ -25,7 +25,8 @@ jobs:
           pip install conan==2.31.2
           conan --version
 
-      # The versions already in conan.lock are kept: only what is new is resolved.
+      # The versions already in conan.lock are kept: only what is new is resolved,
+      # and what the conanfile no longer uses is removed (--lockfile-clean).
       - name: Update the lock file
         shell: pwsh
         run: |
@@ -35,6 +36,7 @@ jobs:
             --lockfile=conan.lock `
             --lockfile-out=conan.lock `
             --lockfile-partial `
+            --lockfile-clean `
             -s build_type=Release
 
       - name: Show the changes
