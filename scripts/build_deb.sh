@@ -11,14 +11,19 @@
 # are the packages of the libraries it is linked to, found by dpkg-shlibdeps.
 #
 # Needed: the packages of REQUIRED_PACKAGES below (names of Ubuntu 26.04); the
-# script lists the missing ones with the command to install them. Ninja is used
-# when there is one.
+# script lists the missing ones with the command to install them, or installs
+# them with --install-deps. Ninja is used when there is one.
+#
+# Without installing them on the development machine: the workflow
+# build-deb.yml (run by hand) runs this script in a container of the
+# distribution and gives the .deb as an artifact.
 #
 # Usage: scripts/build_deb.sh [options]
 #   --version <v>    version shown by the application (default: dev-<commit>)
 #   --commit <sha>   commit shown by the application (default: the current one)
 #   --origin <text>  origin shown by the application (default: Local build)
 #   --qt <path>      another Qt of the system (default: the one of qtpaths6)
+#   --install-deps   install the missing packages with apt (sudo when not root)
 #
 # The package is written to dist/. FLUVEL_CMAKE_ARGS adds arguments to the
 # configuration of CMake.
@@ -27,6 +32,28 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+source "${SCRIPT_DIR}/find_qt.sh"
+fluvel_take_qt_option "$@"
+set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+
+COMMIT="$(git -C "$PROJECT_ROOT" rev-parse --short=7 HEAD 2> /dev/null || echo unknown)"
+VERSION="dev-${COMMIT}"
+ORIGIN="Local build"
+INSTALL_DEPS=0
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --version) VERSION="$2"; shift 2 ;;
+        --commit) COMMIT="$2"; shift 2 ;;
+        --origin) ORIGIN="$2"; shift 2 ;;
+        --install-deps) INSTALL_DEPS=1; shift ;;
+        *)
+            echo "Unknown option: $1 (see the header of $(basename "$0"))" >&2
+            exit 2
+            ;;
+    esac
+done
 
 REQUIRED_PACKAGES=(
     build-essential cmake dpkg-dev
@@ -45,30 +72,21 @@ for package in "${REQUIRED_PACKAGES[@]}"; do
 done
 
 if [ "${#missing[@]}" -gt 0 ]; then
-    echo "❌ Missing packages to build the .deb:" >&2
-    echo "   sudo apt install ${missing[*]}" >&2
-    exit 1
+    if [ "$INSTALL_DEPS" -eq 0 ]; then
+        echo "❌ Missing packages to build the .deb:" >&2
+        echo "   sudo apt install ${missing[*]}" >&2
+        echo "   (or run this script with --install-deps)" >&2
+        exit 1
+    fi
+
+    echo "📦 Installing ${missing[*]}"
+    sudo_command=()
+    [ "$(id -u)" -eq 0 ] || sudo_command=(sudo)
+    "${sudo_command[@]}" apt-get update
+    "${sudo_command[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        "${missing[@]}"
 fi
 
-source "${SCRIPT_DIR}/find_qt.sh"
-fluvel_take_qt_option "$@"
-set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
-
-COMMIT="$(git -C "$PROJECT_ROOT" rev-parse --short=7 HEAD 2> /dev/null || echo unknown)"
-VERSION="dev-${COMMIT}"
-ORIGIN="Local build"
-
-while [ $# -gt 0 ]; do
-    case "$1" in
-        --version) VERSION="$2"; shift 2 ;;
-        --commit) COMMIT="$2"; shift 2 ;;
-        --origin) ORIGIN="$2"; shift 2 ;;
-        *)
-            echo "Unknown option: $1 (see the header of $(basename "$0"))" >&2
-            exit 2
-            ;;
-    esac
-done
 
 # The Qt of the distribution, unless another one is given: the order of
 # find_qt.sh would take the one of ~/Qt first, and a qtpaths6 of PATH may be the

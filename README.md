@@ -294,6 +294,9 @@ The Flatpak is built in the KDE runtime, so a local one is the same as the publi
 The AppImage takes the C and C++ libraries of the host: it needs a distribution at least as
 recent as the one it is built on. The `.deb` is built with the Qt of the distribution, for the
 version of Debian or Ubuntu it is built on. The header of each script lists what it needs.
+To make a `.deb` without installing the development packages it needs, run the
+*Build Debian Package* workflow by hand (Actions tab): it runs `build_deb.sh` in a container
+of the chosen distribution and gives the package as an artifact.
 
 ---
 
