@@ -101,8 +101,8 @@ source code of the `release` branch, again at each change of the code or of the 
 it follows the latest development version. The branch and the commit it was generated from are
 given at the bottom of each page.
 
-The documentation of another version is generated locally, from a clone of the repository at
-that version (see [Build a given version](#build-a-given-version)):
+The documentation of another commit is generated locally, from a clone of the repository at
+that commit (see [Build from a given commit](#build-from-a-given-commit)):
 
 ```bash
 scripts/generate_docs.sh
@@ -304,18 +304,17 @@ To make a `.deb` without installing the development packages it needs, run the
 
 ---
 
-### Build a given version
+### Build from a given commit
 
-There are no versioned releases yet: a version of Fluvel Set is a commit of the repository.
-Its commit is given:
+Every build of Fluvel Set records the commit it was built from:
 
-- for the desktop application, in its About dialog (*Git commit*) and, for the latest
-  builds, at the bottom of the [download page](https://fluvel-io.github.io/fluvel-set/);
-- for the Python package, by `fluvel.__commit__`;
-- for the documentation, at the bottom of each page.
+- the desktop application, in its About dialog (*Git commit*); the latest builds also
+  give it at the bottom of the [download page](https://fluvel-io.github.io/fluvel-set/);
+- the Python package, in `fluvel.__commit__`;
+- the documentation, at the bottom of each page.
 
-To build that version, clone the repository at this commit, then follow the instructions
-of this README in the clone:
+To build the same code, clone the repository at that commit and follow the README of the
+clone:
 
 ```bash
 git clone https://github.com/fluvel-io/fluvel-set.git
@@ -323,8 +322,8 @@ cd fluvel-set
 git checkout <commit>
 ```
 
-The README, the scripts and the requirements of an older commit can differ from the
-current ones: those of the commit checked out are the ones to follow.
+The instructions, scripts and requirements can change from one commit to another: those of
+the commit checked out are the ones that apply.
 
 ---
 
