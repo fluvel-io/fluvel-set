@@ -7,6 +7,9 @@
 #include "video_types.hpp"
 #endif
 
+// Complete type: the moc code of setView() needs it.
+#include "frame_view_item.hpp"
+
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -19,7 +22,6 @@ class QQmlEngine;
 namespace fluvel
 {
 
-class FrameViewItem;
 class VideoController;
 
 /**

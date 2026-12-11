@@ -4,7 +4,6 @@
 #include "video_session_model.hpp"
 
 #include "application_settings.hpp"
-#include "frame_view_item.hpp"
 #include "video_controller.hpp"
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
