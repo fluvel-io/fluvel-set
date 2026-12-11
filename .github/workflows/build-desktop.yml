@@ -288,6 +288,20 @@ jobs:
           # and Apple Silicon refuses to run unsigned or broken-signature binaries.
           "${{ env.Qt6_DIR }}/bin/macdeployqt" "${{ env.APP_PATH }}" -codesign=-
 
+      # The licenses of Fluvel Set, of Qt and of the Homebrew libraries copied by
+      # macdeployqt. The bundle is signed again: its resources changed.
+      - name: Collect licenses
+        run: |
+          LICENSES="${{ env.APP_PATH }}/Contents/Resources/licenses"
+          mkdir -p "$LICENSES/fluvel-set"
+
+          cp -R packaging/licenses/. "$LICENSES/"
+          cp resources/licenses/*.txt "$LICENSES/fluvel-set/"
+          packaging/macos/collect_licenses.sh "${{ env.APP_PATH }}"
+          ls "$LICENSES"
+
+          codesign --force --deep --sign - "${{ env.APP_PATH }}"
+
       - name: Verify bundle
         continue-on-error: true
         run: |
