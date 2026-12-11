@@ -29,6 +29,9 @@
         "-DGDCM_BUILD_EXAMPLES=OFF",
         "-DGDCM_DOCUMENTATION=OFF"
       ],
+      "license-files": [
+        "Copyright.txt"
+      ],
       "sources": [
         {
           "type": "archive",
@@ -72,7 +75,9 @@
         "install -Dm644 packaging/linux/io.github.fluvel_io.fluvel-set.svg /app/share/icons/hicolor/scalable/apps/io.github.fluvel_io.fluvel-set.svg",
         "install -Dm644 resources/icons/app/fluvel-64.png /app/share/icons/hicolor/64x64/apps/io.github.fluvel_io.fluvel-set.png",
         "install -Dm644 resources/icons/app/fluvel-128.png /app/share/icons/hicolor/128x128/apps/io.github.fluvel_io.fluvel-set.png",
-        "install -Dm644 resources/icons/app/fluvel-256.png /app/share/icons/hicolor/256x256/apps/io.github.fluvel_io.fluvel-set.png"
+        "install -Dm644 resources/icons/app/fluvel-256.png /app/share/icons/hicolor/256x256/apps/io.github.fluvel_io.fluvel-set.png",
+        "install -Dm644 packaging/licenses/README.txt /app/share/licenses/io.github.fluvel_io.fluvel-set/README.txt",
+        "install -Dm644 -t /app/share/licenses/io.github.fluvel_io.fluvel-set/fluvel-set resources/licenses/Licence_CeCILL_V2.1-en.txt resources/licenses/Licence_CeCILL_V2.1-fr.txt"
       ],
       "sources": [
         {
