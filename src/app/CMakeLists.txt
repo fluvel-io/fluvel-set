@@ -482,10 +482,12 @@ if(FLUVEL_ENABLE_QML_UI)
         SOURCES
             ${UI_QML_DIR}/frame_view_item.cpp
             ${UI_QML_DIR}/frame_view_item.hpp
+        # Paths relative to this folder, as Qt recommends: they are also the paths of the
+        # files in the resources of the module.
         QML_FILES
-            ${VIDEO_DIR}/qml/Main.qml
-            ${VIDEO_DIR}/qml/VideoPage.qml
-            ${VIDEO_DIR}/qml/SettingsPage.qml
+            features/video/qml/Main.qml
+            features/video/qml/VideoPage.qml
+            features/video/qml/SettingsPage.qml
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE
