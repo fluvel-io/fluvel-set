@@ -16,11 +16,13 @@ Controls.RoundButton {
     property real iconScale: 0.48
     property real iconRotation: 0
 
+    // What the button does, for the screen readers: there is no text on screen.
+    property string label
+
     width: size
     height: size
 
-    Controls.ToolTip.visible: hovered && Controls.ToolTip.text.length > 0
-    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+    Accessible.name: label
 
     Kirigami.Icon {
         anchors.centerIn: parent

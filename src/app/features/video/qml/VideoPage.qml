@@ -173,8 +173,8 @@ Item {
         }
     }
 
-    // Halfway between the middle, where the name of the camera is shown, and the buttons,
-    // whose tooltips open above them: in every orientation and size of the window.
+    // Halfway between the middle, where the name of the camera is shown, and the buttons:
+    // in every orientation and size of the window.
     Kirigami.PlaceholderMessage {
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round((parent.height / 2 + startButton.y) / 2 - height / 2)
@@ -262,7 +262,7 @@ Item {
         anchors.margins: Kirigami.Units.largeSpacing
         visible: page.controlsVisible
         iconPath: "actions/settings-symbolic"
-        Controls.ToolTip.text: qsTr("Settings")
+        label: qsTr("Settings")
         onClicked: page.requestSettings()
     }
 
@@ -281,7 +281,7 @@ Item {
         iconPath: page.mediaSource ? "actions/camera-video-symbolic"
                                    : "actions/camera-switch-symbolic"
         iconRotation: turned ? 180 : 0
-        Controls.ToolTip.text: page.mediaSource ? qsTr("Camera") : qsTr("Switch camera")
+        label: page.mediaSource ? qsTr("Camera") : qsTr("Switch camera")
         onClicked: {
             if (page.mediaSource) {
                 VideoSession.useCamera();
@@ -300,7 +300,7 @@ Item {
         visible: page.controlsVisible && page.mediaSource && !page.stopped
         iconPath: VideoSession.paused ? "media/media-playback-start-symbolic"
                                       : "media/media-playback-pause-symbolic"
-        Controls.ToolTip.text: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
+        label: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
         onClicked: VideoSession.togglePause()
     }
 
@@ -315,7 +315,7 @@ Item {
         enabled: !page.stopped || VideoSession.canStart
         iconPath: page.stopped ? "media/media-playback-start-symbolic"
                                : "media/media-playback-stop-symbolic"
-        Controls.ToolTip.text: page.stopped ? qsTr("Start") : qsTr("Stop")
+        label: page.stopped ? qsTr("Start") : qsTr("Stop")
         onClicked: page.stopped ? VideoSession.start() : VideoSession.stop()
     }
 
@@ -328,7 +328,7 @@ Item {
         anchors.rightMargin: Kirigami.Units.largeSpacing
         visible: page.controlsVisible && VideoSession.mediaAvailable
         iconPath: "file/document-open-symbolic"
-        Controls.ToolTip.text: qsTr("Open a video")
+        label: qsTr("Open a video")
         onClicked: sourceMenu.popup(sourceButton, 0, -sourceMenu.implicitHeight)
     }
 

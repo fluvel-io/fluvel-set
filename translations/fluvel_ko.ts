@@ -389,44 +389,44 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="315"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="318"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="315"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="318"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="303"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="281"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="284"/>
         <source>Switch camera</source>
         <translation>카메라 전환</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="303"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="262"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="265"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="93"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="328"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="331"/>
         <source>Open a video</source>
         <translation>비디오 열기</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="101"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="339"/>
         <source>Network stream</source>
         <translation>네트워크 스트림</translation>
     </message>
@@ -446,32 +446,32 @@ R: %3  G: %4  B: %5</translation>
         <translation>네트워크 스트림…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="183"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="186"/>
         <source>Press the start button, or open a video.</source>
         <translation>시작 버튼을 누르거나 비디오를 여세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="215"/>
         <source>No camera</source>
         <translation>카메라 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="281"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="284"/>
         <source>Camera</source>
         <translation>카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="337"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="340"/>
         <source>This address is not valid.</source>
         <translation>유효하지 않은 주소입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="251"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="182"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="185"/>
         <source>Starting…</source>
         <translation>시작하는 중…</translation>
     </message>
