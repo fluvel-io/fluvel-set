@@ -65,9 +65,9 @@ available on the [download page](https://fluvel-io.github.io/fluvel-set/).
 On Linux, two packages are provided:
 
 - **Flatpak** (recommended): runs on any distribution that supports Flatpak.
-- **AppImage**: uses the host's C and C++ libraries, so it needs glibc 2.39 or
-  newer (for example Ubuntu 24.04, Debian 13 or Fedora 40 and later). On older
-  systems, use the Flatpak.
+- **AppImage**: built on Ubuntu 26.04, it uses the host's C and C++ libraries,
+  so it needs a distribution at least as recent (Ubuntu 26.04, or a distribution
+  of 2026 or later). On older systems, use the Flatpak.
 
 ### Python package
 

@@ -1,9 +1,9 @@
 # Qt noise (threads internes)
-race:libQt6Core.so
-race:libQt6DBus.so
+#race:libQt6Core.so
+#race:libQt6DBus.so
 
 # Event system Qt
-race:QMetaCallEvent
+#race:QMetaCallEvent
 
 # Threads Qt internes
 race:QThread

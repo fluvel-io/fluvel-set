@@ -210,6 +210,14 @@ jobs:
 
               mv *.AppImage FluvelSet-linux.AppImage
               chmod +x FluvelSet-linux.AppImage
+
+              # The newest versions of the C and C++ libraries the AppImage needs
+              # on the host (they are not bundled): the minimum the download page
+              # gives.
+              echo \"=== Host libraries needed ===\"
+              objdump -T AppDir/usr/bin/fluvel-set AppDir/usr/lib/*.so* 2>/dev/null | \
+                grep -oE 'GLIBC_[0-9.]+|GLIBCXX_[0-9.]+' | sort -uV | \
+                awk -F_ '{ last[\$1] = \$0 } END { for (k in last) print last[k] }'
             "
 
       - name: Generate checksum

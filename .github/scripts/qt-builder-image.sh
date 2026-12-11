@@ -16,4 +16,4 @@ dockerfile="$root/docker/qt-builder/Dockerfile"
 
 hash="$(sha256sum "$dockerfile" | cut -c1-12)"
 
-echo "ghcr.io/${repository}/qt-builder:qt6.11.3-ubuntu25.10-${hash}"
+echo "ghcr.io/${repository}/qt-builder:qt6.11.3-ubuntu26.04-${hash}"
