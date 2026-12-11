@@ -161,6 +161,12 @@ QT_PLUGINS="${WORK_DIR}/qt-plugins"
 rsync -a "${QT_PATH}/plugins/" "$QT_PLUGINS/" --exclude "imageformats/libqtiff.so*"
 
 export QT_PLUGIN_PATH="$QT_PLUGINS"
+
+# The platform themes of Qt: under GNOME, Qt chooses the gtk3 one by itself and
+# takes the colours and the file dialogs of GTK. It changes nothing under KDE,
+# where the kde theme built into Qt is used. It needs GTK 3 on this machine.
+export DEPLOY_PLATFORM_THEMES=1
+
 export LD_LIBRARY_PATH="${QT_PATH}/lib"
 
 if [ -x "${QT_BIN_DIR}/qmake6" ]; then

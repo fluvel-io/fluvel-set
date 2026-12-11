@@ -65,6 +65,7 @@ RUN apt update && apt install -y \
     libfreetype6 \
     libegl1 \
     libwayland-client0 \
+    libgtk-3-0t64 \
     \
     libavformat-dev \
     libavcodec-dev \
