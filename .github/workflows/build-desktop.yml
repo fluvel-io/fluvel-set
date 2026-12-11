@@ -75,6 +75,8 @@ jobs:
             --lockfile=conan.lock `
             --output-folder=build/conan `
             --build=missing `
+            --deployer=.github/conan/licenses_deployer.py `
+            --deployer-folder=build/conan `
             -s build_type=Release
 
       - name: Inspect Conan FFmpeg CMake files
@@ -127,6 +129,20 @@ jobs:
             --translations fr,en `
             --no-system-d3d-compiler `
             build\src\app\Release\FluvelSet.exe
+
+      # The licenses of Fluvel Set, of Qt and of the Conan libraries, next to the
+      # executable: they go into the portable archive and the installer with it.
+      - name: Collect licenses
+        shell: pwsh
+        run: |
+          $licenses = "build\src\app\Release\licenses"
+          New-Item -ItemType Directory -Force "$licenses\fluvel-set" | Out-Null
+
+          Copy-Item packaging\licenses\* $licenses -Recurse -Force
+          Copy-Item resources\licenses\*.txt "$licenses\fluvel-set"
+          Copy-Item build\conan\licenses\* $licenses -Recurse -Force
+
+          Get-ChildItem $licenses -Directory | Select-Object -ExpandProperty Name
 
       - name: Package
         shell: pwsh
