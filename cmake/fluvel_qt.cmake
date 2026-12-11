@@ -57,8 +57,14 @@ if(FLUVEL_ENABLE_QML_UI)
     # Development on the desktop: the QML modules are found at run time, by the QML engine,
     # in the qml folder of the Qt that runs the application. When Kirigami comes from the
     # distribution while the kit is another Qt (the one of the Qt installer), its QML module
-    # is elsewhere: QML_IMPORT_PATH gives that folder to Qt Creator, for the editor and for
-    # the run of the application. A value set by hand is kept, the folder is added to it.
+    # is elsewhere. That folder is then:
+    # - added to QML_IMPORT_PATH, which the QML editor of Qt Creator reads (a value set by
+    #   hand is kept, the folder is added to it);
+    # - given to the application (FLUVEL_DEV_QML_IMPORT_DIR), which adds it to the import
+    #   path of its QML engine: a CMake variable does not reach the running application.
+    # A package uses the Qt that its Kirigami was built with: neither is done.
+    set(FLUVEL_DEV_QML_IMPORT_DIR "")
+
     if(FLUVEL_PLATFORM_DESKTOP)
         set(FLUVEL_KIT_QML_DIR "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_QML}")
 
@@ -76,16 +82,19 @@ if(FLUVEL_ENABLE_QML_UI)
 
         if(NOT FLUVEL_KIRIGAMI_QML_DIR)
             message(WARNING
-                "The QML module of Kirigami was not found: set QML_IMPORT_PATH to the qml "
-                "folder that holds org/kde/kirigami, or the application will not start.")
+                "The QML module of Kirigami was not found: set the environment variable "
+                "QML_IMPORT_PATH of the run to the qml folder that holds org/kde/kirigami, or "
+                "the application will not start.")
         elseif(NOT FLUVEL_KIRIGAMI_QML_DIR STREQUAL FLUVEL_KIT_QML_DIR)
             set(FLUVEL_QML_IMPORT_PATH ${QML_IMPORT_PATH})
 
             if(NOT FLUVEL_KIRIGAMI_QML_DIR IN_LIST FLUVEL_QML_IMPORT_PATH)
                 list(APPEND FLUVEL_QML_IMPORT_PATH "${FLUVEL_KIRIGAMI_QML_DIR}")
                 set(QML_IMPORT_PATH "${FLUVEL_QML_IMPORT_PATH}" CACHE STRING
-                    "Folders of the QML modules, for Qt Creator (editor and run)" FORCE)
+                    "Folders of the QML modules, for the QML editor of Qt Creator" FORCE)
             endif()
+
+            set(FLUVEL_DEV_QML_IMPORT_DIR "${FLUVEL_KIRIGAMI_QML_DIR}")
 
             message(STATUS "QML import path for Kirigami: ${FLUVEL_KIRIGAMI_QML_DIR}")
         endif()

@@ -368,8 +368,9 @@ not needed at all, and the video export (FFmpeg) still works in the other sessio
 (`KF6Kirigami`), in place of the widgets one. It is `ON` by default on Android and iOS, and
 `OFF` on the desktop, where it can be switched on to develop it. It only has the video
 session for now: the volume session is switched off with it. When the Kirigami of the
-distribution is used with another Qt (the one of the Qt installer), CMake adds the folder of
-its QML module to `QML_IMPORT_PATH`, which Qt Creator uses to run the application.
+distribution is used with another Qt (the one of the Qt installer), CMake finds the folder of
+its QML module: the application adds it to its QML import path, and `QML_IMPORT_PATH` gives
+it to the QML editor of Qt Creator.
 
 `FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES` turns this warning into a configuration error.
 It is `ON` when the `CI` environment variable is set, and is passed explicitly by the

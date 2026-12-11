@@ -63,6 +63,13 @@ endif()
 if(FLUVEL_ENABLE_QML_UI)
     target_compile_definitions(${APP_TARGET_NAME} PRIVATE
         FLUVEL_ENABLE_QML_UI)
+
+    # Development on the desktop only: the folder of the QML module of Kirigami, when it is
+    # not in the Qt of the kit (see fluvel_qt.cmake).
+    if(FLUVEL_DEV_QML_IMPORT_DIR)
+        target_compile_definitions(${APP_TARGET_NAME} PRIVATE
+            FLUVEL_DEV_QML_IMPORT_DIR="${FLUVEL_DEV_QML_IMPORT_DIR}")
+    endif()
 endif()
 
 if(ENABLE_ASAN)

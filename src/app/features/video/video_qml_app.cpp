@@ -33,6 +33,11 @@ int runVideoQmlApp(QApplication& app)
 
             engine = std::make_unique<QQmlApplicationEngine>();
 
+#ifdef FLUVEL_DEV_QML_IMPORT_DIR
+            // Development build: Kirigami is not in the Qt that runs the application.
+            engine->addImportPath(QStringLiteral(FLUVEL_DEV_QML_IMPORT_DIR));
+#endif
+
             QObject::connect(
                 engine.get(), &QQmlApplicationEngine::objectCreationFailed, &app,
                 []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
