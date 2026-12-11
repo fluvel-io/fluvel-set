@@ -17,31 +17,34 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fluvel.css?v=15263156" />
   
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
-    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/app/ui/components';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -50,6 +53,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
 
 <link rel="icon" type="image/svg+xml" href="../../../_static/fluvel.svg">
 
@@ -71,19 +75,8 @@
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
-  
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
-  
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -91,7 +84,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search the docs ..."
          aria-label="Search the docs ..."
          autocomplete="off"
@@ -99,8 +91,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -134,7 +126,7 @@
     
     
     <img src="../../../_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set 0.1 documentation - Home"/>
-    <script>document.write(`<img src="../../../_static/fluvel.svg" class="logo__image only-dark" alt="Fluvel Set 0.1 documentation - Home"/>`);</script>
+    <img src="../../../_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set 0.1 documentation - Home"/>
   
   
 </a></div>
@@ -180,29 +172,21 @@
         <div class="navbar-item navbar-persistent--container">
           
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
         </div>
       
       
         <div class="navbar-item">
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script></div>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
       
     </div>
     
@@ -211,15 +195,11 @@ document.write(`
   
     <div class="navbar-persistent--mobile">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
     </div>
   
 
@@ -238,7 +218,8 @@ document.write(`
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -285,15 +266,11 @@ document.write(`
         
           <div class="navbar-item">
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script></div>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
         
       </div>
     
@@ -321,9 +298,14 @@ document.write(`
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -341,8 +323,6 @@ document.write(`
       
         <div class="header-article-item">
 
-
-
 <nav aria-label="Breadcrumb" class="d-print-none">
   <ul class="bd-breadcrumbs">
     
@@ -357,7 +337,7 @@ document.write(`
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">UI</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page">UI Components</li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">UI Components</span></li>
   </ul>
 </nav>
 </div>
@@ -530,7 +510,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id0"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21DisplaySettingsWidgetE">
 <span id="_CPPv3N6fluvel21DisplaySettingsWidgetE"></span><span id="_CPPv2N6fluvel21DisplaySettingsWidgetE"></span><span id="fluvel::DisplaySettingsWidget"></span><span class="target" id="classfluvel_1_1DisplaySettingsWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DisplaySettingsWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel21DisplaySettingsWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -758,7 +738,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id1"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19ColorSelectorWidgetE">
 <span id="_CPPv3N6fluvel19ColorSelectorWidgetE"></span><span id="_CPPv2N6fluvel19ColorSelectorWidgetE"></span><span id="fluvel::ColorSelectorWidget"></span><span class="target" id="classfluvel_1_1ColorSelectorWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ColorSelectorWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel19ColorSelectorWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -858,7 +838,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id2"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17KernelSizeSpinBoxE">
 <span id="_CPPv3N6fluvel17KernelSizeSpinBoxE"></span><span id="_CPPv2N6fluvel17KernelSizeSpinBoxE"></span><span id="fluvel::KernelSizeSpinBox"></span><span class="target" id="classfluvel_1_1KernelSizeSpinBox"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KernelSizeSpinBox</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QSpinBox</span></span><a class="headerlink" href="#_CPPv4N6fluvel17KernelSizeSpinBoxE" title="Link to this definition">#</a><br /></dt>
@@ -943,7 +923,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id3"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel26ConfigurationActionsWidgetE">
 <span id="_CPPv3N6fluvel26ConfigurationActionsWidgetE"></span><span id="_CPPv2N6fluvel26ConfigurationActionsWidgetE"></span><span id="fluvel::ConfigurationActionsWidget"></span><span class="target" id="classfluvel_1_1ConfigurationActionsWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ConfigurationActionsWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel26ConfigurationActionsWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -1060,7 +1040,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id4"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel24VolumeAlgoSettingsWidgetE">
 <span id="_CPPv3N6fluvel24VolumeAlgoSettingsWidgetE"></span><span id="_CPPv2N6fluvel24VolumeAlgoSettingsWidgetE"></span><span id="fluvel::VolumeAlgoSettingsWidget"></span><span class="target" id="classfluvel_1_1VolumeAlgoSettingsWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeAlgoSettingsWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel24VolumeAlgoSettingsWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -1150,7 +1130,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id5"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel24VolumeInitSettingsWidgetE">
 <span id="_CPPv3N6fluvel24VolumeInitSettingsWidgetE"></span><span id="_CPPv2N6fluvel24VolumeInitSettingsWidgetE"></span><span id="fluvel::VolumeInitSettingsWidget"></span><span class="target" id="classfluvel_1_1VolumeInitSettingsWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeInitSettingsWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel24VolumeInitSettingsWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -1254,7 +1234,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id6"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22VolumePreprocessWidgetE">
 <span id="_CPPv3N6fluvel22VolumePreprocessWidgetE"></span><span id="_CPPv2N6fluvel22VolumePreprocessWidgetE"></span><span id="fluvel::VolumePreprocessWidget"></span><span class="target" id="classfluvel_1_1VolumePreprocessWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumePreprocessWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel22VolumePreprocessWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -1412,7 +1392,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id7"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19VolumeDisplayWidgetE">
 <span id="_CPPv3N6fluvel19VolumeDisplayWidgetE"></span><span id="_CPPv2N6fluvel19VolumeDisplayWidgetE"></span><span id="fluvel::VolumeDisplayWidget"></span><span class="target" id="classfluvel_1_1VolumeDisplayWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeDisplayWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel19VolumeDisplayWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -1598,7 +1578,7 @@ independent behaviors that can be combined and extended.</p>
 <h2>Image Viewer<a class="headerlink" href="#image-viewer" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id8"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
 <dl class="cpp var">
@@ -2619,7 +2599,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id9"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13FrameThrottleE">
 <span id="_CPPv3N6fluvel13FrameThrottleE"></span><span id="_CPPv2N6fluvel13FrameThrottleE"></span><span id="fluvel::FrameThrottle"></span><span class="target" id="classfluvel_1_1FrameThrottle"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameThrottle</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel13FrameThrottleE" title="Link to this definition">#</a><br /></dt>
@@ -2705,7 +2685,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id10"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19ImageViewerListenerE">
 <span id="_CPPv3N6fluvel19ImageViewerListenerE"></span><span id="_CPPv2N6fluvel19ImageViewerListenerE"></span><span id="fluvel::ImageViewerListener"></span><span class="target" id="classfluvel_1_1ImageViewerListener"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageViewerListener</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel19ImageViewerListenerE" title="Link to this definition">#</a><br /></dt>
@@ -2763,7 +2743,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id11"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22ImageViewerInteractionE">
 <span id="_CPPv3N6fluvel22ImageViewerInteractionE"></span><span id="_CPPv2N6fluvel22ImageViewerInteractionE"></span><span id="fluvel::ImageViewerInteraction"></span><span class="target" id="classfluvel_1_1ImageViewerInteraction"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageViewerInteraction</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel22ImageViewerInteractionE" title="Link to this definition">#</a><br /></dt>
@@ -2899,7 +2879,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id12"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14InteractionSetE">
 <span id="_CPPv3N6fluvel14InteractionSetE"></span><span id="_CPPv2N6fluvel14InteractionSetE"></span><span id="fluvel::InteractionSet"></span><span class="target" id="classfluvel_1_1InteractionSet"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InteractionSet</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel22ImageViewerInteractionE" title="fluvel::ImageViewerInteraction"><span class="n"><span class="pre">ImageViewerInteraction</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel14InteractionSetE" title="Link to this definition">#</a><br /></dt>
@@ -3109,7 +3089,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id13"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19ImageViewerBehaviorE">
 <span id="_CPPv3N6fluvel19ImageViewerBehaviorE"></span><span id="_CPPv2N6fluvel19ImageViewerBehaviorE"></span><span id="fluvel::ImageViewerBehavior"></span><span class="target" id="classfluvel_1_1ImageViewerBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageViewerBehavior</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3272,7 +3252,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id14"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22InitializationBehaviorE">
 <span id="_CPPv3N6fluvel22InitializationBehaviorE"></span><span id="_CPPv2N6fluvel22InitializationBehaviorE"></span><span id="fluvel::InitializationBehavior"></span><span class="target" id="classfluvel_1_1InitializationBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InitializationBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel22InitializationBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3418,7 +3398,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id15"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel18FullscreenBehaviorE">
 <span id="_CPPv3N6fluvel18FullscreenBehaviorE"></span><span id="_CPPv2N6fluvel18FullscreenBehaviorE"></span><span id="fluvel::FullscreenBehavior"></span><span class="target" id="classfluvel_1_1FullscreenBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FullscreenBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel18FullscreenBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3465,7 +3445,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id16"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15AutoFitBehaviorE">
 <span id="_CPPv3N6fluvel15AutoFitBehaviorE"></span><span id="_CPPv2N6fluvel15AutoFitBehaviorE"></span><span id="fluvel::AutoFitBehavior"></span><span class="target" id="classfluvel_1_1AutoFitBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AutoFitBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel15AutoFitBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3508,7 +3488,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id17"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14CompassOverlayE">
 <span id="_CPPv3N6fluvel14CompassOverlayE"></span><span id="_CPPv2N6fluvel14CompassOverlayE"></span><span id="fluvel::CompassOverlay"></span><span class="target" id="classfluvel_1_1CompassOverlay"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CompassOverlay</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel14CompassOverlayE" title="Link to this definition">#</a><br /></dt>
@@ -3574,7 +3554,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id18"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel12DragBehaviorE">
 <span id="_CPPv3N6fluvel12DragBehaviorE"></span><span id="_CPPv2N6fluvel12DragBehaviorE"></span><span id="fluvel::DragBehavior"></span><span class="target" id="classfluvel_1_1DragBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DragBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel12DragBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3713,7 +3693,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id19"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel11PanBehaviorE">
 <span id="_CPPv3N6fluvel11PanBehaviorE"></span><span id="_CPPv2N6fluvel11PanBehaviorE"></span><span id="fluvel::PanBehavior"></span><span class="target" id="classfluvel_1_1PanBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PanBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel11PanBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3881,7 +3861,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id20"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19ColorPickerBehaviorE">
 <span id="_CPPv3N6fluvel19ColorPickerBehaviorE"></span><span id="_CPPv2N6fluvel19ColorPickerBehaviorE"></span><span id="fluvel::ColorPickerBehavior"></span><span class="target" id="classfluvel_1_1ColorPickerBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ColorPickerBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel19ColorPickerBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -3974,7 +3954,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id21"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17PixelInfoBehaviorE">
 <span id="_CPPv3N6fluvel17PixelInfoBehaviorE"></span><span id="_CPPv2N6fluvel17PixelInfoBehaviorE"></span><span id="fluvel::PixelInfoBehavior"></span><span class="target" id="classfluvel_1_1PixelInfoBehavior"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PixelInfoBehavior</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel19ImageViewerBehaviorE" title="fluvel::ImageViewerBehavior"><span class="n"><span class="pre">ImageViewerBehavior</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel17PixelInfoBehaviorE" title="Link to this definition">#</a><br /></dt>
@@ -4130,7 +4110,7 @@ independent behaviors that can be combined and extended.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id22"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
 <dl class="cpp enum-class">
@@ -4257,7 +4237,7 @@ its source: its configuration widgets, its controls under the viewer and in
 the fullscreen bar, and its reactions to the life of the stream.</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id23"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel16VideoSourcePanelE">
 <span id="_CPPv3N6fluvel16VideoSourcePanelE"></span><span id="_CPPv2N6fluvel16VideoSourcePanelE"></span><span id="fluvel::VideoSourcePanel"></span><span class="target" id="classfluvel_1_1VideoSourcePanel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VideoSourcePanel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel16VideoSourcePanelE" title="Link to this definition">#</a><br /></dt>
@@ -4464,7 +4444,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id24"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
 <dl class="cpp enum-class">
@@ -4828,7 +4808,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id25"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel16MediaSourcePanelE">
 <span id="_CPPv3N6fluvel16MediaSourcePanelE"></span><span id="_CPPv2N6fluvel16MediaSourcePanelE"></span><span id="fluvel::MediaSourcePanel"></span><span class="target" id="classfluvel_1_1MediaSourcePanel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MediaSourcePanel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel16VideoSourcePanelE" title="fluvel::VideoSourcePanel"><span class="n"><span class="pre">VideoSourcePanel</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel16MediaSourcePanelE" title="Link to this definition">#</a><br /></dt>
@@ -5376,7 +5356,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <h2>Overlays<a class="headerlink" href="#overlays" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id26"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
 <dl class="cpp enum-class">
@@ -5532,7 +5512,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id27"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel16PixelInfoOverlayE">
 <span id="_CPPv3N6fluvel16PixelInfoOverlayE"></span><span id="_CPPv2N6fluvel16PixelInfoOverlayE"></span><span id="fluvel::PixelInfoOverlay"></span><span class="target" id="classfluvel_1_1PixelInfoOverlay"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PixelInfoOverlay</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QGraphicsItem</span></span><a class="headerlink" href="#_CPPv4N6fluvel16PixelInfoOverlayE" title="Link to this definition">#</a><br /></dt>
@@ -5680,7 +5660,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id28"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13MiniMapWidgetE">
 <span id="_CPPv3N6fluvel13MiniMapWidgetE"></span><span id="_CPPv2N6fluvel13MiniMapWidgetE"></span><span id="fluvel::MiniMapWidget"></span><span class="target" id="classfluvel_1_1MiniMapWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MiniMapWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel13MiniMapWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -5842,7 +5822,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <h2>Video Playback<a class="headerlink" href="#video-playback" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id29"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14TimelineSliderE">
 <span id="_CPPv3N6fluvel14TimelineSliderE"></span><span id="_CPPv2N6fluvel14TimelineSliderE"></span><span id="fluvel::TimelineSlider"></span><span class="target" id="classfluvel_1_1TimelineSlider"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TimelineSlider</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel12StyledSliderE" title="fluvel::StyledSlider"><span class="n"><span class="pre">StyledSlider</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel14TimelineSliderE" title="Link to this definition">#</a><br /></dt>
@@ -5890,7 +5870,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id30"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel10JumpSliderE">
 <span id="_CPPv3N6fluvel10JumpSliderE"></span><span id="_CPPv2N6fluvel10JumpSliderE"></span><span id="fluvel::JumpSlider"></span><span class="target" id="classfluvel_1_1JumpSlider"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">JumpSlider</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QSlider</span></span><a class="headerlink" href="#_CPPv4N6fluvel10JumpSliderE" title="Link to this definition">#</a><br /></dt>
@@ -5937,7 +5917,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id31"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel12StyledSliderE">
 <span id="_CPPv3N6fluvel12StyledSliderE"></span><span id="_CPPv2N6fluvel12StyledSliderE"></span><span id="fluvel::StyledSlider"></span><span class="target" id="classfluvel_1_1StyledSlider"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StyledSlider</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel10JumpSliderE" title="fluvel::JumpSlider"><span class="n"><span class="pre">JumpSlider</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel12StyledSliderE" title="Link to this definition">#</a><br /></dt>
@@ -6080,7 +6060,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id32"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17AudioVolumeSliderE">
 <span id="_CPPv3N6fluvel17AudioVolumeSliderE"></span><span id="_CPPv2N6fluvel17AudioVolumeSliderE"></span><span id="fluvel::AudioVolumeSlider"></span><span class="target" id="classfluvel_1_1AudioVolumeSlider"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AudioVolumeSlider</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel12StyledSliderE" title="fluvel::StyledSlider"><span class="n"><span class="pre">StyledSlider</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel17AudioVolumeSliderE" title="Link to this definition">#</a><br /></dt>
@@ -6128,7 +6108,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id33"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21AudioVolumeControllerE">
 <span id="_CPPv3N6fluvel21AudioVolumeControllerE"></span><span id="_CPPv2N6fluvel21AudioVolumeControllerE"></span><span id="fluvel::AudioVolumeController"></span><span class="target" id="classfluvel_1_1AudioVolumeController"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AudioVolumeController</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel21AudioVolumeControllerE" title="Link to this definition">#</a><br /></dt>
@@ -6280,7 +6260,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id34"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel20VideoShortcutManagerE">
 <span id="_CPPv3N6fluvel20VideoShortcutManagerE"></span><span id="_CPPv2N6fluvel20VideoShortcutManagerE"></span><span id="fluvel::VideoShortcutManager"></span><span class="target" id="classfluvel_1_1VideoShortcutManager"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VideoShortcutManager</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel20VideoShortcutManagerE" title="Link to this definition">#</a><br /></dt>
@@ -6429,7 +6409,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <h2>Capture<a class="headerlink" href="#capture" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id35"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidgetE">
 <span id="_CPPv3N6fluvel21CaptureControlsWidgetE"></span><span id="_CPPv2N6fluvel21CaptureControlsWidgetE"></span><span id="fluvel::CaptureControlsWidget"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureControlsWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -6594,7 +6574,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id36"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13capture_utilsE">
 <span id="_CPPv3N6fluvel13capture_utilsE"></span><span id="_CPPv2N6fluvel13capture_utilsE"></span><span id="fluvel::capture_utils"></span><span class="target" id="namespacefluvel_1_1capture__utils"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture_utils</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel13capture_utilsE" title="Link to this definition">#</a><br /></dt>
@@ -6624,7 +6604,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id37"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenterE">
 <span id="_CPPv3N6fluvel22CaptureStatusPresenterE"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenterE"></span><span id="fluvel::CaptureStatusPresenter"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureStatusPresenter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenterE" title="Link to this definition">#</a><br /></dt>
@@ -6724,7 +6704,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <h2>Fullscreen Controls<a class="headerlink" href="#fullscreen-controls" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id38"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel25FullscreenImageControlBarE">
 <span id="_CPPv3N6fluvel25FullscreenImageControlBarE"></span><span id="_CPPv2N6fluvel25FullscreenImageControlBarE"></span><span id="fluvel::FullscreenImageControlBar"></span><span class="target" id="classfluvel_1_1FullscreenImageControlBar"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FullscreenImageControlBar</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel25FullscreenImageControlBarE" title="Link to this definition">#</a><br /></dt>
@@ -6807,7 +6787,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id39"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel25FullscreenVideoControlBarE">
 <span id="_CPPv3N6fluvel25FullscreenVideoControlBarE"></span><span id="_CPPv2N6fluvel25FullscreenVideoControlBarE"></span><span id="fluvel::FullscreenVideoControlBar"></span><span class="target" id="classfluvel_1_1FullscreenVideoControlBar"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FullscreenVideoControlBar</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel25FullscreenVideoControlBarE" title="Link to this definition">#</a><br /></dt>
@@ -6978,7 +6958,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <h2>Animated Controls<a class="headerlink" href="#animated-controls" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id40"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel16StyledToolButtonE">
 <span id="_CPPv3N6fluvel16StyledToolButtonE"></span><span id="_CPPv2N6fluvel16StyledToolButtonE"></span><span id="fluvel::StyledToolButton"></span><span class="target" id="classfluvel_1_1StyledToolButton"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StyledToolButton</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QToolButton</span></span><a class="headerlink" href="#_CPPv4N6fluvel16StyledToolButtonE" title="Link to this definition">#</a><br /></dt>
@@ -7160,7 +7140,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id41"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel18AnimatedPushButtonE">
 <span id="_CPPv3N6fluvel18AnimatedPushButtonE"></span><span id="_CPPv2N6fluvel18AnimatedPushButtonE"></span><span id="fluvel::AnimatedPushButton"></span><span class="target" id="classfluvel_1_1AnimatedPushButton"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AnimatedPushButton</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QPushButton</span></span><a class="headerlink" href="#_CPPv4N6fluvel18AnimatedPushButtonE" title="Link to this definition">#</a><br /></dt>
@@ -7370,7 +7350,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id42"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17AnimatedTabWidgetE">
 <span id="_CPPv3N6fluvel17AnimatedTabWidgetE"></span><span id="_CPPv2N6fluvel17AnimatedTabWidgetE"></span><span id="fluvel::AnimatedTabWidget"></span><span class="target" id="classfluvel_1_1AnimatedTabWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AnimatedTabWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QTabWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel17AnimatedTabWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -7414,7 +7394,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id43"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel10MorphShapeE">
 <span id="_CPPv3N6fluvel10MorphShapeE"></span><span id="_CPPv2N6fluvel10MorphShapeE"></span><span id="fluvel::MorphShape"></span><span class="target" id="structfluvel_1_1MorphShape"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MorphShape</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel10MorphShapeE" title="Link to this definition">#</a><br /></dt>
@@ -7526,7 +7506,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id44"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel11MorphButtonE">
 <span id="_CPPv3N6fluvel11MorphButtonE"></span><span id="_CPPv2N6fluvel11MorphButtonE"></span><span id="fluvel::MorphButton"></span><span class="target" id="classfluvel_1_1MorphButton"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MorphButton</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QPushButton</span></span><a class="headerlink" href="#_CPPv4N6fluvel11MorphButtonE" title="Link to this definition">#</a><br /></dt>
@@ -7627,7 +7607,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 <h2>Custom Graphics Items<a class="headerlink" href="#custom-graphics-items" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id45"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17ContourPointsItemE">
 <span id="_CPPv3N6fluvel17ContourPointsItemE"></span><span id="_CPPv2N6fluvel17ContourPointsItemE"></span><span id="fluvel::ContourPointsItem"></span><span class="target" id="classfluvel_1_1ContourPointsItem"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ContourPointsItem</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QGraphicsItem</span></span><a class="headerlink" href="#_CPPv4N6fluvel17ContourPointsItemE" title="Link to this definition">#</a><br /></dt>
@@ -7759,312 +7739,12 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 </dd></dl>
 
-<dl class="cpp type">
-<dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
-<dd><dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModelE">
-<span id="_CPPv3N6fluvel12PhiViewModelE"></span><span id="_CPPv2N6fluvel12PhiViewModelE"></span><span id="fluvel::PhiViewModel"></span><span class="target" id="classfluvel_1_1PhiViewModel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PhiViewModel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModelE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;phi_view_model.hpp&gt;</em></div>
-<p>View-model managing the phi image and its visualization. </p>
-<p>This class acts as an intermediary between a <a class="reference internal" href="../app_core.html#classfluvel_1_1PhiEditor"><span class="std std-ref">PhiEditor</span></a> (user input) and a rendered QImage representation of the level-set (phi).</p>
-<p>Responsibilities:<ul class="simple">
-<li><p>Maintain and update the internal phi representation</p></li>
-<li><p>Extract and manage contour boundaries (inner/outer)</p></li>
-<li><p>Compose a displayable image combining background, phi, and overlays</p></li>
-<li><p>React to editor updates and propagate changes to the view</p></li>
-</ul>
-</p>
-<p>The class supports interactive and non-interactive modes and can optionally display an overlay shape.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The associated <a class="reference internal" href="../app_core.html#classfluvel_1_1PhiEditor"><span class="std std-ref">PhiEditor</span></a> is not owned by this class. The caller must ensure its lifetime exceeds this instance. </p>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject">
-<span id="_CPPv3N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject"></span><span id="_CPPv2N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject"></span><span id="fluvel::PhiViewModel::PhiViewModel__PhiEditorP.fluvel_ip::Connectivity.QObjectP"></span><span class="target" id="classfluvel_1_1PhiViewModel_1aeea68ad7bc649cfab0857eac52e7ed62"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PhiViewModel</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel9PhiEditorE" title="fluvel::PhiEditor"><span class="n"><span class="pre">PhiEditor</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">editor</span></span>, <a class="reference internal" href="../../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../ip/segmentation.html#_CPPv4N9fluvel_ip12ConnectivityE" title="fluvel_ip::Connectivity"><span class="n"><span class="pre">Connectivity</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">connectivity</span></span>, <span class="n"><span class="pre">QObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parent</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject" title="Link to this definition">#</a><br /></dt>
-<dd><p>Constructs the view-model. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>editor</strong> – Pointer to the associated <a class="reference internal" href="../app_core.html#classfluvel_1_1PhiEditor"><span class="std std-ref">PhiEditor</span></a> (not owned). </p></li>
-<li><p><strong>connectivity</strong> – Neighborhood connectivity (4 or 8). </p></li>
-<li><p><strong>parent</strong> – Optional QObject parent.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Pre<span class="colon">:</span></dt>
-<dd class="field-even"><p>editor must not be null. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK6fluvel12PhiViewModel3phiEv">
-<span id="_CPPv3NK6fluvel12PhiViewModel3phiEv"></span><span id="_CPPv2NK6fluvel12PhiViewModel3phiEv"></span><span id="fluvel::PhiViewModel::phiC"></span><span class="target" id="classfluvel_1_1PhiViewModel_1aae90c6a8421c531f0c3e78a8f50b1783"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">phi</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6fluvel12PhiViewModel3phiEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns the current phi image. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Reference to the internal phi image. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11showOverlayEv">
-<span id="_CPPv3N6fluvel12PhiViewModel11showOverlayEv"></span><span id="_CPPv2N6fluvel12PhiViewModel11showOverlayEv"></span><span id="fluvel::PhiViewModel::showOverlay"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ad45918a9c8e7b3ce59ec7919d48f4761"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">showOverlay</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11showOverlayEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Enables overlay visualization. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11hideOverlayEv">
-<span id="_CPPv3N6fluvel12PhiViewModel11hideOverlayEv"></span><span id="_CPPv2N6fluvel12PhiViewModel11hideOverlayEv"></span><span id="fluvel::PhiViewModel::hideOverlay"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a2b4535d092b9c15b18c255228e9b70ec"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hideOverlay</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11hideOverlayEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Disables overlay visualization. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo">
-<span id="_CPPv3N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo"></span><span id="_CPPv2N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo"></span><span id="fluvel::PhiViewModel::setOverlay__ShapeInfoCR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a39c22b0e91cbde500fab18083468756a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setOverlay</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel9ShapeInfoE" title="fluvel::ShapeInfo"><span class="n"><span class="pre">ShapeInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">overlayShape</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sets the overlay shape. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>overlayShape</strong> – Shape to display on top of phi. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE">
-<span id="_CPPv3N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE"></span><span id="_CPPv2N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE"></span><span id="fluvel::PhiViewModel::setConnectivity__fluvel_ip::Connectivity"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a5164768791131186d7551fdf4c4eaca9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setConnectivity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../ip/segmentation.html#_CPPv4N9fluvel_ip12ConnectivityE" title="fluvel_ip::Connectivity"><span class="n"><span class="pre">Connectivity</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">c</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sets the neighborhood connectivity. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>c</strong> – Connectivity (4 or 8). </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel18setInteractiveModeEb">
-<span id="_CPPv3N6fluvel12PhiViewModel18setInteractiveModeEb"></span><span id="_CPPv2N6fluvel12PhiViewModel18setInteractiveModeEb"></span><span id="fluvel::PhiViewModel::setInteractiveMode__b"></span><span class="target" id="classfluvel_1_1PhiViewModel_1acfcd20ec6e70ee2656b40eea249a757d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setInteractiveMode</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">enabled</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel18setInteractiveModeEb" title="Link to this definition">#</a><br /></dt>
-<dd><p>Enables or disables interactive mode. </p>
-<p>In interactive mode, updates may be performed incrementally or more frequently depending on user input.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>enabled</strong> – True to enable interactive mode. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor">
-<span id="_CPPv3N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor"></span><span id="_CPPv2N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor"></span><span id="fluvel::PhiViewModel::setContourColors__QColorCR.QColorCR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a665a33e62ad94160c93f40b601337f58"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setContourColors</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outer</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">inner</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor" title="Link to this definition">#</a><br /></dt>
-<dd><p>Set the colors of the outer and inner contours. </p>
-<p>Same colors as the ones chosen in the display settings, so the initialization shape is drawn like the final contour. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel16updateFromEditorEv">
-<span id="_CPPv3N6fluvel12PhiViewModel16updateFromEditorEv"></span><span id="_CPPv2N6fluvel12PhiViewModel16updateFromEditorEv"></span><span id="fluvel::PhiViewModel::updateFromEditor"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a3b346ae4017caa482d3c346e64057602"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">updateFromEditor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel16updateFromEditorEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Updates the model from the editor state. </p>
-<p>Recomputes contour lists and updates the phi representation. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel17onClearFromEditorEv">
-<span id="_CPPv3N6fluvel12PhiViewModel17onClearFromEditorEv"></span><span id="_CPPv2N6fluvel12PhiViewModel17onClearFromEditorEv"></span><span id="fluvel::PhiViewModel::onClearFromEditor"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ad68979ca7877975891b8938218cd0d59"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onClearFromEditor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel17onClearFromEditorEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Clears the model state from the editor. </p>
-<p>Typically resets internal data structures. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel13setBackgroundERK6QImage">
-<span id="_CPPv3N6fluvel12PhiViewModel13setBackgroundERK6QImage"></span><span id="_CPPv2N6fluvel12PhiViewModel13setBackgroundERK6QImage"></span><span id="fluvel::PhiViewModel::setBackground__QImageCR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a0c3d8ab50beb33d3e60143d2fb4e0336"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setBackground</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">image</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel13setBackgroundERK6QImage" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sets the background image. </p>
-<p>The background is used when composing the displayed view.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image</strong> – Input background image. </p>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-signals">Signals</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11viewChangedERK6QImage">
-<span id="_CPPv3N6fluvel12PhiViewModel11viewChangedERK6QImage"></span><span id="_CPPv2N6fluvel12PhiViewModel11viewChangedERK6QImage"></span><span id="fluvel::PhiViewModel::viewChanged__QImageCR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a04bbd81e7f7f1e001dc29a6e3f9dbc25"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">viewChanged</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">image</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11viewChangedERK6QImage" title="Link to this definition">#</a><br /></dt>
-<dd><p>Emitted when the displayed view changes. </p>
-<p>The image is the background only: phi (see <a class="reference internal" href="#classfluvel_1_1PhiViewModel_1ae2941e2f41b25b0cf8c848dd36c38ee4"><span class="std std-ref">layersChanged()</span></a>) and the overlay shape (see <a class="reference internal" href="#classfluvel_1_1PhiViewModel_1a8eff1e23c54249d032b2f69d292917db"><span class="std std-ref">overlayChanged()</span></a>) are sent separately.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image</strong> – Updated image ready for display. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE">
-<span id="_CPPv3N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE"></span><span id="_CPPv2N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE"></span><span id="fluvel::PhiViewModel::layersChanged__QVector:fluvel::PointLayer:CR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ae2941e2f41b25b0cf8c848dd36c38ee4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">layersChanged</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QVector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../app_core.html#_CPPv46fluvel" title="fluvel"><span class="n"><span class="pre">fluvel</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel10PointLayerE" title="fluvel::PointLayer"><span class="n"><span class="pre">PointLayer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">layers</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Emitted when the boundaries of phi change. </p>
-<p>The outer and inner boundaries are sent as two layers of points (in the order outer, inner) to be drawn over the image by the viewer.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>layers</strong> – Layers of points, in image coordinates. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath">
-<span id="_CPPv3N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath"></span><span id="_CPPv2N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath"></span><span id="fluvel::PhiViewModel::overlayChanged__QPainterPathCR"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a8eff1e23c54249d032b2f69d292917db"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">overlayChanged</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QPainterPath</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath" title="Link to this definition">#</a><br /></dt>
-<dd><p>Emitted when the overlay shape changes. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>path</strong> – Outline of the shape, in image coordinates. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel14overlayClearedEv">
-<span id="_CPPv3N6fluvel12PhiViewModel14overlayClearedEv"></span><span id="_CPPv2N6fluvel12PhiViewModel14overlayClearedEv"></span><span id="fluvel::PhiViewModel::overlayCleared"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a997046bc1dffab92e114b20b1e9ff1ee"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">overlayCleared</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel14overlayClearedEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Emitted when the overlay shape must no longer be displayed. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11updateListsEv">
-<span id="_CPPv3N6fluvel12PhiViewModel11updateListsEv"></span><span id="_CPPv2N6fluvel12PhiViewModel11updateListsEv"></span><span id="fluvel::PhiViewModel::updateLists"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a8bf0a6267c7fd7183318c3b7bcca2bb3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">updateLists</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11updateListsEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Updates boundary lists from the current phi/editor state. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel10emitLayersEv">
-<span id="_CPPv3N6fluvel12PhiViewModel10emitLayersEv"></span><span id="_CPPv2N6fluvel12PhiViewModel10emitLayersEv"></span><span id="fluvel::PhiViewModel::emitLayers"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a4805caf3395c8731bc39e2f6af81d58b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">emitLayers</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel10emitLayersEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sends the boundaries of phi to the view. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11emitOverlayEv">
-<span id="_CPPv3N6fluvel12PhiViewModel11emitOverlayEv"></span><span id="_CPPv2N6fluvel12PhiViewModel11emitOverlayEv"></span><span id="fluvel::PhiViewModel::emitOverlay"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a22a3ba5b06646d692ca626dcefc8fdb5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">emitOverlay</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11emitOverlayEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sends the overlay shape to the view, or clears it. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel7editor_E">
-<span id="_CPPv3N6fluvel12PhiViewModel7editor_E"></span><span id="_CPPv2N6fluvel12PhiViewModel7editor_E"></span><span id="fluvel::PhiViewModel::editor___PhiEditorP"></span><span class="target" id="classfluvel_1_1PhiViewModel_1aff98bb74467ffdf1480dc269f0f6bee8"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel9PhiEditorE" title="fluvel::PhiEditor"><span class="n"><span class="pre">PhiEditor</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">editor_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel7editor_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Associated editor (not owned). </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11background_E">
-<span id="_CPPv3N6fluvel12PhiViewModel11background_E"></span><span id="_CPPv2N6fluvel12PhiViewModel11background_E"></span><span id="fluvel::PhiViewModel::background___QImage"></span><span class="target" id="classfluvel_1_1PhiViewModel_1af6e580220c6e5477eff551e97f0eafb4"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11background_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Background image. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel4phi_E">
-<span id="_CPPv3N6fluvel12PhiViewModel4phi_E"></span><span id="_CPPv2N6fluvel12PhiViewModel4phi_E"></span><span id="fluvel::PhiViewModel::phi___QImage"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a20c4de4183ace392dfc9a5f178f2ddfc"></span><span class="n"><span class="pre">QImage</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">phi_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel4phi_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Internal phi representation. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel14outerBoundary_E">
-<span id="_CPPv3N6fluvel12PhiViewModel14outerBoundary_E"></span><span id="_CPPv2N6fluvel12PhiViewModel14outerBoundary_E"></span><span id="fluvel::PhiViewModel::outerBoundary___std::vector:fluvel_ip::Point2D_i:"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ae95437218c6fb78e7f3294734a27826e"></span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4N9fluvel_ip9Point2D_iE" title="fluvel_ip::Point2D_i"><span class="n"><span class="pre">Point2D_i</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outerBoundary_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel14outerBoundary_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Outer contour boundary. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel14innerBoundary_E">
-<span id="_CPPv3N6fluvel12PhiViewModel14innerBoundary_E"></span><span id="_CPPv2N6fluvel12PhiViewModel14innerBoundary_E"></span><span id="fluvel::PhiViewModel::innerBoundary___std::vector:fluvel_ip::Point2D_i:"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a8289320105df56709eb44ff728322857"></span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../ip/ip_core.html#_CPPv4N9fluvel_ip9Point2D_iE" title="fluvel_ip::Point2D_i"><span class="n"><span class="pre">Point2D_i</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">innerBoundary_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel14innerBoundary_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Inner contour boundary. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel14listsGridSize_E">
-<span id="_CPPv3N6fluvel12PhiViewModel14listsGridSize_E"></span><span id="_CPPv2N6fluvel12PhiViewModel14listsGridSize_E"></span><span id="fluvel::PhiViewModel::listsGridSize___QSize"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ad9b19794b5fe2b8c8c8e92b23ffa6193"></span><span class="n"><span class="pre">QSize</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">listsGridSize_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel14listsGridSize_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Grid size used for contour processing. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel13overlayShape_E">
-<span id="_CPPv3N6fluvel12PhiViewModel13overlayShape_E"></span><span id="_CPPv2N6fluvel12PhiViewModel13overlayShape_E"></span><span id="fluvel::PhiViewModel::overlayShape___ShapeInfo"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a3fcc072c6d0c4c8c441a9ed7758410b7"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel9ShapeInfoE" title="fluvel::ShapeInfo"><span class="n"><span class="pre">ShapeInfo</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">overlayShape_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel13overlayShape_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Optional overlay shape. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel13connectivity_E">
-<span id="_CPPv3N6fluvel12PhiViewModel13connectivity_E"></span><span id="_CPPv2N6fluvel12PhiViewModel13connectivity_E"></span><span id="fluvel::PhiViewModel::connectivity___fluvel_ip::Connectivity"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a58659f4633527cb5d28923ff5baf4660"></span><a class="reference internal" href="../../ip/analysis.html#_CPPv49fluvel_ip" title="fluvel_ip"><span class="n"><span class="pre">fluvel_ip</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../ip/segmentation.html#_CPPv4N9fluvel_ip12ConnectivityE" title="fluvel_ip::Connectivity"><span class="n"><span class="pre">Connectivity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connectivity_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel13connectivity_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Connectivity mode (4 or 8). </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel16interactiveMode_E">
-<span id="_CPPv3N6fluvel12PhiViewModel16interactiveMode_E"></span><span id="_CPPv2N6fluvel12PhiViewModel16interactiveMode_E"></span><span id="fluvel::PhiViewModel::interactiveMode___b"></span><span class="target" id="classfluvel_1_1PhiViewModel_1ad0ab858dbe05686ff2bc701cb4d63239"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interactiveMode_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel16interactiveMode_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>True if interactive mode is enabled. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11outerColor_E">
-<span id="_CPPv3N6fluvel12PhiViewModel11outerColor_E"></span><span id="_CPPv2N6fluvel12PhiViewModel11outerColor_E"></span><span id="fluvel::PhiViewModel::outerColor___QColor"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a949b450f97a88d1e0dbea72cbedcd427"></span><span class="n"><span class="pre">QColor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">outerColor_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11outerColor_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel11innerColor_E">
-<span id="_CPPv3N6fluvel12PhiViewModel11innerColor_E"></span><span id="_CPPv2N6fluvel12PhiViewModel11innerColor_E"></span><span id="fluvel::PhiViewModel::innerColor___QColor"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a9bf1d1109522a2713fade74f30b663c0"></span><span class="n"><span class="pre">QColor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">innerColor_</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel11innerColor_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel12PhiViewModel15overlayVisible_E">
-<span id="_CPPv3N6fluvel12PhiViewModel15overlayVisible_E"></span><span id="_CPPv2N6fluvel12PhiViewModel15overlayVisible_E"></span><span id="fluvel::PhiViewModel::overlayVisible___b"></span><span class="target" id="classfluvel_1_1PhiViewModel_1a7f87aa4a87cec77c232f9746187a1918"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">overlayVisible_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel12PhiViewModel15overlayVisible_E" title="Link to this definition">#</a><br /></dt>
-<dd><p>True if overlay is currently visible. </p>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel4SpanE">
-<span id="_CPPv3N6fluvel4SpanE"></span><span id="_CPPv2N6fluvel4SpanE"></span><span id="fluvel::Span"></span><span class="target" id="structfluvel_1_1Span"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Span</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel4SpanE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;phi_view_model.hpp&gt;</em></div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel4Span1yE">
-<span id="_CPPv3N6fluvel4Span1yE"></span><span id="_CPPv2N6fluvel4Span1yE"></span><span id="fluvel::Span::y__i"></span><span class="target" id="structfluvel_1_1Span_1a0a2f84ed7838f07779ae24c5a9086d33"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel4Span1yE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel4Span5xLeftE">
-<span id="_CPPv3N6fluvel4Span5xLeftE"></span><span id="_CPPv2N6fluvel4Span5xLeftE"></span><span id="fluvel::Span::xLeft__i"></span><span class="target" id="structfluvel_1_1Span_1acf224fe2b2d22636d0f89ed7d7599a3d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xLeft</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel4Span5xLeftE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel4Span6xRightE">
-<span id="_CPPv3N6fluvel4Span6xRightE"></span><span id="_CPPv2N6fluvel4Span6xRightE"></span><span id="fluvel::Span::xRight__i"></span><span class="target" id="structfluvel_1_1Span_1a0378bb909171f035408653991c28b733"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xRight</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel4Span6xRightE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 <section id="miscellaneous-widgets">
 <h2>Miscellaneous Widgets<a class="headerlink" href="#miscellaneous-widgets" title="Link to this heading">#</a></h2>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id46"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel22RightPanelToggleButtonE">
 <span id="_CPPv3N6fluvel22RightPanelToggleButtonE"></span><span id="_CPPv2N6fluvel22RightPanelToggleButtonE"></span><span id="fluvel::RightPanelToggleButton"></span><span class="target" id="classfluvel_1_1RightPanelToggleButton"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RightPanelToggleButton</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6fluvel18AnimatedPushButtonE" title="fluvel::AnimatedPushButton"><span class="n"><span class="pre">AnimatedPushButton</span></span></a><a class="headerlink" href="#_CPPv4N6fluvel22RightPanelToggleButtonE" title="Link to this definition">#</a><br /></dt>
@@ -8127,7 +7807,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id47"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel17MaskOverlayWidgetE">
 <span id="_CPPv3N6fluvel17MaskOverlayWidgetE"></span><span id="_CPPv2N6fluvel17MaskOverlayWidgetE"></span><span id="fluvel::MaskOverlayWidget"></span><span class="target" id="classfluvel_1_1MaskOverlayWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaskOverlayWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel17MaskOverlayWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -8197,7 +7877,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id48"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14ClickableLabelE">
 <span id="_CPPv3N6fluvel14ClickableLabelE"></span><span id="_CPPv2N6fluvel14ClickableLabelE"></span><span id="fluvel::ClickableLabel"></span><span class="target" id="classfluvel_1_1ClickableLabel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ClickableLabel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QLabel</span></span><a class="headerlink" href="#_CPPv4N6fluvel14ClickableLabelE" title="Link to this definition">#</a><br /></dt>
@@ -8238,7 +7918,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id49"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15HistogramWidgetE">
 <span id="_CPPv3N6fluvel15HistogramWidgetE"></span><span id="_CPPv2N6fluvel15HistogramWidgetE"></span><span id="fluvel::HistogramWidget"></span><span class="target" id="classfluvel_1_1HistogramWidget"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HistogramWidget</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel15HistogramWidgetE" title="Link to this definition">#</a><br /></dt>
@@ -8358,7 +8038,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id50"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15VolumeSliceViewE">
 <span id="_CPPv3N6fluvel15VolumeSliceViewE"></span><span id="_CPPv2N6fluvel15VolumeSliceViewE"></span><span id="fluvel::VolumeSliceView"></span><span class="target" id="classfluvel_1_1VolumeSliceView"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeSliceView</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel15VolumeSliceViewE" title="Link to this definition">#</a><br /></dt>
@@ -8701,7 +8381,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id51"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel12VolumeCursorE">
 <span id="_CPPv3N6fluvel12VolumeCursorE"></span><span id="_CPPv2N6fluvel12VolumeCursorE"></span><span id="fluvel::VolumeCursor"></span><span class="target" id="classfluvel_1_1VolumeCursor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeCursor</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel12VolumeCursorE" title="Link to this definition">#</a><br /></dt>
@@ -8774,7 +8454,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id52"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
 <dl class="cpp function">
@@ -8788,7 +8468,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id53"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
 <dl class="cpp enum-class">
@@ -8885,7 +8565,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id54"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel20VolumeProjectionViewE">
 <span id="_CPPv3N6fluvel20VolumeProjectionViewE"></span><span id="_CPPv2N6fluvel20VolumeProjectionViewE"></span><span id="fluvel::VolumeProjectionView"></span><span class="target" id="classfluvel_1_1VolumeProjectionView"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumeProjectionView</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel20VolumeProjectionViewE" title="Link to this definition">#</a><br /></dt>
@@ -9398,7 +9078,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id55"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
 <dl class="cpp enum-class">
@@ -9842,7 +9522,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id56"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel13Volume3DPanelE">
 <span id="_CPPv3N6fluvel13Volume3DPanelE"></span><span id="_CPPv2N6fluvel13Volume3DPanelE"></span><span id="fluvel::Volume3DPanel"></span><span class="target" id="classfluvel_1_1Volume3DPanel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Volume3DPanel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel13Volume3DPanelE" title="Link to this definition">#</a><br /></dt>
@@ -10059,7 +9739,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id57"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel19FocusedViewControlsE">
 <span id="_CPPv3N6fluvel19FocusedViewControlsE"></span><span id="_CPPv2N6fluvel19FocusedViewControlsE"></span><span id="fluvel::FocusedViewControls"></span><span class="target" id="classfluvel_1_1FocusedViewControls"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FocusedViewControls</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span></span><a class="headerlink" href="#_CPPv4N6fluvel19FocusedViewControlsE" title="Link to this definition">#</a><br /></dt>
@@ -10231,7 +9911,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id58"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel11RangeSliderE">
 <span id="_CPPv3N6fluvel11RangeSliderE"></span><span id="_CPPv2N6fluvel11RangeSliderE"></span><span id="fluvel::RangeSlider"></span><span class="target" id="classfluvel_1_1RangeSlider"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RangeSlider</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel11RangeSliderE" title="Link to this definition">#</a><br /></dt>
@@ -10427,7 +10107,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id59"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15ContrastControlE">
 <span id="_CPPv3N6fluvel15ContrastControlE"></span><span id="_CPPv2N6fluvel15ContrastControlE"></span><span id="fluvel::ContrastControl"></span><span class="target" id="classfluvel_1_1ContrastControl"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ContrastControl</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel15ContrastControlE" title="Link to this definition">#</a><br /></dt>
@@ -10639,7 +10319,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id60"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel15RecentEntryViewE">
 <span id="_CPPv3N6fluvel15RecentEntryViewE"></span><span id="_CPPv2N6fluvel15RecentEntryViewE"></span><span id="fluvel::RecentEntryView"></span><span class="target" id="structfluvel_1_1RecentEntryView"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RecentEntryView</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel15RecentEntryViewE" title="Link to this definition">#</a><br /></dt>
@@ -10775,7 +10455,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id61"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel14HistogramStripE">
 <span id="_CPPv3N6fluvel14HistogramStripE"></span><span id="_CPPv2N6fluvel14HistogramStripE"></span><span id="fluvel::HistogramStrip"></span><span class="target" id="classfluvel_1_1HistogramStrip"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HistogramStrip</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span></span><a class="headerlink" href="#_CPPv4N6fluvel14HistogramStripE" title="Link to this definition">#</a><br /></dt>
@@ -10985,7 +10665,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 </div>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id62"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel2ilE">
 <span id="_CPPv3N6fluvel2ilE"></span><span id="_CPPv2N6fluvel2ilE"></span><span id="fluvel::il"></span><span class="target" id="namespacefluvel_1_1il"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">il</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel2ilE" title="Link to this definition">#</a><br /></dt>
@@ -11025,7 +10705,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id63"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel8qt_utilsE">
 <span id="_CPPv3N6fluvel8qt_utilsE"></span><span id="_CPPv2N6fluvel8qt_utilsE"></span><span id="fluvel::qt_utils"></span><span class="target" id="namespacefluvel_1_1qt__utils"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qt_utils</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel8qt_utilsE" title="Link to this definition">#</a><br /></dt>
@@ -11036,7 +10716,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 <p>Plumbing shared by the dialogs: saved geometry, dialog buttons and settings tabs. </p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id64"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel12dialog_utilsE">
 <span id="_CPPv3N6fluvel12dialog_utilsE"></span><span id="_CPPv2N6fluvel12dialog_utilsE"></span><span id="fluvel::dialog_utils"></span><span class="target" id="namespacefluvel_1_1dialog__utils"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dialog_utils</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel12dialog_utilsE" title="Link to this definition">#</a><br /></dt>
@@ -11048,7 +10728,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 <p>A fixed size in points ignores the text size that the user chose for the system (large text, poor sight…), and differs from one platform to another (the default font is 9 points on Windows, 10 on Linux and 13 on macOS). A size given as a factor of the application font keeps the same proportions as the menus and the labels everywhere. </p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id65"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel10font_scaleE">
 <span id="_CPPv3N6fluvel10font_scaleE"></span><span id="_CPPv2N6fluvel10font_scaleE"></span><span id="fluvel::font_scale"></span><span class="target" id="namespacefluvel_1_1font__scale"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">font_scale</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel10font_scaleE" title="Link to this definition">#</a><br /></dt>
@@ -11090,7 +10770,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id66"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel2uiE">
 <span id="_CPPv3N6fluvel2uiE"></span><span id="_CPPv2N6fluvel2uiE"></span><span id="fluvel::ui"></span><span class="target" id="namespacefluvel_1_1ui"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ui</span></span></span><a class="headerlink" href="#_CPPv4N6fluvel2uiE" title="Link to this definition">#</a><br /></dt>
@@ -11122,7 +10802,7 @@ Breathe releases do not support Qt Q_PROPERTY members.</p>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp">
-<span class="target" id="namespacefluvel"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
+<span class="target" id="id67"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fluvel</span></span></span><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
 <dl class="cpp var">
@@ -11404,7 +11084,8 @@ used throughout the application.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
   <div class="sidebar-secondary-item">
@@ -12490,45 +12171,6 @@ used throughout the application.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel17ContourPointsItem10pointSize_E"><code class="docutils literal notranslate"><span class="pre">pointSize_</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModelE"><code class="docutils literal notranslate"><span class="pre">fluvel::PhiViewModel</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject"><code class="docutils literal notranslate"><span class="pre">PhiViewModel()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel12PhiViewModel3phiEv"><code class="docutils literal notranslate"><span class="pre">phi()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11showOverlayEv"><code class="docutils literal notranslate"><span class="pre">showOverlay()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11hideOverlayEv"><code class="docutils literal notranslate"><span class="pre">hideOverlay()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo"><code class="docutils literal notranslate"><span class="pre">setOverlay()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE"><code class="docutils literal notranslate"><span class="pre">setConnectivity()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel18setInteractiveModeEb"><code class="docutils literal notranslate"><span class="pre">setInteractiveMode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor"><code class="docutils literal notranslate"><span class="pre">setContourColors()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel16updateFromEditorEv"><code class="docutils literal notranslate"><span class="pre">updateFromEditor()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel17onClearFromEditorEv"><code class="docutils literal notranslate"><span class="pre">onClearFromEditor()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel13setBackgroundERK6QImage"><code class="docutils literal notranslate"><span class="pre">setBackground()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11viewChangedERK6QImage"><code class="docutils literal notranslate"><span class="pre">viewChanged</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE"><code class="docutils literal notranslate"><span class="pre">layersChanged</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath"><code class="docutils literal notranslate"><span class="pre">overlayChanged</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel14overlayClearedEv"><code class="docutils literal notranslate"><span class="pre">overlayCleared</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11updateListsEv"><code class="docutils literal notranslate"><span class="pre">updateLists()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel10emitLayersEv"><code class="docutils literal notranslate"><span class="pre">emitLayers()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11emitOverlayEv"><code class="docutils literal notranslate"><span class="pre">emitOverlay()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel7editor_E"><code class="docutils literal notranslate"><span class="pre">editor_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11background_E"><code class="docutils literal notranslate"><span class="pre">background_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel4phi_E"><code class="docutils literal notranslate"><span class="pre">phi_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel14outerBoundary_E"><code class="docutils literal notranslate"><span class="pre">outerBoundary_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel14innerBoundary_E"><code class="docutils literal notranslate"><span class="pre">innerBoundary_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel14listsGridSize_E"><code class="docutils literal notranslate"><span class="pre">listsGridSize_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel13overlayShape_E"><code class="docutils literal notranslate"><span class="pre">overlayShape_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel13connectivity_E"><code class="docutils literal notranslate"><span class="pre">connectivity_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel16interactiveMode_E"><code class="docutils literal notranslate"><span class="pre">interactiveMode_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11outerColor_E"><code class="docutils literal notranslate"><span class="pre">outerColor_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel11innerColor_E"><code class="docutils literal notranslate"><span class="pre">innerColor_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel12PhiViewModel15overlayVisible_E"><code class="docutils literal notranslate"><span class="pre">overlayVisible_</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel4SpanE"><code class="docutils literal notranslate"><span class="pre">fluvel::Span</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel4Span1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel4Span5xLeftE"><code class="docutils literal notranslate"><span class="pre">xLeft</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel4Span6xRightE"><code class="docutils literal notranslate"><span class="pre">xRight</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#miscellaneous-widgets">Miscellaneous Widgets</a><ul class="nav section-nav flex-column">
@@ -13102,13 +12744,13 @@ used throughout the application.</p>
   </nav></div>
 
   <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="../../../_sources/modules/app/ui/components.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/modules/app/ui/components.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
 
 </div></div>
               
@@ -13123,8 +12765,8 @@ used throughout the application.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
 
 <footer class="bd-footer">

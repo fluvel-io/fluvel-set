@@ -250,6 +250,35 @@ Optional (examples only):
 
 - OpenCV
 
+#### Python tools
+
+The Python packages used to develop Fluvel Set (Sphinx for the documentation,
+pybind11, NumPy and pytest for the bindings, OpenCV for the examples) are listed
+by group in the `[dependency-groups]` table of `pyproject.toml`. Each group has
+its own virtual environment, `.venv-<group>` at the root of the repository,
+which the scripts create when it is missing and make again when the version of
+`python3` changed:
+
+```bash
+scripts/setup_venv.sh docs        # or bindings, examples
+scripts/generate_docs.sh          # uses .venv-docs
+scripts/test_bindings.sh          # uses .venv-bindings
+```
+
+Only `python3` and its `venv` module are needed (`python3-venv` on Debian and Ubuntu).
+
+#### Qt in the scripts
+
+The scripts that need Qt (`test_app.sh`, `update_translations.sh`, `run_clang_tidy.sh`,
+`run_clazy.sh`, the packaging and sanitizer builds) use the most recent Qt of the online
+installer in `~/Qt` (for example `~/Qt/6.11.2/gcc_64`), then the Qt found in `PATH`.
+Another one is given with the option `--qt` or the variable `QT_PATH`:
+
+```bash
+scripts/test_app.sh --qt ~/Qt/6.10.1/gcc_64
+QT_PATH=/opt/Qt/6.11.2/gcc_64 scripts/update_translations.sh
+```
+
 ---
 
 ### Build desktop application
@@ -318,17 +347,15 @@ Generated module:
 build/python/fluvel.*
 ```
 
-Install runtime dependencies for examples:
+Run an example, with NumPy and OpenCV from the environment of the examples:
 
 ```bash
-pip install numpy opencv-python
+scripts/setup_venv.sh examples
+PYTHONPATH=build/python .venv-examples/bin/python examples/filtering/showcase.py
 ```
 
-Example:
-
-```bash
-python examples/filtering/showcase.py
-```
+The module is built for the Python found by CMake, which must have the same version as
+`python3` (pass `-DPython_EXECUTABLE=...` to choose it).
 
 Image conventions of the Python functions:
 
@@ -349,10 +376,11 @@ Image conventions of the Python functions:
   values in its *Compare masks* window. The quantile is taken in each direction (nearest
   rank) and the larger value is kept.
 
-Run the tests (requires `pytest`):
+Build the bindings in Debug and run the tests, in `build-bindings/` with the Python of
+`.venv-bindings`:
 
 ```bash
-PYTHONPATH=build/python python -m pytest tests/python
+scripts/test_bindings.sh
 ```
 
 ---

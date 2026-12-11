@@ -162,8 +162,6 @@ Custom Graphics Items
 
 .. doxygenfile:: contour_point_item.hpp
 
-.. doxygenfile:: phi_view_model.hpp
-
 
 Miscellaneous Widgets
 ---------------------

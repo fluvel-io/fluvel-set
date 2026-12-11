@@ -16,37 +16,41 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/fluvel.css?v=15263156" />
   
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="_static/documentation_options.js?v=2709fde1"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <link rel="index" title="Index" href="#" />
     <link rel="search" title="Search" href="search.html" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
 
 <link rel="icon" type="image/svg+xml" href="_static/fluvel.svg">
 
@@ -68,19 +72,8 @@
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
-  
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
-  
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="search.html"
       method="get">
@@ -88,7 +81,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search the docs ..."
          aria-label="Search the docs ..."
          autocomplete="off"
@@ -96,8 +88,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -131,7 +123,7 @@
     
     
     <img src="_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set 0.1 documentation - Home"/>
-    <script>document.write(`<img src="_static/fluvel.svg" class="logo__image only-dark" alt="Fluvel Set 0.1 documentation - Home"/>`);</script>
+    <img src="_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set 0.1 documentation - Home"/>
   
   
 </a></div>
@@ -177,29 +169,21 @@
         <div class="navbar-item navbar-persistent--container">
           
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
         </div>
       
       
         <div class="navbar-item">
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script></div>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
       
     </div>
     
@@ -208,15 +192,11 @@ document.write(`
   
     <div class="navbar-persistent--mobile">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
     </div>
   
 
@@ -233,7 +213,8 @@ document.write(`
       
         
       
-      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -280,15 +261,11 @@ document.write(`
         
           <div class="navbar-item">
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script></div>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
         
       </div>
     
@@ -296,9 +273,14 @@ document.write(`
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -369,7 +351,7 @@ document.write(`
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/app/app_core.html#_CPPv46fluvel">fluvel (C++ type)</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[1]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[2]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[3]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[4]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[5]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[6]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[7]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[8]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[9]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[10]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[11]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[12]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[13]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[14]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[15]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[16]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[17]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[18]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[19]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[20]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[21]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[22]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[23]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[24]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[25]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[26]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[27]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[28]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[29]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[30]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[31]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[32]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[33]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[34]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[35]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[36]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[37]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[38]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[39]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[40]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[41]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[42]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[43]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[44]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[45]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[46]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[47]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[48]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[49]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[50]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[51]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[52]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[53]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[54]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[55]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[56]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[57]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[58]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[59]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[60]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[61]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[62]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[63]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[64]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[65]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[66]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[67]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[68]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[69]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[70]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[71]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[72]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[73]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[74]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[75]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[76]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[77]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[78]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[79]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[80]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[81]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[82]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[83]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[84]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[85]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[86]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[87]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[88]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[89]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[90]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[91]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[92]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[93]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[94]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[95]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[96]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[97]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[98]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[99]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[100]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[101]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[102]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[103]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[104]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[105]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[106]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[107]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[108]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[109]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[110]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[111]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[112]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[113]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[114]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[115]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[116]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[117]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[118]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[119]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[120]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[121]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[122]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[123]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[124]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[125]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[126]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[127]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[128]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[129]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[130]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[131]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[132]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[133]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[134]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[135]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[136]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[137]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[138]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[139]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[140]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[141]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[142]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[143]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[144]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[145]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[146]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[147]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[148]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[149]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[150]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[151]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[152]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[153]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[154]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[155]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[156]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[157]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[158]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[159]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[160]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[161]</a>
+      <li><a href="modules/app/app_core.html#_CPPv46fluvel">fluvel (C++ type)</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[1]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[2]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[3]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[4]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[5]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[6]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[7]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[8]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[9]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[10]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[11]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[12]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[13]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[14]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[15]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[16]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[17]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[18]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[19]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[20]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[21]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[22]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[23]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[24]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[25]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[26]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[27]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[28]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[29]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[30]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[31]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[32]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[33]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[34]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[35]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[36]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[37]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[38]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[39]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[40]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[41]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[42]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[43]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[44]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[45]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[46]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[47]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[48]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[49]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[50]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[51]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[52]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[53]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[54]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[55]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[56]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[57]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[58]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[59]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[60]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[61]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[62]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[63]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[64]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[65]</a>, <a href="modules/app/app_core.html#_CPPv46fluvel">[66]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[67]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[68]</a>, <a href="modules/app/app_interop.html#_CPPv46fluvel">[69]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[70]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[71]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[72]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[73]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[74]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[75]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[76]</a>, <a href="modules/app/app_media.html#_CPPv46fluvel">[77]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[78]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[79]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[80]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[81]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[82]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[83]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[84]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[85]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[86]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[87]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[88]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[89]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[90]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[91]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[92]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[93]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[94]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[95]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[96]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[97]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[98]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[99]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[100]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[101]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[102]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[103]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[104]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[105]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[106]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[107]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[108]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[109]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[110]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[111]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[112]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[113]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[114]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[115]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[116]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[117]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[118]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[119]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[120]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[121]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[122]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[123]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[124]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[125]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[126]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[127]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[128]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[129]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[130]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[131]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[132]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[133]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[134]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[135]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[136]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[137]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[138]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[139]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[140]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[141]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[142]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[143]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[144]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[145]</a>, <a href="modules/app/ui/components.html#_CPPv46fluvel">[146]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[147]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[148]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[149]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[150]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[151]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[152]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[153]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[154]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[155]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[156]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[157]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[158]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[159]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[160]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[161]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[162]</a>, <a href="modules/app/ui/windows.html#_CPPv46fluvel">[163]</a>
 </li>
       <li><a href="modules/app/ui/windows.html#_CPPv4N6fluvel11AboutDialogE">fluvel::AboutDialog (C++ class)</a>
 </li>
@@ -1307,19 +1289,9 @@ document.write(`
 </li>
       <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12dialog_utilsE">fluvel::dialog_utils (C++ type)</a>
 </li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel10dicom_fileE">fluvel::dicom_file (C++ type)</a>
+</li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loaderE">fluvel::dicom_loader (C++ type)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11ImageResultE">fluvel::dicom_loader::ImageResult (C++ struct)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11ImageResult5errorE">fluvel::dicom_loader::ImageResult::error (C++ member)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11ImageResult14firstFrameOnlyE">fluvel::dicom_loader::ImageResult::firstFrameOnly (C++ member)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11ImageResult5imageE">fluvel::dicom_loader::ImageResult::image (C++ member)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4NK6fluvel12dicom_loader11ImageResult2okEv">fluvel::dicom_loader::ImageResult::ok (C++ function)</a>
-</li>
-      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11ImageResult14reducedTo8BitsE">fluvel::dicom_loader::ImageResult::reducedTo8Bits (C++ member)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12dicom_loader11isAvailableEv">fluvel::dicom_loader::isAvailable (C++ function)</a>
 </li>
@@ -2075,6 +2047,8 @@ document.write(`
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4NK6fluvel15ImageController13currentLayersEv">fluvel::ImageController::currentLayers (C++ function)</a>
 </li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController12dicomReader_E">fluvel::ImageController::dicomReader_ (C++ member)</a>
+</li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController14displayConfig_E">fluvel::ImageController::displayConfig_ (C++ member)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController19displayedImageReadyERK6QImage">fluvel::ImageController::displayedImageReady (C++ function)</a>
@@ -2139,6 +2113,8 @@ document.write(`
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController17segmentationReadyERK6QImageRK7QVectorIN6fluvel10PointLayerEE">fluvel::ImageController::segmentationReady (C++ function)</a>
 </li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController14setDicomReaderE15ImageFileReader">fluvel::ImageController::setDicomReader (C++ function)</a>
+</li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController13setInputImageERK6QImageRK7QString">fluvel::ImageController::setInputImage (C++ function)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController16smoothedContour_E">fluvel::ImageController::smoothedContour_ (C++ member)</a>
@@ -2166,6 +2142,20 @@ document.write(`
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController15warningOccurredERK7QString">fluvel::ImageController::warningOccurred (C++ function)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageController7window_E">fluvel::ImageController::window_ (C++ member)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileReaderE">fluvel::ImageFileReader (C++ type)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileResultE">fluvel::ImageFileResult (C++ struct)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileResult5errorE">fluvel::ImageFileResult::error (C++ member)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileResult14firstFrameOnlyE">fluvel::ImageFileResult::firstFrameOnly (C++ member)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileResult5imageE">fluvel::ImageFileResult::image (C++ member)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4NK6fluvel15ImageFileResult2okEv">fluvel::ImageFileResult::ok (C++ function)</a>
+</li>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel15ImageFileResult14reducedTo8BitsE">fluvel::ImageFileResult::reducedTo8Bits (C++ member)</a>
 </li>
       <li><a href="modules/app/ui/windows.html#_CPPv4N6fluvel25ImageMaskComparisonWindowE">fluvel::ImageMaskComparisonWindow (C++ class)</a>
 </li>
@@ -4037,67 +4027,67 @@ document.write(`
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel9PhiEditor13subtractShapeERK9ShapeInfo">fluvel::PhiEditor::subtractShape (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModelE">fluvel::PhiViewModel (C++ class)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModelE">fluvel::PhiViewModel (C++ class)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11background_E">fluvel::PhiViewModel::background_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11background_E">fluvel::PhiViewModel::background_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel13connectivity_E">fluvel::PhiViewModel::connectivity_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel13connectivity_E">fluvel::PhiViewModel::connectivity_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel7editor_E">fluvel::PhiViewModel::editor_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel7editor_E">fluvel::PhiViewModel::editor_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel10emitLayersEv">fluvel::PhiViewModel::emitLayers (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel10emitLayersEv">fluvel::PhiViewModel::emitLayers (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11emitOverlayEv">fluvel::PhiViewModel::emitOverlay (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11emitOverlayEv">fluvel::PhiViewModel::emitOverlay (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11hideOverlayEv">fluvel::PhiViewModel::hideOverlay (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11hideOverlayEv">fluvel::PhiViewModel::hideOverlay (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel14innerBoundary_E">fluvel::PhiViewModel::innerBoundary_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel14innerBoundary_E">fluvel::PhiViewModel::innerBoundary_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11innerColor_E">fluvel::PhiViewModel::innerColor_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11innerColor_E">fluvel::PhiViewModel::innerColor_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel16interactiveMode_E">fluvel::PhiViewModel::interactiveMode_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel16interactiveMode_E">fluvel::PhiViewModel::interactiveMode_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE">fluvel::PhiViewModel::layersChanged (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel13layersChangedERK7QVectorIN6fluvel10PointLayerEE">fluvel::PhiViewModel::layersChanged (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel14listsGridSize_E">fluvel::PhiViewModel::listsGridSize_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel14listsGridSize_E">fluvel::PhiViewModel::listsGridSize_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel17onClearFromEditorEv">fluvel::PhiViewModel::onClearFromEditor (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel17onClearFromEditorEv">fluvel::PhiViewModel::onClearFromEditor (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel14outerBoundary_E">fluvel::PhiViewModel::outerBoundary_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel14outerBoundary_E">fluvel::PhiViewModel::outerBoundary_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11outerColor_E">fluvel::PhiViewModel::outerColor_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11outerColor_E">fluvel::PhiViewModel::outerColor_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath">fluvel::PhiViewModel::overlayChanged (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel14overlayChangedERK12QPainterPath">fluvel::PhiViewModel::overlayChanged (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel14overlayClearedEv">fluvel::PhiViewModel::overlayCleared (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel14overlayClearedEv">fluvel::PhiViewModel::overlayCleared (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel13overlayShape_E">fluvel::PhiViewModel::overlayShape_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel13overlayShape_E">fluvel::PhiViewModel::overlayShape_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel15overlayVisible_E">fluvel::PhiViewModel::overlayVisible_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel15overlayVisible_E">fluvel::PhiViewModel::overlayVisible_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4NK6fluvel12PhiViewModel3phiEv">fluvel::PhiViewModel::phi (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4NK6fluvel12PhiViewModel3phiEv">fluvel::PhiViewModel::phi (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel4phi_E">fluvel::PhiViewModel::phi_ (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel4phi_E">fluvel::PhiViewModel::phi_ (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject">fluvel::PhiViewModel::PhiViewModel (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel12PhiViewModelEP9PhiEditorN9fluvel_ip12ConnectivityEP7QObject">fluvel::PhiViewModel::PhiViewModel (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel13setBackgroundERK6QImage">fluvel::PhiViewModel::setBackground (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel13setBackgroundERK6QImage">fluvel::PhiViewModel::setBackground (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE">fluvel::PhiViewModel::setConnectivity (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel15setConnectivityEN9fluvel_ip12ConnectivityE">fluvel::PhiViewModel::setConnectivity (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor">fluvel::PhiViewModel::setContourColors (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel16setContourColorsERK6QColorRK6QColor">fluvel::PhiViewModel::setContourColors (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel18setInteractiveModeEb">fluvel::PhiViewModel::setInteractiveMode (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel18setInteractiveModeEb">fluvel::PhiViewModel::setInteractiveMode (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo">fluvel::PhiViewModel::setOverlay (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel10setOverlayERK9ShapeInfo">fluvel::PhiViewModel::setOverlay (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11showOverlayEv">fluvel::PhiViewModel::showOverlay (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11showOverlayEv">fluvel::PhiViewModel::showOverlay (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel16updateFromEditorEv">fluvel::PhiViewModel::updateFromEditor (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel16updateFromEditorEv">fluvel::PhiViewModel::updateFromEditor (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11updateListsEv">fluvel::PhiViewModel::updateLists (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11updateListsEv">fluvel::PhiViewModel::updateLists (C++ function)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel12PhiViewModel11viewChangedERK6QImage">fluvel::PhiViewModel::viewChanged (C++ function)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel12PhiViewModel11viewChangedERK6QImage">fluvel::PhiViewModel::viewChanged (C++ function)</a>
 </li>
       <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel17PixelInfoBehaviorE">fluvel::PixelInfoBehavior (C++ class)</a>
 </li>
@@ -4923,19 +4913,19 @@ document.write(`
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel10SourceType6CameraE">fluvel::SourceType::Camera (C++ enumerator)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel10SourceType5MediaE">fluvel::SourceType::Media (C++ enumerator)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel10SourceType4NoneE">fluvel::SourceType::None (C++ enumerator)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel4SpanE">fluvel::Span (C++ struct)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel4SpanE">fluvel::Span (C++ struct)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel4Span5xLeftE">fluvel::Span::xLeft (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel4Span5xLeftE">fluvel::Span::xLeft (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel4Span6xRightE">fluvel::Span::xRight (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel4Span6xRightE">fluvel::Span::xRight (C++ member)</a>
 </li>
-      <li><a href="modules/app/ui/components.html#_CPPv4N6fluvel4Span1yE">fluvel::Span::y (C++ member)</a>
+      <li><a href="modules/app/app_core.html#_CPPv4N6fluvel4Span1yE">fluvel::Span::y (C++ member)</a>
 </li>
       <li><a href="modules/app/app_core.html#_CPPv4N6fluvel11StorageTypeE">fluvel::StorageType (C++ enum)</a>
 </li>
@@ -9597,8 +9587,8 @@ document.write(`
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
 
 <footer class="bd-footer">
