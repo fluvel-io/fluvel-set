@@ -9,7 +9,7 @@
 # A local AppImage needs a distribution at least as recent as the one it is
 # built on.
 #
-# Needed: CMake, Ninja, a C++23 compiler, Qt 6 (see find_qt.sh), the
+# Needed: CMake (Ninja is used when installed), a C++23 compiler, Qt 6 (see find_qt.sh), the
 # development packages of FFmpeg and GDCM, rsync, and an Internet access the
 # first time to download linuxdeploy.
 #
@@ -108,7 +108,14 @@ export APPIMAGE_EXTRACT_AND_RUN=1
 # -------- Build --------
 echo "===> Configuring"
 
-cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" -G Ninja \
+# Ninja when it is installed, the default generator (Make) otherwise.
+generator=()
+
+if command -v ninja > /dev/null; then
+    generator=(-G Ninja)
+fi
+
+cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" "${generator[@]}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$QT_PATH" \
     \
@@ -129,7 +136,7 @@ cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" -G Ninja \
     ${FLUVEL_CMAKE_ARGS:-}
 
 echo "===> Building"
-cmake --build "$BUILD_DIR"
+cmake --build "$BUILD_DIR" --parallel "$(nproc)"
 
 echo "===> Installing into the AppDir"
 cmake --install "$BUILD_DIR" --prefix "${APPDIR}/usr"
