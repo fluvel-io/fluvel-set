@@ -21,14 +21,14 @@ jobs:
 
     steps:
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install fonts
         run: |
           sudo apt-get update -y
           sudo apt-get install -y fonts-liberation
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -42,7 +42,7 @@ jobs:
           MMDC_PUPPETEER_CONFIG="$RUNNER_TEMP/puppeteer.json" scripts/generate_diagrams.sh
 
       - name: Upload generated diagrams
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: mermaid-diagrams
           path: docs/mermaid/*.svg

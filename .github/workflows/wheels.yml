@@ -27,7 +27,7 @@ jobs:
       build: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.build }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -60,7 +60,7 @@ jobs:
 
     steps:
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Builds one wheel per Python version, then installs each one in a clean
       # environment and runs the tests on it (test-command in pyproject.toml).
@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: printf '%s' "${GITHUB_SHA}" > wheelhouse/commit-wheels-${{ matrix.platform }}.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: wheels-${{ matrix.platform }}
           path: |
@@ -104,9 +104,9 @@ jobs:
 
     steps:
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: wheels-*
           path: wheelhouse

@@ -26,7 +26,7 @@ jobs:
     if: github.ref_type == 'tag' || github.ref_name == 'release'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # 🧠 Compute version
       - name: Compute version
@@ -74,7 +74,7 @@ jobs:
           echo "${GITHUB_SHA}" > commit-linux-flatpak.txt
 
       # 📤 Upload artifact
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: linux-flatpak
           path: |
@@ -93,7 +93,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || github.ref_name == 'release'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # 🧠 Compute version
       - name: Compute version
@@ -140,7 +140,7 @@ jobs:
           echo "${GITHUB_SHA}" > commit-linux-appimage.txt
 
       # 📤 Upload artifact
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: linux-appimage
           path: |

@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-2022
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Conan
         shell: pwsh
@@ -44,7 +44,7 @@ jobs:
         run: git diff --stat conan.lock && git diff conan.lock
 
       - name: Upload conan.lock
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: conan-lock
           path: conan.lock

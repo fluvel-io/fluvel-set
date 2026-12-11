@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Select Docker image
         run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"

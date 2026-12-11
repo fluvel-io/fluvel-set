@@ -18,7 +18,7 @@ jobs:
     runs-on: windows-2022
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Inspect MSVC toolsets
         shell: pwsh
@@ -45,13 +45,13 @@ jobs:
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
       - name: Cache Qt
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: C:/Users/runneradmin/Qt
           key: qt-windows-6.9.3
 
       - name: Setup Qt
-        uses: jurplel/install-qt-action@v3
+        uses: jurplel/install-qt-action@v4
         with:
           version: '6.9.3'
           host: 'windows'
@@ -224,7 +224,7 @@ jobs:
           Set-Content -Path commit-windows.txt -Value $env:GITHUB_SHA -NoNewline
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: windows
           path: |
@@ -242,7 +242,7 @@ jobs:
     runs-on: macos-26
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Select Xcode
         run: |
@@ -259,7 +259,7 @@ jobs:
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
       - name: Setup Qt
-        uses: jurplel/install-qt-action@v3
+        uses: jurplel/install-qt-action@v4
         with:
           version: '6.11.3'
           host: 'mac'
@@ -389,7 +389,7 @@ jobs:
           echo "${GITHUB_SHA}" > commit-macos.txt
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: macos
           path: |
