@@ -247,9 +247,9 @@
         </p>
         <pre><code>./FluvelSet-linux.AppImage --appimage-extract-and-run</code></pre>
         <p>
-          The AppImage uses the system C and C++ libraries, so it needs a
-          recent distribution: glibc&nbsp;2.39 or newer, for example
-          Ubuntu&nbsp;24.04, Debian&nbsp;13 or Fedora&nbsp;40 and later. On older
+          The AppImage is built on Ubuntu&nbsp;26.04 and uses the system C and
+          C++ libraries, so it needs a distribution at least as recent:
+          Ubuntu&nbsp;26.04, or a distribution of 2026 or later. On older
           systems, use the Flatpak.
         </p>
       </div>
@@ -355,6 +355,11 @@ pip install "fluvel-set[examples]"   # adds OpenCV, used by the example scripts<
         <div class="interface-body">
 
           <div class="interface-tile">
+            <div class="feature-title">Sessions</div>
+            <div class="feature-subtitle">Image · Video · Volume</div>
+          </div>
+
+          <div class="interface-tile">
             <div class="feature-title">UI</div>
             <div class="feature-subtitle">User interface</div>
           </div>
@@ -364,6 +369,11 @@ pip install "fluvel-set[examples]"   # adds OpenCV, used by the example scripts<
             <div class="feature-subtitle">
               Workflow &amp; orchestration
             </div>
+          </div>
+
+          <div class="interface-tile">
+            <div class="feature-title">Media</div>
+            <div class="feature-subtitle">Video export · FFmpeg</div>
           </div>
 
           <div class="interface-tile">
@@ -403,14 +413,14 @@ pip install "fluvel-set[examples]"   # adds OpenCV, used by the example scripts<
               <div class="feature-tile">
                 <div class="feature-title">Segmentation</div>
                 <div class="feature-subtitle">
-                  Level-set Active Contours
+                  Level-set Active Contours, 2D &amp; 3D
                 </div>
               </div>
 
               <div class="feature-tile">
                 <div class="feature-title">Analysis</div>
                 <div class="feature-subtitle">
-                  Hausdorff Distances
+                  Hausdorff Distance · Dice
                 </div>
               </div>
 
@@ -426,17 +436,17 @@ pip install "fluvel-set[examples]"   # adds OpenCV, used by the example scripts<
 
               <div class="feature-tile">
                 <div class="feature-title">Image Data</div>
-                <div class="feature-subtitle">fluvel_ip::ImageView</div>
+                <div class="feature-subtitle">ImageView · VolumeView</div>
               </div>
 
               <div class="feature-tile">
                 <div class="feature-title">Memory Ownership</div>
-                <div class="feature-subtitle">fluvel_ip::ImageOwner</div>
+                <div class="feature-subtitle">ImageOwner · VolumeOwner</div>
               </div>
 
               <div class="feature-tile">
                 <div class="feature-title">Geometry Data</div>
-                <div class="feature-subtitle">fluvel_ip::Contour</div>
+                <div class="feature-subtitle">Contour</div>
               </div>
 
             </div>

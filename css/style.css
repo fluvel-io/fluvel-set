@@ -2,15 +2,41 @@
 /* Copyright (C) 2010-2026 Fabien Bessy */
 
 :root {
-  --fluvel-primary: #6b6fcf;
-  --fluvel-primary-soft: #7a7fe0;
+  /*
+   * The colors of the logo as they look on large surfaces: the same green,
+   * and an indigo calmer than the bright violet of the logo. Every other
+   * color is derived from these two, so that the palette stays one family.
+   */
+  --fluvel-indigo: #5856d6;
+  --fluvel-green: #34c759;
 
-  --fluvel-secondary: #4fc98a;
-  --fluvel-secondary-soft: #34c75938;
+  --fluvel-primary: var(--fluvel-indigo);
+  --fluvel-primary-hover: color-mix(in srgb, var(--fluvel-primary) 85%, white);
+  --fluvel-primary-text: color-mix(in srgb, var(--fluvel-primary) 85%, black);
+  --fluvel-primary-tint: color-mix(in srgb, var(--fluvel-primary) 6%, white);
+  --fluvel-primary-border: color-mix(in srgb, var(--fluvel-primary) 22%, white);
+  --fluvel-primary-shadow: color-mix(in srgb, var(--fluvel-primary) 25%, transparent);
 
-  --fluvel-secondary-dark: #3ea874;
+  --fluvel-secondary: var(--fluvel-green);
+  --fluvel-secondary-text: color-mix(in srgb, var(--fluvel-secondary) 55%, black);
+  --fluvel-secondary-tint: color-mix(in srgb, var(--fluvel-secondary) 8%, white);
+  --fluvel-secondary-border: color-mix(in srgb, var(--fluvel-secondary) 30%, white);
+  --fluvel-secondary-frame: color-mix(in srgb, var(--fluvel-secondary) 55%, white);
+  --fluvel-secondary-selection: color-mix(in srgb, var(--fluvel-secondary) 22%, transparent);
 
-  --fluvel-soft: #f4f5ff;
+  /* Errors. */
+  --fluvel-error: #ff3b30;
+  --fluvel-error-text: color-mix(in srgb, var(--fluvel-error) 75%, black);
+  --fluvel-error-tint: color-mix(in srgb, var(--fluvel-error) 12%, white);
+
+  /* Neutrals: labels, fills, separators and the page background. */
+  --label: #1d1d1f;
+  --label-secondary: #6e6e73;
+  --label-tertiary: #86868b;
+  --fill: #e8e8ed;
+  --fill-hover: #dcdce1;
+  --separator: #e5e5ea;
+  --background: #f5f5f7;
 }
 
 .topbar-links {
@@ -50,13 +76,13 @@
 .hero-title {
   font-size: 42px;
   font-weight: 700;
-  color: #766bd2;
+  color: var(--fluvel-primary);
   letter-spacing: -0.02em;
 }
 
 .hero-subtitle {
   font-size: 16px;
-  color: #61656d;
+  color: var(--label-secondary);
   margin-top: 4px;
 }
 
@@ -65,7 +91,7 @@
   align-items: center;
   gap: 12px;
   font-size: 28px;
-  color: #333;
+  color: var(--label);
 }
 
 body {
@@ -76,8 +102,8 @@ body {
     "Segoe UI",
     sans-serif;
 
-  background: #f5f5f7;
-  color: #1d1d1f;
+  background: var(--background);
+  color: var(--label);
 
   max-width: 1300px;
 
@@ -94,7 +120,7 @@ body {
 
 .platform {
   background: white;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--separator);
   border-radius: 16px;
   padding: 18px;
   transition:
@@ -114,7 +140,7 @@ body {
   border: 2px solid var(--fluvel-primary);
   padding: 10px;
   border-radius: 8px;
-  background: var(--fluvel-soft);
+  background: var(--fluvel-primary-tint);
 }
 
 .platform.highlight h3 {
@@ -170,9 +196,9 @@ body {
 .button-primary:hover {
   transform: translateY(-1px);
 
-  box-shadow: 0 4px 12px rgba(74, 44, 255, 0.25);
+  box-shadow: 0 4px 12px var(--fluvel-primary-shadow);
 
-  background: var(--fluvel-primary-soft);
+  background: var(--fluvel-primary-hover);
 }
 
 .download-buttons {
@@ -182,11 +208,11 @@ body {
 }
 
 code {
-  background: #ececf1;
+  background: var(--fill);
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 13px;
-  color: #555;
+  color: var(--label-secondary);
 }
 
 .release-channel {
@@ -215,7 +241,7 @@ code {
   font-size: 15px;
   font-weight: 600;
 
-  color: #333;
+  color: var(--label);
 
   list-style: none;
 
@@ -248,20 +274,20 @@ code {
 .checksum-hash {
   font-family: monospace;
 
-  background: #ececf1;
+  background: var(--fill);
 
   padding: 2px 6px;
   border-radius: 6px;
 
   font-size: 12px;
-  color: #555;
+  color: var(--label-secondary);
 }
 
 .checksum-file {
   margin-left: 14px;
 
   font-size: 12px;
-  color: #666;
+  color: var(--label-secondary);
 }
 
 .copy-line {
@@ -272,7 +298,7 @@ code {
   margin-bottom: 10px;
 
   font-size: 13px;
-  color: #555;
+  color: var(--label-secondary);
 }
 
 .copy-line span {
@@ -296,8 +322,8 @@ code {
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #ccc;
-  background: #f5f5f5;
+  border: 1px solid var(--separator);
+  background: var(--background);
   cursor: pointer;
 
   padding: 4px;
@@ -306,7 +332,7 @@ code {
 }
 
 .copy-btn:hover {
-  background: #e0e0e0;
+  background: var(--fill);
 }
 
 .copy-btn svg {
@@ -315,7 +341,7 @@ code {
 
   display: block;
 
-  fill: #555;
+  fill: var(--label-secondary);
 }
 
 .copy-btn.copied {
@@ -328,7 +354,7 @@ code {
 
 .meta {
   margin-top: 30px;
-  color: #666;
+  color: var(--label-secondary);
   font-size: 14px;
 }
 
@@ -367,7 +393,7 @@ code {
 
   max-width: 760px;
 
-  color: #444;
+  color: var(--label);
   line-height: 1.7;
   font-size: 14px;
 }
@@ -382,7 +408,7 @@ code {
   margin: 10px 0 14px;
   padding: 12px 14px;
 
-  background: #ececf1;
+  background: var(--fill);
   border-radius: 8px;
 
   font-size: 12.5px;
@@ -395,7 +421,7 @@ code {
 }
 
 .about-section p {
-  color: #444;
+  color: var(--label);
   line-height: 1.7;
   max-width: 760px;
 }
@@ -428,7 +454,7 @@ code {
 }
 
 .interface-header .arch-icon {
-  color: #000000;
+  color: var(--label);
 }
 
 .fluvelip-header .arch-icon {
@@ -440,7 +466,7 @@ code {
 
   background: white;
 
-  border: 1px solid var(--fluvel-secondary);
+  border: 1px solid var(--fluvel-secondary-frame);
 
   border-radius: 20px;
 
@@ -453,10 +479,10 @@ code {
 }
 
 .interface-header {
-  background: #eef8f2;
-  color: #2f4f3f;
+  background: var(--fluvel-secondary-tint);
+  color: var(--label);
 
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--fluvel-secondary-border);
 
   text-align: left;
 
@@ -505,7 +531,7 @@ code {
 
 .interface-tile {
   background: white;
-  border: 1px solid #c7e4d1;
+  border: 1px solid var(--fluvel-secondary-border);
 
   border-radius: 12px;
 
@@ -528,11 +554,11 @@ code {
 
   overflow: hidden;
 
-  border: 1px solid #d9d7f5;
+  border: 1px solid var(--fluvel-primary-border);
 
   box-shadow:
     0 6px 18px rgba(0, 0, 0, .06),
-    0 0 0 1px rgba(107, 111, 207, .08);
+    0 0 0 1px var(--fluvel-primary-tint);
 
   max-width: 900px;
 
@@ -579,7 +605,12 @@ code {
 .fluvelip-card {
   transition:
     transform 0.15s ease,
-    box-shadow 0.15s ease;
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.interface-card:hover {
+  border-color: var(--fluvel-secondary);
 }
 
 .interface-card:hover,
@@ -648,11 +679,11 @@ code {
 }
 
 .feature-tile {
-  background: var(--fluvel-soft);
+  background: var(--fluvel-primary-tint);
 
   border-radius: 10px;
 
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--fluvel-primary-border);
 
   min-height: 90px;
 
@@ -673,7 +704,7 @@ code {
 
   font-size: 13px;
 
-  color: #666;
+  color: var(--label-secondary);
 }
 
 .demo-subtitle {
@@ -708,17 +739,17 @@ code {
 
   text-align: center;
   font-size: 13px;
-  color: #888;
+  color: var(--label-tertiary);
 }
 
 ::selection {
-  background: var(--fluvel-secondary-soft);
+  background: var(--fluvel-secondary-selection);
   color: inherit;
 }
 
 ::-moz-selection {
-  background: var(--fluvel-secondary-soft);
-  color: #111;
+  background: var(--fluvel-secondary-selection);
+  color: var(--label);
 }
 
 .modal {
@@ -748,11 +779,11 @@ code {
 
   border-radius: 20px;
 
-  border: 1px solid #d9d7f5;
+  border: 1px solid var(--fluvel-primary-border);
 
   box-shadow:
     0 10px 30px rgba(0, 0, 0, .08),
-    0 0 0 1px rgba(107, 111, 207, .08);
+    0 0 0 1px var(--fluvel-primary-tint);
 }
 
 .modal-close {
@@ -768,9 +799,9 @@ code {
   border: none;
   border-radius: 50%;
 
-  background: #f5f5f7;
+  background: var(--background);
 
-  color: #666;
+  color: var(--label-secondary);
 
   cursor: pointer;
 
@@ -781,7 +812,7 @@ code {
 }
 
 .modal-close:hover {
-  background: var(--fluvel-soft);
+  background: var(--fluvel-primary-tint);
   color: var(--fluvel-primary);
 
   transform: scale(1.05);
@@ -798,7 +829,7 @@ code {
 
   border-radius: 12px;
 
-  background: #f5f5f7;
+  background: var(--background);
 
   font: inherit;
   color: inherit;
@@ -818,7 +849,7 @@ code {
   background: white;
 
   box-shadow:
-    0 0 0 2px var(--fluvel-primary-soft);
+    0 0 0 2px var(--fluvel-primary-border);
 }
 
 .contact-form {
@@ -839,7 +870,7 @@ code {
   text-align: center;
 
   font-size: 14px;
-  color: #666;
+  color: var(--label-secondary);
 }
 
 .contact-alternative a {
@@ -856,9 +887,9 @@ code {
 
   border-radius: 12px;
 
-  background: var(--fluvel-secondary-soft);
+  background: var(--fluvel-secondary-tint);
 
-  color: var(--fluvel-secondary-dark);
+  color: var(--fluvel-secondary-text);
 
   font-weight: 600;
 }
@@ -876,9 +907,9 @@ code {
 
   border-radius: 12px;
 
-  background: rgba(255, 59, 48, 0.12);
+  background: var(--fluvel-error-tint);
 
-  color: #c0392b;
+  color: var(--fluvel-error-text);
 
   font-weight: 600;
 }
@@ -894,7 +925,7 @@ code {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #86868b;
+  color: var(--label-tertiary);
 }
 
 .download-group + .platform-grid {
@@ -908,7 +939,7 @@ code {
   margin-top: 12px;
   padding: 18px;
   background: white;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--separator);
   border-radius: 16px;
 }
 
@@ -948,7 +979,7 @@ code {
   margin: 0 0 12px;
   padding: 10px 12px;
   font-size: 12px;
-  background: #f5f5f7;
+  background: var(--background);
   border-radius: 8px;
   white-space: pre-wrap;
 }
@@ -956,5 +987,5 @@ code {
 .platform-hint {
   margin: 0;
   font-size: 13px;
-  color: #6e6e73;
+  color: var(--label-secondary);
 }
