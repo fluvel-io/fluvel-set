@@ -9,7 +9,7 @@
 # A local AppImage needs a distribution at least as recent as the one it is
 # built on.
 #
-# Needed: CMake (Ninja is used when installed), a C++23 compiler, Qt 6 (see find_qt.sh), the
+# Needed: CMake (Ninja is used when there is one), a C++23 compiler, Qt 6 (see find_qt.sh), the
 # development packages of FFmpeg and GDCM, rsync, and an Internet access the
 # first time to download linuxdeploy.
 #
@@ -108,10 +108,14 @@ export APPIMAGE_EXTRACT_AND_RUN=1
 # -------- Build --------
 echo "===> Configuring"
 
-# Ninja when it is installed, the default generator (Make) otherwise.
+# Ninja: the one the online installer of Qt puts next to the chosen Qt (the one
+# of Qt Creator), then the one of PATH; the default generator (Make) otherwise.
 generator=()
+qt_ninja="$(cd "${QT_PATH}/../.." 2> /dev/null && pwd)/Tools/Ninja/ninja"
 
-if command -v ninja > /dev/null; then
+if [ -x "$qt_ninja" ]; then
+    generator=(-G Ninja -DCMAKE_MAKE_PROGRAM="$qt_ninja")
+elif command -v ninja > /dev/null; then
     generator=(-G Ninja)
 fi
 

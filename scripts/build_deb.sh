@@ -10,7 +10,7 @@
 # ~/Qt, which the users of the package would not have), and its dependencies
 # are the packages of the libraries it is linked to, found by dpkg-shlibdeps.
 #
-# Needed (Ubuntu 26.04): build-essential cmake dpkg-dev (ninja-build is used when installed)
+# Needed (Ubuntu 26.04): build-essential cmake dpkg-dev (Ninja is used when there is one)
 #   qt6-base-dev qt6-multimedia-dev qt6-shadertools-dev qt6-svg-dev
 #   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libgdcm-dev
 #
@@ -70,10 +70,14 @@ DIST_DIR="${PROJECT_ROOT}/dist"
 
 echo "===> Fluvel Set ${VERSION} (${COMMIT}, ${ORIGIN})"
 
-# Ninja when it is installed, the default generator (Make) otherwise.
+# Ninja: the one the online installer of Qt puts next to the chosen Qt (the one
+# of Qt Creator), then the one of PATH; the default generator (Make) otherwise.
 generator=()
+qt_ninja="$(cd "${QT_PATH}/../.." 2> /dev/null && pwd)/Tools/Ninja/ninja"
 
-if command -v ninja > /dev/null; then
+if [ -x "$qt_ninja" ]; then
+    generator=(-G Ninja -DCMAKE_MAKE_PROGRAM="$qt_ninja")
+elif command -v ninja > /dev/null; then
     generator=(-G Ninja)
 fi
 
