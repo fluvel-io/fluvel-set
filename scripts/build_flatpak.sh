@@ -9,10 +9,9 @@
 # flatpak-builder builds in the KDE runtime, so a local Flatpak is the same as
 # the published one.
 #
-# Needed: flatpak and flatpak-builder (1.4.5 or newer), and the flathub remote
-# (flatpak remote-add --user --if-not-exists flathub
-#  https://flathub.org/repo/flathub.flatpakrepo). The KDE runtime and SDK are
-# installed from it when they are missing.
+# Needed: flatpak and flatpak-builder (1.4.5 or newer). The flathub remote is
+# added for the user when it is missing, and the KDE runtime and SDK are
+# installed from it.
 #
 # Usage: scripts/build_flatpak.sh [options]
 #   --version <v>    version shown by the application (default: dev-<commit>)
@@ -85,6 +84,10 @@ sed -e "s|@PROJECT_VERSION@|$(escape "$VERSION")|g" \
 builder_options=(--force-clean --state-dir="${WORK_DIR}/state")
 
 if [ "$(id -u)" -ne 0 ]; then
+    # The flathub remote of the user, from which the runtime is installed: a
+    # remote of the system installation is not seen by --user.
+    flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
     builder_options+=(--user --install-deps-from=flathub)
 fi
 
