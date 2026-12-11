@@ -18,9 +18,10 @@
   <description>
 
     <p>
-      Fluvel Set is a research-oriented application for segmenting images,
-      real-time video and 3D volumes with level-set active contours, built for fast,
-      interactive experimentation.
+      Fluvel Set is an application for segmenting images, real-time video and 3D
+      volumes with level-set active contours, built for fast, interactive
+      experimentation. It can follow the contour evolution step by step, which makes
+      it suited to research as well as to teaching.
     </p>
 
     <p>
@@ -29,9 +30,10 @@
     </p>
 
     <p xml:lang="fr">
-      Fluvel Set est une application orientée recherche pour segmenter des images,
-      de la vidéo en temps réel et des volumes 3D avec des contours actifs de type
-      level-set, conçue pour une expérimentation rapide et interactive.
+      Fluvel Set est une application pour segmenter des images, de la vidéo en temps
+      réel et des volumes 3D avec des contours actifs de type level-set, conçue pour
+      une expérimentation rapide et interactive. Elle permet de suivre l’évolution du
+      contour pas à pas, ce qui la rend adaptée à la recherche comme à l’enseignement.
     </p>
 
     <p xml:lang="fr">

@@ -377,323 +377,323 @@ R: %3  G: %4  B: %5</translation>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
-        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is een op onderzoek gerichte toepassing om afbeeldingen, realtime video en 3D-volumes te segmenteren met actieve-contourmethoden op basis van level-sets, ontworpen voor snel, interactief experimenteren.&lt;/p&gt;&lt;p&gt;Het bevat hulpmiddelen voor voorverwerking en kwantitatieve evaluatiemaatstaven en is vrije software voor onderzoek, onderwijs en experimentele validatie.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="365"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="366"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Wetenschappelijke context&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set bundelt verschillende fundamentele methoden voor beeldsegmentatie, waaronder de discrete level-set-benadering (Shi &amp; Karl, 2008), regiogebaseerde actieve contouren (Chan &amp; Vese, 2001), anisotrope diffusiefiltering (Perona &amp; Malik, 1990) en kwantitatieve evaluatie van segmentatieresultaten met gangbare overlap- en afstandsmaten.&lt;/p&gt;&lt;p&gt;Deze methoden bieden een evenwicht tussen rekenefficiëntie, topologische flexibiliteit en een strenge beoordeling van de segmentatie.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="388"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="389"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Dit project is oorspronkelijk in 2010 ontwikkeld in het onderzoeksteam Patroonherkenning en Beeldanalyse van het informaticalaboratorium (LIFAT) van de Université François Rabelais in Tours, als onderdeel van de master Medische Beeldvorming.&lt;/p&gt;&lt;p&gt;Het is in 2024–2026 gemoderniseerd en uitgebreid.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="417"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Steun Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set wordt ontwikkeld en onderhouden als een onafhankelijk, op onderzoek gericht project.&lt;/p&gt;&lt;p&gt;Als de software nuttig is voor je onderzoek, onderwijs of experimenten, kun je de verdere ontwikkeling steunen met een vrijwillige donatie.&lt;/p&gt;&lt;p&gt;Je steun draagt bij aan het onderhoud op lange termijn, aan verbeteringen en aan toekomstige uitbreidingen van het project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;Geen enkele functie is beperkt. Donaties zijn volledig vrijwillig.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="430"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="431"/>
         <source>Donate via PayPal</source>
         <translation>Doneren via PayPal</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="464"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
         <source>Overview</source>
         <translation>Overzicht</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
         <source>Scientific</source>
         <translation>Wetenschap</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>Author</source>
         <translation>Auteur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>Technical</source>
         <translation>Technisch</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="469"/>
         <source>Support</source>
         <translation>Ondersteuning</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Technical information</source>
         <translation>Technische informatie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="626"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
         <source>Application</source>
         <translation>Toepassing</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="631"/>
         <source>Version</source>
         <translation>Versie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Configuration directory</source>
         <translation>Configuratiemap</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="647"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Ondersteuning voor afbeeldingsformaten wordt geleverd door de afbeeldingsformaat-plug-ins van Qt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>De beschikbare formaten zijn afhankelijk van de Qt-installatie en het platform.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Read</source>
         <translation>Lezen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Write</source>
         <translation>Schrijven</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
         <source>Media sources</source>
         <translation>Mediabronnen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="676"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Ondersteuning voor mediabronnen wordt geleverd door Fluvel Set en Qt Multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>De beschikbare functies zijn afhankelijk van het platform en de multimedia-backend.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
         <source>Local video files</source>
         <translation>Lokale videobestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="682"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
         <source>Camera devices</source>
         <translation>Camera&apos;s</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Video codecs: %1</source>
         <translation>Videocodecs: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
         <source>Audio codecs: %1</source>
         <translation>Audiocodecs: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
         <source>File formats: %1</source>
         <translation>Bestandsformaten: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
         <source>Video export</source>
         <translation>Video exporteren</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="708"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
+        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is an application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation. It can follow the contour evolution step by step, which makes it suited to research as well as to teaching.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is een toepassing om afbeeldingen, realtime video en 3D-volumes te segmenteren met actieve-contourmethoden op basis van level-sets, ontworpen voor snel, interactief experimenteren. De evolutie van de contour kan stap voor stap worden gevolgd, waardoor het zowel geschikt is voor onderzoek als voor onderwijs.&lt;/p&gt;&lt;p&gt;Het bevat hulpmiddelen voor voorverwerking en kwantitatieve evaluatiemaatstaven en is vrije software.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Video-export wordt geleverd door FFmpeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>De beschikbare encoders zijn afhankelijk van de FFmpeg-build die in de toepassing is opgenomen, het platform en de beschikbare hardware.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Encoders</source>
         <translation>Encoders</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="729"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
         <source>Environment</source>
         <translation>Omgeving</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
         <source>Qt (runtime)</source>
         <translation>Qt (runtime)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
         <source>Package</source>
         <translation>Pakket</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="749"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="750"/>
         <source>Build</source>
         <translation>Build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="759"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
         <source>Git commit</source>
         <translation>Git-commit</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
         <source>Build type</source>
         <translation>Buildtype</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
         <source>Build origin</source>
         <translation>Herkomst van de build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
         <source>Build date (UTC)</source>
         <translation>Builddatum (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
         <source>Qt (build)</source>
         <translation>Qt (build)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
         <source>Compiler</source>
         <translation>Compiler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="766"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="776"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="777"/>
         <source>Build fingerprint</source>
         <translation>Build-vingerafdruk</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="552"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>Volumes worden door Fluvel Set gelezen, en een segmentatie kan als masker worden geschreven. Beeldseries en mappen gebruiken de afbeeldingsformaten hierboven.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="561"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>alleen maskers (8 bits per voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
         <source>raw (sizes asked)</source>
         <translation>ruw (afmetingen worden gevraagd)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="562"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
         <source>Voxel types</source>
         <translation>Voxeltypen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="564"/>
         <source>is converted to float32</source>
         <translation>wordt omgezet naar float32</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>Compressed (gzip)</source>
         <translation>Gecomprimeerd (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="574"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="575"/>
         <source>supported</source>
         <translation>ondersteund</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>niet ondersteund (zlib niet gevonden tijdens het bouwen)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
         <source>3D rendering</source>
         <translation>3D-weergave</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>available</source>
         <translation>beschikbaar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>not available in this build</source>
         <translation>niet beschikbaar in deze versie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="529"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
         <source>Features</source>
         <translation>Functies</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
         <source>Formats</source>
         <translation>Formaten</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volume session</source>
         <translation>Volumesessie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>Camera source</source>
         <translation>Camerabron</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
         <source>Media source</source>
         <translation>Mediabron</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="643"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
         <source>Images</source>
         <translation>Afbeeldingen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="547"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <source>Volumes</source>
         <translation>Volumes</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="576"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="577"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>niet ondersteund (GDCM niet gevonden tijdens het bouwen)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>ondersteund (beperkte modus, getoond in 8 bit)</translation>
     </message>

@@ -377,323 +377,323 @@ R: %3  G: %4  B: %5</translation>
         <translation>Ana sayfa</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
-        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt;, görüntüleri, gerçek zamanlı videoları ve 3B hacimleri düzey kümesi (level-set) tabanlı aktif kontur yöntemleriyle bölütlemek için hızlı ve etkileşimli deneyler amacıyla tasarlanmış, araştırma odaklı bir uygulamadır.&lt;/p&gt;&lt;p&gt;Ön işleme araçlarını ve nicel değerlendirme ölçütlerini içerir; araştırma, öğretim ve deneysel doğrulama için özgür bir yazılımdır.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="365"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="366"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Bilimsel bağlam&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set, ayrık level-set yaklaşımı (Shi &amp; Karl, 2008), bölge tabanlı aktif konturlar (Chan &amp; Vese, 2001), anizotropik difüzyon filtreleme (Perona &amp; Malik, 1990) ve bölütleme sonuçlarının standart örtüşme ve uzaklık ölçütleriyle nicel değerlendirmesi dahil olmak üzere birçok temel görüntü bölütleme yöntemini bir araya getirir.&lt;/p&gt;&lt;p&gt;Bu yöntemler, hesaplama verimliliği, topolojik esneklik ve titiz bir bölütleme değerlendirmesi arasında denge sağlar.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="388"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="389"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Bu proje ilk olarak 2010 yılında, Tours&apos;daki François Rabelais Üniversitesi Bilgisayar Bilimleri Laboratuvarı&apos;nın (LIFAT) Örüntü Tanıma ve Görüntü Analizi araştırma ekibinde, Tıbbi Görüntüleme yüksek lisans programının bir parçası olarak geliştirildi.&lt;/p&gt;&lt;p&gt;2024–2026 yıllarında modernleştirilmiş ve genişletilmiştir.&lt;/p&gt;&lt;p&gt;İletişim: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="417"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&apos;e destek olun&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set, bağımsız ve araştırma odaklı bir proje olarak geliştirilmekte ve sürdürülmektedir.&lt;/p&gt;&lt;p&gt;Yazılım araştırmanız, öğretiminiz veya deneylerinizde işinize yarıyorsa, gönüllü bir bağışla süregelen geliştirmesine destek olabilirsiniz.&lt;/p&gt;&lt;p&gt;Desteğiniz projenin uzun vadeli bakımına, iyileştirmelerine ve gelecekteki genişletmelerine katkıda bulunur.&lt;/p&gt;&lt;p&gt;&lt;i&gt;Hiçbir özellik kısıtlanmamıştır. Bağışlar tamamen isteğe bağlıdır.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="430"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="431"/>
         <source>Donate via PayPal</source>
         <translation>PayPal ile bağış yap</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="464"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
         <source>Overview</source>
         <translation>Genel bakış</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
         <source>Scientific</source>
         <translation>Bilim</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>Author</source>
         <translation>Yazar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>Technical</source>
         <translation>Teknik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="469"/>
         <source>Support</source>
         <translation>Destek</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Technical information</source>
         <translation>Teknik bilgiler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="626"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
         <source>Application</source>
         <translation>Uygulama</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="631"/>
         <source>Version</source>
         <translation>Sürüm</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Configuration directory</source>
         <translation>Yapılandırma dizini</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="647"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Görüntü biçimi desteği, Qt görüntü biçimi eklentileri tarafından sağlanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>Kullanılabilir biçimler Qt kurulumuna ve platforma bağlıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Read</source>
         <translation>Okuma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Write</source>
         <translation>Yazma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
         <source>Media sources</source>
         <translation>Medya kaynakları</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="676"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Medya kaynağı desteği Fluvel Set ve Qt Multimedia tarafından sağlanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Kullanılabilir özellikler platforma ve multimedya arka ucuna bağlıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
         <source>Local video files</source>
         <translation>Yerel video dosyaları</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="682"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
         <source>Camera devices</source>
         <translation>Kameralar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Video codecs: %1</source>
         <translation>Video kodekleri: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
         <source>Audio codecs: %1</source>
         <translation>Ses kodekleri: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
         <source>File formats: %1</source>
         <translation>Dosya biçimleri: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
         <source>Video export</source>
         <translation>Video dışa aktarma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="708"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
+        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is an application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation. It can follow the contour evolution step by step, which makes it suited to research as well as to teaching.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt;, görüntüleri, gerçek zamanlı videoları ve 3B hacimleri düzey kümesi (level-set) tabanlı aktif kontur yöntemleriyle bölütlemek için hızlı ve etkileşimli deneyler amacıyla tasarlanmış bir uygulamadır. Konturun gelişimi adım adım izlenebildiğinden hem araştırmaya hem de öğretime uygundur.&lt;/p&gt;&lt;p&gt;Ön işleme araçlarını ve nicel değerlendirme ölçütlerini içerir ve özgür bir yazılımdır.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Video dışa aktarma FFmpeg tarafından sağlanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Kullanılabilir kodlayıcılar, uygulamayla birlikte gelen FFmpeg derlemesine, platforma ve kullanılabilir donanıma bağlıdır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Encoders</source>
         <translation>Kodlayıcılar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="729"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
         <source>Environment</source>
         <translation>Ortam</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
         <source>Qt (runtime)</source>
         <translation>Qt (çalışma zamanı)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
         <source>Package</source>
         <translation>Paket</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
         <source>Type</source>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="749"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="750"/>
         <source>Build</source>
         <translation>Derleme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="759"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
         <source>Git commit</source>
         <translation>Git işlemesi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
         <source>Build type</source>
         <translation>Derleme türü</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
         <source>Build origin</source>
         <translation>Derleme kaynağı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
         <source>Build date (UTC)</source>
         <translation>Derleme tarihi (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
         <source>Qt (build)</source>
         <translation>Qt (derleme)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
         <source>Compiler</source>
         <translation>Derleyici</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="766"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="776"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="777"/>
         <source>Build fingerprint</source>
         <translation>Derleme parmak izi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="552"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>Hacimleri Fluvel Set okur ve bir bölütleme maske olarak yazılabilir. Görüntü dizileri ve klasörler yukarıdaki görüntü biçimlerini kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="561"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>yalnızca maskeler (voksel başına 8 bit)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
         <source>raw (sizes asked)</source>
         <translation>ham (boyutlar sorulur)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="562"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
         <source>Voxel types</source>
         <translation>Voksel türleri</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="564"/>
         <source>is converted to float32</source>
         <translation>float32&apos;ye dönüştürülür</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>Compressed (gzip)</source>
         <translation>Sıkıştırılmış (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="574"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="575"/>
         <source>supported</source>
         <translation>destekleniyor</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>desteklenmiyor (derleme sırasında zlib bulunamadı)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
         <source>3D rendering</source>
         <translation>3B işleme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>available</source>
         <translation>kullanılabilir</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>not available in this build</source>
         <translation>bu sürümde kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="529"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
         <source>Features</source>
         <translation>Özellikler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
         <source>Formats</source>
         <translation>Biçimler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volume session</source>
         <translation>Hacim oturumu</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>Camera source</source>
         <translation>Kamera kaynağı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
         <source>Media source</source>
         <translation>Medya kaynağı</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="643"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
         <source>Images</source>
         <translation>Görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="547"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <source>Volumes</source>
         <translation>Hacimler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="576"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="577"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>desteklenmiyor (derleme sırasında GDCM bulunamadı)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>destekleniyor (kısıtlı mod, 8 bit olarak gösterilir)</translation>
     </message>

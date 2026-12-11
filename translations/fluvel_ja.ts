@@ -377,323 +377,323 @@ R: %3  G: %4  B: %5</translation>
         <translation>ホーム</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
-        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; は、レベルセット法に基づく能動的輪郭モデルで画像、リアルタイム動画、3D ボリュームをセグメンテーションする研究向けアプリケーションで、素早く対話的に実験できるよう設計されています。&lt;/p&gt;&lt;p&gt;前処理ツールと定量的評価指標を備え、研究、教育、実験的検証のためのフリーソフトウェアです。&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="365"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="366"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;科学的背景&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set は、離散レベルセット近似 (Shi &amp; Karl, 2008)、領域ベースの能動的輪郭 (Chan &amp; Vese, 2001)、異方性拡散フィルタリング (Perona &amp; Malik, 1990)、重なりと距離の標準的な指標によるセグメンテーション結果の定量的評価など、いくつかの基本的な画像セグメンテーション手法を統合しています。&lt;/p&gt;&lt;p&gt;これらの手法は、計算効率、位相的な柔軟性、厳密なセグメンテーション評価のバランスを提供します。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="388"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="389"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;このプロジェクトは、2010 年にトゥール市のフランソワ・ラブレー大学情報科学研究所 (LIFAT) のパターン認識・画像解析研究チームで、医用画像修士課程の一環として開発されました。&lt;/p&gt;&lt;p&gt;2024–2026 年に刷新・拡張されました。&lt;/p&gt;&lt;p&gt;連絡先：&lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="417"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set を支援する&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set は、研究を目的とした独立プロジェクトとして開発・保守されています。&lt;/p&gt;&lt;p&gt;このソフトウェアが研究、教育、実験のお役に立てた場合は、任意の寄付で継続的な開発を支援していただけます。&lt;/p&gt;&lt;p&gt;皆様の支援は、プロジェクトの長期的な保守、改善、将来の拡張に役立てられます。&lt;/p&gt;&lt;p&gt;&lt;i&gt;機能の制限は一切ありません。寄付はまったくの任意です。&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="430"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="431"/>
         <source>Donate via PayPal</source>
         <translation>PayPal で寄付</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="464"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
         <source>Overview</source>
         <translation>概要</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
         <source>Scientific</source>
         <translation>科学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>Author</source>
         <translation>作者</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>Technical</source>
         <translation>技術</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="469"/>
         <source>Support</source>
         <translation>サポート</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="620"/>
         <source>Technical information</source>
         <translation>技術情報</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="626"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="627"/>
         <source>Application</source>
         <translation>アプリケーション</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="631"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
         <source>Configuration directory</source>
         <translation>設定ディレクトリ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="647"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>画像形式のサポートは、Qt の画像形式プラグインによって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="649"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>利用可能な形式は、Qt のインストール状況とプラットフォームによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Read</source>
         <translation>読み取り</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="655"/>
         <source>Write</source>
         <translation>書き込み</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="673"/>
         <source>Media sources</source>
         <translation>メディアソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="676"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>メディアソースのサポートは、Fluvel Set と Qt Multimedia によって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>利用可能な機能は、プラットフォームとマルチメディアバックエンドによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="694"/>
         <source>Local video files</source>
         <translation>ローカル動画ファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="682"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="683"/>
         <source>Camera devices</source>
         <translation>カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Video codecs: %1</source>
         <translation>ビデオコーデック：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
         <source>Audio codecs: %1</source>
         <translation>オーディオコーデック：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="700"/>
         <source>File formats: %1</source>
         <translation>ファイル形式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="537"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="705"/>
         <source>Video export</source>
         <translation>動画のエクスポート</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="708"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
+        <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is an application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation. It can follow the contour evolution step by step, which makes it suited to research as well as to teaching.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; は、レベルセット法に基づく能動的輪郭モデルで画像、リアルタイム動画、3D ボリュームをセグメンテーションするアプリケーションで、素早く対話的に実験できるよう設計されています。輪郭の変化をステップごとに追うことができるため、研究にも教育にも適しています。&lt;/p&gt;&lt;p&gt;前処理ツールと定量的評価指標を備えたフリーソフトウェアです。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>動画のエクスポートは FFmpeg によって提供されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>利用可能なエンコーダは、アプリケーションに同梱された FFmpeg のビルド、プラットフォーム、および利用可能なハードウェアによって異なります。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="718"/>
         <source>Encoders</source>
         <translation>エンコーダ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="729"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
         <source>Environment</source>
         <translation>環境</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="733"/>
         <source>Qt (runtime)</source>
         <translation>Qt (実行時)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
         <source>Package</source>
         <translation>パッケージ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
         <source>Type</source>
         <translation>種類</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="749"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="750"/>
         <source>Build</source>
         <translation>ビルド</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="759"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
         <source>Git commit</source>
         <translation>Git コミット</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
         <source>Build type</source>
         <translation>ビルドの種類</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
         <source>Build origin</source>
         <translation>ビルドの出所</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
         <source>Build date (UTC)</source>
         <translation>ビルド日 (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
         <source>Qt (build)</source>
         <translation>Qt (ビルド)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
         <source>Compiler</source>
         <translation>コンパイラ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="766"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="776"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="777"/>
         <source>Build fingerprint</source>
         <translation>ビルドのフィンガープリント</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="552"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>ボリュームは Fluvel Set が読み込み、セグメンテーション結果はマスクとして書き出せます。画像シリーズとフォルダーは上の画像形式を使います。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="561"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>マスクのみ（1 ボクセルあたり 8 ビット）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
         <source>raw (sizes asked)</source>
         <translation>生データ（サイズを指定）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="562"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
         <source>Voxel types</source>
         <translation>ボクセルの型</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="564"/>
         <source>is converted to float32</source>
         <translation>は float32 に変換されます</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>Compressed (gzip)</source>
         <translation>圧縮 (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="574"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="568"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="575"/>
         <source>supported</source>
         <translation>対応</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="570"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>非対応（ビルド時に zlib が見つかりませんでした）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
         <source>3D rendering</source>
         <translation>3D レンダリング</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>available</source>
         <translation>利用可能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="493"/>
         <source>not available in this build</source>
         <translation>このビルドでは利用できません</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="529"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="530"/>
         <source>Features</source>
         <translation>機能</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
         <source>Formats</source>
         <translation>形式</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>Volume session</source>
         <translation>ボリュームセッション</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>Camera source</source>
         <translation>カメラソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
         <source>Media source</source>
         <translation>メディアソース</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="643"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
         <source>Images</source>
         <translation>画像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="547"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
         <source>Volumes</source>
         <translation>ボリューム</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="576"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="577"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="664"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>非対応（ビルド時に GDCM が見つかりませんでした）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="662"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>対応（簡易モード、8 ビットで表示）</translation>
     </message>
