@@ -9,6 +9,7 @@ import FluvelSet
 Kirigami.ScrollablePage {
     id: page
 
+    objectName: "settingsPage"
     title: qsTr("Settings")
 
     Kirigami.FormLayout {

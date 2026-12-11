@@ -27,6 +27,26 @@ Kirigami.Page {
         return "qrc:/icons/" + path + ".svg";
     }
 
+    // Open the settings next to the video, once: a second press shows the page already open.
+    function openSettings() {
+        const stack = applicationWindow().pageStack;
+
+        for (let i = 0; i < stack.depth; ++i) {
+            if (stack.get(i).objectName === "settingsPage") {
+                stack.currentIndex = i;
+                return;
+            }
+        }
+
+        stack.push(settingsPage);
+    }
+
+    Component {
+        id: settingsPage
+
+        SettingsPage {}
+    }
+
     actions: [
         Kirigami.Action {
             text: page.stopped ? qsTr("Start") : qsTr("Stop")
@@ -49,7 +69,7 @@ Kirigami.Page {
             text: qsTr("Settings")
             icon.source: page.icon("actions/settings-symbolic")
             icon.color: Kirigami.Theme.textColor
-            onTriggered: applicationWindow().pageStack.push(Qt.resolvedUrl("SettingsPage.qml"))
+            onTriggered: page.openSettings()
         }
     ]
 
