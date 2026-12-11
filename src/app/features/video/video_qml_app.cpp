@@ -8,7 +8,6 @@
 
 #include <QApplication>
 #include <QQmlApplicationEngine>
-#include <QtQml>
 
 #include <memory>
 
@@ -29,7 +28,7 @@ int runVideoQmlApp(QApplication& app)
         {
             session = std::make_unique<VideoSessionModel>(cameraAllowed);
 
-            qmlRegisterSingletonInstance("FluvelSet", 1, 0, "VideoSession", session.get());
+            VideoSessionModel::setInstance(session.get());
 
             engine = std::make_unique<QQmlApplicationEngine>();
 

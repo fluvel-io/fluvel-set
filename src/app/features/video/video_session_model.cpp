@@ -19,6 +19,8 @@
 #include "media_video_source.hpp"
 #endif
 
+#include <QJSEngine>
+
 #include <algorithm>
 
 namespace fluvel
@@ -61,7 +63,25 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
         source_ = Source::Media;
 }
 
-VideoSessionModel::~VideoSessionModel() = default;
+VideoSessionModel::~VideoSessionModel()
+{
+    if (instance_ == this)
+        instance_ = nullptr;
+}
+
+void VideoSessionModel::setInstance(VideoSessionModel* session)
+{
+    instance_ = session;
+}
+
+VideoSessionModel* VideoSessionModel::create(QQmlEngine* /*qmlEngine*/, QJSEngine* /*jsEngine*/)
+{
+    Q_ASSERT_X(instance_, "VideoSessionModel::create", "setInstance() was not called");
+
+    // The application owns the session: the QML engine must not delete it.
+    QJSEngine::setObjectOwnership(instance_, QJSEngine::CppOwnership);
+    return instance_;
+}
 
 void VideoSessionModel::connectController()
 {

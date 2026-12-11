@@ -11,6 +11,10 @@
 #include <QString>
 #include <QStringList>
 #include <QUrl>
+#include <QtQml/qqmlregistration.h>
+
+class QJSEngine;
+class QQmlEngine;
 
 namespace fluvel
 {
@@ -27,10 +31,16 @@ class VideoController;
  *
  * The settings are written to ApplicationSettings at once, which applies them to the
  * controller, as the widget settings dialog does.
+ *
+ * QML sees it as the singleton VideoSession of the module FluvelSet: the application
+ * creates it (it needs the answer of the camera permission), then gives it with
+ * setInstance() before it loads the interface.
  */
 class VideoSessionModel : public QObject
 {
     Q_OBJECT
+    QML_NAMED_ELEMENT(VideoSession)
+    QML_SINGLETON
 
     Q_PROPERTY(bool cameraAvailable READ cameraAvailable CONSTANT)
     Q_PROPERTY(bool mediaAvailable READ mediaAvailable CONSTANT)
@@ -77,6 +87,12 @@ public:
      */
     explicit VideoSessionModel(bool cameraAllowed, QObject* parent = nullptr);
     ~VideoSessionModel() override;
+
+    /// The session that QML gets as the VideoSession singleton.
+    static void setInstance(VideoSessionModel* session);
+
+    /// Called by the QML engine the first time VideoSession is used.
+    static VideoSessionModel* create(QQmlEngine* qmlEngine, QJSEngine* jsEngine);
 
     [[nodiscard]] bool cameraAvailable() const;
     [[nodiscard]] bool mediaAvailable() const;
@@ -150,6 +166,8 @@ private:
     /// Write a change of the compute settings to ApplicationSettings.
     template <typename Edit>
     void editCompute(Edit edit);
+
+    static inline VideoSessionModel* instance_{nullptr};
 
     VideoController* controller_{nullptr};
     FrameViewItem* view_{nullptr};

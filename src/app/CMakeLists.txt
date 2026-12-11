@@ -469,8 +469,6 @@ if(FLUVEL_ENABLE_QML_UI)
     target_sources(${APP_TARGET_NAME} PRIVATE
         ${VIDEO_DIR}/video_qml_app.cpp
         ${VIDEO_DIR}/video_qml_app.hpp
-        ${VIDEO_DIR}/video_session_model.cpp
-        ${VIDEO_DIR}/video_session_model.hpp
         ${UI_QML_DIR}/camera_permission.cpp
         ${UI_QML_DIR}/camera_permission.hpp
     )
@@ -479,9 +477,12 @@ if(FLUVEL_ENABLE_QML_UI)
         URI FluvelSet
         VERSION 1.0
         RESOURCE_PREFIX /qt/qml
+        # The C++ types that QML sees: FrameView and the VideoSession singleton.
         SOURCES
             ${UI_QML_DIR}/frame_view_item.cpp
             ${UI_QML_DIR}/frame_view_item.hpp
+            ${VIDEO_DIR}/video_session_model.cpp
+            ${VIDEO_DIR}/video_session_model.hpp
         # Paths relative to this folder, as Qt recommends: they are also the paths of the
         # files in the resources of the module.
         QML_FILES
