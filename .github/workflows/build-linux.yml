@@ -190,6 +190,13 @@ jobs:
               cp packaging/appimage/fluvel.desktop AppDir/
               cp packaging/appimage/fluvel.png AppDir/
 
+              # Licenses of Fluvel Set and of Qt; the plugin licenses adds the
+              # ones of the Ubuntu libraries that linuxdeploy bundles.
+              mkdir -p AppDir/usr/share/licenses/fluvel-set
+              cp -r packaging/licenses/. AppDir/usr/share/licenses/
+              cp resources/licenses/*.txt AppDir/usr/share/licenses/fluvel-set/
+              export PATH=/workspace/packaging/appimage:\$PATH
+
               export QT_PLUGIN_PATH=\$QT_ROOT/plugins
               export LD_LIBRARY_PATH=\$QT_ROOT/lib:\$LD_LIBRARY_PATH
               export APPIMAGE_EXTRACT_AND_RUN=1
@@ -206,6 +213,7 @@ jobs:
                 --desktop-file AppDir/fluvel.desktop \
                 --icon-file AppDir/fluvel.png \
                 --plugin qt \
+                --plugin licenses \
                 --output appimage
 
               mv *.AppImage FluvelSet-linux.AppImage

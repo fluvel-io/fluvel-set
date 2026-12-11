@@ -34,7 +34,9 @@ Complete sources of the distributed versions:
   x265    https://downloads.videolan.org/videolan/x265/
 
 For the AppImage and for macOS, FFmpeg and its libraries are the ones of
-Ubuntu and of Homebrew, with their sources:
+Ubuntu and of Homebrew, with their sources (in the AppImage, the licenses that
+the copyright files of Ubuntu name as files of /usr/share/common-licenses are
+in common-licenses/):
 
   Ubuntu    https://packages.ubuntu.com (source package "ffmpeg")
   Homebrew  https://formulae.brew.sh/formula/ffmpeg

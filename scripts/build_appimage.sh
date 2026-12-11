@@ -71,6 +71,15 @@ echo "===> Copying desktop and icon"
 cp packaging/appimage/fluvel.desktop "$APPDIR/"
 cp packaging/appimage/fluvel.png "$APPDIR/"
 
+# -------- Licenses --------
+# Licenses of Fluvel Set and of Qt; the plugin licenses adds the ones of the
+# system libraries that linuxdeploy bundles.
+echo "===> Copying licenses"
+mkdir -p "$APPDIR/usr/share/licenses/fluvel-set"
+cp -r packaging/licenses/. "$APPDIR/usr/share/licenses/"
+cp resources/licenses/*.txt "$APPDIR/usr/share/licenses/fluvel-set/"
+export PATH="$PROJECT_ROOT/packaging/appimage:$PATH"
+
 # -------- linuxdeploy --------
 mkdir -p "$TOOLS_DIR"
 
@@ -119,6 +128,7 @@ echo "===> Building AppImage with linuxdeploy"
   --desktop-file "$APPDIR/fluvel.desktop" \
   --icon-file "$APPDIR/fluvel.png" \
   --plugin qt \
+  --plugin licenses \
   --output appimage
 
 # -------- Move & rename --------
