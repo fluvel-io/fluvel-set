@@ -85,7 +85,7 @@ include(cmake/fluvel_platforms.cmake)
 if(FLUVEL_PLATFORM_MOBILE)
     set(FLUVEL_DEFAULT_QML_UI ON)
 else()
-    set(FLUVEL_DEFAULT_QML_UI OFF)
+    set(FLUVEL_DEFAULT_QML_UI ON)
 endif()
 
 option(FLUVEL_ENABLE_QML_UI
