@@ -96,13 +96,17 @@ From a clone of the repository, `pip install .` builds the package from source
 
 ## 📚 Documentation
 
-The online documentation is generated automatically from the source code
-and follows the latest development version.
+The [documentation site](https://fluvel-io.github.io/fluvel-set/docs/) is generated from the
+source code of the `release` branch, again at each change of the code or of the documentation:
+it follows the latest development version. The branch and the commit it was generated from are
+given at the bottom of each page.
 
-Documentation is versioned and tied to specific commits
-for reproducibility and long-term experimentation.
+The documentation of another commit is generated locally, from a clone of the repository at
+that commit (see [Build from a given commit](#build-from-a-given-commit)):
 
-[Documentation site](https://fluvel-io.github.io/fluvel-set/docs/)
+```bash
+scripts/generate_docs.sh
+```
 
 ---
 
@@ -297,6 +301,29 @@ version of Debian or Ubuntu it is built on. The header of each script lists what
 To make a `.deb` without installing the development packages it needs, run the
 *Build Debian Package* workflow by hand (Actions tab): it runs `build_deb.sh` in an Ubuntu
 26.04 container and gives the package, for Ubuntu 26.04, as an artifact.
+
+---
+
+### Build from a given commit
+
+Every build of Fluvel Set records the commit it was built from:
+
+- the desktop application, in its About dialog (*Git commit*); the latest builds also
+  give it at the bottom of the [download page](https://fluvel-io.github.io/fluvel-set/);
+- the Python package, in `fluvel.__commit__`;
+- the documentation, at the bottom of each page.
+
+To build the same code, clone the repository at that commit and follow the README of the
+clone:
+
+```bash
+git clone https://github.com/fluvel-io/fluvel-set.git
+cd fluvel-set
+git checkout <commit>
+```
+
+The instructions, scripts and requirements can change from one commit to another: those of
+the commit checked out are the ones that apply.
 
 ---
 

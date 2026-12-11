@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -123,8 +123,8 @@
       
     
     
-    <img src="_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set 0.1 documentation - Home"/>
-    <img src="_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set 0.1 documentation - Home"/>
+    <img src="_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set  documentation - Home"/>
+    <img src="_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set  documentation - Home"/>
   
   
 </a></div>
@@ -409,11 +409,15 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"fluv
 <hr class="docutils" />
 <section id="documentation">
 <h2>📚 Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
-<p>The online documentation is generated automatically from the source code
-and follows the latest development version.</p>
-<p>Documentation is versioned and tied to specific commits
-for reproducibility and long-term experimentation.</p>
-<p><a class="reference external" href="https://fluvel-io.github.io/fluvel-set/docs/">Documentation site</a></p>
+<p>The <a class="reference external" href="https://fluvel-io.github.io/fluvel-set/docs/">documentation site</a> is generated from the
+source code of the <code class="docutils literal notranslate"><span class="pre">release</span></code> branch, again at each change of the code or of the documentation:
+it follows the latest development version. The branch and the commit it was generated from are
+given at the bottom of each page.</p>
+<p>The documentation of another commit is generated locally, from a clone of the repository at
+that commit (see <a class="reference internal" href="#build-from-a-given-commit"><span class="xref myst">Build from a given commit</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/generate_docs.sh
+</pre></div>
+</div>
 </section>
 <hr class="docutils" />
 <section id="features">
@@ -604,6 +608,26 @@ To make a <code class="docutils literal notranslate"><span class="pre">.deb</spa
 <em>Build Debian Package</em> workflow by hand (Actions tab): it runs <code class="docutils literal notranslate"><span class="pre">build_deb.sh</span></code> in an Ubuntu
 26.04 container and gives the package, for Ubuntu 26.04, as an artifact.</p>
 </section>
+</section>
+<hr class="docutils" />
+<section id="build-from-a-given-commit">
+<h3>Build from a given commit<a class="headerlink" href="#build-from-a-given-commit" title="Link to this heading">#</a></h3>
+<p>Every build of Fluvel Set records the commit it was built from:</p>
+<ul class="simple">
+<li><p>the desktop application, in its About dialog (<em>Git commit</em>); the latest builds also
+give it at the bottom of the <a class="reference external" href="https://fluvel-io.github.io/fluvel-set/">download page</a>;</p></li>
+<li><p>the Python package, in <code class="docutils literal notranslate"><span class="pre">fluvel.__commit__</span></code>;</p></li>
+<li><p>the documentation, at the bottom of each page.</p></li>
+</ul>
+<p>To build the same code, clone the repository at that commit and follow the README of the
+clone:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/fluvel-io/fluvel-set.git
+<span class="nb">cd</span><span class="w"> </span>fluvel-set
+git<span class="w"> </span>checkout<span class="w"> </span>&lt;commit&gt;
+</pre></div>
+</div>
+<p>The instructions, scripts and requirements can change from one commit to another: those of
+the commit checked out are the ones that apply.</p>
 </section>
 <hr class="docutils" />
 <section id="build-desktop-application">
@@ -833,6 +857,7 @@ widely used in research and academic software.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-packages">Linux packages</a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-from-a-given-commit">Build from a given commit</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-desktop-application">Build desktop application</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">Build options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-python-bindings">Build Python bindings</a></li>
@@ -877,6 +902,8 @@ widely used in research and academic software.</p>
         <div class="footer-items__start">
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
+            </p>
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/3722f74197fcec204b79454a3ba25cafe146226a"><code>3722f74</code></a> • Built 11 December 2026, 12:40 UTC
             </p>
         </div>
 
