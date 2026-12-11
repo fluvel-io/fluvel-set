@@ -307,8 +307,42 @@ jobs:
           # and Apple Silicon refuses to run unsigned or broken-signature binaries.
           "${{ env.Qt6_DIR }}/bin/macdeployqt" "${{ env.APP_PATH }}" -codesign=-
 
+      # macdeployqt can leave some copied libraries with the install name they
+      # have in Homebrew (as libgdcmjpeg8/12/16 of GDCM 3.2.7): their own id, or a
+      # reference to another copied library. They are given the paths of the
+      # bundle that macdeployqt gives the others. The bundle is signed in the next
+      # step.
+      - name: Fix install names left by macdeployqt
+        run: |
+          FRAMEWORKS="${{ env.APP_PATH }}/Contents/Frameworks"
+
+          while IFS= read -r -d '' file; do
+            file "$file" | grep -q "Mach-O" || continue
+
+            # Own id of a library (otool -D prints the file, then the id).
+            id="$(otool -D "$file" | tail -n +2)"
+            case "$id" in
+              /opt/homebrew/* | /usr/local/*)
+                echo "id     $(basename "$file") <- @executable_path/../Frameworks/$(basename "$id")"
+                install_name_tool -id "@executable_path/../Frameworks/$(basename "$id")" "$file"
+                ;;
+            esac
+
+            # References to libraries that are in the bundle.
+            otool -L "$file" | tail -n +2 | awk '{ print $1 }' |
+              grep -E '^(/opt/homebrew|/usr/local)/' |
+              while IFS= read -r dependency; do
+                if [ -e "$FRAMEWORKS/$(basename "$dependency")" ]; then
+                  echo "change $(basename "$file"): $(basename "$dependency")"
+                  install_name_tool -change "$dependency" \
+                    "@executable_path/../Frameworks/$(basename "$dependency")" "$file"
+                fi
+              done
+          done < <(find "${{ env.APP_PATH }}" -type f -print0)
+
       # The licenses of Fluvel Set, of Qt and of the Homebrew libraries copied by
-      # macdeployqt. The bundle is signed again: its resources changed.
+      # macdeployqt. The bundle is signed again: its resources and install names
+      # changed.
       - name: Collect licenses
         run: |
           LICENSES="${{ env.APP_PATH }}/Contents/Resources/licenses"
