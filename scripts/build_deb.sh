@@ -49,21 +49,33 @@ while [ $# -gt 0 ]; do
 done
 
 # The Qt of the distribution, unless another one is given: the order of
-# find_qt.sh would take the one of ~/Qt first.
+# find_qt.sh would take the one of ~/Qt first, and a qtpaths6 of PATH may be the
+# one of ~/Qt too. Its tools are asked where they are, not PATH.
 if [ -z "${FLUVEL_QT_OPTION:-}" ]; then
-    fluvel_path_qt
+    for tool in /usr/lib/qt6/bin/qtpaths6 /usr/bin/qtpaths6 /usr/lib/qt6/bin/qmake6 /usr/bin/qmake6; do
+        if [ -x "$tool" ]; then
+            FLUVEL_QT_OPTION="$("$tool" -query QT_INSTALL_PREFIX)"
+            FLUVEL_QT_ORIGIN="Qt of the distribution"
+            break
+        fi
+    done
 
-    if [ -z "$FLUVEL_PATH_QT_PREFIX" ]; then
+    if [ -z "${FLUVEL_QT_OPTION:-}" ]; then
         echo "❌ No Qt 6 of the distribution: install qt6-base-dev (see the header of $(basename "$0"))." >&2
         exit 1
     fi
-
-    FLUVEL_QT_OPTION="$FLUVEL_PATH_QT_PREFIX"
-    FLUVEL_QT_ORIGIN="Qt of the distribution"
 fi
 
 unset QT_PATH Qt6_DIR QT_ROOT_DIR
 fluvel_find_qt
+
+# The libraries of Qt must come from a package, which the .deb depends on: a
+# Qt of ~/Qt would not be on the machines the package is installed on.
+if ! dpkg -S "$(fluvel_qt_cmake_dir "$QT_PATH")/Qt6Config.cmake" > /dev/null 2>&1; then
+    echo "❌ ${QT_PATH} is not a Qt of the distribution (no package installed it)." >&2
+    echo "   A .deb must be built with the Qt of the distribution: install qt6-base-dev." >&2
+    exit 1
+fi
 
 BUILD_DIR="${PROJECT_ROOT}/build-deb"
 DIST_DIR="${PROJECT_ROOT}/dist"
