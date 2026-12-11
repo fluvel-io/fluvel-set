@@ -4,181 +4,343 @@
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Dialogs
-import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import FluvelSet
 
-Kirigami.Page {
+// The video and its contour, with round buttons over it:
+// settings at the top right; at the bottom, the camera on the left, start and stop in the
+// middle (pause next to it for a video file or a stream), and the video sources on the right.
+Item {
     id: page
 
-    title: qsTr("Video")
-    padding: 0
+    property bool settingsOpen: false
+
+    signal requestSettings
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
+    readonly property bool controlsVisible: !settingsOpen
 
-    // Name of the chosen video, from the last part of its URL.
-    readonly property string mediaName: {
-        const url = VideoSession.mediaUrl.toString();
-        return url.length > 0 ? decodeURIComponent(url.substring(url.lastIndexOf("/") + 1)) : "";
-    }
+    // --- Change of camera: the view turns away, the camera changes, and the view turns
+    // back when the first frame of the new camera is shown. ---
 
-    function icon(path) {
-        return "qrc:/icons/" + path + ".svg";
-    }
+    property real flipDirection: 1
+    property bool waitingForCamera: false
 
-    // Open the settings next to the video, once: a second press shows the page already open.
-    function openSettings() {
-        const stack = applicationWindow().pageStack;
+    function switchCamera() {
+        if (flipOut.running || page.waitingForCamera || flipIn.running)
+            return;
 
-        for (let i = 0; i < stack.depth; ++i) {
-            if (stack.get(i).objectName === "settingsPage") {
-                stack.currentIndex = i;
-                return;
-            }
+        page.flipDirection = -page.flipDirection;
+
+        // Stopped: no frame will come, the camera is only chosen.
+        if (page.stopped) {
+            VideoSession.nextCamera();
+            cameraNamePill.show();
+            return;
         }
 
-        stack.push(settingsPage);
+        flipOut.restart();
     }
 
-    Component {
-        id: settingsPage
-
-        SettingsPage {}
+    function finishFlip() {
+        page.waitingForCamera = false;
+        flipTimeout.stop();
+        flipIn.restart();
     }
 
-    actions: [
-        Kirigami.Action {
-            text: page.stopped ? qsTr("Start") : qsTr("Stop")
-            icon.source: page.icon(page.stopped ? "media/media-playback-start-symbolic"
-                                                : "media/media-playback-stop-symbolic")
-            icon.color: Kirigami.Theme.textColor
-            enabled: !page.stopped || VideoSession.canStart
-            onTriggered: page.stopped ? VideoSession.start() : VideoSession.stop()
-        },
-        Kirigami.Action {
-            text: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
-            icon.source: page.icon(VideoSession.paused ? "media/media-playback-start-symbolic"
-                                                       : "media/media-playback-pause-symbolic")
-            icon.color: Kirigami.Theme.textColor
-            visible: page.mediaSource
-            enabled: !page.stopped
-            onTriggered: VideoSession.togglePause()
-        },
-        Kirigami.Action {
-            text: qsTr("Settings")
-            icon.source: page.icon("actions/settings-symbolic")
-            icon.color: Kirigami.Theme.textColor
-            onTriggered: page.openSettings()
+    NumberAnimation {
+        id: flipOut
+
+        target: viewRotation
+        property: "angle"
+        from: 0
+        to: 90 * page.flipDirection
+        duration: 180
+        easing.type: Easing.InCubic
+        onFinished: {
+            page.waitingForCamera = true;
+            flipTimeout.restart();
+            VideoSession.nextCamera();
         }
-    ]
+    }
+
+    NumberAnimation {
+        id: flipIn
+
+        target: viewRotation
+        property: "angle"
+        from: -90 * page.flipDirection
+        to: 0
+        duration: 220
+        easing.type: Easing.OutCubic
+        onFinished: cameraNamePill.show()
+    }
+
+    // The new camera may never send a frame (error): turn the view back anyway.
+    Timer {
+        id: flipTimeout
+
+        interval: 3000
+        onTriggered: page.finishFlip()
+    }
+
+    // --- Sources ---
 
     FileDialog {
         id: videoDialog
 
         title: qsTr("Open a video")
         nameFilters: [VideoSession.videoFileFilter()]
+        onAccepted: VideoSession.openMedia(selectedFile)
+    }
+
+    Kirigami.PromptDialog {
+        id: streamDialog
+
+        title: qsTr("Network stream")
+        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+        onOpened: {
+            streamField.forceActiveFocus();
+            streamField.selectAll();
+        }
         onAccepted: {
-            VideoSession.mediaUrl = selectedFile;
-            VideoSession.start();
+            if (!VideoSession.openStream(streamField.text))
+                streamError.open();
+        }
+
+        Column {
+            spacing: Kirigami.Units.smallSpacing
+
+            Controls.Label {
+                width: Kirigami.Units.gridUnit * 20
+                text: qsTr("Address of the stream (RTSP, HTTP, HLS):")
+                wrapMode: Text.WordWrap
+            }
+
+            Controls.TextField {
+                id: streamField
+
+                width: Kirigami.Units.gridUnit * 20
+                placeholderText: "rtsp://192.168.1.10:554/stream"
+                inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
+                onAccepted: streamDialog.accept()
+            }
         }
     }
 
-    ColumnLayout {
+    Controls.Menu {
+        id: sourceMenu
+
+        Controls.MenuItem {
+            text: qsTr("Video file…")
+            onTriggered: videoDialog.open()
+        }
+
+        Controls.MenuItem {
+            text: qsTr("Network stream…")
+            onTriggered: streamDialog.open()
+        }
+    }
+
+    // --- The video ---
+
+    Rectangle {
         anchors.fill: parent
-        spacing: 0
+        color: "black"
+    }
 
-        // Choice of the source.
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.margins: Kirigami.Units.smallSpacing
-            spacing: Kirigami.Units.smallSpacing
+    FrameView {
+        id: frameView
 
-            Controls.ComboBox {
-                id: sourceCombo
+        anchors.fill: parent
+        Component.onCompleted: VideoSession.setView(frameView)
 
-                model: [qsTr("Camera"), qsTr("Video file")]
-                currentIndex: page.mediaSource ? 1 : 0
-                enabled: page.stopped && VideoSession.cameraAvailable && VideoSession.mediaAvailable
-                onActivated: index => VideoSession.source = index === 1 ? VideoSession.Media
-                                                                        : VideoSession.Camera
-            }
+        onFrameShown: {
+            if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
+                page.finishFlip();
+        }
 
-            Controls.ComboBox {
-                Layout.fillWidth: true
-                visible: !page.mediaSource
-                model: VideoSession.cameraNames
-                currentIndex: VideoSession.cameraIndex
-                enabled: VideoSession.cameraNames.length > 1
-                onActivated: index => VideoSession.cameraIndex = index
-            }
+        transform: Rotation {
+            id: viewRotation
 
-            Controls.Button {
-                visible: page.mediaSource
-                text: qsTr("Choose a video…")
-                icon.source: page.icon("file/document-open-symbolic")
-                icon.color: Kirigami.Theme.textColor
-                onClicked: videoDialog.open()
-            }
+            origin.x: frameView.width / 2
+            origin.y: frameView.height / 2
+            axis.x: 0
+            axis.y: 1
+            axis.z: 0
+            angle: 0
+        }
+    }
 
-            Controls.Label {
-                Layout.fillWidth: true
-                visible: page.mediaSource
-                text: page.mediaName
-                elide: Text.ElideMiddle
+    Kirigami.PlaceholderMessage {
+        anchors.centerIn: parent
+        width: parent.width - Kirigami.Units.gridUnit * 4
+        visible: !frameView.hasImage && !page.waitingForCamera
+        Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+        Kirigami.Theme.inherit: false
+        text: VideoSession.state === VideoSession.Starting ? qsTr("Starting…") : ""
+        explanation: page.stopped ? qsTr("Press the start button, or open a video.") : ""
+    }
+
+    // Name of the camera, for a moment after a change.
+    Rectangle {
+        id: cameraNamePill
+
+        function show() {
+            pillTimer.restart();
+        }
+
+        anchors.centerIn: parent
+        z: 5
+        width: cameraNameLabel.width + Kirigami.Units.largeSpacing * 2
+        height: cameraNameLabel.height + Kirigami.Units.smallSpacing * 2
+        radius: height / 2
+        color: "#99000000"
+        opacity: pillTimer.running ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 150
             }
         }
 
-        Kirigami.InlineMessage {
-            Layout.fillWidth: true
-            Layout.margins: Kirigami.Units.smallSpacing
-            visible: VideoSession.errorMessage.length > 0
-            text: VideoSession.errorMessage
-            type: Kirigami.MessageType.Error
-            actions: [
-                Kirigami.Action {
-                    text: qsTr("Close")
-                    onTriggered: VideoSession.clearError()
-                }
-            ]
+        Controls.Label {
+            id: cameraNameLabel
+
+            anchors.centerIn: parent
+            text: VideoSession.cameraName.length > 0 ? VideoSession.cameraName : qsTr("No camera")
+            color: "white"
         }
 
-        // The processed frames with the contour.
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            color: "black"
+        Timer {
+            id: pillTimer
 
-            FrameView {
-                id: frameView
-
-                anchors.fill: parent
-                Component.onCompleted: VideoSession.setView(frameView)
-            }
-
-            Kirigami.PlaceholderMessage {
-                anchors.centerIn: parent
-                width: parent.width - Kirigami.Units.gridUnit * 4
-                visible: !frameView.hasImage
-                Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
-                Kirigami.Theme.inherit: false
-                text: VideoSession.state === VideoSession.Starting ? qsTr("Starting…")
-                                                                   : qsTr("No video")
-                explanation: VideoSession.state === VideoSession.Starting
-                             ? "" : qsTr("Choose a source, then press Start.")
-            }
-
-            Controls.Label {
-                anchors.left: parent.left
-                anchors.bottom: parent.bottom
-                anchors.margins: Kirigami.Units.smallSpacing
-                visible: frameView.hasImage && text.length > 0
-                text: VideoSession.statsText
-                color: "white"
-                font: Kirigami.Theme.smallFont
-                style: Text.Outline
-                styleColor: "black"
-            }
+            interval: 1500
         }
+    }
+
+    // Statistics of the processing, discreet.
+    Controls.Label {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: frameView.hasImage && page.controlsVisible && text.length > 0
+        text: VideoSession.statsText
+        color: "white"
+        font: Kirigami.Theme.smallFont
+        style: Text.Outline
+        styleColor: "black"
+    }
+
+    Kirigami.InlineMessage {
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin: Kirigami.Units.largeSpacing
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 24)
+        z: 20
+        visible: VideoSession.errorMessage.length > 0
+        text: VideoSession.errorMessage
+        type: Kirigami.MessageType.Error
+        actions: [
+            Kirigami.Action {
+                text: qsTr("Close")
+                onTriggered: VideoSession.clearError()
+            }
+        ]
+    }
+
+    // --- Buttons ---
+
+    RoundIconButton {
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        iconPath: "actions/settings-symbolic"
+        Controls.ToolTip.text: qsTr("Settings")
+        onClicked: page.requestSettings()
+    }
+
+    // Left: change of camera, or back to the camera after a video.
+    RoundIconButton {
+        id: cameraButton
+
+        property bool turned: false
+
+        anchors.left: parent.left
+        anchors.verticalCenter: startButton.verticalCenter
+        anchors.leftMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible && VideoSession.cameraAvailable
+                 && (page.mediaSource || VideoSession.cameraNames.length > 1)
+        enabled: !page.waitingForCamera && !flipOut.running && !flipIn.running
+        iconPath: page.mediaSource ? "actions/camera-video-symbolic"
+                                   : "actions/camera-switch-symbolic"
+        iconRotation: turned ? 180 : 0
+        Controls.ToolTip.text: page.mediaSource ? qsTr("Camera") : qsTr("Switch camera")
+        onClicked: {
+            if (page.mediaSource) {
+                VideoSession.useCamera();
+                return;
+            }
+
+            turned = !turned;
+            page.switchCamera();
+        }
+    }
+
+    RoundIconButton {
+        anchors.right: startButton.left
+        anchors.verticalCenter: startButton.verticalCenter
+        anchors.rightMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible && page.mediaSource && !page.stopped
+        iconPath: VideoSession.paused ? "media/media-playback-start-symbolic"
+                                      : "media/media-playback-pause-symbolic"
+        Controls.ToolTip.text: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
+        onClicked: VideoSession.togglePause()
+    }
+
+    RoundIconButton {
+        id: startButton
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        size: Kirigami.Units.gridUnit * 4
+        enabled: !page.stopped || VideoSession.canStart
+        iconPath: page.stopped ? "media/media-playback-start-symbolic"
+                               : "media/media-playback-stop-symbolic"
+        Controls.ToolTip.text: page.stopped ? qsTr("Start") : qsTr("Stop")
+        onClicked: page.stopped ? VideoSession.start() : VideoSession.stop()
+    }
+
+    // Right: the video sources.
+    RoundIconButton {
+        id: sourceButton
+
+        anchors.right: parent.right
+        anchors.verticalCenter: startButton.verticalCenter
+        anchors.rightMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible && VideoSession.mediaAvailable
+        iconPath: "file/document-open-symbolic"
+        Controls.ToolTip.text: qsTr("Open a video")
+        onClicked: sourceMenu.popup(sourceButton, 0, -sourceMenu.implicitHeight)
+    }
+
+    // An invalid address is told after the dialog, which has closed.
+    Kirigami.PromptDialog {
+        id: streamError
+
+        title: qsTr("Network stream")
+        subtitle: qsTr("This address is not valid.")
+        standardButtons: Kirigami.Dialog.Ok
+    }
+
+    // The name of the first camera, once.
+    Component.onCompleted: {
+        if (!page.mediaSource && VideoSession.cameraNames.length > 0)
+            cameraNamePill.show();
     }
 }

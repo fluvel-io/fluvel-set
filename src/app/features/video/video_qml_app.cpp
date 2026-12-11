@@ -8,6 +8,7 @@
 
 #include <QApplication>
 #include <QQmlApplicationEngine>
+#include <QQuickStyle>
 
 #include <memory>
 
@@ -16,6 +17,9 @@ namespace fluvel
 
 int runVideoQmlApp(QApplication& app)
 {
+    // Material everywhere, the desktop included: the interface looks as on a phone.
+    QQuickStyle::setStyle(QStringLiteral("Material"));
+
     std::unique_ptr<VideoSessionModel> session;
     std::unique_ptr<QQmlApplicationEngine> engine;
 

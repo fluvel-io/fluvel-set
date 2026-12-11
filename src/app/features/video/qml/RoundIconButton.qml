@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+import QtQuick
+import QtQuick.Controls as Controls
+import QtQuick.Controls.Material
+import org.kde.kirigami as Kirigami
+
+// Round button with a symbolic icon of the resources, drawn over the video.
+Controls.RoundButton {
+    id: root
+
+    // Path of the icon in the resources, without "qrc:/icons/" and ".svg".
+    property string iconPath
+    property real size: Kirigami.Units.gridUnit * 3
+    property real iconScale: 0.48
+    property real iconRotation: 0
+
+    width: size
+    height: size
+
+    Controls.ToolTip.visible: hovered && Controls.ToolTip.text.length > 0
+    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+    Kirigami.Icon {
+        anchors.centerIn: parent
+        width: Math.round(root.size * root.iconScale)
+        height: width
+        source: "qrc:/icons/" + root.iconPath + ".svg"
+        isMask: true
+        color: root.enabled ? root.Material.foreground : root.Material.hintTextColor
+        rotation: root.iconRotation
+
+        Behavior on rotation {
+            NumberAnimation {
+                duration: 200
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+}

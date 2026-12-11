@@ -346,42 +346,42 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="12"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
         <source>Settings</source>
         <translation>Instellingen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="17"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
         <source>Cycle 1: data</source>
         <translation>Cyclus 1: gegevens</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="21"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
         <source>Iterations (Na):</source>
         <translation>Iteraties (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="74"/>
         <source>Color space:</source>
         <translation>Kleurruimte:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="37"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="82"/>
         <source>Cycle 2: smoothing</source>
         <translation>Cyclus 2: afvlakking</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="41"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="86"/>
         <source>Smoothing:</source>
         <translation>Afvlakking:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="47"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="92"/>
         <source>Iterations (Ns):</source>
         <translation>Iteraties (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="56"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>Disk radius:</source>
         <translation>Schijfstraal:</translation>
     </message>
@@ -389,74 +389,91 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="14"/>
-        <source>Video</source>
-        <translation>Video</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="315"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="32"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="315"/>
         <source>Stop</source>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="40"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="281"/>
+        <source>Switch camera</source>
+        <translation>Camera wisselen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="49"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="262"/>
         <source>Settings</source>
         <translation>Instellingen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="59"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="93"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="328"/>
         <source>Open a video</source>
         <translation>Een video openen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
+        <source>Network stream</source>
+        <translation>Netwerkstream</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="117"/>
+        <source>Address of the stream (RTSP, HTTP, HLS):</source>
+        <translation>Adres van de stream (RTSP, HTTP, HLS):</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="136"/>
+        <source>Video file…</source>
+        <translation>Videobestand…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="141"/>
+        <source>Network stream…</source>
+        <translation>Netwerkstream…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="183"/>
+        <source>Press the start button, or open a video.</source>
+        <translation>Druk op de startknop of open een video.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
+        <source>No camera</source>
+        <translation>Geen camera</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="281"/>
         <source>Camera</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="80"/>
-        <source>Video file</source>
-        <translation>Videobestand</translation>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="337"/>
+        <source>This address is not valid.</source>
+        <translation>Dit adres is ongeldig.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="98"/>
-        <source>Choose a video…</source>
-        <translation>Kies een video…</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="248"/>
         <source>Close</source>
         <translation>Sluiten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="182"/>
         <source>Starting…</source>
         <translation>Bezig met starten…</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
-        <source>No video</source>
-        <translation>Geen video</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="148"/>
-        <source>Choose a source, then press Start.</source>
-        <translation>Kies een bron en druk dan op Starten.</translation>
     </message>
 </context>
 <context>
@@ -3055,12 +3072,12 @@ Contour: %7 pt</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="102"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="139"/>
         <source>The source did not start within %1 s.</source>
         <translation>De bron is niet binnen %1 s gestart.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="107"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="144"/>
         <source>The video stream was lost.</source>
         <translation>De videostream is verbroken.</translation>
     </message>

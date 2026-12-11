@@ -51,6 +51,7 @@ class VideoSessionModel : public QObject
                    sourceChanged)
     Q_PROPERTY(QStringList cameraNames READ cameraNames NOTIFY camerasChanged)
     Q_PROPERTY(int cameraIndex READ cameraIndex WRITE setCameraIndex NOTIFY cameraIndexChanged)
+    Q_PROPERTY(QString cameraName READ cameraName NOTIFY cameraIndexChanged)
     Q_PROPERTY(QUrl mediaUrl READ mediaUrl WRITE setMediaUrl NOTIFY mediaUrlChanged)
 
     Q_PROPERTY(fluvel::VideoSessionModel::State state READ state NOTIFY stateChanged)
@@ -105,6 +106,7 @@ public:
     [[nodiscard]] QStringList cameraNames() const;
     [[nodiscard]] int cameraIndex() const;
     void setCameraIndex(int index);
+    [[nodiscard]] QString cameraName() const;
 
     [[nodiscard]] QUrl mediaUrl() const;
     void setMediaUrl(const QUrl& url);
@@ -139,6 +141,21 @@ public:
 
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
+
+    /// Use the next camera; a running stream goes on with it.
+    Q_INVOKABLE void nextCamera();
+
+    /// Use the camera again after a video file or a stream, and start it.
+    Q_INVOKABLE void useCamera();
+
+    /// Play a video file chosen in the file dialog.
+    Q_INVOKABLE void openMedia(const QUrl& url);
+
+    /**
+     * @brief Play a network stream (HTTP, HLS, RTSP) typed by the user.
+     * @return false when the text is not a valid URL; nothing is changed then.
+     */
+    Q_INVOKABLE bool openStream(const QString& text);
 
     /// Pause or resume a video file; does nothing for a camera.
     Q_INVOKABLE void togglePause();
@@ -182,6 +199,10 @@ private:
     QUrl mediaUrl_;
 
     State state_{State::Stopped};
+
+    // A running stream restarts on another source: the view keeps the last frame until the
+    // first frame of the new one.
+    bool restarting_{false};
     bool paused_{false};
     QString errorMessage_;
     QString statsText_;

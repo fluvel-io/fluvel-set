@@ -99,24 +99,42 @@ void VideoSessionModel::connectController()
             [this]() { setState(State::Starting); });
 
     connect(controller_, &VideoController::streamingStarted, this,
-            [this](const StreamingInfo&) { setState(State::Streaming); });
+            [this](const StreamingInfo&)
+            {
+                restarting_ = false;
+                setState(State::Streaming);
+            });
 
     connect(controller_, &VideoController::streamingStopped, this,
             [this]()
             {
-                setState(State::Stopped);
                 setPaused(false);
+
+                // Another source was asked while streaming: start it now that the previous
+                // one is stopped, as the widget video window does.
+                if (restarting_)
+                {
+                    controller_->start(sourceConfig());
+                    return;
+                }
+
+                setState(State::Stopped);
 
                 if (view_)
                     view_->clear();
             });
 
     connect(controller_, &VideoController::sourceError, this,
-            [this](const SourceErrorInfo& info) { setErrorMessage(info.errorString); });
+            [this](const SourceErrorInfo& info)
+            {
+                restarting_ = false;
+                setErrorMessage(info.errorString);
+            });
 
     connect(controller_, &VideoController::startupTimeout, this,
             [this](const SourceInfo&, double timeoutSec)
             {
+                restarting_ = false;
                 setErrorMessage(
                     tr("The source did not start within %1 s.").arg(timeoutSec, 0, 'f', 0));
             });
@@ -267,6 +285,46 @@ void VideoSessionModel::refreshCameras()
 #endif
 }
 
+QString VideoSessionModel::cameraName() const
+{
+    return cameraNames_.value(cameraIndex_);
+}
+
+void VideoSessionModel::nextCamera()
+{
+    if (cameraIds_.size() < 2)
+        return;
+
+    setCameraIndex((cameraIndex_ + 1) % static_cast<int>(cameraIds_.size()));
+}
+
+void VideoSessionModel::useCamera()
+{
+    setSource(Source::Camera);
+    start();
+}
+
+void VideoSessionModel::openMedia(const QUrl& url)
+{
+    if (!url.isValid() || url.isEmpty())
+        return;
+
+    setSource(Source::Media);
+    setMediaUrl(url);
+    start();
+}
+
+bool VideoSessionModel::openStream(const QString& text)
+{
+    const QUrl url = QUrl::fromUserInput(text.trimmed());
+
+    if (!url.isValid() || url.scheme().isEmpty() || url.isLocalFile())
+        return false;
+
+    openMedia(url);
+    return true;
+}
+
 QUrl VideoSessionModel::mediaUrl() const
 {
     return mediaUrl_;
@@ -335,11 +393,22 @@ void VideoSessionModel::start()
         return;
 
     clearError();
+
+    // A running stream is replaced: it is stopped first, and the new source starts once it
+    // is (see streamingStopped). The view keeps its last frame until the new one comes.
+    if (state_ != State::Stopped)
+    {
+        restarting_ = true;
+        controller_->stop();
+        return;
+    }
+
     controller_->start(sourceConfig());
 }
 
 void VideoSessionModel::stop()
 {
+    restarting_ = false;
     controller_->stop();
 }
 

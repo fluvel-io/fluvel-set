@@ -76,6 +76,8 @@ void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
     if (hadImage != hasImage())
         emit imageChanged();
 
+    emit frameShown();
+
     // The frame is drawn at the next rendering of the window: report it from the event loop,
     // like the widget viewer does.
     QTimer::singleShot(0, this,

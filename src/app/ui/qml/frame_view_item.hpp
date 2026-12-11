@@ -60,6 +60,9 @@ signals:
     void imageChanged();
     void mirroredChanged();
 
+    /// Emitted for each new frame, for the animations of the interface.
+    void frameShown();
+
     /// Emitted once a frame was handed to the scene graph, for the display statistics.
     void frameDisplayed(const fluvel::FrameTimestamps& timestamps);
 

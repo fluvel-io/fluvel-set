@@ -489,6 +489,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/Main.qml
             features/video/qml/VideoPage.qml
             features/video/qml/SettingsPage.qml
+            features/video/qml/RoundIconButton.qml
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE
@@ -554,6 +555,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/actions/go-next-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-video-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-switch-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-photo-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/globe-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/smooth_rendering-symbolic.svg
