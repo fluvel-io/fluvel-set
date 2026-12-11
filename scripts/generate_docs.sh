@@ -1,69 +1,87 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
+#
+# Builds the documentation site: Doxygen (API), then Sphinx, then the assets
+# the pages show (GIFs, videos, logo, diagrams).
+#
+# The same script builds the site the docs workflow publishes, so a local build
+# is the same as the published one.
+#
+# Needed: doxygen, graphviz, python3 and its venv module; Sphinx and its
+# extensions are installed in .venv-docs (see setup_venv.sh).
+#
+# Usage: scripts/generate_docs.sh [options]
+#   --output <dir>  folder of the site (default: docs/sphinx/build)
+#   --no-open       do not open the site in the browser at the end
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-SPHINX_SOURCE="$PROJECT_ROOT/docs/sphinx/source"
-SPHINX_BUILD="$PROJECT_ROOT/docs/sphinx/build"
+OUTPUT="${PROJECT_ROOT}/docs/sphinx/build"
+OPEN=1
 
-DOXYGEN_XML_DIR="$PROJECT_ROOT/docs/xml"
-DOXYGEN_HTML_DIR="$PROJECT_ROOT/docs/html"
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --output) OUTPUT="$2"; shift 2 ;;
+        --no-open) OPEN=0; shift ;;
+        *)
+            echo "Unknown option: $1 (see the header of $(basename "$0"))" >&2
+            exit 2
+            ;;
+    esac
+done
+
+mkdir -p "$OUTPUT"
+OUTPUT="$(cd "$OUTPUT" && pwd)"
+
+SPHINX_SOURCE="${PROJECT_ROOT}/docs/sphinx/source"
+DOXYGEN_XML_DIR="${PROJECT_ROOT}/docs/xml"
+DOXYGEN_HTML_DIR="${PROJECT_ROOT}/docs/html"
 
 cd "$PROJECT_ROOT"
 
 echo "🧹 Cleaning previous build..."
 
-rm -rf "$SPHINX_BUILD"
-rm -rf "$DOXYGEN_XML_DIR"
-rm -rf "$DOXYGEN_HTML_DIR"
+rm -rf "$OUTPUT" "$DOXYGEN_XML_DIR" "$DOXYGEN_HTML_DIR"
 
+# The README is also a page of the site; it refers to assets/, which is copied
+# next to the pages below.
 echo "📝 Preparing README for Sphinx..."
 
-cp "$PROJECT_ROOT/README.md" \
-   "$SPHINX_SOURCE/README.md"
-
-sed -i \
-'s|assets/gifs/|../../../assets/gifs/|g' \
-"$SPHINX_SOURCE/README.md"
-
-sed -i \
-'s|assets/logo/|../../../assets/logo/|g' \
-"$SPHINX_SOURCE/README.md"
+cp "${PROJECT_ROOT}/README.md" "${SPHINX_SOURCE}/README.md"
 
 # Sphinx and its extensions (the group "docs" of pyproject.toml).
-"$SCRIPT_DIR/setup_venv.sh" docs
+"${SCRIPT_DIR}/setup_venv.sh" docs
 
-VENV="$PROJECT_ROOT/.venv-docs"
+VENV="${PROJECT_ROOT}/.venv-docs"
 
 echo "📘 Generating Doxygen XML..."
 
-doxygen "$PROJECT_ROOT/docs/doxygen/Doxyfile"
+doxygen "${PROJECT_ROOT}/docs/doxygen/Doxyfile"
 
 if [ ! -d "$DOXYGEN_XML_DIR" ]; then
     echo "❌ Doxygen XML output not found."
     exit 1
 fi
 
-if [ ! -d "$DOXYGEN_HTML_DIR" ]; then
-    echo "❌ Doxygen HTML output not found."
-    exit 1
-fi
-
 echo "🌐 Building Sphinx documentation..."
 
-"$VENV/bin/sphinx-build" \
-    -E \
-    -a \
-    -b html \
-    "$SPHINX_SOURCE" \
-    "$SPHINX_BUILD"
+"${VENV}/bin/sphinx-build" -E -a -b html "$SPHINX_SOURCE" "$OUTPUT"
 
-echo "🚀 Opening documentation..."
+echo "🖼️  Copying assets..."
 
-xdg-open "$SPHINX_BUILD/index.html" > /dev/null 2>&1 || true
+mkdir -p "${OUTPUT}/assets/gifs" "${OUTPUT}/assets/videos" "${OUTPUT}/assets/logo" \
+    "${OUTPUT}/mermaid"
+cp assets/gifs/*.gif "${OUTPUT}/assets/gifs/"
+cp assets/videos/*.webm "${OUTPUT}/assets/videos/"
+cp assets/logo/fluvel.svg "${OUTPUT}/assets/logo/"
+cp docs/mermaid/*.svg docs/mermaid/*.mmd "${OUTPUT}/mermaid/"
 
-echo "✅ Documentation build completed successfully."
+echo "✅ Documentation built in ${OUTPUT}"
+
+if [ "$OPEN" -eq 1 ]; then
+    xdg-open "${OUTPUT}/index.html" > /dev/null 2>&1 || true
+fi

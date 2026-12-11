@@ -20,6 +20,9 @@ on:
       - 'src/**'
       - 'README.md'
       - '.github/workflows/docs.yml'
+      - 'scripts/generate_docs.sh'
+      - 'scripts/setup_venv.sh'
+      - 'pyproject.toml'
 
 permissions:
   contents: write
@@ -42,21 +45,7 @@ jobs:
         run: scripts/setup_venv.sh docs
 
       - name: Build documentation
-        run: |
-          source .venv-docs/bin/activate
-
-          rm -rf docs/xml public
-          cp README.md docs/sphinx/source/README.md
-
-          doxygen docs/doxygen/Doxyfile
-
-          sphinx-build -E -a -b html docs/sphinx/source public
-
-          mkdir -p public/assets/gifs public/assets/videos public/assets/logo public/mermaid
-          cp assets/gifs/*.gif public/assets/gifs/
-          cp assets/videos/*.webm public/assets/videos/
-          cp assets/logo/fluvel.svg public/assets/logo/
-          cp docs/mermaid/*.svg docs/mermaid/*.mmd public/mermaid/
+        run: scripts/generate_docs.sh --output public --no-open
 
       - name: Deploy to GitHub Pages (docs/ folder)
         run: |
