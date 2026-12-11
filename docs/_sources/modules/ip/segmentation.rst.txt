@@ -31,6 +31,93 @@ while internal regularization is handled by a dedicated internal model.
      </a>
    </div>
 
+How It Works
+------------
+
+The active contour follows the fast two-cycle algorithm of Shi and Karl: the
+level-set function is not computed by solving a partial differential equation,
+it is approximated by a few integer values and two lists of pixels, which keeps
+the evolution fast enough for real-time video.
+
+The level set as two lists
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each pixel of the grid holds a value φ among −3, −1, +1 and +3. The contour lies
+between the inner boundary Lin (φ = −1) and the outer boundary Lout (φ = +1),
+which are the only pixels stored in lists.
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/level_set_lists.svg" target="_blank">
+       <img src="../../_static/level_set_lists.svg" alt="The contour as two lists of pixels"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
+Moving the contour
+~~~~~~~~~~~~~~~~~~
+
+The contour moves by one pixel with two half steps. The *switch in* moves the
+points of Lout whose speed is positive into Lin; the *switch out* moves the
+points of Lin whose speed is negative into Lout. After each half step, the
+points that are no longer next to the other side of the contour are removed
+from their list.
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/level_set_switch.svg" target="_blank">
+       <img src="../../_static/level_set_switch.svg" alt="One half step: switch in, then elimination of redundant points"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
+The two cycles
+~~~~~~~~~~~~~~
+
+Cycle 1 moves the contour with a speed computed from the image; cycle 2 smooths
+it with a speed that only depends on the contour. They alternate until the
+lists converge or the contour stops moving.
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/active_contour_cycles.svg" target="_blank">
+       <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
+Smoothing speed
+~~~~~~~~~~~~~~~
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/majority_vote.svg" target="_blank">
+       <img src="../../_static/majority_vote.svg" alt="Majority vote in a disk"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
+Data speed
+~~~~~~~~~~
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/chan_vese_speed.svg" target="_blank">
+       <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
 References
 ----------
 

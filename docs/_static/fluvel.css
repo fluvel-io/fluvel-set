@@ -541,6 +541,18 @@ table {
     transparent !important;
 }
 
+/* The algorithm figures (assets/figures) carry their own white card,
+   readable in the light and the dark themes. */
+
+.fluvel-figure {
+
+  text-align:
+    center;
+
+  margin:
+    1.5rem 0;
+}
+
 /* ========================================================= */
 /* SELECTION                                                  */
 /* ========================================================= */

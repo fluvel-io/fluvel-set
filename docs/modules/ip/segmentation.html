@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=15263156" />
+    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=e7d6bb68" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -369,6 +369,64 @@ while internal regularization is handled by a dedicated internal model.</p>
          style="max-width:300px; width:100%; height:auto;">
   </a>
 </div></section>
+<section id="how-it-works">
+<h2>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
+<p>The active contour follows the fast two-cycle algorithm of Shi and Karl: the
+level-set function is not computed by solving a partial differential equation,
+it is approximated by a few integer values and two lists of pixels, which keeps
+the evolution fast enough for real-time video.</p>
+<section id="the-level-set-as-two-lists">
+<h3>The level set as two lists<a class="headerlink" href="#the-level-set-as-two-lists" title="Link to this heading">#</a></h3>
+<p>Each pixel of the grid holds a value φ among −3, −1, +1 and +3. The contour lies
+between the inner boundary Lin (φ = −1) and the outer boundary Lout (φ = +1),
+which are the only pixels stored in lists.</p>
+<div class="fluvel-figure">
+  <a href="../../_static/level_set_lists.svg" target="_blank">
+    <img src="../../_static/level_set_lists.svg" alt="The contour as two lists of pixels"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
+<section id="moving-the-contour">
+<h3>Moving the contour<a class="headerlink" href="#moving-the-contour" title="Link to this heading">#</a></h3>
+<p>The contour moves by one pixel with two half steps. The <em>switch in</em> moves the
+points of Lout whose speed is positive into Lin; the <em>switch out</em> moves the
+points of Lin whose speed is negative into Lout. After each half step, the
+points that are no longer next to the other side of the contour are removed
+from their list.</p>
+<div class="fluvel-figure">
+  <a href="../../_static/level_set_switch.svg" target="_blank">
+    <img src="../../_static/level_set_switch.svg" alt="One half step: switch in, then elimination of redundant points"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
+<section id="the-two-cycles">
+<h3>The two cycles<a class="headerlink" href="#the-two-cycles" title="Link to this heading">#</a></h3>
+<p>Cycle 1 moves the contour with a speed computed from the image; cycle 2 smooths
+it with a speed that only depends on the contour. They alternate until the
+lists converge or the contour stops moving.</p>
+<div class="fluvel-figure">
+  <a href="../../_static/active_contour_cycles.svg" target="_blank">
+    <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
+<section id="smoothing-speed">
+<h3>Smoothing speed<a class="headerlink" href="#smoothing-speed" title="Link to this heading">#</a></h3>
+<div class="fluvel-figure">
+  <a href="../../_static/majority_vote.svg" target="_blank">
+    <img src="../../_static/majority_vote.svg" alt="Majority vote in a disk"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
+<section id="data-speed">
+<h3>Data speed<a class="headerlink" href="#data-speed" title="Link to this heading">#</a></h3>
+<div class="fluvel-figure">
+  <a href="../../_static/chan_vese_speed.svg" target="_blank">
+    <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
+</section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <p>Yonggang Shi and William C. Karl,
@@ -3596,6 +3654,14 @@ Returns -1 for interior side, +1 for exterior side. </p>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How It Works</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-level-set-as-two-lists">The level set as two lists</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-the-contour">Moving the contour</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-two-cycles">The two cycles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smoothing-speed">Smoothing speed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-speed">Data speed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#active-contours">Active Contours</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49fluvel_ip"><code class="docutils literal notranslate"><span class="pre">fluvel_ip</span></code></a><ul class="nav section-nav flex-column">
@@ -4071,7 +4137,7 @@ Returns -1 for interior side, +1 for exterior side. </p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/3722f74197fcec204b79454a3ba25cafe146226a"><code>3722f74</code></a> • Built 11 December 2026, 12:40 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/6036972301d94609c7741b2055e10e48dd51ce71"><code>6036972</code></a> • Built 11 December 2026, 14:06 UTC
             </p>
         </div>
 

@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=15263156" />
+    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=e7d6bb68" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -369,6 +369,17 @@ IEEE Transactions on Image Processing,
 Pattern Recognition Letters,
 13(7):517–521, 1992.</p>
 </section>
+<section id="median-filter-in-constant-time">
+<h2>Median Filter in Constant Time<a class="headerlink" href="#median-filter-in-constant-time" title="Link to this heading">#</a></h2>
+<p>For large kernels, the median filter follows the algorithm of Perreault and
+Hébert: the histograms of the columns are kept from one line to the next, so the
+cost per pixel does not depend on the radius of the kernel.</p>
+<div class="fluvel-figure">
+  <a href="../../_static/median_perreault.svg" target="_blank">
+    <img src="../../_static/median_perreault.svg" alt="Median filter in constant time"
+         style="max-width:900px; width:100%; height:auto;">
+  </a>
+</div></section>
 <section id="related-components">
 <h2>Related Components<a class="headerlink" href="#related-components" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -2731,6 +2742,7 @@ with reusable buffers.</p>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#median-filter-in-constant-time">Median Filter in Constant Time</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-components">Related Components</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smoothing">Smoothing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49fluvel_ip"><code class="docutils literal notranslate"><span class="pre">fluvel_ip</span></code></a><ul class="nav section-nav flex-column">
@@ -3016,7 +3028,7 @@ with reusable buffers.</p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/3722f74197fcec204b79454a3ba25cafe146226a"><code>3722f74</code></a> • Built 11 December 2026, 12:40 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/6036972301d94609c7741b2055e10e48dd51ce71"><code>6036972</code></a> • Built 11 December 2026, 14:06 UTC
             </p>
         </div>
 
