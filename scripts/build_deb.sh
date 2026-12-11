@@ -77,6 +77,23 @@ if ! dpkg -S "$(fluvel_qt_cmake_dir "$QT_PATH")/Qt6Config.cmake" > /dev/null 2>&
     exit 1
 fi
 
+# The application uses private headers of Qt (QtGui), whose binary interface
+# changes with each version of Qt: the package depends on the exact version it
+# is built with. Debian and Ubuntu name it with the virtual package qt6-base-abi,
+# provided by the package of QtCore.
+qt_lib_dir="$(dirname "$(dirname "$(fluvel_qt_cmake_dir "$QT_PATH")")")"
+qt_core="$(dpkg -S "$(readlink -f "${qt_lib_dir}/libQt6Core.so.6")" 2> /dev/null |
+    head -n 1 | cut -d: -f1 || true)"
+qt_abi="$(dpkg-query -W -f='${Provides}' "$qt_core" 2> /dev/null |
+    grep -oE 'qt6-base-abi \(= [^)]+\)' || true)"
+
+if [ -z "$qt_abi" ]; then
+    echo "❌ The package of QtCore (${qt_core:-not found}) gives no qt6-base-abi version." >&2
+    exit 1
+fi
+
+echo "🔗 Depends on ${qt_abi} (private headers of Qt)"
+
 BUILD_DIR="${PROJECT_ROOT}/build-deb"
 DIST_DIR="${PROJECT_ROOT}/dist"
 
@@ -111,6 +128,7 @@ cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" "${generator[@]}" \
     -DFLUVEL_GIT_COMMIT="$COMMIT" \
     -DFLUVEL_BUILD_TIMESTAMP="$(date -u +"%Y-%m-%d %H:%M:%S")" \
     -DFLUVEL_BUILD_ORIGIN="$ORIGIN" \
+    -DCPACK_DEBIAN_PACKAGE_DEPENDS="$qt_abi" \
     ${FLUVEL_CMAKE_ARGS:-}
 
 cmake --build "$BUILD_DIR" --parallel "$(nproc)"
