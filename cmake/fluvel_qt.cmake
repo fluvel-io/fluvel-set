@@ -53,6 +53,43 @@ if(FLUVEL_ENABLE_QML_UI)
     endif()
 
     find_package(KF6Kirigami REQUIRED)
+
+    # Development on the desktop: the QML modules are found at run time, by the QML engine,
+    # in the qml folder of the Qt that runs the application. When Kirigami comes from the
+    # distribution while the kit is another Qt (the one of the Qt installer), its QML module
+    # is elsewhere: QML_IMPORT_PATH gives that folder to Qt Creator, for the editor and for
+    # the run of the application. A value set by hand is kept, the folder is added to it.
+    if(FLUVEL_PLATFORM_DESKTOP)
+        set(FLUVEL_KIT_QML_DIR "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_QML}")
+
+        find_path(FLUVEL_KIRIGAMI_QML_DIR
+            NAMES org/kde/kirigami/qmldir
+            HINTS "${FLUVEL_KIT_QML_DIR}"
+            PATHS
+                "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/qt6/qml"
+                /usr/lib/qt6/qml
+                /usr/lib64/qt6/qml
+                /usr/local/lib/qt6/qml
+            NO_DEFAULT_PATH
+        )
+        mark_as_advanced(FLUVEL_KIRIGAMI_QML_DIR)
+
+        if(NOT FLUVEL_KIRIGAMI_QML_DIR)
+            message(WARNING
+                "The QML module of Kirigami was not found: set QML_IMPORT_PATH to the qml "
+                "folder that holds org/kde/kirigami, or the application will not start.")
+        elseif(NOT FLUVEL_KIRIGAMI_QML_DIR STREQUAL FLUVEL_KIT_QML_DIR)
+            set(FLUVEL_QML_IMPORT_PATH ${QML_IMPORT_PATH})
+
+            if(NOT FLUVEL_KIRIGAMI_QML_DIR IN_LIST FLUVEL_QML_IMPORT_PATH)
+                list(APPEND FLUVEL_QML_IMPORT_PATH "${FLUVEL_KIRIGAMI_QML_DIR}")
+                set(QML_IMPORT_PATH "${FLUVEL_QML_IMPORT_PATH}" CACHE STRING
+                    "Folders of the QML modules, for Qt Creator (editor and run)" FORCE)
+            endif()
+
+            message(STATUS "QML import path for Kirigami: ${FLUVEL_KIRIGAMI_QML_DIR}")
+        endif()
+    endif()
 endif()
 
 message(STATUS "QML user interface: ${FLUVEL_ENABLE_QML_UI}")
