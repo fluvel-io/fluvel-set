@@ -133,7 +133,7 @@ fluvel_find_qt() {
 
     if [ -n "${FLUVEL_QT_OPTION:-}" ]; then
         candidate="$FLUVEL_QT_OPTION"
-        origin="option --qt"
+        origin="${FLUVEL_QT_ORIGIN:-option --qt}"
     elif [ -n "${QT_PATH:-}" ]; then
         candidate="$QT_PATH"
         origin="variable QT_PATH"

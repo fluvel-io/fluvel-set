@@ -48,47 +48,22 @@ jobs:
       - name: Pull Docker image
         run: docker pull ${{ env.QT_BUILDER_IMAGE }}
 
-      # 📦 Build Flatpak in Docker
+      # 📦 Build Flatpak in Docker (the recipe is scripts/build_flatpak.sh)
       - name: Build Flatpak
         run: |
           docker run --rm \
             --privileged \
             -v ${{ github.workspace }}:/workspace \
             ${{ env.QT_BUILDER_IMAGE }} \
-            bash -c "
+            bash -c '
               cd /workspace
               git config --global --add safe.directory /workspace
-              echo \"Version = $APP_VERSION\"
-
-              PROJECT_ROOT=\$(git rev-parse --show-toplevel)
-
-              BUILD_TIMESTAMP=\$(date -u +\"%Y-%m-%d %H:%M:%S\" | sed 's/[\/&]/\\\\&/g')
-              APP_DATE=\$(date +%Y-%m-%d)
-
-              cp packaging/flatpak/fluvel.json fluvel.ci.json
-              cp packaging/linux/io.github.fluvel_io.fluvel-set.metainfo.xml.in metainfo.ci.xml
-
-              ESCAPED_ROOT=\$(printf '%s\n' \"\$PROJECT_ROOT\" | sed 's/[\/&]/\\\\&/g')
-
-              sed -i \"s|__SOURCE_ROOT__|\$ESCAPED_ROOT|g\" fluvel.ci.json
-              sed -i \"s/__APP_VERSION__/$APP_VERSION/g\" fluvel.ci.json
-              sed -i \"s/__CI_COMMIT__/$COMMIT_SHORT/g\" fluvel.ci.json
-              sed -i \"s/__BUILD_TIMESTAMP__/\$BUILD_TIMESTAMP/g\" fluvel.ci.json
-              sed -i \"s/__BUILD_ORIGIN__/GitHub Actions/g\" fluvel.ci.json
-
-              sed -i "s/@PROJECT_VERSION@/$APP_VERSION/g" metainfo.ci.xml
-              sed -i "s/@FLUVEL_RELEASE_DATE@/$APP_DATE/g" metainfo.ci.xml
-
-              mkdir -p repo
-
-              echo \"=== KDE runtime base ===\"
-              flatpak remote-info flathub -m org.kde.Platform//6.11 | \
-                grep -A 5 -F '[Extension org.freedesktop.Platform.GL]' || true
-
-              flatpak-builder --repo=repo --force-clean build-flatpak fluvel.ci.json
-              flatpak build-export repo build-flatpak
-              flatpak build-bundle repo FluvelSet-linux.flatpak io.github.fluvel_io.fluvel-set
-            "
+              scripts/build_flatpak.sh \
+                --version "${{ env.APP_VERSION }}" \
+                --commit "${{ env.COMMIT_SHORT }}" \
+                --origin "GitHub Actions" \
+                --output FluvelSet-linux.flatpak
+            '
 
       - name: Generate checksum
         run: |
@@ -140,93 +115,21 @@ jobs:
       - name: Pull Docker image
         run: docker pull ${{ env.QT_BUILDER_IMAGE }}
 
-      # 📦 Build AppImage in Docker
+      # 📦 Build AppImage in Docker (the recipe is scripts/build_appimage.sh)
       - name: Build AppImage
         run: |
           docker run --rm \
             -v ${{ github.workspace }}:/workspace \
             ${{ env.QT_BUILDER_IMAGE }} \
-            bash -c "
+            bash -c '
               cd /workspace
-
-              echo \"Version = $APP_VERSION\"
-
-              unset LD_LIBRARY_PATH
-              unset QT_PLUGIN_PATH
-              unset QML2_IMPORT_PATH
-
-              BUILD_TIMESTAMP=\$(date -u +\"%Y-%m-%d %H:%M:%S\")
-
-              echo \"=== FFmpeg environment ===\"
-              dpkg -l | grep -E 'libav(format|codec|util|swscale)|pkg-config' || true
-              command -v pkg-config || true
-              pkg-config --list-all | grep '^libav' || true
-              echo \"==========================\"
-
-              cmake --fresh -S . -B build -G Ninja \
-                -DCMAKE_BUILD_TYPE=Release \
-                -DQt6_DIR=\$Qt6_DIR \
-                \
-                -DFLUVEL_BUILD_APP=ON \
-                -DFLUVEL_BUILD_BIND=OFF \
-                -DFLUVEL_ENABLE_VIDEO_EXPORT=ON \
-                -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
-                -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
-                -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
-                -DFLUVEL_ENABLE_DICOM=ON \
-                -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
-                -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
-                \
-                -DFLUVEL_BUILD_VERSION=$APP_VERSION \
-                -DFLUVEL_GIT_COMMIT=$COMMIT_SHORT \
-                -DFLUVEL_BUILD_TIMESTAMP=\"\$BUILD_TIMESTAMP\" \
-                -DFLUVEL_BUILD_ORIGIN=\"GitHub Actions\"
-
-              cmake --build build
-
-              mkdir -p AppDir
-              cmake --install build --prefix AppDir/usr
-
-              cp packaging/appimage/fluvel.desktop AppDir/
-              cp packaging/appimage/fluvel.png AppDir/
-
-              # Licenses of Fluvel Set and of Qt; the plugin licenses adds the
-              # ones of the Ubuntu libraries that linuxdeploy bundles.
-              mkdir -p AppDir/usr/share/licenses/fluvel-set
-              cp -r packaging/licenses/. AppDir/usr/share/licenses/
-              cp resources/licenses/*.txt AppDir/usr/share/licenses/fluvel-set/
-              export PATH=/workspace/packaging/appimage:\$PATH
-
-              export QT_PLUGIN_PATH=\$QT_ROOT/plugins
-              export LD_LIBRARY_PATH=\$QT_ROOT/lib:\$LD_LIBRARY_PATH
-              export APPIMAGE_EXTRACT_AND_RUN=1
-
-              # ⚠️ remove libqtiff
-              cp -r \$QT_ROOT/plugins qt-plugins
-              rm -f qt-plugins/imageformats/libqtiff.so*
-
-              export QT_PLUGIN_PATH=/workspace/qt-plugins
-
-              /opt/tools/linuxdeploy.AppImage \
-                --appdir AppDir \
-                --executable AppDir/usr/bin/fluvel-set \
-                --desktop-file AppDir/fluvel.desktop \
-                --icon-file AppDir/fluvel.png \
-                --plugin qt \
-                --plugin licenses \
-                --output appimage
-
-              mv *.AppImage FluvelSet-linux.AppImage
-              chmod +x FluvelSet-linux.AppImage
-
-              # The newest versions of the C and C++ libraries the AppImage needs
-              # on the host (they are not bundled): the minimum the download page
-              # gives.
-              echo \"=== Host libraries needed ===\"
-              objdump -T AppDir/usr/bin/fluvel-set AppDir/usr/lib/*.so* 2>/dev/null | \
-                grep -oE 'GLIBC_[0-9.]+|GLIBCXX_[0-9.]+' | sort -uV | \
-                awk -F_ '{ last[\$1] = \$0 } END { for (k in last) print last[k] }'
-            "
+              git config --global --add safe.directory /workspace
+              scripts/build_appimage.sh \
+                --version "${{ env.APP_VERSION }}" \
+                --commit "${{ env.COMMIT_SHORT }}" \
+                --origin "GitHub Actions" \
+                --output FluvelSet-linux.AppImage
+            '
 
       - name: Generate checksum
         run: |

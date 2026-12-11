@@ -1,148 +1,188 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
+#
+# Builds the AppImage of Fluvel Set.
+#
+# The same script makes the AppImage of the workflows (run there in the Qt
+# builder image) and a local one, on the machine itself: no Docker is needed.
+# A local AppImage needs a distribution at least as recent as the one it is
+# built on.
+#
+# Needed: CMake, Ninja, a C++23 compiler, Qt 6 (see find_qt.sh), the
+# development packages of FFmpeg and GDCM, rsync, and an Internet access the
+# first time to download linuxdeploy.
+#
+# Usage: scripts/build_appimage.sh [options]
+#   --version <v>    version shown by the application (default: dev-<commit>)
+#   --commit <sha>   commit shown by the application (default: the current one)
+#   --origin <text>  origin shown by the application (default: Local build)
+#   --output <file>  AppImage to write (default: dist/FluvelSet-linux.AppImage)
+#   --qt <path>      Qt to use (default: see find_qt.sh)
+#
+# FLUVEL_CMAKE_ARGS adds arguments to the configuration of CMake.
 
 set -euo pipefail
 
-# -------- Config --------
-APP_NAME="Fluvel Set"
-APP_EXECUTABLE="fluvel-set"
-INSTALL_PREFIX="/usr"
-
-# -------- Paths --------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-DIST_DIR="$PROJECT_ROOT/dist"
-BUILD_DIR="$DIST_DIR/build-appimage"
-APPDIR="$DIST_DIR/AppDir"
-
-TOOLS_DIR="$PROJECT_ROOT/tools"
-LINUXDEPLOY="$TOOLS_DIR/linuxdeploy-x86_64.AppImage"
-QT_PLUGIN="$TOOLS_DIR/linuxdeploy-plugin-qt-x86_64.AppImage"
-
-cd "$PROJECT_ROOT"
-
-echo "===> Cleaning dist directory"
-rm -rf "$DIST_DIR"
-mkdir -p "$DIST_DIR"
-
-# -------- Detect Qt --------
-echo "===> Detecting Qt"
-
-# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
-source "$SCRIPT_DIR/find_qt.sh"
+source "${SCRIPT_DIR}/find_qt.sh"
 fluvel_take_qt_option "$@"
 set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+
+COMMIT="$(git -C "$PROJECT_ROOT" rev-parse --short=7 HEAD 2> /dev/null || echo unknown)"
+VERSION="dev-${COMMIT}"
+ORIGIN="Local build"
+OUTPUT="${PROJECT_ROOT}/dist/FluvelSet-linux.AppImage"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --version) VERSION="$2"; shift 2 ;;
+        --commit) COMMIT="$2"; shift 2 ;;
+        --origin) ORIGIN="$2"; shift 2 ;;
+        --output) OUTPUT="$2"; shift 2 ;;
+        *)
+            echo "Unknown option: $1 (see the header of $(basename "$0"))" >&2
+            exit 2
+            ;;
+    esac
+done
+
 fluvel_find_qt
 
-QT_ROOT="$QT_PATH"
+# The absolute path, before changing of folder.
+mkdir -p "$(dirname "$OUTPUT")"
+OUTPUT="$(cd "$(dirname "$OUTPUT")" && pwd)/$(basename "$OUTPUT")"
 
-# The Qt plugin of linuxdeploy finds Qt with QMAKE.
-if [ -x "$QT_BIN_DIR/qmake6" ]; then
-  QMAKE="$QT_BIN_DIR/qmake6"
-else
-  QMAKE="$QT_BIN_DIR/qmake"
-fi
+WORK_DIR="${PROJECT_ROOT}/build-appimage"
+BUILD_DIR="${WORK_DIR}/build"
+APPDIR="${WORK_DIR}/AppDir"
 
-export QMAKE
-export Qt6_DIR="$(fluvel_qt_cmake_dir "$QT_ROOT")"
-export CMAKE_PREFIX_PATH="$QT_ROOT/lib/cmake"
+echo "===> Fluvel Set ${VERSION} (${COMMIT}, ${ORIGIN})"
 
-echo "QMAKE=$QMAKE"
-echo "QT_ROOT=$QT_ROOT"
-echo "Qt6_DIR=$Qt6_DIR"
+rm -rf "$WORK_DIR"
+mkdir -p "$WORK_DIR"
 
-# -------- Build --------
-echo "===> Configuring (Release)"
-cmake -S . -B "$BUILD_DIR" \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX \
-  -DCMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH"
-
-echo "===> Building"
-cmake --build "$BUILD_DIR" -j$(nproc)
-
-echo "===> Installing into AppDir"
-cmake --install "$BUILD_DIR" --prefix "$APPDIR$INSTALL_PREFIX"
-
-# -------- Desktop + icon --------
-echo "===> Copying desktop and icon"
-cp packaging/appimage/fluvel.desktop "$APPDIR/"
-cp packaging/appimage/fluvel.png "$APPDIR/"
-
-# -------- Licenses --------
-# Licenses of Fluvel Set and of Qt; the plugin licenses adds the ones of the
-# system libraries that linuxdeploy bundles.
-echo "===> Copying licenses"
-mkdir -p "$APPDIR/usr/share/licenses/fluvel-set"
-cp -r packaging/licenses/. "$APPDIR/usr/share/licenses/"
-cp resources/licenses/*.txt "$APPDIR/usr/share/licenses/fluvel-set/"
-export PATH="$PROJECT_ROOT/packaging/appimage:$PATH"
+# A Qt environment of the shell would be taken into the AppImage.
+unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH
 
 # -------- linuxdeploy --------
-mkdir -p "$TOOLS_DIR"
+# The versions of the Qt builder image, so that a local AppImage is made with
+# the same tools as the published one. The image has them in /opt/tools.
 
-if [ ! -f "$LINUXDEPLOY" ]; then
-  echo "===> Downloading linuxdeploy..."
-  wget -O "$LINUXDEPLOY" \
-    https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-  chmod +x "$LINUXDEPLOY"
+if [ -n "${LINUXDEPLOY_PLUGIN_PATH:-}" ] && [ -x "${LINUXDEPLOY_PLUGIN_PATH}/linuxdeploy.AppImage" ]; then
+    LINUXDEPLOY="${LINUXDEPLOY_PLUGIN_PATH}/linuxdeploy.AppImage"
+else
+    dockerfile="${PROJECT_ROOT}/docker/qt-builder/Dockerfile"
+    deploy_version="$(sed -n 's/^ARG LINUXDEPLOY_VERSION=//p' "$dockerfile")"
+    plugin_version="$(sed -n 's/^ARG LINUXDEPLOY_PLUGIN_QT_VERSION=//p' "$dockerfile")"
+
+    TOOLS_DIR="${PROJECT_ROOT}/tools/linuxdeploy-${deploy_version}"
+    LINUXDEPLOY="${TOOLS_DIR}/linuxdeploy.AppImage"
+    mkdir -p "$TOOLS_DIR"
+
+    if [ ! -x "$LINUXDEPLOY" ]; then
+        echo "===> Downloading linuxdeploy ${deploy_version}"
+        wget -q -O "$LINUXDEPLOY" \
+            "https://github.com/linuxdeploy/linuxdeploy/releases/download/${deploy_version}/linuxdeploy-x86_64.AppImage"
+        chmod +x "$LINUXDEPLOY"
+    fi
+
+    if [ ! -x "${TOOLS_DIR}/linuxdeploy-plugin-qt" ]; then
+        echo "===> Downloading linuxdeploy-plugin-qt ${plugin_version}"
+        wget -q -O "${TOOLS_DIR}/linuxdeploy-plugin-qt" \
+            "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/${plugin_version}/linuxdeploy-plugin-qt-x86_64.AppImage"
+        chmod +x "${TOOLS_DIR}/linuxdeploy-plugin-qt"
+    fi
+
+    export LINUXDEPLOY_PLUGIN_PATH="$TOOLS_DIR"
 fi
 
-if [ ! -f "$QT_PLUGIN" ]; then
-  echo "===> Downloading linuxdeploy Qt plugin..."
-  wget -O "$QT_PLUGIN" \
-    https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
-  chmod +x "$QT_PLUGIN"
+# The plugin that collects the licenses of the bundled libraries.
+export PATH="${PROJECT_ROOT}/packaging/appimage:${PATH}"
+
+# Without FUSE (containers), the AppImages of the tools extract themselves.
+export APPIMAGE_EXTRACT_AND_RUN=1
+
+# -------- Build --------
+echo "===> Configuring"
+
+cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_PREFIX_PATH="$QT_PATH" \
+    \
+    -DFLUVEL_BUILD_APP=ON \
+    -DFLUVEL_BUILD_BIND=OFF \
+    -DFLUVEL_ENABLE_VIDEO_EXPORT=ON \
+    -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
+    -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
+    -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+    -DFLUVEL_ENABLE_DICOM=ON \
+    -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
+    -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
+    \
+    -DFLUVEL_BUILD_VERSION="$VERSION" \
+    -DFLUVEL_GIT_COMMIT="$COMMIT" \
+    -DFLUVEL_BUILD_TIMESTAMP="$(date -u +"%Y-%m-%d %H:%M:%S")" \
+    -DFLUVEL_BUILD_ORIGIN="$ORIGIN" \
+    ${FLUVEL_CMAKE_ARGS:-}
+
+echo "===> Building"
+cmake --build "$BUILD_DIR"
+
+echo "===> Installing into the AppDir"
+cmake --install "$BUILD_DIR" --prefix "${APPDIR}/usr"
+
+cp "${PROJECT_ROOT}/packaging/appimage/fluvel.desktop" "$APPDIR/"
+cp "${PROJECT_ROOT}/packaging/appimage/fluvel.png" "$APPDIR/"
+
+# Licenses of Fluvel Set and of Qt; the plugin licenses adds the ones of the
+# system libraries that linuxdeploy bundles.
+mkdir -p "${APPDIR}/usr/share/licenses/fluvel-set"
+cp -r "${PROJECT_ROOT}/packaging/licenses/." "${APPDIR}/usr/share/licenses/"
+cp "${PROJECT_ROOT}"/resources/licenses/*.txt "${APPDIR}/usr/share/licenses/fluvel-set/"
+
+# -------- Qt plugins --------
+# The plugins of Qt without the TIFF one, which would bring libtiff and its
+# dependencies for a format the application does not use.
+QT_PLUGINS="${WORK_DIR}/qt-plugins"
+rsync -a "${QT_PATH}/plugins/" "$QT_PLUGINS/" --exclude "imageformats/libqtiff.so*"
+
+export QT_PLUGIN_PATH="$QT_PLUGINS"
+export LD_LIBRARY_PATH="${QT_PATH}/lib"
+
+if [ -x "${QT_BIN_DIR}/qmake6" ]; then
+    export QMAKE="${QT_BIN_DIR}/qmake6"
+else
+    export QMAKE="${QT_BIN_DIR}/qmake"
 fi
 
-# -------- Filter Qt plugins (SAFE, no SDK touch) --------
-echo "===> Filtering Qt plugins (removing TIFF safely)"
+# -------- AppImage --------
+echo "===> Making the AppImage"
 
-QT_PLUGINS="$QT_ROOT/plugins"
-FILTERED_PLUGINS="$DIST_DIR/qt-plugins-filtered"
+(
+    cd "$WORK_DIR"
 
-rm -rf "$FILTERED_PLUGINS"
-mkdir -p "$FILTERED_PLUGINS"
+    "$LINUXDEPLOY" \
+        --appdir "$APPDIR" \
+        --executable "${APPDIR}/usr/bin/fluvel-set" \
+        --desktop-file "${APPDIR}/fluvel.desktop" \
+        --icon-file "${APPDIR}/fluvel.png" \
+        --plugin qt \
+        --plugin licenses \
+        --output appimage
 
-rsync -a "$QT_PLUGINS/" "$FILTERED_PLUGINS/" \
-  --exclude "imageformats/libqtiff.so*"
+    mv ./*.AppImage "$OUTPUT"
+)
 
-export QT_PLUGIN_PATH="$FILTERED_PLUGINS"
+chmod +x "$OUTPUT"
 
-echo "===> Forcing Qt runtime environment"
+# The newest versions of the C and C++ libraries the AppImage needs on the
+# host (they are not bundled): the minimum the download page gives.
+echo "===> Host libraries needed"
+objdump -T "${APPDIR}/usr/bin/fluvel-set" "${APPDIR}"/usr/lib/*.so* 2> /dev/null |
+    grep -oE 'GLIBC_[0-9.]+|GLIBCXX_[0-9.]+' | sort -uV |
+    awk -F_ '{ last[$1] = $0 } END { for (k in last) print last[k] }'
 
-export LD_LIBRARY_PATH="$QT_ROOT/lib"
-export QT_PLUGIN_PATH="$QT_ROOT/plugins"
-export QML2_IMPORT_PATH="$QT_ROOT/qml"
-
-echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
-
-# -------- Build AppImage (ONE PASS ONLY) --------
-echo "===> Building AppImage with linuxdeploy"
-
-"$LINUXDEPLOY" \
-  --appdir "$APPDIR" \
-  --executable "$APPDIR/usr/bin/$APP_EXECUTABLE" \
-  --desktop-file "$APPDIR/fluvel.desktop" \
-  --icon-file "$APPDIR/fluvel.png" \
-  --plugin qt \
-  --plugin licenses \
-  --output appimage
-
-# -------- Move & rename --------
-echo "===> Moving AppImage"
-mv ./*.AppImage "$DIST_DIR/"
-
-VERSION=$(git describe --tags --always || echo "dev")
-ARCH="x86_64"
-
-mv "$DIST_DIR/"*.AppImage "$DIST_DIR/${APP_NAME}-${VERSION}-${ARCH}.AppImage"
-
-# -------- Cleanup --------
-echo "===> Cleaning temporary files"
-rm -rf "$BUILD_DIR" "$APPDIR" "$FILTERED_PLUGINS"
-
-echo "===> Done"
-ls -lh "$DIST_DIR"/*.AppImage
+echo "===> Done: ${OUTPUT}"

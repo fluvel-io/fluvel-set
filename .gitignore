@@ -142,3 +142,7 @@ dist/
 
 # Output of the workflow example
 examples/workflow/output/
+
+# Manifest and metadata filled in by scripts/build_flatpak.sh
+/fluvel.ci.json
+/metainfo.ci.xml

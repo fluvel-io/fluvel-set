@@ -119,6 +119,36 @@ if(FLUVEL_PLATFORM_LINUX)
         RENAME io.github.fluvel_io.fluvel-set.png
     )
 
+    # =====================================================
+    # License
+    # =====================================================
+
+    install(FILES
+        ${FLUVEL_RESOURCES_DIR}/licenses/Licence_CeCILL_V2.1-en.txt
+        ${FLUVEL_RESOURCES_DIR}/licenses/Licence_CeCILL_V2.1-fr.txt
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/fluvel-set
+    )
+
+    # =====================================================
+    # Debian package (cpack, see scripts/build_deb.sh)
+    # =====================================================
+
+    if(NOT CPACK_GENERATOR)
+        set(CPACK_GENERATOR "DEB")
+    endif()
+
+    set(CPACK_PACKAGE_CONTACT "Fabien Bessy <fabien.bessy@gmail.com>")
+    set(CPACK_PACKAGE_HOMEPAGE_URL "https://fluvel-io.github.io/fluvel-set/")
+    set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+
+    set(CPACK_DEBIAN_PACKAGE_SECTION "science")
+    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+
+    # The dependencies are the packages of the libraries the executable is
+    # linked to, found by dpkg-shlibdeps: the package is made for the
+    # distribution it is built on, with its Qt.
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+
 endif()
 
 # =========================================================

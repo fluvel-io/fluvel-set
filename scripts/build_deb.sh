@@ -1,33 +1,102 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
+#
+# Builds a Debian package (.deb) of Fluvel Set, for the Debian or Ubuntu
+# version it is built on.
+#
+# A .deb installs the application into /usr and takes its libraries from the
+# distribution: it is built with the Qt of the distribution (not the one of
+# ~/Qt, which the users of the package would not have), and its dependencies
+# are the packages of the libraries it is linked to, found by dpkg-shlibdeps.
+#
+# Needed (Ubuntu 26.04): build-essential cmake ninja-build dpkg-dev
+#   qt6-base-dev qt6-multimedia-dev qt6-shadertools-dev qt6-svg-dev
+#   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libgdcm-dev
+#
+# Usage: scripts/build_deb.sh [options]
+#   --version <v>    version shown by the application (default: dev-<commit>)
+#   --commit <sha>   commit shown by the application (default: the current one)
+#   --origin <text>  origin shown by the application (default: Local build)
+#   --qt <path>      another Qt of the system (default: the one of qtpaths6)
+#
+# The package is written to dist/. FLUVEL_CMAKE_ARGS adds arguments to the
+# configuration of CMake.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-BUILD_DIR="build-deb"
-
-# Qt: --qt <path>, QT_PATH, or the most recent one in ~/Qt (see find_qt.sh).
 source "${SCRIPT_DIR}/find_qt.sh"
 fluvel_take_qt_option "$@"
 set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
+
+COMMIT="$(git -C "$PROJECT_ROOT" rev-parse --short=7 HEAD 2> /dev/null || echo unknown)"
+VERSION="dev-${COMMIT}"
+ORIGIN="Local build"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --version) VERSION="$2"; shift 2 ;;
+        --commit) COMMIT="$2"; shift 2 ;;
+        --origin) ORIGIN="$2"; shift 2 ;;
+        *)
+            echo "Unknown option: $1 (see the header of $(basename "$0"))" >&2
+            exit 2
+            ;;
+    esac
+done
+
+# The Qt of the distribution, unless another one is given: the order of
+# find_qt.sh would take the one of ~/Qt first.
+if [ -z "${FLUVEL_QT_OPTION:-}" ]; then
+    fluvel_path_qt
+
+    if [ -z "$FLUVEL_PATH_QT_PREFIX" ]; then
+        echo "❌ No Qt 6 of the distribution: install qt6-base-dev (see the header of $(basename "$0"))." >&2
+        exit 1
+    fi
+
+    FLUVEL_QT_OPTION="$FLUVEL_PATH_QT_PREFIX"
+    FLUVEL_QT_ORIGIN="Qt of the distribution"
+fi
+
+unset QT_PATH Qt6_DIR QT_ROOT_DIR
 fluvel_find_qt
 
-# --- Clean previous build ---
-rm -rf "${PROJECT_ROOT}/${BUILD_DIR}"
+BUILD_DIR="${PROJECT_ROOT}/build-deb"
+DIST_DIR="${PROJECT_ROOT}/dist"
 
-# --- Configure ---
-cmake -S "${PROJECT_ROOT}" \
-      -B "${PROJECT_ROOT}/${BUILD_DIR}" \
-      -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_PREFIX_PATH="${QT_PATH}"
+echo "===> Fluvel Set ${VERSION} (${COMMIT}, ${ORIGIN})"
 
-# --- Build ---
-cmake --build "${PROJECT_ROOT}/${BUILD_DIR}" -j$(nproc)
+cmake --fresh -S "$PROJECT_ROOT" -B "$BUILD_DIR" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_PREFIX_PATH="$QT_PATH" \
+    \
+    -DFLUVEL_BUILD_APP=ON \
+    -DFLUVEL_BUILD_BIND=OFF \
+    -DFLUVEL_ENABLE_VIDEO_EXPORT=ON \
+    -DFLUVEL_ENABLE_CAMERA_SOURCE=ON \
+    -DFLUVEL_ENABLE_MEDIA_SOURCE=ON \
+    -DFLUVEL_ENABLE_VOLUME_SESSION=ON \
+    -DFLUVEL_ENABLE_DICOM=ON \
+    -DFLUVEL_ENABLE_VOLUME_RENDERING_3D=ON \
+    -DFLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES=ON \
+    \
+    -DFLUVEL_BUILD_VERSION="$VERSION" \
+    -DFLUVEL_GIT_COMMIT="$COMMIT" \
+    -DFLUVEL_BUILD_TIMESTAMP="$(date -u +"%Y-%m-%d %H:%M:%S")" \
+    -DFLUVEL_BUILD_ORIGIN="$ORIGIN" \
+    ${FLUVEL_CMAKE_ARGS:-}
 
-# --- Package ---
-cd "${PROJECT_ROOT}/${BUILD_DIR}"
+cmake --build "$BUILD_DIR"
 
-cpack
+mkdir -p "$DIST_DIR"
+(cd "$BUILD_DIR" && cpack -G DEB -B "$DIST_DIR")
+
+rm -rf "${DIST_DIR}/_CPack_Packages"
+
+echo "===> Done:"
+ls -1 "$DIST_DIR"/*.deb
+echo "     Install it with: sudo apt install ./dist/<package>.deb"
