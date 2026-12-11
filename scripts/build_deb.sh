@@ -15,8 +15,8 @@
 # them with --install-deps. Ninja is used when there is one.
 #
 # Without installing them on the development machine: the workflow
-# build-deb.yml (run by hand) runs this script in a container of the
-# distribution and gives the .deb as an artifact.
+# build-deb.yml (run by hand) runs this script in an Ubuntu 26.04 container
+# and gives the .deb as an artifact.
 #
 # Usage: scripts/build_deb.sh [options]
 #   --version <v>    version shown by the application (default: dev-<commit>)
