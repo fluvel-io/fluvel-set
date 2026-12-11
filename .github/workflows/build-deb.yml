@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: Build Debian Package
+
+# Run by hand (Actions tab): builds a .deb for Ubuntu 26.04 with
+# scripts/build_deb.sh in an Ubuntu 26.04 container, so that its development
+# packages are not needed on a development machine. The .deb is given as an
+# artifact; it is made for this version of Ubuntu only (the packages it depends
+# on have other names or versions elsewhere).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version shown by the application (empty for dev-<commit>)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+
+    container: ubuntu:26.04
+
+    steps:
+      # git for the checkout to be a repository (the script reads the commit),
+      # Ninja for a faster build.
+      - name: Install git and Ninja
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates ninja-build
+
+      - uses: actions/checkout@v4
+
+      - name: Build the package
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+          options=(--install-deps --origin "GitHub Actions")
+
+          if [ -n "${{ inputs.version }}" ]; then
+            options+=(--version "${{ inputs.version }}")
+          fi
+
+          scripts/build_deb.sh "${options[@]}"
+        shell: bash
+
+      - name: Show the package
+        run: |
+          for deb in dist/*.deb; do
+            dpkg-deb --info "$deb"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fluvel-set-deb-ubuntu-26.04
+          path: dist/*.deb
