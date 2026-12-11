@@ -116,7 +116,7 @@ jobs:
           cmake --fresh -S . -B build \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="build/conan/conan_toolchain.cmake" \
-            -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}" \
+            -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}" \
             \
             -DFLUVEL_BUILD_APP=ON \
             -DFLUVEL_BUILD_BIND=OFF \
@@ -142,7 +142,7 @@ jobs:
       - name: Deploy Qt
         shell: pwsh
         run: |
-          & "${{ env.Qt6_DIR }}/bin/windeployqt.exe" `
+          & "${{ env.QT_ROOT_DIR }}/bin/windeployqt.exe" `
             --release `
             --compiler-runtime `
             --translations fr,en `
@@ -276,7 +276,7 @@ jobs:
           cmake --fresh -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
-            -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}" \
+            -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}" \
             \
             -DFLUVEL_BUILD_APP=ON \
             -DFLUVEL_BUILD_BIND=OFF \
@@ -305,7 +305,7 @@ jobs:
         run: |
           # Ad-hoc signature (identity "-"): install_name_tool invalidates signatures
           # and Apple Silicon refuses to run unsigned or broken-signature binaries.
-          "${{ env.Qt6_DIR }}/bin/macdeployqt" "${{ env.APP_PATH }}" -codesign=-
+          "${{ env.QT_ROOT_DIR }}/bin/macdeployqt" "${{ env.APP_PATH }}" -codesign=-
 
       # macdeployqt can leave some copied libraries with the install name they
       # have in Homebrew (as libgdcmjpeg8/12/16 of GDCM 3.2.7): their own id, or a
