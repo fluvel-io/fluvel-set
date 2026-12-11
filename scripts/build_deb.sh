@@ -10,9 +10,9 @@
 # ~/Qt, which the users of the package would not have), and its dependencies
 # are the packages of the libraries it is linked to, found by dpkg-shlibdeps.
 #
-# Needed (Ubuntu 26.04): build-essential cmake dpkg-dev (Ninja is used when there is one)
-#   qt6-base-dev qt6-multimedia-dev qt6-shadertools-dev qt6-svg-dev
-#   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libgdcm-dev
+# Needed: the packages of REQUIRED_PACKAGES below (names of Ubuntu 26.04); the
+# script lists the missing ones with the command to install them. Ninja is used
+# when there is one.
 #
 # Usage: scripts/build_deb.sh [options]
 #   --version <v>    version shown by the application (default: dev-<commit>)
@@ -27,6 +27,28 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+REQUIRED_PACKAGES=(
+    build-essential cmake dpkg-dev
+    qt6-base-dev qt6-base-private-dev qt6-svg-dev qt6-tools-dev qt6-l10n-tools
+    qt6-multimedia-dev qt6-shadertools-dev
+    libavformat-dev libavcodec-dev libavutil-dev libswscale-dev
+    libgdcm-dev zlib1g-dev
+)
+
+missing=()
+
+for package in "${REQUIRED_PACKAGES[@]}"; do
+    if ! dpkg-query -W -f='${Status}' "$package" 2> /dev/null | grep -q "install ok installed"; then
+        missing+=("$package")
+    fi
+done
+
+if [ "${#missing[@]}" -gt 0 ]; then
+    echo "❌ Missing packages to build the .deb:" >&2
+    echo "   sudo apt install ${missing[*]}" >&2
+    exit 1
+fi
 
 source "${SCRIPT_DIR}/find_qt.sh"
 fluvel_take_qt_option "$@"
@@ -61,7 +83,7 @@ if [ -z "${FLUVEL_QT_OPTION:-}" ]; then
     done
 
     if [ -z "${FLUVEL_QT_OPTION:-}" ]; then
-        echo "❌ No Qt 6 of the distribution: install qt6-base-dev (see the header of $(basename "$0"))." >&2
+        echo "❌ No Qt 6 of the distribution: install qt6-base-dev." >&2
         exit 1
     fi
 fi
