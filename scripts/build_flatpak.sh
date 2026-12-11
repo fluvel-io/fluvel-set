@@ -99,7 +99,12 @@ fi
 REPO="${WORK_DIR}/repo"
 
 flatpak-builder "${builder_options[@]}" --repo="$REPO" "${WORK_DIR}/build" "$MANIFEST"
-flatpak build-bundle "$REPO" "$OUTPUT" "$APP_ID"
+# The bundle holds the application, not the KDE runtime it needs: it names
+# flathub as the place of the runtime, so that the software centers (Discover,
+# GNOME Software) and flatpak install can fetch it, and add flathub when it is
+# missing.
+flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
+    "$REPO" "$OUTPUT" "$APP_ID"
 
 echo "===> Done: ${OUTPUT}"
 echo "     Install it with: flatpak install --user ${OUTPUT}"
