@@ -173,8 +173,11 @@ Item {
         }
     }
 
+    // Halfway between the middle, where the name of the camera is shown, and the buttons,
+    // whose tooltips open above them: in every orientation and size of the window.
     Kirigami.PlaceholderMessage {
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Math.round((parent.height / 2 + startButton.y) / 2 - height / 2)
         width: parent.width - Kirigami.Units.gridUnit * 4
         visible: !frameView.hasImage && !page.waitingForCamera
         Kirigami.Theme.colorSet: Kirigami.Theme.Complementary

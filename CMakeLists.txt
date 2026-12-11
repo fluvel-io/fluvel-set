@@ -37,7 +37,7 @@ set(FLUVEL_LOCAL_DEFAULT_ASAN OFF)
 set(FLUVEL_LOCAL_DEFAULT_TSAN OFF)
 
 # ON to develop the QML user interface on the desktop (Kirigami, video session only)
-set(FLUVEL_LOCAL_DEFAULT_QML_UI OFF)
+set(FLUVEL_LOCAL_DEFAULT_QML_UI ON)
 
 # =========================
 # Video export option
