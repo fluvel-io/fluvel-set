@@ -147,4 +147,15 @@ QList<QByteArray> writableImageFormats();
 QString buildOutputFileName(const QString& directory, const QString& baseName,
                             const QString& extension, bool appendTimestamp);
 
+/**
+ * @brief Folder of the licenses of the libraries distributed with the application.
+ *
+ * The packages install it next to the application: next to the executable on Windows, in
+ * Contents/Resources of the bundle on macOS, in share/licenses in the AppImage and in the Flatpak.
+ * It is recognized by the README.txt it holds (see packaging/licenses).
+ *
+ * @return Its path, or an empty string when there is none (a development build).
+ */
+QString thirdPartyLicensesFolder();
+
 } // namespace fluvel::file_utils

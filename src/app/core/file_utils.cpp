@@ -7,9 +7,11 @@
 #include "dicom_file.hpp"
 #endif
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QImageReader>
 #include <QImageWriter>
 #include <QObject>
@@ -167,4 +169,30 @@ QString buildOutputFileName(const QString& directory, const QString& baseName,
 
     return makeUniqueFileName(QDir(directory).filePath(name));
 }
+
+QString thirdPartyLicensesFolder()
+{
+    const QDir bin(QCoreApplication::applicationDirPath());
+
+    const QStringList candidates = {
+        // Windows
+        bin.filePath(QStringLiteral("licenses")),
+        // macOS: Contents/MacOS -> Contents/Resources
+        bin.filePath(QStringLiteral("../Resources/licenses")),
+        // Flatpak: /app/bin -> /app/share/licenses/<application id>
+        bin.filePath(QStringLiteral("../share/licenses/") + QGuiApplication::desktopFileName()),
+        // AppImage: usr/bin -> usr/share/licenses
+        bin.filePath(QStringLiteral("../share/licenses")),
+    };
+
+    // The README tells the folder of the packages from a share/licenses of the system.
+    for (const QString& candidate : candidates)
+    {
+        if (QFileInfo::exists(QDir(candidate).filePath(QStringLiteral("README.txt"))))
+            return QDir::cleanPath(candidate);
+    }
+
+    return {};
+}
+
 } // namespace fluvel::file_utils

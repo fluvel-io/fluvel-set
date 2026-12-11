@@ -3,6 +3,7 @@
 
 #include "about_dialog.hpp"
 #include "application_settings.hpp"
+#include "file_utils.hpp"
 #include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "video_exporter_utils.hpp"
@@ -34,6 +35,7 @@ extern "C"
 #include <QTabWidget>
 #include <QTextEdit>
 #include <QTimeZone>
+#include <QUrl>
 
 #include <QtGlobal>
 
@@ -289,6 +291,20 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     connect(license, &QPushButton::clicked, licenseDialog_, &QDialog::show);
 
+    // The licenses of the libraries distributed with the application, in the packages only.
+    const QString thirdPartyLicenses = file_utils::thirdPartyLicensesFolder();
+    QPushButton* thirdPartyLicensesButton = nullptr;
+
+    if (!thirdPartyLicenses.isEmpty())
+    {
+        thirdPartyLicensesButton = new QPushButton(tr("Third-party licenses"));
+        thirdPartyLicensesButton->setAutoDefault(false);
+
+        connect(thirdPartyLicensesButton, &QPushButton::clicked, this,
+                [thirdPartyLicenses]()
+                { QDesktopServices::openUrl(QUrl::fromLocalFile(thirdPartyLicenses)); });
+    }
+
     QVBoxLayout* leftLayout = new QVBoxLayout;
     leftLayout->addWidget(iconLabel);
     leftLayout->addWidget(nameLabel);
@@ -296,6 +312,9 @@ AboutDialog::AboutDialog(QWidget* parent)
     leftLayout->addWidget(yearsLabel);
     leftLayout->addSpacing(10);
     leftLayout->addWidget(license);
+
+    if (thirdPartyLicensesButton)
+        leftLayout->addWidget(thirdPartyLicensesButton);
 
     QLabel* linksLabel = new QLabel;
 

@@ -4,22 +4,22 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="27"/>
+        <location filename="../src/app/core/file_utils.cpp" line="29"/>
         <source>Image Files (%1)</source>
         <translation>Bilddateien (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="113"/>
+        <location filename="../src/app/core/file_utils.cpp" line="115"/>
         <source>File not found: %1</source>
         <translation>Datei nicht gefunden: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="116"/>
+        <location filename="../src/app/core/file_utils.cpp" line="118"/>
         <source>%1 is not a file.</source>
         <translation>%1 ist keine Datei.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/file_utils.cpp" line="119"/>
+        <location filename="../src/app/core/file_utils.cpp" line="121"/>
         <source>Cannot read %1: permission denied.</source>
         <translation>%1 kann nicht gelesen werden: Zugriff verweigert.</translation>
     </message>
@@ -78,7 +78,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Automatische Anpassung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="181"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="183"/>
         <source>None</source>
         <translation>Keine</translation>
     </message>
@@ -108,92 +108,92 @@ R: %3  G: %4  B: %5</translation>
         <translation> · Verworfene Einzelbilder: %1 % (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="701"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="703"/>
         <source>The sizes of the volume must be strictly positive.</source>
         <translation>Die Abmessungen des Volumens müssen größer als null sein.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="737"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1159"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="650"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="707"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="833"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="919"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="700"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1122"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="709"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="835"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="921"/>
         <source>The volume is too large (%1 x %2 x %3 voxels).</source>
         <translation>Das Volumen ist zu groß (%1 x %2 x %3 Voxel).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="878"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1219"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="278"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="841"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1182"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="279"/>
         <source>%1 is shorter than expected.</source>
         <translation>%1 ist kürzer als erwartet.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="364"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="365"/>
         <source>The compressed data of %1 is damaged.</source>
         <translation>Die komprimierten Daten von %1 sind beschädigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="664"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="715"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="761"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="777"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="793"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="666"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="717"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="763"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="779"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="795"/>
         <source>Cannot open %1: %2</source>
         <translation>%1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="844"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="886"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1128"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1222"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="297"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="333"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="679"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="749"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="767"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="783"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="823"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="828"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="910"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="807"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="849"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1091"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="1185"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="298"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="334"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="681"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="751"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="769"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="785"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="825"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="830"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="912"/>
         <source>Cannot read %1: %2</source>
         <translation>%1 kann nicht gelesen werden: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="558"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="559"/>
         <source>The 64-bit floats of the file were converted to 32-bit floats.</source>
         <translation>Die 64-Bit-Gleitkommawerte der Datei wurden in 32-Bit-Gleitkommawerte umgewandelt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="691"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="808"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="693"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="810"/>
         <source>The data of %1 is compressed, which this version cannot read.</source>
         <translation>Die Daten von %1 sind komprimiert; diese Version kann sie nicht lesen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="722"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="724"/>
         <source>The file has %1 bytes but %2 are expected for %3 x %4 x %5 voxels of %6 bits.</source>
         <translation>Die Datei hat %1 Bytes, erwartet werden aber %2 für %3 x %4 x %5 Voxel mit %6 Bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="738"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="740"/>
         <source>The size of the file matches voxels of %1 bits.</source>
         <translation>Die Dateigröße entspricht Voxeln mit %1 Bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="876"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="878"/>
         <source>Unsupported volume format: %1</source>
         <translation>Nicht unterstütztes Volumenformat: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="882"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="884"/>
         <source>No image to load.</source>
         <translation>Kein Bild zum Laden.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="859"/>
-        <location filename="../src/app/features/volume/volume_loader.cpp" line="929"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="822"/>
+        <location filename="../src/app/features/volume/volume_loader.cpp" line="931"/>
         <source>%1 is %2 x %3 but the first image is %4 x %5. All the images must have the same size.</source>
         <translation>%1 ist %2 x %3 groß, das erste Bild jedoch %4 x %5. Alle Bilder müssen gleich groß sein.</translation>
     </message>
@@ -296,49 +296,49 @@ R: %3  G: %4  B: %5</translation>
         <translation>Das Volumen ist für dieses Format zu groß.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="103"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="110"/>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="115"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="66"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="73"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="78"/>
         <source>This version was built without DICOM support (GDCM).</source>
         <translation>Diese Version wurde ohne DICOM-Unterstützung (GDCM) erstellt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="286"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="249"/>
         <source>The DICOM images are not grayscale: only grayscale images are supported.</source>
         <translation>Die DICOM-Bilder sind nicht in Graustufen: Es werden nur Graustufenbilder unterstützt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="291"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="254"/>
         <source>The images of this series are in a format that is not supported.</source>
         <translation>Die Bilder dieser Serie liegen in einem nicht unterstützten Format vor.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="417"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="380"/>
         <source>Several images of this series are at the same position (a series with several volumes cannot be opened).</source>
         <translation>Mehrere Bilder dieser Serie befinden sich an derselben Position (eine Serie mit mehreren Volumen kann nicht geöffnet werden).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="429"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="392"/>
         <source>The slices are not evenly spaced (missing slices?): the mean spacing is used.</source>
         <translation>Die Schichten sind nicht gleichmäßig verteilt (fehlende Schichten?): Es wird der mittlere Abstand verwendet.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="445"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="408"/>
         <source>The images have no position in space: the slices are in the order of their numbers.</source>
         <translation>Die Bilder haben keine Position im Raum: Die Schichten stehen in der Reihenfolge ihrer Nummern.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="583"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="546"/>
         <source>The values were scaled (rescale slope and intercept): the volume is made of 32-bit floats.</source>
         <translation>Die Werte wurden skaliert (Rescale Slope und Intercept): Das Volumen besteht aus 32-Bit-Gleitkommazahlen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="753"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="716"/>
         <source>The images are MONOCHROME1 (a high value is dark): they are shown as stored.</source>
         <translation>Die Bilder sind MONOCHROME1 (ein hoher Wert ist dunkel): Sie werden wie gespeichert angezeigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/dicom_loader.cpp" line="955"/>
+        <location filename="../src/app/features/volume/dicom_loader.cpp" line="918"/>
         <source>The images of this series do not all have the same size.</source>
         <translation>Die Bilder dieser Serie haben nicht alle dieselbe Größe.</translation>
     </message>
@@ -346,349 +346,354 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::AboutDialog</name>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="200"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="202"/>
         <source>About Fluvel Set</source>
         <translation>Über Fluvel Set</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="236"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="238"/>
         <source>Version </source>
         <translation>Version </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="251"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="277"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="279"/>
         <source>License</source>
         <translation>Lizenz</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="300"/>
+        <source>Third-party licenses</source>
+        <translation>Lizenzen von Drittanbietern</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="324"/>
         <source>Documentation</source>
         <translation>Dokumentation</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="324"/>
         <source>Home</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="331"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="350"/>
         <source>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; is a research-oriented application for segmenting images, real-time video and 3D volumes with level-set active contours, built for fast, interactive experimentation.&lt;/p&gt;&lt;p&gt;It includes preprocessing tools and quantitative evaluation metrics, and is free software for research, teaching and experimental validation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set&lt;/b&gt; ist eine forschungsorientierte Anwendung zur Segmentierung von Bildern, Echtzeit-Videos und 3D-Volumen mit Level-Set-basierten Active-Contour-Verfahren, entwickelt für schnelles, interaktives Experimentieren.&lt;/p&gt;&lt;p&gt;Sie enthält Werkzeuge zur Vorverarbeitung und quantitative Bewertungsmaße und ist freie Software für Forschung, Lehre und experimentelle Validierung.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="365"/>
         <source>&lt;p&gt;&lt;b&gt;Scientific Background&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set integrates several fundamental methods in image segmentation, including discrete level-set approximation (Shi &amp; Karl, 2008), region-based active contours (Chan &amp; Vese, 2001), anisotropic diffusion filtering (Perona &amp; Malik, 1990), and quantitative evaluation of segmentation results with standard overlap and distance measures.&lt;/p&gt;&lt;p&gt;These methods provide a balance between computational efficiency, topological flexibility, and rigorous segmentation assessment.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Wissenschaftlicher Hintergrund&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set vereint mehrere grundlegende Methoden der Bildsegmentierung, darunter die diskrete Level-Set-Approximation (Shi &amp; Karl, 2008), regionenbasierte Active Contours (Chan &amp; Vese, 2001), anisotrope Diffusionsfilterung (Perona &amp; Malik, 1990) sowie die quantitative Bewertung von Segmentierungsergebnissen mit gängigen Überlappungs- und Distanzmaßen.&lt;/p&gt;&lt;p&gt;Diese Methoden bieten einen Ausgleich zwischen Recheneffizienz, topologischer Flexibilität und einer strengen Bewertung der Segmentierung.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="369"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="388"/>
         <source>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This project was originally developed in 2010 within the Pattern Recognition and Image Analysis research team, Laboratory of Computer Science (LIFAT), François Rabelais University, Tours, as part of the MSc in Medical Imaging.&lt;/p&gt;&lt;p&gt;It has been modernized and extended in 2024–2026.&lt;/p&gt;&lt;p&gt;Contact: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fabien Bessy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Dieses Projekt wurde ursprünglich 2010 in der Forschungsgruppe Mustererkennung und Bildanalyse des Informatiklabors (LIFAT) der Universität François Rabelais in Tours im Rahmen des Masterstudiengangs Medizinische Bildgebung entwickelt.&lt;/p&gt;&lt;p&gt;Es wurde 2024–2026 modernisiert und erweitert.&lt;/p&gt;&lt;p&gt;Kontakt: &lt;a href=&apos;mailto:fabien.bessy@gmail.com&apos;&gt;fabien.bessy@gmail.com&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="397"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="416"/>
         <source>&lt;p&gt;&lt;b&gt;Support Fluvel Set&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set is developed and maintained as an independent research-oriented project.&lt;/p&gt;&lt;p&gt;If you find the software useful for research, teaching, or experimentation, you may support its continued development through a voluntary donation.&lt;/p&gt;&lt;p&gt;Your support helps sustain long-term maintenance, improvements, and future extensions of the project.&lt;/p&gt;&lt;p&gt;&lt;i&gt;No features are restricted. Donations are entirely optional.&lt;/i&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Fluvel Set unterstützen&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Fluvel Set wird als unabhängiges, forschungsorientiertes Projekt entwickelt und gepflegt.&lt;/p&gt;&lt;p&gt;Wenn dir die Software bei Forschung, Lehre oder Experimenten nützt, kannst du die weitere Entwicklung mit einer freiwilligen Spende unterstützen.&lt;/p&gt;&lt;p&gt;Deine Unterstützung trägt zur langfristigen Wartung, zu Verbesserungen und zu künftigen Erweiterungen des Projekts bei.&lt;/p&gt;&lt;p&gt;&lt;i&gt;Keine Funktion ist eingeschränkt. Spenden sind völlig freiwillig.&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="430"/>
         <source>Donate via PayPal</source>
         <translation>Mit PayPal spenden</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="445"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="464"/>
         <source>Overview</source>
         <translation>Übersicht</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="446"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="465"/>
         <source>Scientific</source>
         <translation>Wissenschaft</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="466"/>
         <source>Author</source>
         <translation>Autor</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="467"/>
         <source>Technical</source>
         <translation>Technik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="468"/>
         <source>Support</source>
         <translation>Unterstützung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="600"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="619"/>
         <source>Technical information</source>
         <translation>Technische Informationen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="607"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="626"/>
         <source>Application</source>
         <translation>Anwendung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="611"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="630"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="614"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="633"/>
         <source>Configuration directory</source>
         <translation>Konfigurationsverzeichnis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="628"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="647"/>
         <source>Image format support is provided by Qt image format plugins.</source>
         <translation>Die Unterstützung von Bildformaten erfolgt über die Bildformat-Plugins von Qt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="629"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="648"/>
         <source>Available formats depend on the Qt installation and platform.</source>
         <translation>Die verfügbaren Formate hängen von der Qt-Installation und der Plattform ab.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="538"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="634"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
         <source>Read</source>
         <translation>Lesen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="540"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="635"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="559"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="654"/>
         <source>Write</source>
         <translation>Schreiben</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="653"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="672"/>
         <source>Media sources</source>
         <translation>Medienquellen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="657"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="676"/>
         <source>Media source support is provided by Fluvel Set and Qt Multimedia.</source>
         <translation>Die Unterstützung von Medienquellen erfolgt über Fluvel Set und Qt Multimedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="658"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="677"/>
         <source>Available features depend on the platform and multimedia backend.</source>
         <translation>Die verfügbaren Funktionen hängen von der Plattform und dem Multimedia-Backend ab.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="674"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="693"/>
         <source>Local video files</source>
         <translation>Lokale Videodateien</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="682"/>
         <source>Camera devices</source>
         <translation>Kameras</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="678"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="697"/>
         <source>Video codecs: %1</source>
         <translation>Videocodecs: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="679"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
         <source>Audio codecs: %1</source>
         <translation>Audiocodecs: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="680"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="699"/>
         <source>File formats: %1</source>
         <translation>Dateiformate: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="517"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="685"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="536"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="704"/>
         <source>Video export</source>
         <translation>Videoexport</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="689"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="708"/>
         <source>Video export support is provided by FFmpeg.</source>
         <translation>Der Videoexport erfolgt über FFmpeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="690"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="709"/>
         <source>Available encoders depend on the FFmpeg build bundled with the application, the platform, and available hardware.</source>
         <translation>Die verfügbaren Encoder hängen von dem in der Anwendung enthaltenen FFmpeg-Build, der Plattform und der verfügbaren Hardware ab.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="698"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="717"/>
         <source>Encoders</source>
         <translation>Encoder</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="710"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="729"/>
         <source>Environment</source>
         <translation>Umgebung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="713"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="732"/>
         <source>Qt (runtime)</source>
         <translation>Qt (Laufzeit)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="720"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="739"/>
         <source>Package</source>
         <translation>Paket</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="722"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="730"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="749"/>
         <source>Build</source>
         <translation>Build</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="740"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="759"/>
         <source>Git commit</source>
         <translation>Git-Commit</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="741"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="760"/>
         <source>Build type</source>
         <translation>Build-Typ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="742"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="761"/>
         <source>Build origin</source>
         <translation>Build-Herkunft</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="743"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="762"/>
         <source>Build date (UTC)</source>
         <translation>Build-Datum (UTC)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="744"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="763"/>
         <source>Qt (build)</source>
         <translation>Qt (Build)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="745"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="764"/>
         <source>Compiler</source>
         <translation>Compiler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="746"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="765"/>
         <source>CMake</source>
         <translation>CMake</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="757"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="776"/>
         <source>Build fingerprint</source>
         <translation>Build-Fingerabdruck</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="551"/>
         <source>Volumes are read by Fluvel Set, and a segmentation can be written as a mask. Image series and folders use the image formats above.</source>
         <translation>Volumen werden von Fluvel Set gelesen, und eine Segmentierung kann als Maske geschrieben werden. Bildserien und Ordner verwenden die oben genannten Bildformate.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="541"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="560"/>
         <source>masks only (8 bits per voxel)</source>
         <translation>nur Masken (8 Bit pro Voxel)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="539"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="558"/>
         <source>raw (sizes asked)</source>
         <translation>roh (Abmessungen werden abgefragt)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="543"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="562"/>
         <source>Voxel types</source>
         <translation>Voxeltypen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="544"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="563"/>
         <source>is converted to float32</source>
         <translation>wird in float32 umgewandelt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
         <source>Compressed (gzip)</source>
         <translation>Komprimiert (gzip)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="548"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="555"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="567"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="574"/>
         <source>supported</source>
         <translation>unterstützt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="550"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="569"/>
         <source>not supported (zlib not found at build time)</source>
         <translation>nicht unterstützt (zlib beim Kompilieren nicht gefunden)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="514"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="533"/>
         <source>3D rendering</source>
         <translation>3D-Darstellung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
         <source>available</source>
         <translation>verfügbar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="473"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="492"/>
         <source>not available in this build</source>
         <translation>in dieser Version nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="510"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="529"/>
         <source>Features</source>
         <translation>Funktionen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="622"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="641"/>
         <source>Formats</source>
         <translation>Formate</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="513"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="532"/>
         <source>Volume session</source>
         <translation>Volumensitzung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="534"/>
         <source>Camera source</source>
         <translation>Kameraquelle</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="516"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="535"/>
         <source>Media source</source>
         <translation>Medienquelle</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="624"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="643"/>
         <source>Images</source>
         <translation>Bilder</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="528"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="547"/>
         <source>Volumes</source>
         <translation>Volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="557"/>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="644"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="576"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="663"/>
         <source>not supported (GDCM not found at build time)</source>
         <translation>nicht unterstützt (GDCM beim Kompilieren nicht gefunden)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/about_dialog.cpp" line="642"/>
+        <location filename="../src/app/ui/windows/about_dialog.cpp" line="661"/>
         <source>supported (reduced mode, shown in 8 bits)</source>
         <translation>unterstützt (reduzierter Modus, in 8 Bit angezeigt)</translation>
     </message>
@@ -1233,111 +1238,111 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageController</name>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="85"/>
+        <location filename="../src/app/core/image_controller.cpp" line="88"/>
         <source>Unsupported image format.</source>
         <translation>Nicht unterstütztes Bildformat.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="123"/>
+        <location filename="../src/app/core/image_controller.cpp" line="124"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>Die Dateiendung des Bildes weicht vom erkannten Format ab: .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="131"/>
+        <location filename="../src/app/core/image_controller.cpp" line="132"/>
         <source>Failed to load image: %1</source>
         <translation>Das Bild konnte nicht geladen werden: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="106"/>
-        <location filename="../src/app/core/image_controller.cpp" line="137"/>
+        <location filename="../src/app/core/image_controller.cpp" line="108"/>
+        <location filename="../src/app/core/image_controller.cpp" line="138"/>
         <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
         <translation>Das Bild hat mehr als 8 Bit pro Kanal: Es wird in 8 Bit umgewandelt.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="353"/>
+        <location filename="../src/app/core/image_controller.cpp" line="354"/>
         <source>n/a</source>
         <translation>k. A.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="371"/>
+        <location filename="../src/app/core/image_controller.cpp" line="372"/>
         <source>Step: %1
 </source>
         <translation>Schritt: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="372"/>
+        <location filename="../src/app/core/image_controller.cpp" line="373"/>
         <source>State: %1
 </source>
         <translation>Status: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="375"/>
+        <location filename="../src/app/core/image_controller.cpp" line="376"/>
         <source>Reason: %1
 </source>
         <translation>Grund: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="377"/>
+        <location filename="../src/app/core/image_controller.cpp" line="378"/>
         <source>Reason: 
 </source>
         <translation>Grund: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="381"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>Mean in: %1
 </source>
         <translation>Innerer Mittelwert: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="383"/>
+        <location filename="../src/app/core/image_controller.cpp" line="384"/>
         <source>Mean out: %1
 </source>
         <translation>Äußerer Mittelwert: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="390"/>
+        <location filename="../src/app/core/image_controller.cpp" line="391"/>
         <source>Hausdorff: —
 </source>
         <translation>Hausdorff: —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="392"/>
+        <location filename="../src/app/core/image_controller.cpp" line="393"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1 %
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="395"/>
+        <location filename="../src/app/core/image_controller.cpp" line="396"/>
         <source>Compute time: %1 s
 </source>
         <translation>Berechnungszeit: %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="442"/>
-        <location filename="../src/app/core/image_controller.cpp" line="456"/>
-        <location filename="../src/app/core/image_controller.cpp" line="458"/>
+        <location filename="../src/app/core/image_controller.cpp" line="443"/>
+        <location filename="../src/app/core/image_controller.cpp" line="457"/>
+        <location filename="../src/app/core/image_controller.cpp" line="459"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Geschwindigkeit: %1 It/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="443"/>
-        <location filename="../src/app/core/image_controller.cpp" line="460"/>
+        <location filename="../src/app/core/image_controller.cpp" line="444"/>
+        <location filename="../src/app/core/image_controller.cpp" line="461"/>
         <source>Contour: %1 pts</source>
         <translation>Kontur: %1 Pkt.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="103"/>
+        <location filename="../src/app/core/image_controller.cpp" line="105"/>
         <source>This DICOM file holds several images: only the first one is shown.</source>
         <translation>Diese DICOM-Datei enthält mehrere Bilder: Es wird nur das erste angezeigt.</translation>
     </message>
@@ -1472,59 +1477,59 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="105"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1098"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1107"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="106"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1100"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
         <source>Run the active contour.</source>
         <translation>Die aktive Kontur ausführen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1115"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
         <source>Resume the active contour execution.</source>
         <translation>Die Ausführung der aktiven Kontur fortsetzen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="116"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="120"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1133"/>
         <source>Step</source>
         <translation>Schritt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1135"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Die aktive Kontur um eine Iteration weiterentwickeln.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="128"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1132"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="132"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1141"/>
         <source>Converge</source>
         <translation>Konvergieren</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1135"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="133"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1144"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Bis zum Ende ausführen, ohne Zwischenschritte anzuzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="199"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="203"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -1533,189 +1538,189 @@ or choose File → Open</source>
 oder Datei → Öffnen wählen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="264"/>
         <source>&amp;Image</source>
         <translation>&amp;Bild</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="261"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="269"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="273"/>
         <source>Switch to the image session.</source>
         <translation>Zur Bildsitzung wechseln.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
         <source>Vo&amp;lume</source>
         <translation>Vo&amp;lumen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="287"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
         <source>Ctrl+Shift+V</source>
         <translation>Strg+Umschalt+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="295"/>
         <source>Open a volume session.</source>
         <translation>Eine Volumensitzung öffnen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="298"/>
         <source>&amp;Quit</source>
         <translation>&amp;Beenden</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="302"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="306"/>
         <source>&amp;Open...</source>
         <translation>&amp;Öffnen...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="356"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
         <source>&amp;Histogram</source>
         <translation>&amp;Histogramm</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>Das Histogramm des angezeigten Bildes anzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="332"/>
         <source>&amp;About</source>
         <translation>&amp;Über</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="405"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="414"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>Die Aufzeichnung automatisch starten, wenn die Verarbeitung beginnt.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="896"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="905"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="305"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
         <source>Supported image formats: %1</source>
         <translation>Unterstützte Bildformate: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="272"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
         <source>&amp;Video</source>
         <translation>&amp;Video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="274"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="278"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="282"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
         <source>Open a video session.</source>
         <translation>Eine Videositzung öffnen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="354"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="358"/>
         <source>Clear recent files</source>
         <translation>Zuletzt verwendete Dateien löschen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="333"/>
         <source>Application information, license and home page.</source>
         <translation>Anwendungsinformationen, Lizenz und Startseite.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="339"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="343"/>
         <source>&amp;Session</source>
         <translation>&amp;Sitzung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="354"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="364"/>
         <source>&amp;Help</source>
         <translation>&amp;Hilfe</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="718"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="727"/>
         <source>Open Image</source>
         <translation>Bild öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="975"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="984"/>
         <source>Information</source>
         <translation>Information</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="875"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="884"/>
         <source>Opened image: %1</source>
         <translation>Bild geöffnet: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="920"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="929"/>
         <source>Gray</source>
         <translation>Grau</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1092"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1101"/>
         <source>Restart</source>
         <translation>Zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1094"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1103"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Die aktive Kontur auf ihren Anfangszustand zurücksetzen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="149"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1118"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1111"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1120"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Die Ausführung anhalten und den aktuellen Zustand anzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="968"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="977"/>
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="575"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="584"/>
         <source>No segmentation available.</source>
         <translation>Keine Segmentierung verfügbar.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
         <source>&amp;Compare masks...</source>
         <translation>Masken &amp;vergleichen...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="314"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>Vergleicht zwei Masken (zum Beispiel eine Segmentierung und eine Referenz) anhand des Dice-Koeffizienten und der Abstände zwischen ihren Konturen.</translation>
     </message>
@@ -3373,17 +3378,17 @@ Möglicherweise wurde der Stream der Quelle angehalten oder ist nicht mehr verf�
 <context>
     <name>fluvel::VolumeController</name>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="345"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="368"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="421"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="346"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="369"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="422"/>
         <source>No supported image found in this folder.</source>
         <translation>In diesem Ordner wurde kein unterstütztes Bild gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="555"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="580"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="612"/>
-        <location filename="../src/app/features/volume/volume_controller.cpp" line="630"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="556"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="581"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_controller.cpp" line="631"/>
         <source>No segmentation available.</source>
         <translation>Keine Segmentierung verfügbar.</translation>
     </message>
@@ -3968,332 +3973,332 @@ Mausrad: zoomen. Mittlere Taste ziehen: verschieben. Rechte Taste ziehen: Kontra
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="325"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="326"/>
         <source>Axial</source>
         <translation>Axial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="326"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="327"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="329"/>
         <source>Sagittal</source>
         <translation>Sagittal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="333"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="334"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="336"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>Maximumintensitätsprojektion: der größte Wert entlang jeder Voxelzeile.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="347"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="348"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="374"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1779"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="375"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1780"/>
         <source>Intensity window</source>
         <translation>Intensitätsfenster</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="557"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="558"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>Die 3D-Ansicht kann dieses Volumen nicht darstellen: Stattdessen wird die MIP angezeigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="562"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="563"/>
         <source>&amp;Display panel</source>
         <translation>&amp;Anzeigepanel</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="573"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="574"/>
         <source>&amp;View</source>
         <translation>&amp;Ansicht</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="587"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="588"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Zoom der Schnitte koppeln</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="590"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="591"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Das Zoomen einer Schnittansicht zoomt die beiden anderen auf die gleiche Weise.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="602"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="603"/>
         <source>Open image &amp;series...</source>
         <translation>&amp;Bildserie öffnen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="606"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Mehrere Bilder (oder ein mehrseitiges TIFF) als Volumen laden, ein Bild pro Schnitt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="607"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="608"/>
         <source>Open &amp;folder...</source>
         <translation>&amp;Ordner öffnen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="611"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="612"/>
         <source>Open &amp;volume file...</source>
         <translation>&amp;Volumendatei öffnen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="638"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="639"/>
         <source>Clear recent files</source>
         <translation>Zuletzt verwendete Dateien löschen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="776"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="777"/>
         <source>Open volume file</source>
         <translation>Volumendatei öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="938"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="939"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Volumen geladen: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="230"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="231"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (Demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="977"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1141"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="978"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1142"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="978"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1142"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="979"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1143"/>
         <source>Run the active contour.</source>
         <translation>Die aktive Kontur ausführen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="981"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1157"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="982"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1158"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="984"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1158"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="985"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1159"/>
         <source>Resume the active contour execution.</source>
         <translation>Die Ausführung der aktiven Kontur fortsetzen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="988"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Step</source>
         <translation>Schritt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="988"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="989"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Die aktive Kontur um eine Iteration weiterentwickeln.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="995"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="996"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
         <source>Converge</source>
         <translation>Konvergieren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="996"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Bis zum Ende ausführen, ohne Zwischenschritte anzuzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1146"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
         <source>Restart</source>
         <translation>Zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1002"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1152"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1153"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1030"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1031"/>
         <source>Segmentation</source>
         <translation>Segmentierung</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1619"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1634"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1635"/>
         <source>Preparing the segmentation...</source>
         <translation>Segmentierung wird vorbereitet...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1148"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Die aktive Kontur auf ihren Anfangszustand zurücksetzen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1153"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1154"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Die Ausführung anhalten und den aktuellen Zustand anzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="616"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="617"/>
         <source>Open &amp;raw volume...</source>
         <translation>&amp;Rohvolumen öffnen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="194"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="195"/>
         <source>Volume</source>
         <translation>Volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1699"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1700"/>
         <source>Iteration %1</source>
         <translation>Iteration %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1703"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1704"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Iteration %1 (%2), %3 s, Mittelwert innen %4, Mittelwert außen %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1625"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
         <source>Segmentation failed: %1</source>
         <translation>Segmentierung fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="619"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Lädt eine Rohdatei mit Voxeln. Größen und Voxeltyp werden abgefragt, da die Datei sie nicht enthält.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="629"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="630"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="684"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="685"/>
         <source>Images (%1)</source>
         <translation>Bilder (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="688"/>
         <source>Open image series</source>
         <translation>Bildserie öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="711"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="712"/>
         <source>Open folder</source>
         <translation>Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="820"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1517"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1537"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1551"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="821"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1518"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1538"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1552"/>
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="801"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="802"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Rohvolumen (*.raw *.bin *.vol *.img *.dat);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="804"/>
         <source>Open raw volume</source>
         <translation>Rohvolumen öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="870"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="871"/>
         <source>Loading the volume...</source>
         <translation>Volumen wird geladen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="870"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="871"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1798"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1799"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Wert: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="650"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="651"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>Segmentierung (Maske) &amp;exportieren...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="653"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Speichert das Innere der Oberfläche als Volumen (1 innen, 0 außen) mit der Geometrie des geladenen Volumens.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1491"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1492"/>
         <source>Export segmentation</source>
         <translation>Segmentierung exportieren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1517"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1518"/>
         <source>This version cannot write compressed files.</source>
         <translation>Diese Version kann keine komprimierten Dateien schreiben.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1541"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1542"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentierung exportiert: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1258"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1259"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Die Aufzeichnung automatisch starten, wenn die Segmentierung beginnt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="660"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="661"/>
         <source>&amp;Compare masks...</source>
         <translation>Masken &amp;vergleichen...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="662"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="663"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>Vergleicht zwei Masken (zum Beispiel eine Segmentierung und eine Referenz) mit dem Dice-Koeffizienten und den Abständen zwischen ihren Oberflächen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="666"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="667"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="404"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="405"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>Intensitätsfenster: die Breite (W) und die Mitte (L, Level) des Wertebereichs, der von Schwarz bis Weiß dargestellt wird.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="609"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="610"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>Alle Bilder eines Ordners (oder die DICOM-Serie eines Ordners) als Volumen laden.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="614"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>Lädt ein Volumen, das als NRRD-, MetaImage-, NIfTI- oder DICOM-Datei gespeichert ist und seine Größen und seinen Voxeltyp selbst beschreibt.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="772"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="773"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>Volumen: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;Alle Dateien (*)</translation>
     </message>
