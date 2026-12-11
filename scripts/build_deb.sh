@@ -56,7 +56,7 @@ while [ $# -gt 0 ]; do
 done
 
 REQUIRED_PACKAGES=(
-    build-essential cmake dpkg-dev
+    build-essential cmake dpkg-dev file
     qt6-base-dev qt6-base-private-dev qt6-svg-dev qt6-tools-dev qt6-l10n-tools
     qt6-multimedia-dev qt6-shadertools-dev
     libavformat-dev libavcodec-dev libavutil-dev libswscale-dev
