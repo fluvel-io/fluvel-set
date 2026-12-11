@@ -36,6 +36,9 @@ set(FLUVEL_LOCAL_DEFAULT_UNITY OFF)
 set(FLUVEL_LOCAL_DEFAULT_ASAN OFF)
 set(FLUVEL_LOCAL_DEFAULT_TSAN OFF)
 
+# ON to develop the QML user interface on the desktop (Kirigami, video session only)
+set(FLUVEL_LOCAL_DEFAULT_QML_UI OFF)
+
 # =========================
 # Video export option
 # =========================
@@ -75,17 +78,22 @@ option(FLUVEL_BUILD_TESTS
        OFF)
 
 include(cmake/fluvel_platforms.cmake)
+include(cmake/fluvel_build_config.cmake)
 
 # =========================
 # User interface
 # =========================
 
 # The QML user interface (Kirigami) has the video session only, for now. It is the default on
-# Android and iOS; on the desktop it can be built to develop it, in place of the widgets one.
+# Android and iOS; the desktop builds the widgets one, in the CI and in the packages, unless
+# FLUVEL_LOCAL_DEFAULT_QML_UI asks for the QML one, to develop it. An explicit value
+# (-DFLUVEL_ENABLE_QML_UI=..., or the CMake settings of Qt Creator) always wins.
 if(FLUVEL_PLATFORM_MOBILE)
     set(FLUVEL_DEFAULT_QML_UI ON)
-else()
+elseif(FLUVEL_IS_CI)
     set(FLUVEL_DEFAULT_QML_UI OFF)
+else()
+    set(FLUVEL_DEFAULT_QML_UI ${FLUVEL_LOCAL_DEFAULT_QML_UI})
 endif()
 
 option(FLUVEL_ENABLE_QML_UI
@@ -98,7 +106,6 @@ if(FLUVEL_ENABLE_QML_UI AND FLUVEL_ENABLE_VOLUME_SESSION)
     message(STATUS "QML user interface: the volume session is not available, it is disabled")
     set(FLUVEL_ENABLE_VOLUME_SESSION OFF)
 endif()
-include(cmake/fluvel_build_config.cmake)
 
 option(FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES
        "Fail the configuration when a wanted optional dependency (Qt Multimedia, FFmpeg, QRhi, zlib, \
