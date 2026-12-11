@@ -66,6 +66,17 @@ jobs:
           pip install conan==2.31.2
           conan --version
 
+      # The Conan packages built from source (FFmpeg alone takes about 20
+      # minutes). The key changes with the lockfile, the options or the profile;
+      # the previous cache is then restored and only what changed is rebuilt.
+      - name: Cache Conan packages
+        uses: actions/cache@v5
+        with:
+          path: C:/Users/runneradmin/.conan2/p
+          key: conan-windows-${{ hashFiles('conan.lock', 'conanfile.txt', '.github/conan/windows-msvc') }}
+          restore-keys: |
+            conan-windows-
+
       - name: Setup Conan
         shell: pwsh
         run: |
@@ -85,6 +96,12 @@ jobs:
             --deployer=.github/conan/licenses_deployer.py `
             --deployer-folder=build/conan `
             -s build_type=Release
+
+      # Keep only the packages in the cache: their build and source folders
+      # are large and are not needed again.
+      - name: Clean the Conan build folders
+        shell: pwsh
+        run: conan cache clean "*" --build --source --download --temp
 
       # When a Conan package fails to build with autotools (FFmpeg), the reason is
       # in its config.log, not in the output of conan install.
