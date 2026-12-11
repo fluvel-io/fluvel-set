@@ -96,13 +96,17 @@ From a clone of the repository, `pip install .` builds the package from source
 
 ## 📚 Documentation
 
-The online documentation is generated automatically from the source code
-and follows the latest development version.
+The [documentation site](https://fluvel-io.github.io/fluvel-set/docs/) is generated from the
+source code of the `release` branch, again at each change of the code or of the documentation:
+it follows the latest development version. The branch and the commit it was generated from are
+given at the bottom of each page.
 
-Documentation is versioned and tied to specific commits
-for reproducibility and long-term experimentation.
+The documentation of another version is generated locally, from a clone of the repository at
+that version (see [Build a given version](#build-a-given-version)):
 
-[Documentation site](https://fluvel-io.github.io/fluvel-set/docs/)
+```bash
+scripts/generate_docs.sh
+```
 
 ---
 
