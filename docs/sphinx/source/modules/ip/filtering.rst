@@ -29,6 +29,23 @@ Pattern Recognition Letters,
 13(7):517–521, 1992.
 
 
+Median Filter in Constant Time
+------------------------------
+
+For large kernels, the median filter follows the algorithm of Perreault and
+Hébert: the histograms of the columns are kept from one line to the next, so the
+cost per pixel does not depend on the radius of the kernel.
+
+.. raw:: html
+
+   <div class="fluvel-figure">
+     <a href="../../_static/median_perreault.svg" target="_blank">
+       <img src="../../_static/median_perreault.svg" alt="Median filter in constant time"
+            style="max-width:900px; width:100%; height:auto;">
+     </a>
+   </div>
+
+
 Related Components
 ------------------
 
