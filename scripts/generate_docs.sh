@@ -67,6 +67,20 @@ if [ ! -d "$DOXYGEN_XML_DIR" ]; then
     exit 1
 fi
 
+# The branch and the commit the pages are generated from, shown at the bottom
+# of each page (conf.py). The workflow checks out the branch by its name; a
+# local clone can be on a detached commit or have changes not committed.
+FLUVEL_DOCS_COMMIT="$(git rev-parse HEAD 2> /dev/null || true)"
+FLUVEL_DOCS_BRANCH="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD 2> /dev/null || true)}"
+if [ "$FLUVEL_DOCS_BRANCH" = "HEAD" ]; then
+    FLUVEL_DOCS_BRANCH=""
+fi
+FLUVEL_DOCS_MODIFIED=0
+if [ -n "$FLUVEL_DOCS_COMMIT" ] && ! git diff --quiet HEAD; then
+    FLUVEL_DOCS_MODIFIED=1
+fi
+export FLUVEL_DOCS_COMMIT FLUVEL_DOCS_BRANCH FLUVEL_DOCS_MODIFIED
+
 echo "🌐 Building Sphinx documentation..."
 
 "${VENV}/bin/sphinx-build" -E -a -b html "$SPHINX_SOURCE" "$OUTPUT"

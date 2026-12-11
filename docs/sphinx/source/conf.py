@@ -9,7 +9,22 @@
 project = 'Fluvel Set'
 copyright = '2026, Fabien Bessy'
 author = 'Fabien Bessy'
-release = '0.1'
+
+# The source the pages are generated from, given by scripts/generate_docs.sh
+# and shown at the bottom of each page (_templates/layout.html).
+import datetime
+import os
+
+_commit = os.environ.get("FLUVEL_DOCS_COMMIT", "")
+
+html_context = {
+    "fluvel_branch": os.environ.get("FLUVEL_DOCS_BRANCH", ""),
+    "fluvel_commit": _commit,
+    "fluvel_commit_short": _commit[:7],
+    "fluvel_commit_url": f"https://github.com/fluvel-io/fluvel-set/commit/{_commit}",
+    "fluvel_modified": os.environ.get("FLUVEL_DOCS_MODIFIED") == "1",
+    "fluvel_built": datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC"),
+}
 
 html_show_sphinx = False
 html_show_copyright = False
