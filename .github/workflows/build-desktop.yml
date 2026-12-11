@@ -79,6 +79,18 @@ jobs:
             --deployer-folder=build/conan `
             -s build_type=Release
 
+      # When a Conan package fails to build with autotools (FFmpeg), the reason is
+      # in its config.log, not in the output of conan install.
+      - name: Show the configure logs of failed Conan builds
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem "$env:USERPROFILE\.conan2\p\b" -Recurse -Filter config.log -ErrorAction SilentlyContinue |
+            ForEach-Object {
+              Write-Host "===== $($_.FullName)"
+              Get-Content $_.FullName -Tail 120
+            }
+
       - name: Inspect Conan FFmpeg CMake files
         shell: pwsh
         run: |
