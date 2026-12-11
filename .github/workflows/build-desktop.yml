@@ -44,12 +44,7 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
-      - name: Cache Qt
-        uses: actions/cache@v5
-        with:
-          path: C:/Users/runneradmin/Qt
-          key: qt-windows-6.9.3
-
+      # The action keeps Qt in a cache of its own, where it installs it.
       - name: Setup Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -58,6 +53,7 @@ jobs:
           target: 'desktop'
           arch: 'win64_msvc2022_64'
           modules: 'qtmultimedia qtshadertools'
+          cache: true
 
       - name: Install Conan
         shell: pwsh
@@ -282,6 +278,7 @@ jobs:
           host: 'mac'
           target: 'desktop'
           modules: 'qtmultimedia qtshadertools'
+          cache: true
 
       - name: Install FFmpeg
         run: brew install ffmpeg gdcm pkg-config ninja
