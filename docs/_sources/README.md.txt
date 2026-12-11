@@ -123,8 +123,9 @@ scripts/generate_docs.sh
 
 ## 🧠 Overview
 
-Fluvel Set is a research-oriented segmentation platform for images,
-real-time video and 3D volumes, focused on region-based active contour methods.
+Fluvel Set is a segmentation platform for images, real-time video and 3D volumes,
+focused on region-based active contour methods. It can follow the contour evolution
+step by step, which makes it suited to research as well as to teaching.
 
 The project emphasizes:
 
