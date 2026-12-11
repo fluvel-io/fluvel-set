@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="899" height="479" rx="14" fill="#ffffff" stroke="#e5e5ea"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<text x="32" y="40" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="start">The two cycles</text>
+<text x="32" y="62" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Cycle 1 follows the image; cycle 2 smooths the contour. They alternate until the contour stops moving.</text>
+<rect x="32" y="88" width="150" height="22" rx="4" fill="#5856d6"/>
+<text x="107" y="103" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">Na iterations</text>
+<rect x="184" y="88" width="58" height="22" rx="4" fill="#34c759"/>
+<text x="213" y="103" font-size="11.5" font-weight="600" fill="#0f3d1c" text-anchor="middle">Ns</text>
+<rect x="250" y="88" width="150" height="22" rx="4" fill="#5856d6"/>
+<text x="325" y="103" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">Na iterations</text>
+<rect x="402" y="88" width="58" height="22" rx="4" fill="#34c759"/>
+<text x="431" y="103" font-size="11.5" font-weight="600" fill="#0f3d1c" text-anchor="middle">Ns</text>
+<rect x="468" y="88" width="150" height="22" rx="4" fill="#5856d6"/>
+<text x="543" y="103" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">Na iterations</text>
+<rect x="620" y="88" width="58" height="22" rx="4" fill="#34c759"/>
+<text x="649" y="103" font-size="11.5" font-weight="600" fill="#0f3d1c" text-anchor="middle">Ns</text>
+<text x="690" y="103" font-size="14" font-weight="400" fill="#6e6e73" text-anchor="start">…</text>
+<rect x="60" y="150" width="330" height="150" rx="12" fill="#ffffff" stroke="#5856d6" stroke-width="2"/>
+<path d="M60,162 a12,12 0 0 1 12,-12 h306 a12,12 0 0 1 12,12 v24 h-330 z" fill="#5856d6"/>
+<text x="76" y="174" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Cycle 1: data</text>
+<text x="76" y="208" font-size="12.5" font-weight="600" fill="#1d1d1f" text-anchor="start">Speed F = Fd, from the image</text>
+<text x="76" y="227" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">for example the Chan–Vese model</text>
+<text x="76" y="246" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">an iteration = switch in, then switch out</text>
+<text x="76" y="265" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Na iterations (30 by default)</text>
+<rect x="510" y="150" width="330" height="150" rx="12" fill="#ffffff" stroke="#34c759" stroke-width="2"/>
+<path d="M510,162 a12,12 0 0 1 12,-12 h306 a12,12 0 0 1 12,12 v24 h-330 z" fill="#34c759"/>
+<text x="526" y="174" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Cycle 2: smoothing</text>
+<text x="526" y="208" font-size="12.5" font-weight="600" fill="#1d1d1f" text-anchor="start">Speed F = Fint, majority vote in a disk</text>
+<text x="526" y="227" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">does not depend on the image</text>
+<text x="526" y="246" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">an iteration = switch in, then switch out</text>
+<text x="526" y="265" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Ns iterations (3 by default)</text>
+<path d="M390,190 C440,175 460,175 508,190" fill="none" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+<text x="450" y="170" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="middle">after Na iterations</text>
+<path d="M508,265 C460,280 440,280 392,265" fill="none" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+<text x="450" y="300" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="middle">after Ns iterations,</text>
+<text x="450" y="316" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="middle">if the contour still moves</text>
+<rect x="600" y="390" width="150" height="44" rx="22" fill="#1d1d1f"/>
+<text x="675" y="417" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Stop</text>
+<path d="M225,300 L225,412 L598,412" fill="none" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+<text x="240" y="330" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">no point of Lin or Lout moved,</text>
+<text x="240" y="346" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">or the iteration limit is reached</text>
+<text x="240" y="368" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">(a last cycle 2 smooths the result)</text>
+<path d="M675,300 L675,388" fill="none" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+<text x="690" y="340" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">the contour barely moved</text>
+<text x="690" y="356" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">since the previous check</text>
+<text x="690" y="372" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">(Hausdorff distance)</text>
+</svg>

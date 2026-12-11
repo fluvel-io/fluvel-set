@@ -338,6 +338,37 @@ pip install "fluvel-set[examples]"   # adds OpenCV, used by the example scripts<
 
   </section>
 
+  <section class="how-section">
+
+    <h2>How It Works</h2>
+
+    <p>
+      Fluvel Set follows the fast two-cycle algorithm of Shi and Karl. Instead of
+      solving a partial differential equation, it represents the contour by two
+      lists of pixels and moves it one pixel at a time: the cost depends on the
+      length of the contour, not on the size of the image, which makes the
+      segmentation fast enough for real-time video.
+    </p>
+
+    <figure class="how-figure">
+      <img src="assets/figures/level_set_lists.svg"
+           alt="The contour as two lists of pixels, Lin and Lout" loading="lazy">
+    </figure>
+
+    <figure class="how-figure">
+      <img src="assets/figures/level_set_switch.svg"
+           alt="One half step: switch in, then elimination of redundant points" loading="lazy">
+    </figure>
+
+    <p class="how-more">
+      <a href="https://fluvel-io.github.io/fluvel-set/docs/modules/ip/segmentation.html#how-it-works"
+         target="_blank" rel="noopener noreferrer">
+        The two cycles, the smoothing and the Chan–Vese speed in the documentation →
+      </a>
+    </p>
+
+  </section>
+
   <section class="architecture-section">
 
     <h2>Architecture Overview</h2>
