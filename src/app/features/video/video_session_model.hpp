@@ -157,6 +157,14 @@ public:
      */
     Q_INVOKABLE bool openStream(const QString& text);
 
+    /**
+     * @brief Start the camera at the launch of the application, on Android and iOS only.
+     *
+     * A phone is expected to show the camera at once; a desktop does not switch a webcam
+     * on unasked. Called once the interface is shown.
+     */
+    void startAutomatically();
+
     /// Pause or resume a video file; does nothing for a camera.
     Q_INVOKABLE void togglePause();
 

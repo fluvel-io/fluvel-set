@@ -46,6 +46,9 @@ int runVideoQmlApp(QApplication& app)
                 []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
 
             engine->loadFromModule("FluvelSet", "Main");
+
+            // The view is connected by now: the first frames are shown.
+            session->startAutomatically();
         });
 
     const int code = QApplication::exec();

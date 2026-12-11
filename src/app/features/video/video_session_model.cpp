@@ -406,6 +406,14 @@ void VideoSessionModel::start()
     controller_->start(sourceConfig());
 }
 
+void VideoSessionModel::startAutomatically()
+{
+#ifdef FLUVEL_PLATFORM_MOBILE
+    if (cameraAvailable() && state_ == State::Stopped)
+        useCamera();
+#endif
+}
+
 void VideoSessionModel::stop()
 {
     restarting_ = false;
