@@ -396,27 +396,20 @@ Item {
         onClicked: page.requestDisplay()
     }
 
-    // Left: change of camera, or back to the camera after a video.
+    // Left: change of camera, or back to the camera after a video. Two buttons: the half
+    // turns of the first one must not apply to the icon of the second.
     RoundIconButton {
-        id: cameraButton
-
         property bool turned: false
 
         anchors.left: parent.left
         anchors.verticalCenter: startButton.verticalCenter
         anchors.leftMargin: Kirigami.Units.largeSpacing
-        visible: page.controlsVisible && VideoSession.cameraAvailable
-                 && (page.mediaSource || VideoSession.cameraNames.length > 1)
-        iconPath: page.mediaSource ? "actions/camera-video-symbolic"
-                                   : "actions/camera-switch-symbolic"
+        visible: page.controlsVisible && VideoSession.cameraAvailable && !page.mediaSource
+                 && VideoSession.cameraNames.length > 1
+        iconPath: "actions/camera-switch-symbolic"
         iconRotation: turned ? 180 : 0
-        label: page.mediaSource ? qsTr("Camera") : qsTr("Switch camera")
+        label: qsTr("Switch camera")
         onClicked: {
-            if (page.mediaSource) {
-                VideoSession.useCamera();
-                return;
-            }
-
             // Not disabled during a change: the greyed icon would hide its own rotation.
             if (page.switchingCamera)
                 return;
@@ -424,6 +417,16 @@ Item {
             turned = !turned;
             page.switchCamera();
         }
+    }
+
+    RoundIconButton {
+        anchors.left: parent.left
+        anchors.verticalCenter: startButton.verticalCenter
+        anchors.leftMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible && VideoSession.cameraAvailable && page.mediaSource
+        iconPath: "actions/camera-video-symbolic"
+        label: qsTr("Camera")
+        onClicked: VideoSession.useCamera()
     }
 
     RoundIconButton {
