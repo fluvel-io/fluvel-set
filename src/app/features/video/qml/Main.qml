@@ -13,6 +13,11 @@ Kirigami.ApplicationWindow {
 
     // Indigo of Fluvel Set.
     readonly property color accentColor: "#5856d6"
+    // The same hue, lighter, to be read on a dark surface.
+    readonly property color darkAccentColor: "#b4b2ff"
+    // Accent of what follows the theme of the user.
+    readonly property color themeAccentColor: Material.theme === Material.Dark ? darkAccentColor
+                                                                               : accentColor
 
     property bool settingsOpen: false
     property bool displayOpen: false
@@ -24,15 +29,16 @@ Kirigami.ApplicationWindow {
     height: 800
     visible: true
 
-    Kirigami.Theme.highlightColor: accentColor
+    Kirigami.Theme.highlightColor: themeAccentColor
     Material.theme: Material.System
-    Material.accent: accentColor
+    Material.accent: themeAccentColor
 
     Item {
         anchors.fill: parent
         clip: true
 
         VideoPage {
+            Material.accent: root.darkAccentColor
             anchors.fill: parent
             settingsOpen: root.settingsOpen
             displayOpen: root.displayOpen
@@ -45,8 +51,10 @@ Kirigami.ApplicationWindow {
         DisplayPanel {
             id: displayPanel
 
+            // Material lightens this accent itself for the switches, not for the sliders.
             Material.accent: root.accentColor
             Kirigami.Theme.highlightColor: root.accentColor
+            sliderColor: root.darkAccentColor
             anchors.left: parent.left
             anchors.right: parent.right
             height: Math.round(parent.height * 0.5)

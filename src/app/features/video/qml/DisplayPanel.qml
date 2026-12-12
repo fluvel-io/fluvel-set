@@ -16,6 +16,9 @@ Controls.Page {
 
     signal requestClose
 
+    // The sliders take the accent as it is: a lighter one is read better on the dark panel.
+    property color sliderColor: Material.accent
+
     // Shown under the video: dark, not to dazzle nor to bias the eye.
     Material.theme: Material.Dark
     // The texts of Kirigami have their own colors.
@@ -169,6 +172,7 @@ Controls.Page {
                 }
 
                 Controls.Slider {
+                    Material.accent: page.sliderColor
                     Kirigami.FormData.label: qsTr("Brightness")
                     from: -VideoDisplay.adjustmentLimit
                     to: VideoDisplay.adjustmentLimit
@@ -178,6 +182,7 @@ Controls.Page {
                 }
 
                 Controls.Slider {
+                    Material.accent: page.sliderColor
                     Kirigami.FormData.label: qsTr("Contrast")
                     from: -VideoDisplay.adjustmentLimit
                     to: VideoDisplay.adjustmentLimit
