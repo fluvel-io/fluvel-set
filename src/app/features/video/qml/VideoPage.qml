@@ -40,8 +40,10 @@ Item {
     property real flipDirection: 1
     property bool waitingForCamera: false
 
+    readonly property bool switchingCamera: flipOut.running || waitingForCamera || flipIn.running
+
     function switchCamera() {
-        if (flipOut.running || page.waitingForCamera || flipIn.running)
+        if (page.switchingCamera)
             return;
 
         page.flipDirection = -page.flipDirection;
@@ -96,6 +98,43 @@ Item {
 
         interval: 3000
         onTriggered: page.finishFlip()
+    }
+
+    // --- Opening of a source: its first frame fades in while growing, as an image does in
+    // fluvel-count. A change of camera has its own animation. ---
+
+    // True until the first frame of the source being opened is shown.
+    property bool opening: true
+
+    Connections {
+        target: VideoSession
+
+        function onStateChanged() {
+            if (VideoSession.state === VideoSession.Starting)
+                page.opening = !page.switchingCamera;
+        }
+    }
+
+    ParallelAnimation {
+        id: openAnimation
+
+        NumberAnimation {
+            target: frameView
+            property: "opacity"
+            from: 0
+            to: 1
+            duration: 220
+            easing.type: Easing.OutCubic
+        }
+
+        NumberAnimation {
+            target: frameView
+            property: "scale"
+            from: 0.9
+            to: 1
+            duration: 400
+            easing.type: Easing.OutCubic
+        }
     }
 
     // --- Sources ---
@@ -215,6 +254,13 @@ Item {
             onFrameShown: {
                 if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
                     page.finishFlip();
+
+                if (page.opening && VideoSession.state === VideoSession.Streaming) {
+                    page.opening = false;
+                    // The zoom of the previous source does not apply to this one.
+                    gestures.reset();
+                    openAnimation.restart();
+                }
             }
 
             transform: Rotation {
@@ -361,7 +407,6 @@ Item {
         anchors.leftMargin: Kirigami.Units.largeSpacing
         visible: page.controlsVisible && VideoSession.cameraAvailable
                  && (page.mediaSource || VideoSession.cameraNames.length > 1)
-        enabled: !page.waitingForCamera && !flipOut.running && !flipIn.running
         iconPath: page.mediaSource ? "actions/camera-video-symbolic"
                                    : "actions/camera-switch-symbolic"
         iconRotation: turned ? 180 : 0
@@ -371,6 +416,10 @@ Item {
                 VideoSession.useCamera();
                 return;
             }
+
+            // Not disabled during a change: the greyed icon would hide its own rotation.
+            if (page.switchingCamera)
+                return;
 
             turned = !turned;
             page.switchCamera();
