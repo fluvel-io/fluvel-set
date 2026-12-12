@@ -245,7 +245,7 @@ AboutDialog::AboutDialog(QWidget* parent)
     QFont font3;
     font_scale::apply(font3, 0.9);
     yearsLabel->setFont(font3);
-    yearsLabel->setText("© 2010–2015, 2024–2026"
+    yearsLabel->setText("© 2010–2026"
                         "\nFabien Bessy"
                         "\nLicensed under CeCILL v2.1");
     yearsLabel->setAlignment(Qt::AlignCenter);
