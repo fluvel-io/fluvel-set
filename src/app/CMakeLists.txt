@@ -495,6 +495,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/SettingsPage.qml
             features/video/qml/DisplayPanel.qml
             features/video/qml/RoundIconButton.qml
+            features/video/qml/StartStopIcon.qml
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE

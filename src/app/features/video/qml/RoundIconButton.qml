@@ -28,7 +28,8 @@ Controls.RoundButton {
         anchors.centerIn: parent
         width: Math.round(root.size * root.iconScale)
         height: width
-        source: "qrc:/icons/" + root.iconPath + ".svg"
+        visible: root.iconPath.length > 0
+        source: visible ? "qrc:/icons/" + root.iconPath + ".svg" : ""
         isMask: true
         color: root.enabled ? root.Material.foreground : root.Material.hintTextColor
         rotation: root.iconRotation

@@ -3,6 +3,7 @@
 
 import QtQuick
 import QtQuick.Controls as Controls
+import QtQuick.Controls.Material
 import QtQuick.Dialogs
 import org.kde.kirigami as Kirigami
 import FluvelSet
@@ -12,6 +13,10 @@ import FluvelSet
 // middle (pause next to it for a video file or a stream), and the video sources on the right.
 Item {
     id: page
+
+    // The video is on black: its buttons are dark, whatever the theme of the user. The
+    // settings panels and the menu keep that theme.
+    Material.theme: Material.Dark
 
     property bool settingsOpen: false
     property bool displayOpen: false
@@ -139,6 +144,8 @@ Item {
 
     Controls.Menu {
         id: sourceMenu
+
+        Material.theme: Material.System
 
         Controls.MenuItem {
             text: qsTr("Video file…")
@@ -271,6 +278,8 @@ Item {
     }
 
     Kirigami.InlineMessage {
+        Material.theme: Material.System
+
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin: Kirigami.Units.largeSpacing
@@ -359,10 +368,17 @@ Item {
         visible: page.controlsVisible
         size: Kirigami.Units.gridUnit * 4
         enabled: !page.stopped || VideoSession.canStart
-        iconPath: page.stopped ? "media/media-playback-start-symbolic"
-                               : "media/media-playback-stop-symbolic"
         label: page.stopped ? qsTr("Start") : qsTr("Stop")
         onClicked: page.stopped ? VideoSession.start() : VideoSession.stop()
+
+        StartStopIcon {
+            anchors.centerIn: parent
+            width: Math.round(startButton.size * startButton.iconScale)
+            height: width
+            stop: !page.stopped
+            color: startButton.enabled ? startButton.Material.foreground
+                                       : startButton.Material.hintTextColor
+        }
     }
 
     // Right: the video sources.

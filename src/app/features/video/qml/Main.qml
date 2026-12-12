@@ -18,8 +18,10 @@ Kirigami.ApplicationWindow {
     property bool displayOpen: false
 
     title: "Fluvel Set"
-    width: 960
-    height: 680
+    //width: 960
+    //height: 680
+    width: 420
+    height: 800
     visible: true
 
     Kirigami.Theme.highlightColor: accentColor
