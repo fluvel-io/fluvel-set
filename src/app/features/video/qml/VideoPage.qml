@@ -366,14 +366,23 @@ Item {
     }
 
     RoundIconButton {
+        id: pauseButton
+
         anchors.right: startButton.left
         anchors.verticalCenter: startButton.verticalCenter
         anchors.rightMargin: Kirigami.Units.largeSpacing
         visible: page.controlsVisible && page.mediaSource && !page.stopped
-        iconPath: VideoSession.paused ? "media/media-playback-start-symbolic"
-                                      : "media/media-playback-pause-symbolic"
         label: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
         onClicked: VideoSession.togglePause()
+
+        FlipIcon {
+            anchors.centerIn: parent
+            width: Math.round(pauseButton.size * pauseButton.iconScale)
+            height: width
+            iconPath: VideoSession.paused ? "media/media-playback-start-symbolic"
+                                          : "media/media-playback-pause-symbolic"
+            color: pauseButton.Material.foreground
+        }
     }
 
     // Above the buttons: the timeline of a video file or of a seekable stream.
