@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi_VN">
 <context>
+    <name>AboutPanel</name>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <source>About</source>
+        <translation>Giới thiệu</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="66"/>
+        <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
+        <translation>Phân đoạn ảnh và video bằng đường viền động level-set, phục vụ nghiên cứu và giảng dạy.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="96"/>
+        <source>Documentation</source>
+        <translation>Tài liệu</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <source>Scientific Background</source>
+        <translation>Cơ sở khoa học</translation>
+    </message>
+</context>
+<context>
     <name>DisplayPanel</name>
     <message>
         <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="40"/>
@@ -416,131 +439,136 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="30"/>
         <source>Settings</source>
         <translation>Cài đặt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="63"/>
         <source>Preprocess</source>
         <translation>Tiền xử lý</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="67"/>
         <source>Downscale</source>
         <translation>Thu nhỏ kích thước</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="73"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="74"/>
         <source>Factor: </source>
         <translation>Hệ số: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="81"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="82"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>Làm mượt không gian (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="87"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="88"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>Làm mượt thích ứng chuyển động</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="94"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="95"/>
         <source>Cycle 1: data</source>
         <translation>Chu kỳ 1: dữ liệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
         <source>Connectivity: </source>
         <translation>Tính liên thông: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-liên thông (Von Neumann)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>8-connected (Moore)</source>
         <translation>8-liên thông (Moore)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="106"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="107"/>
         <source>Iterations (Na):</source>
         <translation>Số lần lặp (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="114"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="115"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="122"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="123"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
         <source>Color space:</source>
         <translation>Không gian màu:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="139"/>
         <source>1st component weight: </source>
         <translation>Trọng số thành phần 1: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="146"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="147"/>
         <source>2nd component weight: </source>
         <translation>Trọng số thành phần 2: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="155"/>
         <source>3rd component weight: </source>
         <translation>Trọng số thành phần 3: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
         <source>Cycle 2: smoothing</source>
         <translation>Chu kỳ 2: làm mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="168"/>
         <source>Smoothing:</source>
         <translation>Làm mượt:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="174"/>
         <source>Iterations (Ns):</source>
         <translation>Số lần lặp (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="182"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
         <source>Disk radius:</source>
         <translation>Bán kính đĩa:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="191"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
         <source>Restore defaults</source>
         <translation>Khôi phục mặc định</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
+        <source>About</source>
+        <translation>Giới thiệu</translation>
     </message>
 </context>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
         <source>Stop</source>
         <translation>Dừng</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="486"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="495"/>
         <source>Resume</source>
         <translation>Tiếp tục</translation>
     </message>
@@ -561,13 +589,13 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="106"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="541"/>
         <source>Open a video</source>
         <translation>Mở video</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="128"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Network stream</source>
         <translation>Luồng mạng</translation>
     </message>
@@ -607,22 +635,22 @@ R: %3  G: %4  B: %5</translation>
         <translation>Máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="416"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="425"/>
         <source>Playback position</source>
         <translation>Vị trí phát</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="469"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="478"/>
         <source>Resume from %1?</source>
         <translation>Tiếp tục từ %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="479"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>Start over</source>
         <translation>Phát lại từ đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="558"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
         <source>This address is not valid.</source>
         <translation>Địa chỉ này không hợp lệ.</translation>
     </message>

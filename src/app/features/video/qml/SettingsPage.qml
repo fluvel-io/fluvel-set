@@ -13,6 +13,7 @@ Controls.Page {
     id: page
 
     signal requestBack
+    signal requestAbout
 
     background: Rectangle {
         color: page.Material.backgroundColor
@@ -191,6 +192,14 @@ Controls.Page {
                     text: qsTr("Restore defaults")
                     onClicked: VideoSettings.restoreDefaults()
                 }
+            }
+
+            Controls.Button {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.bottomMargin: Kirigami.Units.largeSpacing
+                flat: true
+                text: qsTr("About")
+                onClicked: page.requestAbout()
             }
         }
     }

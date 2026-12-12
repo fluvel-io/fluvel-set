@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr_TR">
 <context>
+    <name>AboutPanel</name>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="66"/>
+        <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
+        <translation>Araştırma ve eğitim için level-set aktif konturlarla görüntü ve video bölütleme.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="96"/>
+        <source>Documentation</source>
+        <translation>Belgeler</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <source>Scientific Background</source>
+        <translation>Bilimsel altyapı</translation>
+    </message>
+</context>
+<context>
     <name>DisplayPanel</name>
     <message>
         <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="40"/>
@@ -416,131 +439,136 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="30"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="63"/>
         <source>Preprocess</source>
         <translation>Ön işleme</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="67"/>
         <source>Downscale</source>
         <translation>Boyut küçültme</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="73"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="74"/>
         <source>Factor: </source>
         <translation>Çarpan: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="81"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="82"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>Uzamsal yumuşatma (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="87"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="88"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>Harekete uyarlanabilir yumuşatma</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="94"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="95"/>
         <source>Cycle 1: data</source>
         <translation>Döngü 1: veri</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
         <source>Connectivity: </source>
         <translation>Bağlantılılık: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-bağlantılı (von Neumann)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>8-connected (Moore)</source>
         <translation>8-bağlantılı (Moore)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="106"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="107"/>
         <source>Iterations (Na):</source>
         <translation>Yineleme (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="114"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="115"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="122"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="123"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
         <source>Color space:</source>
         <translation>Renk uzayı:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="139"/>
         <source>1st component weight: </source>
         <translation>1. bileşen ağırlığı: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="146"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="147"/>
         <source>2nd component weight: </source>
         <translation>2. bileşen ağırlığı: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="155"/>
         <source>3rd component weight: </source>
         <translation>3. bileşen ağırlığı: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
         <source>Cycle 2: smoothing</source>
         <translation>Döngü 2: yumuşatma</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="168"/>
         <source>Smoothing:</source>
         <translation>Yumuşatma:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="174"/>
         <source>Iterations (Ns):</source>
         <translation>Yineleme (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="182"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
         <source>Disk radius:</source>
         <translation>Disk yarıçapı:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="191"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
         <source>Restore defaults</source>
         <translation>Varsayılanları geri yükle</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
+        <source>About</source>
+        <translation>Hakkında</translation>
     </message>
 </context>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="486"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="495"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
@@ -561,13 +589,13 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="106"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="541"/>
         <source>Open a video</source>
         <translation>Video aç</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="128"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Network stream</source>
         <translation>Ağ akışı</translation>
     </message>
@@ -607,22 +635,22 @@ R: %3  G: %4  B: %5</translation>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="416"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="425"/>
         <source>Playback position</source>
         <translation>Oynatma konumu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="469"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="478"/>
         <source>Resume from %1?</source>
         <translation>%1 konumundan devam edilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="479"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>Start over</source>
         <translation>Baştan başla</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="558"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
         <source>This address is not valid.</source>
         <translation>Bu adres geçerli değil.</translation>
     </message>

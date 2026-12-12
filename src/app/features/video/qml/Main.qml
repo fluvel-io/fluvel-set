@@ -21,6 +21,7 @@ Kirigami.ApplicationWindow {
 
     property bool settingsOpen: false
     property bool displayOpen: false
+    property bool aboutOpen: false
 
     title: "Fluvel Set"
     //width: 960
@@ -79,6 +80,24 @@ Kirigami.ApplicationWindow {
             visible: x < parent.width
             z: 10
             onRequestBack: root.settingsOpen = false
+            onRequestAbout: root.aboutOpen = true
+
+            Behavior on x {
+                NumberAnimation {
+                    duration: 200
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
+
+        AboutPanel {
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: parent.width
+            x: root.aboutOpen ? 0 : parent.width
+            visible: x < parent.width
+            z: 11
+            onRequestBack: root.aboutOpen = false
 
             Behavior on x {
                 NumberAnimation {

@@ -481,6 +481,8 @@ if(FLUVEL_ENABLE_QML_UI)
         SOURCES
             ${UI_QML_DIR}/frame_view_item.cpp
             ${UI_QML_DIR}/frame_view_item.hpp
+            ${UI_QML_DIR}/about_model.cpp
+            ${UI_QML_DIR}/about_model.hpp
             ${VIDEO_DIR}/video_session_model.cpp
             ${VIDEO_DIR}/video_session_model.hpp
             ${VIDEO_DIR}/video_settings_model.cpp
@@ -497,6 +499,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/RoundIconButton.qml
             features/video/qml/StartStopIcon.qml
             features/video/qml/FlipIcon.qml
+            features/video/qml/AboutPanel.qml
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE
