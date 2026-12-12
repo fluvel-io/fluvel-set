@@ -270,6 +270,14 @@ if(FLUVEL_PLATFORM_ANDROID)
         # OUTPUT_NAME "fluvel"
     )
 
+    # Craft runs "ninja install" after the build: without any rule, that target does not
+    # exist. The APK itself is already built by Qt.
+    include(GNUInstallDirs)
+
+    install(TARGETS ${APP_TARGET_NAME}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    )
+
 endif()
 
 # =========================================================
