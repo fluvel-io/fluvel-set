@@ -500,6 +500,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/StartStopIcon.qml
             features/video/qml/FlipIcon.qml
             features/video/qml/AboutPanel.qml
+            features/video/qml/GestureView.qml
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE

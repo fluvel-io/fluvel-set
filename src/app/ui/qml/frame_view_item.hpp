@@ -32,6 +32,7 @@ class FrameViewItem : public QQuickPaintedItem
     QML_NAMED_ELEMENT(FrameView)
 
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY imageChanged)
+    Q_PROPERTY(QSize imageSize READ imageSize NOTIFY imageSizeChanged)
     Q_PROPERTY(FillMode fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
     Q_PROPERTY(bool mirrored READ mirrored WRITE setMirrored NOTIFY mirroredChanged)
     Q_PROPERTY(
@@ -53,6 +54,10 @@ public:
 
     [[nodiscard]]
     bool hasImage() const;
+
+    /// Size of the frame shown, in pixels; empty without a frame.
+    [[nodiscard]]
+    QSize imageSize() const;
 
     [[nodiscard]]
     FillMode fillMode() const;
@@ -96,6 +101,7 @@ public slots:
 
 signals:
     void imageChanged();
+    void imageSizeChanged();
     void fillModeChanged();
     void mirroredChanged();
     void smoothScalingChanged();

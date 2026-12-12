@@ -147,9 +147,15 @@ QRectF FrameViewItem::displayRect() const
     return {target.center() - QPointF(size.width() / 2.0, size.height() / 2.0), size};
 }
 
+QSize FrameViewItem::imageSize() const
+{
+    return image_.size();
+}
+
 void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
 {
     const bool hadImage = hasImage();
+    const QSize previousSize = image_.size();
 
     image_ = frame.image;
     shownImage_ = image_.isNull() ? QImage() : adjuster_.adjust(image_, view_, true);
@@ -161,6 +167,9 @@ void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
 
     if (hadImage != hasImage())
         emit imageChanged();
+
+    if (previousSize != image_.size())
+        emit imageSizeChanged();
 
     emit frameShown();
 
@@ -190,7 +199,10 @@ void FrameViewItem::clear()
     update();
 
     if (hadImage)
+    {
         emit imageChanged();
+        emit imageSizeChanged();
+    }
 }
 
 void FrameViewItem::paint(QPainter* painter)

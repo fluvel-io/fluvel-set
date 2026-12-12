@@ -182,39 +182,51 @@ Item {
         color: "black"
     }
 
-    FrameView {
-        id: frameView
+    GestureView {
+        id: gestures
 
         anchors.fill: parent
         anchors.bottomMargin: page.bottomInset
-        mirrored: VideoDisplay.mirrored
-        smoothScaling: VideoDisplay.smoothDisplay
-        brightness: VideoDisplay.brightness
-        contrast: VideoDisplay.contrast
-        autoContrast: VideoDisplay.autoContrast
-        fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
-        Component.onCompleted: VideoSession.setView(frameView)
+        imageSize: frameView.imageSize
+        cropped: page.fullscreen
 
-        // Nothing to show: back to the buttons.
-        onHasImageChanged: {
-            if (!hasImage)
-                page.fullscreen = false;
-        }
+        FrameView {
+            id: frameView
 
-        onFrameShown: {
-            if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
-                page.finishFlip();
-        }
+            anchors.fill: parent
+            mirrored: VideoDisplay.mirrored
+            smoothScaling: VideoDisplay.smoothDisplay
+            // The zoom scales what is painted: without smoothing, its pixels stay sharp.
+            smooth: VideoDisplay.smoothDisplay
+            brightness: VideoDisplay.brightness
+            contrast: VideoDisplay.contrast
+            autoContrast: VideoDisplay.autoContrast
+            fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
+            Component.onCompleted: VideoSession.setView(frameView)
 
-        transform: Rotation {
-            id: viewRotation
+            // Nothing to show: back to the buttons.
+            onHasImageChanged: {
+                if (!hasImage) {
+                    page.fullscreen = false;
+                    gestures.reset();
+                }
+            }
 
-            origin.x: frameView.width / 2
-            origin.y: frameView.height / 2
-            axis.x: 0
-            axis.y: 1
-            axis.z: 0
-            angle: 0
+            onFrameShown: {
+                if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
+                    page.finishFlip();
+            }
+
+            transform: Rotation {
+                id: viewRotation
+
+                origin.x: frameView.width / 2
+                origin.y: frameView.height / 2
+                axis.x: 0
+                axis.y: 1
+                axis.z: 0
+                angle: 0
+            }
         }
     }
 
