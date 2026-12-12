@@ -1,0 +1,165 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: Android APK
+
+# Run by hand only, to try it. It is not part of the "latest" release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CRAFT_CACHE_VERSION: v1
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+
+    # The KDE image for Android: SDK, NDK and the tools that Craft needs (arm64).
+    container:
+      image: invent-registry.kde.org/sysadmin/ci-images/android-qt611
+      options: --user 0
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compute version
+        shell: bash
+        run: |
+          echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Setup Craft
+        shell: bash
+        run: |
+          set -e
+
+          python3 -c "$(curl -fsSL https://invent.kde.org/packaging/craft/-/raw/master/setup/CraftBootstrap.py)" \
+            --prefix "$RUNNER_TEMP/CraftRoot" \
+            --use-defaults
+
+          # Keep the binary packages of Craft, for the cache of the next run.
+          python3 - "$RUNNER_TEMP/CraftRoot/etc/CraftSettings.ini" <<'PY'
+          import configparser
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+
+          config = configparser.ConfigParser()
+          config.optionxform = str
+          config.read(path, encoding="utf-8")
+
+          if not config.has_section("Packager"):
+              config.add_section("Packager")
+
+          config.set("Packager", "UseCache", "True")
+          config.set("Packager", "CreateCache", "True")
+          config.set("Packager", "CacheDir", str(path.parent.parent / "download" / "cache"))
+
+          with path.open("w", encoding="utf-8") as f:
+              config.write(f)
+          PY
+
+      - name: Cache Craft binary packages
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/CraftRoot/download/cache
+          key: craft-binary-android-qt611-arm64-${{ env.CRAFT_CACHE_VERSION }}-${{ hashFiles('.kde-ci/craft/*.py') }}
+
+      - name: Install the Craft blueprint
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/CraftRoot/craft/craftenv.sh"
+
+          BLUEPRINT_DIR="$RUNNER_TEMP/CraftRoot/etc/blueprints/locations/craft-blueprints-kde/kde/fluvel-set"
+
+          mkdir -p "$BLUEPRINT_DIR"
+          cp "$GITHUB_WORKSPACE/.kde-ci/craft/fluvel-set.py" "$BLUEPRINT_DIR/fluvel-set.py"
+          python3 -m py_compile "$BLUEPRINT_DIR/fluvel-set.py"
+
+      - name: Build the APK
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/CraftRoot/craft/craftenv.sh"
+
+          export FLUVEL_GIT_COMMIT="${GITHUB_SHA::7}"
+
+          time craft --install-deps \
+            --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
+            fluvel-set
+
+          time craft --no-cache \
+            --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
+            fluvel-set
+
+      # Signed with the release key when its secrets exist. Otherwise with a key made for
+      # this run: the APK installs, but the previous one must be uninstalled first.
+      - name: Sign the APK
+        shell: bash
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+
+          APK=$(find "$RUNNER_TEMP/CraftRoot" -type f -name '*.apk' | sort | head -n 1)
+
+          if [ -z "$APK" ]; then
+              echo "ERROR: no APK found in CraftRoot"
+              exit 1
+          fi
+
+          echo "APK found: $APK"
+
+          KEYSTORE="$RUNNER_TEMP/fluvel-set.jks"
+
+          if [ -n "$ANDROID_KEYSTORE" ]; then
+              echo "$ANDROID_KEYSTORE" | base64 -d > "$KEYSTORE"
+              echo "SIGNATURE=release key" >> "$GITHUB_ENV"
+          else
+              echo "::warning::No ANDROID_KEYSTORE secret: the APK is signed with a temporary key."
+              export ANDROID_KEYSTORE_PASSWORD="temporary"
+              keytool -genkeypair -keystore "$KEYSTORE" -alias fluvel-set \
+                -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Fluvel Set test" \
+                -storepass "$ANDROID_KEYSTORE_PASSWORD" -keypass "$ANDROID_KEYSTORE_PASSWORD"
+              echo "SIGNATURE=temporary test key" >> "$GITHUB_ENV"
+          fi
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+
+          mkdir -p "$RUNNER_TEMP/android-artifacts"
+
+          "$APKSIGNER" sign \
+            --ks "$KEYSTORE" \
+            --ks-key-alias fluvel-set \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --out "$RUNNER_TEMP/android-artifacts/FluvelSet-android-arm64.apk" \
+            "$APK"
+
+          "$APKSIGNER" verify --verbose "$RUNNER_TEMP/android-artifacts/FluvelSet-android-arm64.apk"
+
+          rm "$KEYSTORE"
+
+      - name: Generate checksum and build information
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/android-artifacts"
+
+          sha256sum FluvelSet-android-arm64.apk > FluvelSet-android-arm64.apk.sha256
+          echo "${GITHUB_SHA}" > commit-android.txt
+
+          {
+              echo "Version   : ${VERSION}"
+              echo "Branch    : ${GITHUB_REF_NAME}"
+              echo "Commit    : ${GITHUB_SHA}"
+              echo "Date      : $(date -u +'%d %B %Y at %H:%M:%S UTC')"
+              echo "Signature : ${SIGNATURE}"
+          } > BUILD_INFO.txt
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: android
+          path: ${{ runner.temp }}/android-artifacts/*

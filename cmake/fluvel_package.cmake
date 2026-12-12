@@ -256,11 +256,11 @@ if(FLUVEL_PLATFORM_ANDROID)
     # --- Android packaging ---
     set_target_properties(${APP_TARGET_NAME} PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR ${FLUVEL_PACKAGING_DIR}/android
+        QT_ANDROID_PACKAGE_NAME "io.github.fluvel_io.fluvelset"
 
         # --- Options possibles ---
         # QT_ANDROID_APP_NAME ${APP_TARGET_NAME}
         # QT_ANDROID_APP_LIB_NAME ${APP_TARGET_NAME}
-        # QT_ANDROID_PACKAGE_NAME "io.github.fluvel_io.fluvelset"
         # QT_ANDROID_GUI TRUE
         # QT_ANDROID_DEPLOYMENT_SETTINGS_FILE
         # ${CMAKE_CURRENT_BINARY_DIR}/android-${APP_TARGET_NAME}-deployment-settings.json
