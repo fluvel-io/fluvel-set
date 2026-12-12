@@ -4,69 +4,69 @@
 <context>
     <name>DisplayPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="31"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="40"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="122"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="131"/>
         <source>Image:</source>
         <translation>图像：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="123"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
         <source>Source</source>
         <translation>原始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="123"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
         <source>Preprocessed</source>
         <translation>已预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="130"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="140"/>
         <source>Outer Contour</source>
         <translation>外轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="139"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="149"/>
         <source>Inner Contour</source>
         <translation>内轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="157"/>
         <source>Selfie Mirror</source>
         <translation>镜像（自拍）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="163"/>
         <source>Smooth Display</source>
         <translation>平滑显示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="169"/>
         <source>Overlay</source>
         <translation>叠加</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="176"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="175"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="186"/>
         <source>Contrast</source>
         <translation>对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="195"/>
         <source>Auto contrast</source>
         <translation>自动对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="201"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
@@ -529,94 +529,99 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="349"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="356"/>
         <source>Switch camera</source>
         <translation>切换摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="349"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="301"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="327"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="101"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="377"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="106"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="475"/>
         <source>Open a video</source>
         <translation>打开视频</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="109"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="385"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="128"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="495"/>
         <source>Network stream</source>
         <translation>网络流</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="125"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>流的地址（RTSP、HTTP、HLS）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="168"/>
         <source>Video file…</source>
         <translation>视频文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="173"/>
         <source>Network stream…</source>
         <translation>网络流…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="243"/>
         <source>Press the start button, or open a video.</source>
         <translation>请按开始按钮，或打开一个视频。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="272"/>
         <source>No camera</source>
         <translation>没有摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="311"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="337"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="356"/>
         <source>Camera</source>
         <translation>摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="386"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="416"/>
+        <source>Playback position</source>
+        <translation>播放位置</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
         <source>This address is not valid.</source>
         <translation>此地址无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="285"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="311"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="218"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="242"/>
         <source>Starting…</source>
         <translation>正在启动…</translation>
     </message>
@@ -3217,32 +3222,32 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="117"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="120"/>
         <source>The source did not start within %1 s.</source>
         <translation>来源未在 %1 秒内启动。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="123"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="126"/>
         <source>The video stream was lost.</source>
         <translation>视频流已丢失。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="266"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="279"/>
         <source>Front camera</source>
         <translation>前置摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="266"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="279"/>
         <source>Front camera %1</source>
         <translation>前置摄像头 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="271"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="284"/>
         <source>Rear camera</source>
         <translation>后置摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="271"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="284"/>
         <source>Rear camera %1</source>
         <translation>后置摄像头 %1</translation>
     </message>

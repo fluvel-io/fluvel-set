@@ -4,6 +4,7 @@
 #include "video_session_model.hpp"
 
 #include "application_settings.hpp"
+#include "time_utils.hpp"
 #include "video_controller.hpp"
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
@@ -87,6 +88,8 @@ void VideoSessionModel::connectController()
             [this]()
             {
                 setPaused(false);
+                setTimeline(false, 0);
+                setPosition(0);
 
                 // Another source was asked while streaming: start it now that the previous
                 // one is stopped, as the widget video window does.
@@ -135,7 +138,17 @@ void VideoSessionModel::connectController()
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
     if (auto* media = controller_->source<MediaVideoSource>())
+    {
         connect(media, &MediaVideoSource::pausedChanged, this, &VideoSessionModel::setPaused);
+
+        connect(media, &MediaVideoSource::positionChanged, this, &VideoSessionModel::setPosition);
+
+        connect(media, &MediaVideoSource::mediaInfoChanged, this,
+                [this](const MediaInfo& info)
+                {
+                    setTimeline(info.seekable && info.durationMs > 0, info.durationMs);
+                });
+    }
 #endif
 }
 
@@ -442,6 +455,58 @@ void VideoSessionModel::togglePause()
             media->pause();
     }
 #endif
+}
+
+void VideoSessionModel::seek(qint64 positionMs)
+{
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    if (!seekable_)
+        return;
+
+    if (auto* media = controller_->source<MediaVideoSource>())
+        media->seek(positionMs);
+#else
+    Q_UNUSED(positionMs)
+#endif
+}
+
+QString VideoSessionModel::formatTime(qint64 ms) const
+{
+    return time_utils::formatDuration(ms);
+}
+
+bool VideoSessionModel::seekable() const
+{
+    return seekable_;
+}
+
+qint64 VideoSessionModel::duration() const
+{
+    return durationMs_;
+}
+
+qint64 VideoSessionModel::position() const
+{
+    return positionMs_;
+}
+
+void VideoSessionModel::setTimeline(bool seekable, qint64 durationMs)
+{
+    if (seekable_ == seekable && durationMs_ == durationMs)
+        return;
+
+    seekable_ = seekable;
+    durationMs_ = durationMs;
+    emit mediaTimelineChanged();
+}
+
+void VideoSessionModel::setPosition(qint64 positionMs)
+{
+    if (positionMs_ == positionMs)
+        return;
+
+    positionMs_ = positionMs;
+    emit positionChanged();
 }
 
 VideoSessionModel::State VideoSessionModel::state() const

@@ -56,6 +56,9 @@ class VideoSessionModel : public QObject
 
     Q_PROPERTY(fluvel::VideoSessionModel::State state READ state NOTIFY stateChanged)
     Q_PROPERTY(bool paused READ paused NOTIFY pausedChanged)
+    Q_PROPERTY(bool seekable READ seekable NOTIFY mediaTimelineChanged)
+    Q_PROPERTY(qint64 duration READ duration NOTIFY mediaTimelineChanged)
+    Q_PROPERTY(qint64 position READ position NOTIFY positionChanged)
     Q_PROPERTY(bool canStart READ canStart NOTIFY canStartChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
     Q_PROPERTY(QString statsText READ statsText NOTIFY statsTextChanged)
@@ -107,6 +110,12 @@ public:
 
     [[nodiscard]] State state() const;
     [[nodiscard]] bool paused() const;
+    /// True when the current media has a timeline: false for a camera or a live stream.
+    [[nodiscard]] bool seekable() const;
+    /// Duration of the current media, in milliseconds.
+    [[nodiscard]] qint64 duration() const;
+    /// Playback position in the current media, in milliseconds.
+    [[nodiscard]] qint64 position() const;
     [[nodiscard]] bool canStart() const;
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
@@ -146,6 +155,12 @@ public:
     /// Pause or resume a video file; does nothing for a camera.
     Q_INVOKABLE void togglePause();
 
+    /// Go to a position of a seekable media, in milliseconds.
+    Q_INVOKABLE void seek(qint64 positionMs);
+
+    /// Time as the labels of the timeline show it.
+    Q_INVOKABLE QString formatTime(qint64 ms) const;
+
     Q_INVOKABLE void clearError();
 
 signals:
@@ -155,6 +170,8 @@ signals:
     void mediaUrlChanged();
     void stateChanged();
     void pausedChanged();
+    void mediaTimelineChanged();
+    void positionChanged();
     void canStartChanged();
     void errorMessageChanged();
     void statsTextChanged();
@@ -165,6 +182,8 @@ private:
     void setState(State state);
     void setErrorMessage(const QString& message);
     void setPaused(bool paused);
+    void setTimeline(bool seekable, qint64 durationMs);
+    void setPosition(qint64 positionMs);
     [[nodiscard]] SourceConfig sourceConfig() const;
 
     static inline VideoSessionModel* instance_{nullptr};
@@ -185,6 +204,9 @@ private:
     // first frame of the new one.
     bool restarting_{false};
     bool paused_{false};
+    bool seekable_{false};
+    qint64 durationMs_{0};
+    qint64 positionMs_{0};
     QString errorMessage_;
     QString statsText_;
 };

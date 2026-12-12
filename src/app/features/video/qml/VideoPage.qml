@@ -376,6 +376,71 @@ Item {
         onClicked: VideoSession.togglePause()
     }
 
+    // Above the buttons: the timeline of a video file or of a seekable stream.
+    Rectangle {
+        id: timeline
+
+        // A click on the duration switches between total and remaining time.
+        property bool remainingTime: false
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: startButton.top
+        anchors.bottomMargin: Kirigami.Units.largeSpacing
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 32)
+        height: timelineRow.implicitHeight
+        radius: height / 2
+        color: "#99000000"
+        visible: page.controlsVisible && page.mediaSource && !page.stopped && VideoSession.seekable
+
+        RowLayout {
+            id: timelineRow
+
+            anchors.fill: parent
+            anchors.leftMargin: Kirigami.Units.largeSpacing * 2
+            anchors.rightMargin: Kirigami.Units.largeSpacing * 2
+            spacing: Kirigami.Units.smallSpacing
+
+            Controls.Label {
+                text: VideoSession.formatTime(timelineSlider.value)
+                color: "white"
+                font.features: { "tnum": 1 }
+            }
+
+            Controls.Slider {
+                id: timelineSlider
+
+                Layout.fillWidth: true
+                from: 0
+                to: VideoSession.duration
+                Accessible.name: qsTr("Playback position")
+                // The video follows the handle while it is dragged.
+                onMoved: VideoSession.seek(value)
+
+                // The playback moves the handle, except while the user holds it.
+                Binding on value {
+                    when: !timelineSlider.pressed
+                    value: VideoSession.position
+                    restoreMode: Binding.RestoreNone
+                }
+            }
+
+            Controls.Label {
+                text: timeline.remainingTime
+                      ? "-" + VideoSession.formatTime(VideoSession.duration - timelineSlider.value)
+                      : VideoSession.formatTime(VideoSession.duration)
+                color: "white"
+                font.features: { "tnum": 1 }
+
+                TapHandler {
+                    // Exclusive: two quick taps here must not switch to full screen.
+                    gesturePolicy: TapHandler.WithinBounds
+                    onTapped: timeline.remainingTime = !timeline.remainingTime
+                }
+            }
+        }
+    }
+
     RoundIconButton {
         id: startButton
 
