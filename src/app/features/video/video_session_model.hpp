@@ -59,6 +59,7 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(bool seekable READ seekable NOTIFY mediaTimelineChanged)
     Q_PROPERTY(qint64 duration READ duration NOTIFY mediaTimelineChanged)
     Q_PROPERTY(qint64 position READ position NOTIFY positionChanged)
+    Q_PROPERTY(qint64 resumeOffer READ resumeOffer NOTIFY resumeOfferChanged)
     Q_PROPERTY(bool canStart READ canStart NOTIFY canStartChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
     Q_PROPERTY(QString statsText READ statsText NOTIFY statsTextChanged)
@@ -116,6 +117,9 @@ public:
     [[nodiscard]] qint64 duration() const;
     /// Playback position in the current media, in milliseconds.
     [[nodiscard]] qint64 position() const;
+    /// Position, in milliseconds, at which the current media may be resumed; -1 when no
+    /// resume is offered.
+    [[nodiscard]] qint64 resumeOffer() const;
     [[nodiscard]] bool canStart() const;
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
@@ -158,6 +162,10 @@ public:
     /// Go to a position of a seekable media, in milliseconds.
     Q_INVOKABLE void seek(qint64 positionMs);
 
+    /// Answers to the resume offer: go to the offered position, or play from the start.
+    Q_INVOKABLE void acceptResume();
+    Q_INVOKABLE void declineResume();
+
     /// Time as the labels of the timeline show it.
     Q_INVOKABLE QString formatTime(qint64 ms) const;
 
@@ -172,6 +180,7 @@ signals:
     void pausedChanged();
     void mediaTimelineChanged();
     void positionChanged();
+    void resumeOfferChanged();
     void canStartChanged();
     void errorMessageChanged();
     void statsTextChanged();
@@ -184,6 +193,7 @@ private:
     void setPaused(bool paused);
     void setTimeline(bool seekable, qint64 durationMs);
     void setPosition(qint64 positionMs);
+    void setResumeOffer(qint64 positionMs);
     [[nodiscard]] SourceConfig sourceConfig() const;
 
     static inline VideoSessionModel* instance_{nullptr};
@@ -207,6 +217,7 @@ private:
     bool seekable_{false};
     qint64 durationMs_{0};
     qint64 positionMs_{0};
+    qint64 resumeOfferMs_{-1};
     QString errorMessage_;
     QString statsText_;
 };

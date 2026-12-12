@@ -90,6 +90,7 @@ void VideoSessionModel::connectController()
                 setPaused(false);
                 setTimeline(false, 0);
                 setPosition(0);
+                setResumeOffer(-1);
 
                 // Another source was asked while streaming: start it now that the previous
                 // one is stopped, as the widget video window does.
@@ -148,6 +149,15 @@ void VideoSessionModel::connectController()
                 {
                     setTimeline(info.seekable && info.durationMs > 0, info.durationMs);
                 });
+
+        connect(media, &MediaVideoSource::resumeAvailable, this,
+                &VideoSessionModel::setResumeOffer);
+
+        // What to do when an unfinished media is opened again, as in the widget video window.
+        media->setResumeMode(app.mediaResumeMode());
+
+        connect(&app, &ApplicationSettings::mediaResumeModeChanged, media,
+                &MediaVideoSource::setResumeMode);
     }
 #endif
 }
@@ -463,11 +473,33 @@ void VideoSessionModel::seek(qint64 positionMs)
     if (!seekable_)
         return;
 
+    // Choosing a position answers a pending resume offer.
+    if (resumeOfferMs_ >= 0)
+        declineResume();
+
     if (auto* media = controller_->source<MediaVideoSource>())
         media->seek(positionMs);
 #else
     Q_UNUSED(positionMs)
 #endif
+}
+
+void VideoSessionModel::acceptResume()
+{
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    if (auto* media = controller_->source<MediaVideoSource>())
+        media->acceptResume();
+#endif
+    setResumeOffer(-1);
+}
+
+void VideoSessionModel::declineResume()
+{
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    if (auto* media = controller_->source<MediaVideoSource>())
+        media->declineResume();
+#endif
+    setResumeOffer(-1);
 }
 
 QString VideoSessionModel::formatTime(qint64 ms) const
@@ -507,6 +539,20 @@ void VideoSessionModel::setPosition(qint64 positionMs)
 
     positionMs_ = positionMs;
     emit positionChanged();
+}
+
+qint64 VideoSessionModel::resumeOffer() const
+{
+    return resumeOfferMs_;
+}
+
+void VideoSessionModel::setResumeOffer(qint64 positionMs)
+{
+    if (resumeOfferMs_ == positionMs)
+        return;
+
+    resumeOfferMs_ = positionMs;
+    emit resumeOfferChanged();
 }
 
 VideoSessionModel::State VideoSessionModel::state() const

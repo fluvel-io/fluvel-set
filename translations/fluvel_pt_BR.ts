@@ -529,17 +529,18 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="510"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="486"/>
         <source>Resume</source>
         <translation>Retomar</translation>
     </message>
@@ -560,13 +561,13 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="106"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="475"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>Open a video</source>
         <translation>Abrir um vídeo</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="128"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="495"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
         <source>Network stream</source>
         <translation>Fluxo de rede</translation>
     </message>
@@ -611,7 +612,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>Posição de reprodução</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="469"/>
+        <source>Resume from %1?</source>
+        <translation>Retomar de %1?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="479"/>
+        <source>Start over</source>
+        <translation>Começar do início</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="558"/>
         <source>This address is not valid.</source>
         <translation>Este endereço não é válido.</translation>
     </message>
@@ -3222,32 +3233,32 @@ Contorno: %7 pts</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="120"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="121"/>
         <source>The source did not start within %1 s.</source>
         <translation>A fonte não iniciou em %1 s.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="126"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="127"/>
         <source>The video stream was lost.</source>
         <translation>O fluxo de vídeo foi perdido.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="279"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="289"/>
         <source>Front camera</source>
         <translation>Câmera frontal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="279"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="289"/>
         <source>Front camera %1</source>
         <translation>Câmera frontal %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="284"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="294"/>
         <source>Rear camera</source>
         <translation>Câmera traseira</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="284"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="294"/>
         <source>Rear camera %1</source>
         <translation>Câmera traseira %1</translation>
     </message>

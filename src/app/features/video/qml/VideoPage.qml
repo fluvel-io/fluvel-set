@@ -441,6 +441,63 @@ Item {
         }
     }
 
+    // Offer to resume an unfinished media. It does not veil the video, which plays meanwhile.
+    Rectangle {
+        id: resumeBanner
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: timeline.visible ? timeline.top : startButton.top
+        anchors.bottomMargin: Kirigami.Units.largeSpacing
+        width: timeline.width
+        height: resumeColumn.implicitHeight + Kirigami.Units.smallSpacing * 2
+        radius: Kirigami.Units.largeSpacing
+        color: "#cc222222"
+        visible: page.controlsVisible && page.mediaSource && !page.stopped
+                 && VideoSession.resumeOffer >= 0
+
+        ColumnLayout {
+            id: resumeColumn
+
+            anchors.fill: parent
+            anchors.margins: Kirigami.Units.smallSpacing
+            anchors.leftMargin: Kirigami.Units.largeSpacing
+            spacing: 0
+
+            Controls.Label {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                text: qsTr("Resume from %1?").arg(VideoSession.formatTime(VideoSession.resumeOffer))
+                color: "white"
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+
+                Controls.Button {
+                    flat: true
+                    text: qsTr("Start over")
+                    onClicked: VideoSession.declineResume()
+                }
+
+                Controls.Button {
+                    flat: true
+                    highlighted: true
+                    text: qsTr("Resume")
+                    onClicked: VideoSession.acceptResume()
+                }
+            }
+        }
+
+        // No answer: the playback goes on from the start. The time only runs while the
+        // banner is on screen.
+        Timer {
+            interval: 10000
+            running: resumeBanner.visible
+            onTriggered: VideoSession.declineResume()
+        }
+    }
+
     RoundIconButton {
         id: startButton
 
