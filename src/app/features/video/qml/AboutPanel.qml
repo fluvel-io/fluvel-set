@@ -126,7 +126,7 @@ Controls.Page {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: Kirigami.Units.largeSpacing * 2
-                text: "Shi & Karl (2008)\nChan & Vese (2001)\nPerona & Malik (1990)"
+                text: "Shi & Karl (2008)\nChan & Vese (2001)"
                 wrapMode: Text.WordWrap
             }
         }
