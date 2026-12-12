@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
+import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import FluvelSet
 
@@ -107,11 +108,25 @@ Item {
         onAccepted: VideoSession.openMedia(selectedFile)
     }
 
-    Kirigami.PromptDialog {
+    // Dialogs of Qt Quick Controls: those of Kirigami keep the colors of the theme of the user.
+    // They are shown over the video, hence dark.
+    Controls.Dialog {
         id: streamDialog
 
+        Material.theme: Material.Dark
+        Material.accent: page.Material.accent
+
+        parent: Controls.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 24)
+        modal: true
+        // The default veil of the dark theme is a light one.
+        Controls.Overlay.modal: Rectangle {
+            color: "#99000000"
+        }
         title: qsTr("Network stream")
-        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+        standardButtons: Controls.Dialog.Ok | Controls.Dialog.Cancel
         onOpened: {
             streamField.forceActiveFocus();
             streamField.selectAll();
@@ -121,11 +136,13 @@ Item {
                 streamError.open();
         }
 
-        Column {
+        ColumnLayout {
+            anchors.left: parent.left
+            anchors.right: parent.right
             spacing: Kirigami.Units.smallSpacing
 
             Controls.Label {
-                width: Kirigami.Units.gridUnit * 20
+                Layout.fillWidth: true
                 text: qsTr("Address of the stream (RTSP, HTTP, HLS):")
                 wrapMode: Text.WordWrap
             }
@@ -133,7 +150,7 @@ Item {
             Controls.TextField {
                 id: streamField
 
-                width: Kirigami.Units.gridUnit * 20
+                Layout.fillWidth: true
                 placeholderText: "rtsp://192.168.1.10:554/stream"
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 onAccepted: streamDialog.accept()
@@ -395,12 +412,30 @@ Item {
     }
 
     // An invalid address is told after the dialog, which has closed.
-    Kirigami.PromptDialog {
+    Controls.Dialog {
         id: streamError
 
+        Material.theme: Material.Dark
+        Material.accent: page.Material.accent
+
+        parent: Controls.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 24)
+        modal: true
+        // The default veil of the dark theme is a light one.
+        Controls.Overlay.modal: Rectangle {
+            color: "#99000000"
+        }
         title: qsTr("Network stream")
-        subtitle: qsTr("This address is not valid.")
-        standardButtons: Kirigami.Dialog.Ok
+        standardButtons: Controls.Dialog.Ok
+
+        Controls.Label {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            text: qsTr("This address is not valid.")
+            wrapMode: Text.WordWrap
+        }
     }
 
     // The name of the first camera, once.
