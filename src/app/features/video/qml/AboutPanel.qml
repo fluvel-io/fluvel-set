@@ -67,6 +67,7 @@ Controls.Page {
                     "homepage": "https://fluvel-io.github.io/fluvel-set/",
                     "bugAddress": "https://github.com/fluvel-io/fluvel-set/issues",
                     "copyrightStatement": "© 2010–2026 Fabien Bessy",
+                    "otherText": "",
                     "licenses": [
                         {
                             "name": "CeCILL 2.1",
