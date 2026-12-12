@@ -19,7 +19,11 @@ Item {
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
-    readonly property bool controlsVisible: !settingsOpen
+    // Full screen: the buttons are hidden and the video fills the screen, cut at its edges.
+    // A double tap enters it and leaves it, as in fluvel-count.
+    property bool fullscreen: false
+
+    readonly property bool controlsVisible: !settingsOpen && !fullscreen
 
     // --- Change of camera: the view turns away, the camera changes, and the view turns
     // back when the first frame of the new camera is shown. ---
@@ -154,7 +158,14 @@ Item {
         id: frameView
 
         anchors.fill: parent
+        fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
         Component.onCompleted: VideoSession.setView(frameView)
+
+        // Nothing to show: back to the buttons.
+        onHasImageChanged: {
+            if (!hasImage)
+                page.fullscreen = false;
+        }
 
         onFrameShown: {
             if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
@@ -175,6 +186,18 @@ Item {
 
     // Halfway between the middle, where the name of the camera is shown, and the buttons:
     // in every orientation and size of the window.
+    TapHandler {
+        acceptedButtons: Qt.LeftButton
+        enabled: frameView.hasImage && !page.settingsOpen
+        onDoubleTapped: page.fullscreen = !page.fullscreen
+    }
+
+    Shortcut {
+        sequence: "Esc"
+        enabled: page.fullscreen
+        onActivated: page.fullscreen = false
+    }
+
     Kirigami.PlaceholderMessage {
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round((parent.height / 2 + startButton.y) / 2 - height / 2)

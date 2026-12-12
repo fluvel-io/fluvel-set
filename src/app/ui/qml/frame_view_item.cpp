@@ -33,6 +33,21 @@ bool FrameViewItem::hasImage() const
     return !image_.isNull();
 }
 
+FrameViewItem::FillMode FrameViewItem::fillMode() const
+{
+    return fillMode_;
+}
+
+void FrameViewItem::setFillMode(FillMode mode)
+{
+    if (fillMode_ == mode)
+        return;
+
+    fillMode_ = mode;
+    update();
+    emit fillModeChanged();
+}
+
 bool FrameViewItem::mirrored() const
 {
     return mirrored_;
@@ -54,8 +69,12 @@ QRectF FrameViewItem::displayRect() const
         return {};
 
     const QRectF target = boundingRect();
-    const qreal scale = std::min(target.width() / image_.width(),
-                                 target.height() / image_.height());
+    const qreal scaleX = target.width() / image_.width();
+    const qreal scaleY = target.height() / image_.height();
+
+    // The item paints in its own bounds: what goes beyond them is cut.
+    const qreal scale = fillMode_ == PreserveAspectCrop ? std::max(scaleX, scaleY)
+                                                        : std::min(scaleX, scaleY);
 
     const QSizeF size(image_.width() * scale, image_.height() * scale);
 

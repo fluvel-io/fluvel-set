@@ -19,8 +19,8 @@ namespace fluvel
  * @brief QML view of a frame and of the point layers drawn over it (the contour).
  *
  * The QML counterpart of ImageViewerWidget: it only displays what the session gives it.
- * The image keeps its aspect ratio and is centered in the item; the layers are drawn in
- * image coordinates, scaled like the image.
+ * The image keeps its aspect ratio and is centered in the item, whole or cut to fill it;
+ * the layers are drawn in image coordinates, scaled and cut like the image.
  */
 class FrameViewItem : public QQuickPaintedItem
 {
@@ -28,19 +28,32 @@ class FrameViewItem : public QQuickPaintedItem
     QML_NAMED_ELEMENT(FrameView)
 
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY imageChanged)
+    Q_PROPERTY(FillMode fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
     Q_PROPERTY(bool mirrored READ mirrored WRITE setMirrored NOTIFY mirroredChanged)
 
 public:
+    /// How the image fills the item: whole with borders, or the item filled and the image cut.
+    enum FillMode
+    {
+        PreserveAspectFit,
+        PreserveAspectCrop
+    };
+    Q_ENUM(FillMode)
+
     explicit FrameViewItem(QQuickItem* parent = nullptr);
 
     [[nodiscard]]
     bool hasImage() const;
 
     [[nodiscard]]
+    FillMode fillMode() const;
+    void setFillMode(FillMode mode);
+
+    [[nodiscard]]
     bool mirrored() const;
     void setMirrored(bool mirrored);
 
-    /// Rectangle of the item where the image is drawn.
+    /// Rectangle where the image is drawn; with PreserveAspectCrop, it goes beyond the item.
     [[nodiscard]]
     QRectF displayRect() const;
 
@@ -58,6 +71,7 @@ public slots:
 
 signals:
     void imageChanged();
+    void fillModeChanged();
     void mirroredChanged();
 
     /// Emitted for each new frame, for the animations of the interface.
@@ -71,6 +85,7 @@ private:
 
     QImage image_;
     QVector<PointLayer> layers_;
+    FillMode fillMode_{PreserveAspectFit};
     bool mirrored_{false};
 };
 
