@@ -3,6 +3,10 @@
 
 #pragma once
 
+#ifndef Q_MOC_RUN
+#include "display_adjustment.hpp"
+#endif
+
 #include "frame_pipeline.hpp"
 #include "point_layer.hpp"
 
@@ -30,6 +34,11 @@ class FrameViewItem : public QQuickPaintedItem
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY imageChanged)
     Q_PROPERTY(FillMode fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
     Q_PROPERTY(bool mirrored READ mirrored WRITE setMirrored NOTIFY mirroredChanged)
+    Q_PROPERTY(
+        bool smoothScaling READ smoothScaling WRITE setSmoothScaling NOTIFY smoothScalingChanged)
+    Q_PROPERTY(int brightness READ brightness WRITE setBrightness NOTIFY adjustmentsChanged)
+    Q_PROPERTY(int contrast READ contrast WRITE setContrast NOTIFY adjustmentsChanged)
+    Q_PROPERTY(bool autoContrast READ autoContrast WRITE setAutoContrast NOTIFY adjustmentsChanged)
 
 public:
     /// How the image fills the item: whole with borders, or the item filled and the image cut.
@@ -53,6 +62,22 @@ public:
     bool mirrored() const;
     void setMirrored(bool mirrored);
 
+    /// Interpolate the pixels when the image is scaled.
+    [[nodiscard]]
+    bool smoothScaling() const;
+    void setSmoothScaling(bool enabled);
+
+    /// Adjustments of the displayed image only: see display_adjustment.hpp.
+    [[nodiscard]]
+    int brightness() const;
+    void setBrightness(int brightness);
+    [[nodiscard]]
+    int contrast() const;
+    void setContrast(int contrast);
+    [[nodiscard]]
+    bool autoContrast() const;
+    void setAutoContrast(bool enabled);
+
     /// Rectangle where the image is drawn; with PreserveAspectCrop, it goes beyond the item.
     [[nodiscard]]
     QRectF displayRect() const;
@@ -73,6 +98,8 @@ signals:
     void imageChanged();
     void fillModeChanged();
     void mirroredChanged();
+    void smoothScalingChanged();
+    void adjustmentsChanged();
 
     /// Emitted for each new frame, for the animations of the interface.
     void frameShown();
@@ -81,9 +108,19 @@ signals:
     void frameDisplayed(const fluvel::FrameTimestamps& timestamps);
 
 private:
+    /// Apply the adjustments again to the current image.
+    void refreshAdjustments();
+
     void drawLayer(QPainter* painter, const PointLayer& layer, const QRectF& target) const;
 
     QImage image_;
+
+    /// The image that is drawn: image_ with the adjustments.
+    QImage shownImage_;
+    display::DisplayAdjuster adjuster_;
+    ViewConfig view_{};
+    bool smoothScaling_{false};
+
     QVector<PointLayer> layers_;
     FillMode fillMode_{PreserveAspectFit};
     bool mirrored_{false};

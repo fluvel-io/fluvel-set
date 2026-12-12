@@ -63,6 +63,72 @@ void FrameViewItem::setMirrored(bool mirrored)
     emit mirroredChanged();
 }
 
+bool FrameViewItem::smoothScaling() const
+{
+    return smoothScaling_;
+}
+
+void FrameViewItem::setSmoothScaling(bool enabled)
+{
+    if (smoothScaling_ == enabled)
+        return;
+
+    smoothScaling_ = enabled;
+    update();
+    emit smoothScalingChanged();
+}
+
+int FrameViewItem::brightness() const
+{
+    return view_.brightness;
+}
+
+void FrameViewItem::setBrightness(int brightness)
+{
+    if (view_.brightness == brightness)
+        return;
+
+    view_.brightness = brightness;
+    refreshAdjustments();
+}
+
+int FrameViewItem::contrast() const
+{
+    return view_.contrast;
+}
+
+void FrameViewItem::setContrast(int contrast)
+{
+    if (view_.contrast == contrast)
+        return;
+
+    view_.contrast = contrast;
+    refreshAdjustments();
+}
+
+bool FrameViewItem::autoContrast() const
+{
+    return view_.autoContrast;
+}
+
+void FrameViewItem::setAutoContrast(bool enabled)
+{
+    if (view_.autoContrast == enabled)
+        return;
+
+    view_.autoContrast = enabled;
+    refreshAdjustments();
+}
+
+void FrameViewItem::refreshAdjustments()
+{
+    if (!image_.isNull())
+        shownImage_ = adjuster_.adjust(image_, view_, false);
+
+    update();
+    emit adjustmentsChanged();
+}
+
 QRectF FrameViewItem::displayRect() const
 {
     if (image_.isNull() || image_.width() <= 0 || image_.height() <= 0)
@@ -73,8 +139,8 @@ QRectF FrameViewItem::displayRect() const
     const qreal scaleY = target.height() / image_.height();
 
     // The item paints in its own bounds: what goes beyond them is cut.
-    const qreal scale = fillMode_ == PreserveAspectCrop ? std::max(scaleX, scaleY)
-                                                        : std::min(scaleX, scaleY);
+    const qreal scale =
+        fillMode_ == PreserveAspectCrop ? std::max(scaleX, scaleY) : std::min(scaleX, scaleY);
 
     const QSizeF size(image_.width() * scale, image_.height() * scale);
 
@@ -86,6 +152,7 @@ void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
     const bool hadImage = hasImage();
 
     image_ = frame.image;
+    shownImage_ = image_.isNull() ? QImage() : adjuster_.adjust(image_, view_, true);
 
     if (!frame.keepLayers)
         layers_ = frame.layers;
@@ -99,13 +166,12 @@ void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
 
     // The frame is drawn at the next rendering of the window: report it from the event loop,
     // like the widget viewer does.
-    QTimer::singleShot(0, this,
-                       [this, receive = frame.receiveTimestampNs,
-                        process = frame.processTimestampNs]()
-                       {
-                           emit frameDisplayed(
-                               FrameTimestamps{receive, process, FrameClock::nowNs()});
-                       });
+    QTimer::singleShot(
+        0, this,
+        [this, receive = frame.receiveTimestampNs, process = frame.processTimestampNs]()
+        {
+            emit frameDisplayed(FrameTimestamps{receive, process, FrameClock::nowNs()});
+        });
 }
 
 void FrameViewItem::setLayers(const QVector<PointLayer>& layers)
@@ -119,6 +185,7 @@ void FrameViewItem::clear()
     const bool hadImage = hasImage();
 
     image_ = {};
+    shownImage_ = {};
     layers_.clear();
     update();
 
@@ -141,8 +208,8 @@ void FrameViewItem::paint(QPainter* painter)
         painter->scale(-1.0, 1.0);
     }
 
-    painter->setRenderHint(QPainter::SmoothPixmapTransform, true);
-    painter->drawImage(target, image_);
+    painter->setRenderHint(QPainter::SmoothPixmapTransform, smoothScaling_);
+    painter->drawImage(target, shownImage_);
 
     for (const PointLayer& layer : layers_)
     {

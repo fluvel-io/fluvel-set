@@ -5,7 +5,8 @@ import QtQuick
 import QtQuick.Controls.Material
 import org.kde.kirigami as Kirigami
 
-// One screen, the video, with the settings sliding over it, as on a phone: the page stack of
+// One screen, the video, with the settings sliding over it and the display settings rising
+// from the bottom, as on a phone: the page stack of
 // Kirigami would show the pages side by side on a wide window.
 Kirigami.ApplicationWindow {
     id: root
@@ -14,6 +15,7 @@ Kirigami.ApplicationWindow {
     readonly property color accentColor: "#5856d6"
 
     property bool settingsOpen: false
+    property bool displayOpen: false
 
     title: "Fluvel Set"
     width: 960
@@ -31,7 +33,30 @@ Kirigami.ApplicationWindow {
         VideoPage {
             anchors.fill: parent
             settingsOpen: root.settingsOpen
+            displayOpen: root.displayOpen
+            // The video stays whole above the panel.
+            bottomInset: root.displayOpen ? displayPanel.height : 0
             onRequestSettings: root.settingsOpen = true
+            onRequestDisplay: root.displayOpen = true
+        }
+
+        DisplayPanel {
+            id: displayPanel
+
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: Math.round(parent.height * 0.5)
+            y: root.displayOpen ? parent.height - height : parent.height
+            visible: y < parent.height
+            z: 5
+            onRequestClose: root.displayOpen = false
+
+            Behavior on y {
+                NumberAnimation {
+                    duration: 200
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         SettingsPage {

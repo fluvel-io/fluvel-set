@@ -3,6 +3,7 @@
 
 #include "video_qml_app.hpp"
 
+#include "application_settings.hpp"
 #include "camera_permission.hpp"
 #include "video_session_model.hpp"
 
@@ -22,6 +23,15 @@ int runVideoQmlApp(QApplication& app)
 
     std::unique_ptr<VideoSessionModel> session;
     std::unique_ptr<QQmlApplicationEngine> engine;
+
+    // The display settings are not saved at each change. A phone may kill an application
+    // that is in the background: save when it leaves the foreground.
+    QObject::connect(&app, &QGuiApplication::applicationStateChanged, &app,
+                     [](Qt::ApplicationState state)
+                     {
+                         if (state != Qt::ApplicationActive)
+                             ApplicationSettings::instance().saveQuiet();
+                     });
 
     // The camera can only be opened once the user allowed it: the session and the
     // interface are created after the answer.
@@ -43,7 +53,11 @@ int runVideoQmlApp(QApplication& app)
 
             QObject::connect(
                 engine.get(), &QQmlApplicationEngine::objectCreationFailed, &app,
-                []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+                []()
+                {
+                    QCoreApplication::exit(-1);
+                },
+                Qt::QueuedConnection);
 
             engine->loadFromModule("FluvelSet", "Main");
 
@@ -52,6 +66,8 @@ int runVideoQmlApp(QApplication& app)
         });
 
     const int code = QApplication::exec();
+
+    ApplicationSettings::instance().saveQuiet();
 
     // The interface goes before the session it shows.
     engine.reset();

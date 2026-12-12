@@ -20,30 +20,8 @@
 
 #include <QJSEngine>
 
-#include <algorithm>
-
 namespace fluvel
 {
-
-namespace
-{
-
-// Ranges offered by the settings page.
-constexpr int kMinIterations = 1;
-constexpr int kMaxIterations = 200;
-constexpr int kMinDiskRadius = 1;
-constexpr int kMaxDiskRadius = 10;
-
-const QList<fluvel_ip::ColorSpaceOption> kColorSpaces{
-    fluvel_ip::ColorSpaceOption::RGB, fluvel_ip::ColorSpaceOption::YUV,
-    fluvel_ip::ColorSpaceOption::Lab, fluvel_ip::ColorSpaceOption::Luv};
-
-const VideoComputeConfig& compute()
-{
-    return ApplicationSettings::instance().videoSettings().compute;
-}
-
-} // namespace
 
 VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     : QObject(parent)
@@ -92,11 +70,11 @@ void VideoSessionModel::connectController()
     connect(&app, &ApplicationSettings::videoDisplaySettingsChanged, controller_,
             &VideoController::onVideoDisplaySettingsChanged);
 
-    connect(&app, &ApplicationSettings::videoSettingsChanged, this,
-            &VideoSessionModel::settingsChanged);
-
     connect(controller_, &VideoController::streamingStarting, this,
-            [this]() { setState(State::Starting); });
+            [this]()
+            {
+                setState(State::Starting);
+            });
 
     connect(controller_, &VideoController::streamingStarted, this,
             [this](const StreamingInfo&)
@@ -141,7 +119,9 @@ void VideoSessionModel::connectController()
 
     connect(controller_, &VideoController::streamingLost, this,
             [this](const StreamingInfo&, double)
-            { setErrorMessage(tr("The video stream was lost.")); });
+            {
+                setErrorMessage(tr("The video stream was lost."));
+            });
 
     connect(controller_, &VideoController::textStatsUpdated, this,
             [this](const QString& text)
@@ -180,10 +160,13 @@ void VideoSessionModel::setView(FrameViewItem* view)
 
     connect(controller_, &VideoController::layersUpdated, view_, &FrameViewItem::setLayers);
 
-    connect(view_, &FrameViewItem::frameDisplayed, controller_,
-            &VideoController::onFrameDisplayed);
+    connect(view_, &FrameViewItem::frameDisplayed, controller_, &VideoController::onFrameDisplayed);
 
-    connect(view_, &QObject::destroyed, this, [this]() { view_ = nullptr; });
+    connect(view_, &QObject::destroyed, this,
+            [this]()
+            {
+                view_ = nullptr;
+            });
 }
 
 // ------------------------------------------------------------
@@ -253,9 +236,9 @@ void VideoSessionModel::refreshCameras()
     if (!cameraAllowed_)
         return;
 
-    const QByteArray currentId =
-        (cameraIndex_ >= 0 && cameraIndex_ < cameraIds_.size()) ? cameraIds_[cameraIndex_]
-                                                               : QByteArray();
+    const QByteArray currentId = (cameraIndex_ >= 0 && cameraIndex_ < cameraIds_.size())
+                                     ? cameraIds_[cameraIndex_]
+                                     : QByteArray();
 
     cameraIds_.clear();
     cameraNames_.clear();
@@ -511,91 +494,6 @@ void VideoSessionModel::clearError()
 QString VideoSessionModel::statsText() const
 {
     return statsText_;
-}
-
-// ------------------------------------------------------------
-// Settings
-// ------------------------------------------------------------
-
-template <typename Edit>
-void VideoSessionModel::editCompute(Edit edit)
-{
-    VideoComputeConfig config = compute();
-    edit(config);
-    ApplicationSettings::instance().setVideoComputeSettings(config);
-}
-
-int VideoSessionModel::na() const
-{
-    return compute().contourConfig.contourParams.Na;
-}
-
-void VideoSessionModel::setNa(int na)
-{
-    na = std::clamp(na, kMinIterations, kMaxIterations);
-
-    if (na != this->na())
-        editCompute([na](VideoComputeConfig& c) { c.contourConfig.contourParams.Na = na; });
-}
-
-int VideoSessionModel::ns() const
-{
-    return compute().contourConfig.contourParams.Ns;
-}
-
-void VideoSessionModel::setNs(int ns)
-{
-    ns = std::clamp(ns, kMinIterations, kMaxIterations);
-
-    if (ns != this->ns())
-        editCompute([ns](VideoComputeConfig& c) { c.contourConfig.contourParams.Ns = ns; });
-}
-
-bool VideoSessionModel::smoothing() const
-{
-    return compute().contourConfig.contourParams.cycle2Enabled;
-}
-
-void VideoSessionModel::setSmoothing(bool enabled)
-{
-    if (enabled != smoothing())
-        editCompute([enabled](VideoComputeConfig& c)
-                    { c.contourConfig.contourParams.cycle2Enabled = enabled; });
-}
-
-int VideoSessionModel::diskRadius() const
-{
-    return compute().contourConfig.contourParams.diskRadius;
-}
-
-void VideoSessionModel::setDiskRadius(int radius)
-{
-    radius = std::clamp(radius, kMinDiskRadius, kMaxDiskRadius);
-
-    if (radius != diskRadius())
-        editCompute([radius](VideoComputeConfig& c)
-                    { c.contourConfig.contourParams.diskRadius = radius; });
-}
-
-int VideoSessionModel::colorSpace() const
-{
-    return static_cast<int>(kColorSpaces.indexOf(compute().contourConfig.regionParams.colorSpace));
-}
-
-void VideoSessionModel::setColorSpace(int index)
-{
-    if (index < 0 || index >= kColorSpaces.size() || index == colorSpace())
-        return;
-
-    const fluvel_ip::ColorSpaceOption space = kColorSpaces[index];
-    editCompute([space](VideoComputeConfig& c)
-                { c.contourConfig.regionParams.colorSpace = space; });
-}
-
-QStringList VideoSessionModel::colorSpaceNames() const
-{
-    return {QStringLiteral("RGB"), QStringLiteral("YUV"), QStringLiteral("CIE Lab"),
-            QStringLiteral("CIE Luv")};
 }
 
 QString VideoSessionModel::videoFileFilter() const

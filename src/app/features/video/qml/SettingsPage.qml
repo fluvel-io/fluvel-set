@@ -59,22 +59,103 @@ Controls.Page {
 
                 Kirigami.Separator {
                     Kirigami.FormData.isSection: true
+                    Kirigami.FormData.label: qsTr("Preprocess")
+                }
+
+                Controls.Switch {
+                    Kirigami.FormData.label: qsTr("Downscale")
+                    checked: VideoSettings.downscale
+                    onToggled: VideoSettings.downscale = checked
+                }
+
+                Controls.ComboBox {
+                    implicitContentWidthPolicy: Controls.ComboBox.WidestText
+                    Kirigami.FormData.label: qsTr("Factor: ")
+                    model: [2, 4, 8, 16]
+                    enabled: VideoSettings.downscale
+                    currentIndex: model.indexOf(VideoSettings.downscaleFactor)
+                    onActivated: index => VideoSettings.downscaleFactor = model[index]
+                }
+
+                Controls.Switch {
+                    Kirigami.FormData.label: qsTr("Spatial Smoothing (3×3)")
+                    checked: VideoSettings.spatialSmoothing
+                    onToggled: VideoSettings.spatialSmoothing = checked
+                }
+
+                Controls.Switch {
+                    Kirigami.FormData.label: qsTr("Motion-Adaptive Smoothing")
+                    checked: VideoSettings.temporalSmoothing
+                    onToggled: VideoSettings.temporalSmoothing = checked
+                }
+
+                Kirigami.Separator {
+                    Kirigami.FormData.isSection: true
                     Kirigami.FormData.label: qsTr("Cycle 1: data")
+                }
+
+                Controls.ComboBox {
+                    implicitContentWidthPolicy: Controls.ComboBox.WidestText
+                    Kirigami.FormData.label: qsTr("Connectivity: ")
+                    model: [qsTr("4-connected (Von Neumann)"), qsTr("8-connected (Moore)")]
+                    currentIndex: VideoSettings.connectivity === 8 ? 1 : 0
+                    onActivated: index => VideoSettings.connectivity = index === 1 ? 8 : 4
                 }
 
                 Controls.SpinBox {
                     Kirigami.FormData.label: qsTr("Iterations (Na):")
                     from: 1
                     to: 200
-                    value: VideoSession.na
-                    onValueModified: VideoSession.na = value
+                    value: VideoSettings.na
+                    onValueModified: VideoSettings.na = value
+                }
+
+                Controls.SpinBox {
+                    Kirigami.FormData.label: qsTr("λout: ")
+                    from: 1
+                    to: VideoSettings.maxWeight
+                    value: VideoSettings.lambdaOut
+                    onValueModified: VideoSettings.lambdaOut = value
+                }
+
+                Controls.SpinBox {
+                    Kirigami.FormData.label: qsTr("λin: ")
+                    from: 1
+                    to: VideoSettings.maxWeight
+                    value: VideoSettings.lambdaIn
+                    onValueModified: VideoSettings.lambdaIn = value
                 }
 
                 Controls.ComboBox {
+                    implicitContentWidthPolicy: Controls.ComboBox.WidestText
                     Kirigami.FormData.label: qsTr("Color space:")
-                    model: VideoSession.colorSpaceNames()
-                    currentIndex: VideoSession.colorSpace
-                    onActivated: index => VideoSession.colorSpace = index
+                    model: VideoSettings.colorSpaceNames()
+                    currentIndex: VideoSettings.colorSpace
+                    onActivated: index => VideoSettings.colorSpace = index
+                }
+
+                Controls.SpinBox {
+                    Kirigami.FormData.label: qsTr("1st component weight: ")
+                    from: 1
+                    to: VideoSettings.maxWeight
+                    value: VideoSettings.weight1
+                    onValueModified: VideoSettings.weight1 = value
+                }
+
+                Controls.SpinBox {
+                    Kirigami.FormData.label: qsTr("2nd component weight: ")
+                    from: 1
+                    to: VideoSettings.maxWeight
+                    value: VideoSettings.weight2
+                    onValueModified: VideoSettings.weight2 = value
+                }
+
+                Controls.SpinBox {
+                    Kirigami.FormData.label: qsTr("3rd component weight: ")
+                    from: 1
+                    to: VideoSettings.maxWeight
+                    value: VideoSettings.weight3
+                    onValueModified: VideoSettings.weight3 = value
                 }
 
                 Kirigami.Separator {
@@ -84,26 +165,31 @@ Controls.Page {
 
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Smoothing:")
-                    checked: VideoSession.smoothing
-                    onToggled: VideoSession.smoothing = checked
+                    checked: VideoSettings.smoothing
+                    onToggled: VideoSettings.smoothing = checked
                 }
 
                 Controls.SpinBox {
                     Kirigami.FormData.label: qsTr("Iterations (Ns):")
                     from: 1
                     to: 200
-                    value: VideoSession.ns
-                    enabled: VideoSession.smoothing
-                    onValueModified: VideoSession.ns = value
+                    value: VideoSettings.ns
+                    enabled: VideoSettings.smoothing
+                    onValueModified: VideoSettings.ns = value
                 }
 
                 Controls.SpinBox {
                     Kirigami.FormData.label: qsTr("Disk radius:")
                     from: 1
                     to: 10
-                    value: VideoSession.diskRadius
-                    enabled: VideoSession.smoothing
-                    onValueModified: VideoSession.diskRadius = value
+                    value: VideoSettings.diskRadius
+                    enabled: VideoSettings.smoothing
+                    onValueModified: VideoSettings.diskRadius = value
+                }
+
+                Controls.Button {
+                    text: qsTr("Restore defaults")
+                    onClicked: VideoSettings.restoreDefaults()
                 }
             }
         }

@@ -477,18 +477,23 @@ if(FLUVEL_ENABLE_QML_UI)
         URI FluvelSet
         VERSION 1.0
         RESOURCE_PREFIX /qt/qml
-        # The C++ types that QML sees: FrameView and the VideoSession singleton.
+        # The C++ types that QML sees: FrameView and the singletons of the video session.
         SOURCES
             ${UI_QML_DIR}/frame_view_item.cpp
             ${UI_QML_DIR}/frame_view_item.hpp
             ${VIDEO_DIR}/video_session_model.cpp
             ${VIDEO_DIR}/video_session_model.hpp
+            ${VIDEO_DIR}/video_settings_model.cpp
+            ${VIDEO_DIR}/video_settings_model.hpp
+            ${VIDEO_DIR}/video_display_model.cpp
+            ${VIDEO_DIR}/video_display_model.hpp
         # Paths relative to this folder, as Qt recommends: they are also the paths of the
         # files in the resources of the module.
         QML_FILES
             features/video/qml/Main.qml
             features/video/qml/VideoPage.qml
             features/video/qml/SettingsPage.qml
+            features/video/qml/DisplayPanel.qml
             features/video/qml/RoundIconButton.qml
     )
 
@@ -557,6 +562,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-video-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-switch-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-photo-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/color-picker-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/globe-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/smooth_rendering-symbolic.svg
 

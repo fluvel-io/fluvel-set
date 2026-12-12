@@ -28,11 +28,11 @@ class VideoController;
  * @brief Presenter of the video session for the QML user interface.
  *
  * It exposes to QML, as properties and invokable methods, what the widget video window
- * does with VideoController: choose and start a source, follow its state, and edit the
- * main settings of the algorithm. The controller is not changed: it does not know QML.
+ * does with VideoController: choose and start a source, and follow its state. The
+ * controller is not changed: it does not know QML.
  *
- * The settings are written to ApplicationSettings at once, which applies them to the
- * controller, as the widget settings dialog does.
+ * The settings have their own presenters (VideoSettingsModel, VideoDisplayModel): they write
+ * to ApplicationSettings, which this class connects to the controller.
  *
  * QML sees it as the singleton VideoSession of the module FluvelSet: the application
  * creates it (it needs the answer of the camera permission), then gives it with
@@ -47,8 +47,8 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(bool cameraAvailable READ cameraAvailable CONSTANT)
     Q_PROPERTY(bool mediaAvailable READ mediaAvailable CONSTANT)
 
-    Q_PROPERTY(fluvel::VideoSessionModel::Source source READ source WRITE setSource NOTIFY
-                   sourceChanged)
+    Q_PROPERTY(
+        fluvel::VideoSessionModel::Source source READ source WRITE setSource NOTIFY sourceChanged)
     Q_PROPERTY(QStringList cameraNames READ cameraNames NOTIFY camerasChanged)
     Q_PROPERTY(int cameraIndex READ cameraIndex WRITE setCameraIndex NOTIFY cameraIndexChanged)
     Q_PROPERTY(QString cameraName READ cameraName NOTIFY cameraIndexChanged)
@@ -59,12 +59,6 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(bool canStart READ canStart NOTIFY canStartChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
     Q_PROPERTY(QString statsText READ statsText NOTIFY statsTextChanged)
-
-    Q_PROPERTY(int na READ na WRITE setNa NOTIFY settingsChanged)
-    Q_PROPERTY(int ns READ ns WRITE setNs NOTIFY settingsChanged)
-    Q_PROPERTY(bool smoothing READ smoothing WRITE setSmoothing NOTIFY settingsChanged)
-    Q_PROPERTY(int diskRadius READ diskRadius WRITE setDiskRadius NOTIFY settingsChanged)
-    Q_PROPERTY(int colorSpace READ colorSpace WRITE setColorSpace NOTIFY settingsChanged)
 
 public:
     /// Kind of source, as the source selector of the page shows it.
@@ -117,22 +111,6 @@ public:
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
 
-    [[nodiscard]] int na() const;
-    void setNa(int na);
-    [[nodiscard]] int ns() const;
-    void setNs(int ns);
-    [[nodiscard]] bool smoothing() const;
-    void setSmoothing(bool enabled);
-    [[nodiscard]] int diskRadius() const;
-    void setDiskRadius(int radius);
-
-    /// Index in colorSpaceNames(): RGB, YUV, Lab, Luv.
-    [[nodiscard]] int colorSpace() const;
-    void setColorSpace(int index);
-
-    /// Names of the color spaces, in the order of colorSpace.
-    Q_INVOKABLE QStringList colorSpaceNames() const;
-
     /// Name filter of the file dialog that opens a video.
     Q_INVOKABLE QString videoFileFilter() const;
 
@@ -180,7 +158,6 @@ signals:
     void canStartChanged();
     void errorMessageChanged();
     void statsTextChanged();
-    void settingsChanged();
 
 private:
     void connectController();
@@ -189,10 +166,6 @@ private:
     void setErrorMessage(const QString& message);
     void setPaused(bool paused);
     [[nodiscard]] SourceConfig sourceConfig() const;
-
-    /// Write a change of the compute settings to ApplicationSettings.
-    template <typename Edit>
-    void editCompute(Edit edit);
 
     static inline VideoSessionModel* instance_{nullptr};
 

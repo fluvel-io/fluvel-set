@@ -14,8 +14,12 @@ Item {
     id: page
 
     property bool settingsOpen: false
+    property bool displayOpen: false
+    // Height taken at the bottom by the display panel.
+    property real bottomInset: 0
 
     signal requestSettings
+    signal requestDisplay
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
@@ -23,7 +27,7 @@ Item {
     // A double tap enters it and leaves it, as in fluvel-count.
     property bool fullscreen: false
 
-    readonly property bool controlsVisible: !settingsOpen && !fullscreen
+    readonly property bool controlsVisible: !settingsOpen && !displayOpen && !fullscreen
 
     // --- Change of camera: the view turns away, the camera changes, and the view turns
     // back when the first frame of the new camera is shown. ---
@@ -158,6 +162,12 @@ Item {
         id: frameView
 
         anchors.fill: parent
+        anchors.bottomMargin: page.bottomInset
+        mirrored: VideoDisplay.mirrored
+        smoothScaling: VideoDisplay.smoothDisplay
+        brightness: VideoDisplay.brightness
+        contrast: VideoDisplay.contrast
+        autoContrast: VideoDisplay.autoContrast
         fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
         Component.onCompleted: VideoSession.setView(frameView)
 
@@ -188,7 +198,7 @@ Item {
     // in every orientation and size of the window.
     TapHandler {
         acceptedButtons: Qt.LeftButton
-        enabled: frameView.hasImage && !page.settingsOpen
+        enabled: frameView.hasImage && !page.settingsOpen && !page.displayOpen
         onDoubleTapped: page.fullscreen = !page.fullscreen
     }
 
@@ -202,7 +212,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round((parent.height / 2 + startButton.y) / 2 - height / 2)
         width: parent.width - Kirigami.Units.gridUnit * 4
-        visible: !frameView.hasImage && !page.waitingForCamera
+        visible: !frameView.hasImage && !page.waitingForCamera && !page.displayOpen
         Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
         Kirigami.Theme.inherit: false
         text: VideoSession.state === VideoSession.Starting ? qsTr("Starting…") : ""
@@ -251,7 +261,8 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: Kirigami.Units.largeSpacing
-        visible: frameView.hasImage && page.controlsVisible && text.length > 0
+        visible: VideoDisplay.overlay && frameView.hasImage && !page.settingsOpen
+                 && !page.fullscreen && text.length > 0
         text: VideoSession.statsText
         color: "white"
         font: Kirigami.Theme.smallFont
@@ -280,6 +291,8 @@ Item {
     // --- Buttons ---
 
     RoundIconButton {
+        id: settingsButton
+
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: Kirigami.Units.largeSpacing
@@ -287,6 +300,16 @@ Item {
         iconPath: "actions/settings-symbolic"
         label: qsTr("Settings")
         onClicked: page.requestSettings()
+    }
+
+    RoundIconButton {
+        anchors.right: parent.right
+        anchors.top: settingsButton.bottom
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        iconPath: "actions/color-picker-symbolic"
+        label: qsTr("View")
+        onClicked: page.requestDisplay()
     }
 
     // Left: change of camera, or back to the camera after a video.
