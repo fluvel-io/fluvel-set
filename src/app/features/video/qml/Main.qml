@@ -45,6 +45,8 @@ Kirigami.ApplicationWindow {
         DisplayPanel {
             id: displayPanel
 
+            Material.accent: root.accentColor
+            Kirigami.Theme.highlightColor: root.accentColor
             anchors.left: parent.left
             anchors.right: parent.right
             height: Math.round(parent.height * 0.5)

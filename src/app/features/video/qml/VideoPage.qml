@@ -14,8 +14,7 @@ import FluvelSet
 Item {
     id: page
 
-    // The video is on black: its buttons are dark, whatever the theme of the user. The
-    // settings panels and the menu keep that theme.
+    // The video is on black: what is shown with it is dark, whatever the theme of the user.
     Material.theme: Material.Dark
 
     property bool settingsOpen: false
@@ -145,7 +144,8 @@ Item {
     Controls.Menu {
         id: sourceMenu
 
-        Material.theme: Material.System
+        // A popup does not take the theme of the page.
+        Material.theme: Material.Dark
 
         Controls.MenuItem {
             text: qsTr("Video file…")

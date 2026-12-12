@@ -16,6 +16,12 @@ Controls.Page {
 
     signal requestClose
 
+    // Shown under the video: dark, not to dazzle nor to bias the eye.
+    Material.theme: Material.Dark
+    // The texts of Kirigami have their own colors.
+    Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+    Kirigami.Theme.inherit: false
+
     background: Rectangle {
         color: page.Material.backgroundColor
     }
