@@ -257,6 +257,9 @@ if(FLUVEL_PLATFORM_ANDROID)
     set_target_properties(${APP_TARGET_NAME} PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR ${FLUVEL_PACKAGING_DIR}/android
         QT_ANDROID_PACKAGE_NAME "io.github.fluvel_io.fluvelset"
+        # Libraries compressed in the APK and extracted at installation. Gradle refuses the
+        # manifest attribute android:extractNativeLibs; this property exists from Qt 6.11.
+        QT_ANDROID_LEGACY_PACKAGING TRUE
 
         # --- Options possibles ---
         # QT_ANDROID_APP_NAME ${APP_TARGET_NAME}
