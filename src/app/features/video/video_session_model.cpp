@@ -118,7 +118,7 @@ void VideoSessionModel::connectController()
             {
                 restarting_ = false;
                 setErrorMessage(
-                    tr("The source did not start within %1 s.").arg(timeoutSec, 0, 'f', 0));
+                    tr("No stable stream was obtained within %1 s.").arg(timeoutSec, 0, 'f', 0));
             });
 
     connect(controller_, &VideoController::streamingLost, this,

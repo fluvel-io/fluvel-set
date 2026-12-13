@@ -14,12 +14,12 @@
         <translation>Araştırma ve eğitim için level-set aktif konturlarla görüntü ve video bölütleme.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="96"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="97"/>
         <source>Documentation</source>
         <translation>Belgeler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
         <source>Scientific Background</source>
         <translation>Bilimsel altyapı</translation>
     </message>
@@ -557,110 +557,110 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
         <source>Start</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="519"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="495"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="356"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="411"/>
         <source>Switch camera</source>
         <translation>Kamerayı değiştir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="375"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
         <source>Pause</source>
         <translation>Duraklat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="327"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="385"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="106"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="541"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
         <source>Open a video</source>
         <translation>Video aç</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="128"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
         <source>Network stream</source>
         <translation>Ağ akışı</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="146"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="185"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Akışın adresi (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="168"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="207"/>
         <source>Video file…</source>
         <translation>Video dosyası…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
         <source>Network stream…</source>
         <translation>Ağ akışı…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="243"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="301"/>
         <source>Press the start button, or open a video.</source>
         <translation>Başlat düğmesine basın veya bir video açın.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="272"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
         <source>No camera</source>
         <translation>Kamera yok</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="337"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
         <source>View</source>
         <translation>Görünüm</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="356"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="428"/>
         <source>Camera</source>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="425"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="489"/>
         <source>Playback position</source>
         <translation>Oynatma konumu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="478"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="542"/>
         <source>Resume from %1?</source>
         <translation>%1 konumundan devam edilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
         <source>Start over</source>
         <translation>Baştan başla</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="631"/>
         <source>This address is not valid.</source>
         <translation>Bu adres geçerli değil.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="311"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="242"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
         <source>Starting…</source>
         <translation>Başlatılıyor…</translation>
     </message>
@@ -3206,7 +3206,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="262"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="266"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3262,8 +3262,8 @@ Kontur: %7 nokta</translation>
     <name>fluvel::VideoSessionModel</name>
     <message>
         <location filename="../src/app/features/video/video_session_model.cpp" line="121"/>
-        <source>The source did not start within %1 s.</source>
-        <translation>Kaynak %1 sn içinde başlamadı.</translation>
+        <source>No stable stream was obtained within %1 s.</source>
+        <translation>%1 sn içinde kararlı bir akış elde edilemedi.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/video_session_model.cpp" line="127"/>
@@ -3407,9 +3407,9 @@ veya Aç&apos;a tıklayın...</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/video_window.cpp" line="1024"/>
-        <source>The source did not produce a valid frame within %1 seconds.
+        <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
-        <translation>Kaynak %1 saniye içinde geçerli bir kare üretmedi.
+        <translation>%1 saniye içinde kararlı bir akış elde edilemedi.
 Kaynak kullanılamıyor veya yanıt vermiyor olabilir.</translation>
     </message>
     <message>

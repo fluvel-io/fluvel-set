@@ -1021,7 +1021,7 @@ void VideoWindow::onSourceError(const SourceErrorInfo& errorInfo)
 void VideoWindow::onStartupTimeout(const SourceInfo& sourceInfo, double timeoutSec)
 {
     QMessageBox::warning(this, tr("Source startup failed"),
-                         tr("The source did not produce a valid frame within %1 seconds.\n"
+                         tr("No stable stream was obtained within %1 seconds.\n"
                             "The source may be unavailable or not responding.")
                              .arg(timeoutSec, 0, 'f', 1));
 
