@@ -150,3 +150,4 @@ examples/workflow/output/
 # Android signing
 signing/*.jks
 signing/*.keystore
+signing/*.b64
