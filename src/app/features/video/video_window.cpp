@@ -75,6 +75,16 @@ VideoWindow::VideoWindow(QWidget* parent)
     , shortcutManager_(this)
 
 {
+    startCancelTimer_.setSingleShot(true);
+    startCancelTimer_.setInterval(2000);
+
+    connect(&startCancelTimer_, &QTimer::timeout, this,
+            [this]
+            {
+                startCancellable_ = true;
+                refreshUi();
+            });
+
     setupWindow();
     restoreSettings();
 
@@ -791,10 +801,15 @@ void VideoWindow::onToggleStreaming()
     if (restartPending_)
         return;
 
-    if (videoController_->isStreaming())
-        stopSource();
-    else
+    // While starting, ignored until the startup can be cancelled: the full screen button
+    // is not greyed for such a short state.
+    if (videoController_->streamingState() == StreamingState::Starting && !startCancellable_)
+        return;
+
+    if (videoController_->streamingState() == StreamingState::Stopped)
         startSource();
+    else
+        stopSource();
 }
 
 void VideoWindow::onSourceStartRequested(SourceType type)
@@ -926,12 +941,18 @@ void VideoWindow::stopSource()
 
 void VideoWindow::onStreamingStarting()
 {
+    startCancellable_ = false;
+    startCancelTimer_.start();
+
     refreshUi();
 }
 
 void VideoWindow::onStreamingStarted(const StreamingInfo& info)
 {
     assert(imageViewer_);
+
+    startCancelTimer_.stop();
+    startCancellable_ = false;
 
     streamingInfo_ = info;
 
@@ -980,6 +1001,9 @@ QString VideoWindow::sourceTitle(const StreamingInfo& info) const
 void VideoWindow::onStreamingStopped()
 {
     assert(imageViewer_);
+
+    startCancelTimer_.stop();
+    startCancellable_ = false;
 
     streamingInfo_ = {};
 
@@ -1102,6 +1126,18 @@ void VideoWindow::updateStreamingButton()
             break;
 
         case StreamingState::Starting:
+            if (startCancellable_)
+            {
+                toggleStreamingButton_->setEnabled(true);
+                toggleStreamingButton_->setText(tr("Stop"));
+                toggleStreamingButton_->setToolTip(tr("Stop active source."));
+                toggleStreamingButton_->setAnimatedIcon(stopIcon_);
+
+                fullscreenBar_->startStopButton()->setAnimatedIcon(stopIconLight_,
+                                                                   TransitionDirection::Right);
+                break;
+            }
+
             toggleStreamingButton_->setEnabled(false);
             toggleStreamingButton_->setText(tr("Starting..."));
             toggleStreamingButton_->setToolTip(tr("Camera startup in progress."));

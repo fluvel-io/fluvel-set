@@ -275,6 +275,10 @@ private:
 
     bool restartPending_{false};
 
+    // A startup which lasts can be cancelled: the start button becomes a stop button.
+    QTimer startCancelTimer_;
+    bool startCancellable_{false};
+
     // True between the start and the stop of the source: the viewer shows the frames.
     bool framesToView_{false};
 
