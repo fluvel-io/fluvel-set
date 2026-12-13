@@ -22,6 +22,7 @@ WIN_DIR="$PACKAGING_DIR/windows"
 MAC_DIR="$PACKAGING_DIR/macos"
 LINUX_DIR="$PACKAGING_DIR/linux"
 ANDROID_RES="$PACKAGING_DIR/android/res"
+IOS_ICONS="$PACKAGING_DIR/ios/icons"
 
 DOC_DIR="$ROOT_DIR/docs/sphinx/source/_static"
 PAGE_DIR="$ROOT_DIR/web"
@@ -69,6 +70,8 @@ mkdir -p "$ANDROID_RES/mipmap-hdpi"
 mkdir -p "$ANDROID_RES/mipmap-xhdpi"
 mkdir -p "$ANDROID_RES/mipmap-xxhdpi"
 mkdir -p "$ANDROID_RES/mipmap-xxxhdpi"
+
+mkdir -p "$IOS_ICONS"
 
 mkdir -p "$TMP"
 
@@ -161,6 +164,26 @@ rsvg-convert -w 72  -h 72  "$SRC" > "$ANDROID_RES/mipmap-hdpi/fluvel.png"
 rsvg-convert -w 96  -h 96  "$SRC" > "$ANDROID_RES/mipmap-xhdpi/fluvel.png"
 rsvg-convert -w 144 -h 144 "$SRC" > "$ANDROID_RES/mipmap-xxhdpi/fluvel.png"
 rsvg-convert -w 192 -h 192 "$SRC" > "$ANDROID_RES/mipmap-xxxhdpi/fluvel.png"
+
+# =========================
+# iOS
+# =========================
+echo "Generating iOS icons..."
+
+# iOS wants an opaque square and rounds its corners itself: the logo is put on a dark
+# background, with a margin.
+magick "$TMP/master.png" \
+    -trim +repage -resize x676 \
+    -background "#121212" -gravity center -extent 1024x1024 \
+    -alpha remove -alpha off \
+    "$TMP/ios.png"
+
+# iPhone
+magick "$TMP/ios.png" -resize 120x120 "$IOS_ICONS/AppIcon60x60@2x.png"
+magick "$TMP/ios.png" -resize 180x180 "$IOS_ICONS/AppIcon60x60@3x.png"
+# iPad
+magick "$TMP/ios.png" -resize 152x152 "$IOS_ICONS/AppIcon76x76@2x~ipad.png"
+magick "$TMP/ios.png" -resize 167x167 "$IOS_ICONS/AppIcon83.5x83.5@2x~ipad.png"
 
 # =========================
 # Web / Documentation assets

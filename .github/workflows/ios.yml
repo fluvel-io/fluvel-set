@@ -141,6 +141,11 @@ jobs:
           echo "=== Content of the bundle ==="
           find "$APP_PATH" -maxdepth 2
 
+          # iOS looks for the icons at the root of the bundle.
+          if [ ! -f "$APP_PATH/AppIcon60x60@2x.png" ]; then
+              echo "::warning::The icons are not at the root of the bundle."
+          fi
+
           echo "=== Info.plist ==="
           plutil -p "$APP_PATH/Info.plist"
 

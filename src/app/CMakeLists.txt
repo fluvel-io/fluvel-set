@@ -475,6 +475,11 @@ if(FLUVEL_PLATFORM_IOS)
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
     )
+
+    # The icons, copied into the bundle (see CFBundleIcons in the Info.plist).
+    file(GLOB FLUVEL_IOS_ICONS CONFIGURE_DEPENDS "${FLUVEL_PACKAGING_DIR}/ios/icons/*.png")
+    target_sources(${APP_TARGET_NAME} PRIVATE ${FLUVEL_IOS_ICONS})
+    set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY RESOURCE ${FLUVEL_IOS_ICONS})
 endif()
 
 # --- QML user interface (Kirigami): the video session ---
