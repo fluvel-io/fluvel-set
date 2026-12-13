@@ -122,6 +122,47 @@ jobs:
         run: |
           cmake --build build-ios --parallel
 
+      # Ninja does not embed the frameworks (Xcode would): copy those that the binary,
+      # and then they themselves, expect in @rpath.
+      - name: Embed the FFmpeg frameworks
+        shell: bash
+        run: |
+          set -e
+
+          APP_PATH=$(find build-ios -type d -name "FluvelSet.app" | head -n 1)
+
+          if [ -z "$APP_PATH" ]; then
+              echo "ERROR: FluvelSet.app not found"
+              exit 1
+          fi
+
+          mkdir -p "$APP_PATH/Frameworks"
+
+          embed() {
+              otool -L "$1" | awk '$1 ~ /^@rpath\/.*\.framework\// { print $1 }' | while read -r dependency; do
+                  name=${dependency#@rpath/}
+                  name=${name%%/*}
+
+                  [ -d "$APP_PATH/Frameworks/$name" ] && continue
+
+                  source=$(find "$RUNNER_TEMP/Qt" -type d -path "*/ios-arm64/$name" | head -n 1)
+
+                  if [ -z "$source" ]; then
+                      echo "ERROR: $name not found in Qt"
+                      exit 1
+                  fi
+
+                  echo "Embedding $name"
+                  cp -R "$source" "$APP_PATH/Frameworks/"
+                  embed "$APP_PATH/Frameworks/$name/${name%.framework}"
+              done
+          }
+
+          embed "$APP_PATH/FluvelSet"
+
+          echo "=== Embedded ==="
+          ls "$APP_PATH/Frameworks"
+
       # Nothing runs the application here: show what was linked into it and what it expects
       # to find next to it, to inspect the log.
       - name: Inspect the application

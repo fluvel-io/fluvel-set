@@ -480,6 +480,15 @@ if(FLUVEL_PLATFORM_IOS)
     file(GLOB FLUVEL_IOS_ICONS CONFIGURE_DEPENDS "${FLUVEL_PACKAGING_DIR}/ios/icons/*.png")
     target_sources(${APP_TARGET_NAME} PRIVATE ${FLUVEL_IOS_ICONS})
     set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY RESOURCE ${FLUVEL_IOS_ICONS})
+
+    # The media backend of Qt Multimedia is static and needs the FFmpeg frameworks of Qt.
+    if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
+        qt_add_ios_ffmpeg_libraries(${APP_TARGET_NAME})
+        # Only Xcode embeds them: with another generator, they are copied by the
+        # caller (see the iOS workflow), where the application looks for them.
+        set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY
+            BUILD_RPATH "@executable_path/Frameworks")
+    endif()
 endif()
 
 # --- QML user interface (Kirigami): the video session ---
