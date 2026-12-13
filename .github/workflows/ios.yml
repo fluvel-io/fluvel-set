@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: iOS app
+
+# Run by hand only, to try it. It is not part of the "latest" release. The application is
+# not signed: it cannot be installed on an iPhone as it is.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: 6.11.0
+  KF_VERSION: 6.32.0
+  IOS_DEPLOYMENT_TARGET: "17.0"
+
+jobs:
+  ios:
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compute version
+        shell: bash
+        run: |
+          echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Select Xcode
+        shell: bash
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_26.5.app"
+          xcodebuild -version
+
+      - name: Install Qt for iOS
+        uses: jurplel/install-qt-action@v4.3.1
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: ios
+          modules: qtmultimedia qtshadertools
+          dir: ${{ runner.temp }}/Qt
+          setup-python: true
+          set-env: true
+          extra: '--autodesktop'
+
+      - name: Find qt-cmake
+        shell: bash
+        run: |
+          QT_CMAKE=$(find "$RUNNER_TEMP/Qt" -name qt-cmake | grep '/ios/' | head -n 1)
+
+          if [ -z "$QT_CMAKE" ]; then
+              echo "ERROR: Qt iOS qt-cmake not found"
+              exit 1
+          fi
+
+          echo "QT_CMAKE=$QT_CMAKE" >> "$GITHUB_ENV"
+
+      - name: Cache Kirigami
+        id: cache-kde
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/kde-install
+          key: ios-kde-${{ env.KF_VERSION }}-qt${{ env.QT_VERSION }}-ios${{ env.IOS_DEPLOYMENT_TARGET }}-xcode26.5-v1
+
+      # Static libraries, like Qt on iOS.
+      - name: Build Extra CMake Modules and Kirigami
+        if: steps.cache-kde.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -e
+
+          for module in extra-cmake-modules kirigami; do
+              git clone --depth 1 --branch "v${KF_VERSION}" \
+                "https://invent.kde.org/frameworks/${module}.git" "$RUNNER_TEMP/${module}"
+
+              "$QT_CMAKE" \
+                -S "$RUNNER_TEMP/${module}" \
+                -B "$RUNNER_TEMP/${module}-build" \
+                -G Ninja \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/kde-install" \
+                -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/kde-install" \
+                -DECM_DIR="$RUNNER_TEMP/kde-install/share/ECM/cmake" \
+                -DCMAKE_OSX_SYSROOT=iphoneos \
+                -DCMAKE_OSX_ARCHITECTURES=arm64 \
+                -DCMAKE_OSX_DEPLOYMENT_TARGET="$IOS_DEPLOYMENT_TARGET" \
+                -DBUILD_SHARED_LIBS=OFF \
+                -DBUILD_TESTING=OFF \
+                -DBUILD_EXAMPLES=OFF \
+                -DBUILD_QCH=OFF
+
+              cmake --build "$RUNNER_TEMP/${module}-build" --parallel
+              cmake --install "$RUNNER_TEMP/${module}-build"
+          done
+
+      # The CI requires the optional dependencies: what iOS does not have is switched off.
+      - name: Configure
+        shell: bash
+        run: |
+          "$QT_CMAKE" \
+            -S . \
+            -B build-ios \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/kde-install" \
+            -DKF6Kirigami_DIR="$RUNNER_TEMP/kde-install/lib/cmake/KF6Kirigami" \
+            -DKF6KirigamiPlatform_DIR="$RUNNER_TEMP/kde-install/lib/cmake/KF6KirigamiPlatform" \
+            -DCMAKE_OSX_SYSROOT=iphoneos \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$IOS_DEPLOYMENT_TARGET" \
+            -DFLUVEL_ENABLE_VIDEO_EXPORT=OFF \
+            -DFLUVEL_ENABLE_VOLUME_SESSION=OFF \
+            -DFLUVEL_BUILD_TESTS=OFF \
+            -DFLUVEL_BUILD_ORIGIN="GitHub Actions" \
+            -DFLUVEL_GIT_COMMIT="${GITHUB_SHA::7}"
+
+      - name: Build
+        shell: bash
+        run: |
+          cmake --build build-ios --parallel
+
+      # Nothing runs the application here: show what was linked into it and what it expects
+      # to find next to it, to inspect the log.
+      - name: Inspect the application
+        shell: bash
+        run: |
+          set -e
+
+          APP_PATH=$(find build-ios -type d -name "FluvelSet.app" | head -n 1)
+
+          if [ -z "$APP_PATH" ]; then
+              echo "ERROR: FluvelSet.app not found"
+              exit 1
+          fi
+
+          echo "APP_PATH=$APP_PATH" >> "$GITHUB_ENV"
+
+          echo "=== Content of the bundle ==="
+          find "$APP_PATH" -maxdepth 2
+
+          echo "=== Info.plist ==="
+          plutil -p "$APP_PATH/Info.plist"
+
+          echo "=== Dynamic libraries (those in @rpath must be in the bundle) ==="
+          otool -L "$APP_PATH/FluvelSet"
+
+          echo "=== Static plugins of Kirigami and of the camera permission ==="
+          nm "$APP_PATH/FluvelSet" | c++filt | grep -E "qt_static_plugin_.*(Kirigami|Camera)" \
+            || echo "::warning::No static plugin symbol of Kirigami or of the camera found."
+
+      - name: Package the application
+        shell: bash
+        run: |
+          set -e
+
+          ARTIFACTS="$RUNNER_TEMP/ios-artifacts"
+          mkdir -p "$ARTIFACTS"
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP_PATH" "$ARTIFACTS/FluvelSet-ios-arm64.zip"
+
+          cd "$ARTIFACTS"
+
+          shasum -a 256 FluvelSet-ios-arm64.zip > FluvelSet-ios-arm64.zip.sha256
+          echo "${GITHUB_SHA}" > commit-ios.txt
+
+          {
+              echo "Version   : ${VERSION}"
+              echo "Branch    : ${GITHUB_REF_NAME}"
+              echo "Commit    : ${GITHUB_SHA}"
+              echo "Date      : $(date -u +'%d %B %Y at %H:%M:%S UTC')"
+              echo "Signature : not signed"
+          } > BUILD_INFO.txt
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ios
+          path: ${{ runner.temp }}/ios-artifacts/*

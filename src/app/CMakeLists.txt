@@ -464,6 +464,19 @@ set_target_properties(${APP_TARGET_NAME} PROPERTIES
     OUTPUT_NAME ${FLUVEL_OUTPUT_NAME}
 )
 
+# Set here and not with the packaging: Qt reads the Info.plist when it finalizes the target,
+# at the end of this file, to link the permission plugins.
+if(FLUVEL_PLATFORM_IOS)
+    set_target_properties(${APP_TARGET_NAME} PROPERTIES
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_INFO_PLIST "${FLUVEL_PACKAGING_DIR}/ios/Info.plist.in"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.fluvel-io.fluvelset"
+        MACOSX_BUNDLE_BUNDLE_NAME "Fluvel Set"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    )
+endif()
+
 # --- QML user interface (Kirigami): the video session ---
 if(FLUVEL_ENABLE_QML_UI)
     target_sources(${APP_TARGET_NAME} PRIVATE
@@ -518,6 +531,14 @@ if(FLUVEL_ENABLE_QML_UI)
     if(FLUVEL_PLATFORM_ANDROID)
         set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY
             QT_QML_IMPORT_PATH "${CMAKE_INSTALL_PREFIX}/lib/qml")
+    endif()
+
+    # On iOS, Qt and Kirigami are static: the plugins of the QML modules are linked into the
+    # application. They are found by scanning the imports, in the folder of Kirigami too.
+    if(FLUVEL_PLATFORM_IOS)
+        get_filename_component(FLUVEL_KIRIGAMI_QML_PREFIX "${KF6Kirigami_DIR}/../../qml" ABSOLUTE)
+        set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY
+            QT_QML_IMPORT_PATH "${FLUVEL_KIRIGAMI_QML_PREFIX}")
     endif()
 endif()
 
