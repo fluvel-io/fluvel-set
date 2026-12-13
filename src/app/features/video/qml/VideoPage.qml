@@ -33,6 +33,15 @@ Item {
     // and closing it in quick succession freezes it on some devices.
     readonly property bool cameraStarting: !mediaSource
                                            && VideoSession.state === VideoSession.Starting
+    // A startup which lasts can be cancelled, without waiting for its timeout.
+    property bool cancelAllowed: false
+
+    Timer {
+        interval: 2000
+        running: page.cameraStarting
+        onRunningChanged: page.cancelAllowed = false
+        onTriggered: page.cancelAllowed = true
+    }
     // Full screen: the buttons are hidden and the video fills the screen, cut at its edges.
     // A double tap enters it and leaves it, as in fluvel-count.
     property bool fullscreen: false
@@ -82,6 +91,10 @@ Item {
             page.waitingForCamera = true;
             flipTimeout.restart();
             VideoSession.nextCamera();
+
+            // Stopped while the view was turning away: no frame will come.
+            if (page.stopped)
+                page.finishFlip();
         }
     }
 
@@ -122,6 +135,10 @@ Item {
                 page.fullscreen = false;
                 gestures.reset();
                 veilAnimation.restart();
+
+                // Cancelled while changing camera: turn the view back.
+                if (page.waitingForCamera)
+                    page.finishFlip();
             }
         }
     }
@@ -628,7 +645,7 @@ Item {
         label: page.stopped ? qsTr("Start") : qsTr("Stop")
         // Ignored rather than disabled: the button would blink at each start.
         onClicked: {
-            if (page.cameraStarting)
+            if (page.cameraStarting && !page.cancelAllowed)
                 return;
 
             if (page.stopped)
