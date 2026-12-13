@@ -273,6 +273,9 @@ private:
     /// Reports an error of the active source, and stops it if it was still starting.
     void onSourceError(const QString& errorString);
 
+    /// Leaves the starting state: the stream is now watched for losses.
+    void establishStream();
+
     /// Whether a source is started.
     bool hasActiveSource() const;
 
@@ -346,7 +349,13 @@ private:
     static constexpr int kWatchdogPeriodMs{200};    // 0.2 sec
     static constexpr int kDiagnosticsPeriodMs{500}; // 0.5 sec
 
-    /// Timer used to detect startup timeout, running until the watchdog is armed.
+    /// True once the source being started has delivered a frame.
+    bool firstFrameReceived_{false};
+
+    /// When the current source was started (frame clock).
+    int64_t startedAtNs_{0};
+
+    /// Timer used to detect startup timeout, running while starting.
     QTimer startupTimer_;
 
     /// Timer used for stream watchdog.

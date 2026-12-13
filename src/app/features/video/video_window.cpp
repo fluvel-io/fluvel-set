@@ -886,6 +886,14 @@ void VideoWindow::showPlaceholder(bool show)
 
 void VideoWindow::onDisplayFrameReady(const DisplayFrame& frame)
 {
+    // The first frames of a source are shown as they come, before its stream is
+    // established.
+    if (!framesToView_ && videoController_->streamingState() == StreamingState::Starting)
+    {
+        showPlaceholder(false);
+        framesToView_ = true;
+    }
+
     // The viewer shows a placeholder when the source is stopped, lost or in error:
     // the frames that could still arrive must not replace it.
     if (framesToView_)
@@ -980,6 +988,8 @@ void VideoWindow::onStreamingStopped()
 
     if (restartPending_)
     {
+        // Restarted once: a startup which fails must not start again.
+        restartPending_ = false;
         startSource();
     }
     else

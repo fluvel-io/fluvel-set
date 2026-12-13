@@ -96,6 +96,8 @@ void VideoSessionModel::connectController()
                 // one is stopped, as the widget video window does.
                 if (restarting_)
                 {
+                    // Restarted once: a startup which fails must not start again.
+                    restarting_ = false;
                     controller_->start(sourceConfig());
                     return;
                 }

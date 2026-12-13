@@ -167,8 +167,8 @@ struct SourceConfig
 enum class StreamingState
 {
     Stopped,  ///< No active stream
-    Starting, ///< Camera initialization in progress
-    Streaming ///< Frames are being received
+    Starting, ///< Source started, stream not yet established (startup timeout)
+    Streaming ///< Established stream, watched for losses (not while paused)
 };
 
 /**

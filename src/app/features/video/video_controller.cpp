@@ -76,6 +76,9 @@ void VideoController::start(const SourceConfig& config)
         return;
 
     state_ = StreamingState::Starting;
+    firstFrameReceived_ = false;
+    startedAtNs_ = FrameClock::nowNs();
+    streamingInfo_ = {};
     emit streamingStarting();
 
     // Known before the source starts, so that an early error can describe it.
@@ -147,32 +150,20 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
 
     watchdog_.frameReceived(now);
 
-    if (state_ == StreamingState::Starting)
+    if (state_ == StreamingState::Starting && !firstFrameReceived_)
     {
-        state_ = StreamingState::Streaming;
+        firstFrameReceived_ = true;
 
-        watchdogTimer_.start();
-
-        frameStats_.reset();
-        diagnosticsTimer_.start();
-
-        streamingInfo_ = {};
         streamingInfo_.source = startupInfo_;
-
         streamingInfo_.frameSize = frame.size();
         streamingInfo_.pixelFormat = frame.pixelFormat();
         streamingInfo_.sourceFrameRate = frame.streamFrameRate();
-
-        emit streamingStarted(streamingInfo_);
-
-        if (VideoSource* source = sourceFor(startupInfo_.type))
-            source->onStreamingStarted();
     }
 
-    // The startup is over once the watchdog takes over: until then, a source that
-    // goes silent after a few frames is still a failed startup.
-    if (watchdog_.isArmed())
-        startupTimer_.stop();
+    // The stream is established once the watchdog takes over: until then, a
+    // source that goes silent after a few frames is still a failed startup.
+    if (state_ == StreamingState::Starting && watchdog_.isArmed())
+        establishStream();
 
     frameStats_.frameReceived();
 
@@ -181,6 +172,22 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
     cf.receiveTimestampNs = now;
 
     processingThread_.submitFrame(cf);
+}
+
+void VideoController::establishStream()
+{
+    state_ = StreamingState::Streaming;
+
+    startupTimer_.stop();
+    watchdogTimer_.start();
+
+    frameStats_.reset();
+    diagnosticsTimer_.start();
+
+    emit streamingStarted(streamingInfo_);
+
+    if (VideoSource* source = sourceFor(startupInfo_.type))
+        source->onStreamingStarted();
 }
 
 void VideoController::onFrameProcessed(quint64 contourSize)
@@ -195,6 +202,10 @@ void VideoController::onFrameDisplayed(const FrameTimestamps& ts)
 
 void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
 {
+    // A frame of the previous stream, still in the processing when it was replaced.
+    if (frame.receiveTimestampNs < startedAtNs_)
+        return;
+
     DisplayFrame displayFrame;
 
     displayFrame.image = frame.image;
@@ -373,9 +384,10 @@ void VideoController::createSources()
         connect(source, &VideoSource::frameFlowInterrupted, this,
                 [this]
                 {
-                    // Frames did come: no longer waiting for the source to start.
-                    if (state_ == StreamingState::Streaming)
-                        startupTimer_.stop();
+                    // Paused or seeking before the stream was established: frames
+                    // did come, the source has started.
+                    if (state_ == StreamingState::Starting && firstFrameReceived_)
+                        establishStream();
 
                     watchdog_.reset();
                 });

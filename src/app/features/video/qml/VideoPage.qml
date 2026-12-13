@@ -29,6 +29,10 @@ Item {
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
+    // Until the stream of a camera is established, its buttons ignore taps: opening
+    // and closing it in quick succession freezes it on some devices.
+    readonly property bool cameraStarting: !mediaSource
+                                           && VideoSession.state === VideoSession.Starting
     // Full screen: the buttons are hidden and the video fills the screen, cut at its edges.
     // A double tap enters it and leaves it, as in fluvel-count.
     property bool fullscreen: false
@@ -288,15 +292,15 @@ Item {
 
             onFrameShown: {
                 // The first frame of the next stream is shown as it is.
-                if (VideoSession.state === VideoSession.Streaming) {
+                if (!page.stopped) {
                     veilAnimation.stop();
                     page.veil = 0;
                 }
 
-                if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
+                if (page.waitingForCamera && !page.stopped)
                     page.finishFlip();
 
-                if (page.opening && VideoSession.state === VideoSession.Streaming) {
+                if (page.opening && !page.stopped) {
                     page.opening = false;
                     // The zoom of the previous source does not apply to this one.
                     gestures.reset();
@@ -452,7 +456,7 @@ Item {
         label: qsTr("Switch camera")
         onClicked: {
             // Not disabled during a change: the greyed icon would hide its own rotation.
-            if (page.switchingCamera)
+            if (page.switchingCamera || page.cameraStarting)
                 return;
 
             turned = !turned;
@@ -622,7 +626,16 @@ Item {
         size: Kirigami.Units.gridUnit * 4
         enabled: !page.stopped || VideoSession.canStart
         label: page.stopped ? qsTr("Start") : qsTr("Stop")
-        onClicked: page.stopped ? VideoSession.start() : VideoSession.stop()
+        // Ignored rather than disabled: the button would blink at each start.
+        onClicked: {
+            if (page.cameraStarting)
+                return;
+
+            if (page.stopped)
+                VideoSession.start();
+            else
+                VideoSession.stop();
+        }
 
         StartStopIcon {
             anchors.centerIn: parent
