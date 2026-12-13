@@ -60,7 +60,7 @@ public:
      */
     virtual void setVideoSink(QVideoSink* sink) = 0;
 
-    /// Called by the controller when the first valid frame of the source has been received.
+    /// Called by the controller when the stream of the source is established.
     virtual void onStreamingStarted()
     {
     }

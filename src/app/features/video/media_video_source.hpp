@@ -152,7 +152,7 @@ public:
     void declineResume();
 
     /**
-     * @brief Tells the source that its first frame has arrived.
+     * @brief Tells the source that its stream is established.
      *
      * Playback positions are only remembered from this moment, and a resume may be offered.
      */
@@ -220,7 +220,7 @@ private:
     MediaSourceInfo sourceInfo_{};
     MediaInfo mediaInfo_{};
 
-    /// True from the first frame to the stop: only then are positions remembered.
+    /// True from the established stream to the stop: only then are positions remembered.
     bool streaming_{false};
 
     /// Playback positions remembered between two sessions.

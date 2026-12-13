@@ -210,8 +210,8 @@ private:
 
     State state_{State::Stopped};
 
-    // A running stream restarts on another source: the view keeps the last frame until the
-    // first frame of the new one.
+    // True while the running stream is stopped to be replaced: the new source is started
+    // as soon as it is, and the view keeps the last frame until the first one of the new.
     bool restarting_{false};
     bool paused_{false};
     bool seekable_{false};
