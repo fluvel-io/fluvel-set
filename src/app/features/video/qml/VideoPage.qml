@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
+import QtQuick.Effects
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import FluvelSet
@@ -112,7 +113,28 @@ Item {
         function onStateChanged() {
             if (VideoSession.state === VideoSession.Starting)
                 page.opening = !page.switchingCamera;
+
+            if (page.stopped) {
+                page.fullscreen = false;
+                gestures.reset();
+                veilAnimation.restart();
+            }
         }
+    }
+
+    // --- Stopped: the last frame stays, blurred and darkened, as in the video window. ---
+
+    // From 0 (the video as it is) to 1 (fully veiled).
+    property real veil: 0
+
+    NumberAnimation {
+        id: veilAnimation
+
+        target: page
+        property: "veil"
+        to: 1
+        duration: 300
+        easing.type: Easing.OutCubic
     }
 
     ParallelAnimation {
@@ -251,7 +273,26 @@ Item {
                 }
             }
 
+            // Done by the GPU, only while there is something to veil.
+            layer.enabled: page.veil > 0 && hasImage
+            layer.smooth: true
+            layer.effect: MultiEffect {
+                autoPaddingEnabled: false
+                blurEnabled: true
+                blurMax: 32
+                blur: 0.7 * page.veil
+                saturation: -0.4 * page.veil
+                // Over black: darkens in proportion, as the video window does.
+                opacity: 1 - 0.55 * page.veil
+            }
+
             onFrameShown: {
+                // The first frame of the next stream is shown as it is.
+                if (VideoSession.state === VideoSession.Streaming) {
+                    veilAnimation.stop();
+                    page.veil = 0;
+                }
+
                 if (page.waitingForCamera && VideoSession.state === VideoSession.Streaming)
                     page.finishFlip();
 
@@ -280,7 +321,7 @@ Item {
     // in every orientation and size of the window.
     TapHandler {
         acceptedButtons: Qt.LeftButton
-        enabled: frameView.hasImage && !page.settingsOpen && !page.displayOpen
+        enabled: frameView.hasImage && !page.stopped && !page.settingsOpen && !page.displayOpen
         onDoubleTapped: page.fullscreen = !page.fullscreen
     }
 
@@ -343,7 +384,7 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: Kirigami.Units.largeSpacing
-        visible: VideoDisplay.overlay && frameView.hasImage && !page.settingsOpen
+        visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
                  && !page.fullscreen && text.length > 0
         text: VideoSession.statsText
         color: "white"

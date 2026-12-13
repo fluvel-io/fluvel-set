@@ -100,10 +100,8 @@ void VideoSessionModel::connectController()
                     return;
                 }
 
+                // The view keeps the last frame, shown veiled behind the buttons.
                 setState(State::Stopped);
-
-                if (view_)
-                    view_->clear();
             });
 
     connect(controller_, &VideoController::sourceError, this,
