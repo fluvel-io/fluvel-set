@@ -151,7 +151,6 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
     {
         state_ = StreamingState::Streaming;
 
-        startupTimer_.stop();
         watchdogTimer_.start();
 
         frameStats_.reset();
@@ -169,6 +168,11 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
         if (VideoSource* source = sourceFor(startupInfo_.type))
             source->onStreamingStarted();
     }
+
+    // The startup is over once the watchdog takes over: until then, a source that
+    // goes silent after a few frames is still a failed startup.
+    if (watchdog_.isArmed())
+        startupTimer_.stop();
 
     frameStats_.frameReceived();
 
@@ -369,6 +373,10 @@ void VideoController::createSources()
         connect(source, &VideoSource::frameFlowInterrupted, this,
                 [this]
                 {
+                    // Frames did come: no longer waiting for the source to start.
+                    if (state_ == StreamingState::Streaming)
+                        startupTimer_.stop();
+
                     watchdog_.reset();
                 });
     }

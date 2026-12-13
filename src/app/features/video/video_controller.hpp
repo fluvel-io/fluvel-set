@@ -168,7 +168,7 @@ signals:
      */
     void streamingStopped();
 
-    /// Emitted when startup timeout is reached.
+    /// Emitted when the stream is not established within the startup timeout.
     void startupTimeout(const fluvel::SourceInfo& sourceInfo, double timeoutSec);
 
     /// Emitted when stream loss is detected.
@@ -346,7 +346,7 @@ private:
     static constexpr int kWatchdogPeriodMs{200};    // 0.2 sec
     static constexpr int kDiagnosticsPeriodMs{500}; // 0.5 sec
 
-    /// Timer used to detect startup timeout.
+    /// Timer used to detect startup timeout, running until the watchdog is armed.
     QTimer startupTimer_;
 
     /// Timer used for stream watchdog.
