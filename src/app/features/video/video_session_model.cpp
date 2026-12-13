@@ -389,6 +389,9 @@ SourceConfig VideoSessionModel::sourceConfig() const
         config.type = SourceType::Camera;
         config.camera.deviceId = cameraIds_.value(cameraIndex_);
 
+        // On Android the format is left to the system: a listed format is not
+        // guaranteed to start with every camera backend.
+#ifndef Q_OS_ANDROID
         for (const QCameraDevice& device : QMediaDevices::videoInputs())
         {
             if (device.id() != config.camera.deviceId)
@@ -400,6 +403,7 @@ SourceConfig VideoSessionModel::sourceConfig() const
             if (best >= 0)
                 config.camera.deviceFormat = formats[best];
         }
+#endif
     }
 #endif
 

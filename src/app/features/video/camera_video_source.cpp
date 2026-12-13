@@ -87,8 +87,9 @@ void CameraVideoSource::stop()
 
     camera_->stop();
 
+    // The video sink stays attached to the capture session: only the camera is
+    // replaced from one stream to the next.
     captureSession_.setCamera(nullptr);
-    captureSession_.setVideoSink(nullptr);
 
     delete camera_;
     camera_ = nullptr;
