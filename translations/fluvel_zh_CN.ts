@@ -1579,54 +1579,59 @@ R: %3  G: %4  B: %5</translation>
         <translation>内轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="71"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="85"/>
         <source>Selfie Mirror</source>
         <translation>镜像（自拍）</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="88"/>
         <source>Smooth Display</source>
         <translation>平滑显示</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="102"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="116"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="105"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="119"/>
         <source>Contrast</source>
         <translation>对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="96"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="110"/>
         <source>Auto contrast</source>
         <translation>自动对比度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="99"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="113"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="115"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="129"/>
         <source>Rendering:</source>
         <translation>渲染：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="138"/>
         <source>Overlay</source>
         <translation>叠加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="141"/>
         <source>Mini-map</source>
         <translation>小地图</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="144"/>
         <source>View</source>
         <translation>视图</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="81"/>
+        <source>Contour Width</source>
+        <translation>轮廓粗细</translation>
     </message>
 </context>
 <context>
@@ -1904,27 +1909,27 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="510"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
         <source>Auto Fit</source>
         <translation>自动调整</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror On</source>
         <translation>镜像已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror Off</source>
         <translation>镜像已禁用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
         <source>Smooth Display On</source>
         <translation>平滑显示已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
         <source>Smooth Display Off</source>
         <translation>平滑显示已禁用</translation>
     </message>

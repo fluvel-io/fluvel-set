@@ -74,6 +74,13 @@ public:
     void setPointSize(const QSizeF& size);
 
     /**
+     * @brief Sets rectangles to fill in place of the points, in the coordinates of the points.
+     *
+     * When empty, the points are drawn.
+     */
+    void setRects(const QVector<QRectF>& rects);
+
+    /**
      * @brief Sets the drawing color.
      *
      * @param color Contour color.
@@ -109,6 +116,7 @@ private:
     QRectF computeBoundingRect() const;
 
     QVector<QPointF> points_;
+    QVector<QRectF> rects_;
     QRectF boundingRect_{0.0, 0.0, 1.0, 1.0};
     QColor color_{Qt::red};
     bool smooth_{false};

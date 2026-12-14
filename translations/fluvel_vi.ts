@@ -1579,54 +1579,59 @@ R: %3  G: %4  B: %5</translation>
         <translation>Đường viền trong</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="71"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="85"/>
         <source>Selfie Mirror</source>
         <translation>Lật gương (selfie)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="88"/>
         <source>Smooth Display</source>
         <translation>Hiển thị mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="102"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="116"/>
         <source>Brightness</source>
         <translation>Độ sáng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="105"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="119"/>
         <source>Contrast</source>
         <translation>Độ tương phản</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="96"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="110"/>
         <source>Auto contrast</source>
         <translation>Tự động tương phản</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="99"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="113"/>
         <source>Reset</source>
         <translation>Đặt lại</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="115"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="129"/>
         <source>Rendering:</source>
         <translation>Kết xuất:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="138"/>
         <source>Overlay</source>
         <translation>Lớp phủ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="141"/>
         <source>Mini-map</source>
         <translation>Bản đồ thu nhỏ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="144"/>
         <source>View</source>
         <translation>Xem</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="81"/>
+        <source>Contour Width</source>
+        <translation>Độ dày đường viền</translation>
     </message>
 </context>
 <context>
@@ -1904,27 +1909,27 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="510"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
         <source>Auto Fit</source>
         <translation>Tự động vừa khít</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror On</source>
         <translation>Đã bật lật gương</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror Off</source>
         <translation>Đã tắt lật gương</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
         <source>Smooth Display On</source>
         <translation>Đã bật hiển thị mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
         <source>Smooth Display Off</source>
         <translation>Đã tắt hiển thị mượt</translation>
     </message>

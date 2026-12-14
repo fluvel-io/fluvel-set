@@ -1579,54 +1579,59 @@ R: %3  G: %4  B: %5</translation>
         <translation>내부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="71"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="85"/>
         <source>Selfie Mirror</source>
         <translation>미러 (셀카)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="88"/>
         <source>Smooth Display</source>
         <translation>부드러운 표시</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="102"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="116"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="105"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="119"/>
         <source>Contrast</source>
         <translation>대비</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="96"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="110"/>
         <source>Auto contrast</source>
         <translation>자동 대비</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="99"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="113"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="115"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="129"/>
         <source>Rendering:</source>
         <translation>렌더링:</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="124"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="138"/>
         <source>Overlay</source>
         <translation>오버레이</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="127"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="141"/>
         <source>Mini-map</source>
         <translation>미니맵</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="130"/>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="144"/>
         <source>View</source>
         <translation>보기</translation>
+    </message>
+    <message>
+        <location filename="../src/app/ui/components/display_settings_widget.cpp" line="81"/>
+        <source>Contour Width</source>
+        <translation>윤곽선 두께</translation>
     </message>
 </context>
 <context>
@@ -1904,27 +1909,27 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="510"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
         <source>Auto Fit</source>
         <translation>자동 맞춤</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror On</source>
         <translation>미러 켜짐</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1103"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
         <source>Mirror Off</source>
         <translation>미러 꺼짐</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
         <source>Smooth Display On</source>
         <translation>부드러운 표시 켜짐</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
         <source>Smooth Display Off</source>
         <translation>부드러운 표시 꺼짐</translation>
     </message>

@@ -68,6 +68,20 @@ DisplaySettingsWidget::DisplaySettingsWidget(const DisplayConfig& config, QWidge
     innerColorGroupBox->setFlat(true);
     innerColorGroupBox->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 
+    auto* thicknessSlider = new JumpSlider(this, Qt::Horizontal);
+    thicknessSlider->setRange(1, ContourStyleConfig::kMaxThickness);
+    thicknessSlider->setPageStep(1);
+    thicknessSlider->setTickInterval(1);
+    thicknessSlider->setTickPosition(QSlider::TicksBelow);
+    thicknessSlider->setValue(config_.contour.thickness);
+
+    auto* thicknessValueLabel = new QLabel(QString::number(config_.contour.thickness));
+
+    auto* thicknessLayout = new QHBoxLayout;
+    thicknessLayout->addWidget(new QLabel(tr("Contour Width")));
+    thicknessLayout->addWidget(thicknessSlider);
+    thicknessLayout->addWidget(thicknessValueLabel);
+
     mirrorModeCheckBox_ = new QCheckBox(tr("Selfie Mirror"));
     mirrorModeCheckBox_->setChecked(config_.view.mirrorMode);
 
@@ -136,6 +150,7 @@ DisplaySettingsWidget::DisplaySettingsWidget(const DisplayConfig& config, QWidge
     widgetLayout->addWidget(backgroundGroupBox_);
     widgetLayout->addWidget(outerColorGroupBox);
     widgetLayout->addWidget(innerColorGroupBox);
+    widgetLayout->addLayout(thicknessLayout);
     widgetLayout->addWidget(renderingGroupBox);
     widgetLayout->addSpacing(6);
     widgetLayout->addWidget(overlayCheckBox_);
@@ -170,6 +185,14 @@ DisplaySettingsWidget::DisplaySettingsWidget(const DisplayConfig& config, QWidge
             [this](const QColor& color)
             {
                 config_.contour.innerColor = toRgbUc(color);
+                emit displayConfigChanged(config_);
+            });
+
+    connect(thicknessSlider, &QSlider::valueChanged, this,
+            [this, thicknessValueLabel](int value)
+            {
+                config_.contour.thickness = value;
+                thicknessValueLabel->setText(QString::number(value));
                 emit displayConfigChanged(config_);
             });
 

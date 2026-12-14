@@ -69,10 +69,22 @@ void ContourPointsItem::setPointSize(const QSizeF& size)
     update();
 }
 
+void ContourPointsItem::setRects(const QVector<QRectF>& rects)
+{
+    if (rects_ == rects)
+        return;
+
+    prepareGeometryChange();
+    rects_ = rects;
+    boundingRect_ = computeBoundingRect();
+    update();
+}
+
 void ContourPointsItem::clearPoints()
 {
     prepareGeometryChange();
     points_.clear();
+    rects_.clear();
     boundingRect_ = computeBoundingRect();
 }
 
@@ -103,6 +115,10 @@ QRectF ContourPointsItem::computeBoundingRect() const
 
     QRectF rf(minX, minY, maxX - minX, maxY - minY);
 
+    // Widened rectangles may go beyond the points.
+    for (const QRectF& rect : rects_)
+        rf = rf.united(rect);
+
     // Pixel (x, y) spans [x, x+1) × [y, y+1) in image space.
     // Its geometric center is therefore at (x + 0.5, y + 0.5).
     //
@@ -126,6 +142,15 @@ QRectF ContourPointsItem::computeBoundingRect() const
 
 void ContourPointsItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget*)
 {
+    if (!rects_.isEmpty())
+    {
+        painter->setRenderHint(QPainter::Antialiasing, false);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(color_);
+        painter->drawRects(rects_.constData(), static_cast<int>(rects_.size()));
+        return;
+    }
+
     if (pointSize_ != QSizeF(1.0, 1.0))
     {
         paintRects(painter);
