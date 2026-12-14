@@ -146,6 +146,10 @@ void MediaVideoSource::seek(qint64 positionMs)
     emit frameFlowInterrupted();
 
     mediaPlayer_.setPosition(positionMs);
+
+    // Paused: the frames are expected at the next resume.
+    if (!isPaused())
+        emit frameFlowResumed();
 }
 
 bool MediaVideoSource::isPaused() const
@@ -169,6 +173,8 @@ void MediaVideoSource::resume()
         return;
 
     mediaPlayer_.play();
+
+    emit frameFlowResumed();
 }
 
 float MediaVideoSource::volume() const

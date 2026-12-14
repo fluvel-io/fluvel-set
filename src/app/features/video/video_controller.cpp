@@ -159,6 +159,8 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
     // source that goes silent after a few frames is still a failed startup.
     if (state_ == StreamingState::Starting && watchdog_.isArmed())
         establishStream();
+    else if (state_ == StreamingState::Streaming && watchdog_.isArmed())
+        startupTimer_.stop(); // Stable again after a resume or a seek.
 
     frameStats_.frameReceived();
 
@@ -390,6 +392,22 @@ void VideoController::createSources()
                         establishStream();
 
                     watchdog_.reset();
+
+                    // No delay runs while no frame is expected.
+                    if (state_ == StreamingState::Streaming)
+                        startupTimer_.stop();
+                });
+
+        // Frames expected again: the watchdog has to take over within the startup
+        // timeout, or a stream which died meanwhile would freeze without a word.
+        connect(source, &VideoSource::frameFlowResumed, this,
+                [this]
+                {
+                    if (state_ != StreamingState::Streaming)
+                        return;
+
+                    watchdog_.reset();
+                    startupTimer_.start(kStartupTimeoutMs);
                 });
     }
 }

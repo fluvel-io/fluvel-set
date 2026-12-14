@@ -168,7 +168,8 @@ signals:
      */
     void streamingStopped();
 
-    /// Emitted when the stream is not established within the startup timeout.
+    /// Emitted when no stable stream is obtained within the startup timeout: at startup,
+    /// or after a resume or a seek.
     void startupTimeout(const fluvel::SourceInfo& sourceInfo, double timeoutSec);
 
     /// Emitted when stream loss is detected.
@@ -354,7 +355,8 @@ private:
     /// When the current source was started (frame clock).
     int64_t startedAtNs_{0};
 
-    /// Timer used to detect startup timeout, running while starting.
+    /// Startup timeout: runs while a stable stream is awaited, at startup and after a
+    /// resume or a seek.
     QTimer startupTimer_;
 
     /// Timer used for stream watchdog.
@@ -425,6 +427,8 @@ private:
  *         |
  *         v
  *      Streaming
+ *         |
+ *         +---- no stable stream after a resume or a seek ----> Stopped
  *         |
  *         +---- backend error ------> Streaming
  *         |

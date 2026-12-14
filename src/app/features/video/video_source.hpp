@@ -80,6 +80,10 @@ signals:
 
     /// No frame is expected for a while (pause, seek): this is not a lost stream.
     void frameFlowInterrupted();
+
+    /// Frames are expected again (resume, or seek while playing): the stream has to
+    /// become stable again, as at startup.
+    void frameFlowResumed();
 };
 
 } // namespace fluvel
