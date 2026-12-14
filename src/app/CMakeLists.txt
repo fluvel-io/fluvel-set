@@ -652,6 +652,7 @@ set(APP_RESOURCES
 
     ${FLUVEL_RESOURCES_DIR}/licenses/Licence_CeCILL_V2.1-en.txt
     ${FLUVEL_RESOURCES_DIR}/licenses/Licence_CeCILL_V2.1-fr.txt
+    ${FLUVEL_RESOURCES_DIR}/licenses/LGPL-3.0.txt
 )
 
 foreach(res ${APP_RESOURCES})

@@ -25,6 +25,7 @@ class AboutModel : public QObject
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString commit READ commit CONSTANT)
     Q_PROPERTY(QString licenseText READ licenseText CONSTANT)
+    Q_PROPERTY(QString lgplText READ lgplText CONSTANT)
 
 public:
     explicit AboutModel(QObject* parent = nullptr);
@@ -36,6 +37,10 @@ public:
 
     /// Text of the CeCILL license, in French for a French interface, in English otherwise.
     [[nodiscard]] QString licenseText() const;
+
+    /// Text of the LGPL 3, with the GPL 3 it completes: the license under which the
+    /// application uses Qt and FFmpeg.
+    [[nodiscard]] QString lgplText() const;
 };
 
 } // namespace fluvel

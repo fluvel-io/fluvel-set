@@ -9,87 +9,97 @@
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>연구와 교육을 위한 레벨 셋 능동 윤곽선 기반 영상 및 비디오 분할.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="97"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
         <source>Documentation</source>
         <translation>문서</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
         <source>Scientific Background</source>
         <translation>과학적 배경</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
+        <source>Third-party software</source>
+        <translation>타사 소프트웨어</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
+        <translation>이 애플리케이션은 GNU 약소 일반 공중 사용 허가서에 따라 Qt와 FFmpeg를 사용합니다.</translation>
     </message>
 </context>
 <context>
     <name>DisplayPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="40"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="41"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="134"/>
         <source>Image:</source>
         <translation>이미지:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
         <source>Source</source>
         <translation>원본</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
         <source>Preprocessed</source>
         <translation>전처리됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="139"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="142"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="143"/>
         <source>Outer Contour</source>
         <translation>외부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="148"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="151"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="152"/>
         <source>Inner Contour</source>
         <translation>내부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="157"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
         <source>Selfie Mirror</source>
         <translation>미러 (셀카)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
         <source>Smooth Display</source>
         <translation>부드러운 표시</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="169"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
         <source>Overlay</source>
         <translation>오버레이</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="176"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="186"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
         <source>Contrast</source>
         <translation>대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
         <source>Auto contrast</source>
         <translation>자동 대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="201"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
@@ -254,12 +264,12 @@ R: %3  G: %4  B: %5</source>
 R: %3  G: %4  B: %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_format_utils.cpp" line="111"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="113"/>
         <source>Unknown(%1)</source>
         <translation>알 수 없음(%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_format_utils.cpp" line="129"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="131"/>
         <source>Other</source>
         <translation>기타</translation>
     </message>
@@ -650,45 +660,45 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="687"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="529"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
         <source>Switch camera</source>
         <translation>카메라 전환</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="503"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="742"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
         <source>Open a video</source>
         <translation>비디오 열기</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
         <source>Network stream</source>
         <translation>네트워크 스트림</translation>
     </message>
@@ -718,62 +728,62 @@ R: %3  G: %4  B: %5</translation>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
         <source>Press the start button, or open a video.</source>
         <translation>시작 버튼을 누르거나 비디오를 여세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="434"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
         <source>No camera</source>
         <translation>카메라 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="491"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="513"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="546"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
         <source>Camera</source>
         <translation>카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
         <source>Playback position</source>
         <translation>재생 위치</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
         <source>Resume from %1?</source>
         <translation>%1부터 이어서 재생할까요?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
         <source>Start over</source>
         <translation>처음부터 재생</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="768"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
         <source>This address is not valid.</source>
         <translation>유효하지 않은 주소입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="474"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="394"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
         <source>Starting…</source>
         <translation>시작하는 중…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="556"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -3324,7 +3334,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="272"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="280"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3379,37 +3389,37 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="137"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="158"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>%1초 안에 안정적인 스트림을 얻지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="143"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="164"/>
         <source>The video stream was lost.</source>
         <translation>비디오 스트림이 끊겼습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
         <source>Front camera</source>
         <translation>전면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
         <source>Front camera %1</source>
         <translation>전면 카메라 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
         <source>Rear camera</source>
         <translation>후면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
         <source>Rear camera %1</source>
         <translation>후면 카메라 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="44"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="55"/>
         <source>Failed to save the image to the gallery.</source>
         <translation>이미지를 갤러리에 저장하지 못했습니다.</translation>
     </message>

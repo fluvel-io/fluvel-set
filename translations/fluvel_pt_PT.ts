@@ -9,87 +9,97 @@
         <translation>Acerca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>Segmentação de imagens e vídeo com contornos ativos level-set, para investigação e ensino.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="97"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
         <source>Documentation</source>
         <translation>Documentação</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
         <source>Scientific Background</source>
         <translation>Base científica</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
+        <source>Third-party software</source>
+        <translation>Software de terceiros</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
+        <translation>Esta aplicação utiliza o Qt e o FFmpeg, ao abrigo da GNU Lesser General Public License.</translation>
     </message>
 </context>
 <context>
     <name>DisplayPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="40"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="41"/>
         <source>View</source>
         <translation>Ver</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="134"/>
         <source>Image:</source>
         <translation>Imagem:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
         <source>Source</source>
         <translation>Original</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
         <source>Preprocessed</source>
         <translation>Pré-processada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="139"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="142"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="143"/>
         <source>Outer Contour</source>
         <translation>Contorno externo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="148"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="151"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="152"/>
         <source>Inner Contour</source>
         <translation>Contorno interno</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="157"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
         <source>Selfie Mirror</source>
         <translation>Espelhar (selfie)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
         <source>Smooth Display</source>
         <translation>Visualização suavizada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="169"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
         <source>Overlay</source>
         <translation>Sobreposição</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="176"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
         <source>Brightness</source>
         <translation>Brilho</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="186"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
         <source>Auto contrast</source>
         <translation>Contraste automático</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="201"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
         <source>Reset</source>
         <translation>Repor</translation>
     </message>
@@ -254,12 +264,12 @@ R: %3  G: %4  B: %5</source>
 R: %3  G: %4  B: %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_format_utils.cpp" line="111"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="113"/>
         <source>Unknown(%1)</source>
         <translation>Desconhecido(%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_format_utils.cpp" line="129"/>
+        <location filename="../src/app/features/video/video_format_utils.cpp" line="131"/>
         <source>Other</source>
         <translation>Outro</translation>
     </message>
@@ -650,45 +660,45 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="687"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
         <source>Resume</source>
         <translation>Retomar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="529"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
         <source>Switch camera</source>
         <translation>Mudar de câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="503"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
         <source>Settings</source>
         <translation>Definições</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="742"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
         <source>Open a video</source>
         <translation>Abrir um vídeo</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
         <source>Network stream</source>
         <translation>Fluxo de rede</translation>
     </message>
@@ -718,62 +728,62 @@ R: %3  G: %4  B: %5</translation>
         <translation>Acerca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
         <source>Press the start button, or open a video.</source>
         <translation>Prima o botão de iniciar ou abra um vídeo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="434"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
         <source>No camera</source>
         <translation>Nenhuma câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="491"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
         <source>Help</source>
         <translation>Ajuda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="513"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
         <source>View</source>
         <translation>Ver</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="546"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
         <source>Camera</source>
         <translation>Câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
         <source>Playback position</source>
         <translation>Posição de reprodução</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
         <source>Resume from %1?</source>
         <translation>Retomar a partir de %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
         <source>Start over</source>
         <translation>Recomeçar do início</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="768"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
         <source>This address is not valid.</source>
         <translation>Este endereço não é válido.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="474"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="394"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
         <source>Starting…</source>
         <translation>A iniciar…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="556"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
         <source>Save image</source>
         <translation>Guardar imagem</translation>
     </message>
@@ -3324,7 +3334,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="272"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="280"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3379,37 +3389,37 @@ Contorno: %7 pts</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="137"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="158"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>Não foi obtido um fluxo estável em %1 s.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="143"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="164"/>
         <source>The video stream was lost.</source>
         <translation>O fluxo de vídeo perdeu-se.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
         <source>Front camera</source>
         <translation>Câmara frontal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
         <source>Front camera %1</source>
         <translation>Câmara frontal %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
         <source>Rear camera</source>
         <translation>Câmara traseira</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
         <source>Rear camera %1</source>
         <translation>Câmara traseira %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="44"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="55"/>
         <source>Failed to save the image to the gallery.</source>
         <translation>Não foi possível guardar a imagem na galeria.</translation>
     </message>

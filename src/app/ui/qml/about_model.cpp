@@ -55,4 +55,14 @@ QString AboutModel::licenseText() const
     return QString::fromUtf8(file.readAll());
 }
 
+QString AboutModel::lgplText() const
+{
+    QFile file(QStringLiteral(":/licenses/LGPL-3.0.txt"));
+
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+
+    return QString::fromUtf8(file.readAll());
+}
+
 } // namespace fluvel

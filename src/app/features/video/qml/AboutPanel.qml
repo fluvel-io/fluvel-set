@@ -129,8 +129,53 @@ Controls.Page {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
-                Layout.bottomMargin: Kirigami.Units.largeSpacing * 2
                 text: "Shi & Karl (2008)\nChan & Vese (2001)"
+                wrapMode: Text.WordWrap
+            }
+
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                level: 3
+                text: qsTr("Third-party software")
+                wrapMode: Text.WordWrap
+            }
+
+            Controls.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                text: qsTr("This application uses Qt and FFmpeg, under the GNU Lesser General Public License.")
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+
+                Controls.Button {
+                    text: "FFmpeg"
+                    font.capitalization: Font.MixedCase
+                    onClicked: Qt.openUrlExternally("https://ffmpeg.org/")
+                }
+
+                Controls.Button {
+                    id: lgplButton
+
+                    text: "LGPL v3"
+                    checkable: true
+                }
+            }
+
+            // The text of the license, shown in place: it has to come with the application.
+            Controls.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                Layout.bottomMargin: Kirigami.Units.largeSpacing * 2
+                visible: lgplButton.checked
+                text: visible ? AboutInfo.lgplText : ""
+                textFormat: Text.PlainText
+                font: Kirigami.Theme.smallFont
                 wrapMode: Text.WordWrap
             }
         }
