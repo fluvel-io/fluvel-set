@@ -232,7 +232,7 @@ AboutDialog::AboutDialog(QWidget* parent)
 
 #ifdef FLUVEL_BUILD_VERSION
     if (QString(FLUVEL_BUILD_VERSION).startsWith("dev-"))
-        shortVersion += "-dev";
+        shortVersion += "-dev (" FLUVEL_GIT_COMMIT ")";
 #endif
 
     const QString verStr = QString(tr("Version ")) + shortVersion;

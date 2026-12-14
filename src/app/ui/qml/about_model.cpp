@@ -22,7 +22,7 @@ QString AboutModel::version() const
 
 #ifdef FLUVEL_BUILD_VERSION
     if (QString(FLUVEL_BUILD_VERSION).startsWith("dev-"))
-        version += "-dev";
+        version += "-dev (" FLUVEL_GIT_COMMIT ")";
 #endif
 
     return version;
