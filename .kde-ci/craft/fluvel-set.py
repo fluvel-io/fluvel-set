@@ -46,4 +46,11 @@ class Package(CMakePackageBase):
                 "-DFLUVEL_GIT_COMMIT=%s" % commit
             ]
 
+        code = os.environ.get("FLUVEL_VERSION_CODE", "")
+
+        if code:
+            self.subinfo.options.configure.args += [
+                "-DFLUVEL_ANDROID_VERSION_CODE=%s" % code
+            ]
+
         return super().configure()

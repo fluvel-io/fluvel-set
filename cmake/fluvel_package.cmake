@@ -270,6 +270,13 @@ if(FLUVEL_PLATFORM_ANDROID)
         # OUTPUT_NAME "fluvel"
     )
 
+    # Given by the CI: the Play Store wants a greater number for each upload. 1 without it.
+    if(FLUVEL_ANDROID_VERSION_CODE)
+        set_target_properties(${APP_TARGET_NAME} PROPERTIES
+            QT_ANDROID_VERSION_CODE ${FLUVEL_ANDROID_VERSION_CODE}
+        )
+    endif()
+
     # Craft runs "ninja install" after the build: without any rule, that target does not
     # exist. The APK itself is already built by Qt.
     include(GNUInstallDirs)

@@ -3,9 +3,20 @@
 
 name: Android APK
 
-# Run by hand only, to try it. It is not part of the "latest" release.
+# Run by hand, or called by another workflow. It is not part of the "latest" release.
+# The APK is always built; the box adds the bundle (AAB) that the Play Store takes.
 on:
   workflow_dispatch:
+    inputs:
+      playstore:
+        description: Also build the Play Store bundle (AAB)
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      playstore:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,12 +34,31 @@ jobs:
       options: --user 0
 
     steps:
+      # The whole history: the version code is the number of commits.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Compute version
         shell: bash
         run: |
           echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+          # The Play Store wants a greater number for each upload.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          echo "FLUVEL_VERSION_CODE=$(git -C "$GITHUB_WORKSPACE" rev-list --count HEAD)" >> "$GITHUB_ENV"
+
+      # A bundle signed with a temporary key is of no use: fail before the long build.
+      - name: Check the signing key of the bundle
+        if: inputs.playstore
+        shell: bash
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE" ]; then
+              echo "ERROR: the Play Store bundle needs the ANDROID_KEYSTORE secret."
+              exit 1
+          fi
 
       - name: Setup Craft
         shell: bash
@@ -94,6 +124,24 @@ jobs:
             --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
             fluvel-set
 
+      # Qt makes the bundle from the build which Craft has just done for the APK.
+      - name: Build the Play Store bundle
+        if: inputs.playstore
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/CraftRoot/craft/craftenv.sh"
+
+          set -e
+
+          CACHE=$(find "$RUNNER_TEMP/CraftRoot/build" -name CMakeCache.txt -path '*fluvel-set*' | head -n 1)
+
+          if [ -z "$CACHE" ]; then
+              echo "ERROR: no build directory of fluvel-set found"
+              exit 1
+          fi
+
+          cmake --build "$(dirname "$CACHE")" --target aab
+
       # Signed with the release key when its secrets exist. Otherwise with a key made for
       # this run: the APK installs, but the previous one must be uninstalled first.
       - name: Sign the APK
@@ -141,6 +189,27 @@ jobs:
 
           "$APKSIGNER" verify --verbose "$RUNNER_TEMP/android-artifacts/FluvelSet-android-arm64.apk"
 
+          # A bundle is signed as a JAR, with the same key.
+          if [ "${{ inputs.playstore }}" = "true" ]; then
+              AAB=$(find "$RUNNER_TEMP/CraftRoot/build" -type f -name '*.aab' -path '*fluvel-set*' | head -n 1)
+
+              if [ -z "$AAB" ]; then
+                  echo "ERROR: no AAB found in CraftRoot"
+                  exit 1
+              fi
+
+              mkdir -p "$RUNNER_TEMP/playstore-artifacts"
+
+              jarsigner \
+                -keystore "$KEYSTORE" \
+                -storepass:env ANDROID_KEYSTORE_PASSWORD \
+                -keypass:env ANDROID_KEYSTORE_PASSWORD \
+                -signedjar "$RUNNER_TEMP/playstore-artifacts/FluvelSet-android-arm64.aab" \
+                "$AAB" fluvel-set
+
+              jarsigner -verify "$RUNNER_TEMP/playstore-artifacts/FluvelSet-android-arm64.aab"
+          fi
+
           rm "$KEYSTORE"
 
       - name: Generate checksum and build information
@@ -156,6 +225,7 @@ jobs:
               echo "Branch    : ${GITHUB_REF_NAME}"
               echo "Commit    : ${GITHUB_SHA}"
               echo "Date      : $(date -u +'%d %B %Y at %H:%M:%S UTC')"
+              echo "Code      : ${FLUVEL_VERSION_CODE}"
               echo "Signature : ${SIGNATURE}"
           } > BUILD_INFO.txt
 
@@ -163,3 +233,10 @@ jobs:
         with:
           name: android
           path: ${{ runner.temp }}/android-artifacts/*
+
+      # Apart from the APK: it is only meant for the Play Console.
+      - uses: actions/upload-artifact@v6
+        if: inputs.playstore
+        with:
+          name: android-playstore
+          path: ${{ runner.temp }}/playstore-artifacts/*
