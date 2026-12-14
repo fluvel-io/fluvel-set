@@ -69,39 +69,44 @@
         <translation>Innere Kontur</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
         <source>Selfie Mirror</source>
         <translation>Spiegeln (Selfie)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
         <source>Smooth Display</source>
         <translation>Geglättete Anzeige</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
         <source>Overlay</source>
         <translation>Überlagerung</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Brightness</source>
         <translation>Helligkeit</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
         <source>Contrast</source>
         <translation>Kontrast</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
         <source>Auto contrast</source>
         <translation>Auto-Kontrast</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
         <source>Reset</source>
         <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <source>Contour Width</source>
+        <translation>Konturbreite</translation>
     </message>
 </context>
 <context>

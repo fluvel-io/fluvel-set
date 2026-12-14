@@ -43,7 +43,17 @@ void drawLayers(QImage& image, const QVector<PointLayer>& layers)
 
         painter.save();
         painter.scale(layer.scale, layer.scale);
-        painter.drawPoints(layer.points.data(), static_cast<int>(layer.points.size()));
+
+        if (layer.rects.isEmpty())
+        {
+            painter.drawPoints(layer.points.data(), static_cast<int>(layer.points.size()));
+        }
+        else
+        {
+            for (const QRectF& rect : layer.rects)
+                painter.fillRect(rect, layer.color);
+        }
+
         painter.restore();
     }
 }

@@ -460,6 +460,8 @@ void ApplicationSettings::saveDisplay(Session session, const DisplayConfig& disp
     settings.setValue("display/inner_contour/visible", displayConfig.contour.innerVisible);
     settings.setValue("display/inner_contour/rgb", rgbToString(displayConfig.contour.innerColor));
 
+    settings.setValue("display/contour/thickness", displayConfig.contour.thickness);
+
     settings.setValue("display/algorithm_overlay/enabled",
                       displayConfig.view.algorithmOverlayEnabled);
     settings.setValue("display/mini_map/enabled", displayConfig.view.miniMapEnabled);
@@ -706,6 +708,10 @@ void ApplicationSettings::loadDisplay(Session session, DisplayConfig& displayCon
             .value("display/inner_contour/rgb", rgbToString(ContourStyleConfig::kDefaultInnerColor))
             .toString(),
         ContourStyleConfig::kDefaultInnerColor);
+
+    displayConfig.contour.thickness = std::clamp(
+        settings.value("display/contour/thickness", ContourStyleConfig::kDefaultThickness).toInt(),
+        1, ContourStyleConfig::kMaxThickness);
 
     displayConfig.view.algorithmOverlayEnabled =
         settings.value("display/algorithm_overlay/enabled", ViewConfig::kDefaultOverlayEnabled)

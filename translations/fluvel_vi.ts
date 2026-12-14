@@ -69,39 +69,44 @@
         <translation>Đường viền trong</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
         <source>Selfie Mirror</source>
         <translation>Lật gương (selfie)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
         <source>Smooth Display</source>
         <translation>Hiển thị mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
         <source>Overlay</source>
         <translation>Lớp phủ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Brightness</source>
         <translation>Độ sáng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
         <source>Contrast</source>
         <translation>Độ tương phản</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
         <source>Auto contrast</source>
         <translation>Tự động tương phản</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
         <source>Reset</source>
         <translation>Đặt lại</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <source>Contour Width</source>
+        <translation>Độ dày đường viền</translation>
     </message>
 </context>
 <context>

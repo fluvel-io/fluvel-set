@@ -260,13 +260,27 @@ void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
     const qreal height = std::max(layer.pointSize.height() * k, kMinPointScreenSize);
 
     QVector<QRectF> rects;
-    rects.reserve(layer.points.size());
 
-    for (const QPointF& p : layer.points)
+    if (layer.rects.isEmpty())
     {
-        // A point is the center of its pixel: (x + 0.5, y + 0.5) in image coordinates.
-        const QPointF center = target.topLeft() + QPointF((p.x() + 0.5) * k, (p.y() + 0.5) * k);
-        rects.push_back(QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
+        rects.reserve(layer.points.size());
+
+        for (const QPointF& p : layer.points)
+        {
+            // A point is the center of its pixel: (x + 0.5, y + 0.5) in image coordinates.
+            const QPointF center = target.topLeft() + QPointF((p.x() + 0.5) * k, (p.y() + 0.5) * k);
+            rects.push_back(
+                QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
+        }
+    }
+    else
+    {
+        rects.reserve(layer.rects.size());
+
+        for (const QRectF& rect : layer.rects)
+        {
+            rects.push_back(QRectF(target.topLeft() + rect.topLeft() * k, rect.size() * k));
+        }
     }
 
     painter->setRenderHint(QPainter::Antialiasing, false);

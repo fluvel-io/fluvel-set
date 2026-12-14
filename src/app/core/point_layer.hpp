@@ -5,6 +5,7 @@
 
 #include <QColor>
 #include <QPointF>
+#include <QRectF>
 #include <QSizeF>
 #include <QVector>
 
@@ -41,6 +42,10 @@ struct PointLayer
     /// any other size draws each point as a filled rectangle of this size centered on it
     /// (e.g. a voxel of a slice whose image is stretched along one axis).
     QSizeF pointSize{1.0, 1.0};
+
+    /// When not empty, the rectangles to fill in place of the points, in the layer
+    /// coordinates (e.g. a contour drawn wider on one side).
+    QVector<QRectF> rects{};
 };
 
 } // namespace fluvel

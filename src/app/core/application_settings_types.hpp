@@ -256,12 +256,18 @@ struct ContourStyleConfig
     static constexpr bool kDefaultVisible{true};
     static constexpr fluvel_ip::Rgb_uc kDefaultOuterColor{palette::kDefaultOuterContour};
     static constexpr fluvel_ip::Rgb_uc kDefaultInnerColor{palette::kDefaultInnerContour};
+    static constexpr int kDefaultThickness{1};
+    static constexpr int kMaxThickness{4};
 
     bool outerVisible = kDefaultVisible;
     fluvel_ip::Rgb_uc outerColor{kDefaultOuterColor};
 
     bool innerVisible = kDefaultVisible;
     fluvel_ip::Rgb_uc innerColor{kDefaultInnerColor};
+
+    /// Width of each of the two contour lines, in pixels of the contour grid. A wider line
+    /// grows away from the other one, so that the boundary between them does not move.
+    int thickness = kDefaultThickness;
 };
 
 /**

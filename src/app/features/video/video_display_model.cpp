@@ -137,6 +137,28 @@ void VideoDisplayModel::setInnerColor(const QColor& color)
             });
 }
 
+int VideoDisplayModel::contourThickness() const
+{
+    return display().contour.thickness;
+}
+
+void VideoDisplayModel::setContourThickness(int thickness)
+{
+    thickness = std::clamp(thickness, 1, contourThicknessLimit());
+
+    if (thickness != contourThickness())
+        editDisplay(
+            [thickness](DisplayConfig& c)
+            {
+                c.contour.thickness = thickness;
+            });
+}
+
+int VideoDisplayModel::contourThicknessLimit() const
+{
+    return ContourStyleConfig::kMaxThickness;
+}
+
 // ------------------------------------------------------------
 // View
 // ------------------------------------------------------------

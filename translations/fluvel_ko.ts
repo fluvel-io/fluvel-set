@@ -69,39 +69,44 @@
         <translation>내부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
         <source>Selfie Mirror</source>
         <translation>미러 (셀카)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
         <source>Smooth Display</source>
         <translation>부드러운 표시</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
         <source>Overlay</source>
         <translation>오버레이</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
         <source>Contrast</source>
         <translation>대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
         <source>Auto contrast</source>
         <translation>자동 대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
         <source>Reset</source>
         <translation>초기화</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <source>Contour Width</source>
+        <translation>윤곽선 두께</translation>
     </message>
 </context>
 <context>

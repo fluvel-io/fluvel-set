@@ -69,39 +69,44 @@
         <translation>Contour interne</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
         <source>Selfie Mirror</source>
         <translation>Effet miroir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
         <source>Smooth Display</source>
         <translation>Affichage lissé</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
         <source>Overlay</source>
         <translation>Informations</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Brightness</source>
         <translation>Luminosité</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
         <source>Auto contrast</source>
         <translation>Contraste auto</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <source>Contour Width</source>
+        <translation>Épaisseur du contour</translation>
     </message>
 </context>
 <context>

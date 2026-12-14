@@ -36,6 +36,8 @@ class VideoDisplayModel : public QObject
     Q_PROPERTY(QColor outerColor READ outerColor WRITE setOuterColor NOTIFY changed)
     Q_PROPERTY(bool innerVisible READ innerVisible WRITE setInnerVisible NOTIFY changed)
     Q_PROPERTY(QColor innerColor READ innerColor WRITE setInnerColor NOTIFY changed)
+    Q_PROPERTY(int contourThickness READ contourThickness WRITE setContourThickness NOTIFY changed)
+    Q_PROPERTY(int contourThicknessLimit READ contourThicknessLimit CONSTANT)
 
     Q_PROPERTY(bool mirrored READ mirrored WRITE setMirrored NOTIFY changed)
     Q_PROPERTY(bool smoothDisplay READ smoothDisplay WRITE setSmoothDisplay NOTIFY changed)
@@ -64,6 +66,10 @@ public:
     void setInnerVisible(bool visible);
     [[nodiscard]] QColor innerColor() const;
     void setInnerColor(const QColor& color);
+
+    [[nodiscard]] int contourThickness() const;
+    void setContourThickness(int thickness);
+    [[nodiscard]] int contourThicknessLimit() const;
 
     [[nodiscard]] bool mirrored() const;
     void setMirrored(bool mirrored);

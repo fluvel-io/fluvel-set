@@ -69,39 +69,44 @@
         <translation>Kontur dalam</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
         <source>Selfie Mirror</source>
         <translation>Cermin (selfie)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="166"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
         <source>Smooth Display</source>
         <translation>Tampilan halus</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
         <source>Overlay</source>
         <translation>Hamparan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Brightness</source>
         <translation>Kecerahan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
         <source>Contrast</source>
         <translation>Kontras</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
         <source>Auto contrast</source>
         <translation>Kontras otomatis</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
         <source>Reset</source>
         <translation>Atur ulang</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <source>Contour Width</source>
+        <translation>Ketebalan kontur</translation>
     </message>
 </context>
 <context>

@@ -156,6 +156,17 @@ Controls.Page {
                     onColorRequested: colorDialog.choose(true)
                 }
 
+                Controls.Slider {
+                    Material.accent: page.sliderColor
+                    Kirigami.FormData.label: qsTr("Contour Width")
+                    from: 1
+                    to: VideoDisplay.contourThicknessLimit
+                    stepSize: 1
+                    snapMode: Controls.Slider.SnapAlways
+                    value: VideoDisplay.contourThickness
+                    onMoved: VideoDisplay.contourThickness = value
+                }
+
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Selfie Mirror")
                     checked: VideoDisplay.mirrored
