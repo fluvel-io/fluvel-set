@@ -73,8 +73,8 @@ bool is30fps(float fps);
 /**
  * @brief Finds the preferred camera format in a list of formats.
  *
- * The selection prioritizes YUV 4:2:0 formats at 640×480 and
- * 30 fps when available.
+ * Among the YUV formats, the one whose size is the closest to 640×480 is chosen; then,
+ * in this order, a 4:3 shape, 30 fps and a 4:2:0 layout.
  *
  * @param formats Available camera formats.
  * @return Index of the preferred format, or -1 if no suitable format is found.

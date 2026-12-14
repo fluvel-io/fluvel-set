@@ -4,6 +4,9 @@
 #include "camera_format_utils.hpp"
 #include "video_format_utils.hpp"
 
+#include <cstdlib>
+#include <tuple>
+
 namespace fluvel::camera_utils
 {
 
@@ -38,35 +41,29 @@ bool is30fps(float fps)
 
 int findBestFormatIndex(const QList<QCameraFormat>& formats)
 {
-    for (int i = 0; i < formats.size(); ++i)
+    constexpr qint64 kWantedPixels{640 * 480};
+
+    // The lower, the better: the size first, then the shape, the frame rate and the pixel
+    // format.
+    const auto score = [](const QCameraFormat& f)
     {
-        const auto& f = formats[i];
-        if (isYuv420(f.pixelFormat()) && is640x480(f.resolution()) && is30fps(f.maxFrameRate()))
-            return i;
-    }
+        const QSize size = f.resolution();
+        const qint64 pixels = static_cast<qint64>(size.width()) * size.height();
+
+        return std::make_tuple(std::abs(pixels - kWantedPixels),
+                               size.width() * 3 != size.height() * 4, !is30fps(f.maxFrameRate()),
+                               !isYuv420(f.pixelFormat()), std::abs(f.maxFrameRate() - 30.0f));
+    };
+
+    int best = -1;
 
     for (int i = 0; i < formats.size(); ++i)
     {
-        const auto& f = formats[i];
-        if (isYuv(f.pixelFormat()) && is640x480(f.resolution()) && is30fps(f.maxFrameRate()))
-            return i;
+        if (isYuv(formats[i].pixelFormat()) && (best < 0 || score(formats[i]) < score(formats[best])))
+            best = i;
     }
 
-    for (int i = 0; i < formats.size(); ++i)
-    {
-        const auto& f = formats[i];
-        if (isYuv(f.pixelFormat()) && is640x480(f.resolution()))
-            return i;
-    }
-
-    for (int i = 0; i < formats.size(); ++i)
-    {
-        const auto& f = formats[i];
-        if (isYuv(f.pixelFormat()))
-            return i;
-    }
-
-    return -1;
+    return best;
 }
 
 QString formatToString(const QCameraFormat& format)
