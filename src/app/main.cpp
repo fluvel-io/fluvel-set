@@ -27,6 +27,14 @@
 
 int main(int argc, char* argv[])
 {
+#ifdef FLUVEL_PLATFORM_ANDROID
+    // A video decoded by the hardware stays on the GPU, and the processing thread cannot read
+    // its frames: the sound plays and the picture is black. Decode in software, which gives the
+    // frames in memory, as the camera does. An empty list means no hardware decoding.
+    if (!qEnvironmentVariableIsSet("QT_FFMPEG_DECODING_HW_DEVICE_TYPES"))
+        qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
+#endif
+
     QApplication app(argc, argv);
 
 #if !defined(FLUVEL_ENABLE_QML_UI)
