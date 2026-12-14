@@ -95,6 +95,104 @@
     </message>
 </context>
 <context>
+    <name>HowItWorksPanel</name>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
+        <source>How it works</source>
+        <translation>Как это работает</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="165"/>
+        <source>Two lists of pixels</source>
+        <translation>Два списка пикселей</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="172"/>
+        <source>The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.</source>
+        <translation>Контур проходит между двумя списками пикселей: Lin (зелёные) сразу внутри и Lout (фиолетовые) сразу снаружи. Вычисляются только эти пиксели: затраты зависят от длины контура, а не от размера изображения.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <source>Moving the contour</source>
+        <translation>Перемещение контура</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <source>1. A point x of Lout has a positive speed.</source>
+        <translation>1. У точки x из Lout положительная скорость.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
+        <translation>2. Она переходит в Lin, а её внешние соседи попадают в Lout.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
+        <translation>3. Точка из Lin без внешнего соседа покидает список.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <source>A negative speed moves a point of Lin outwards in the same way.</source>
+        <translation>Отрицательная скорость так же сдвигает точку из Lin наружу.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <source>Following the image (Chan–Vese)</source>
+        <translation>Следование изображению (Чана–Везе)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
+        <translation>Каждая точка контура переходит в область, среднее которой, c_in или c_out, ближе к её значению: здесь x переходит внутрь, а y наружу. Для цвета сравниваются три компоненты выбранного цветового пространства.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <source>Smoothing</source>
+        <translation>Сглаживание</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
+        <translation>Каждая точка принимает сторону большинства в круге вокруг неё: выемка a заполняется, а выступ b уменьшается. Изображение здесь не участвует.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <source>The two cycles</source>
+        <translation>Два цикла</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <source>Cycle 1: data</source>
+        <translation>Цикл 1: данные</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <source>The contour follows the image: %1 iterations (Na).</source>
+        <translation>Контур следует изображению: итераций (Na): %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <source>Cycle 2: smoothing</source>
+        <translation>Цикл 2: сглаживание</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <source>The contour is smoothed: %1 iterations (Ns).</source>
+        <translation>Контур сглаживается: итераций (Ns): %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <source>Smoothing is switched off.</source>
+        <translation>Сглаживание отключено.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
+        <translation>Два цикла чередуются. В видео каждый кадр начинает с контура предыдущего: это и есть слежение.</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -439,117 +537,122 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="31"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="63"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="64"/>
         <source>Preprocess</source>
         <translation>Предобработка</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="67"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="68"/>
         <source>Downscale</source>
         <translation>Уменьшение размера</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="74"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="75"/>
         <source>Factor: </source>
         <translation>Коэффициент: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="82"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="83"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>Пространственное сглаживание (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="88"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="89"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>Адаптивное к движению сглаживание</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="95"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="96"/>
         <source>Cycle 1: data</source>
         <translation>Цикл 1: данные</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>Connectivity: </source>
         <translation>Связность: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-связность (фон Неймана)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
         <source>8-connected (Moore)</source>
         <translation>8-связность (Мура)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="107"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="108"/>
         <source>Iterations (Na):</source>
         <translation>Итерации (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="115"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="116"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="123"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="124"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="133"/>
         <source>Color space:</source>
         <translation>Цветовое пространство:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="140"/>
         <source>1st component weight: </source>
         <translation>Вес 1-й компоненты: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="147"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="148"/>
         <source>2nd component weight: </source>
         <translation>Вес 2-й компоненты: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="155"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="156"/>
         <source>3rd component weight: </source>
         <translation>Вес 3-й компоненты: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="165"/>
         <source>Cycle 2: smoothing</source>
         <translation>Цикл 2: сглаживание</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="168"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="169"/>
         <source>Smoothing:</source>
         <translation>Сглаживание:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="174"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="175"/>
         <source>Iterations (Ns):</source>
         <translation>Итерации (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="184"/>
         <source>Disk radius:</source>
         <translation>Радиус диска:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="193"/>
         <source>Restore defaults</source>
         <translation>Восстановить значения по умолчанию</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
+        <source>How it works</source>
+        <translation>Как это работает</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="209"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
@@ -557,110 +660,110 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
         <source>Start</source>
         <translation>Запустить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
         <source>Stop</source>
         <translation>Остановить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="621"/>
         <source>Resume</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="411"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="473"/>
         <source>Switch camera</source>
         <translation>Сменить камеру</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="385"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="447"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="188"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="676"/>
         <source>Open a video</source>
         <translation>Открыть видео</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="167"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="210"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
         <source>Network stream</source>
         <translation>Сетевой поток</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="185"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="228"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Адрес потока (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="250"/>
         <source>Video file…</source>
         <translation>Видеофайл…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="255"/>
         <source>Network stream…</source>
         <translation>Сетевой поток…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="301"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="363"/>
         <source>Press the start button, or open a video.</source>
         <translation>Нажмите кнопку запуска или откройте видео.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="392"/>
         <source>No camera</source>
         <translation>Нет камеры</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="457"/>
         <source>View</source>
         <translation>Вид</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="428"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="490"/>
         <source>Camera</source>
         <translation>Камера</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="489"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="551"/>
         <source>Playback position</source>
         <translation>Позиция воспроизведения</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="542"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Resume from %1?</source>
         <translation>Продолжить с %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Start over</source>
         <translation>Начать сначала</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="631"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="702"/>
         <source>This address is not valid.</source>
         <translation>Этот адрес недействителен.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="431"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="362"/>
         <source>Starting…</source>
         <translation>Запуск…</translation>
     </message>
@@ -3206,7 +3309,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="266"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="277"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3332,27 +3435,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="226"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
         <source>Source: </source>
         <translation>Источник: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="184"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Выберите камеру, видеофайл или сетевой поток.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Перезапустить активный источник с выбранными настройками.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="285"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="295"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -3361,17 +3464,17 @@ or click Open...</source>
 или нажмите «Открыть»...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="949"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
         <source>Started</source>
         <translation>Запущено</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="993"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1027"/>
         <source>Stopped</source>
         <translation>Остановлено</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1012"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1046"/>
         <source>Source: %1
 
 %2</source>
@@ -3380,67 +3483,69 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1109"/>
         <source>Start</source>
         <translation>Пуск</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1110"/>
         <source>Start selected source.</source>
         <translation>Запустить выбранный источник.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1121"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1133"/>
         <source>Stop active source.</source>
         <translation>Остановить активный источник.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="965"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1165"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="994"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1211"/>
         <source>Video</source>
         <translation>Видео</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1023"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1057"/>
         <source>Source startup failed</source>
         <translation>Ошибка запуска источника</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1024"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1058"/>
         <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Не удалось получить стабильный поток за %1 секунд.
 Возможно, источник недоступен или не отвечает.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1041"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
         <source>Source stream lost</source>
         <translation>Поток источника потерян</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1042"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Допустимые кадры не поступали в течение %1 с.
 Возможно, поток источника остановился или больше не доступен.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1086"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1120"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1132"/>
         <source>Stop</source>
         <translation>Остановить</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1096"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1142"/>
         <source>Starting...</source>
         <translation>Запуск...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1097"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1143"/>
         <source>Camera startup in progress.</source>
         <translation>Камера запускается.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="690"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="700"/>
         <source>No segmentation available.</source>
         <translation>Сегментация недоступна.</translation>
     </message>

@@ -95,6 +95,104 @@
     </message>
 </context>
 <context>
+    <name>HowItWorksPanel</name>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
+        <source>How it works</source>
+        <translation>仕組み</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="165"/>
+        <source>Two lists of pixels</source>
+        <translation>ピクセルの2つのリスト</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="172"/>
+        <source>The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.</source>
+        <translation>輪郭は2つのピクセルリストの間にあります。すぐ内側が Lin(緑)、すぐ外側が Lout(紫)です。計算するのはこれらのピクセルだけなので、計算量は画像の大きさではなく輪郭の長さに比例します。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <source>Moving the contour</source>
+        <translation>輪郭を動かす</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <source>1. A point x of Lout has a positive speed.</source>
+        <translation>1. Lout の点 x の速度が正です。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
+        <translation>2. x は Lin に移り、外側の隣接点が Lout に加わります。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
+        <translation>3. 外側の隣接点がない Lin の点はリストから外れます。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <source>A negative speed moves a point of Lin outwards in the same way.</source>
+        <translation>速度が負の場合は、同じように Lin の点が外側へ移ります。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <source>Following the image (Chan–Vese)</source>
+        <translation>画像に従う(Chan–Vese)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
+        <translation>輪郭の各点は、平均値(c_in または c_out)が自分の値に近い領域に加わります。ここでは x は内側、y は外側になります。カラーでは、選んだ色空間の3成分を比較します。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <source>Smoothing</source>
+        <translation>平滑化</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
+        <translation>各点は周囲の円内の多数派に従います。くぼみ a は埋まり、突起 b は縮みます。画像は関係しません。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <source>The two cycles</source>
+        <translation>2つのサイクル</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <source>Cycle 1: data</source>
+        <translation>サイクル 1: データ</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <source>The contour follows the image: %1 iterations (Na).</source>
+        <translation>輪郭が画像に従います:%1 回の反復(Na)。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <source>Cycle 2: smoothing</source>
+        <translation>サイクル 2: 平滑化</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <source>The contour is smoothed: %1 iterations (Ns).</source>
+        <translation>輪郭を平滑化します:%1 回の反復(Ns)。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <source>Smoothing is switched off.</source>
+        <translation>平滑化はオフです。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
+        <translation>2つのサイクルは交互に実行されます。動画では各フレームが前のフレームの輪郭から始まります。これが追跡です。</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -439,117 +537,122 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="31"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="63"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="64"/>
         <source>Preprocess</source>
         <translation>前処理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="67"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="68"/>
         <source>Downscale</source>
         <translation>サイズの縮小</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="74"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="75"/>
         <source>Factor: </source>
         <translation>係数：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="82"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="83"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>空間スムージング (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="88"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="89"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>動き適応型スムージング</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="95"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="96"/>
         <source>Cycle 1: data</source>
         <translation>サイクル 1: データ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
         <source>Connectivity: </source>
         <translation>連結性：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4 連結 (フォン・ノイマン)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
         <source>8-connected (Moore)</source>
         <translation>8 連結 (ムーア)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="107"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="108"/>
         <source>Iterations (Na):</source>
         <translation>反復回数 (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="115"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="116"/>
         <source>λout: </source>
         <translation>λout：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="123"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="124"/>
         <source>λin: </source>
         <translation>λin：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="133"/>
         <source>Color space:</source>
         <translation>色空間:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="140"/>
         <source>1st component weight: </source>
         <translation>第 1 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="147"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="148"/>
         <source>2nd component weight: </source>
         <translation>第 2 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="155"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="156"/>
         <source>3rd component weight: </source>
         <translation>第 3 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="165"/>
         <source>Cycle 2: smoothing</source>
         <translation>サイクル 2: 平滑化</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="168"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="169"/>
         <source>Smoothing:</source>
         <translation>平滑化:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="174"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="175"/>
         <source>Iterations (Ns):</source>
         <translation>反復回数 (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="184"/>
         <source>Disk radius:</source>
         <translation>円盤の半径:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="193"/>
         <source>Restore defaults</source>
         <translation>既定値に戻す</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
+        <source>How it works</source>
+        <translation>仕組み</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="209"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
@@ -557,110 +660,110 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="583"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="621"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="411"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="473"/>
         <source>Switch camera</source>
         <translation>カメラを切り替え</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="385"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="447"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="145"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="188"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="676"/>
         <source>Open a video</source>
         <translation>動画を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="167"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="210"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
         <source>Network stream</source>
         <translation>ネットワークストリーム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="185"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="228"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>ストリームのアドレス (RTSP、HTTP、HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="250"/>
         <source>Video file…</source>
         <translation>動画ファイル…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="255"/>
         <source>Network stream…</source>
         <translation>ネットワークストリーム…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="301"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="363"/>
         <source>Press the start button, or open a video.</source>
         <translation>開始ボタンを押すか、動画を開いてください。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="392"/>
         <source>No camera</source>
         <translation>カメラがありません</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="457"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="428"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="490"/>
         <source>Camera</source>
         <translation>カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="489"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="551"/>
         <source>Playback position</source>
         <translation>再生位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="542"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Resume from %1?</source>
         <translation>%1 から再開しますか？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="552"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Start over</source>
         <translation>最初から再生</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="631"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="702"/>
         <source>This address is not valid.</source>
         <translation>このアドレスは無効です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="431"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="300"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="362"/>
         <source>Starting…</source>
         <translation>開始しています…</translation>
     </message>
@@ -3206,7 +3309,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="266"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="277"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3332,27 +3435,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="216"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="226"/>
         <source>Apply</source>
         <translation>適用</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="164"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
         <source>Source: </source>
         <translation>ソース：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="184"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>カメラ、動画ファイル、またはネットワークストリームを選択します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="217"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>選択した設定でアクティブなソースを再起動します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="285"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="295"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -3361,17 +3464,17 @@ or click Open...</source>
 または [開く] をクリック...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="949"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
         <source>Started</source>
         <translation>開始しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="993"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1027"/>
         <source>Stopped</source>
         <translation>停止しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1012"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1046"/>
         <source>Source: %1
 
 %2</source>
@@ -3380,67 +3483,69 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1109"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1110"/>
         <source>Start selected source.</source>
         <translation>選択したソースを開始します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1087"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1121"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1133"/>
         <source>Stop active source.</source>
         <translation>アクティブなソースを停止します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="965"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1165"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="994"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1211"/>
         <source>Video</source>
         <translation>動画</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1023"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1057"/>
         <source>Source startup failed</source>
         <translation>ソースの開始エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1024"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1058"/>
         <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>%1 秒以内に安定したストリームを取得できませんでした。
 ソースが利用できないか、応答していない可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1041"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
         <source>Source stream lost</source>
         <translation>ソースのストリームが失われました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1042"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1 秒間、有効なフレームを受信していません。
 ソースのストリームが停止したか、利用できなくなった可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1086"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1120"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1132"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1096"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1142"/>
         <source>Starting...</source>
         <translation>開始しています...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1097"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1143"/>
         <source>Camera startup in progress.</source>
         <translation>カメラを開始しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="690"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="700"/>
         <source>No segmentation available.</source>
         <translation>利用できるセグメンテーションがありません。</translation>
     </message>

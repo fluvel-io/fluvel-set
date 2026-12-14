@@ -14,6 +14,7 @@ Controls.Page {
 
     signal requestBack
     signal requestAbout
+    signal requestHowItWorks
 
     background: Rectangle {
         color: page.Material.backgroundColor
@@ -192,6 +193,13 @@ Controls.Page {
                     text: qsTr("Restore defaults")
                     onClicked: VideoSettings.restoreDefaults()
                 }
+            }
+
+            Controls.Button {
+                Layout.alignment: Qt.AlignHCenter
+                flat: true
+                text: qsTr("How it works")
+                onClicked: page.requestHowItWorks()
             }
 
             Controls.Button {

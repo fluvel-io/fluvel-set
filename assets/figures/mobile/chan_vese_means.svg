@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="486 264 310 56" width="310" height="56" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><rect x="486" y="264" width="310" height="56" fill="#ffffff" /><line x1="490" y1="292" x2="770" y2="292" stroke="#6e6e73" stroke-width="2" />
+<text x="490" y="310" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="middle">0</text>
+<text x="770" y="310" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="middle">255</text>
+<line x1="570.156862745098" y1="284" x2="570.156862745098" y2="300" stroke="#1d1d1f" stroke-width="2" />
+<text x="570.156862745098" y="278" font-size="11.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">c_out</text>
+<line x1="678.8627450980392" y1="284" x2="678.8627450980392" y2="300" stroke="#1d1d1f" stroke-width="2" />
+<text x="678.8627450980392" y="278" font-size="11.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">c_in</text>
+<circle cx="721.686274509804" cy="292" r="7" fill="#ff9f0a" />
+<text x="721.686274509804" y="295.5" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">x</text>
+<circle cx="529.5294117647059" cy="292" r="7" fill="#ff9f0a" />
+<text x="529.5294117647059" y="295.5" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">y</text>
+</svg>

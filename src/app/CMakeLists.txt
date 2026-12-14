@@ -527,7 +527,17 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/StartStopIcon.qml
             features/video/qml/FlipIcon.qml
             features/video/qml/AboutPanel.qml
+            features/video/qml/HowItWorksPanel.qml
             features/video/qml/GestureView.qml
+    )
+
+    # The drawings of the "How it works" slides.
+    set(FLUVEL_MOBILE_FIGURES_DIR "${PROJECT_SOURCE_DIR}/assets/figures/mobile")
+    file(GLOB FLUVEL_MOBILE_FIGURES CONFIGURE_DEPENDS "${FLUVEL_MOBILE_FIGURES_DIR}/*.svg")
+    qt_add_resources(${APP_TARGET_NAME} fluvel_mobile_figures
+        PREFIX /figures
+        BASE "${FLUVEL_MOBILE_FIGURES_DIR}"
+        FILES ${FLUVEL_MOBILE_FIGURES}
     )
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE

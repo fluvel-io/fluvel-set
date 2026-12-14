@@ -1,0 +1,260 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+import QtQuick
+import QtQuick.Controls as Controls
+import QtQuick.Controls.Material
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import FluvelSet
+
+// The algorithm explained in a few slides, in a panel that slides over the settings. The
+// drawings are cut out of the figures of the README (assets/figures/mobile), the texts are
+// here, to be translated and read on a phone.
+Controls.Page {
+    id: page
+
+    signal requestBack
+
+    background: Rectangle {
+        color: page.Material.backgroundColor
+    }
+
+    // One slide: a title, then texts and drawings, scrolled if the screen is too short.
+    component Slide: Controls.ScrollView {
+        id: slide
+
+        property string title
+        default property alias content: column.data
+
+        contentWidth: availableWidth
+
+        ColumnLayout {
+            id: column
+
+            x: Kirigami.Units.largeSpacing * 2
+            width: slide.availableWidth - 2 * x
+            spacing: Kirigami.Units.largeSpacing
+
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                level: 3
+                text: slide.title
+                wrapMode: Text.WordWrap
+            }
+        }
+    }
+
+    component Explanation: Controls.Label {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+    }
+
+    // A drawing, rasterized at the pixel density of the screen.
+    component Figure: Image {
+        property string name
+
+        Layout.fillWidth: true
+        Layout.maximumWidth: 480
+        Layout.alignment: Qt.AlignHCenter
+        Layout.preferredHeight: implicitWidth > 0 ? width * implicitHeight / implicitWidth : 0
+        source: "qrc:/figures/" + name + ".svg"
+        sourceSize.width: Math.round(width * Screen.devicePixelRatio)
+        fillMode: Image.PreserveAspectFit
+    }
+
+    // A cycle of the algorithm, in the color that the figures give it.
+    component Cycle: Rectangle {
+        property alias title: heading.text
+        property alias detail: label.text
+
+        Layout.fillWidth: true
+        implicitHeight: box.implicitHeight + Kirigami.Units.largeSpacing * 2
+        radius: Kirigami.Units.largeSpacing
+
+        ColumnLayout {
+            id: box
+
+            anchors.fill: parent
+            anchors.margins: Kirigami.Units.largeSpacing
+
+            Controls.Label {
+                id: heading
+
+                Layout.fillWidth: true
+                font.bold: true
+                color: "white"
+                wrapMode: Text.WordWrap
+            }
+
+            Controls.Label {
+                id: label
+
+                Layout.fillWidth: true
+                color: "white"
+                wrapMode: Text.WordWrap
+            }
+        }
+    }
+
+    header: Item {
+        implicitHeight: closeButton.height + Kirigami.Units.largeSpacing * 2
+
+        Kirigami.Heading {
+            anchors.left: parent.left
+            anchors.right: closeButton.left
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: Kirigami.Units.largeSpacing * 2
+            level: 2
+            elide: Text.ElideRight
+            text: qsTr("How it works")
+        }
+
+        Controls.RoundButton {
+            id: closeButton
+
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.rightMargin: Kirigami.Units.largeSpacing
+            width: Kirigami.Units.gridUnit * 3
+            height: width
+            text: "×"
+            font.pixelSize: Kirigami.Units.gridUnit * 1.5
+            onClicked: page.requestBack()
+        }
+    }
+
+    footer: RowLayout {
+        Controls.ToolButton {
+            Layout.margins: Kirigami.Units.largeSpacing
+            text: "‹"
+            font.pixelSize: Kirigami.Units.gridUnit * 1.5
+            enabled: slides.currentIndex > 0
+            onClicked: slides.decrementCurrentIndex()
+        }
+
+        Item {
+            Layout.fillWidth: true
+        }
+
+        Controls.PageIndicator {
+            count: slides.count
+            currentIndex: slides.currentIndex
+        }
+
+        Item {
+            Layout.fillWidth: true
+        }
+
+        Controls.ToolButton {
+            Layout.margins: Kirigami.Units.largeSpacing
+            text: "›"
+            font.pixelSize: Kirigami.Units.gridUnit * 1.5
+            enabled: slides.currentIndex < slides.count - 1
+            onClicked: slides.incrementCurrentIndex()
+        }
+    }
+
+    Controls.SwipeView {
+        id: slides
+
+        anchors.fill: parent
+        clip: true
+
+        Slide {
+            title: qsTr("Two lists of pixels")
+
+            Figure {
+                name: "lists"
+            }
+
+            Explanation {
+                text: qsTr("The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.")
+            }
+        }
+
+        Slide {
+            title: qsTr("Moving the contour")
+
+            Explanation {
+                text: qsTr("1. A point x of Lout has a positive speed.")
+            }
+
+            Figure {
+                name: "switch_1"
+                Layout.maximumWidth: 280
+            }
+
+            Explanation {
+                text: qsTr("2. It moves to Lin, and its outside neighbors join Lout.")
+            }
+
+            Figure {
+                name: "switch_2"
+                Layout.maximumWidth: 280
+            }
+
+            Explanation {
+                text: qsTr("3. A point of Lin with no outside neighbor leaves the list.")
+            }
+
+            Figure {
+                name: "switch_3"
+                Layout.maximumWidth: 280
+            }
+
+            Explanation {
+                text: qsTr("A negative speed moves a point of Lin outwards in the same way.")
+            }
+        }
+
+        Slide {
+            title: qsTr("Following the image (Chan–Vese)")
+
+            Figure {
+                name: "chan_vese"
+            }
+
+            Figure {
+                name: "chan_vese_means"
+            }
+
+            Explanation {
+                text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.")
+            }
+        }
+
+        Slide {
+            title: qsTr("Smoothing")
+
+            Figure {
+                name: "majority_vote"
+            }
+
+            Explanation {
+                text: qsTr("Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.")
+            }
+        }
+
+        Slide {
+            title: qsTr("The two cycles")
+
+            Cycle {
+                color: "#5856d6"
+                title: qsTr("Cycle 1: data")
+                detail: qsTr("The contour follows the image: %1 iterations (Na).").arg(VideoSettings.na)
+            }
+
+            Cycle {
+                color: "#248a3d"
+                title: qsTr("Cycle 2: smoothing")
+                detail: VideoSettings.smoothing ? qsTr("The contour is smoothed: %1 iterations (Ns).").arg(VideoSettings.ns)
+                                                : qsTr("Smoothing is switched off.")
+            }
+
+            Explanation {
+                text: qsTr("The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.")
+            }
+        }
+    }
+}
