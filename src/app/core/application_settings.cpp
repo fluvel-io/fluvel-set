@@ -714,10 +714,18 @@ void ApplicationSettings::loadDisplay(Session session, DisplayConfig& displayCon
     displayConfig.view.miniMapEnabled =
         settings.value("display/mini_map/enabled", ViewConfig::kDefaultOverlayEnabled).toBool();
 
+    BackgroundImage defaultBackground = DisplayConfig::kDefaultBackground;
+
+#ifdef FLUVEL_PLATFORM_MOBILE
+    // A phone is expected to show what its camera sees.
+    if (session == Session::Video)
+        defaultBackground = BackgroundImage::Source;
+#endif
+
     const QString s =
         settings
             .value("display/background",
-                   QString::fromStdString(to_string(DisplayConfig::kDefaultBackground)))
+                   QString::fromStdString(to_string(defaultBackground)))
             .toString();
 
     displayConfig.background = backgroundImageFromString(s.toStdString());
