@@ -16,7 +16,8 @@ Controls.Page {
 
     signal requestClose
 
-    // The sliders take the accent as it is: a lighter one is read better on the dark panel.
+    // The sliders and the lists take the accent as it is: a lighter one is read better on the
+    // dark panel.
     property color sliderColor: Material.accent
 
     // Shown under the video: dark, not to dazzle nor to bias the eye.
@@ -127,6 +128,8 @@ Controls.Page {
                 Layout.margins: Kirigami.Units.largeSpacing
 
                 Controls.ComboBox {
+                    // The current item of the list is written in the accent, as it is.
+                    Material.accent: page.sliderColor
                     implicitContentWidthPolicy: Controls.ComboBox.WidestText
                     Kirigami.FormData.label: qsTr("Image:")
                     model: [qsTr("Source"), qsTr("Preprocessed")]
