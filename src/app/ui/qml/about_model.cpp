@@ -22,10 +22,20 @@ QString AboutModel::version() const
 
 #ifdef FLUVEL_BUILD_VERSION
     if (QString(FLUVEL_BUILD_VERSION).startsWith("dev-"))
-        version += "-dev (" FLUVEL_GIT_COMMIT ")";
+        version += "-dev";
 #endif
 
     return version;
+}
+
+QString AboutModel::commit() const
+{
+#ifdef FLUVEL_BUILD_VERSION
+    if (QString(FLUVEL_BUILD_VERSION).startsWith("dev-"))
+        return FLUVEL_GIT_COMMIT;
+#endif
+
+    return {};
 }
 
 QString AboutModel::licenseText() const

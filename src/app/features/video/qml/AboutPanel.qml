@@ -63,7 +63,10 @@ Controls.Page {
                     "desktopFileName": "",
                     "programLogo": "qrc:/icons/app/fluvel.svg",
                     "version": AboutInfo.version,
-                    "shortDescription": qsTr("Segmentation of images and video with level-set active contours, for research and teaching."),
+                    // The commit of a development build, on its own line under the version: the
+                    // title of this item does not wrap, and would be cut on a narrow screen.
+                    "shortDescription": (AboutInfo.commit ? "commit " + AboutInfo.commit + "\n" : "")
+                        + qsTr("Segmentation of images and video with level-set active contours, for research and teaching."),
                     "homepage": "https://fluvel-io.github.io/fluvel-set/",
                     "bugAddress": "https://github.com/fluvel-io/fluvel-set/issues",
                     "copyrightStatement": "© 2010–2026 Fabien Bessy",

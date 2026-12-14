@@ -23,12 +23,16 @@ class AboutModel : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(QString version READ version CONSTANT)
+    Q_PROPERTY(QString commit READ commit CONSTANT)
     Q_PROPERTY(QString licenseText READ licenseText CONSTANT)
 
 public:
     explicit AboutModel(QObject* parent = nullptr);
 
     [[nodiscard]] QString version() const;
+
+    /// Commit of a development build; empty for a release.
+    [[nodiscard]] QString commit() const;
 
     /// Text of the CeCILL license, in French for a French interface, in English otherwise.
     [[nodiscard]] QString licenseText() const;
