@@ -89,6 +89,10 @@ public:
     [[nodiscard]]
     QRectF displayRect() const;
 
+    /// True when the position, in item coordinates, is on the image and not on a border.
+    [[nodiscard]]
+    Q_INVOKABLE bool isOnImage(const QPointF& position) const;
+
     void paint(QPainter* painter) override;
 
 public slots:

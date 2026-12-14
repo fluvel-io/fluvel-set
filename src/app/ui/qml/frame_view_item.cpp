@@ -216,6 +216,11 @@ void FrameViewItem::clear()
     }
 }
 
+bool FrameViewItem::isOnImage(const QPointF& position) const
+{
+    return displayRect().contains(position);
+}
+
 void FrameViewItem::paint(QPainter* painter)
 {
     const QRectF target = displayRect();

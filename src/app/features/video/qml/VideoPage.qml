@@ -375,7 +375,12 @@ Item {
     TapHandler {
         acceptedButtons: Qt.LeftButton
         enabled: frameView.hasImage && !page.stopped && !page.settingsOpen && !page.displayOpen
-        onDoubleTapped: page.fullscreen = !page.fullscreen
+        // On the image only, not on the borders around it. Mapped from the scene: the image
+        // may be zoomed or turned.
+        onDoubleTapped: (eventPoint) => {
+            if (frameView.isOnImage(frameView.mapFromItem(null, eventPoint.scenePosition)))
+                page.fullscreen = !page.fullscreen
+        }
     }
 
     Shortcut {
