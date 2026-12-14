@@ -332,7 +332,6 @@ private:
 #endif
 
     /// Video sink receiving frames.
-    QVideoSink videoSink_;
 
     /// Processing thread running active contour.
     VideoProcessingThread processingThread_;

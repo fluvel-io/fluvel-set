@@ -42,11 +42,6 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     connect(&diagnosticsTimer_, &QTimer::timeout, this, &VideoController::updateDiagnostics);
 
     //
-    // Video sink
-    //
-    connect(&videoSink_, &QVideoSink::videoFrameChanged, this, &VideoController::onFrameReceived);
-
-    //
     // Processing thread
     //
     connect(&processingThread_, &VideoProcessingThread::processedFrameReady, this,
@@ -373,7 +368,12 @@ void VideoController::createSources()
 
     for (VideoSource* source : std::as_const(sources_))
     {
-        source->setVideoSink(&videoSink_);
+        // One sink per source. Shared, Qt detaches the capture session of the camera from
+        // it when the media player takes it, and on Android the camera then stays black
+        // once attached again.
+        auto* sink = new QVideoSink(source);
+        source->setVideoSink(sink);
+        connect(sink, &QVideoSink::videoFrameChanged, this, &VideoController::onFrameReceived);
 
         connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
 
