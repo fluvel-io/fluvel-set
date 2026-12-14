@@ -5,7 +5,9 @@
 #include "application_settings_types.hpp"
 #include "color_adapters.hpp"
 
+#include <QPoint>
 #include <QSet>
+#include <QtMath>
 
 namespace fluvel::contour_layers
 {
@@ -21,6 +23,12 @@ qreal scaleFor(const DisplayConfig& displayConfig, const DownscaleParams& downsc
 namespace
 {
 
+/// A point is the center of its pixel: (x + 0.5, y + 0.5).
+QPoint pixelOf(const QPointF& point)
+{
+    return {qFloor(point.x()), qFloor(point.y())};
+}
+
 quint64 pixelKey(int x, int y)
 {
     return (static_cast<quint64>(static_cast<quint32>(x)) << 32) | static_cast<quint32>(y);
@@ -33,7 +41,10 @@ QVector<QRectF> widen(const QVector<QPointF>& points, const QVector<QPointF>& ot
     facing.reserve(other.size());
 
     for (const QPointF& p : other)
-        facing.insert(pixelKey(qRound(p.x()), qRound(p.y())));
+    {
+        const QPoint pixel = pixelOf(p);
+        facing.insert(pixelKey(pixel.x(), pixel.y()));
+    }
 
     const int growth = thickness - 1;
 
@@ -42,8 +53,9 @@ QVector<QRectF> widen(const QVector<QPointF>& points, const QVector<QPointF>& ot
 
     for (const QPointF& p : points)
     {
-        const int x = qRound(p.x());
-        const int y = qRound(p.y());
+        const QPoint pixel = pixelOf(p);
+        const int x = pixel.x();
+        const int y = pixel.y();
 
         // Where the other contour is, seen from this pixel.
         int towardX = 0;

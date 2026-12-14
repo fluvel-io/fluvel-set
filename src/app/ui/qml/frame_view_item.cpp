@@ -267,8 +267,8 @@ void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
 
         for (const QPointF& p : layer.points)
         {
-            // A point is the center of its pixel: (x + 0.5, y + 0.5) in image coordinates.
-            const QPointF center = target.topLeft() + QPointF((p.x() + 0.5) * k, (p.y() + 0.5) * k);
+            // A point is already the center of its pixel: (x + 0.5, y + 0.5).
+            const QPointF center = target.topLeft() + p * k;
             rects.push_back(
                 QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
         }
