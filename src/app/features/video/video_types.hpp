@@ -41,6 +41,11 @@ struct ReceivedFrame
      * @brief Timestamp when the frame was received (ns).
      */
     int64_t receiveTimestampNs{0};
+
+    /**
+     * @brief Stream the frame comes from, numbered at each start.
+     */
+    uint32_t streamId{0};
 };
 
 /**

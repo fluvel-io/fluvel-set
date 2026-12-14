@@ -15,6 +15,7 @@
 #include "video_types.hpp"
 
 #include <QList>
+#include <QHash>
 #include <QObject>
 #include <QTimer>
 #include <QVideoSink>
@@ -283,8 +284,20 @@ private:
     /// Sources built in this configuration (owned by the controller).
     QList<VideoSource*> sources_;
 
-    /// Called when a new video frame is received from the active source.
-    void onFrameReceived(const QVideoFrame& frame);
+    /// Receives the frames of the sink, marked with the number of the current stream.
+    void listenTo(const QVideoSink* sink);
+
+    /// Called when a new video frame is received from a source.
+    void onFrameReceived(const QVideoFrame& frame, uint32_t streamId);
+
+    /// Sink of each source (child of its source).
+    QHash<const VideoSource*, QVideoSink*> sinks_;
+
+    /// Connection to the sink of the active source.
+    QMetaObject::Connection frameConnection_;
+
+    /// Number of the current stream: the frames of a previous one are ignored.
+    uint32_t streamId_{0};
 
     /// Called when frame processing has completed.
     void onFrameProcessed(quint64 contourSize);
@@ -332,8 +345,6 @@ private:
 
 #endif
 
-    /// Video sink receiving frames.
-
     /// Processing thread running active contour.
     VideoProcessingThread processingThread_;
 
@@ -351,9 +362,6 @@ private:
 
     /// True once the source being started has delivered a frame.
     bool firstFrameReceived_{false};
-
-    /// When the current source was started (frame clock).
-    int64_t startedAtNs_{0};
 
     /// Startup timeout: runs while a stable stream is awaited, at startup and after a
     /// resume or a seek.

@@ -90,6 +90,7 @@ void VideoProcessingThread::run()
         ProcessedFrame df = processFrame(cf.frame);
 
         df.receiveTimestampNs = cf.receiveTimestampNs;
+        df.streamId = cf.streamId;
 
         emit frameProcessed(df.outerContour.size() + df.innerContour.size());
         emit processedFrameReady(df);

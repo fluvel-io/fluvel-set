@@ -71,6 +71,11 @@ struct ProcessedFrame
      * @brief Timestamp when processing completed (ns).
      */
     int64_t processTimestampNs{0};
+
+    /**
+     * @brief Stream the frame comes from, numbered at each start.
+     */
+    uint32_t streamId{0};
 };
 
 /**

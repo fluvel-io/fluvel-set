@@ -72,7 +72,7 @@ void VideoController::start(const SourceConfig& config)
 
     state_ = StreamingState::Starting;
     firstFrameReceived_ = false;
-    startedAtNs_ = FrameClock::nowNs();
+    ++streamId_;
     streamingInfo_ = {};
     emit streamingStarting();
 
@@ -84,8 +84,12 @@ void VideoController::start(const SourceConfig& config)
     testFrameCounter_ = 0;
 #endif
 
+    listenTo(sinks_.value(source));
+
     if (!source->start(config))
     {
+        disconnect(frameConnection_);
+
         state_ = StreamingState::Stopped;
 
         const QString message = source->startFailureMessage();
@@ -120,6 +124,8 @@ void VideoController::stop()
     watchdogTimer_.stop();
     diagnosticsTimer_.stop();
 
+    disconnect(frameConnection_);
+
     for (VideoSource* source : std::as_const(sources_))
         source->stop();
 
@@ -127,8 +133,34 @@ void VideoController::stop()
     emit streamingStopped();
 }
 
-void VideoController::onFrameReceived(const QVideoFrame& frame)
+void VideoController::listenTo(const QVideoSink* sink)
 {
+    disconnect(frameConnection_);
+
+    // Direct: the thread which emits the frame marks it, before it waits in the queue of
+    // the thread of the controller. A camera keeps its sink from one stream to the next,
+    // and a frame queued before a restart would otherwise be taken for a new one.
+    frameConnection_ = connect(
+        sink, &QVideoSink::videoFrameChanged, this,
+        [this, streamId = streamId_](const QVideoFrame& frame)
+        {
+            // Called at once from the thread of the controller, queued from another one.
+            QMetaObject::invokeMethod(this,
+                                      [this, frame, streamId]
+                                      {
+                                          onFrameReceived(frame, streamId);
+                                      });
+        },
+        Qt::DirectConnection);
+}
+
+void VideoController::onFrameReceived(const QVideoFrame& frame, uint32_t streamId)
+{
+    // A frame still queued when its stream was stopped or replaced: it must not count
+    // for the watchdog, nor be processed.
+    if (streamId != streamId_ || state_ == StreamingState::Stopped)
+        return;
+
 #ifdef FLUVEL_SIMULATE_STARTUP_TIMEOUT
     return;
 #endif
@@ -167,6 +199,7 @@ void VideoController::onFrameReceived(const QVideoFrame& frame)
     ReceivedFrame cf;
     cf.frame = frame;
     cf.receiveTimestampNs = now;
+    cf.streamId = streamId;
 
     processingThread_.submitFrame(cf);
 }
@@ -200,7 +233,7 @@ void VideoController::onFrameDisplayed(const FrameTimestamps& ts)
 void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
 {
     // A frame of the previous stream, still in the processing when it was replaced.
-    if (frame.receiveTimestampNs < startedAtNs_)
+    if (frame.streamId != streamId_)
         return;
 
     DisplayFrame displayFrame;
@@ -375,7 +408,7 @@ void VideoController::createSources()
         // once attached again.
         auto* sink = new QVideoSink(source);
         source->setVideoSink(sink);
-        connect(sink, &QVideoSink::videoFrameChanged, this, &VideoController::onFrameReceived);
+        sinks_.insert(source, sink);
 
         connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
 
