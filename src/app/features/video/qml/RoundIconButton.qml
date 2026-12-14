@@ -22,6 +22,10 @@ Controls.RoundButton {
     width: size
     height: size
 
+    // A dark veil: the button stays readable over a bright image. Grey rather than black:
+    // its disc is still seen on the black borders around the image.
+    Material.background: Qt.rgba(0.25, 0.25, 0.25, 0.75)
+
     Accessible.name: label
 
     Kirigami.Icon {
