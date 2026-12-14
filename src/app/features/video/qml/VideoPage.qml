@@ -26,6 +26,8 @@ Item {
 
     signal requestSettings
     signal requestDisplay
+    signal requestHowItWorks
+    signal requestAbout
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
@@ -257,6 +259,25 @@ Item {
         }
     }
 
+    // --- The help ---
+
+    Controls.Menu {
+        id: helpMenu
+
+        // A popup does not take the theme of the page.
+        Material.theme: Material.Dark
+
+        Controls.MenuItem {
+            text: qsTr("How it works")
+            onTriggered: page.requestHowItWorks()
+        }
+
+        Controls.MenuItem {
+            text: qsTr("About")
+            onTriggered: page.requestAbout()
+        }
+    }
+
     // --- The video ---
 
     Rectangle {
@@ -403,7 +424,8 @@ Item {
     // Statistics of the processing, discreet.
     Controls.Label {
         anchors.left: parent.left
-        anchors.top: parent.top
+        // Below the help button, when it is shown.
+        anchors.top: helpButton.visible ? helpButton.bottom : parent.top
         anchors.margins: Kirigami.Units.largeSpacing
         visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
                  && !page.fullscreen && text.length > 0
@@ -435,6 +457,19 @@ Item {
     }
 
     // --- Buttons ---
+
+    RoundIconButton {
+        id: helpButton
+
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        text: "?"
+        font.pixelSize: Math.round(size * 0.45)
+        label: qsTr("Help")
+        onClicked: helpMenu.popup(helpButton, 0, helpButton.height)
+    }
 
     RoundIconButton {
         id: settingsButton

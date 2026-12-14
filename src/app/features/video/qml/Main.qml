@@ -42,12 +42,15 @@ Kirigami.ApplicationWindow {
         VideoPage {
             Material.accent: root.darkAccentColor
             anchors.fill: parent
-            settingsOpen: root.settingsOpen
+            // Any panel over the video: its buttons and gestures are off.
+            settingsOpen: root.settingsOpen || root.aboutOpen || root.howItWorksOpen
             displayOpen: root.displayOpen
             // The video stays whole above the panel.
             bottomInset: root.displayOpen ? displayPanel.height : 0
             onRequestSettings: root.settingsOpen = true
             onRequestDisplay: root.displayOpen = true
+            onRequestHowItWorks: root.howItWorksOpen = true
+            onRequestAbout: root.aboutOpen = true
         }
 
         DisplayPanel {
@@ -81,8 +84,6 @@ Kirigami.ApplicationWindow {
             visible: x < parent.width
             z: 10
             onRequestBack: root.settingsOpen = false
-            onRequestAbout: root.aboutOpen = true
-            onRequestHowItWorks: root.howItWorksOpen = true
 
             Behavior on x {
                 NumberAnimation {

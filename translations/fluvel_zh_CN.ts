@@ -537,233 +537,238 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="31"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="64"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
         <source>Preprocess</source>
         <translation>预处理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="68"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
         <source>Downscale</source>
         <translation>缩小</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="75"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="73"/>
         <source>Factor: </source>
         <translation>系数：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="83"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="81"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>空间平滑 (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="89"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="87"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>运动自适应平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="96"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="94"/>
         <source>Cycle 1: data</source>
         <translation>周期 1：数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
         <source>Connectivity: </source>
         <translation>连通性：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4 连通（冯·诺依曼）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
         <source>8-connected (Moore)</source>
         <translation>8 连通（摩尔）</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="108"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="106"/>
         <source>Iterations (Na):</source>
         <translation>迭代次数 (Na)：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="116"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="114"/>
         <source>λout: </source>
         <translation>λout：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="122"/>
         <source>λin: </source>
         <translation>λin：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="133"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="131"/>
         <source>Color space:</source>
         <translation>色彩空间：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="138"/>
         <source>1st component weight: </source>
         <translation>第 1 分量权重：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="146"/>
         <source>2nd component weight: </source>
         <translation>第 2 分量权重：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="156"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="154"/>
         <source>3rd component weight: </source>
         <translation>第 3 分量权重：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="165"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="163"/>
         <source>Cycle 2: smoothing</source>
         <translation>周期 2：平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="169"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
         <source>Smoothing:</source>
         <translation>平滑：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="175"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
         <source>Iterations (Ns):</source>
         <translation>迭代次数 (Ns)：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="182"/>
         <source>Disk radius:</source>
         <translation>圆盘半径：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="193"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="191"/>
         <source>Restore defaults</source>
         <translation>恢复默认值</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
-        <source>How it works</source>
-        <translation>工作原理</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="209"/>
-        <source>About</source>
-        <translation>关于</translation>
     </message>
 </context>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="645"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="621"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="536"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="656"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="473"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="508"/>
         <source>Switch camera</source>
         <translation>切换摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="501"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="536"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="447"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="482"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="188"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="676"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="190"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
         <source>Open a video</source>
         <translation>打开视频</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="210"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="731"/>
         <source>Network stream</source>
         <translation>网络流</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="228"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="230"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>流的地址（RTSP、HTTP、HLS）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="252"/>
         <source>Video file…</source>
         <translation>视频文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="255"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="257"/>
         <source>Network stream…</source>
         <translation>网络流…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="363"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="271"/>
+        <source>How it works</source>
+        <translation>工作原理</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="276"/>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="384"/>
         <source>Press the start button, or open a video.</source>
         <translation>请按开始按钮，或打开一个视频。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="392"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="413"/>
         <source>No camera</source>
         <translation>没有摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="457"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="470"/>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="492"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="490"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="525"/>
         <source>Camera</source>
         <translation>摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="551"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="586"/>
         <source>Playback position</source>
         <translation>播放位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="639"/>
         <source>Resume from %1?</source>
         <translation>从 %1 继续播放？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="649"/>
         <source>Start over</source>
         <translation>从头开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="702"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="737"/>
         <source>This address is not valid.</source>
         <translation>此地址无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="431"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="362"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="383"/>
         <source>Starting…</source>
         <translation>正在启动…</translation>
     </message>
