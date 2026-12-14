@@ -98,8 +98,7 @@ SettingsDialog::SettingsDialog(const ImageComputeConfig& config, QWidget* parent
 
     const ContourStyleConfig& contourStyle =
         ApplicationSettings::instance().imageSettings().display.contour;
-    imageSettingsController_->setContourColors(toQColor(contourStyle.outerColor),
-                                               toQColor(contourStyle.innerColor));
+    imageSettingsController_->setContourStyle(contourStyle);
 
     updateUIFromConfig();
     setupConnections();
@@ -536,6 +535,11 @@ void SettingsDialog::setupUiPreprocessingTab()
 
 void SettingsDialog::setupConnections()
 {
+    // The preview follows the contour style chosen in the view panel.
+    connect(&ApplicationSettings::instance(), &ApplicationSettings::imgDisplaySettingsChanged,
+            imageSettingsController_, [this](const DisplayConfig& display)
+            { imageSettingsController_->setContourStyle(display.contour); });
+
     // connect( tabs, SIGNAL(currentChanged(int)), this, SLOT(tab_visu(int)) );
 
     connect(widthSlider_, &QSlider::valueChanged, widthShapeSpin_, &QSpinBox::setValue);

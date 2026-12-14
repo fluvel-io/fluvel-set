@@ -34,7 +34,8 @@ quint64 pixelKey(int x, int y)
     return (static_cast<quint64>(static_cast<quint32>(x)) << 32) | static_cast<quint32>(y);
 }
 
-/// The pixels of a contour, each widened by the side which does not face the other contour.
+} // namespace
+
 QVector<QRectF> widen(const QVector<QPointF>& points, const QVector<QPointF>& other, int thickness)
 {
     QSet<quint64> facing;
@@ -83,8 +84,6 @@ QVector<QRectF> widen(const QVector<QPointF>& points, const QVector<QPointF>& ot
 
     return rects;
 }
-
-} // namespace
 
 QVector<PointLayer> make(const QVector<QPointF>& outer, const QVector<QPointF>& inner,
                          const DisplayConfig& displayConfig, qreal scale)

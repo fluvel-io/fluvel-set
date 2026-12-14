@@ -187,10 +187,10 @@ void ImageSettingsController::setInteractiveMode(bool enabled)
         phiViewModel_->hideOverlay();
 }
 
-void ImageSettingsController::setContourColors(const QColor& outer, const QColor& inner)
+void ImageSettingsController::setContourStyle(const ContourStyleConfig& style)
 {
     if (phiViewModel_)
-        phiViewModel_->setContourColors(outer, inner);
+        phiViewModel_->setContourStyle(style);
 }
 
 void ImageSettingsController::refreshPreview()

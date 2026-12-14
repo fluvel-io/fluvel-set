@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "application_settings_types.hpp"
+
 #include "contour_types.hpp"
 #include "phi_editor.hpp"
 #include "point.hpp"
@@ -101,10 +103,10 @@ public:
     /**
      * @brief Set the colors of the outer and inner contours.
      *
-     * Same colors as the ones chosen in the display settings, so the
+     * Same colors and width as the ones chosen in the display settings, so the
      * initialization shape is drawn like the final contour.
      */
-    void setContourColors(const QColor& outer, const QColor& inner);
+    void setContourStyle(const ContourStyleConfig& style);
 
     /**
      * @brief Updates the model from the editor state.
@@ -198,6 +200,7 @@ private:
 
     /// True if interactive mode is enabled.
     bool interactiveMode_{false};
+    int thickness_{ContourStyleConfig::kDefaultThickness};
     QColor outerColor_;
     QColor innerColor_;
 

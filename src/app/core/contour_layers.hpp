@@ -45,6 +45,18 @@ inline constexpr int kInner{1};
                              const DownscaleParams& downscaleParams);
 
 /**
+ * @brief The pixels of one contour, each widened on the side which does not face the other.
+ *
+ * @param points Points of the contour to widen, at pixel centers.
+ * @param other Points of the other contour.
+ * @param thickness Width in pixels.
+ *
+ * @return The rectangles to draw, one per point.
+ */
+[[nodiscard]] QVector<QRectF> widen(const QVector<QPointF>& points, const QVector<QPointF>& other,
+                                    int thickness);
+
+/**
  * @brief Builds the styled layers of an active contour.
  *
  * @param outer Outer contour points.

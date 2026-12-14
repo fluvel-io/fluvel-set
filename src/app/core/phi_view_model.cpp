@@ -2,6 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "phi_view_model.hpp"
+#include "contour_layers.hpp"
 #include "color_adapters.hpp"
 #include "color_palette.hpp"
 #include "contour_adapters.hpp"
@@ -168,6 +169,14 @@ void PhiViewModel::emitLayers()
     layers[1].color = inColor;
     layers[1].smooth = true;
 
+    // A wide contour is drawn as in the session windows: square pixels, each line growing
+    // away from the other. At width 1 the smooth line stays continuous when zoomed out.
+    if (thickness_ > 1)
+    {
+        layers[0].rects = contour_layers::widen(layers[0].points, layers[1].points, thickness_);
+        layers[1].rects = contour_layers::widen(layers[1].points, layers[0].points, thickness_);
+    }
+
     emit layersChanged(layers);
 }
 
@@ -212,10 +221,11 @@ void PhiViewModel::emitOverlay()
     emit overlayChanged(path);
 }
 
-void PhiViewModel::setContourColors(const QColor& outer, const QColor& inner)
+void PhiViewModel::setContourStyle(const ContourStyleConfig& style)
 {
-    outerColor_ = outer;
-    innerColor_ = inner;
+    outerColor_ = toQColor(style.outerColor);
+    innerColor_ = toQColor(style.innerColor);
+    thickness_ = style.thickness;
 
     emitLayers();
 }
