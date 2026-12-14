@@ -447,7 +447,8 @@ Item {
         }
     }
 
-    // Statistics of the processing, discreet.
+    // Statistics of the processing, discreet, on a dark veil: they stay readable over a
+    // bright image.
     Controls.Label {
         anchors.left: parent.left
         // Below the help button, when it is shown.
@@ -458,8 +459,11 @@ Item {
         text: VideoSession.statsText
         color: "white"
         font: Kirigami.Theme.smallFont
-        style: Text.Outline
-        styleColor: "black"
+        padding: Kirigami.Units.smallSpacing
+        background: Rectangle {
+            color: Qt.rgba(0, 0, 0, 0.6)
+            radius: Kirigami.Units.cornerRadius
+        }
     }
 
     Kirigami.InlineMessage {
