@@ -192,6 +192,9 @@ signals:
 
 private:
     void connectController();
+    /// A phone takes the camera from an application in the background, and no frame comes:
+    /// the live sources are stopped and started again, a video is paused.
+    void onApplicationStateChanged(Qt::ApplicationState state);
     void refreshCameras();
     void setState(State state);
     void setErrorMessage(const QString& message);
@@ -219,6 +222,8 @@ private:
     // True while the running stream is stopped to be replaced: the new source is started
     // as soon as it is, and the view keeps the last frame until the first one of the new.
     bool restarting_{false};
+    // True when the application left the foreground with a stream to start again.
+    bool restartOnActive_{false};
     bool paused_{false};
     bool seekable_{false};
     qint64 durationMs_{0};

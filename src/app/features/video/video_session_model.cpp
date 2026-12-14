@@ -14,6 +14,7 @@
 #include "camera_format_utils.hpp"
 
 #include <QCameraDevice>
+#include <QGuiApplication>
 #include <QMediaDevices>
 #endif
 
@@ -34,6 +35,9 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     , cameraAllowed_(cameraAllowed)
 {
     connectController();
+
+    connect(qGuiApp, &QGuiApplication::applicationStateChanged, this,
+            &VideoSessionModel::onApplicationStateChanged);
 
     connect(captureController_, &CaptureController::snapshotSaved, this,
             [this](const QString& fileName)
@@ -469,6 +473,7 @@ void VideoSessionModel::start()
         return;
 
     clearError();
+    restartOnActive_ = false;
 
     // A running stream is replaced: it is stopped first, and the new source starts once it
     // is (see streamingStopped). The view keeps its last frame until the new one comes.
@@ -493,7 +498,31 @@ void VideoSessionModel::startAutomatically()
 void VideoSessionModel::stop()
 {
     restarting_ = false;
+    restartOnActive_ = false;
     controller_->stop();
+}
+
+void VideoSessionModel::onApplicationStateChanged(Qt::ApplicationState state)
+{
+    // Not Inactive: the application is then still shown, behind a system panel.
+    if (state == Qt::ApplicationSuspended && state_ != State::Stopped)
+    {
+        // A video with a timeline waits where it is. It stays paused on return.
+        if (source_ == Source::Media && state_ == State::Streaming && seekable_)
+        {
+            if (!paused_)
+                togglePause();
+
+            return;
+        }
+
+        stop();
+        restartOnActive_ = true;
+    }
+    else if (state == Qt::ApplicationActive && restartOnActive_)
+    {
+        start();
+    }
 }
 
 void VideoSessionModel::togglePause()
