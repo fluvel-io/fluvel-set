@@ -31,6 +31,8 @@ class FrameViewItem : public QQuickPaintedItem
     Q_OBJECT
     QML_NAMED_ELEMENT(FrameView)
 
+    // While true, the frames received are ignored: the view keeps what it shows.
+    Q_PROPERTY(bool frozen MEMBER frozen_ NOTIFY frozenChanged)
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY imageChanged)
     Q_PROPERTY(QSize imageSize READ imageSize NOTIFY imageSizeChanged)
     Q_PROPERTY(FillMode fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
@@ -109,6 +111,7 @@ signals:
 
     /// Emitted for each new frame, for the animations of the interface.
     void frameShown();
+    void frozenChanged();
 
     /// Emitted once a frame was handed to the scene graph, for the display statistics.
     void frameDisplayed(const fluvel::FrameTimestamps& timestamps);
@@ -118,6 +121,8 @@ private:
     void refreshAdjustments();
 
     void drawLayer(QPainter* painter, const PointLayer& layer, const QRectF& target) const;
+
+    bool frozen_{false};
 
     QImage image_;
 

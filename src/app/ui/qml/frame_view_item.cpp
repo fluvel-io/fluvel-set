@@ -154,6 +154,9 @@ QSize FrameViewItem::imageSize() const
 
 void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
 {
+    if (frozen_)
+        return;
+
     const bool hadImage = hasImage();
     const QSize previousSize = image_.size();
 

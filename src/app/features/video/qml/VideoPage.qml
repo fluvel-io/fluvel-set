@@ -50,8 +50,8 @@ Item {
 
     readonly property bool controlsVisible: !settingsOpen && !displayOpen && !fullscreen
 
-    // --- Change of camera: the view turns away, the camera changes, and the view turns
-    // back when the first frame of the new camera is shown. ---
+    // --- Change of camera, as in fluvel-count: the last image of the old camera is kept,
+    // the camera changes, then the view turns away and turns back with the new one. ---
 
     property real flipDirection: 1
     property bool waitingForCamera: false
@@ -71,11 +71,17 @@ Item {
             return;
         }
 
+        // Changed before the animation: closing and opening a camera block the interface
+        // for a moment, which would cut the animation.
+        page.waitingForCamera = true;
+        frameView.frozen = true;
+        VideoSession.nextCamera();
         flipOut.restart();
     }
 
     function finishFlip() {
         page.waitingForCamera = false;
+        frameView.frozen = false;
         flipTimeout.stop();
         flipIn.restart();
     }
@@ -90,9 +96,10 @@ Item {
         duration: 180
         easing.type: Easing.InCubic
         onFinished: {
-            page.waitingForCamera = true;
+            // The frames of the old camera still on their way have been ignored: the next
+            // one shown comes from the new camera.
+            frameView.frozen = false;
             flipTimeout.restart();
-            VideoSession.nextCamera();
 
             // Stopped while the view was turning away: no frame will come.
             if (page.stopped)
@@ -139,7 +146,7 @@ Item {
                 veilAnimation.restart();
 
                 // Cancelled while changing camera: turn the view back.
-                if (page.waitingForCamera)
+                if (page.waitingForCamera && !flipOut.running)
                     page.finishFlip();
             }
         }
@@ -335,7 +342,7 @@ Item {
                     page.veil = 0;
                 }
 
-                if (page.waitingForCamera && !page.stopped)
+                if (page.waitingForCamera && !flipOut.running && !page.stopped)
                     page.finishFlip();
 
                 if (page.opening && !page.stopped) {
