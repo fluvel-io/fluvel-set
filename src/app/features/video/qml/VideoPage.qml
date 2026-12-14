@@ -551,7 +551,7 @@ Item {
         anchors.left: startButton.right
         anchors.verticalCenter: startButton.verticalCenter
         anchors.leftMargin: Kirigami.Units.largeSpacing
-        visible: page.controlsVisible && frameView.hasImage && VideoSession.snapshotSupported
+        visible: page.controlsVisible && frameView.hasImage
         iconPath: "actions/camera-photo-symbolic"
         label: qsTr("Save image")
         onClicked: VideoSession.saveSnapshot()

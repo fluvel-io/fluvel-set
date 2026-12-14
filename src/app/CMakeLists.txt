@@ -481,6 +481,14 @@ if(FLUVEL_PLATFORM_IOS)
     target_sources(${APP_TARGET_NAME} PRIVATE ${FLUVEL_IOS_ICONS})
     set_property(TARGET ${APP_TARGET_NAME} APPEND PROPERTY RESOURCE ${FLUVEL_IOS_ICONS})
 
+    # The snapshots go to the photo library.
+    if(FLUVEL_ENABLE_QML_UI)
+        target_sources(${APP_TARGET_NAME} PRIVATE ${UI_QML_DIR}/gallery_ios.mm)
+        set_source_files_properties(${UI_QML_DIR}/gallery_ios.mm PROPERTIES
+            COMPILE_OPTIONS -fobjc-arc)
+        target_link_libraries(${APP_TARGET_NAME} PRIVATE "-framework Photos")
+    endif()
+
     # The media backend of Qt Multimedia is static and needs the FFmpeg frameworks of Qt.
     if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
         qt_add_ios_ffmpeg_libraries(${APP_TARGET_NAME})

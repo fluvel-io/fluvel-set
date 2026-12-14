@@ -62,6 +62,9 @@
     <!-- Also read by CMake: Qt links its camera permission plugin when this key exists. -->
     <key>NSCameraUsageDescription</key>
     <string>The camera provides the video to segment.</string>
+    <!-- To save the images shown. -->
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>The images you save are added to your photo library.</string>
     <!-- Network streams of the local network (IP cameras). -->
     <key>NSLocalNetworkUsageDescription</key>
     <string>The local network is used to play video streams, from IP cameras for example.</string>

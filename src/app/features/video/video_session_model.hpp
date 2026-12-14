@@ -45,7 +45,6 @@ class VideoSessionModel : public QObject
     QML_NAMED_ELEMENT(VideoSession)
     QML_SINGLETON
 
-    Q_PROPERTY(bool snapshotSupported READ snapshotSupported CONSTANT)
     Q_PROPERTY(bool cameraAvailable READ cameraAvailable CONSTANT)
     Q_PROPERTY(bool mediaAvailable READ mediaAvailable CONSTANT)
 
@@ -125,8 +124,6 @@ public:
     [[nodiscard]] bool canStart() const;
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
-
-    [[nodiscard]] bool snapshotSupported() const;
 
     /// Name filter of the file dialog that opens a video.
     Q_INVOKABLE QString videoFileFilter() const;

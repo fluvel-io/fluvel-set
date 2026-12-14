@@ -38,10 +38,15 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     connect(captureController_, &CaptureController::snapshotSaved, this,
             [this](const QString& fileName)
             {
-                if (gallery::add(fileName))
-                    emit snapshotSaved();
-                else
-                    setErrorMessage(tr("Failed to save the image to the gallery."));
+                gallery::add(fileName, this,
+                             [this](bool added)
+                             {
+                                 if (added)
+                                     emit snapshotSaved();
+                                 else
+                                     setErrorMessage(
+                                         tr("Failed to save the image to the gallery."));
+                             });
             });
 
     connect(captureController_, &CaptureController::snapshotError, this,
@@ -211,11 +216,6 @@ void VideoSessionModel::setView(FrameViewItem* view)
 // ------------------------------------------------------------
 // Snapshot
 // ------------------------------------------------------------
-
-bool VideoSessionModel::snapshotSupported() const
-{
-    return gallery::isSupported();
-}
 
 void VideoSessionModel::saveSnapshot()
 {

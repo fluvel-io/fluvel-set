@@ -3,7 +3,14 @@
 
 #include "gallery.hpp"
 
+#include <QDir>
 #include <QStandardPaths>
+
+#ifdef Q_OS_IOS
+#include <QCoreApplication>
+#include <QFile>
+#include <QPointer>
+#endif
 
 #ifdef Q_OS_ANDROID
 #include <QCoreApplication>
@@ -16,47 +23,68 @@
 namespace fluvel::gallery
 {
 
-bool isSupported()
-{
 #ifdef Q_OS_IOS
-    return false;
-#else
-    return true;
+// In gallery_ios.mm.
+void addToPhotos(const QString& filePath, std::function<void(bool)> done);
 #endif
-}
 
 QString stagingDirectory()
 {
-#ifdef Q_OS_ANDROID
-    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+    const QString path = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    QDir().mkpath(path);
+    return path;
 #else
     return QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
 #endif
 }
 
-bool add(const QString& filePath)
+void add(const QString& filePath, QObject* context, std::function<void(bool)> done)
 {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
+    Q_UNUSED(context)
+
     QFile file(filePath);
 
     if (!file.open(QIODevice::ReadOnly))
-        return false;
+    {
+        done(false);
+        return;
+    }
 
     const QJniArray<jbyte> data(file.readAll());
-    const QJniObject context = QNativeInterface::QAndroidApplication::context();
+    const QJniObject androidContext = QNativeInterface::QAndroidApplication::context();
     const QJniObject name = QJniObject::fromString(QFileInfo(filePath).fileName());
 
     const jboolean added = QJniObject::callStaticMethod<jboolean>(
         "org/fluvel/set/GalleryStore", "saveImage",
-        "(Landroid/content/Context;[BLjava/lang/String;)Z", context.object(), data.arrayObject(),
-        name.object());
+        "(Landroid/content/Context;[BLjava/lang/String;)Z", androidContext.object(),
+        data.arrayObject(), name.object());
 
     file.remove();
+    done(added == JNI_TRUE);
+#elif defined(Q_OS_IOS)
+    // Called back on a thread of the system: the answer is brought back to the interface.
+    addToPhotos(filePath,
+                [context = QPointer<QObject>(context), done = std::move(done)](bool added)
+                {
+                    QMetaObject::invokeMethod(
+                        qApp,
+                        [context, done, added]
+                        {
+                            if (context)
+                                done(added);
+                        },
+                        Qt::QueuedConnection);
+                });
 
-    return added == JNI_TRUE;
+    // Already read by addToPhotos().
+    QFile::remove(filePath);
 #else
+    Q_UNUSED(context)
+
     // Already written where it belongs.
-    return !filePath.isEmpty();
+    done(!filePath.isEmpty());
 #endif
 }
 
