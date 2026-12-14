@@ -80,6 +80,13 @@ public:
      */
     void setRects(const QVector<QRectF>& rects);
 
+    /// Returns the rectangles drawn in place of the points, if any.
+    [[nodiscard]]
+    const QVector<QRectF>& rects() const noexcept
+    {
+        return rects_;
+    }
+
     /**
      * @brief Sets the drawing color.
      *

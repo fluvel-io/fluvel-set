@@ -367,8 +367,12 @@ DisplayFrame ImageViewerWidget::displayFrame() const
     frame.layers.reserve(layerItems_.size());
 
     for (int i = 0; i < layerItems_.size(); ++i)
-        frame.layers.push_back(
-            {layerItems_[i]->points(), layerColors_[i], layerVisible_[i], layerItems_[i]->scale()});
+    {
+        PointLayer layer{layerItems_[i]->points(), layerColors_[i], layerVisible_[i],
+                         layerItems_[i]->scale()};
+        layer.rects = layerItems_[i]->rects();
+        frame.layers.push_back(layer);
+    }
 
     return frame;
 }
