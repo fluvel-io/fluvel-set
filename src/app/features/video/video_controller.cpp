@@ -84,12 +84,8 @@ void VideoController::start(const SourceConfig& config)
     testFrameCounter_ = 0;
 #endif
 
-    listenTo(sinks_.value(source));
-
     if (!source->start(config))
     {
-        disconnect(frameConnection_);
-
         state_ = StreamingState::Stopped;
 
         const QString message = source->startFailureMessage();
@@ -124,34 +120,11 @@ void VideoController::stop()
     watchdogTimer_.stop();
     diagnosticsTimer_.stop();
 
-    disconnect(frameConnection_);
-
     for (VideoSource* source : std::as_const(sources_))
         source->stop();
 
     state_ = StreamingState::Stopped;
     emit streamingStopped();
-}
-
-void VideoController::listenTo(const QVideoSink* sink)
-{
-    disconnect(frameConnection_);
-
-    // Direct: the thread which emits the frame marks it, before it waits in the queue of
-    // the thread of the controller. A camera keeps its sink from one stream to the next,
-    // and a frame queued before a restart would otherwise be taken for a new one.
-    frameConnection_ = connect(
-        sink, &QVideoSink::videoFrameChanged, this,
-        [this, streamId = streamId_](const QVideoFrame& frame)
-        {
-            // Called at once from the thread of the controller, queued from another one.
-            QMetaObject::invokeMethod(this,
-                                      [this, frame, streamId]
-                                      {
-                                          onFrameReceived(frame, streamId);
-                                      });
-        },
-        Qt::DirectConnection);
 }
 
 void VideoController::onFrameReceived(const QVideoFrame& frame, uint32_t streamId)
@@ -408,7 +381,25 @@ void VideoController::createSources()
         // once attached again.
         auto* sink = new QVideoSink(source);
         source->setVideoSink(sink);
-        sinks_.insert(source, sink);
+
+        // Direct: the thread which emits a frame marks it with the number of the stream,
+        // before it waits in the queue of the thread of the controller. A camera keeps its
+        // sink from one stream to the next, and a frame queued before a restart would
+        // otherwise be taken for a new one.
+        connect(
+            sink, &QVideoSink::videoFrameChanged, this,
+            [this](const QVideoFrame& frame)
+            {
+                const uint32_t streamId = streamId_;
+
+                // Called at once from the thread of the controller, queued from another one.
+                QMetaObject::invokeMethod(this,
+                                          [this, frame, streamId]
+                                          {
+                                              onFrameReceived(frame, streamId);
+                                          });
+            },
+            Qt::DirectConnection);
 
         connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
 

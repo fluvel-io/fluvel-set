@@ -14,8 +14,9 @@
 #include "video_source.hpp"
 #include "video_types.hpp"
 
+#include <atomic>
+
 #include <QList>
-#include <QHash>
 #include <QObject>
 #include <QTimer>
 #include <QVideoSink>
@@ -284,20 +285,12 @@ private:
     /// Sources built in this configuration (owned by the controller).
     QList<VideoSource*> sources_;
 
-    /// Receives the frames of the sink, marked with the number of the current stream.
-    void listenTo(const QVideoSink* sink);
-
     /// Called when a new video frame is received from a source.
     void onFrameReceived(const QVideoFrame& frame, uint32_t streamId);
 
-    /// Sink of each source (child of its source).
-    QHash<const VideoSource*, QVideoSink*> sinks_;
-
-    /// Connection to the sink of the active source.
-    QMetaObject::Connection frameConnection_;
-
-    /// Number of the current stream: the frames of a previous one are ignored.
-    uint32_t streamId_{0};
+    /// Number of the current stream: the frames of a previous one are ignored. Atomic: read
+    /// by the threads which emit the frames.
+    std::atomic<uint32_t> streamId_{0};
 
     /// Called when frame processing has completed.
     void onFrameProcessed(quint64 contourSize);
