@@ -498,6 +498,8 @@ if(FLUVEL_ENABLE_QML_UI)
         ${VIDEO_DIR}/video_qml_app.hpp
         ${UI_QML_DIR}/camera_permission.cpp
         ${UI_QML_DIR}/camera_permission.hpp
+        ${UI_QML_DIR}/gallery.cpp
+        ${UI_QML_DIR}/gallery.hpp
     )
 
     qt_add_qml_module(${APP_TARGET_NAME}

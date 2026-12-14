@@ -650,127 +650,137 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="536"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="656"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="687"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="508"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="529"/>
         <source>Switch camera</source>
         <translation>カメラを切り替え</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="536"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="567"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="482"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="503"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="190"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="711"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="742"/>
         <source>Open a video</source>
         <translation>動画を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="212"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="731"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
         <source>Network stream</source>
         <translation>ネットワークストリーム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="230"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="241"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>ストリームのアドレス (RTSP、HTTP、HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="252"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="263"/>
         <source>Video file…</source>
         <translation>動画ファイル…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="257"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="268"/>
         <source>Network stream…</source>
         <translation>ネットワークストリーム…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="271"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="282"/>
         <source>How it works</source>
         <translation>仕組み</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="276"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="287"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="384"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="395"/>
         <source>Press the start button, or open a video.</source>
         <translation>開始ボタンを押すか、動画を開いてください。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="413"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="434"/>
         <source>No camera</source>
         <translation>カメラがありません</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="470"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="491"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="492"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="513"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="525"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="546"/>
         <source>Camera</source>
         <translation>カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="586"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
         <source>Playback position</source>
         <translation>再生位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="639"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
         <source>Resume from %1?</source>
         <translation>%1 から再開しますか？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="649"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="680"/>
         <source>Start over</source>
         <translation>最初から再生</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="737"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="768"/>
         <source>This address is not valid.</source>
         <translation>このアドレスは無効です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="453"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="474"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="383"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="394"/>
         <source>Starting…</source>
         <translation>開始しています…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="556"/>
+        <source>Save image</source>
+        <translation>画像を保存</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="140"/>
+        <source>Image saved</source>
+        <translation>画像を保存しました</translation>
     </message>
 </context>
 <context>
@@ -3314,7 +3324,7 @@ rtsp://192.168.1.110:1935/live</translation>
 <context>
     <name>fluvel::VideoController</name>
     <message>
-        <location filename="../src/app/features/video/video_controller.cpp" line="277"/>
+        <location filename="../src/app/features/video/video_controller.cpp" line="272"/>
         <source>In | Proc | Disp: %1 | %2 | %3 fps
 Lat: %4 ms (proc %5) | Drop: %6 %
 Contour: %7 pts</source>
@@ -3369,34 +3379,39 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="121"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="137"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>%1 秒以内に安定したストリームを取得できませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="127"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="143"/>
         <source>The video stream was lost.</source>
         <translation>動画ストリームが失われました。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="289"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
         <source>Front camera</source>
         <translation>前面カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="289"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="334"/>
         <source>Front camera %1</source>
         <translation>前面カメラ %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="294"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
         <source>Rear camera</source>
         <translation>背面カメラ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="294"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="339"/>
         <source>Rear camera %1</source>
         <translation>背面カメラ %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="44"/>
+        <source>Failed to save the image to the gallery.</source>
+        <translation>画像をギャラリーに保存できませんでした。</translation>
     </message>
 </context>
 <context>

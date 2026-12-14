@@ -22,6 +22,7 @@ class QQmlEngine;
 namespace fluvel
 {
 
+class CaptureController;
 class VideoController;
 
 /**
@@ -44,6 +45,7 @@ class VideoSessionModel : public QObject
     QML_NAMED_ELEMENT(VideoSession)
     QML_SINGLETON
 
+    Q_PROPERTY(bool snapshotSupported READ snapshotSupported CONSTANT)
     Q_PROPERTY(bool cameraAvailable READ cameraAvailable CONSTANT)
     Q_PROPERTY(bool mediaAvailable READ mediaAvailable CONSTANT)
 
@@ -124,6 +126,8 @@ public:
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
 
+    [[nodiscard]] bool snapshotSupported() const;
+
     /// Name filter of the file dialog that opens a video.
     Q_INVOKABLE QString videoFileFilter() const;
 
@@ -171,7 +175,11 @@ public:
 
     Q_INVOKABLE void clearError();
 
+    /// Saves the image shown, with its contours, in the gallery.
+    Q_INVOKABLE void saveSnapshot();
+
 signals:
+    void snapshotSaved();
     void sourceChanged();
     void camerasChanged();
     void cameraIndexChanged();
@@ -200,6 +208,7 @@ private:
 
     VideoController* controller_{nullptr};
     FrameViewItem* view_{nullptr};
+    CaptureController* captureController_{nullptr};
 
     bool cameraAllowed_{false};
     Source source_{Source::Camera};

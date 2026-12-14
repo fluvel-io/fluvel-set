@@ -2,6 +2,9 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "video_session_model.hpp"
+#include "capture_controller.hpp"
+#include "frame_rendering_utils.hpp"
+#include "gallery.hpp"
 
 #include "application_settings.hpp"
 #include "time_utils.hpp"
@@ -27,9 +30,22 @@ namespace fluvel
 VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     : QObject(parent)
     , controller_(new VideoController(ApplicationSettings::instance().videoSettings(), this))
+    , captureController_(new CaptureController(this))
     , cameraAllowed_(cameraAllowed)
 {
     connectController();
+
+    connect(captureController_, &CaptureController::snapshotSaved, this,
+            [this](const QString& fileName)
+            {
+                if (gallery::add(fileName))
+                    emit snapshotSaved();
+                else
+                    setErrorMessage(tr("Failed to save the image to the gallery."));
+            });
+
+    connect(captureController_, &CaptureController::snapshotError, this,
+            &VideoSessionModel::setErrorMessage);
     refreshCameras();
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
@@ -190,6 +206,35 @@ void VideoSessionModel::setView(FrameViewItem* view)
             {
                 view_ = nullptr;
             });
+}
+
+// ------------------------------------------------------------
+// Snapshot
+// ------------------------------------------------------------
+
+bool VideoSessionModel::snapshotSupported() const
+{
+    return gallery::isSupported();
+}
+
+void VideoSessionModel::saveSnapshot()
+{
+    if (!view_)
+        return;
+
+    const DisplayFrame frame = view_->displayFrame();
+    QImage image = frame.image;
+
+    if (!image.isNull())
+        frame_rendering_utils::drawLayers(image, frame.layers);
+
+    // The preferences of the video window, without the mask: there is nothing to set here.
+    SnapshotPreferences preferences = ApplicationSettings::instance().snapshotPreferences();
+    preferences.directory = gallery::stagingDirectory();
+    preferences.saveMask = false;
+
+    captureController_->setSnapshotPreferences(preferences);
+    captureController_->saveSnapshot(image);
 }
 
 // ------------------------------------------------------------

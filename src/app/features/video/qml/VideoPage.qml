@@ -136,6 +136,10 @@ Item {
     Connections {
         target: VideoSession
 
+        function onSnapshotSaved() {
+            cameraNamePill.notify(qsTr("Image saved"));
+        }
+
         function onStateChanged() {
             if (VideoSession.state === VideoSession.Starting)
                 page.opening = !page.switchingCamera;
@@ -395,7 +399,16 @@ Item {
     Rectangle {
         id: cameraNamePill
 
+        // Empty: the name of the camera.
+        property string message
+
         function show() {
+            message = "";
+            pillTimer.restart();
+        }
+
+        function notify(text) {
+            message = text;
             pillTimer.restart();
         }
 
@@ -417,7 +430,8 @@ Item {
             id: cameraNameLabel
 
             anchors.centerIn: parent
-            text: VideoSession.cameraName.length > 0 ? VideoSession.cameraName : qsTr("No camera")
+            text: cameraNamePill.message.length > 0 ? cameraNamePill.message
+                  : VideoSession.cameraName.length > 0 ? VideoSession.cameraName : qsTr("No camera")
             color: "white"
         }
 
@@ -531,6 +545,16 @@ Item {
         iconPath: "actions/camera-video-symbolic"
         label: qsTr("Camera")
         onClicked: VideoSession.useCamera()
+    }
+
+    RoundIconButton {
+        anchors.left: startButton.right
+        anchors.verticalCenter: startButton.verticalCenter
+        anchors.leftMargin: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible && frameView.hasImage && VideoSession.snapshotSupported
+        iconPath: "actions/camera-photo-symbolic"
+        label: qsTr("Save image")
+        onClicked: VideoSession.saveSnapshot()
     }
 
     RoundIconButton {

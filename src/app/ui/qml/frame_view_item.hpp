@@ -101,6 +101,9 @@ public slots:
     /// Remove the image and the layers.
     void clear();
 
+    /// The image and the contours shown, to save them.
+    [[nodiscard]] DisplayFrame displayFrame() const;
+
 signals:
     void imageChanged();
     void imageSizeChanged();

@@ -186,6 +186,14 @@ void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
         });
 }
 
+DisplayFrame FrameViewItem::displayFrame() const
+{
+    DisplayFrame frame;
+    frame.image = image_;
+    frame.layers = layers_;
+    return frame;
+}
+
 void FrameViewItem::setLayers(const QVector<PointLayer>& layers)
 {
     layers_ = layers;
