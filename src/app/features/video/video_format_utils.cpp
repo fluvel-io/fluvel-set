@@ -1,5 +1,7 @@
 #include "video_format_utils.hpp"
 
+#include <QStringList>
+
 #include <QObject>
 
 namespace fluvel::video_utils
@@ -128,6 +130,24 @@ QString pixelFormatToShortString(QVideoFrameFormat::PixelFormat format)
         default:
             return QObject::tr("Other");
     }
+}
+
+QString streamFormatText(const StreamingInfo& info, double frameRateHint)
+{
+    QStringList parts;
+
+    if (info.frameSize.isValid())
+        parts << QString("%1x%2").arg(info.frameSize.width()).arg(info.frameSize.height());
+
+    if (info.pixelFormat != QVideoFrameFormat::Format_Invalid)
+        parts << pixelFormatToString(info.pixelFormat);
+
+    const double frameRate = info.sourceFrameRate > 0.0 ? info.sourceFrameRate : frameRateHint;
+
+    if (frameRate > 0.0)
+        parts << QString("@%1").arg(frameRate, 0, 'f', 0);
+
+    return parts.join(' ');
 }
 
 } // namespace fluvel::video_utils

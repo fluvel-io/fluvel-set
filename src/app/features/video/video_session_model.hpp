@@ -192,6 +192,8 @@ signals:
 
 private:
     void connectController();
+    /// Size, format and frame rate of the stream, then the downscaling: "640x480 NV21 @30 (/2)".
+    [[nodiscard]] QString streamText() const;
     /// A phone takes the camera from an application in the background, and no frame comes:
     /// the live sources are stopped and started again, a video is paused.
     void onApplicationStateChanged(Qt::ApplicationState state);
@@ -231,6 +233,11 @@ private:
     qint64 resumeOfferMs_{-1};
     QString errorMessage_;
     QString statsText_;
+    // Running stream and downscaling, described on the first line of the statistics.
+    StreamingInfo streamingInfo_;
+    DownscaleParams downscale_;
+    // Frame rate of a media which does not give it with its frames.
+    double mediaFrameRate_{0.0};
 };
 
 } // namespace fluvel

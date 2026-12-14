@@ -1227,25 +1227,12 @@ QString VideoWindow::buildSourceTitle() const
 
 void VideoWindow::appendStreamingInfo(QString& title, const StreamingInfo& info) const
 {
-    if (info.frameSize.isValid())
-    {
-        title += QString(" - %1x%2").arg(info.frameSize.width()).arg(info.frameSize.height());
-    }
+    const VideoSourcePanel* panel = panelFor(info.source.type);
+    const QString format =
+        video_utils::streamFormatText(info, panel ? panel->frameRateHint() : 0.0);
 
-    if (info.pixelFormat != QVideoFrameFormat::Format_Invalid)
-    {
-        title += QString(" %1").arg(video_utils::pixelFormatToString(info.pixelFormat));
-    }
-
-    if (info.sourceFrameRate > 0.0)
-    {
-        title += QString(" @%1").arg(info.sourceFrameRate, 0, 'f', 0);
-    }
-    else if (const VideoSourcePanel* panel = panelFor(info.source.type);
-             panel && panel->frameRateHint() > 0.0)
-    {
-        title += QString(" @%1").arg(panel->frameRateHint(), 0, 'f', 0);
-    }
+    if (!format.isEmpty())
+        title += " - " + format;
 }
 
 void VideoWindow::toggleFullscreen()

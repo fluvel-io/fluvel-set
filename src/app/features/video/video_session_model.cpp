@@ -9,6 +9,7 @@
 #include "application_settings.hpp"
 #include "time_utils.hpp"
 #include "video_controller.hpp"
+#include "video_format_utils.hpp"
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
 #include "camera_format_utils.hpp"
@@ -34,6 +35,8 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     , captureController_(new CaptureController(this))
     , cameraAllowed_(cameraAllowed)
 {
+    downscale_ = ApplicationSettings::instance().videoSettings().compute.downscale;
+
     connectController();
 
     connect(qGuiApp, &QGuiApplication::applicationStateChanged, this,
@@ -103,15 +106,24 @@ void VideoSessionModel::connectController()
             });
 
     connect(controller_, &VideoController::streamingStarted, this,
-            [this](const StreamingInfo&)
+            [this](const StreamingInfo& info)
             {
+                streamingInfo_ = info;
                 restarting_ = false;
                 setState(State::Streaming);
+            });
+
+    connect(controller_, &VideoController::downscaleChanged, this,
+            [this](const DownscaleParams& downscale)
+            {
+                downscale_ = downscale;
             });
 
     connect(controller_, &VideoController::streamingStopped, this,
             [this]()
             {
+                streamingInfo_ = {};
+                mediaFrameRate_ = 0.0;
                 setPaused(false);
                 setTimeline(false, 0);
                 setPosition(0);
@@ -153,8 +165,11 @@ void VideoSessionModel::connectController()
             });
 
     connect(controller_, &VideoController::textStatsUpdated, this,
-            [this](const QString& text)
+            [this](const QString& stats)
             {
+                const QString stream = streamText();
+                const QString text = stream.isEmpty() ? stats : stream + '\n' + stats;
+
                 if (statsText_ == text)
                     return;
 
@@ -172,6 +187,7 @@ void VideoSessionModel::connectController()
         connect(media, &MediaVideoSource::mediaInfoChanged, this,
                 [this](const MediaInfo& info)
                 {
+                    mediaFrameRate_ = info.frameRate;
                     setTimeline(info.seekable && info.durationMs > 0, info.durationMs);
                 });
 
@@ -674,6 +690,23 @@ void VideoSessionModel::setErrorMessage(const QString& message)
 void VideoSessionModel::clearError()
 {
     setErrorMessage({});
+}
+
+QString VideoSessionModel::streamText() const
+{
+    const SourceInfo& source = streamingInfo_.source;
+
+    // A camera gives the frame rate of its format when the frames do not.
+    const double frameRateHint = source.type == SourceType::Camera
+                                     ? source.camera.deviceFormat.maxFrameRate()
+                                     : mediaFrameRate_;
+
+    QString text = video_utils::streamFormatText(streamingInfo_, frameRateHint);
+
+    if (!text.isEmpty() && downscale_.downscaleEnabled)
+        text += QString(" (/%1)").arg(downscale_.downscaleFactor);
+
+    return text;
 }
 
 QString VideoSessionModel::statsText() const

@@ -12,6 +12,8 @@
 
 #pragma once
 
+#include "video_types.hpp"
+
 #include <QString>
 #include <QVideoFrameFormat>
 
@@ -39,5 +41,15 @@ QString pixelFormatToString(QVideoFrameFormat::PixelFormat format);
  * @return Short pixel format name.
  */
 QString pixelFormatToShortString(QVideoFrameFormat::PixelFormat format);
+
+/**
+ * @brief Describes the frames of a stream: size, pixel format and frame rate, as in
+ * "640x480 NV21 @30". Shown in the window title and over the video.
+ *
+ * @param info Running stream.
+ * @param frameRateHint Frame rate used when the stream does not give one.
+ * @return Description, without what is unknown.
+ */
+QString streamFormatText(const StreamingInfo& info, double frameRateHint);
 
 } // namespace fluvel::video_utils
