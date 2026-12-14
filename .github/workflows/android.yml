@@ -23,6 +23,12 @@ permissions:
 
 env:
   CRAFT_CACHE_VERSION: v1
+  # FFmpeg and Qt Multimedia are built here with other options than those of KDE. Their
+  # own patch level keeps Craft from taking the packages of KDE, and lets it take ours
+  # from the cache.
+  CRAFT_FFMPEG_OPTIONS: >-
+    --options libs/ffmpeg.patchLevel=100
+    --options libs/qt6/qtmultimedia.patchLevel=100
 
 jobs:
   android:
@@ -96,7 +102,9 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/CraftRoot/download/cache
-          key: craft-binary-android-qt611-arm64-${{ env.CRAFT_CACHE_VERSION }}-${{ hashFiles('.kde-ci/craft/*.py') }}
+          key: craft-binary-android-ffmpeg-${{ env.CRAFT_CACHE_VERSION }}-${{ hashFiles('.kde-ci/android_ffmpeg.py') }}-${{ hashFiles('.kde-ci/craft/*.py') }}
+          # The blueprint of Fluvel Set may change without building FFmpeg again.
+          restore-keys: craft-binary-android-ffmpeg-${{ env.CRAFT_CACHE_VERSION }}-${{ hashFiles('.kde-ci/android_ffmpeg.py') }}-
 
       - name: Install the Craft blueprint
         shell: bash
@@ -109,6 +117,12 @@ jobs:
           cp "$GITHUB_WORKSPACE/.kde-ci/craft/fluvel-set.py" "$BLUEPRINT_DIR/fluvel-set.py"
           python3 -m py_compile "$BLUEPRINT_DIR/fluvel-set.py"
 
+      - name: Switch FFmpeg on in the Craft recipes
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/.kde-ci/android_ffmpeg.py" \
+            "$RUNNER_TEMP/CraftRoot/etc/blueprints/locations/craft-blueprints-kde/libs"
+
       - name: Build the APK
         shell: bash
         run: |
@@ -116,13 +130,70 @@ jobs:
 
           export FLUVEL_GIT_COMMIT="${GITHUB_SHA::7}"
 
-          time craft --install-deps \
+          time craft $CRAFT_FFMPEG_OPTIONS --install-deps \
             --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
             fluvel-set
 
-          time craft --no-cache \
+          time craft $CRAFT_FFMPEG_OPTIONS --no-cache \
             --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
             fluvel-set
+
+      - name: Check FFmpeg in the APK
+        shell: bash
+        run: |
+          set -e
+
+          APK=$(find "$RUNNER_TEMP/CraftRoot" -type f -name '*.apk' | sort | head -n 1)
+
+          if [ -z "$APK" ]; then
+              echo "ERROR: no APK found in CraftRoot"
+              exit 1
+          fi
+
+          unzip -q -o "$APK" 'lib/*' -d "$RUNNER_TEMP/apk"
+          ls -l "$RUNNER_TEMP"/apk/lib/*/ | grep -iE 'ffmpeg|libav|libsw|multimedia|ssl|crypto' || true
+
+          for name in ffmpegmediaplugin libavcodec libavformat libavutil libswscale libswresample; do
+              if ! ls "$RUNNER_TEMP"/apk/lib/*/ | grep -q "$name"; then
+                  echo "ERROR: $name is not in the APK"
+                  exit 1
+              fi
+          done
+
+          # The Play Store wants libraries aligned for 16 KB memory pages.
+          READELF=$(find "$ANDROID_NDK" -type f -name llvm-readelf | head -n 1)
+
+          for library in "$RUNNER_TEMP"/apk/lib/*/*{libav,libsw,libssl,libcrypto}*.so; do
+              [ -f "$library" ] || continue
+
+              if "$READELF" -lW "$library" | awk '$1 == "LOAD" && $NF != "0x4000" { bad = 1 } END { exit !bad }'; then
+                  echo "::warning::$(basename "$library") is not aligned on 16 KB"
+              fi
+          done
+
+      # The LGPL asks for the sources of the FFmpeg which is shipped: the archive, and the
+      # recipe with its patches and options.
+      - name: Collect the FFmpeg sources
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/CraftRoot/craft/craftenv.sh"
+
+          set -e
+
+          craft $CRAFT_FFMPEG_OPTIONS --fetch libs/ffmpeg
+
+          ARCHIVE=$(find "$RUNNER_TEMP/CraftRoot/download" -type f -name 'ffmpeg-*.tar.*' | sort -V | tail -n 1)
+
+          if [ -z "$ARCHIVE" ]; then
+              echo "ERROR: the sources of FFmpeg are not there"
+              exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/ffmpeg-sources"
+          cp "$ARCHIVE" "$RUNNER_TEMP/ffmpeg-sources/"
+          cp -r "$RUNNER_TEMP/CraftRoot/etc/blueprints/locations/craft-blueprints-kde/libs/ffmpeg" \
+            "$RUNNER_TEMP/ffmpeg-sources/recipe"
+          echo "FFMPEG_SOURCES=$(basename "$ARCHIVE")" >> "$GITHUB_ENV"
 
       # Qt makes the bundle from the build which Craft has just done for the APK.
       - name: Build the Play Store bundle
@@ -227,12 +298,19 @@ jobs:
               echo "Date      : $(date -u +'%d %B %Y at %H:%M:%S UTC')"
               echo "Code      : ${FLUVEL_VERSION_CODE}"
               echo "Signature : ${SIGNATURE}"
+              echo "FFmpeg    : ${FFMPEG_SOURCES} (LGPL)"
           } > BUILD_INFO.txt
 
       - uses: actions/upload-artifact@v6
         with:
           name: android
           path: ${{ runner.temp }}/android-artifacts/*
+
+      # To publish next to the APK.
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ffmpeg-sources
+          path: ${{ runner.temp }}/ffmpeg-sources
 
       # Apart from the APK: it is only meant for the Play Console.
       - uses: actions/upload-artifact@v6
