@@ -13,7 +13,8 @@ Rectangle {
     id: page
 
     signal requestBack
-    signal requestImage
+    // The menu of the sources, shown from the given button.
+    signal requestSources(Item button)
     signal requestSettings
     signal requestDisplay
 
@@ -166,25 +167,17 @@ Rectangle {
         onClicked: page.requestDisplay()
     }
 
-    RoundIconButton {
-        anchors.right: parent.right
-        anchors.top: displayButton.bottom
-        anchors.margins: Kirigami.Units.largeSpacing
-        visible: page.controlsVisible
-        iconPath: "file/document-open-symbolic"
-        label: qsTr("Open an image")
-        onClicked: page.requestImage()
-    }
-
+    // The controls of the contour, above the capture and the sources.
     Row {
         visible: page.controlsVisible
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
+        anchors.bottom: bottomRow.top
         anchors.bottomMargin: Kirigami.Units.largeSpacing
         spacing: Kirigami.Units.largeSpacing
 
+        // The main action, larger than the others.
         RoundIconButton {
-            size: Kirigami.Units.gridUnit * 3.5
+            size: Kirigami.Units.gridUnit * 4
             enabled: ImageSession.ready
             iconPath: ImageSession.started ? "media/media-playlist-repeat-symbolic"
                                            : "media/media-playback-start-symbolic"
@@ -195,6 +188,7 @@ Rectangle {
         RoundIconButton {
             id: pauseButton
 
+            anchors.verticalCenter: parent.verticalCenter
             size: Kirigami.Units.gridUnit * 3.5
             enabled: ImageSession.running || ImageSession.suspended
             label: ImageSession.suspended ? qsTr("Resume") : qsTr("Pause")
@@ -212,6 +206,7 @@ Rectangle {
         }
 
         RoundIconButton {
+            anchors.verticalCenter: parent.verticalCenter
             size: Kirigami.Units.gridUnit * 3.5
             enabled: ImageSession.ready
             iconPath: "actions/go-next-symbolic"
@@ -220,19 +215,45 @@ Rectangle {
         }
 
         RoundIconButton {
+            anchors.verticalCenter: parent.verticalCenter
             size: Kirigami.Units.gridUnit * 3.5
             enabled: ImageSession.ready
             iconPath: "media/media-seek-forward-symbolic"
             label: qsTr("Converge")
             onClicked: ImageSession.converge()
         }
+    }
+
+    // The capture and the sources, at the same places as in the video view.
+    Item {
+        id: bottomRow
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Kirigami.Units.largeSpacing
+        height: Kirigami.Units.gridUnit * 4
+        visible: page.controlsVisible
 
         RoundIconButton {
-            size: Kirigami.Units.gridUnit * 3.5
+            anchors.left: parent.horizontalCenter
+            anchors.leftMargin: Kirigami.Units.gridUnit * 2 + Kirigami.Units.largeSpacing
+            anchors.verticalCenter: parent.verticalCenter
             enabled: frameView.hasImage
             iconPath: "actions/camera-photo-symbolic"
             label: qsTr("Save image")
             onClicked: ImageSession.saveSnapshot()
+        }
+
+        RoundIconButton {
+            id: sourceButton
+
+            anchors.right: parent.right
+            anchors.rightMargin: Kirigami.Units.largeSpacing
+            anchors.verticalCenter: parent.verticalCenter
+            iconPath: "file/document-open-symbolic"
+            label: qsTr("Open an image")
+            onClicked: page.requestSources(sourceButton)
         }
     }
 }

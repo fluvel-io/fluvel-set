@@ -29,6 +29,8 @@ Item {
     signal requestHowItWorks
     signal requestAbout
     signal requestImage
+    // A video or a stream was opened: the video has to be shown.
+    signal requestVideo
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
@@ -204,7 +206,15 @@ Item {
 
         title: qsTr("Open a video")
         nameFilters: [VideoSession.videoFileFilter()]
-        onAccepted: VideoSession.openMedia(selectedFile)
+        onAccepted: {
+            page.requestVideo();
+            VideoSession.openMedia(selectedFile);
+        }
+    }
+
+    // The menu of the sources, above the button that asks for it, also from the image view.
+    function showSources(button) {
+        sourceMenu.popup(button, 0, -sourceMenu.implicitHeight);
     }
 
     function chooseImage() {
@@ -274,7 +284,9 @@ Item {
             streamField.selectAll();
         }
         onAccepted: {
-            if (!VideoSession.openStream(streamField.text))
+            if (VideoSession.openStream(streamField.text))
+                page.requestVideo();
+            else
                 streamError.open();
         }
 
@@ -808,7 +820,7 @@ Item {
         visible: page.controlsVisible && VideoSession.mediaAvailable
         iconPath: "file/document-open-symbolic"
         label: qsTr("Open a video")
-        onClicked: sourceMenu.popup(sourceButton, 0, -sourceMenu.implicitHeight)
+        onClicked: page.showSources(sourceButton)
     }
 
     // An invalid address is told after the dialog, which has closed.

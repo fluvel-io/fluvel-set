@@ -37,9 +37,13 @@ Kirigami.ApplicationWindow {
         imageOpen = true;
     }
 
-    function closeImage() {
+    function leaveImage() {
         ImageSession.leave();
         imageOpen = false;
+    }
+
+    function closeImage() {
+        leaveImage();
 
         // The way back leads to the main view, the camera, even if a media was open before
         // the image. A camera that was stopped stays stopped.
@@ -82,6 +86,10 @@ Kirigami.ApplicationWindow {
             onRequestHowItWorks: root.howItWorksOpen = true
             onRequestAbout: root.aboutOpen = true
             onRequestImage: root.openImage()
+            onRequestVideo: {
+                if (root.imageOpen)
+                    root.leaveImage();
+            }
         }
 
         ImagePage {
@@ -95,7 +103,7 @@ Kirigami.ApplicationWindow {
             onRequestSettings: root.settingsOpen = true
             onRequestDisplay: root.displayOpen = true
             onRequestBack: root.closeImage()
-            onRequestImage: videoPage.chooseImage()
+            onRequestSources: button => videoPage.showSources(button)
         }
 
         DisplayPanel {
