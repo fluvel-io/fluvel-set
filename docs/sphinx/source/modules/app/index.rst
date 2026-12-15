@@ -59,6 +59,7 @@ image sessions, and replaces the windows only: the controllers are the same.
 Its components are in ``ui/qml/`` and in the ``qml/`` folder of each feature,
 and a model (``VideoSessionModel``, ``ImageSessionModel``) connects them to the
 controller of the session.
+Its C++ classes are described in :doc:`app_qml`.
 
 The dependencies go in one direction only:
 
@@ -574,6 +575,7 @@ apply to this dialog.
    :maxdepth: 2
 
    ui/index
+   app_qml
    app_core
    app_media
    app_interop
