@@ -140,6 +140,10 @@ Item {
     // True until the first frame of the source being opened is shown.
     property bool opening: true
 
+    // True until the first frame of a source started again on a return is shown: it only
+    // fades in, as the opening would be too much for a start the user did not ask.
+    property bool returning: false
+
     Connections {
         target: VideoSession
 
@@ -148,8 +152,10 @@ Item {
         }
 
         function onStateChanged() {
-            if (VideoSession.state === VideoSession.Starting)
+            if (VideoSession.state === VideoSession.Starting) {
                 page.opening = !page.switchingCamera && !VideoSession.automaticStart;
+                page.returning = !page.switchingCamera && VideoSession.automaticStart;
+            }
 
             if (page.stopped) {
                 page.fullscreen = false;
@@ -198,6 +204,17 @@ Item {
             duration: 400
             easing.type: Easing.OutCubic
         }
+    }
+
+    NumberAnimation {
+        id: returnAnimation
+
+        target: frameView
+        property: "opacity"
+        from: 0
+        to: 1
+        duration: 220
+        easing.type: Easing.OutCubic
     }
 
     // --- Sources ---
@@ -419,6 +436,10 @@ Item {
                     // The zoom of the previous source does not apply to this one.
                     gestures.reset();
                     openAnimation.restart();
+                } else if (page.returning && !page.stopped) {
+                    page.returning = false;
+                    gestures.reset();
+                    returnAnimation.restart();
                 }
             }
 
