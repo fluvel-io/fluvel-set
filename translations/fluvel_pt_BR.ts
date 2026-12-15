@@ -4,34 +4,34 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>Sobre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="76"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>Segmentação de imagens e vídeo com contornos ativos level-set, para pesquisa e ensino.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
         <source>Documentation</source>
         <translation>Documentação</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
         <source>Scientific Background</source>
         <translation>Base científica</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
-        <source>Third-party software</source>
-        <translation>Software de terceiros</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Este aplicativo usa Qt e FFmpeg, sob a GNU Lesser General Public License.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <source>Licenses</source>
+        <translation>Licenças</translation>
     </message>
 </context>
 <context>

@@ -9,11 +9,18 @@ import org.kde.kirigami as Kirigami
 import FluvelSet
 
 // About the application, in a panel that slides over the settings. Kirigami.AboutItem shows
-// the version, the license, the links and the libraries.
+// the version, the links and the libraries. What is read in the application (the licenses)
+// is a row with a chevron; what leaves it is a button with an arrow.
 Controls.Page {
     id: page
 
     signal requestBack
+
+    // The license texts are wrapped at 76 columns: each line is joined to the next one, except
+    // before an empty or indented line.
+    function unwrapped(text) {
+        return text.replace(/([^\r\n])\r?\n(?!\s)/g, "$1 ");
+    }
 
     background: Rectangle {
         color: page.Material.backgroundColor
@@ -71,13 +78,8 @@ Controls.Page {
                     "bugAddress": "https://github.com/fluvel-io/fluvel-set/issues",
                     "copyrightStatement": "© 2010–2026 Fabien Bessy",
                     "otherText": "",
-                    "licenses": [
-                        {
-                            "name": "CeCILL 2.1",
-                            "text": AboutInfo.licenseText,
-                            "spdx": "CECILL-2.1"
-                        }
-                    ],
+                    // Listed below, together with those of the libraries.
+                    "licenses": [],
                     "authors": [
                         {
                             "name": "Fabien Bessy",
@@ -92,18 +94,52 @@ Controls.Page {
                 }
             }
 
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                level: 3
+                text: qsTr("Licenses")
+                wrapMode: Text.WordWrap
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                LicenseRow {
+                    text: "Fluvel Set — CeCILL 2.1"
+                    onClicked: licenseSheet.show("CeCILL 2.1", page.unwrapped(AboutInfo.licenseText))
+                }
+
+                // The text of the license has to come with the application.
+                LicenseRow {
+                    text: "Qt, FFmpeg — LGPL v3"
+                    onClicked: licenseSheet.show(
+                        "LGPL v3",
+                        qsTr("This application uses Qt and FFmpeg, under the GNU Lesser General Public License.")
+                        + "\n\n" + page.unwrapped(AboutInfo.lgplText))
+                }
+            }
+
             // The links and the references that AboutItem has no field for.
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
 
                 Controls.Button {
-                    text: qsTr("Documentation")
+                    text: qsTr("Documentation") + " ↗"
                     onClicked: Qt.openUrlExternally("https://fluvel-io.github.io/fluvel-set/docs/")
                 }
 
                 Controls.Button {
-                    text: "GitHub"
+                    text: "GitHub ↗"
+                    font.capitalization: Font.MixedCase
                     onClicked: Qt.openUrlExternally("https://github.com/fluvel-io/fluvel-set/")
+                }
+
+                Controls.Button {
+                    text: "FFmpeg ↗"
+                    font.capitalization: Font.MixedCase
+                    onClicked: Qt.openUrlExternally("https://ffmpeg.org/")
                 }
             }
 
@@ -130,54 +166,49 @@ Controls.Page {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 text: "Shi & Karl (2008)\nChan & Vese (2001)"
-                wrapMode: Text.WordWrap
-            }
-
-            Kirigami.Heading {
-                Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                level: 3
-                text: qsTr("Third-party software")
-                wrapMode: Text.WordWrap
-            }
-
-            Controls.Label {
-                Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
-                text: qsTr("This application uses Qt and FFmpeg, under the GNU Lesser General Public License.")
-                wrapMode: Text.WordWrap
-            }
-
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-
-                Controls.Button {
-                    text: "FFmpeg"
-                    font.capitalization: Font.MixedCase
-                    onClicked: Qt.openUrlExternally("https://ffmpeg.org/")
-                }
-
-                Controls.Button {
-                    id: lgplButton
-
-                    text: "LGPL v3"
-                    checkable: true
-                }
-            }
-
-            // The text of the license, shown in place: it has to come with the application.
-            Controls.Label {
-                Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: Kirigami.Units.largeSpacing * 2
-                visible: lgplButton.checked
-                text: visible ? AboutInfo.lgplText : ""
-                textFormat: Text.PlainText
-                font: Kirigami.Theme.smallFont
                 wrapMode: Text.WordWrap
             }
+        }
+    }
+
+    component LicenseRow: Controls.ItemDelegate {
+        id: row
+
+        Layout.fillWidth: true
+        leftPadding: Kirigami.Units.largeSpacing * 2
+        rightPadding: Kirigami.Units.largeSpacing * 2
+
+        contentItem: RowLayout {
+            Controls.Label {
+                Layout.fillWidth: true
+                text: row.text
+                elide: Text.ElideRight
+            }
+
+            Controls.Label {
+                text: "›"
+                font.pixelSize: Kirigami.Units.gridUnit * 1.5
+                opacity: 0.6
+            }
+        }
+    }
+
+    Kirigami.OverlaySheet {
+        id: licenseSheet
+
+        property string content
+
+        function show(name, text) {
+            title = name;
+            content = text;
+            open();
+        }
+
+        Controls.Label {
+            text: licenseSheet.content
+            textFormat: Text.PlainText
+            wrapMode: Text.WordWrap
         }
     }
 }

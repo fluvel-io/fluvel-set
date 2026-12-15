@@ -4,34 +4,34 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>Giới thiệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="76"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>Phân đoạn ảnh và video bằng đường viền động level-set, phục vụ nghiên cứu và giảng dạy.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
         <source>Documentation</source>
         <translation>Tài liệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
         <source>Scientific Background</source>
         <translation>Cơ sở khoa học</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
-        <source>Third-party software</source>
-        <translation>Phần mềm của bên thứ ba</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Ứng dụng này sử dụng Qt và FFmpeg theo Giấy phép Công cộng GNU Hạn chế.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <source>Licenses</source>
+        <translation>Giấy phép</translation>
     </message>
 </context>
 <context>

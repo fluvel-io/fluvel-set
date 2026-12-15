@@ -4,34 +4,34 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="76"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>使用水平集活动轮廓对图像和视频进行分割，用于研究和教学。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
         <source>Documentation</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
         <source>Scientific Background</source>
         <translation>科学背景</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
-        <source>Third-party software</source>
-        <translation>第三方软件</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>本应用按照 GNU 宽通用公共许可证使用 Qt 和 FFmpeg。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <source>Licenses</source>
+        <translation>许可证</translation>
     </message>
 </context>
 <context>

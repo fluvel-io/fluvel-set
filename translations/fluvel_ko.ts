@@ -4,34 +4,34 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="76"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>연구와 교육을 위한 레벨 셋 능동 윤곽선 기반 영상 및 비디오 분할.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
         <source>Documentation</source>
         <translation>문서</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
         <source>Scientific Background</source>
         <translation>과학적 배경</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
-        <source>Third-party software</source>
-        <translation>타사 소프트웨어</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>이 애플리케이션은 GNU 약소 일반 공중 사용 허가서에 따라 Qt와 FFmpeg를 사용합니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <source>Licenses</source>
+        <translation>라이선스</translation>
     </message>
 </context>
 <context>

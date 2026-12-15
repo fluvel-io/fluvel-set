@@ -4,34 +4,34 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="30"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="69"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="76"/>
         <source>Segmentation of images and video with level-set active contours, for research and teaching.</source>
         <translation>レベルセット動的輪郭による画像と動画のセグメンテーション。研究と教育向けです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
         <source>Documentation</source>
         <translation>ドキュメント</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="124"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
         <source>Scientific Background</source>
         <translation>科学的背景</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="140"/>
-        <source>Third-party software</source>
-        <translation>サードパーティ製ソフトウェア</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>このアプリケーションは、GNU 劣等一般公衆利用許諾書に基づいて Qt と FFmpeg を使用しています。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <source>Licenses</source>
+        <translation>ライセンス</translation>
     </message>
 </context>
 <context>
