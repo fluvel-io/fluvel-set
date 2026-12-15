@@ -14,14 +14,17 @@ FullscreenImageControlBar::FullscreenImageControlBar(QWidget* parent)
 {
     setAttribute(Qt::WA_StyledBackground);
 
+    // Round buttons on a grey veil, as in the QML user interface: they stay readable over a
+    // bright image, and their disc is still seen on the black borders around it. The press
+    // only changes the shade.
     setStyleSheet(R"(
 QPushButton
 {
     background-color: rgba(0,0,0,180);
 
-    border: 1px solid rgba(255,255,255,40);
+    border: none;
 
-    border-radius: 8px;
+    border-radius: 28px;
 
     padding: 10px;
 
@@ -31,24 +34,17 @@ QPushButton
 
 QPushButton:hover
 {
-    background-color: rgba(0,0,0,210);
-    border: 1px solid rgba(255,255,255,80);
-
-    border-radius: 8px;
+    background-color: rgba(80,80,80,205);
 }
 
 QPushButton:pressed
 {
-    background-color: rgba(0,0,0,240);
-    border: 1px solid rgba(255,255,255,120);
-
-    border-radius: 8px;
+    background-color: rgba(110,110,110,225);
 }
 
 QPushButton:disabled
 {
-    background-color: rgba(0,0,0,100);
-    border: 1px solid rgba(255,255,255,25);
+    background-color: rgba(64,64,64,90);
 }
 )");
 
@@ -56,7 +52,6 @@ QPushButton:disabled
 
     pauseButton_ = new AnimatedPushButton;
     pauseButton_->setTransitionEffect(TransitionEffect::Flip);
-    pauseButton_->setClickAnimation(ClickAnimation::None);
 
     stepButton_ = new AnimatedPushButton;
     stepButton_->setAutoRepeat(true);
@@ -64,6 +59,10 @@ QPushButton:disabled
     stepButton_->setAutoRepeatInterval(100);
 
     convergeButton_ = new AnimatedPushButton;
+
+    // No animation of the button when it is pressed: the shade of the style is the feedback.
+    for (auto* button : {restartButton_, pauseButton_, stepButton_, convergeButton_})
+        button->setClickAnimation(ClickAnimation::None);
 
     constexpr QSize kIconSize(32, 32);
 
