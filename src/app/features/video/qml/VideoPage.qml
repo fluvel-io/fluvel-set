@@ -678,7 +678,7 @@ Item {
         anchors.top: settingsButton.bottom
         anchors.margins: Kirigami.Units.largeSpacing
         visible: page.controlsVisible
-        iconPath: "actions/color-picker-symbolic"
+        iconPath: "actions/view-visible-symbolic"
         label: qsTr("View")
         onClicked: page.requestDisplay()
     }
