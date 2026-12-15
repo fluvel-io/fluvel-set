@@ -352,6 +352,7 @@ They are all `ON` by default.
 | `FLUVEL_ENABLE_DICOM` | DICOM reading in the volume session | GDCM, and the volume session |
 | `FLUVEL_ENABLE_VOLUME_RENDERING_3D` | 3D rendering of a volume | Qt GuiPrivate, Qt Shader Tools, and the volume session |
 | `FLUVEL_ENABLE_VIDEO_EXPORT` | Video recording and export | FFmpeg |
+| `FLUVEL_ENABLE_GPU_VIEWER` | Image viewer of the widgets user interface that can be drawn by the graphics card, an essay turned on at run time with `FLUVEL_GPU_VIEWER=1` | Qt OpenGLWidgets |
 
 A feature that is switched `ON` but whose library is not found is **disabled with a
 CMake warning**, so that the project still builds on a minimal setup (for example in
