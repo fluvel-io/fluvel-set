@@ -17,6 +17,7 @@
 #include <QCameraDevice>
 #include <QGuiApplication>
 #include <QMediaDevices>
+#include <QSettings>
 #endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
@@ -29,6 +30,11 @@
 namespace fluvel
 {
 
+namespace
+{
+constexpr auto kStreamHistoryKey = "sources/history";
+}
+
 VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     : QObject(parent)
     , controller_(new VideoController(ApplicationSettings::instance().videoSettings(), this))
@@ -36,6 +42,8 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     , cameraAllowed_(cameraAllowed)
 {
     downscale_ = ApplicationSettings::instance().videoSettings().compute.downscale;
+
+    streamHistory_ = QSettings().value(kStreamHistoryKey).toStringList();
 
     connectController();
 
@@ -110,6 +118,10 @@ void VideoSessionModel::connectController()
             {
                 streamingInfo_ = info;
                 restarting_ = false;
+
+                // A stream typed by the user is kept once it plays: not a mistyped address.
+                if (!typedStream_.isEmpty() && typedStream_ == mediaUrl_)
+                    addToStreamHistory(typedStream_);
                 updateFrontCamera();
                 setState(State::Streaming);
             });
@@ -431,8 +443,49 @@ bool VideoSessionModel::openStream(const QString& text)
     if (!url.isValid() || url.scheme().isEmpty() || url.isLocalFile())
         return false;
 
+    typedStream_ = url;
     openMedia(url);
     return true;
+}
+
+QStringList VideoSessionModel::streamHistory() const
+{
+    return streamHistory_;
+}
+
+void VideoSessionModel::clearStreamHistory()
+{
+    if (streamHistory_.isEmpty())
+        return;
+
+    streamHistory_.clear();
+    saveStreamHistory();
+    emit streamHistoryChanged();
+}
+
+void VideoSessionModel::addToStreamHistory(const QUrl& url)
+{
+    // Same key and same size as the widgets interface.
+    constexpr int kMaxHistory{20};
+
+    const QString value = url.toString();
+
+    if (!streamHistory_.isEmpty() && streamHistory_.first() == value)
+        return;
+
+    streamHistory_.removeAll(value);
+    streamHistory_.prepend(value);
+
+    while (streamHistory_.size() > kMaxHistory)
+        streamHistory_.removeLast();
+
+    saveStreamHistory();
+    emit streamHistoryChanged();
+}
+
+void VideoSessionModel::saveStreamHistory() const
+{
+    QSettings().setValue(kStreamHistoryKey, streamHistory_);
 }
 
 QUrl VideoSessionModel::mediaUrl() const

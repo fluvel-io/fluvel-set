@@ -246,62 +246,62 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="169"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="288"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="310"/>
         <source>Open an image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="243"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="243"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="240"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="262"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="255"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="277"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="181"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="203"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="193"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="215"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="113"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="135"/>
         <source>Image saved</source>
         <translation>이미지를 저장했습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="277"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="299"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -764,45 +764,55 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="338"/>
+        <source>Recent streams</source>
+        <translation>최근 스트림</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="344"/>
+        <source>Clear history</source>
+        <translation>기록 지우기</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="725"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="845"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="642"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="697"/>
         <source>Switch camera</source>
         <translation>카메라 전환</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="725"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="672"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="225"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="845"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="900"/>
         <source>Open a video</source>
         <translation>비디오 열기</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="298"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="865"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="920"/>
         <source>Network stream</source>
         <translation>네트워크 스트림</translation>
     </message>
@@ -812,77 +822,77 @@ R: %3  G: %4  B: %5</translation>
         <translation>스트림 주소 (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="340"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="376"/>
         <source>Video file…</source>
         <translation>비디오 파일…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="345"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="381"/>
         <source>Network stream…</source>
         <translation>네트워크 스트림…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
         <source>How it works</source>
         <translation>작동 원리</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="405"/>
         <source>About</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="493"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="529"/>
         <source>Press the start button, or open a video.</source>
         <translation>시작 버튼을 누르거나 비디오를 여세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="568"/>
         <source>No camera</source>
         <translation>카메라 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="593"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="648"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="627"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="682"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="775"/>
         <source>Playback position</source>
         <translation>재생 위치</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="773"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="828"/>
         <source>Resume from %1?</source>
         <translation>%1부터 이어서 재생할까요?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="783"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="838"/>
         <source>Start over</source>
         <translation>처음부터 재생</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="871"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="926"/>
         <source>This address is not valid.</source>
         <translation>유효하지 않은 주소입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="631"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="492"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="528"/>
         <source>Starting…</source>
         <translation>시작하는 중…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="659"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="714"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -892,7 +902,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>이미지를 저장했습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="350"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="386"/>
         <source>Image…</source>
         <translation>이미지…</translation>
     </message>
@@ -903,7 +913,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="660"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
@@ -2063,52 +2073,52 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1113"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="111"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1115"/>
         <source>Run the active contour.</source>
         <translation>능동 윤곽선을 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1129"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1132"/>
         <source>Resume the active contour execution.</source>
         <translation>능동 윤곽선 실행을 재개합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="121"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1136"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1139"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="123"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1138"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1141"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>능동 윤곽선을 한 번 반복합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="134"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1144"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1147"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="136"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1147"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1150"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>중간 단계를 표시하지 않고 끝까지 실행합니다.</translation>
     </message>
@@ -2122,189 +2132,189 @@ or choose File → Open</source>
 또는 파일 → 열기를 선택하세요</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="267"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="270"/>
         <source>&amp;Image</source>
         <translation>이미지(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="268"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="271"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="279"/>
         <source>Switch to the image session.</source>
         <translation>이미지 세션으로 전환합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="296"/>
         <source>Vo&amp;lume</source>
         <translation>볼륨(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="297"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="298"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
         <source>Open a volume session.</source>
         <translation>볼륨 세션을 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
         <source>&amp;Quit</source>
         <translation>종료(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>&amp;Open...</source>
         <translation>열기(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="366"/>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="331"/>
         <source>&amp;Histogram</source>
         <translation>히스토그램(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="332"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>표시된 이미지의 히스토그램을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="330"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="333"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="335"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
         <source>&amp;About</source>
         <translation>정보(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="417"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="420"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>처리가 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="908"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="911"/>
         <source>Image</source>
         <translation>이미지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
         <source>Supported image formats: %1</source>
         <translation>지원되는 이미지 형식: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="282"/>
         <source>&amp;Video</source>
         <translation>비디오(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="281"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="284"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="292"/>
         <source>Open a video session.</source>
         <translation>비디오 세션을 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="364"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="339"/>
         <source>Application information, license and home page.</source>
         <translation>애플리케이션 정보, 라이선스, 홈페이지.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
         <source>&amp;Session</source>
         <translation>세션(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="367"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="370"/>
         <source>&amp;Help</source>
         <translation>도움말(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="730"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="733"/>
         <source>Open Image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="987"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="990"/>
         <source>Information</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="887"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="890"/>
         <source>Opened image: %1</source>
         <translation>이미지 열림: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="932"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="935"/>
         <source>Gray</source>
         <translation>회색</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1107"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>능동 윤곽선을 초기 상태로 되돌립니다.</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1123"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
         <source>Suspend execution and display the current state.</source>
         <translation>실행을 일시 중지하고 현재 상태를 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="980"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="983"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="587"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="590"/>
         <source>No segmentation available.</source>
         <translation>사용 가능한 분할 결과가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>&amp;Compare masks...</source>
         <translation>마스크 비교(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="324"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>두 마스크(예: 분할 결과와 기준)를 Dice 계수와 윤곽 사이의 거리로 비교합니다.</translation>
     </message>
@@ -3526,37 +3536,37 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="159"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="171"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>%1초 안에 안정적인 스트림을 얻지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="165"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="177"/>
         <source>The video stream was lost.</source>
         <translation>비디오 스트림이 끊겼습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="368"/>
         <source>Front camera</source>
         <translation>전면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="368"/>
         <source>Front camera %1</source>
         <translation>전면 카메라 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="373"/>
         <source>Rear camera</source>
         <translation>후면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="373"/>
         <source>Rear camera %1</source>
         <translation>후면 카메라 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="55"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="63"/>
         <source>Failed to save the image to the gallery.</source>
         <translation>이미지를 갤러리에 저장하지 못했습니다.</translation>
     </message>

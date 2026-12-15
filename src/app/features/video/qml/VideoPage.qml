@@ -327,6 +327,42 @@ Item {
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 onAccepted: streamDialog.accept()
             }
+
+            // The addresses already played: a tap puts one in the field.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: VideoSession.streamHistory.length > 0
+
+                Controls.Label {
+                    Layout.fillWidth: true
+                    text: qsTr("Recent streams")
+                    font: Kirigami.Theme.smallFont
+                    opacity: 0.7
+                }
+
+                Controls.ToolButton {
+                    text: qsTr("Clear history")
+                    font: Kirigami.Theme.smallFont
+                    onClicked: VideoSession.clearStreamHistory()
+                }
+            }
+
+            ListView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.min(contentHeight, Kirigami.Units.gridUnit * 9)
+                visible: VideoSession.streamHistory.length > 0
+                clip: true
+                model: VideoSession.streamHistory
+
+                delegate: Controls.ItemDelegate {
+                    required property string modelData
+
+                    width: ListView.view.width
+                    text: modelData
+                    font: Kirigami.Theme.smallFont
+                    onClicked: streamField.text = modelData
+                }
+            }
         }
     }
 

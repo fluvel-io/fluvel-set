@@ -51,6 +51,7 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(
         fluvel::VideoSessionModel::Source source READ source WRITE setSource NOTIFY sourceChanged)
     Q_PROPERTY(QStringList cameraNames READ cameraNames NOTIFY camerasChanged)
+    Q_PROPERTY(QStringList streamHistory READ streamHistory NOTIFY streamHistoryChanged)
     Q_PROPERTY(int cameraIndex READ cameraIndex WRITE setCameraIndex NOTIFY cameraIndexChanged)
     Q_PROPERTY(QString cameraName READ cameraName NOTIFY cameraIndexChanged)
     Q_PROPERTY(QUrl mediaUrl READ mediaUrl WRITE setMediaUrl NOTIFY mediaUrlChanged)
@@ -106,6 +107,10 @@ public:
     void setSource(Source source);
 
     [[nodiscard]] QStringList cameraNames() const;
+
+    /// The addresses of the network streams already played, the last one first.
+    [[nodiscard]] QStringList streamHistory() const;
+    Q_INVOKABLE void clearStreamHistory();
     [[nodiscard]] int cameraIndex() const;
     void setCameraIndex(int index);
     [[nodiscard]] QString cameraName() const;
@@ -200,6 +205,7 @@ signals:
     void snapshotSaved();
     void sourceChanged();
     void camerasChanged();
+    void streamHistoryChanged();
     void cameraIndexChanged();
     void mediaUrlChanged();
     void stateChanged();
@@ -223,6 +229,8 @@ private:
     void setState(State state);
     void startSource(bool automatic);
     void updateFrontCamera();
+    void addToStreamHistory(const QUrl& url);
+    void saveStreamHistory() const;
     void setErrorMessage(const QString& message);
     void setPaused(bool paused);
     void setTimeline(bool seekable, qint64 durationMs);
@@ -244,6 +252,8 @@ private:
     int cameraIndex_{-1};
     bool frontCamera_{false};
     QUrl mediaUrl_;
+    QUrl typedStream_;       ///< Typed by the user, added to the history once it plays.
+    QStringList streamHistory_;
 
     State state_{State::Stopped};
 

@@ -246,62 +246,62 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="169"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="288"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="310"/>
         <source>Open an image</source>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="243"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="243"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="240"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="262"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="255"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="277"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="181"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="203"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="193"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="215"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="113"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="135"/>
         <source>Image saved</source>
         <translation>图像已保存</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="277"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="299"/>
         <source>Save image</source>
         <translation>保存图像</translation>
     </message>
@@ -764,45 +764,55 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="338"/>
+        <source>Recent streams</source>
+        <translation>最近的流</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="344"/>
+        <source>Clear history</source>
+        <translation>清除历史记录</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="725"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="845"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="642"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="697"/>
         <source>Switch camera</source>
         <translation>切换摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="725"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="672"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="225"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="845"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="900"/>
         <source>Open a video</source>
         <translation>打开视频</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="298"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="865"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="920"/>
         <source>Network stream</source>
         <translation>网络流</translation>
     </message>
@@ -812,77 +822,77 @@ R: %3  G: %4  B: %5</translation>
         <translation>流的地址（RTSP、HTTP、HLS）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="340"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="376"/>
         <source>Video file…</source>
         <translation>视频文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="345"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="381"/>
         <source>Network stream…</source>
         <translation>网络流…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
         <source>How it works</source>
         <translation>工作原理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="405"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="493"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="529"/>
         <source>Press the start button, or open a video.</source>
         <translation>请按开始按钮，或打开一个视频。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="568"/>
         <source>No camera</source>
         <translation>没有摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="593"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="648"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="627"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="682"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="775"/>
         <source>Playback position</source>
         <translation>播放位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="773"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="828"/>
         <source>Resume from %1?</source>
         <translation>从 %1 继续播放？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="783"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="838"/>
         <source>Start over</source>
         <translation>从头开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="871"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="926"/>
         <source>This address is not valid.</source>
         <translation>此地址无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="631"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="492"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="528"/>
         <source>Starting…</source>
         <translation>正在启动…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="659"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="714"/>
         <source>Save image</source>
         <translation>保存图像</translation>
     </message>
@@ -892,7 +902,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>图像已保存</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="350"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="386"/>
         <source>Image…</source>
         <translation>图像…</translation>
     </message>
@@ -903,7 +913,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="660"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -2063,52 +2073,52 @@ R: %3  G: %4  B: %5</translation>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1113"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="111"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1115"/>
         <source>Run the active contour.</source>
         <translation>运行主动轮廓。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1130"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1129"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1132"/>
         <source>Resume the active contour execution.</source>
         <translation>继续运行主动轮廓。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="121"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1136"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1139"/>
         <source>Step</source>
         <translation>单步</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="123"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1138"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1141"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>使主动轮廓前进一次迭代。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="134"/>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1144"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1147"/>
         <source>Converge</source>
         <translation>收敛</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="136"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1147"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1150"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>运行至结束，不显示中间步骤。</translation>
     </message>
@@ -2122,189 +2132,189 @@ or choose File → Open</source>
 或选择 文件 → 打开</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="267"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="270"/>
         <source>&amp;Image</source>
         <translation>图像(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="268"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="271"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="279"/>
         <source>Switch to the image session.</source>
         <translation>切换到图像会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="296"/>
         <source>Vo&amp;lume</source>
         <translation>体数据(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="297"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="298"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
         <source>Open a volume session.</source>
         <translation>打开体数据会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="304"/>
         <source>&amp;Quit</source>
         <translation>退出(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>&amp;Open...</source>
         <translation>打开(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="366"/>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="331"/>
         <source>&amp;Histogram</source>
         <translation>直方图(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="332"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>显示当前图像的直方图。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="330"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="333"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="335"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="338"/>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="417"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="420"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>处理开始时自动开始录制。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="908"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="911"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="315"/>
         <source>Supported image formats: %1</source>
         <translation>支持的图像格式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="282"/>
         <source>&amp;Video</source>
         <translation>视频(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="281"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="284"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="289"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="292"/>
         <source>Open a video session.</source>
         <translation>打开视频会话。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="361"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="364"/>
         <source>Clear recent files</source>
         <translation>清除最近的文件</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="339"/>
         <source>Application information, license and home page.</source>
         <translation>应用程序信息、许可证和主页。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="349"/>
         <source>&amp;Session</source>
         <translation>会话(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="367"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="370"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="730"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="733"/>
         <source>Open Image</source>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="987"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="990"/>
         <source>Information</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="887"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="890"/>
         <source>Opened image: %1</source>
         <translation>已打开图像：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="932"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="935"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1107"/>
         <source>Restart</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>将主动轮廓重置为初始状态。</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1123"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
         <source>Suspend execution and display the current state.</source>
         <translation>暂停运行并显示当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="980"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="983"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="587"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="590"/>
         <source>No segmentation available.</source>
         <translation>没有可用的分割结果。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="322"/>
         <source>&amp;Compare masks...</source>
         <translation>比较掩码(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="324"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>用 Dice 系数和轮廓之间的距离比较两个掩码（例如一个分割结果和一个参考）。</translation>
     </message>
@@ -3526,37 +3536,37 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="159"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="171"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>%1 秒内未能获得稳定的视频流。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="165"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="177"/>
         <source>The video stream was lost.</source>
         <translation>视频流已丢失。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="368"/>
         <source>Front camera</source>
         <translation>前置摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="368"/>
         <source>Front camera %1</source>
         <translation>前置摄像头 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="373"/>
         <source>Rear camera</source>
         <translation>后置摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="373"/>
         <source>Rear camera %1</source>
         <translation>后置摄像头 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="55"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="63"/>
         <source>Failed to save the image to the gallery.</source>
         <translation>无法将图像保存到图库。</translation>
     </message>
