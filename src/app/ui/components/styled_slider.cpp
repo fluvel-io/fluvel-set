@@ -20,11 +20,39 @@ StyledSlider::StyledSlider(QWidget* parent, ui::Appearance appearance, const Sli
 {
     if (appearance_ == ui::Appearance::Modern)
         setFixedHeight(style_.sliderHeight);
+
+    constexpr int kHoverDurationMs{130};
+
+    hoverAnimation_.setDuration(kHoverDurationMs);
+    hoverAnimation_.setEasingCurve(QEasingCurve::OutCubic);
+
+    connect(&hoverAnimation_, &QVariantAnimation::valueChanged, this,
+            [this](const QVariant& value)
+            {
+                hoverProgress_ = value.toReal();
+                update();
+            });
+}
+
+void StyledSlider::setHover(bool hover)
+{
+    if (hover_ == hover)
+        return;
+
+    hover_ = hover;
+
+    if (!isModernStyle())
+        return;
+
+    hoverAnimation_.stop();
+    hoverAnimation_.setStartValue(hoverProgress_);
+    hoverAnimation_.setEndValue(hover ? 1.0 : 0.0);
+    hoverAnimation_.start();
 }
 
 void StyledSlider::mouseMoveEvent(QMouseEvent* event)
 {
-    hover_ = true;
+    setHover(true);
 
     const double r = std::clamp(event->position().x() / double(width()), 0.0, 1.0);
 
@@ -49,7 +77,7 @@ void StyledSlider::mouseMoveEvent(QMouseEvent* event)
 
 void StyledSlider::leaveEvent(QEvent* event)
 {
-    hover_ = false;
+    setHover(false);
     showHoverBubble_ = false;
 
     if (isModernStyle())
@@ -74,8 +102,9 @@ void StyledSlider::paintEvent(QPaintEvent* event)
         const int grooveHeight = groove.height();
         const qreal grooveRadius = grooveHeight / 2.0; // half the height: pill-shaped groove
 
-        const bool hovered = isEnabled() && hover_;
-        const int currentHandleRadius = hovered ? style_.handleHoverRadius : style_.handleRadius;
+        const qreal hover = isEnabled() ? hoverProgress_ : 0.0;
+        const int currentHandleRadius = qRound(
+            style_.handleRadius + (style_.handleHoverRadius - style_.handleRadius) * hover);
 
         QColor grooveColor = ui::kSliderGrooveColor;
         QColor progressColor = ui::kSliderProgressColor;
@@ -161,7 +190,8 @@ void StyledSlider::paintHoverBubble(QPainter& painter)
 
 QRect StyledSlider::grooveRect() const
 {
-    const int currentGrooveHeight = hover_ ? style_.grooveHoverHeight : style_.grooveHeight;
+    const int currentGrooveHeight = qRound(
+        style_.grooveHeight + (style_.grooveHoverHeight - style_.grooveHeight) * hoverProgress_);
 
     return QRect(style_.sideMargin,
                  style_.topMargin +

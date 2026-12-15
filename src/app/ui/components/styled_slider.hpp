@@ -9,6 +9,7 @@
 
 #include <QColor>
 #include <QPainter>
+#include <QVariantAnimation>
 
 namespace fluvel
 {
@@ -108,7 +109,15 @@ protected:
     SliderStyle style_{};
 
 private:
+    /// Starts the growth or the shrinking of the handle and of the groove, if the hover changed.
+    void setHover(bool hover);
+
     ui::Appearance appearance_{ui::Appearance::Modern};
+
+    /// From 0 (not hovered) to 1 (hovered): the handle and the groove grow smoothly.
+    qreal hoverProgress_{0.0};
+
+    QVariantAnimation hoverAnimation_;
 };
 
 } // namespace fluvel
