@@ -116,8 +116,10 @@ void ResumePromptWidget::ask(const QString& question, const QString& acceptText,
     acceptButton_->setText(acceptText);
     declineButton_->setText(declineText);
 
-    reposition();
+    // Shown first: the style sheet (padding, minimum heights) is applied to the widgets when they
+    // are polished, and the size of the panel is only right after that.
     show();
+    reposition();
     raise();
     setFocus();
 }
@@ -184,6 +186,7 @@ void ResumePromptWidget::answer(bool isAccepted)
 
 void ResumePromptWidget::reposition()
 {
+    layout()->activate();
     adjustSize();
 
     if (const QWidget* parent = parentWidget())
