@@ -5,6 +5,7 @@
 
 #include "application_settings.hpp"
 #include "camera_permission.hpp"
+#include "icon_loader.hpp"
 #include "image_session_model.hpp"
 #include "video_session_model.hpp"
 
@@ -21,6 +22,11 @@ int runVideoQmlApp(QApplication& app)
 {
     // Material everywhere, the desktop included: the interface looks as on a phone.
     QQuickStyle::setStyle(QStringLiteral("Material"));
+
+#ifdef FLUVEL_PLATFORM_DESKTOP
+    // The drawing, as for the widget windows: sharp at the size the desktop asks for.
+    QApplication::setWindowIcon(il::appIcon());
+#endif
 
     std::unique_ptr<VideoSessionModel> session;
     std::unique_ptr<ImageSessionModel> imageSession;
