@@ -2,7 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "icon_loader.hpp"
-#include <QApplication>
+#include <QGuiApplication>
 #include <QBuffer>
 #include <QFile>
 #include <QPainter>
@@ -10,7 +10,9 @@
 #include <QPixmap>
 #include <QSvgRenderer>
 #include <QTimer>
-#include <QWidget>
+#ifdef QT_WIDGETS_LIB
+    #include <QWidget>
+#endif
 
 // to check fallbacks icons
 // #define FLUVEL_FORCE_EMBEDDED_ICONS
@@ -181,6 +183,7 @@ const QIcon& appIcon()
     return icon;
 }
 
+#ifdef QT_WIDGETS_LIB
 void applyWindowIcon(QWidget* window)
 {
     QTimer::singleShot(0, window,
@@ -189,6 +192,7 @@ void applyWindowIcon(QWidget* window)
                            window->setWindowIcon(appIcon());
                        });
 }
+#endif
 
 QIcon desktopAppIcon()
 {

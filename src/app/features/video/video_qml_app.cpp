@@ -9,7 +9,7 @@
 #include "image_session_model.hpp"
 #include "video_session_model.hpp"
 
-#include <QApplication>
+#include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 
@@ -18,14 +18,14 @@
 namespace fluvel
 {
 
-int runVideoQmlApp(QApplication& app)
+int runVideoQmlApp(QGuiApplication& app)
 {
     // Material everywhere, the desktop included: the interface looks as on a phone.
     QQuickStyle::setStyle(QStringLiteral("Material"));
 
 #ifdef FLUVEL_PLATFORM_DESKTOP
     // The drawing, as for the widget windows: sharp at the size the desktop asks for.
-    QApplication::setWindowIcon(il::appIcon());
+    QGuiApplication::setWindowIcon(il::appIcon());
 #endif
 
     std::unique_ptr<VideoSessionModel> session;
@@ -77,7 +77,7 @@ int runVideoQmlApp(QApplication& app)
             session->startAutomatically();
         });
 
-    const int code = QApplication::exec();
+    const int code = QGuiApplication::exec();
 
     ApplicationSettings::instance().saveQuiet();
 

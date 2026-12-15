@@ -3,7 +3,7 @@
 
 #pragma once
 
-class QApplication;
+class QGuiApplication;
 
 namespace fluvel
 {
@@ -16,6 +16,6 @@ namespace fluvel
  *
  * @return The exit code of the application.
  */
-int runVideoQmlApp(QApplication& app);
+int runVideoQmlApp(QGuiApplication& app);
 
 } // namespace fluvel

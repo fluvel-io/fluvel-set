@@ -14,71 +14,15 @@ set(VOLUME_DIR ${APP_DIR}/features/volume)
 set(VIDEO_DIR ${APP_DIR}/features/video)
 
 set(app_src
-
     ${APP_DIR}/main.cpp
 
     ${APP_DIR}/translator.cpp
     ${APP_DIR}/translator.hpp
 
-    ${UI_WIN_DIR}/image_window.cpp
-    ${UI_WIN_DIR}/image_window.hpp
-
-    ${UI_WIN_DIR}/histogram_window.cpp
-    ${UI_WIN_DIR}/histogram_window.hpp
-
-    ${UI_WIN_DIR}/image_mask_comparison_window.cpp
-    ${UI_WIN_DIR}/image_mask_comparison_window.hpp
-
-    ${UI_WIN_DIR}/mask_comparison_window_base.cpp
-    ${UI_WIN_DIR}/mask_comparison_window_base.hpp
-
-    ${UI_COMP_DIR}/range_slider.cpp
-    ${UI_COMP_DIR}/range_slider.hpp
-
-    ${UI_COMP_DIR}/recent_files_menu.cpp
-    ${UI_COMP_DIR}/recent_files_menu.hpp
-    ${UI_COMP_DIR}/contrast_control.cpp
-    ${UI_COMP_DIR}/contrast_control.hpp
-    ${UI_COMP_DIR}/histogram_strip.cpp
-    ${UI_COMP_DIR}/histogram_strip.hpp
-
     ${UI_COMP_DIR}/volume_plane_style.hpp
-
-    ${UI_WIN_DIR}/settings_dialog.cpp
-    ${UI_WIN_DIR}/settings_dialog.hpp
-
-    ${UI_WIN_DIR}/preferences_dialog.cpp
-    ${UI_WIN_DIR}/preferences_dialog.hpp
-
-    ${UI_WIN_DIR}/about_dialog.cpp
-    ${UI_WIN_DIR}/about_dialog.hpp
-
-    ${UI_COMP_DIR}/algo_settings_widget.cpp
-    ${UI_COMP_DIR}/algo_settings_widget.hpp
-
-    ${UI_COMP_DIR}/display_settings_widget.cpp
-    ${UI_COMP_DIR}/display_settings_widget.hpp
-
-    ${UI_COMP_DIR}/mask_overlay_widget.cpp
-    ${UI_COMP_DIR}/mask_overlay_widget.hpp
-
-    ${UI_COMP_DIR}/histogram_widget.cpp
-    ${UI_COMP_DIR}/histogram_widget.hpp
-
-    ${UI_COMP_DIR}/color_selector_widget.cpp
-    ${UI_COMP_DIR}/color_selector_widget.hpp
-
-    ${UI_COMP_DIR}/kernel_size_spinbox.cpp
-    ${UI_COMP_DIR}/kernel_size_spinbox.hpp
 
     ${UI_COMP_DIR}/icon_loader.cpp
     ${UI_COMP_DIR}/icon_loader.hpp
-
-    ${UI_COMP_DIR}/image_viewer_widget.cpp
-    ${UI_COMP_DIR}/image_viewer_widget.hpp
-
-    ${UI_COMP_DIR}/mini_map_widget.cpp
-    ${UI_COMP_DIR}/mini_map_widget.hpp
 
     ${UI_COMP_DIR}/image_viewer_interaction.hpp
     ${UI_COMP_DIR}/interaction_set.cpp
@@ -86,111 +30,22 @@ set(app_src
 
     ${UI_COMP_DIR}/image_viewer_behavior.hpp
 
-    ${UI_COMP_DIR}/fullscreen_behavior.cpp
-    ${UI_COMP_DIR}/fullscreen_behavior.hpp
-
-    ${UI_COMP_DIR}/autofit_behavior.cpp
-    ${UI_COMP_DIR}/autofit_behavior.hpp
-
-    ${UI_COMP_DIR}/compass_overlay.cpp
-    ${UI_COMP_DIR}/compass_overlay.hpp
-    ${UI_COMP_DIR}/drag_behavior.hpp
-    ${UI_COMP_DIR}/pan_behavior.cpp
-    ${UI_COMP_DIR}/pan_behavior.hpp
-
-    ${UI_COMP_DIR}/color_picker_behavior.cpp
-    ${UI_COMP_DIR}/color_picker_behavior.hpp
-
-    ${UI_COMP_DIR}/pixel_info_behavior.cpp
-    ${UI_COMP_DIR}/pixel_info_behavior.hpp
-
-    ${UI_COMP_DIR}/drag_drop_behavior.cpp
-    ${UI_COMP_DIR}/drag_drop_behavior.hpp
-
-    ${UI_COMP_DIR}/initialization_behavior.cpp
-    ${UI_COMP_DIR}/initialization_behavior.hpp
-
-    ${UI_COMP_DIR}/pixel_info_overlay.cpp
-    ${UI_COMP_DIR}/pixel_info_overlay.hpp
-
-    ${UI_COMP_DIR}/contour_point_item.cpp
-    ${UI_COMP_DIR}/contour_point_item.hpp
-
-
-    ${UI_COMP_DIR}/overlay_text_item.cpp
-    ${UI_COMP_DIR}/overlay_text_item.hpp
-
-    ${UI_COMP_DIR}/right_panel_toggle_button.cpp
-    ${UI_COMP_DIR}/right_panel_toggle_button.hpp
-
-    ${UI_COMP_DIR}/jump_slider.cpp
-    ${UI_COMP_DIR}/jump_slider.hpp
-
-    ${UI_COMP_DIR}/styled_slider.cpp
-    ${UI_COMP_DIR}/styled_slider.hpp
-
-    ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
-    ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
-
     ${UI_COMP_DIR}/image_viewer_listener.hpp
-
-    ${UI_COMP_DIR}/animated_tab_widget.cpp
-    ${UI_COMP_DIR}/animated_tab_widget.hpp
-
-    ${UI_COMP_DIR}/clickable_label.cpp
-    ${UI_COMP_DIR}/clickable_label.hpp
-
-    ${UI_COMP_DIR}/qt_utils.cpp
-    ${UI_COMP_DIR}/qt_utils.hpp
-    ${UI_COMP_DIR}/font_scale.hpp
-
-    ${UI_COMP_DIR}/styled_tool_button.cpp
-    ${UI_COMP_DIR}/styled_tool_button.hpp
 
     ${UI_COMP_DIR}/ui_appearance.hpp
     ${UI_COMP_DIR}/ui_theme.hpp
     ${UI_COMP_DIR}/slider_style.hpp
 
-    ${UI_COMP_DIR}/animated_icon.cpp
-    ${UI_COMP_DIR}/animated_icon.hpp
-
-    ${UI_COMP_DIR}/animated_push_button.hpp
-    ${UI_COMP_DIR}/animated_push_button.cpp
-
-    ${UI_COMP_DIR}/scale_animation.cpp
-    ${UI_COMP_DIR}/scale_animation.hpp
-
-    ${UI_COMP_DIR}/checked_animation.cpp
-    ${UI_COMP_DIR}/checked_animation.hpp
-
     ${UI_COMP_DIR}/animated_types.hpp
-
-    ${UI_COMP_DIR}/hud_overlay_controller.cpp
-    ${UI_COMP_DIR}/hud_overlay_controller.hpp
 
     ${UI_COMP_DIR}/frame_throttle.cpp
     ${UI_COMP_DIR}/frame_throttle.hpp
 
-    ${UI_COMP_DIR}/configuration_actions_widget.cpp
-    ${UI_COMP_DIR}/configuration_actions_widget.hpp
-
-    ${UI_COMP_DIR}/capture_controls_widget.cpp
-    ${UI_COMP_DIR}/capture_controls_widget.hpp
-
     ${UI_COMP_DIR}/capture_stats_utils.cpp
     ${UI_COMP_DIR}/capture_stats_utils.hpp
-    ${UI_COMP_DIR}/dialog_utils.cpp
-    ${UI_COMP_DIR}/dialog_utils.hpp
-
-    ${UI_COMP_DIR}/capture_status_presenter.cpp
-    ${UI_COMP_DIR}/capture_status_presenter.hpp
 
     ${UI_COMP_DIR}/shape_morph.cpp
     ${UI_COMP_DIR}/shape_morph.hpp
-
-    ${UI_COMP_DIR}/morph_button.cpp
-    ${UI_COMP_DIR}/morph_button.hpp
-
 
     ${CORE_DIR}/image_controller.cpp
     ${CORE_DIR}/image_controller.hpp
@@ -304,6 +159,107 @@ set(app_src
     ${INTEROP_DIR}/contour_adapters.hpp
 )
 
+set(app_widgets_src
+    ${UI_WIN_DIR}/image_window.cpp
+    ${UI_WIN_DIR}/image_window.hpp
+    ${UI_WIN_DIR}/histogram_window.cpp
+    ${UI_WIN_DIR}/histogram_window.hpp
+    ${UI_WIN_DIR}/image_mask_comparison_window.cpp
+    ${UI_WIN_DIR}/image_mask_comparison_window.hpp
+    ${UI_WIN_DIR}/mask_comparison_window_base.cpp
+    ${UI_WIN_DIR}/mask_comparison_window_base.hpp
+    ${UI_COMP_DIR}/range_slider.cpp
+    ${UI_COMP_DIR}/range_slider.hpp
+    ${UI_COMP_DIR}/recent_files_menu.cpp
+    ${UI_COMP_DIR}/recent_files_menu.hpp
+    ${UI_COMP_DIR}/contrast_control.cpp
+    ${UI_COMP_DIR}/contrast_control.hpp
+    ${UI_COMP_DIR}/histogram_strip.cpp
+    ${UI_COMP_DIR}/histogram_strip.hpp
+    ${UI_WIN_DIR}/settings_dialog.cpp
+    ${UI_WIN_DIR}/settings_dialog.hpp
+    ${UI_WIN_DIR}/preferences_dialog.cpp
+    ${UI_WIN_DIR}/preferences_dialog.hpp
+    ${UI_WIN_DIR}/about_dialog.cpp
+    ${UI_WIN_DIR}/about_dialog.hpp
+    ${UI_COMP_DIR}/algo_settings_widget.cpp
+    ${UI_COMP_DIR}/algo_settings_widget.hpp
+    ${UI_COMP_DIR}/display_settings_widget.cpp
+    ${UI_COMP_DIR}/display_settings_widget.hpp
+    ${UI_COMP_DIR}/mask_overlay_widget.cpp
+    ${UI_COMP_DIR}/mask_overlay_widget.hpp
+    ${UI_COMP_DIR}/histogram_widget.cpp
+    ${UI_COMP_DIR}/histogram_widget.hpp
+    ${UI_COMP_DIR}/color_selector_widget.cpp
+    ${UI_COMP_DIR}/color_selector_widget.hpp
+    ${UI_COMP_DIR}/kernel_size_spinbox.cpp
+    ${UI_COMP_DIR}/kernel_size_spinbox.hpp
+    ${UI_COMP_DIR}/image_viewer_widget.cpp
+    ${UI_COMP_DIR}/image_viewer_widget.hpp
+    ${UI_COMP_DIR}/mini_map_widget.cpp
+    ${UI_COMP_DIR}/mini_map_widget.hpp
+    ${UI_COMP_DIR}/fullscreen_behavior.cpp
+    ${UI_COMP_DIR}/fullscreen_behavior.hpp
+    ${UI_COMP_DIR}/autofit_behavior.cpp
+    ${UI_COMP_DIR}/autofit_behavior.hpp
+    ${UI_COMP_DIR}/compass_overlay.cpp
+    ${UI_COMP_DIR}/compass_overlay.hpp
+    ${UI_COMP_DIR}/drag_behavior.hpp
+    ${UI_COMP_DIR}/pan_behavior.cpp
+    ${UI_COMP_DIR}/pan_behavior.hpp
+    ${UI_COMP_DIR}/color_picker_behavior.cpp
+    ${UI_COMP_DIR}/color_picker_behavior.hpp
+    ${UI_COMP_DIR}/pixel_info_behavior.cpp
+    ${UI_COMP_DIR}/pixel_info_behavior.hpp
+    ${UI_COMP_DIR}/drag_drop_behavior.cpp
+    ${UI_COMP_DIR}/drag_drop_behavior.hpp
+    ${UI_COMP_DIR}/initialization_behavior.cpp
+    ${UI_COMP_DIR}/initialization_behavior.hpp
+    ${UI_COMP_DIR}/pixel_info_overlay.cpp
+    ${UI_COMP_DIR}/pixel_info_overlay.hpp
+    ${UI_COMP_DIR}/contour_point_item.cpp
+    ${UI_COMP_DIR}/contour_point_item.hpp
+    ${UI_COMP_DIR}/overlay_text_item.cpp
+    ${UI_COMP_DIR}/overlay_text_item.hpp
+    ${UI_COMP_DIR}/right_panel_toggle_button.cpp
+    ${UI_COMP_DIR}/right_panel_toggle_button.hpp
+    ${UI_COMP_DIR}/jump_slider.cpp
+    ${UI_COMP_DIR}/jump_slider.hpp
+    ${UI_COMP_DIR}/styled_slider.cpp
+    ${UI_COMP_DIR}/styled_slider.hpp
+    ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
+    ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
+    ${UI_COMP_DIR}/animated_tab_widget.cpp
+    ${UI_COMP_DIR}/animated_tab_widget.hpp
+    ${UI_COMP_DIR}/clickable_label.cpp
+    ${UI_COMP_DIR}/clickable_label.hpp
+    ${UI_COMP_DIR}/qt_utils.cpp
+    ${UI_COMP_DIR}/qt_utils.hpp
+    ${UI_COMP_DIR}/font_scale.hpp
+    ${UI_COMP_DIR}/styled_tool_button.cpp
+    ${UI_COMP_DIR}/styled_tool_button.hpp
+    ${UI_COMP_DIR}/animated_icon.cpp
+    ${UI_COMP_DIR}/animated_icon.hpp
+    ${UI_COMP_DIR}/animated_push_button.hpp
+    ${UI_COMP_DIR}/animated_push_button.cpp
+    ${UI_COMP_DIR}/scale_animation.cpp
+    ${UI_COMP_DIR}/scale_animation.hpp
+    ${UI_COMP_DIR}/checked_animation.cpp
+    ${UI_COMP_DIR}/checked_animation.hpp
+    ${UI_COMP_DIR}/hud_overlay_controller.cpp
+    ${UI_COMP_DIR}/hud_overlay_controller.hpp
+    ${UI_COMP_DIR}/configuration_actions_widget.cpp
+    ${UI_COMP_DIR}/configuration_actions_widget.hpp
+    ${UI_COMP_DIR}/capture_controls_widget.cpp
+    ${UI_COMP_DIR}/capture_controls_widget.hpp
+    ${UI_COMP_DIR}/dialog_utils.cpp
+    ${UI_COMP_DIR}/dialog_utils.hpp
+    ${UI_COMP_DIR}/capture_status_presenter.cpp
+    ${UI_COMP_DIR}/capture_status_presenter.hpp
+    ${UI_COMP_DIR}/morph_button.cpp
+    ${UI_COMP_DIR}/morph_button.hpp
+)
+
 if(FLUVEL_ENABLE_VOLUME_SESSION)
     list(APPEND app_src
         ${VOLUME_DIR}/dicom_loader.cpp
@@ -374,6 +330,9 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE)
     list(APPEND app_src
         ${VIDEO_DIR}/camera_video_source.cpp
         ${VIDEO_DIR}/camera_video_source.hpp
+    )
+
+    list(APPEND app_widgets_src
         ${VIDEO_DIR}/camera_source_panel.cpp
         ${VIDEO_DIR}/camera_source_panel.hpp
     )
@@ -387,6 +346,9 @@ if(FLUVEL_ENABLE_MEDIA_SOURCE)
         ${VIDEO_DIR}/media_resume_store.hpp
         ${VIDEO_DIR}/media_video_source.cpp
         ${VIDEO_DIR}/media_video_source.hpp
+    )
+
+    list(APPEND app_widgets_src
         ${VIDEO_DIR}/media_source_panel.cpp
         ${VIDEO_DIR}/media_source_panel.hpp
     )
@@ -396,20 +358,6 @@ endif()
 # uses Qt Multimedia.
 if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND app_src
-        ${VIDEO_DIR}/video_window.cpp
-        ${VIDEO_DIR}/video_window.hpp
-        ${VIDEO_DIR}/video_settings_dialog.cpp
-        ${VIDEO_DIR}/video_settings_dialog.hpp
-        ${VIDEO_DIR}/timeline_slider.cpp
-        ${VIDEO_DIR}/timeline_slider.hpp
-        ${VIDEO_DIR}/audio_volume_slider.cpp
-        ${VIDEO_DIR}/audio_volume_slider.hpp
-        ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
-        ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
-        ${VIDEO_DIR}/audio_volume_controller.cpp
-        ${VIDEO_DIR}/audio_volume_controller.hpp
-        ${VIDEO_DIR}/video_shortcut_manager.cpp
-        ${VIDEO_DIR}/video_shortcut_manager.hpp
         ${VIDEO_DIR}/video_controller.cpp
         ${VIDEO_DIR}/video_controller.hpp
         ${VIDEO_DIR}/stream_watchdog.cpp
@@ -427,12 +375,28 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
         ${VIDEO_DIR}/video_format_utils.cpp
         ${VIDEO_DIR}/video_format_utils.hpp
     )
+
+    list(APPEND app_widgets_src
+        ${VIDEO_DIR}/video_window.cpp
+        ${VIDEO_DIR}/video_window.hpp
+        ${VIDEO_DIR}/video_settings_dialog.cpp
+        ${VIDEO_DIR}/video_settings_dialog.hpp
+        ${VIDEO_DIR}/timeline_slider.cpp
+        ${VIDEO_DIR}/timeline_slider.hpp
+        ${VIDEO_DIR}/audio_volume_slider.cpp
+        ${VIDEO_DIR}/audio_volume_slider.hpp
+        ${VIDEO_DIR}/fullscreen_video_control_bar.cpp
+        ${VIDEO_DIR}/fullscreen_video_control_bar.hpp
+        ${VIDEO_DIR}/audio_volume_controller.cpp
+        ${VIDEO_DIR}/audio_volume_controller.hpp
+        ${VIDEO_DIR}/video_shortcut_manager.cpp
+        ${VIDEO_DIR}/video_shortcut_manager.hpp
+    )
 endif()
 
 if(FLUVEL_USE_VIDEO_EXPORT)
 
     list(APPEND app_src
-
         ${FFMPEG_DIR}/ffmpeg_video_exporter.cpp
         ${FFMPEG_DIR}/ffmpeg_video_exporter.hpp
 
@@ -446,6 +410,12 @@ if(FLUVEL_USE_VIDEO_EXPORT)
         ${FFMPEG_DIR}/ffmpeg_remux.hpp
     )
 
+endif()
+
+# The widgets user interface (windows, dialogs, widgets and what only they use) is not built with
+# the QML one, which does not link Qt Widgets.
+if(NOT FLUVEL_ENABLE_QML_UI)
+    list(APPEND app_src ${app_widgets_src})
 endif()
 
 qt_add_executable(${APP_TARGET_NAME}
@@ -756,9 +726,13 @@ fluvel_configure_target(${APP_TARGET_NAME})
 set(APP_QT_LIBS
     Qt6::Core
     Qt6::Gui
-    Qt6::Widgets
     Qt6::Svg
 )
+
+# The QML user interface only needs Qt Gui: Qt Widgets is linked for the widgets one.
+if(NOT FLUVEL_ENABLE_QML_UI)
+    list(APPEND APP_QT_LIBS Qt6::Widgets)
+endif()
 
 if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     list(APPEND APP_QT_LIBS

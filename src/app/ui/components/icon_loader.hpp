@@ -4,7 +4,6 @@
 #pragma once
 
 #include <QIcon>
-#include <QStyle>
 
 class QWidget;
 

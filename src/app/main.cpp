@@ -21,9 +21,12 @@
 #include "icon_loader.hpp"
 #include "translator.hpp"
 
-#include <QApplication>
 #include <QCoreApplication>
 #include <QGuiApplication>
+
+#if !defined(FLUVEL_ENABLE_QML_UI)
+    #include <QApplication>
+#endif
 
 int main(int argc, char* argv[])
 {
@@ -35,9 +38,12 @@ int main(int argc, char* argv[])
         qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
 #endif
 
+#if defined(FLUVEL_ENABLE_QML_UI)
+    // The QML user interface does not use Qt Widgets.
+    QGuiApplication app(argc, argv);
+#else
     QApplication app(argc, argv);
 
-#if !defined(FLUVEL_ENABLE_QML_UI)
     // The widget windows of the sessions open and close each other.
     QApplication::setQuitOnLastWindowClosed(false);
 #endif
@@ -64,7 +70,7 @@ int main(int argc, char* argv[])
     const fluvel::Translator translator(app, language);
 
 #ifdef FLUVEL_PLATFORM_DESKTOP
-    QApplication::setWindowIcon(fluvel::il::desktopAppIcon());
+    QGuiApplication::setWindowIcon(fluvel::il::desktopAppIcon());
 #endif
 
 #if defined(FLUVEL_ENABLE_QML_UI)

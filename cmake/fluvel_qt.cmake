@@ -12,17 +12,19 @@ endif()
 set(QT_COMPONENTS
     Core
     Gui
-    Widgets
     Svg
     LinguistTools
 )
 
+# The QML user interface does not use Qt Widgets, the widgets one does.
 if(FLUVEL_ENABLE_QML_UI)
     list(APPEND QT_COMPONENTS
         Qml
         Quick
         QuickControls2
     )
+else()
+    list(APPEND QT_COMPONENTS Widgets)
 endif()
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS ${QT_COMPONENTS})
