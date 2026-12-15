@@ -30,8 +30,6 @@
 
 int main(int argc, char* argv[])
 {
-    qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
-
 #ifdef FLUVEL_PLATFORM_ANDROID
     // A video decoded by the hardware stays on the GPU, and the processing thread cannot read
     // its frames: the sound plays and the picture is black. Decode in software, which gives the
