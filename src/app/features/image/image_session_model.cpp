@@ -233,6 +233,7 @@ bool ImageSessionModel::open(const QUrl& url)
     }
 
     controller_->setImage(image, url.fileName());
+    emit imageOpened();
     return true;
 }
 

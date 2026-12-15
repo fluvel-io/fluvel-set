@@ -84,6 +84,8 @@ signals:
     void statsTextChanged();
     void errorMessageChanged();
     void snapshotSaved();
+    /// A new image is shown: the page plays its opening.
+    void imageOpened();
 
 private:
     void connectController();

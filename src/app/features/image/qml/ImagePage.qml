@@ -36,6 +36,29 @@ Rectangle {
         onActivated: page.requestBack()
     }
 
+    // Opening of an image: it fades in while growing, as the first frame of a video does.
+    ParallelAnimation {
+        id: openAnimation
+
+        NumberAnimation {
+            target: frameView
+            property: "opacity"
+            from: 0
+            to: 1
+            duration: 220
+            easing.type: Easing.OutCubic
+        }
+
+        NumberAnimation {
+            target: frameView
+            property: "scale"
+            from: 0.9
+            to: 1
+            duration: 400
+            easing.type: Easing.OutCubic
+        }
+    }
+
     // Nothing goes through to the video behind.
     MouseArea {
         anchors.fill: parent
@@ -81,6 +104,10 @@ Rectangle {
 
     Connections {
         target: ImageSession
+
+        function onImageOpened() {
+            openAnimation.restart();
+        }
 
         function onSnapshotSaved() {
             notice.notify(qsTr("Image saved"));
