@@ -86,19 +86,41 @@ Rectangle {
         }
     }
 
-    Controls.Label {
-        anchors.left: parent.left
-        anchors.top: backButton.bottom
-        anchors.margins: Kirigami.Units.largeSpacing
-        visible: VideoDisplay.overlay && page.controlsVisible && frameView.hasImage
-                 && text.length > 0
-        text: ImageSession.statsText
-        color: "white"
-        font: Kirigami.Theme.smallFont
-        padding: Kirigami.Units.smallSpacing
-        background: Rectangle {
-            color: Qt.rgba(0, 0, 0, 0.6)
-            radius: Kirigami.Units.cornerRadius
+    // Statistics of the processing, at the top, between the buttons: they fall on the black band
+    // in portrait. A tap on this area, even when they are hidden, shows or hides them.
+    Item {
+        id: statsArea
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        // Between the buttons of both sides.
+        width: parent.width - 2 * (backButton.width + 2 * Kirigami.Units.largeSpacing)
+        height: backButton.height + 2 * Kirigami.Units.largeSpacing
+
+        TapHandler {
+            acceptedButtons: Qt.LeftButton
+            enabled: page.controlsVisible && frameView.hasImage
+            onTapped: VideoDisplay.overlay = !VideoDisplay.overlay
+        }
+
+        // Discreet, on a dark veil: they stay readable over a bright image.
+        Controls.Label {
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.topMargin: Kirigami.Units.largeSpacing
+            width: Math.min(implicitWidth, parent.width)
+            visible: VideoDisplay.overlay && page.controlsVisible && frameView.hasImage
+                     && text.length > 0
+            text: ImageSession.statsText
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignHCenter
+            color: "white"
+            font: Kirigami.Theme.smallFont
+            padding: Kirigami.Units.smallSpacing
+            background: Rectangle {
+                color: Qt.rgba(0, 0, 0, 0.6)
+                radius: Kirigami.Units.cornerRadius
+            }
         }
     }
 

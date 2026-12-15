@@ -540,22 +540,41 @@ Item {
         }
     }
 
-    // Statistics of the processing, discreet, on a dark veil: they stay readable over a
-    // bright image.
-    Controls.Label {
-        anchors.left: parent.left
-        // Below the help or back button, when it is shown.
-        anchors.top: page.controlsVisible ? helpButton.bottom : parent.top
-        anchors.margins: Kirigami.Units.largeSpacing
-        visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
-                 && !page.fullscreen && text.length > 0
-        text: VideoSession.statsText
-        color: "white"
-        font: Kirigami.Theme.smallFont
-        padding: Kirigami.Units.smallSpacing
-        background: Rectangle {
-            color: Qt.rgba(0, 0, 0, 0.6)
-            radius: Kirigami.Units.cornerRadius
+    // Statistics of the processing, at the top, between the buttons: they fall on the black band
+    // in portrait. A tap on this area, even when they are hidden, shows or hides them.
+    Item {
+        id: statsArea
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        // Between the buttons of both sides.
+        width: parent.width - 2 * (helpButton.width + 2 * Kirigami.Units.largeSpacing)
+        height: helpButton.height + 2 * Kirigami.Units.largeSpacing
+
+        TapHandler {
+            acceptedButtons: Qt.LeftButton
+            enabled: page.controlsVisible && frameView.hasImage && !page.stopped
+            onTapped: VideoDisplay.overlay = !VideoDisplay.overlay
+        }
+
+        // Discreet, on a dark veil: they stay readable over a bright image.
+        Controls.Label {
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.topMargin: Kirigami.Units.largeSpacing
+            width: Math.min(implicitWidth, parent.width)
+            visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
+                     && !page.fullscreen && text.length > 0
+            text: VideoSession.statsText
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignHCenter
+            color: "white"
+            font: Kirigami.Theme.smallFont
+            padding: Kirigami.Units.smallSpacing
+            background: Rectangle {
+                color: Qt.rgba(0, 0, 0, 0.6)
+                radius: Kirigami.Units.cornerRadius
+            }
         }
     }
 
