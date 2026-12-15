@@ -256,7 +256,12 @@ struct ContourStyleConfig
     static constexpr bool kDefaultVisible{true};
     static constexpr fluvel_ip::Rgb_uc kDefaultOuterColor{palette::kDefaultOuterContour};
     static constexpr fluvel_ip::Rgb_uc kDefaultInnerColor{palette::kDefaultInnerContour};
+#ifdef FLUVEL_PLATFORM_MOBILE
+    // A phone has a small screen with many pixels per millimeter: a line of one pixel is thin.
+    static constexpr int kDefaultThickness{2};
+#else
     static constexpr int kDefaultThickness{1};
+#endif
     static constexpr int kMaxThickness{4};
 
     bool outerVisible = kDefaultVisible;
@@ -279,11 +284,19 @@ struct ViewConfig
     static constexpr bool kDefaultOverlayEnabled{true};
     static constexpr int kDefaultMiniMapSize{160};
 
+#ifdef FLUVEL_PLATFORM_MOBILE
+    // The images of a camera are small (for example 640x480) for a phone screen: smoothed,
+    // they are less pixelated.
+    static constexpr bool kDefaultSmoothDisplay{true};
+#else
+    static constexpr bool kDefaultSmoothDisplay{kDefaultOptionDisabled};
+#endif
+
     /// Limit of the brightness and contrast adjustments (they go from -limit to +limit).
     static constexpr int kAdjustmentLimit{100};
 
     bool mirrorMode{kDefaultOptionDisabled};
-    bool smoothDisplay{kDefaultOptionDisabled};
+    bool smoothDisplay{kDefaultSmoothDisplay};
 
     /// Brightness added to the displayed image (0 = unchanged). Screen only, not saved.
     int brightness{0};

@@ -740,7 +740,7 @@ void ApplicationSettings::loadDisplay(Session session, DisplayConfig& displayCon
         settings.value("display/mirror_mode", ViewConfig::kDefaultOptionDisabled).toBool();
 
     displayConfig.view.smoothDisplay =
-        settings.value("display/smooth_display", ViewConfig::kDefaultOptionDisabled).toBool();
+        settings.value("display/smooth_display", ViewConfig::kDefaultSmoothDisplay).toBool();
 }
 
 QDir ApplicationSettings::settingsDirectory()
