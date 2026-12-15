@@ -216,7 +216,9 @@ Controls.Page {
         onClicked: Qt.openUrlExternally(url)
     }
 
-    Kirigami.OverlaySheet {
+    // A dialog of Qt Quick Controls, not a Kirigami.OverlaySheet: the sheet loops on its height
+    // when its content is a wrapped text.
+    Controls.Dialog {
         id: licenseSheet
 
         property string content
@@ -227,10 +229,24 @@ Controls.Page {
             open();
         }
 
-        Controls.Label {
-            text: licenseSheet.content
-            textFormat: Text.PlainText
-            wrapMode: Text.WordWrap
+        parent: Controls.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 30)
+        height: parent.height - Kirigami.Units.gridUnit * 4
+        modal: true
+        standardButtons: Controls.Dialog.Close
+
+        Controls.ScrollView {
+            anchors.fill: parent
+            contentWidth: availableWidth
+
+            Controls.Label {
+                width: parent.width
+                text: licenseSheet.content
+                textFormat: Text.PlainText
+                wrapMode: Text.WordWrap
+            }
         }
     }
 }
