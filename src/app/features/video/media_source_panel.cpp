@@ -65,6 +65,7 @@ MediaSourcePanel::MediaSourcePanel(QObject* parent)
 
     // --- File and URL ---
     openFileButton_ = new AnimatedPushButton(tr("Open..."));
+    openFileButton_->setClickAnimation(ClickAnimation::None);
     openFileButton_->setIcon(
         il::loadIcon(QIcon::ThemeIcon::DocumentOpen, ":/icons/file/document-open-symbolic.svg"));
     openFileButton_->setToolTip(tr("Select a local video file."));
