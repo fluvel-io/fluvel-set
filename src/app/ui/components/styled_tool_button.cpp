@@ -154,51 +154,48 @@ void StyledToolButton::updateStyle()
         return;
     }
 
+    // No border: a line of one pixel with a low opacity, around a translucent background, is
+    // drawn in steps. The button is told apart by its own background.
     setStyleSheet(QString(R"(
 
 QToolButton
 {
     background: %1;
-    border: 1px solid %2;
-    border-radius: %3px;
+    border: none;
+    border-radius: %2px;
 }
 
 QToolButton:hover
 {
-    background: %4;
+    background: %3;
 }
 
 QToolButton:pressed
 {
-    background: %5;
+    background: %4;
 }
 
 QToolButton:disabled
 {
-    background: %6;
-    border: 1px solid %7;
+    background: %5;
 }
 
 QToolButton:checked
 {
-    background: %8;
-    border: 1px solid %8;
+    background: %6;
 }
 
 QToolButton:checked:hover
 {
-    background: %9;
-    border: 1px solid %9;
+    background: %7;
 }
 
 )")
-                      .arg(qcolor_utils::rgba(ui::kControlBackground),
-                           qcolor_utils::rgba(ui::kControlBorder))
+                      .arg(qcolor_utils::rgba(ui::kControlBackground))
                       .arg(ui::kControlRadius)
                       .arg(qcolor_utils::rgba(ui::kControlHover),
                            qcolor_utils::rgba(ui::kControlPressed),
                            qcolor_utils::rgba(ui::kControlDisabled),
-                           qcolor_utils::rgba(ui::kControlDisabledBorder),
                            qcolor_utils::rgba(ui::kAccentColor),
                            qcolor_utils::rgba(ui::kAccentHoverColor)));
 }
