@@ -41,7 +41,7 @@ set(FLUVEL_LOCAL_DEFAULT_QML_UI OFF)
 
 # =========================
 # Optional features
-# (video sources, volume session, export, viewer)
+# (video sources, volume session, export)
 # =========================
 
 option(FLUVEL_ENABLE_CAMERA_SOURCE
@@ -68,11 +68,6 @@ disabled automatically when they are not found)"
 
 option(FLUVEL_ENABLE_VIDEO_EXPORT
        "Enable the video export (needs FFmpeg, disabled automatically when it is not found)"
-       ON)
-
-option(FLUVEL_ENABLE_GPU_VIEWER
-       "Draw the image of the widgets user interface with the graphics card (Qt OpenGLWidgets), \
-when asked for at run time with FLUVEL_GPU_VIEWER=1 (an essay: off by default)"
        ON)
 
 # =========================

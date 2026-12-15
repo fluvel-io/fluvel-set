@@ -41,8 +41,6 @@ Image Viewer
 
 .. doxygenfile:: frame_throttle.hpp
 
-.. doxygenfile:: gpu_viewport.hpp
-
 .. doxygenfile:: image_viewer_listener.hpp
 
 .. doxygenfile:: image_viewer_interaction.hpp
