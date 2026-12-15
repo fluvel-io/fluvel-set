@@ -14,24 +14,44 @@
         <translation>Segmentation d’images et de vidéos par contours actifs level-set, pour la recherche et l’enseignement.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>Documentation</source>
         <translation>Documentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Scientific Background</source>
         <translation>Fondements scientifiques</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Cette application utilise Qt et FFmpeg, sous la licence publique générale limitée GNU (LGPL).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
         <source>Licenses</source>
         <translation>Licences</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <source>Links</source>
+        <translation>Liens</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <source>Website</source>
+        <translation>Site web</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <source>Source code (GitHub)</source>
+        <translation>Code source (GitHub)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <source>Report a bug</source>
+        <translation>Signaler un bug</translation>
     </message>
 </context>
 <context>

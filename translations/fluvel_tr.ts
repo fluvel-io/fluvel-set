@@ -14,24 +14,44 @@
         <translation>Araştırma ve eğitim için level-set aktif konturlarla görüntü ve video bölütleme.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>Documentation</source>
         <translation>Belgeler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Scientific Background</source>
         <translation>Bilimsel altyapı</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Bu uygulama, GNU Kısıtlı Genel Kamu Lisansı kapsamında Qt ve FFmpeg kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
         <source>Licenses</source>
         <translation>Lisanslar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <source>Links</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <source>Website</source>
+        <translation>Web sitesi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <source>Source code (GitHub)</source>
+        <translation>Kaynak kodu (GitHub)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <source>Report a bug</source>
+        <translation>Hata bildir</translation>
     </message>
 </context>
 <context>

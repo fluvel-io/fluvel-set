@@ -14,24 +14,44 @@
         <translation>レベルセット動的輪郭による画像と動画のセグメンテーション。研究と教育向けです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>Documentation</source>
         <translation>ドキュメント</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="160"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Scientific Background</source>
         <translation>科学的背景</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="119"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>このアプリケーションは、GNU 劣等一般公衆利用許諾書に基づいて Qt と FFmpeg を使用しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="101"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
         <source>Licenses</source>
         <translation>ライセンス</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <source>Links</source>
+        <translation>リンク</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <source>Website</source>
+        <translation>ウェブサイト</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <source>Source code (GitHub)</source>
+        <translation>ソースコード (GitHub)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <source>Report a bug</source>
+        <translation>バグを報告</translation>
     </message>
 </context>
 <context>

@@ -9,8 +9,8 @@ import org.kde.kirigami as Kirigami
 import FluvelSet
 
 // About the application, in a panel that slides over the settings. Kirigami.AboutItem shows
-// the version, the links and the libraries. What is read in the application (the licenses)
-// is a row with a chevron; what leaves it is a button with an arrow.
+// the version and the libraries. The licenses and the links are rows: a chevron for what is
+// read in the application, an arrow for what leaves it.
 Controls.Page {
     id: page
 
@@ -74,8 +74,9 @@ Controls.Page {
                     // title of this item does not wrap, and would be cut on a narrow screen.
                     "shortDescription": (AboutInfo.commit ? "commit " + AboutInfo.commit + "\n" : "")
                         + qsTr("Segmentation of images and video with level-set active contours, for research and teaching."),
-                    "homepage": "https://fluvel-io.github.io/fluvel-set/",
-                    "bugAddress": "https://github.com/fluvel-io/fluvel-set/issues",
+                    // The links are listed below, with the others.
+                    "homepage": "",
+                    "bugAddress": "",
                     "copyrightStatement": "© 2010–2026 Fabien Bessy",
                     "otherText": "",
                     // Listed below, together with those of the libraries.
@@ -106,13 +107,13 @@ Controls.Page {
                 Layout.fillWidth: true
                 spacing: 0
 
-                LicenseRow {
+                PanelRow {
                     text: "Fluvel Set — CeCILL 2.1"
                     onClicked: licenseSheet.show("CeCILL 2.1", page.unwrapped(AboutInfo.licenseText))
                 }
 
                 // The text of the license has to come with the application.
-                LicenseRow {
+                PanelRow {
                     text: "Qt, FFmpeg — LGPL v3"
                     onClicked: licenseSheet.show(
                         "LGPL v3",
@@ -121,36 +122,47 @@ Controls.Page {
                 }
             }
 
-            // The links and the references that AboutItem has no field for.
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-
-                Controls.Button {
-                    text: qsTr("Documentation") + " ↗"
-                    onClicked: Qt.openUrlExternally("https://fluvel-io.github.io/fluvel-set/docs/")
-                }
-
-                Controls.Button {
-                    text: "GitHub ↗"
-                    font.capitalization: Font.MixedCase
-                    onClicked: Qt.openUrlExternally("https://github.com/fluvel-io/fluvel-set/")
-                }
-
-                Controls.Button {
-                    text: "FFmpeg ↗"
-                    font.capitalization: Font.MixedCase
-                    onClicked: Qt.openUrlExternally("https://ffmpeg.org/")
-                }
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                level: 3
+                text: qsTr("Links")
+                wrapMode: Text.WordWrap
             }
 
-            // Written in full: the mail button of AboutItem has an icon of the system theme,
-            // which a phone does not have.
-            Controls.Button {
-                Layout.alignment: Qt.AlignHCenter
-                flat: true
-                text: "fabien.bessy@gmail.com"
-                font.capitalization: Font.MixedCase
-                onClicked: Qt.openUrlExternally("mailto:fabien.bessy@gmail.com")
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                LinkRow {
+                    text: qsTr("Website")
+                    url: "https://fluvel-io.github.io/fluvel-set/"
+                }
+
+                LinkRow {
+                    text: qsTr("Documentation")
+                    url: "https://fluvel-io.github.io/fluvel-set/docs/"
+                }
+
+                LinkRow {
+                    text: qsTr("Source code (GitHub)")
+                    url: "https://github.com/fluvel-io/fluvel-set/"
+                }
+
+                LinkRow {
+                    text: qsTr("Report a bug")
+                    url: "https://github.com/fluvel-io/fluvel-set/issues"
+                }
+
+                LinkRow {
+                    text: "FFmpeg"
+                    url: "https://ffmpeg.org/"
+                }
+
+                LinkRow {
+                    text: "fabien.bessy@gmail.com"
+                    url: "mailto:fabien.bessy@gmail.com"
+                }
             }
 
             Kirigami.Heading {
@@ -172,8 +184,10 @@ Controls.Page {
         }
     }
 
-    component LicenseRow: Controls.ItemDelegate {
+    component PanelRow: Controls.ItemDelegate {
         id: row
+
+        property string mark: "›"
 
         Layout.fillWidth: true
         leftPadding: Kirigami.Units.largeSpacing * 2
@@ -187,11 +201,19 @@ Controls.Page {
             }
 
             Controls.Label {
-                text: "›"
-                font.pixelSize: Kirigami.Units.gridUnit * 1.5
+                text: row.mark
+                // The arrow is drawn larger than the chevron for a same size of font.
+                font.pixelSize: Kirigami.Units.gridUnit * (row.mark === "›" ? 1.5 : 1.1)
                 opacity: 0.6
             }
         }
+    }
+
+    component LinkRow: PanelRow {
+        property url url
+
+        mark: "↗"
+        onClicked: Qt.openUrlExternally(url)
     }
 
     Kirigami.OverlaySheet {
