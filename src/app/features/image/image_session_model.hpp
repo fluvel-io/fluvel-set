@@ -24,8 +24,8 @@ class ImageController;
 /**
  * @brief The image session as QML sees it: the QML counterpart of ImageWindow.
  *
- * The session itself is the ImageController, shared with the Qt Widgets interface. It uses
- * the settings of the image session.
+ * The session itself is the ImageController, shared with the Qt Widgets interface. It is
+ * given the settings shown on screen, those of the video session.
  *
  * QML does not create it: the application owns the single instance and gives it with
  * setInstance() before it loads the interface.

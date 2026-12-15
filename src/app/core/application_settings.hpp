@@ -41,6 +41,10 @@ class ApplicationSettings : public QObject
     Q_OBJECT
 
 public:
+    /// The initial contour used when the user has not drawn one: a centered ellipse.
+    [[nodiscard]]
+    static QImage defaultInitialPhi();
+
     /**
      * @brief Access the global ApplicationSettings instance.
      *

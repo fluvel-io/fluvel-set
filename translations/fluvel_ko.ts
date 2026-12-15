@@ -37,74 +37,74 @@
 <context>
     <name>DisplayPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="41"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="44"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="134"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="137"/>
         <source>Image:</source>
         <translation>이미지:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="138"/>
         <source>Source</source>
         <translation>원본</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="138"/>
         <source>Preprocessed</source>
         <translation>전처리됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="142"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="145"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="146"/>
         <source>Outer Contour</source>
         <translation>외부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="151"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="152"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="155"/>
         <source>Inner Contour</source>
         <translation>내부 윤곽선</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="174"/>
         <source>Selfie Mirror</source>
         <translation>미러 (셀카)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="181"/>
         <source>Smooth Display</source>
         <translation>부드러운 표시</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="187"/>
         <source>Overlay</source>
         <translation>오버레이</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="194"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
         <source>Contrast</source>
         <translation>대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="213"/>
         <source>Auto contrast</source>
         <translation>자동 대비</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="219"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="164"/>
         <source>Contour Width</source>
         <translation>윤곽선 두께</translation>
     </message>
@@ -210,44 +210,54 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="90"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
         <source>Open an image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="167"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="175"/>
         <source>Converge</source>
         <translation>수렴</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="102"/>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="114"/>
+        <source>View</source>
+        <translation>보기</translation>
     </message>
 </context>
 <context>
@@ -595,112 +605,112 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="32"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="65"/>
         <source>Preprocess</source>
         <translation>전처리</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="69"/>
         <source>Downscale</source>
         <translation>크기 축소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="73"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="76"/>
         <source>Factor: </source>
         <translation>계수: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="81"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="84"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>공간 평활화 (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="87"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="90"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>움직임 적응형 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="94"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="98"/>
         <source>Cycle 1: data</source>
         <translation>사이클 1: 데이터</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="103"/>
         <source>Connectivity: </source>
         <translation>연결성: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-연결 (폰 노이만)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>8-connected (Moore)</source>
         <translation>8-연결 (무어)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="106"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="110"/>
         <source>Iterations (Na):</source>
         <translation>반복 횟수 (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="114"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="118"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="122"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="126"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="135"/>
         <source>Color space:</source>
         <translation>색 공간:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="142"/>
         <source>1st component weight: </source>
         <translation>1번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="146"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="150"/>
         <source>2nd component weight: </source>
         <translation>2번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="158"/>
         <source>3rd component weight: </source>
         <translation>3번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
         <source>Cycle 2: smoothing</source>
         <translation>사이클 2: 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="171"/>
         <source>Smoothing:</source>
         <translation>평활화:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
         <source>Iterations (Ns):</source>
         <translation>반복 횟수 (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="182"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="186"/>
         <source>Disk radius:</source>
         <translation>원판 반지름:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="191"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="195"/>
         <source>Restore defaults</source>
         <translation>기본값 복원</translation>
     </message>
@@ -1963,8 +1973,8 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageSessionModel</name>
     <message>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="192"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="210"/>
         <source>Failed to load image: %1</source>
         <translation>이미지를 불러오지 못했습니다: %1</translation>
     </message>

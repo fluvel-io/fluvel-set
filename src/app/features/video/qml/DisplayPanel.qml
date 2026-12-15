@@ -16,6 +16,9 @@ Controls.Page {
 
     signal requestClose
 
+    // Settings of a still image: what is only for the video is hidden.
+    property bool stillImage: false
+
     // The sliders and the lists take the accent as it is: a lighter one is read better on the
     // dark panel.
     property color sliderColor: Material.accent
@@ -169,6 +172,7 @@ Controls.Page {
 
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Selfie Mirror")
+                    visible: !page.stillImage
                     checked: VideoDisplay.mirrored
                     onToggled: VideoDisplay.mirrored = checked
                 }

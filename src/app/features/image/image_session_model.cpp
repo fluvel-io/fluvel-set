@@ -23,11 +23,38 @@ namespace
 /// contour stays readable on a small screen.
 constexpr int kMaxImageSide{640};
 
+/// There is one set of settings on screen, the video one: the image session gets a copy of
+/// what applies to a still image. The settings of the image session, edited in the Qt Widgets
+/// interface, are neither read nor written.
+ImageSessionSettings fromVideoSettings(const VideoSessionSettings& video)
+{
+    ImageSessionSettings image;
+
+    image.compute.downscale = video.compute.downscale;
+
+    image.compute.contourConfig = video.compute.contourConfig;
+    // A still image has no next frame to recover on: it stops on failure, as in ImageWindow.
+    image.compute.contourConfig.contourParams.failureMode =
+        ActiveContourConfig{}.contourParams.failureMode;
+
+    // The spatial smoothing of the video is a 3x3 mean filter. The motion-adaptive one has no
+    // meaning here.
+    image.compute.processing.processingEnabled = video.compute.spatialFilteringEnabled;
+    image.compute.processing.meanFilterEnabled = video.compute.spatialFilteringEnabled;
+    image.compute.processing.meanKernelSize = 3;
+
+    image.compute.initialPhi = ApplicationSettings::defaultInitialPhi();
+    image.display = video.display;
+
+    return image;
+}
+
 } // namespace
 
 ImageSessionModel::ImageSessionModel(QObject* parent)
     : QObject(parent)
-    , controller_(new ImageController(ApplicationSettings::instance().imageSettings(), this))
+    , controller_(new ImageController(
+          fromVideoSettings(ApplicationSettings::instance().videoSettings()), this))
 {
     connectController();
 }
@@ -50,9 +77,10 @@ void ImageSessionModel::connectController()
 {
     const auto& app = ApplicationSettings::instance();
 
-    connect(&app, &ApplicationSettings::imgSettingsChanged, controller_,
-            &ImageController::onImageSettingsChanged);
-    connect(&app, &ApplicationSettings::imgDisplaySettingsChanged, controller_,
+    connect(&app, &ApplicationSettings::videoSettingsChanged, controller_,
+            [this](const VideoSessionSettings& video)
+            { controller_->onImageSettingsChanged(fromVideoSettings(video)); });
+    connect(&app, &ApplicationSettings::videoDisplaySettingsChanged, controller_,
             &ImageController::onImageDisplaySettingsChanged);
 
     connect(controller_, &ImageController::displayedImageReady, this,

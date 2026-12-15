@@ -82,13 +82,20 @@ Kirigami.ApplicationWindow {
             Material.accent: root.darkAccentColor
             anchors.fill: parent
             visible: root.imageOpen
-            z: 8
+            z: 4
+            settingsOpen: root.settingsOpen
+            displayOpen: root.displayOpen
+            bottomInset: root.displayOpen ? displayPanel.height : 0
+            onRequestSettings: root.settingsOpen = true
+            onRequestDisplay: root.displayOpen = true
             onRequestBack: root.closeImage()
             onRequestImage: videoPage.chooseImage()
         }
 
         DisplayPanel {
             id: displayPanel
+
+            stillImage: root.imageOpen
 
             // Material lightens this accent itself for the switches, not for the sliders.
             Material.accent: root.accentColor
@@ -111,6 +118,7 @@ Kirigami.ApplicationWindow {
         }
 
         SettingsPage {
+            stillImage: root.imageOpen
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             width: parent.width

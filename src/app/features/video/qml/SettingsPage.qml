@@ -14,6 +14,9 @@ Controls.Page {
 
     signal requestBack
 
+    // Settings of a still image: what is only for the video is hidden.
+    property bool stillImage: false
+
     background: Rectangle {
         color: page.Material.backgroundColor
     }
@@ -85,6 +88,7 @@ Controls.Page {
 
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Motion-Adaptive Smoothing")
+                    visible: !page.stillImage
                     checked: VideoSettings.temporalSmoothing
                     onToggled: VideoSettings.temporalSmoothing = checked
                 }

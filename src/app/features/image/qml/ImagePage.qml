@@ -14,6 +14,16 @@ Rectangle {
 
     signal requestBack
     signal requestImage
+    signal requestSettings
+    signal requestDisplay
+
+    // A panel over the image: the buttons are off.
+    property bool settingsOpen: false
+    property bool displayOpen: false
+    // Height taken at the bottom by the display panel.
+    property real bottomInset: 0
+
+    readonly property bool controlsVisible: !settingsOpen && !displayOpen
 
     color: "black"
 
@@ -21,7 +31,7 @@ Rectangle {
 
     Shortcut {
         sequences: ["Esc", "Back"]
-        enabled: page.visible
+        enabled: page.visible && page.controlsVisible
         onActivated: page.requestBack()
     }
 
@@ -34,6 +44,7 @@ Rectangle {
         id: gestures
 
         anchors.fill: parent
+        anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
 
         FrameView {
@@ -41,7 +52,11 @@ Rectangle {
 
             anchors.fill: parent
             // The zoom scales what is painted: without smoothing, its pixels stay sharp.
-            smooth: false
+            smooth: VideoDisplay.smoothDisplay
+            smoothScaling: VideoDisplay.smoothDisplay
+            brightness: VideoDisplay.brightness
+            contrast: VideoDisplay.contrast
+            autoContrast: VideoDisplay.autoContrast
             onImageSizeChanged: gestures.reset()
             Component.onCompleted: ImageSession.setView(frameView)
         }
@@ -51,7 +66,8 @@ Rectangle {
         anchors.left: parent.left
         anchors.top: backButton.bottom
         anchors.margins: Kirigami.Units.largeSpacing
-        visible: frameView.hasImage && text.length > 0
+        visible: VideoDisplay.overlay && page.controlsVisible && frameView.hasImage
+                 && text.length > 0
         text: ImageSession.statsText
         color: "white"
         font: Kirigami.Theme.smallFont
@@ -70,20 +86,47 @@ Rectangle {
         anchors.margins: Kirigami.Units.largeSpacing
         iconPath: "actions/go-next-symbolic"
         iconRotation: 180
+        visible: page.controlsVisible
         label: qsTr("Back")
         onClicked: page.requestBack()
     }
 
     RoundIconButton {
+        id: settingsButton
+
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        iconPath: "actions/settings-symbolic"
+        label: qsTr("Settings")
+        onClicked: page.requestSettings()
+    }
+
+    RoundIconButton {
+        id: displayButton
+
+        anchors.right: parent.right
+        anchors.top: settingsButton.bottom
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
+        iconPath: "actions/color-picker-symbolic"
+        label: qsTr("View")
+        onClicked: page.requestDisplay()
+    }
+
+    RoundIconButton {
+        anchors.right: parent.right
+        anchors.top: displayButton.bottom
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.controlsVisible
         iconPath: "file/document-open-symbolic"
         label: qsTr("Open an image")
         onClicked: page.requestImage()
     }
 
     Row {
+        visible: page.controlsVisible
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Kirigami.Units.largeSpacing

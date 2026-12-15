@@ -779,13 +779,18 @@ bool ApplicationSettings::loadInitialPhi()
 
 void ApplicationSettings::loadDefaultInitialPhi()
 {
+    imageSettings_.compute.initialPhi = defaultInitialPhi();
+}
+
+QImage ApplicationSettings::defaultInitialPhi()
+{
     const int width = 1280;
     const int height = 720;
 
-    imageSettings_.compute.initialPhi = QImage(width, height, QImage::Format_Grayscale8);
-    imageSettings_.compute.initialPhi.fill(Qt::black);
+    QImage phi(width, height, QImage::Format_Grayscale8);
+    phi.fill(Qt::black);
 
-    QPainter painter(&imageSettings_.compute.initialPhi);
+    QPainter painter(&phi);
 
     painter.setRenderHint(QPainter::Antialiasing, false);
     painter.setBrush(Qt::white);
@@ -798,6 +803,9 @@ void ApplicationSettings::loadDefaultInitialPhi()
                       ellipseHeight);
 
     painter.drawEllipse(boundingBox);
+    painter.end();
+
+    return phi;
 }
 
 bool ApplicationSettings::saveInitialPhi()

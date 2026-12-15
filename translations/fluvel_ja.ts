@@ -37,74 +37,74 @@
 <context>
     <name>DisplayPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="41"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="44"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="134"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="137"/>
         <source>Image:</source>
         <translation>画像：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="138"/>
         <source>Source</source>
         <translation>元画像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="138"/>
         <source>Preprocessed</source>
         <translation>前処理済み</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="142"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="145"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="146"/>
         <source>Outer Contour</source>
         <translation>外側の輪郭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="151"/>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="152"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="155"/>
         <source>Inner Contour</source>
         <translation>内側の輪郭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="171"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="174"/>
         <source>Selfie Mirror</source>
         <translation>ミラー (自撮り)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="181"/>
         <source>Smooth Display</source>
         <translation>スムーズ表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="183"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="187"/>
         <source>Overlay</source>
         <translation>オーバーレイ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="194"/>
         <source>Brightness</source>
         <translation>明るさ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="200"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
         <source>Contrast</source>
         <translation>コントラスト</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="209"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="213"/>
         <source>Auto contrast</source>
         <translation>自動コントラスト</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="215"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="219"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="161"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="164"/>
         <source>Contour Width</source>
         <translation>輪郭の太さ</translation>
     </message>
@@ -210,44 +210,54 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="90"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
         <source>Open an image</source>
         <translation>画像を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
         <source>Restart</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="167"/>
         <source>Step</source>
         <translation>ステップ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="175"/>
         <source>Converge</source>
         <translation>収束</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="102"/>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="114"/>
+        <source>View</source>
+        <translation>表示</translation>
     </message>
 </context>
 <context>
@@ -595,112 +605,112 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="29"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="32"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="62"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="65"/>
         <source>Preprocess</source>
         <translation>前処理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="66"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="69"/>
         <source>Downscale</source>
         <translation>サイズの縮小</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="73"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="76"/>
         <source>Factor: </source>
         <translation>係数：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="81"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="84"/>
         <source>Spatial Smoothing (3×3)</source>
         <translation>空間スムージング (3×3)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="87"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="90"/>
         <source>Motion-Adaptive Smoothing</source>
         <translation>動き適応型スムージング</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="94"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="98"/>
         <source>Cycle 1: data</source>
         <translation>サイクル 1: データ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="103"/>
         <source>Connectivity: </source>
         <translation>連結性：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4 連結 (フォン・ノイマン)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="100"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>8-connected (Moore)</source>
         <translation>8 連結 (ムーア)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="106"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="110"/>
         <source>Iterations (Na):</source>
         <translation>反復回数 (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="114"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="118"/>
         <source>λout: </source>
         <translation>λout：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="122"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="126"/>
         <source>λin: </source>
         <translation>λin：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="131"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="135"/>
         <source>Color space:</source>
         <translation>色空間:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="142"/>
         <source>1st component weight: </source>
         <translation>第 1 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="146"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="150"/>
         <source>2nd component weight: </source>
         <translation>第 2 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="158"/>
         <source>3rd component weight: </source>
         <translation>第 3 成分の重み：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="163"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
         <source>Cycle 2: smoothing</source>
         <translation>サイクル 2: 平滑化</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="171"/>
         <source>Smoothing:</source>
         <translation>平滑化:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
         <source>Iterations (Ns):</source>
         <translation>反復回数 (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="182"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="186"/>
         <source>Disk radius:</source>
         <translation>円盤の半径:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="191"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="195"/>
         <source>Restore defaults</source>
         <translation>既定値に戻す</translation>
     </message>
@@ -1963,8 +1973,8 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageSessionModel</name>
     <message>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="192"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="210"/>
         <source>Failed to load image: %1</source>
         <translation>画像を読み込めませんでした：%1</translation>
     </message>
