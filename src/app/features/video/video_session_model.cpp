@@ -400,6 +400,17 @@ void VideoSessionModel::useCamera()
     start();
 }
 
+void VideoSessionModel::returnToCamera()
+{
+    setSource(Source::Camera);
+    startSource(true);
+}
+
+void VideoSessionModel::resume()
+{
+    startSource(true);
+}
+
 void VideoSessionModel::openMedia(const QUrl& url)
 {
     if (!url.isValid() || url.isEmpty())
@@ -485,9 +496,15 @@ SourceConfig VideoSessionModel::sourceConfig() const
 
 void VideoSessionModel::start()
 {
+    startSource(false);
+}
+
+void VideoSessionModel::startSource(bool automatic)
+{
     if (!canStart())
         return;
 
+    automaticStart_ = automatic;
     clearError();
     restartOnActive_ = false;
 

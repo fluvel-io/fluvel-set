@@ -134,7 +134,8 @@ Item {
     }
 
     // --- Opening of a source: its first frame fades in while growing, as an image does in
-    // fluvel-count. A change of camera has its own animation. ---
+    // fluvel-count. A change of camera has its own animation, and a start which the user did
+    // not ask (the return from an image) has none. ---
 
     // True until the first frame of the source being opened is shown.
     property bool opening: true
@@ -148,7 +149,7 @@ Item {
 
         function onStateChanged() {
             if (VideoSession.state === VideoSession.Starting)
-                page.opening = !page.switchingCamera;
+                page.opening = !page.switchingCamera && !VideoSession.automaticStart;
 
             if (page.stopped) {
                 page.fullscreen = false;

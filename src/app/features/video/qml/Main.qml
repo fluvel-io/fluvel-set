@@ -54,9 +54,9 @@ Kirigami.ApplicationWindow {
         const fromMedia = VideoSession.source === VideoSession.Media;
 
         if (VideoSession.cameraAvailable && (fromMedia || videoWasOn))
-            VideoSession.useCamera();
+            VideoSession.returnToCamera();
         else if (videoWasOn)
-            VideoSession.start();
+            VideoSession.resume();
     }
 
     title: "Fluvel Set"

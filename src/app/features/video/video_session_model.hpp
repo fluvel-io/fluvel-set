@@ -62,6 +62,7 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(qint64 position READ position NOTIFY positionChanged)
     Q_PROPERTY(qint64 resumeOffer READ resumeOffer NOTIFY resumeOfferChanged)
     Q_PROPERTY(bool canStart READ canStart NOTIFY canStartChanged)
+    Q_PROPERTY(bool automaticStart READ automaticStart NOTIFY stateChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
     Q_PROPERTY(QString statsText READ statsText NOTIFY statsTextChanged)
 
@@ -123,6 +124,11 @@ public:
     /// resume is offered.
     [[nodiscard]] qint64 resumeOffer() const;
     [[nodiscard]] bool canStart() const;
+    /// True when the current start was not asked by the user (see returnToCamera()).
+    [[nodiscard]] bool automaticStart() const noexcept
+    {
+        return automaticStart_;
+    }
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
 
@@ -140,6 +146,13 @@ public:
 
     /// Use the camera again after a video file or a stream, and start it.
     Q_INVOKABLE void useCamera();
+
+    /// Use the camera again when the user comes back to the main view, as after an image: the
+    /// start is not asked by the user, so the view does not play the opening of a source.
+    Q_INVOKABLE void returnToCamera();
+
+    /// Start the source again on a return to the main view, like returnToCamera().
+    Q_INVOKABLE void resume();
 
     /// Play a video file chosen in the file dialog.
     Q_INVOKABLE void openMedia(const QUrl& url);
@@ -200,6 +213,7 @@ private:
     void onApplicationStateChanged(Qt::ApplicationState state);
     void refreshCameras();
     void setState(State state);
+    void startSource(bool automatic);
     void setErrorMessage(const QString& message);
     void setPaused(bool paused);
     void setTimeline(bool seekable, qint64 durationMs);
@@ -225,6 +239,7 @@ private:
     // True while the running stream is stopped to be replaced: the new source is started
     // as soon as it is, and the view keeps the last frame until the first one of the new.
     bool restarting_{false};
+    bool automaticStart_{false};
     // True when the application left the foreground with a stream to start again.
     bool restartOnActive_{false};
     bool paused_{false};
