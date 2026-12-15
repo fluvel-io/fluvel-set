@@ -240,6 +240,9 @@ void ImageWindow::setupUi()
     // --- Display panel (right side) ---
     displayBar_ = new DisplaySettingsWidget(config.display, central);
 
+    // A still image is not a live stream: no selfie mirror.
+    displayBar_->setMirrorModeAvailable(false);
+
     // --- Main horizontal layout ---
     QHBoxLayout* contentLayout = new QHBoxLayout();
     contentLayout->setContentsMargins(0, 0, 0, 0);

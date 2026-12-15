@@ -71,6 +71,16 @@ public:
     void setMirrorModeEnabled(bool enabled);
 
     /**
+     * @brief Shows or hides the selfie mirror control.
+     *
+     * The mirror only makes sense for a live stream: a window showing still
+     * images hides it.
+     *
+     * @param available True to show the control (default).
+     */
+    void setMirrorModeAvailable(bool available);
+
+    /**
      * @brief Enables or disables smooth image rendering.
      *
      * Updates the corresponding user interface control.

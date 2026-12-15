@@ -323,6 +323,11 @@ void DisplaySettingsWidget::setMirrorModeEnabled(bool enabled)
     mirrorModeCheckBox_->setChecked(enabled);
 }
 
+void DisplaySettingsWidget::setMirrorModeAvailable(bool available)
+{
+    mirrorModeCheckBox_->setVisible(available);
+}
+
 void DisplaySettingsWidget::setSmoothDisplayEnabled(bool enabled)
 {
     smoothDisplayCheckBox_->setChecked(enabled);
