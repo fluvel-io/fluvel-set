@@ -99,8 +99,8 @@ Kirigami.ApplicationWindow {
         ImagePage {
             id: imagePage
 
-            // From 0 (left) to 1 (shown): the page comes in from the right, fading in, and goes
-            // back the same way, as the navigation to a detail view of Material Design.
+            // From 0 (left) to 1 (shown): the page fades in and out, without moving. The camera
+            // that starts again on the way back has its own opening: a slide would be too much.
             property real shown: root.imageOpen ? 1 : 0
 
             Behavior on shown {
@@ -114,9 +114,6 @@ Kirigami.ApplicationWindow {
             anchors.fill: parent
             visible: shown > 0
             opacity: shown
-            transform: Translate {
-                x: (1 - imagePage.shown) * imagePage.width * 0.1
-            }
             z: 4
             settingsOpen: root.settingsOpen
             displayOpen: root.displayOpen
