@@ -107,6 +107,7 @@ void ImageWindow::setupUi()
         il::loadIcon(":/icons/media/media-playback-pause-symbolic.svg", il::IconMode::Light);
 
     restartButton_ = new AnimatedPushButton(tr("Start"));
+    restartButton_->setClickAnimation(ClickAnimation::None);
     restartButton_->setToolTip(tr("Run the active contour."));
     restartButton_->setIcon(startResumeIcon_);
 
@@ -118,6 +119,7 @@ void ImageWindow::setupUi()
     togglePauseButton_->setIcon(pauseIcon_);
 
     stepButton_ = new AnimatedPushButton(tr("Step"));
+    stepButton_->setClickAnimation(ClickAnimation::None);
     stepButton_->setToolTip(tr("Advance the active contour by one iteration."));
 
     QIcon stepIcon = il::loadIcon(QIcon::ThemeIcon::GoNext, ":/icons/actions/go-next-symbolic.svg");
@@ -130,6 +132,7 @@ void ImageWindow::setupUi()
     stepButton_->setAutoRepeatInterval(100);
 
     convergeButton_ = new AnimatedPushButton(tr("Converge"));
+    convergeButton_->setClickAnimation(ClickAnimation::None);
     convergeButton_->setToolTip(tr("Run until completion without displaying intermediate steps."));
 
     QIcon convergeIcon = il::loadIcon(QIcon::ThemeIcon::MediaSeekForward,
