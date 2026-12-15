@@ -36,11 +36,12 @@ set(FLUVEL_LOCAL_DEFAULT_UNITY OFF)
 set(FLUVEL_LOCAL_DEFAULT_ASAN OFF)
 set(FLUVEL_LOCAL_DEFAULT_TSAN OFF)
 
-# ON to develop the QML user interface on the desktop (Kirigami, video session only)
-set(FLUVEL_LOCAL_DEFAULT_QML_UI ON)
+# ON to develop the QML user interface on the desktop (Kirigami, no volume session)
+set(FLUVEL_LOCAL_DEFAULT_QML_UI OFF)
 
 # =========================
-# Video export option
+# Optional features
+# (video sources, volume session, export, viewer)
 # =========================
 
 option(FLUVEL_ENABLE_CAMERA_SOURCE
@@ -49,11 +50,6 @@ option(FLUVEL_ENABLE_CAMERA_SOURCE
 
 option(FLUVEL_ENABLE_MEDIA_SOURCE
        "Enable media video source"
-       ON)
-
-option(FLUVEL_ENABLE_GPU_VIEWER
-       "Draw the image of the widgets user interface with the graphics card (Qt OpenGLWidgets), \
-when asked for at run time with FLUVEL_GPU_VIEWER=1 (an essay: off by default)"
        ON)
 
 option(FLUVEL_ENABLE_VOLUME_SESSION
@@ -74,6 +70,11 @@ option(FLUVEL_ENABLE_VIDEO_EXPORT
        "Enable the video export (needs FFmpeg, disabled automatically when it is not found)"
        ON)
 
+option(FLUVEL_ENABLE_GPU_VIEWER
+       "Draw the image of the widgets user interface with the graphics card (Qt OpenGLWidgets), \
+when asked for at run time with FLUVEL_GPU_VIEWER=1 (an essay: off by default)"
+       ON)
+
 # =========================
 # Tests
 # =========================
@@ -89,7 +90,8 @@ include(cmake/fluvel_build_config.cmake)
 # User interface
 # =========================
 
-# The QML user interface (Kirigami) has the video session only, for now. It is the default on
+# The QML user interface (Kirigami) has the video and the image sessions, not the volume
+# one, for now. It is the default on
 # Android and iOS; the desktop builds the widgets one, in the CI and in the packages, unless
 # FLUVEL_LOCAL_DEFAULT_QML_UI asks for the QML one, to develop it. An explicit value
 # (-DFLUVEL_ENABLE_QML_UI=..., or the CMake settings of Qt Creator) always wins.
@@ -102,7 +104,7 @@ else()
 endif()
 
 option(FLUVEL_ENABLE_QML_UI
-       "Build the QML user interface (Kirigami, video session only) instead of the widgets one"
+       "Build the QML user interface (Kirigami, video and image sessions) instead of the widgets one"
        ${FLUVEL_DEFAULT_QML_UI})
 
 # The QML user interface has no volume session: it is switched off (the option variable is

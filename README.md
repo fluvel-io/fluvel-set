@@ -369,7 +369,8 @@ not needed at all, and the video export (FFmpeg) still works in the other sessio
 `FLUVEL_LOCAL_DEFAULT_QML_UI` at the top of `CMakeLists.txt`, like the other local development
 defaults (never used by the CI), or with an explicit value. The Linux packaging scripts always
 build the widgets one. It has the video
-session and the image session, but not the volume session, which is switched off with it. When the Kirigami of the
+session and the image session, but not the volume session, which is switched off with it.
+When the Kirigami of the
 distribution is used with another Qt (the one of the Qt installer), CMake finds the folder of
 its QML module: the application adds it to its QML import path, and `QML_IMPORT_PATH` gives
 it to the QML editor of Qt Creator.
