@@ -5,6 +5,7 @@
 
 #include "application_settings.hpp"
 #include "camera_permission.hpp"
+#include "image_session_model.hpp"
 #include "video_session_model.hpp"
 
 #include <QApplication>
@@ -22,6 +23,7 @@ int runVideoQmlApp(QApplication& app)
     QQuickStyle::setStyle(QStringLiteral("Material"));
 
     std::unique_ptr<VideoSessionModel> session;
+    std::unique_ptr<ImageSessionModel> imageSession;
     std::unique_ptr<QQmlApplicationEngine> engine;
 
     // The display settings are not saved at each change. A phone may kill an application
@@ -43,6 +45,10 @@ int runVideoQmlApp(QApplication& app)
             session = std::make_unique<VideoSessionModel>(cameraAllowed);
 
             VideoSessionModel::setInstance(session.get());
+
+            imageSession = std::make_unique<ImageSessionModel>();
+
+            ImageSessionModel::setInstance(imageSession.get());
 
             engine = std::make_unique<QQmlApplicationEngine>();
 
@@ -72,6 +78,7 @@ int runVideoQmlApp(QApplication& app)
     // The interface goes before the session it shows.
     engine.reset();
     session.reset();
+    imageSession.reset();
 
     return code;
 }

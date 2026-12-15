@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Controls.Material
 import org.kde.kirigami as Kirigami
+import FluvelSet
 
 // One screen, the video, with the settings sliding over it and the display settings rising
 // from the bottom, as on a phone: the page stack of
@@ -23,6 +24,26 @@ Kirigami.ApplicationWindow {
     property bool displayOpen: false
     property bool aboutOpen: false
     property bool howItWorksOpen: false
+    property bool imageOpen: false
+    // The video was on when the image view was opened: it starts again on the way back.
+    property bool videoWasOn: false
+
+    function openImage() {
+        if (imageOpen)
+            return;
+
+        videoWasOn = VideoSession.state !== VideoSession.Stopped;
+        VideoSession.stop();
+        imageOpen = true;
+    }
+
+    function closeImage() {
+        ImageSession.leave();
+        imageOpen = false;
+
+        if (videoWasOn)
+            VideoSession.start();
+    }
 
     title: "Fluvel Set"
     //width: 960
@@ -40,10 +61,13 @@ Kirigami.ApplicationWindow {
         clip: true
 
         VideoPage {
+            id: videoPage
+
             Material.accent: root.darkAccentColor
             anchors.fill: parent
             // Any panel over the video: its buttons and gestures are off.
             settingsOpen: root.settingsOpen || root.aboutOpen || root.howItWorksOpen
+                          || root.imageOpen
             displayOpen: root.displayOpen
             // The video stays whole above the panel.
             bottomInset: root.displayOpen ? displayPanel.height : 0
@@ -51,6 +75,16 @@ Kirigami.ApplicationWindow {
             onRequestDisplay: root.displayOpen = true
             onRequestHowItWorks: root.howItWorksOpen = true
             onRequestAbout: root.aboutOpen = true
+            onRequestImage: root.openImage()
+        }
+
+        ImagePage {
+            Material.accent: root.darkAccentColor
+            anchors.fill: parent
+            visible: root.imageOpen
+            z: 8
+            onRequestBack: root.closeImage()
+            onRequestImage: videoPage.chooseImage()
         }
 
         DisplayPanel {

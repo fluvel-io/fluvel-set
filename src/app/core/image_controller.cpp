@@ -141,6 +141,12 @@ void ImageController::loadImage(const QString& path)
     setInputImage(img, path);
 }
 
+void ImageController::setImage(const QImage& image, const QString& name)
+{
+    if (!image.isNull())
+        setInputImage(image, name);
+}
+
 void ImageController::setInputImage(const QImage& img, const QString& path)
 {
     inputImage_ = img;

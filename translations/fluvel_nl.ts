@@ -208,6 +208,49 @@
     </message>
 </context>
 <context>
+    <name>ImagePage</name>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <source>Back</source>
+        <translation>Terug</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <source>Open an image</source>
+        <translation>Afbeelding openen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Restart</source>
+        <translation>Opnieuw instellen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Start</source>
+        <translation>Starten</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Resume</source>
+        <translation>Hervatten</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Pause</source>
+        <translation>Pauzeren</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <source>Step</source>
+        <translation>Stap</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <source>Converge</source>
+        <translation>Convergeren</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -665,137 +708,148 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Stop</source>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="587"/>
         <source>Switch camera</source>
         <translation>Camera wisselen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Settings</source>
         <translation>Instellingen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="800"/>
         <source>Open a video</source>
         <translation>Een video openen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="267"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
         <source>Network stream</source>
         <translation>Netwerkstream</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="241"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="285"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Adres van de stream (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="307"/>
         <source>Video file…</source>
         <translation>Videobestand…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="268"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="312"/>
         <source>Network stream…</source>
         <translation>Netwerkstream…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="282"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="331"/>
         <source>How it works</source>
         <translation>Hoe het werkt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="287"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
         <source>About</source>
         <translation>Over</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
         <source>Press the start button, or open a video.</source>
         <translation>Druk op de startknop of open een video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>No camera</source>
         <translation>Geen camera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="549"/>
         <source>Help</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="571"/>
         <source>View</source>
         <translation>Beeld</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Camera</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="675"/>
         <source>Playback position</source>
         <translation>Afspeelpositie</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="728"/>
         <source>Resume from %1?</source>
         <translation>Hervatten vanaf %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
         <source>Start over</source>
         <translation>Opnieuw beginnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="826"/>
         <source>This address is not valid.</source>
         <translation>Dit adres is ongeldig.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>Close</source>
         <translation>Sluiten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="448"/>
         <source>Starting…</source>
         <translation>Bezig met starten…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Save image</source>
         <translation>Afbeelding opslaan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="141"/>
         <source>Image saved</source>
         <translation>Afbeelding opgeslagen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="317"/>
+        <source>Image…</source>
+        <translation>Afbeelding…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="214"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="239"/>
+        <source>Open an image</source>
+        <translation>Afbeelding openen</translation>
     </message>
 </context>
 <context>
@@ -1719,85 +1773,85 @@ R: %3  G: %4  B: %5</translation>
         <translation>De afbeelding heeft meer dan 8 bits per kanaal: ze wordt naar 8 bits geconverteerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="354"/>
+        <location filename="../src/app/core/image_controller.cpp" line="360"/>
         <source>n/a</source>
         <translation>n.v.t.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="372"/>
+        <location filename="../src/app/core/image_controller.cpp" line="378"/>
         <source>Step: %1
 </source>
         <translation>Stap: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="373"/>
+        <location filename="../src/app/core/image_controller.cpp" line="379"/>
         <source>State: %1
 </source>
         <translation>Status: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="376"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>Reason: %1
 </source>
         <translation>Reden: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="384"/>
         <source>Reason: 
 </source>
         <translation>Reden: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="388"/>
         <source>Mean in: %1
 </source>
         <translation>Binnengemiddelde: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="390"/>
         <source>Mean out: %1
 </source>
         <translation>Buitengemiddelde: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="391"/>
+        <location filename="../src/app/core/image_controller.cpp" line="397"/>
         <source>Hausdorff: —
 </source>
         <translation>Hausdorff: —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="393"/>
+        <location filename="../src/app/core/image_controller.cpp" line="399"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="396"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Compute time: %1 s
 </source>
         <translation>Rekentijd: %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="443"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
-        <location filename="../src/app/core/image_controller.cpp" line="459"/>
+        <location filename="../src/app/core/image_controller.cpp" line="449"/>
+        <location filename="../src/app/core/image_controller.cpp" line="463"/>
+        <location filename="../src/app/core/image_controller.cpp" line="465"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Snelheid: %1 it/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="444"/>
-        <location filename="../src/app/core/image_controller.cpp" line="461"/>
+        <location filename="../src/app/core/image_controller.cpp" line="450"/>
+        <location filename="../src/app/core/image_controller.cpp" line="467"/>
         <source>Contour: %1 pts</source>
         <translation>Contour: %1 pt</translation>
     </message>
@@ -1907,29 +1961,38 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageSessionModel</name>
+    <message>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <source>Failed to load image: %1</source>
+        <translation>De afbeelding kon niet worden geladen: %1</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="515"/>
         <source>Auto Fit</source>
         <translation>Automatisch aanpassen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror On</source>
         <translation>Spiegelen ingeschakeld</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror Off</source>
         <translation>Spiegelen uitgeschakeld</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1113"/>
         <source>Smooth Display On</source>
         <translation>Vloeiende weergave ingeschakeld</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1114"/>
         <source>Smooth Display Off</source>
         <translation>Vloeiende weergave uitgeschakeld</translation>
     </message>
@@ -3023,13 +3086,13 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="278"/>
         <source>Downscale</source>
         <translation>Verkleining</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="519"/>
         <source>Processing</source>
         <translation>Verwerking</translation>
     </message>
@@ -3044,286 +3107,286 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>Algoritme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="124"/>
         <source>Shape</source>
         <translation>Vorm</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>Middelste muisknop: wisselen tussen rechthoek / ellips</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="127"/>
         <source>Rectangle</source>
         <translation>Rechthoek</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
         <source>Ellipse</source>
         <translation>Ellips</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="142"/>
         <source>Size</source>
         <translation>Grootte</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>Ctrl + muiswiel boven de afbeelding om de grootte van de vorm te wijzigen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="201"/>
         <source> % image width</source>
         <translation> % van de breedte van de afbeelding</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="153"/>
         <source>Width: </source>
         <translation>Breedte: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="173"/>
         <source>Height: </source>
         <translation>Hoogte: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="194"/>
         <source>Position (x,y)</source>
         <translation>Positie (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>Beweeg de cursor over de afbeelding om de positie in te stellen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="221"/>
         <source> % image height</source>
         <translation> % van de hoogte van de afbeelding</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="246"/>
         <source>Active contour modification</source>
         <translation>Aanpassing van de actieve contour</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="249"/>
         <source>Add</source>
         <translation>Toevoegen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>Linkermuisknop op de afbeelding: de vorm toevoegen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="252"/>
         <source>Subtract</source>
         <translation>Aftrekken</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>Rechtermuisknop op de afbeelding: de vorm verwijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="255"/>
         <source>Clear</source>
         <translation>Wissen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="307"/>
         <source>Gaussian Noise</source>
         <translation>Gaussische ruis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="309"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>Additieve (witte) gaussische ruis, onafhankelijk toegepast op elke pixel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="346"/>
         <source>Standard deviation.</source>
         <translation>Standaarddeviatie.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
         <source>σ: </source>
         <translation>σ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="332"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>Dichtheid of kans op impulsruis per pixel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="335"/>
         <source>d: </source>
         <translation>d: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="446"/>
         <source>White top-hat</source>
         <translation>Witte top-hat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Black top-hat</source>
         <translation>Zwarte top-hat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>λ: </source>
         <translation>λ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>κ: </source>
         <translation>κ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="423"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="436"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>Het structurerende element is een vierkant met zijn oorsprong in het midden.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="460"/>
         <source>SE size: </source>
         <translation>Grootte van het SE: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="321"/>
         <source>Impulsive Noise</source>
         <translation>Impulsruis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="287"/>
         <source>Factor: </source>
         <translation>Factor: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="323"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>Willekeurige beschadiging van pixels. Grijswaarden: zout en peper (zwarte of witte pixels). Kleur: elk kanaal kan onafhankelijk worden beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="337"/>
         <source>Speckle Noise</source>
         <translation>Speckle-ruis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="339"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>Multiplicatieve ruis die wordt toegepast op de pixelintensiteiten. Gebaseerd op een gammaverdeling (veel gebruikt om speckle in beeldvormingssystemen te modelleren).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
         <source>Mean filter</source>
         <translation>Gemiddeldefilter</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
         <source>Kernel size: </source>
         <translation>Kernelgrootte: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="376"/>
         <source>Median filter</source>
         <translation>Mediaanfilter</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="388"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Anisotrope diffusie van Perona-Malik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="407"/>
         <source>Iterations: </source>
         <translation>Iteraties: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>Function 1: </source>
         <translation>Functie 1: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 2: </source>
         <translation>Functie 2: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="415"/>
         <source>Opening</source>
         <translation>Opening</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
         <source>Closing</source>
         <translation>Sluiting</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="443"/>
         <source>Top-hat transform</source>
         <translation>Top-hat-transformatie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>Verschil tussen de invoerafbeelding en het resultaat van de opening.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>Verschil tussen het resultaat van de sluiting en de invoerafbeelding.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="512"/>
         <source>Linear</source>
         <translation>Lineair</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Edge preserving</source>
         <translation>Randbehoudend</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Math morpho</source>
         <translation>Wiskundige morfologie</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="516"/>
         <source>Noise generators</source>
         <translation>Ruisgeneratoren</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Filters</source>
         <translation>Filters</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="524"/>
         <source>Time: </source>
         <translation>Tijd: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Processing time</source>
         <translation>Verwerkingstijd</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="774"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>

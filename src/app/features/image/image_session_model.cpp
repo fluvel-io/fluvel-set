@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#include "image_session_model.hpp"
+
+#include "application_settings.hpp"
+#include "file_utils.hpp"
+#include "image_controller.hpp"
+
+#include <QFile>
+#include <QImageReader>
+#include <QJSEngine>
+
+#include <algorithm>
+
+namespace fluvel
+{
+
+namespace
+{
+
+/// A photo is reduced to this length of its long side: close to the video streams, the
+/// contour stays readable on a small screen.
+constexpr int kMaxImageSide{640};
+
+} // namespace
+
+ImageSessionModel::ImageSessionModel(QObject* parent)
+    : QObject(parent)
+    , controller_(new ImageController(ApplicationSettings::instance().imageSettings(), this))
+{
+    connectController();
+}
+
+void ImageSessionModel::setInstance(ImageSessionModel* session)
+{
+    instance_ = session;
+}
+
+ImageSessionModel* ImageSessionModel::create(QQmlEngine* /*qmlEngine*/, QJSEngine* /*jsEngine*/)
+{
+    Q_ASSERT_X(instance_, "ImageSessionModel::create", "setInstance() was not called");
+
+    // The application owns the session: the QML engine must not delete it.
+    QJSEngine::setObjectOwnership(instance_, QJSEngine::CppOwnership);
+    return instance_;
+}
+
+void ImageSessionModel::connectController()
+{
+    const auto& app = ApplicationSettings::instance();
+
+    connect(&app, &ApplicationSettings::imgSettingsChanged, controller_,
+            &ImageController::onImageSettingsChanged);
+    connect(&app, &ApplicationSettings::imgDisplaySettingsChanged, controller_,
+            &ImageController::onImageDisplaySettingsChanged);
+
+    connect(controller_, &ImageController::displayedImageReady, this,
+            &ImageSessionModel::showImage);
+
+    connect(
+        controller_, &ImageController::contourUpdated, this,
+        [this](const QVector<PointLayer>& layers)
+        {
+            layers_ = layers;
+
+            if (view_)
+                view_->setLayers(layers_);
+        },
+        Qt::QueuedConnection);
+
+    connect(controller_, &ImageController::stateChanged, this,
+            [this](WorkerState state)
+            {
+                state_ = state;
+                emit stateChanged();
+            });
+
+    connect(controller_, &ImageController::textDiagnosticsUpdated, this,
+            [this](const QString& text)
+            {
+                statsText_ = text;
+                emit statsTextChanged();
+            });
+
+    connect(controller_, &ImageController::errorOccurred, this,
+            &ImageSessionModel::setErrorMessage);
+}
+
+bool ImageSessionModel::ready() const
+{
+    return state_ != WorkerState::Uninitialized && state_ != WorkerState::Initializing;
+}
+
+bool ImageSessionModel::started() const
+{
+    return state_ == WorkerState::Running || state_ == WorkerState::Suspended ||
+           state_ == WorkerState::Finished;
+}
+
+bool ImageSessionModel::running() const
+{
+    return state_ == WorkerState::Running;
+}
+
+bool ImageSessionModel::suspended() const
+{
+    return state_ == WorkerState::Suspended;
+}
+
+QString ImageSessionModel::statsText() const
+{
+    return statsText_;
+}
+
+QString ImageSessionModel::errorMessage() const
+{
+    return errorMessage_;
+}
+
+void ImageSessionModel::setView(FrameViewItem* view)
+{
+    view_ = view;
+
+    if (view_ && !image_.isNull())
+    {
+        showImage(image_);
+        view_->setLayers(layers_);
+    }
+}
+
+void ImageSessionModel::showImage(const QImage& image)
+{
+    image_ = image;
+
+    if (!view_)
+        return;
+
+    DisplayFrame frame;
+    frame.image = image;
+    // The contour comes on its own: see contourUpdated.
+    frame.keepLayers = true;
+
+    view_->setDisplayFrame(frame);
+}
+
+QString ImageSessionModel::imageFileFilter() const
+{
+    return file_utils::buildImageFilter();
+}
+
+bool ImageSessionModel::open(const QUrl& url)
+{
+    setErrorMessage({});
+
+    if (url.isEmpty())
+        return false;
+
+    // Not a path on Android: a content URI, which QFile opens.
+    QFile file(url.isLocalFile() ? url.toLocalFile() : url.toString());
+
+    if (!file.open(QIODevice::ReadOnly))
+    {
+        setErrorMessage(tr("Failed to load image: %1").arg(file.errorString()));
+        return false;
+    }
+
+    QImageReader reader(&file);
+
+    // A photo is often stored turned, with its orientation beside.
+    reader.setAutoTransform(true);
+
+    const QSize size = reader.size();
+
+    if (size.isValid() && std::max(size.width(), size.height()) > kMaxImageSide)
+        reader.setScaledSize(size.scaled(kMaxImageSide, kMaxImageSide, Qt::KeepAspectRatio));
+
+    const QImage image = reader.read();
+
+    if (image.isNull())
+    {
+        setErrorMessage(tr("Failed to load image: %1").arg(reader.errorString()));
+        return false;
+    }
+
+    controller_->setImage(image, url.fileName());
+    return true;
+}
+
+void ImageSessionModel::setErrorMessage(const QString& message)
+{
+    if (errorMessage_ == message)
+        return;
+
+    errorMessage_ = message;
+    emit errorMessageChanged();
+}
+
+void ImageSessionModel::restart()
+{
+    controller_->restart();
+}
+
+void ImageSessionModel::togglePause()
+{
+    controller_->togglePause();
+}
+
+void ImageSessionModel::step()
+{
+    controller_->step();
+}
+
+void ImageSessionModel::converge()
+{
+    controller_->converge();
+}
+
+void ImageSessionModel::leave()
+{
+    if (running())
+        controller_->togglePause();
+}
+
+} // namespace fluvel

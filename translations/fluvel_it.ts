@@ -208,6 +208,49 @@
     </message>
 </context>
 <context>
+    <name>ImagePage</name>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <source>Back</source>
+        <translation>Indietro</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <source>Open an image</source>
+        <translation>Apri un’immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Restart</source>
+        <translation>Reimposta</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Start</source>
+        <translation>Avvia</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Resume</source>
+        <translation>Riprendi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Pause</source>
+        <translation>Pausa</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <source>Step</source>
+        <translation>Passo</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <source>Converge</source>
+        <translation>Converge</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -665,137 +708,148 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Start</source>
         <translation>Avvia</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Stop</source>
         <translation>Ferma</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
         <source>Resume</source>
         <translation>Riprendi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="587"/>
         <source>Switch camera</source>
         <translation>Cambia fotocamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="800"/>
         <source>Open a video</source>
         <translation>Apri un video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="267"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
         <source>Network stream</source>
         <translation>Flusso di rete</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="241"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="285"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Indirizzo del flusso (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="307"/>
         <source>Video file…</source>
         <translation>File video…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="268"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="312"/>
         <source>Network stream…</source>
         <translation>Flusso di rete…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="282"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="331"/>
         <source>How it works</source>
         <translation>Come funziona</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="287"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
         <source>About</source>
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
         <source>Press the start button, or open a video.</source>
         <translation>Premi il pulsante di avvio o apri un video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>No camera</source>
         <translation>Nessuna fotocamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="549"/>
         <source>Help</source>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="571"/>
         <source>View</source>
         <translation>Vista</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Camera</source>
         <translation>Fotocamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="675"/>
         <source>Playback position</source>
         <translation>Posizione di riproduzione</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="728"/>
         <source>Resume from %1?</source>
         <translation>Riprendere da %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
         <source>Start over</source>
         <translation>Ricomincia dall&apos;inizio</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="826"/>
         <source>This address is not valid.</source>
         <translation>Questo indirizzo non è valido.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>Close</source>
         <translation>Chiudi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="448"/>
         <source>Starting…</source>
         <translation>Avvio…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Save image</source>
         <translation>Salva immagine</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="141"/>
         <source>Image saved</source>
         <translation>Immagine salvata</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="317"/>
+        <source>Image…</source>
+        <translation>Immagine…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="214"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="239"/>
+        <source>Open an image</source>
+        <translation>Apri un’immagine</translation>
     </message>
 </context>
 <context>
@@ -1719,85 +1773,85 @@ R: %3  G: %4  B: %5</translation>
         <translation>L’immagine ha più di 8 bit per canale: viene convertita a 8 bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="354"/>
+        <location filename="../src/app/core/image_controller.cpp" line="360"/>
         <source>n/a</source>
         <translation>n/d</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="372"/>
+        <location filename="../src/app/core/image_controller.cpp" line="378"/>
         <source>Step: %1
 </source>
         <translation>Passo: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="373"/>
+        <location filename="../src/app/core/image_controller.cpp" line="379"/>
         <source>State: %1
 </source>
         <translation>Stato: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="376"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>Reason: %1
 </source>
         <translation>Motivo: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="384"/>
         <source>Reason: 
 </source>
         <translation>Motivo: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="388"/>
         <source>Mean in: %1
 </source>
         <translation>Media interna: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="390"/>
         <source>Mean out: %1
 </source>
         <translation>Media esterna: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="391"/>
+        <location filename="../src/app/core/image_controller.cpp" line="397"/>
         <source>Hausdorff: —
 </source>
         <translation>Hausdorff: —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="393"/>
+        <location filename="../src/app/core/image_controller.cpp" line="399"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="396"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Compute time: %1 s
 </source>
         <translation>Tempo di calcolo: %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="443"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
-        <location filename="../src/app/core/image_controller.cpp" line="459"/>
+        <location filename="../src/app/core/image_controller.cpp" line="449"/>
+        <location filename="../src/app/core/image_controller.cpp" line="463"/>
+        <location filename="../src/app/core/image_controller.cpp" line="465"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Velocità: %1 it/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="444"/>
-        <location filename="../src/app/core/image_controller.cpp" line="461"/>
+        <location filename="../src/app/core/image_controller.cpp" line="450"/>
+        <location filename="../src/app/core/image_controller.cpp" line="467"/>
         <source>Contour: %1 pts</source>
         <translation>Contorno: %1 pt</translation>
     </message>
@@ -1907,29 +1961,38 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageSessionModel</name>
+    <message>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <source>Failed to load image: %1</source>
+        <translation>Impossibile caricare l&apos;immagine: %1</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="515"/>
         <source>Auto Fit</source>
         <translation>Adattamento automatico</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror On</source>
         <translation>Specchio attivato</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror Off</source>
         <translation>Specchio disattivato</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1113"/>
         <source>Smooth Display On</source>
         <translation>Visualizzazione levigata attivata</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1114"/>
         <source>Smooth Display Off</source>
         <translation>Visualizzazione levigata disattivata</translation>
     </message>
@@ -3023,13 +3086,13 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="278"/>
         <source>Downscale</source>
         <translation>Riduzione delle dimensioni</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="519"/>
         <source>Processing</source>
         <translation>Elaborazione</translation>
     </message>
@@ -3044,286 +3107,286 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>Algoritmo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="124"/>
         <source>Shape</source>
         <translation>Forma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>Pulsante centrale del mouse: alterna rettangolo / ellisse</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="127"/>
         <source>Rectangle</source>
         <translation>Rettangolo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
         <source>Ellipse</source>
         <translation>Ellisse</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="142"/>
         <source>Size</source>
         <translation>Dimensione</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>Ctrl + rotellina del mouse sull&apos;immagine per cambiare la dimensione della forma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="201"/>
         <source> % image width</source>
         <translation>% della larghezza dell&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="153"/>
         <source>Width: </source>
         <translation>Larghezza: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="173"/>
         <source>Height: </source>
         <translation>Altezza: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="194"/>
         <source>Position (x,y)</source>
         <translation>Posizione (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>Sposta il cursore sull&apos;immagine per impostare la posizione</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="221"/>
         <source> % image height</source>
         <translation>% dell&apos;altezza dell&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="246"/>
         <source>Active contour modification</source>
         <translation>Modifica del contorno attivo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="249"/>
         <source>Add</source>
         <translation>Aggiungi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>Pulsante sinistro del mouse sull&apos;immagine: aggiungi la forma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="252"/>
         <source>Subtract</source>
         <translation>Sottrai</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>Pulsante destro del mouse sull&apos;immagine: rimuovi la forma</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="255"/>
         <source>Clear</source>
         <translation>Cancella</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="307"/>
         <source>Gaussian Noise</source>
         <translation>Rumore gaussiano</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="309"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>Rumore gaussiano additivo (bianco) applicato in modo indipendente a ogni pixel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="346"/>
         <source>Standard deviation.</source>
         <translation>Deviazione standard.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
         <source>σ: </source>
         <translation>σ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="332"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>Densità o probabilità di rumore impulsivo per pixel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="335"/>
         <source>d: </source>
         <translation>d: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="446"/>
         <source>White top-hat</source>
         <translation>Top-hat bianco</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Black top-hat</source>
         <translation>Top-hat nero</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>λ: </source>
         <translation>λ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>κ: </source>
         <translation>κ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="423"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="436"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>L&apos;elemento strutturante è un quadrato centrato sulla sua origine.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="460"/>
         <source>SE size: </source>
         <translation>Dimensione dell&apos;ES: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="321"/>
         <source>Impulsive Noise</source>
         <translation>Rumore impulsivo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="287"/>
         <source>Factor: </source>
         <translation>Fattore: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="323"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>Corruzione casuale dei pixel. Scala di grigi: sale e pepe (pixel neri o bianchi). Colore: ogni canale può essere alterato in modo indipendente.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="337"/>
         <source>Speckle Noise</source>
         <translation>Rumore speckle</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="339"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>Rumore moltiplicativo applicato alle intensità dei pixel. Basato su una distribuzione gamma (comunemente usata per modellare lo speckle nei sistemi di imaging).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
         <source>Mean filter</source>
         <translation>Filtro media</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
         <source>Kernel size: </source>
         <translation>Dimensione del kernel: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="376"/>
         <source>Median filter</source>
         <translation>Filtro mediano</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="388"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Diffusione anisotropa di Perona-Malik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="407"/>
         <source>Iterations: </source>
         <translation>Iterazioni: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>Function 1: </source>
         <translation>Funzione 1: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 2: </source>
         <translation>Funzione 2: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="415"/>
         <source>Opening</source>
         <translation>Apertura</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
         <source>Closing</source>
         <translation>Chiusura</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="443"/>
         <source>Top-hat transform</source>
         <translation>Trasformata top-hat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>Differenza tra l&apos;immagine di ingresso e il risultato dell&apos;apertura.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>Differenza tra il risultato della chiusura e l&apos;immagine di ingresso.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="512"/>
         <source>Linear</source>
         <translation>Lineare</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Edge preserving</source>
         <translation>Conservazione dei bordi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Math morpho</source>
         <translation>Morfologia matematica</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="516"/>
         <source>Noise generators</source>
         <translation>Generatori di rumore</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Filters</source>
         <translation>Filtri</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="524"/>
         <source>Time: </source>
         <translation>Tempo: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Processing time</source>
         <translation>Tempo di elaborazione</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="774"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>

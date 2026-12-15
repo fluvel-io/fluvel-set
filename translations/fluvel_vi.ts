@@ -208,6 +208,49 @@
     </message>
 </context>
 <context>
+    <name>ImagePage</name>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <source>Back</source>
+        <translation>Quay lại</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <source>Open an image</source>
+        <translation>Mở hình ảnh</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Restart</source>
+        <translation>Đặt lại</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Start</source>
+        <translation>Bắt đầu</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Resume</source>
+        <translation>Tiếp tục</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Pause</source>
+        <translation>Tạm dừng</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <source>Step</source>
+        <translation>Bước</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <source>Converge</source>
+        <translation>Hội tụ</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -665,137 +708,148 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Stop</source>
         <translation>Dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
         <source>Resume</source>
         <translation>Tiếp tục</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="587"/>
         <source>Switch camera</source>
         <translation>Đổi máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Settings</source>
         <translation>Cài đặt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="800"/>
         <source>Open a video</source>
         <translation>Mở video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="267"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
         <source>Network stream</source>
         <translation>Luồng mạng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="241"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="285"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Địa chỉ của luồng (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="307"/>
         <source>Video file…</source>
         <translation>Tệp video…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="268"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="312"/>
         <source>Network stream…</source>
         <translation>Luồng mạng…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="282"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="331"/>
         <source>How it works</source>
         <translation>Cách hoạt động</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="287"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
         <source>About</source>
         <translation>Giới thiệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
         <source>Press the start button, or open a video.</source>
         <translation>Nhấn nút bắt đầu hoặc mở một video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>No camera</source>
         <translation>Không có máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="549"/>
         <source>Help</source>
         <translation>Trợ giúp</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="571"/>
         <source>View</source>
         <translation>Xem</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Camera</source>
         <translation>Máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="675"/>
         <source>Playback position</source>
         <translation>Vị trí phát</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="728"/>
         <source>Resume from %1?</source>
         <translation>Tiếp tục từ %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
         <source>Start over</source>
         <translation>Phát lại từ đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="826"/>
         <source>This address is not valid.</source>
         <translation>Địa chỉ này không hợp lệ.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="448"/>
         <source>Starting…</source>
         <translation>Đang khởi động…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Save image</source>
         <translation>Lưu ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="141"/>
         <source>Image saved</source>
         <translation>Đã lưu ảnh</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="317"/>
+        <source>Image…</source>
+        <translation>Hình ảnh…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="214"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="239"/>
+        <source>Open an image</source>
+        <translation>Mở hình ảnh</translation>
     </message>
 </context>
 <context>
@@ -1719,85 +1773,85 @@ R: %3  G: %4  B: %5</translation>
         <translation>Ảnh có hơn 8 bit mỗi kênh: ảnh được chuyển đổi sang 8 bit.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="354"/>
+        <location filename="../src/app/core/image_controller.cpp" line="360"/>
         <source>n/a</source>
         <translation>không có</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="372"/>
+        <location filename="../src/app/core/image_controller.cpp" line="378"/>
         <source>Step: %1
 </source>
         <translation>Bước: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="373"/>
+        <location filename="../src/app/core/image_controller.cpp" line="379"/>
         <source>State: %1
 </source>
         <translation>Trạng thái: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="376"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>Reason: %1
 </source>
         <translation>Lý do: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="384"/>
         <source>Reason: 
 </source>
         <translation>Lý do: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="388"/>
         <source>Mean in: %1
 </source>
         <translation>Trung bình trong: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="390"/>
         <source>Mean out: %1
 </source>
         <translation>Trung bình ngoài: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="391"/>
+        <location filename="../src/app/core/image_controller.cpp" line="397"/>
         <source>Hausdorff: —
 </source>
         <translation>Hausdorff: —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="393"/>
+        <location filename="../src/app/core/image_controller.cpp" line="399"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="396"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Compute time: %1 s
 </source>
         <translation>Thời gian tính toán: %1 giây
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="443"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
-        <location filename="../src/app/core/image_controller.cpp" line="459"/>
+        <location filename="../src/app/core/image_controller.cpp" line="449"/>
+        <location filename="../src/app/core/image_controller.cpp" line="463"/>
+        <location filename="../src/app/core/image_controller.cpp" line="465"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Tốc độ: %1 lần lặp/giây
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="444"/>
-        <location filename="../src/app/core/image_controller.cpp" line="461"/>
+        <location filename="../src/app/core/image_controller.cpp" line="450"/>
+        <location filename="../src/app/core/image_controller.cpp" line="467"/>
         <source>Contour: %1 pts</source>
         <translation>Đường viền: %1 điểm</translation>
     </message>
@@ -1907,29 +1961,38 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageSessionModel</name>
+    <message>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <source>Failed to load image: %1</source>
+        <translation>Không thể tải ảnh: %1</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="515"/>
         <source>Auto Fit</source>
         <translation>Tự động vừa khít</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror On</source>
         <translation>Đã bật lật gương</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror Off</source>
         <translation>Đã tắt lật gương</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1113"/>
         <source>Smooth Display On</source>
         <translation>Đã bật hiển thị mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1114"/>
         <source>Smooth Display Off</source>
         <translation>Đã tắt hiển thị mượt</translation>
     </message>
@@ -3023,13 +3086,13 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="278"/>
         <source>Downscale</source>
         <translation>Thu nhỏ kích thước</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="519"/>
         <source>Processing</source>
         <translation>Xử lý</translation>
     </message>
@@ -3044,286 +3107,286 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>Thuật toán</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="124"/>
         <source>Shape</source>
         <translation>Hình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>Nút giữa chuột: chuyển đổi hình chữ nhật / elip</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="127"/>
         <source>Rectangle</source>
         <translation>Hình chữ nhật</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
         <source>Ellipse</source>
         <translation>Elip</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="142"/>
         <source>Size</source>
         <translation>Kích thước</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>Ctrl + con lăn chuột trên ảnh để thay đổi kích thước hình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="201"/>
         <source> % image width</source>
         <translation> % chiều rộng ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="153"/>
         <source>Width: </source>
         <translation>Chiều rộng: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="173"/>
         <source>Height: </source>
         <translation>Chiều cao: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="194"/>
         <source>Position (x,y)</source>
         <translation>Vị trí (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>Di chuyển con trỏ trên ảnh để đặt vị trí</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="221"/>
         <source> % image height</source>
         <translation> % chiều cao ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="246"/>
         <source>Active contour modification</source>
         <translation>Chỉnh sửa đường viền chủ động</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="249"/>
         <source>Add</source>
         <translation>Thêm</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>Nút trái chuột trên ảnh: thêm hình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="252"/>
         <source>Subtract</source>
         <translation>Trừ</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>Nút phải chuột trên ảnh: xóa hình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="255"/>
         <source>Clear</source>
         <translation>Xóa sạch</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="307"/>
         <source>Gaussian Noise</source>
         <translation>Nhiễu Gauss</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="309"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>Nhiễu Gauss cộng (trắng) được áp dụng độc lập cho từng điểm ảnh.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="346"/>
         <source>Standard deviation.</source>
         <translation>Độ lệch chuẩn.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
         <source>σ: </source>
         <translation>σ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="332"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>Mật độ hoặc xác suất nhiễu xung trên mỗi điểm ảnh.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="335"/>
         <source>d: </source>
         <translation>d: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="446"/>
         <source>White top-hat</source>
         <translation>Top-hat trắng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Black top-hat</source>
         <translation>Top-hat đen</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>λ: </source>
         <translation>λ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>κ: </source>
         <translation>κ: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="423"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="436"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>Phần tử cấu trúc là một hình vuông có tâm tại gốc của nó.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="460"/>
         <source>SE size: </source>
         <translation>Kích thước PTCT: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="321"/>
         <source>Impulsive Noise</source>
         <translation>Nhiễu xung</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="287"/>
         <source>Factor: </source>
         <translation>Hệ số: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="323"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>Làm hỏng điểm ảnh ngẫu nhiên. Thang xám: muối tiêu (điểm ảnh đen hoặc trắng). Màu: mỗi kênh có thể bị hỏng độc lập.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="337"/>
         <source>Speckle Noise</source>
         <translation>Nhiễu đốm (speckle)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="339"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>Nhiễu nhân được áp dụng cho cường độ điểm ảnh. Dựa trên phân phối gamma (thường dùng để mô hình hóa nhiễu đốm trong các hệ thống ghi hình).</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
         <source>Mean filter</source>
         <translation>Bộ lọc trung bình</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
         <source>Kernel size: </source>
         <translation>Kích thước nhân: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="376"/>
         <source>Median filter</source>
         <translation>Bộ lọc trung vị</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="388"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Khuếch tán bất đẳng hướng Perona-Malik</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="407"/>
         <source>Iterations: </source>
         <translation>Số lần lặp: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>Function 1: </source>
         <translation>Hàm 1: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 2: </source>
         <translation>Hàm 2: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="415"/>
         <source>Opening</source>
         <translation>Phép mở</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
         <source>Closing</source>
         <translation>Phép đóng</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="443"/>
         <source>Top-hat transform</source>
         <translation>Biến đổi top-hat</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>Hiệu giữa ảnh đầu vào và kết quả của phép mở.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>Hiệu giữa kết quả của phép đóng và ảnh đầu vào.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="512"/>
         <source>Linear</source>
         <translation>Tuyến tính</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Edge preserving</source>
         <translation>Bảo toàn biên</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Math morpho</source>
         <translation>Hình thái học toán học</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="516"/>
         <source>Noise generators</source>
         <translation>Bộ tạo nhiễu</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Filters</source>
         <translation>Bộ lọc</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="524"/>
         <source>Time: </source>
         <translation>Thời gian: </translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Processing time</source>
         <translation>Thời gian xử lý</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="774"/>
         <source>%1 s</source>
         <translation>%1 giây</translation>
     </message>

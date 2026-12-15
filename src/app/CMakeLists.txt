@@ -526,6 +526,8 @@ if(FLUVEL_ENABLE_QML_UI)
             ${VIDEO_DIR}/video_settings_model.hpp
             ${VIDEO_DIR}/video_display_model.cpp
             ${VIDEO_DIR}/video_display_model.hpp
+            features/image/image_session_model.cpp
+            features/image/image_session_model.hpp
         # Paths relative to this folder, as Qt recommends: they are also the paths of the
         # files in the resources of the module.
         QML_FILES
@@ -539,6 +541,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/AboutPanel.qml
             features/video/qml/HowItWorksPanel.qml
             features/video/qml/GestureView.qml
+            features/image/qml/ImagePage.qml
     )
 
     # The drawings of the "How it works" slides.
@@ -552,6 +555,7 @@ if(FLUVEL_ENABLE_QML_UI)
 
     target_include_directories(${APP_TARGET_NAME} PRIVATE
         ${UI_QML_DIR}
+        ${APP_DIR}/features/image
     )
 
     target_link_libraries(${APP_TARGET_NAME} PRIVATE

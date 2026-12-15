@@ -208,6 +208,49 @@
     </message>
 </context>
 <context>
+    <name>ImagePage</name>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="73"/>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="82"/>
+        <source>Open an image</source>
+        <translation>打开图像</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Restart</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="97"/>
+        <source>Start</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Resume</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="106"/>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <source>Step</source>
+        <translation>单步</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="132"/>
+        <source>Converge</source>
+        <translation>收敛</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/app/core/file_utils.cpp" line="29"/>
@@ -665,137 +708,148 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="696"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="538"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="587"/>
         <source>Switch camera</source>
         <translation>切换摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="625"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="512"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="561"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="201"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="751"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="800"/>
         <source>Open a video</source>
         <translation>打开视频</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="223"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="771"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="267"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
         <source>Network stream</source>
         <translation>网络流</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="241"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="285"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>流的地址（RTSP、HTTP、HLS）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="307"/>
         <source>Video file…</source>
         <translation>视频文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="268"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="312"/>
         <source>Network stream…</source>
         <translation>网络流…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="282"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="331"/>
         <source>How it works</source>
         <translation>工作原理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="287"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="336"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
         <source>Press the start button, or open a video.</source>
         <translation>请按开始按钮，或打开一个视频。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="439"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="488"/>
         <source>No camera</source>
         <translation>没有摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="500"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="549"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="522"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="571"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="555"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="604"/>
         <source>Camera</source>
         <translation>摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="626"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="675"/>
         <source>Playback position</source>
         <translation>播放位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="679"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="728"/>
         <source>Resume from %1?</source>
         <translation>从 %1 继续播放？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="689"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
         <source>Start over</source>
         <translation>从头开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="777"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="826"/>
         <source>This address is not valid.</source>
         <translation>此地址无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="483"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="399"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="448"/>
         <source>Starting…</source>
         <translation>正在启动…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>Save image</source>
         <translation>保存图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="140"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="141"/>
         <source>Image saved</source>
         <translation>图像已保存</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="317"/>
+        <source>Image…</source>
+        <translation>图像…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="214"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="239"/>
+        <source>Open an image</source>
+        <translation>打开图像</translation>
     </message>
 </context>
 <context>
@@ -1719,85 +1773,85 @@ R: %3  G: %4  B: %5</translation>
         <translation>图像每通道超过 8 位：将转换为 8 位。</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="354"/>
+        <location filename="../src/app/core/image_controller.cpp" line="360"/>
         <source>n/a</source>
         <translation>不适用</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="372"/>
+        <location filename="../src/app/core/image_controller.cpp" line="378"/>
         <source>Step: %1
 </source>
         <translation>步骤：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="373"/>
+        <location filename="../src/app/core/image_controller.cpp" line="379"/>
         <source>State: %1
 </source>
         <translation>状态：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="376"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>Reason: %1
 </source>
         <translation>原因：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="384"/>
         <source>Reason: 
 </source>
         <translation>原因：
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="388"/>
         <source>Mean in: %1
 </source>
         <translation>内部均值：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="390"/>
         <source>Mean out: %1
 </source>
         <translation>外部均值：%1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="391"/>
+        <location filename="../src/app/core/image_controller.cpp" line="397"/>
         <source>Hausdorff: —
 </source>
         <translation>豪斯多夫：—
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="393"/>
+        <location filename="../src/app/core/image_controller.cpp" line="399"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>豪斯多夫：%1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="396"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Compute time: %1 s
 </source>
         <translation>计算时间：%1 秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="443"/>
-        <location filename="../src/app/core/image_controller.cpp" line="457"/>
-        <location filename="../src/app/core/image_controller.cpp" line="459"/>
+        <location filename="../src/app/core/image_controller.cpp" line="449"/>
+        <location filename="../src/app/core/image_controller.cpp" line="463"/>
+        <location filename="../src/app/core/image_controller.cpp" line="465"/>
         <source>Speed: %1 it/s
 </source>
         <translation>速度：%1 次/秒
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="444"/>
-        <location filename="../src/app/core/image_controller.cpp" line="461"/>
+        <location filename="../src/app/core/image_controller.cpp" line="450"/>
+        <location filename="../src/app/core/image_controller.cpp" line="467"/>
         <source>Contour: %1 pts</source>
         <translation>轮廓：%1 点</translation>
     </message>
@@ -1907,29 +1961,38 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::ImageSessionModel</name>
+    <message>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="164"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="182"/>
+        <source>Failed to load image: %1</source>
+        <translation>无法加载图像：%1</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::ImageViewerWidget</name>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="511"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="515"/>
         <source>Auto Fit</source>
         <translation>自动调整</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror On</source>
         <translation>镜像已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1104"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1108"/>
         <source>Mirror Off</source>
         <translation>镜像已禁用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1109"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1113"/>
         <source>Smooth Display On</source>
         <translation>平滑显示已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1110"/>
+        <location filename="../src/app/ui/components/image_viewer_widget.cpp" line="1114"/>
         <source>Smooth Display Off</source>
         <translation>平滑显示已禁用</translation>
     </message>
@@ -3023,13 +3086,13 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="58"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="279"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="278"/>
         <source>Downscale</source>
         <translation>缩小</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/settings_dialog.cpp" line="59"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="520"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="519"/>
         <source>Processing</source>
         <translation>处理</translation>
     </message>
@@ -3044,286 +3107,286 @@ rtsp://192.168.1.110:1935/live</translation>
         <translation>算法</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="125"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="124"/>
         <source>Shape</source>
         <translation>形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="131"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
         <source>Middle mouse button: toggle rectangle / ellipse</source>
         <translation>鼠标中键：在矩形和椭圆之间切换</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="128"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="127"/>
         <source>Rectangle</source>
         <translation>矩形</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="130"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="129"/>
         <source>Ellipse</source>
         <translation>椭圆</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="142"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="144"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="143"/>
         <source>Ctrl + mouse wheel in the image to resize the shape</source>
         <translation>在图像上按住 Ctrl 并滚动鼠标滚轮可更改形状大小</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="150"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="202"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="149"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="201"/>
         <source> % image width</source>
         <translation>% 图像宽度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="154"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="153"/>
         <source>Width: </source>
         <translation>宽度：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="174"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="173"/>
         <source>Height: </source>
         <translation>高度：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="194"/>
         <source>Position (x,y)</source>
         <translation>位置 (x,y)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="195"/>
         <source>Move the cursor in the image to set the position</source>
         <translation>将光标移到图像上以设置位置</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="221"/>
         <source> % image height</source>
         <translation>% 图像高度</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="247"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="246"/>
         <source>Active contour modification</source>
         <translation>修改主动轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="249"/>
         <source>Add</source>
         <translation>添加</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="251"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="250"/>
         <source>Left mouse button in the image: add the shape</source>
         <translation>在图像上单击鼠标左键：添加形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="252"/>
         <source>Subtract</source>
         <translation>减去</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="254"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="253"/>
         <source>Right mouse button in the image: remove the shape</source>
         <translation>在图像上单击鼠标右键：移除形状</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="256"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="255"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="308"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="307"/>
         <source>Gaussian Noise</source>
         <translation>高斯噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="310"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="309"/>
         <source>Additive Gaussian (white) noise applied independently to each pixel.</source>
         <translation>逐像素独立施加的加性（白）高斯噪声。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="317"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="347"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="346"/>
         <source>Standard deviation.</source>
         <translation>标准差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="320"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="350"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="319"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="349"/>
         <source>σ: </source>
         <translation>σ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="332"/>
         <source>Density or probability of impulse noise per pixel.</source>
         <translation>每个像素的脉冲噪声密度或概率。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="336"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="335"/>
         <source>d: </source>
         <translation>d：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="446"/>
         <source>White top-hat</source>
         <translation>白顶帽</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
         <source>Black top-hat</source>
         <translation>黑顶帽</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
         <source>λ: </source>
         <translation>λ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="409"/>
         <source>κ: </source>
         <translation>κ：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="424"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="437"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="456"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="423"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="436"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="455"/>
         <source>The structuring element is a square centered at its origin.</source>
         <translation>结构元素是以其原点为中心的正方形。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="427"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="440"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="461"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="426"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="439"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="460"/>
         <source>SE size: </source>
         <translation>结构元素大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="322"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="321"/>
         <source>Impulsive Noise</source>
         <translation>脉冲噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="288"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="287"/>
         <source>Factor: </source>
         <translation>系数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="324"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="323"/>
         <source>Random pixel corruption. Grayscale: salt &amp; pepper (black or white pixels). Color: each channel can be independently corrupted.</source>
         <translation>随机破坏像素。灰度图：椒盐噪声（黑色或白色像素）。彩色图：每个通道可被独立破坏。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="338"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="337"/>
         <source>Speckle Noise</source>
         <translation>斑点噪声</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="340"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="339"/>
         <source>Multiplicative noise applied to pixel intensities. Based on a gamma distribution (commonly used to model speckle in imaging systems).</source>
         <translation>作用于像素强度的乘性噪声。基于伽马分布（常用于对成像系统中的斑点进行建模）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="363"/>
         <source>Mean filter</source>
         <translation>均值滤波</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="373"/>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="387"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="372"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="386"/>
         <source>Kernel size: </source>
         <translation>核大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="377"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="376"/>
         <source>Median filter</source>
         <translation>中值滤波</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="389"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="388"/>
         <source>Perona-Malik anisotropic diffusion</source>
         <translation>Perona-Malik 各向异性扩散</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="408"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="407"/>
         <source>Iterations: </source>
         <translation>迭代次数：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="410"/>
         <source>Function 1: </source>
         <translation>函数 1：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="412"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="411"/>
         <source>Function 2: </source>
         <translation>函数 2：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="416"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="415"/>
         <source>Opening</source>
         <translation>开运算</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="429"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="428"/>
         <source>Closing</source>
         <translation>闭运算</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="444"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="443"/>
         <source>Top-hat transform</source>
         <translation>顶帽变换</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="448"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="447"/>
         <source>Difference between the input image and the opened result.</source>
         <translation>输入图像与开运算结果之间的差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="450"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="449"/>
         <source>Difference between the closed result and the input image.</source>
         <translation>闭运算结果与输入图像之间的差。</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="512"/>
         <source>Linear</source>
         <translation>线性</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="513"/>
         <source>Edge preserving</source>
         <translation>保持边缘</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="515"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="514"/>
         <source>Math morpho</source>
         <translation>数学形态学</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="516"/>
         <source>Noise generators</source>
         <translation>噪声生成器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="518"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="517"/>
         <source>Filters</source>
         <translation>滤波器</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="524"/>
         <source>Time: </source>
         <translation>时间：</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="526"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="525"/>
         <source>Processing time</source>
         <translation>处理时间</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="770"/>
+        <location filename="../src/app/ui/windows/settings_dialog.cpp" line="774"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>

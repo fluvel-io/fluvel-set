@@ -28,6 +28,7 @@ Item {
     signal requestDisplay
     signal requestHowItWorks
     signal requestAbout
+    signal requestImage
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
@@ -203,6 +204,49 @@ Item {
         onAccepted: VideoSession.openMedia(selectedFile)
     }
 
+    function chooseImage() {
+        imageDialog.open();
+    }
+
+    FileDialog {
+        id: imageDialog
+
+        title: qsTr("Open an image")
+        nameFilters: [ImageSession.imageFileFilter()]
+        onAccepted: {
+            if (ImageSession.open(selectedFile))
+                page.requestImage();
+            else
+                imageError.open();
+        }
+    }
+
+    Controls.Dialog {
+        id: imageError
+
+        Material.theme: Material.Dark
+        Material.accent: page.Material.accent
+
+        parent: Controls.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 24)
+        modal: true
+        // The default veil of the dark theme is a light one.
+        Controls.Overlay.modal: Rectangle {
+            color: "#99000000"
+        }
+        title: qsTr("Open an image")
+        standardButtons: Controls.Dialog.Ok
+
+        Controls.Label {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            text: ImageSession.errorMessage
+            wrapMode: Text.WordWrap
+        }
+    }
+
     // Dialogs of Qt Quick Controls: those of Kirigami keep the colors of the theme of the user.
     // They are shown over the video, hence dark.
     Controls.Dialog {
@@ -267,6 +311,11 @@ Item {
         Controls.MenuItem {
             text: qsTr("Network stream…")
             onTriggered: streamDialog.open()
+        }
+
+        Controls.MenuItem {
+            text: qsTr("Image…")
+            onTriggered: page.chooseImage()
         }
     }
 

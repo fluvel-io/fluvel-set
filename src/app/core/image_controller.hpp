@@ -69,6 +69,9 @@ public:
      */
     void loadImage(const QString& path);
 
+    /// Takes an image already decoded as the input, e.g. from a content URI.
+    void setImage(const QImage& image, const QString& name);
+
     /**
      * @brief Update processing configuration.
      */
