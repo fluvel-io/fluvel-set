@@ -11,6 +11,8 @@
 #include <QString>
 #include <QTimer>
 
+#include <optional>
+
 class QComboBox;
 class QCompleter;
 class QLabel;
@@ -31,6 +33,7 @@ class StyledToolButton;
 class AudioVolumeController;
 class TimelineSlider;
 class MediaVideoSource;
+class ResumePromptWidget;
 class VideoController;
 
 /**
@@ -55,6 +58,17 @@ public:
      * @param controller Controller of the video session.
      */
     void bind(VideoController* controller, QWidget* dialogParent);
+
+    /**
+     * @brief Sets the panel that asks to resume a video in full screen.
+     *
+     * In a window, the question is a dialog; in full screen, it is this panel, shown over the
+     * video, which fits with the rest of the player. It is not owned.
+     */
+    void setFullscreenResumePrompt(ResumePromptWidget* prompt);
+
+    /// Tells the panel that the window enters or leaves the full screen.
+    void setFullscreen(bool fullscreen);
 
     /// Applies the saved volume and mute state to the widgets and to the controller.
     void applyInitialAudioSettings();
@@ -132,6 +146,8 @@ private:
     void onMediaInfoChanged(const MediaInfo& info);
     void onPlaybackStateChanged(QMediaPlayer::PlaybackState state);
     void onResumeAvailable(qint64 positionMs);
+    void showResumeMessageBox(qint64 positionMs);
+    void dismissResumePrompt();
     void onPlaybackPositionChanged(qint64 pos);
     void updatePlayPauseButton(bool paused);
     void toggleTimeDisplayMode();
@@ -146,6 +162,11 @@ private:
     VideoController* controller_{nullptr};
     MediaVideoSource* media_{nullptr};
     QWidget* dialogParent_{nullptr};
+
+    // The question to resume a video: a dialog in a window, a panel over the video in full screen.
+    ResumePromptWidget* resumePrompt_{nullptr};
+    bool fullscreen_{false};
+    std::optional<qint64> pendingResume_; ///< Offer shown by the panel, not answered yet.
 
     // Configuration widget: file and URL.
     QWidget* configWidget_{nullptr};

@@ -12,6 +12,7 @@
 #include "frame_rendering_utils.hpp"
 #include "fullscreen_behavior.hpp"
 #include "fullscreen_video_control_bar.hpp"
+#include "resume_prompt_widget.hpp"
 #include "icon_loader.hpp"
 #include "interaction_set.hpp"
 #include "pan_behavior.hpp"
@@ -304,6 +305,11 @@ void VideoWindow::setupView()
         fullscreenBar_->addSourceControls(panel->fullscreenControls());
 
     fullscreenBar_->startStopButton()->setIcon(startIconLight_);
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    resumePrompt_ = new ResumePromptWidget(imageViewer_);
+    mediaPanel_->setFullscreenResumePrompt(resumePrompt_);
+#endif
 
     fullscreenOpacity_ = new QGraphicsOpacityEffect(fullscreenBar_);
     fullscreenOpacity_->setOpacity(0.0);
@@ -1261,6 +1267,10 @@ void VideoWindow::enterFullscreen()
     positionFullscreenBar();
 
     isFullScreen_ = true;
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    mediaPanel_->setFullscreen(true);
+#endif
 }
 
 void VideoWindow::leaveFullscreen()
@@ -1276,6 +1286,10 @@ void VideoWindow::leaveFullscreen()
     statusBar()->show();
 
     isFullScreen_ = false;
+
+#ifdef FLUVEL_ENABLE_MEDIA_SOURCE
+    mediaPanel_->setFullscreen(false);
+#endif
 }
 
 void VideoWindow::positionFullscreenBar()

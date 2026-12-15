@@ -58,6 +58,7 @@ class ImageViewerWidget;
 class TimelineSlider;
 class AudioVolumeSlider;
 class FullscreenVideoControlBar;
+class ResumePromptWidget;
 class ClickableLabel;
 class AnimatedPushButton;
 class PreferencesDialog;
@@ -298,6 +299,9 @@ private:
     bool isFullScreen_{false};
 
     FullscreenVideoControlBar* fullscreenBar_{nullptr};
+
+    /// Question to resume a video, shown over the video in full screen.
+    ResumePromptWidget* resumePrompt_{nullptr};
     QGraphicsOpacityEffect* fullscreenOpacity_{nullptr};
 
     QPropertyAnimation* showAnimation_{nullptr};

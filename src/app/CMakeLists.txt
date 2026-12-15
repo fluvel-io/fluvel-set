@@ -370,6 +370,8 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     )
 
     list(APPEND app_widgets_src
+        ${VIDEO_DIR}/resume_prompt_widget.cpp
+        ${VIDEO_DIR}/resume_prompt_widget.hpp
         ${VIDEO_DIR}/video_window.cpp
         ${VIDEO_DIR}/video_window.hpp
         ${VIDEO_DIR}/video_settings_dialog.cpp

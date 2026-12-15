@@ -12,6 +12,7 @@
 #include "font_scale.hpp"
 #include "icon_loader.hpp"
 #include "media_video_source.hpp"
+#include "resume_prompt_widget.hpp"
 #include "styled_tool_button.hpp"
 #include "time_utils.hpp"
 #include "timeline_slider.hpp"
@@ -547,6 +548,8 @@ void MediaSourcePanel::onStreamingStarted(const StreamingInfo& info)
 
 void MediaSourcePanel::onStreamingStopped()
 {
+    dismissResumePrompt();
+
     mediaInfo_ = {};
     updateDurationLabel();
 
@@ -609,6 +612,8 @@ void MediaSourcePanel::openMediaFile(const QString& filename)
 
 void MediaSourcePanel::onSourceStarting()
 {
+    dismissResumePrompt();
+
     mediaInfo_ = {};
     sourceFailed_ = false;
 }
@@ -891,10 +896,66 @@ void MediaSourcePanel::onPlaybackStateChanged(QMediaPlayer::PlaybackState state)
     }
 }
 
+void MediaSourcePanel::setFullscreenResumePrompt(ResumePromptWidget* prompt)
+{
+    resumePrompt_ = prompt;
+
+    connect(prompt, &ResumePromptWidget::accepted, this,
+            [this]
+            {
+                pendingResume_.reset();
+                media_->acceptResume();
+            });
+
+    connect(prompt, &ResumePromptWidget::declined, this,
+            [this]
+            {
+                pendingResume_.reset();
+                media_->declineResume();
+            });
+}
+
+void MediaSourcePanel::setFullscreen(bool fullscreen)
+{
+    fullscreen_ = fullscreen;
+
+    // The panel goes with the full screen: the question is asked again with the dialog.
+    if (!fullscreen && pendingResume_)
+    {
+        const qint64 positionMs = *pendingResume_;
+
+        dismissResumePrompt();
+        showResumeMessageBox(positionMs);
+    }
+}
+
+void MediaSourcePanel::dismissResumePrompt()
+{
+    if (!pendingResume_)
+        return;
+
+    pendingResume_.reset();
+    resumePrompt_->dismiss();
+}
+
 void MediaSourcePanel::onResumeAvailable(qint64 positionMs)
 {
     assert(controller_);
 
+    if (fullscreen_ && resumePrompt_)
+    {
+        pendingResume_ = positionMs;
+
+        resumePrompt_->ask(tr("Resume from %1?").arg(time_utils::formatDuration(positionMs)),
+                           tr("Resume"), tr("Start over"));
+        return;
+    }
+
+    showResumeMessageBox(positionMs);
+}
+
+void MediaSourcePanel::showResumeMessageBox(qint64 positionMs)
+{
     auto* box = new QMessageBox(QMessageBox::Question, tr("Resume playback"),
                                 tr("Resume from %1?").arg(time_utils::formatDuration(positionMs)),
                                 QMessageBox::NoButton, dialogParent_);
