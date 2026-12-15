@@ -295,7 +295,22 @@ struct ViewConfig
     /// Limit of the brightness and contrast adjustments (they go from -limit to +limit).
     static constexpr int kAdjustmentLimit{100};
 
+#ifdef FLUVEL_PLATFORM_MOBILE
+    /// A phone knows which of its cameras faces the user: the mirror can follow it.
+    static constexpr bool kMirrorAutoAvailable{true};
+#else
+    static constexpr bool kMirrorAutoAvailable{false};
+#endif
+
+    /// By default, the mirror follows the camera where it is available (see mirrorAuto).
+    static constexpr bool kDefaultMirrorAuto{kMirrorAutoAvailable};
+
     bool mirrorMode{kDefaultOptionDisabled};
+
+    /// The mirror is applied to the front camera only, and mirrorMode is not used. The QML
+    /// video session only: the widgets user interface does not use it.
+    bool mirrorAuto{kDefaultMirrorAuto};
+
     bool smoothDisplay{kDefaultSmoothDisplay};
 
     /// Brightness added to the displayed image (0 = unchanged). Screen only, not saved.

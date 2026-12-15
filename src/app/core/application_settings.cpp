@@ -470,6 +470,8 @@ void ApplicationSettings::saveDisplay(Session session, const DisplayConfig& disp
 
     settings.setValue("display/mirror_mode", displayConfig.view.mirrorMode);
 
+    settings.setValue("display/mirror_auto", displayConfig.view.mirrorAuto);
+
     settings.setValue("display/smooth_display", displayConfig.view.smoothDisplay);
 }
 
@@ -738,6 +740,9 @@ void ApplicationSettings::loadDisplay(Session session, DisplayConfig& displayCon
 
     displayConfig.view.mirrorMode =
         settings.value("display/mirror_mode", ViewConfig::kDefaultOptionDisabled).toBool();
+
+    displayConfig.view.mirrorAuto =
+        settings.value("display/mirror_auto", ViewConfig::kDefaultMirrorAuto).toBool();
 
     displayConfig.view.smoothDisplay =
         settings.value("display/smooth_display", ViewConfig::kDefaultSmoothDisplay).toBool();

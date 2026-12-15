@@ -170,9 +170,25 @@ Controls.Page {
                     onMoved: VideoDisplay.contourThickness = value
                 }
 
+                // Where the side of the cameras is known: automatic, on or off.
+                Controls.ComboBox {
+                    Material.accent: page.sliderColor
+                    implicitContentWidthPolicy: Controls.ComboBox.WidestText
+                    Kirigami.FormData.label: qsTr("Selfie Mirror")
+                    visible: !page.stillImage && VideoDisplay.mirrorAutoAvailable
+                    model: [qsTr("Auto"), qsTr("On"), qsTr("Off")]
+                    currentIndex: VideoDisplay.mirrorAuto ? 0 : (VideoDisplay.mirrored ? 1 : 2)
+                    onActivated: index => {
+                        VideoDisplay.mirrorAuto = index === 0;
+
+                        if (index !== 0)
+                            VideoDisplay.mirrored = index === 1;
+                    }
+                }
+
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Selfie Mirror")
-                    visible: !page.stillImage
+                    visible: !page.stillImage && !VideoDisplay.mirrorAutoAvailable
                     checked: VideoDisplay.mirrored
                     onToggled: VideoDisplay.mirrored = checked
                 }

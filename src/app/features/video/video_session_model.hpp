@@ -63,6 +63,7 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(qint64 resumeOffer READ resumeOffer NOTIFY resumeOfferChanged)
     Q_PROPERTY(bool canStart READ canStart NOTIFY canStartChanged)
     Q_PROPERTY(bool automaticStart READ automaticStart NOTIFY stateChanged)
+    Q_PROPERTY(bool frontCamera READ frontCamera NOTIFY frontCameraChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
     Q_PROPERTY(QString statsText READ statsText NOTIFY statsTextChanged)
 
@@ -128,6 +129,12 @@ public:
     [[nodiscard]] bool automaticStart() const noexcept
     {
         return automaticStart_;
+    }
+
+    /// True when the stream shown comes from a camera that faces the user (a phone's front camera).
+    [[nodiscard]] bool frontCamera() const noexcept
+    {
+        return frontCamera_;
     }
     [[nodiscard]] QString errorMessage() const;
     [[nodiscard]] QString statsText() const;
@@ -196,6 +203,7 @@ signals:
     void cameraIndexChanged();
     void mediaUrlChanged();
     void stateChanged();
+    void frontCameraChanged();
     void pausedChanged();
     void mediaTimelineChanged();
     void positionChanged();
@@ -214,6 +222,7 @@ private:
     void refreshCameras();
     void setState(State state);
     void startSource(bool automatic);
+    void updateFrontCamera();
     void setErrorMessage(const QString& message);
     void setPaused(bool paused);
     void setTimeline(bool seekable, qint64 durationMs);
@@ -231,7 +240,9 @@ private:
     Source source_{Source::Camera};
     QList<QByteArray> cameraIds_;
     QStringList cameraNames_;
+    QList<bool> cameraFront_; ///< For each camera, whether it faces the user.
     int cameraIndex_{-1};
+    bool frontCamera_{false};
     QUrl mediaUrl_;
 
     State state_{State::Stopped};

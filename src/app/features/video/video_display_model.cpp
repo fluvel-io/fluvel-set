@@ -178,6 +178,26 @@ void VideoDisplayModel::setMirrored(bool mirrored)
             });
 }
 
+bool VideoDisplayModel::mirrorAuto() const
+{
+    return display().view.mirrorAuto;
+}
+
+void VideoDisplayModel::setMirrorAuto(bool automatic)
+{
+    if (automatic != mirrorAuto())
+        editDisplay(
+            [automatic](DisplayConfig& c)
+            {
+                c.view.mirrorAuto = automatic;
+            });
+}
+
+bool VideoDisplayModel::mirrorAutoAvailable() const
+{
+    return ViewConfig::kMirrorAutoAvailable;
+}
+
 bool VideoDisplayModel::smoothDisplay() const
 {
     return display().view.smoothDisplay;

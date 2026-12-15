@@ -40,6 +40,8 @@ class VideoDisplayModel : public QObject
     Q_PROPERTY(int contourThicknessLimit READ contourThicknessLimit CONSTANT)
 
     Q_PROPERTY(bool mirrored READ mirrored WRITE setMirrored NOTIFY changed)
+    Q_PROPERTY(bool mirrorAuto READ mirrorAuto WRITE setMirrorAuto NOTIFY changed)
+    Q_PROPERTY(bool mirrorAutoAvailable READ mirrorAutoAvailable CONSTANT)
     Q_PROPERTY(bool smoothDisplay READ smoothDisplay WRITE setSmoothDisplay NOTIFY changed)
     Q_PROPERTY(int brightness READ brightness WRITE setBrightness NOTIFY changed)
     Q_PROPERTY(int contrast READ contrast WRITE setContrast NOTIFY changed)
@@ -73,6 +75,13 @@ public:
 
     [[nodiscard]] bool mirrored() const;
     void setMirrored(bool mirrored);
+
+    /// The mirror follows the camera: only the front camera of a phone is mirrored.
+    [[nodiscard]] bool mirrorAuto() const;
+    void setMirrorAuto(bool automatic);
+
+    /// False where the cameras have no known side (a computer): the choice is on or off.
+    [[nodiscard]] bool mirrorAutoAvailable() const;
     [[nodiscard]] bool smoothDisplay() const;
     void setSmoothDisplay(bool enabled);
     [[nodiscard]] int brightness() const;

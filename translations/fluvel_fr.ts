@@ -57,6 +57,21 @@
 <context>
     <name>DisplayPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <source>On</source>
+        <translation>Activé</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="179"/>
+        <source>Off</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="44"/>
         <source>View</source>
         <translation>Vue</translation>
@@ -89,37 +104,38 @@
         <translation>Contour interne</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="174"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="190"/>
         <source>Selfie Mirror</source>
         <translation>Effet miroir</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="181"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="197"/>
         <source>Smooth Display</source>
         <translation>Affichage lissé</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="187"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="203"/>
         <source>Overlay</source>
         <translation>Informations</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="194"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="210"/>
         <source>Brightness</source>
         <translation>Luminosité</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="204"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="220"/>
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="213"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="229"/>
         <source>Auto contrast</source>
         <translation>Contraste auto</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/DisplayPanel.qml" line="235"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
@@ -230,62 +246,62 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="141"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="169"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="175"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="288"/>
         <source>Open an image</source>
         <translation>Ouvrir une image</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="211"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="200"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="200"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="218"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="240"/>
         <source>Step</source>
         <translation>Étape</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="226"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="255"/>
         <source>Converge</source>
         <translation>Convergence</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="153"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="181"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="165"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="193"/>
         <source>View</source>
         <translation>Vue</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="85"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="113"/>
         <source>Image saved</source>
         <translation>Image enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="234"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="277"/>
         <source>Save image</source>
         <translation>Enregistrer l’image</translation>
     </message>
@@ -748,146 +764,146 @@ R : %3  G : %4  B : %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="779"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="779"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="814"/>
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="635"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="755"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="607"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="642"/>
         <source>Switch camera</source>
         <translation>Changer de caméra</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="635"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="670"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="582"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="617"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="205"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="810"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="225"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="845"/>
         <source>Open a video</source>
         <translation>Ouvrir une vidéo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="270"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="830"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="298"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="865"/>
         <source>Network stream</source>
         <translation>Flux réseau</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="288"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="318"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Adresse du flux (RTSP, HTTP, HLS) :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="310"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="340"/>
         <source>Video file…</source>
         <translation>Fichier vidéo…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="315"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="345"/>
         <source>Network stream…</source>
         <translation>Flux réseau…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="334"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
         <source>How it works</source>
         <translation>Comment ça marche</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="339"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="369"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="458"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="493"/>
         <source>Press the start button, or open a video.</source>
         <translation>Appuyez sur le bouton de démarrage, ou ouvrez une vidéo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="497"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="532"/>
         <source>No camera</source>
         <translation>Aucune caméra</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="558"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="593"/>
         <source>Help</source>
         <translation>Aide</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="592"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="627"/>
         <source>View</source>
         <translation>Vue</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="685"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Playback position</source>
         <translation>Position de lecture</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="773"/>
         <source>Resume from %1?</source>
         <translation>Reprendre à %1 ?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="748"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="783"/>
         <source>Start over</source>
         <translation>Depuis le début</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="836"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="871"/>
         <source>This address is not valid.</source>
         <translation>Cette adresse n’est pas valide.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="541"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="576"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="457"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="492"/>
         <source>Starting…</source>
         <translation>Démarrage…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="624"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="659"/>
         <source>Save image</source>
         <translation>Enregistrer l’image</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="151"/>
         <source>Image saved</source>
         <translation>Image enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="320"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="350"/>
         <source>Image…</source>
         <translation>Image…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="217"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="242"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="270"/>
         <source>Open an image</source>
         <translation>Ouvrir une image</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="570"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="605"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
@@ -1535,13 +1551,13 @@ R : %3  G : %4  B : %5</translation>
     </message>
     <message>
         <location filename="../src/app/ui/components/color_selector_widget.cpp" line="38"/>
-        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="79"/>
-        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="110"/>
+        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="80"/>
+        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="111"/>
         <source>Custom</source>
         <translation>Personnalisé</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/color_selector_widget.cpp" line="75"/>
         <source>Custom color selection</source>
         <translation>Sélection de couleurs personnalisées</translation>
     </message>
@@ -2046,58 +2062,58 @@ R : %3  G : %4  B : %5</translation>
     <name>fluvel::ImageWindow</name>
     <message>
         <location filename="../src/app/ui/windows/image_window.cpp" line="109"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1107"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1110"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="110"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1109"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="111"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1112"/>
         <source>Run the active contour.</source>
         <translation>Lancer le contour actif.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="113"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1124"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="114"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1127"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="117"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1126"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="118"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1129"/>
         <source>Resume the active contour execution.</source>
         <translation>Reprendre l’exécution du contour actif.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="120"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1133"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="121"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1136"/>
         <source>Step</source>
         <translation>Étape</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="121"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1135"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="123"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1138"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Avancer le contour actif d’une itération.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="132"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1141"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="134"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1144"/>
         <source>Converge</source>
         <translation>Convergence</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="133"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1144"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="136"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1147"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Aller jusqu’à la fin sans afficher les étapes intermédiaires.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="203"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="206"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -2106,189 +2122,189 @@ or choose File → Open</source>
 ou choisissez Fichier → Ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="264"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="267"/>
         <source>&amp;Image</source>
         <translation>&amp;Image</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="268"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="273"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
         <source>Switch to the image session.</source>
         <translation>Basculer vers la session image.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
         <source>Vo&amp;lume</source>
         <translation>Vo&amp;lume</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="294"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Maj+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="295"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="298"/>
         <source>Open a volume session.</source>
         <translation>Ouvrir une session volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="298"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="301"/>
         <source>&amp;Quit</source>
         <translation>&amp;Quitter</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="306"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
         <source>&amp;Open...</source>
         <translation>&amp;Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="360"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="363"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analyse</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="320"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="323"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="325"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="328"/>
         <source>&amp;Histogram</source>
         <translation>&amp;Histogramme</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="326"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="329"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>Affiche l’histogramme de l’image affichée.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="327"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="330"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="332"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="335"/>
         <source>&amp;About</source>
         <translation>&amp;À propos</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="414"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="417"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>Démarrer l’enregistrement automatiquement au début du traitement.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="905"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="908"/>
         <source>Image</source>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="309"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="312"/>
         <source>Supported image formats: %1</source>
         <translation>Formats d’image pris en charge : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="279"/>
         <source>&amp;Video</source>
         <translation>&amp;Vidéo</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="278"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="281"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="289"/>
         <source>Open a video session.</source>
         <translation>Ouvrir une session vidéo.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="358"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="361"/>
         <source>Clear recent files</source>
         <translation>Effacer les fichiers récents</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="333"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="336"/>
         <source>Application information, license and home page.</source>
         <translation>Informations sur l’application, licence et page d’accueil.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="343"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="346"/>
         <source>&amp;Session</source>
         <translation>&amp;Session</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="354"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="357"/>
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="364"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="367"/>
         <source>&amp;Help</source>
         <translation>Ai&amp;de</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="727"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="730"/>
         <source>Open Image</source>
         <translation>Ouvrir une image</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="984"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="987"/>
         <source>Information</source>
         <translation>Information</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="884"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="887"/>
         <source>Opened image: %1</source>
         <translation>Image ouverte : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="929"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="932"/>
         <source>Gray</source>
         <translation>Niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1101"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1104"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1103"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1106"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Redémarrer le contour actif depuis son état initial.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="153"/>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1118"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="156"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1121"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="1120"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="1123"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Mettre en pause et afficher l’état actuel.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="977"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="980"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="584"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="587"/>
         <source>No segmentation available.</source>
         <translation>Aucune segmentation disponible.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="316"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="319"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Comparer des masques...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="318"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="321"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>Compare deux masques (par exemple une segmentation et une référence) avec le coefficient de Dice et les distances entre leurs contours.</translation>
     </message>
@@ -2406,85 +2422,85 @@ ou choisissez Fichier → Ouvrir</translation>
     </message>
     <message>
         <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="88"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="440"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="442"/>
         <source>No file. Drop one here or click Open...</source>
         <translation>Aucun fichier. Dépose-en un ici ou clique sur Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="148"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="149"/>
         <source>Mask %1</source>
         <translation>Masque %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="159"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="484"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="160"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="486"/>
         <source>Compare</source>
         <translation>Comparer</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="179"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="181"/>
         <source>Duration of the computation.</source>
         <translation>Durée du calcul.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="182"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="184"/>
         <source>Dice coefficient:</source>
         <translation>Coefficient de Dice :</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="183"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="185"/>
         <source>Jaccard index:</source>
         <translation>Indice de Jaccard :</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="187"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="189"/>
         <source>Overlap</source>
         <translation>Recouvrement</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="191"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="193"/>
         <source>Hausdorff distance:</source>
         <translation>Distance de Hausdorff :</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="192"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="194"/>
         <source>Hausdorff distance (95 %):</source>
         <translation>Distance de Hausdorff (95 %) :</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="194"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="196"/>
         <source>Time:</source>
         <translation>Temps :</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="363"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="365"/>
         <source>Open mask %1</source>
         <translation>Ouvrir le masque %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="429"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="431"/>
         <source>The masks do not match</source>
         <translation>Les masques ne correspondent pas</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="430"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="432"/>
         <source>%1 cannot be compared with the other mask:
 %2</source>
         <translation>%1 ne peut pas être comparé à l’autre masque :
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="415"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="417"/>
         <source>The masks must have the same voxel spacing.</source>
         <translation>Les masques doivent avoir le même espacement de voxels.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="418"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="420"/>
         <source>The masks must have the same orientation.</source>
         <translation>Les masques doivent avoir la même orientation.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="421"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="423"/>
         <source>The masks do not start at the same position in space.</source>
         <translation>Les masques ne commencent pas à la même position dans l’espace.</translation>
     </message>
@@ -2494,33 +2510,33 @@ ou choisissez Fichier → Ouvrir</translation>
         <translation>Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="267"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="269"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="466"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="468"/>
         <source>Computing...</source>
         <translation>Calcul en cours...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="228"/>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="512"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="230"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="514"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="110"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="111"/>
         <source>Recent masks</source>
         <translation>Masques récents</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="117"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="118"/>
         <source>No recent mask</source>
         <translation>Aucun masque récent</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="121"/>
+        <location filename="../src/app/ui/windows/mask_comparison_window_base.cpp" line="122"/>
         <source>Clear recent files</source>
         <translation>Effacer les fichiers récents</translation>
     </message>
@@ -2546,17 +2562,17 @@ ou choisissez Fichier → Ouvrir</translation>
 <context>
     <name>fluvel::MediaSourcePanel</name>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="67"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="68"/>
         <source>Open...</source>
         <translation>Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="70"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="72"/>
         <source>Select a local video file.</source>
         <translation>Sélectionnez un fichier vidéo local.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="87"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="89"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2587,85 +2603,88 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="445"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="447"/>
         <source>File / URL</source>
         <translation>Fichier / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="529"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="531"/>
         <source>Opened video: %1</source>
         <translation>Vidéo ouverte : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="580"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="592"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="599"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="584"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="596"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="603"/>
         <source>Open Video File</source>
         <translation>Ouvrir un fichier vidéo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="600"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="604"/>
         <source>Unsupported video format: %1</source>
         <translation>Format vidéo non pris en charge : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="743"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1000"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="749"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1062"/>
         <source>Volume %1%</source>
         <translation>Volume : %1 %</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="774"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="780"/>
         <source>Clear source history</source>
         <translation>Effacer l&apos;historique des sources</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="881"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="887"/>
         <source>Play</source>
         <translation>Lecture</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="885"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="891"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="897"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="959"/>
         <source>Resume playback</source>
         <translation>Reprendre la lecture</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="898"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="949"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="960"/>
         <source>Resume from %1?</source>
         <translation>Reprendre à %1 ?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="903"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="965"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="904"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="966"/>
         <source>Start over</source>
         <translation>Depuis le début</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
         <source>Muted</source>
         <translation>Son coupé</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1015"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
         <source>Unmuted</source>
         <translation>Son réactivé</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1041"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1103"/>
         <source>Volume: %1%</source>
         <translation>Volume : %1 %</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="558"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="562"/>
         <source>Media error</source>
         <translation>Erreur multimédia</translation>
     </message>
@@ -3507,32 +3526,32 @@ Contour : %7 pts</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="158"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="159"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>Aucun flux stable n’a été obtenu en %1 s.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="164"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="165"/>
         <source>The video stream was lost.</source>
         <translation>Le flux vidéo a été perdu.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
         <source>Front camera</source>
         <translation>Caméra avant</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="354"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="356"/>
         <source>Front camera %1</source>
         <translation>Caméra avant %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
         <source>Rear camera</source>
         <translation>Caméra arrière</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="359"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="361"/>
         <source>Rear camera %1</source>
         <translation>Caméra arrière %1</translation>
     </message>
@@ -3583,27 +3602,27 @@ Contour : %7 pts</translation>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="226"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="174"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="175"/>
         <source>Source: </source>
         <translation>Source : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="184"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="185"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Sélectionnez une caméra, un fichier vidéo ou un flux réseau.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="228"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Redémarrer la source active avec la configuration sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="295"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="296"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -3612,17 +3631,17 @@ or click Open...</source>
 ou cliquez sur Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="978"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="984"/>
         <source>Started</source>
         <translation>Démarré</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1027"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
         <source>Stopped</source>
         <translation>Arrêté</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1046"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1052"/>
         <source>Source: %1
 
 %2</source>
@@ -3631,69 +3650,69 @@ ou cliquez sur Ouvrir...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1109"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1115"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1110"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1116"/>
         <source>Start selected source.</source>
         <translation>Démarrer la source sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1121"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1133"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1127"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1139"/>
         <source>Stop active source.</source>
         <translation>Arrêter la source active.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="994"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1211"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1000"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1217"/>
         <source>Video</source>
         <translation>Vidéo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1057"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
         <source>Source startup failed</source>
         <translation>Échec du démarrage de la source</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1058"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1064"/>
         <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Aucun flux stable n’a été obtenu en %1 secondes.
 La source est peut-être indisponible ou ne répond pas.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1075"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1081"/>
         <source>Source stream lost</source>
         <translation>Flux de la source perdu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1076"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1082"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Aucune image valide n’a été reçue depuis %1 secondes.
 Le flux de la source est peut-être bloqué ou devenu indisponible.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1120"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1132"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1126"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1138"/>
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1142"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1148"/>
         <source>Starting...</source>
         <translation>Démarrage…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1143"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1149"/>
         <source>Camera startup in progress.</source>
         <translation>Démarrage de la caméra en cours.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="700"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="706"/>
         <source>No segmentation available.</source>
         <translation>Aucune segmentation disponible.</translation>
     </message>
@@ -4612,7 +4631,7 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="375"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1780"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1783"/>
         <source>Intensity window</source>
         <translation>Fenêtrage</translation>
     </message>
@@ -4683,82 +4702,82 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="978"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1142"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1145"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="979"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1143"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="980"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1146"/>
         <source>Run the active contour.</source>
         <translation>Lancer le contour actif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="982"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1158"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="983"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1161"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="985"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1159"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="986"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1162"/>
         <source>Resume the active contour execution.</source>
         <translation>Reprendre l’exécution du contour actif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="988"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="989"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
         <source>Step</source>
         <translation>Étape</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="989"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="991"/>
         <source>Advance the active contour by one iteration.</source>
         <translation>Avancer le contour actif d’une itération.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="996"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="998"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
         <source>Converge</source>
         <translation>Convergence</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="997"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1000"/>
         <source>Run until completion without displaying intermediate steps.</source>
         <translation>Aller jusqu’à la fin sans afficher les étapes intermédiaires.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1147"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1150"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1003"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1153"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1006"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1156"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1031"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1034"/>
         <source>Segmentation</source>
         <translation>Segmentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1620"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1635"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1623"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1638"/>
         <source>Preparing the segmentation...</source>
         <translation>Préparation de la segmentation...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1148"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1151"/>
         <source>Restart the active contour from its initial state.</source>
         <translation>Redémarrer le contour actif depuis son état initial.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1154"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1157"/>
         <source>Suspend execution and display the current state.</source>
         <translation>Mettre en pause et afficher l’état actuel.</translation>
     </message>
@@ -4773,17 +4792,17 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1700"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1703"/>
         <source>Iteration %1</source>
         <translation>Itération %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1704"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1707"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Itération %1 (%2), %3 s, moyenne intérieure %4, moyenne extérieure %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1626"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1629"/>
         <source>Segmentation failed: %1</source>
         <translation>Échec de la segmentation : %1</translation>
     </message>
@@ -4814,9 +4833,9 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
     </message>
     <message>
         <location filename="../src/app/features/volume/volume_window.cpp" line="821"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1518"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1538"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1552"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1521"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1541"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1555"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -4841,7 +4860,7 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1799"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1802"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Valeur : %4</translation>
     </message>
@@ -4856,22 +4875,22 @@ Molette pour zoomer, glisser avec le bouton du milieu pour déplacer l&apos;imag
         <translation>Enregistre l’intérieur de la surface sous forme de volume (1 à l’intérieur, 0 à l’extérieur), avec la géométrie du volume chargé.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1492"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1495"/>
         <source>Export segmentation</source>
         <translation>Exporter la segmentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1518"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1521"/>
         <source>This version cannot write compressed files.</source>
         <translation>Cette version ne peut pas écrire de fichiers compressés.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1542"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1545"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentation exportée : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1259"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1262"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Démarrer l’enregistrement automatiquement au début de la segmentation.</translation>
     </message>

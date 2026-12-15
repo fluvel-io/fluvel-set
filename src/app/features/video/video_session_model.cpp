@@ -110,6 +110,7 @@ void VideoSessionModel::connectController()
             {
                 streamingInfo_ = info;
                 restarting_ = false;
+                updateFrontCamera();
                 setState(State::Streaming);
             });
 
@@ -330,6 +331,7 @@ void VideoSessionModel::refreshCameras()
 
     cameraIds_.clear();
     cameraNames_.clear();
+    cameraFront_.clear();
 
     int defaultIndex = -1;
     const QCameraDevice defaultDevice = QMediaDevices::defaultVideoInput();
@@ -366,6 +368,7 @@ void VideoSessionModel::refreshCameras()
 
         cameraIds_.push_back(device.id());
         cameraNames_.push_back(name);
+        cameraFront_.push_back(device.position() == QCameraDevice::FrontFace);
     }
 
     int index = static_cast<int>(cameraIds_.indexOf(currentId));
@@ -665,6 +668,19 @@ void VideoSessionModel::setResumeOffer(qint64 positionMs)
 VideoSessionModel::State VideoSessionModel::state() const
 {
     return state_;
+}
+
+void VideoSessionModel::updateFrontCamera()
+{
+    // Taken when the stream starts, not when the camera is chosen: the image of the previous
+    // camera must not turn over while it is still shown.
+    const bool front = source_ == Source::Camera && cameraFront_.value(cameraIndex_, false);
+
+    if (front == frontCamera_)
+        return;
+
+    frontCamera_ = front;
+    emit frontCameraChanged();
 }
 
 void VideoSessionModel::setState(State state)
