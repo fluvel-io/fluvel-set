@@ -43,6 +43,10 @@ Kirigami.ApplicationWindow {
     }
 
     function closeImage() {
+        // The page is still shown during its fade: a second back does nothing.
+        if (!imageOpen)
+            return;
+
         leaveImage();
 
         // The way back leads to the main view, the camera, even if a media was open before
@@ -93,9 +97,26 @@ Kirigami.ApplicationWindow {
         }
 
         ImagePage {
+            id: imagePage
+
+            // From 0 (left) to 1 (shown): the page comes in from the right, fading in, and goes
+            // back the same way, as the navigation to a detail view of Material Design.
+            property real shown: root.imageOpen ? 1 : 0
+
+            Behavior on shown {
+                NumberAnimation {
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
+
             Material.accent: root.darkAccentColor
             anchors.fill: parent
-            visible: root.imageOpen
+            visible: shown > 0
+            opacity: shown
+            transform: Translate {
+                x: (1 - imagePage.shown) * imagePage.width * 0.1
+            }
             z: 4
             settingsOpen: root.settingsOpen
             displayOpen: root.displayOpen
