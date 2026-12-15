@@ -132,6 +132,8 @@ Fullscreen Controls
 
 .. doxygenfile:: fullscreen_video_control_bar.hpp
 
+.. doxygenfile:: resume_prompt_widget.hpp
+
 
 Animated Controls
 -----------------
