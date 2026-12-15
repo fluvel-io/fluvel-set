@@ -50,6 +50,9 @@ Item {
     property bool fullscreen: false
 
     readonly property bool controlsVisible: !settingsOpen && !displayOpen && !fullscreen
+    // The camera is the main view: from a media, an arrow leads back to it, as from an image.
+    readonly property bool backToCamera: controlsVisible && mediaSource
+                                         && VideoSession.cameraAvailable
 
     // --- Change of camera, as in fluvel-count: the last image of the old camera is kept,
     // the camera changes, then the view turns away and turns back with the new one. ---
@@ -433,9 +436,15 @@ Item {
     }
 
     Shortcut {
-        sequence: "Esc"
+        sequences: ["Esc", "Back"]
         enabled: page.fullscreen
         onActivated: page.fullscreen = false
+    }
+
+    Shortcut {
+        sequences: ["Esc", "Back"]
+        enabled: page.backToCamera
+        onActivated: VideoSession.useCamera()
     }
 
     Kirigami.PlaceholderMessage {
@@ -500,8 +509,8 @@ Item {
     // bright image.
     Controls.Label {
         anchors.left: parent.left
-        // Below the help button, when it is shown.
-        anchors.top: helpButton.visible ? helpButton.bottom : parent.top
+        // Below the help or back button, when it is shown.
+        anchors.top: page.controlsVisible ? helpButton.bottom : parent.top
         anchors.margins: Kirigami.Units.largeSpacing
         visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
                  && !page.fullscreen && text.length > 0
@@ -543,11 +552,23 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: Kirigami.Units.largeSpacing
-        visible: page.controlsVisible
+        visible: page.controlsVisible && !page.backToCamera
         text: "?"
         font.pixelSize: Math.round(size * 0.45)
         label: qsTr("Help")
         onClicked: helpMenu.popup(helpButton, 0, helpButton.height)
+    }
+
+    // In place of the help button: the help belongs to the main view.
+    RoundIconButton {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: Kirigami.Units.largeSpacing
+        visible: page.backToCamera
+        iconPath: "actions/go-next-symbolic"
+        iconRotation: 180
+        label: qsTr("Back")
+        onClicked: VideoSession.useCamera()
     }
 
     RoundIconButton {
@@ -572,8 +593,7 @@ Item {
         onClicked: page.requestDisplay()
     }
 
-    // Left: change of camera, or back to the camera after a video. Two buttons: the half
-    // turns of the first one must not apply to the icon of the second.
+    // Left: change of camera.
     RoundIconButton {
         property bool turned: false
 
@@ -593,16 +613,6 @@ Item {
             turned = !turned;
             page.switchCamera();
         }
-    }
-
-    RoundIconButton {
-        anchors.left: parent.left
-        anchors.verticalCenter: startButton.verticalCenter
-        anchors.leftMargin: Kirigami.Units.largeSpacing
-        visible: page.controlsVisible && VideoSession.cameraAvailable && page.mediaSource
-        iconPath: "actions/camera-video-symbolic"
-        label: qsTr("Camera")
-        onClicked: VideoSession.useCamera()
     }
 
     RoundIconButton {
