@@ -41,6 +41,7 @@ ColorSelectorWidget::ColorSelectorWidget(QWidget* parent, QColor initialColor)
         il::loadIcon("color-picker-symbolic", ":/icons/actions/color-picker-symbolic.svg");
 
     customPb_ = new AnimatedPushButton;
+    customPb_->setClickAnimation(ClickAnimation::None);
     customPb_->setIcon(pickerIcon);
 
     auto* layout = new QHBoxLayout(this);
