@@ -53,7 +53,7 @@ option(FLUVEL_ENABLE_MEDIA_SOURCE
 
 option(FLUVEL_ENABLE_GPU_VIEWER
        "Draw the image of the widgets user interface with the graphics card (Qt OpenGLWidgets), \
-when the machine has a hardware OpenGL; else the viewer stays on the processor"
+when asked for at run time with FLUVEL_GPU_VIEWER=1 (an essay: off by default)"
        ON)
 
 option(FLUVEL_ENABLE_VOLUME_SESSION

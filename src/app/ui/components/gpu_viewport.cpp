@@ -18,10 +18,11 @@ namespace
 
 bool probe()
 {
-    const QByteArray forced = qgetenv("FLUVEL_GPU_VIEWER");
-    if (forced == "0")
+    // An essay: the viewer stays on the processor unless it is asked for.
+    const QByteArray requested = qgetenv("FLUVEL_GPU_VIEWER");
+    if (requested == "0" || requested.isEmpty())
         return false;
-    if (forced == "1")
+    if (requested == "force")
         return true;
 
     QOpenGLContext context;
