@@ -490,6 +490,9 @@ Each folder has a `README.md` that tells what every file tests. The DICOM data i
 Fluvel is licensed under the CeCILL 2.1 license
 (CEA · CNRS · INRIA).
 
+The icons of the interface come, for most of them, from the [Breeze icon theme](https://invent.kde.org/frameworks/breeze-icons)
+of KDE, under the LGPL 3 or later (see `resources/icons/README.md`).
+
 CeCILL is a French free software license compatible with the GNU GPL,
 widely used in research and academic software.
 

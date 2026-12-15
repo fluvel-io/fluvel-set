@@ -4,6 +4,11 @@
 <context>
     <name>AboutPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
+        <translation>Значки взяты из темы значков Breeze от KDE и распространяются под той же лицензией.</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>О программе</translation>
@@ -14,12 +19,12 @@
         <translation>Сегментация изображений и видео активными контурами на основе множеств уровня для исследований и обучения.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Documentation</source>
         <translation>Документация</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
         <source>Scientific Background</source>
         <translation>Научная основа</translation>
     </message>
@@ -34,22 +39,22 @@
         <translation>Лицензии</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
         <source>Links</source>
         <translation>Ссылки</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
         <source>Website</source>
         <translation>Веб-сайт</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
         <source>Source code (GitHub)</source>
         <translation>Исходный код (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
         <source>Report a bug</source>
         <translation>Сообщить об ошибке</translation>
     </message>

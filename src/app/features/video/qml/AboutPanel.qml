@@ -114,10 +114,11 @@ Controls.Page {
 
                 // The text of the license has to come with the application.
                 PanelRow {
-                    text: "Qt, FFmpeg — LGPL v3"
+                    text: "Qt, FFmpeg, Breeze — LGPL v3"
                     onClicked: licenseSheet.show(
                         "LGPL v3",
                         qsTr("This application uses Qt and FFmpeg, under the GNU Lesser General Public License.")
+                        + "\n" + qsTr("Its icons come from the Breeze icon theme of KDE, under the same license.")
                         + "\n\n" + page.unwrapped(AboutInfo.lgplText))
                 }
             }

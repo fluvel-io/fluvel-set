@@ -4,6 +4,11 @@
 <context>
     <name>AboutPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
+        <translation>Ses icônes viennent du thème d’icônes Breeze de KDE, sous la même licence.</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>À propos</translation>
@@ -14,12 +19,12 @@
         <translation>Segmentation d’images et de vidéos par contours actifs level-set, pour la recherche et l’enseignement.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Documentation</source>
         <translation>Documentation</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
         <source>Scientific Background</source>
         <translation>Fondements scientifiques</translation>
     </message>
@@ -34,22 +39,22 @@
         <translation>Licences</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
         <source>Links</source>
         <translation>Liens</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
         <source>Website</source>
         <translation>Site web</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
         <source>Source code (GitHub)</source>
         <translation>Code source (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
         <source>Report a bug</source>
         <translation>Signaler un bug</translation>
     </message>

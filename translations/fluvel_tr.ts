@@ -4,6 +4,11 @@
 <context>
     <name>AboutPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
+        <translation>Simgeleri, KDE’nin Breeze simge temasından gelir ve aynı lisans altındadır.</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>Hakkında</translation>
@@ -14,12 +19,12 @@
         <translation>Araştırma ve eğitim için level-set aktif konturlarla görüntü ve video bölütleme.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Documentation</source>
         <translation>Belgeler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
         <source>Scientific Background</source>
         <translation>Bilimsel altyapı</translation>
     </message>
@@ -34,22 +39,22 @@
         <translation>Lisanslar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
         <source>Links</source>
         <translation>Bağlantılar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
         <source>Website</source>
         <translation>Web sitesi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
         <source>Source code (GitHub)</source>
         <translation>Kaynak kodu (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
         <source>Report a bug</source>
         <translation>Hata bildir</translation>
     </message>

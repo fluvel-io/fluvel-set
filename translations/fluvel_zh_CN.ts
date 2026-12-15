@@ -4,6 +4,11 @@
 <context>
     <name>AboutPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
+        <translation>其图标来自 KDE 的 Breeze 图标主题，使用相同的许可证。</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/AboutPanel.qml" line="37"/>
         <source>About</source>
         <translation>关于</translation>
@@ -14,12 +19,12 @@
         <translation>使用水平集活动轮廓对图像和视频进行分割，用于研究和教学。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Documentation</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
         <source>Scientific Background</source>
         <translation>科学背景</translation>
     </message>
@@ -34,22 +39,22 @@
         <translation>许可证</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="129"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="138"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
         <source>Website</source>
         <translation>网站</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="148"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
         <source>Source code (GitHub)</source>
         <translation>源代码 (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
         <source>Report a bug</source>
         <translation>报告错误</translation>
     </message>
