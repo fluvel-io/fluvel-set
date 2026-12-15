@@ -19,6 +19,9 @@ Controls.Page {
     // Settings of a still image: what is only for the video is hidden.
     property bool stillImage: false
 
+    // The selfie mirror is for the camera: not for a still image, a file or a network stream.
+    readonly property bool mirrorAllowed: !stillImage && VideoSession.source === VideoSession.Camera
+
     // The sliders and the lists take the accent as it is: a lighter one is read better on the
     // dark panel.
     property color sliderColor: Material.accent
@@ -175,7 +178,7 @@ Controls.Page {
                     Material.accent: page.sliderColor
                     implicitContentWidthPolicy: Controls.ComboBox.WidestText
                     Kirigami.FormData.label: qsTr("Selfie Mirror")
-                    visible: !page.stillImage && VideoDisplay.mirrorAutoAvailable
+                    visible: page.mirrorAllowed && VideoDisplay.mirrorAutoAvailable
                     model: [qsTr("Auto"), qsTr("On"), qsTr("Off")]
                     currentIndex: VideoDisplay.mirrorAuto ? 0 : (VideoDisplay.mirrored ? 1 : 2)
                     onActivated: index => {
@@ -188,7 +191,7 @@ Controls.Page {
 
                 Controls.Switch {
                     Kirigami.FormData.label: qsTr("Selfie Mirror")
-                    visible: !page.stillImage && !VideoDisplay.mirrorAutoAvailable
+                    visible: page.mirrorAllowed && !VideoDisplay.mirrorAutoAvailable
                     checked: VideoDisplay.mirrored
                     onToggled: VideoDisplay.mirrored = checked
                 }

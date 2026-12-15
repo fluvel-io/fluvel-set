@@ -158,6 +158,13 @@ private:
     void updateApplyButton();
     void refreshUi();
 
+    // The streaming source, or the selected one when nothing is streaming.
+    SourceType activeSourceType() const;
+
+    // The selfie mirror only makes sense for a camera: not for a file or a network stream.
+    void updateMirrorAvailability();
+    ViewConfig viewForSource(ViewConfig view) const;
+
     // Starts the source of the given type (restarts the source if one is running).
     void onSourceStartRequested(SourceType type);
 
@@ -235,6 +242,8 @@ private:
     QString buildSourceTitle() const;
     QString sourceTitle(const StreamingInfo& info) const;
     void appendStreamingInfo(QString& title, const StreamingInfo& info) const;
+
+    bool mirrorAvailable_{true};
 
     VideoSettingsDialog* videoSettingsDialog_{nullptr};
 

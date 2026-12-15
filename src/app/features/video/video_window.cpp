@@ -719,7 +719,7 @@ void VideoWindow::applyInitialSettings()
 
     const auto& app = ApplicationSettings::instance();
 
-    imageViewer_->applyViewConfig(app.videoSettings().display.view);
+    imageViewer_->applyViewConfig(viewForSource(app.videoSettings().display.view));
 
     bool preprocessing = app.videoSettings().compute.downscale.downscaleEnabled ||
                          app.videoSettings().compute.temporalFilteringEnabled;
@@ -764,7 +764,7 @@ void VideoWindow::bindApplicationSettingsToView()
     connect(&app, &ApplicationSettings::videoDisplaySettingsChanged, this,
             [this](const DisplayConfig& display)
             {
-                imageViewer_->applyViewConfig(display.view);
+                imageViewer_->applyViewConfig(viewForSource(display.view));
             });
 }
 
@@ -1166,6 +1166,8 @@ void VideoWindow::refreshUi()
 
     updateActionBar();
     updateFullscreenBar();
+
+    updateMirrorAvailability();
 }
 
 void VideoWindow::loadLastSourceType()
@@ -1364,12 +1366,42 @@ void VideoWindow::updateFullscreenBar()
     assert(videoController_ && fullscreenBar_);
 
     // The panel of the streaming source, or of the selected one when nothing is streaming.
-    const SourceType activeType = streamingInfo_.source.type != SourceType::None
-                                      ? streamingInfo_.source.type
-                                      : sourceConfig_.type;
+    const SourceType activeType = activeSourceType();
 
     for (VideoSourcePanel* panel : std::as_const(panels_))
         panel->updateControls(panel->type() == activeType);
+}
+
+SourceType VideoWindow::activeSourceType() const
+{
+    return streamingInfo_.source.type != SourceType::None ? streamingInfo_.source.type
+                                                          : sourceConfig_.type;
+}
+
+ViewConfig VideoWindow::viewForSource(ViewConfig view) const
+{
+    if (!mirrorAvailable_)
+        view.mirrorMode = false;
+
+    return view;
+}
+
+void VideoWindow::updateMirrorAvailability()
+{
+    assert(imageViewer_ && displayBar_ && fullscreenBar_);
+
+    const bool available = activeSourceType() == SourceType::Camera;
+
+    if (available == mirrorAvailable_)
+        return;
+
+    mirrorAvailable_ = available;
+
+    displayBar_->setMirrorModeAvailable(available);
+    fullscreenBar_->mirrorButton()->setVisible(available);
+
+    imageViewer_->applyViewConfig(
+        viewForSource(ApplicationSettings::instance().videoSettings().display.view));
 }
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT

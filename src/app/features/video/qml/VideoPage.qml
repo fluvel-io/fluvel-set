@@ -427,7 +427,8 @@ Item {
 
             anchors.fill: parent
             // Automatic: the front camera of a phone is mirrored, the other sources are not.
-            mirrored: VideoDisplay.mirrorAuto ? VideoSession.frontCamera : VideoDisplay.mirrored
+            mirrored: !page.mediaSource
+                      && (VideoDisplay.mirrorAuto ? VideoSession.frontCamera : VideoDisplay.mirrored)
             smoothScaling: VideoDisplay.smoothDisplay
             // The zoom scales what is painted: without smoothing, its pixels stay sharp.
             smooth: VideoDisplay.smoothDisplay
