@@ -53,6 +53,7 @@ public:
      *
      * @param controls The widgets of the view under its image (moved into the panel until stop()),
      *                 or nullptr.
+     * @param display The widget that shows the image of the view.
      */
     void start(QWidget* display, QWidget* controls);
 

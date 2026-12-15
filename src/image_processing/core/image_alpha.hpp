@@ -27,7 +27,7 @@ void copyAlpha(const ImageView& input, ImageOwner& output);
  * the function does nothing.
  *
  * @param image Image to modify.
- * @param alpha Alpha value to assign.
+ * @param value Alpha value to assign.
  */
 void fillAlpha(ImageOwner& image, uint8_t value = 255);
 

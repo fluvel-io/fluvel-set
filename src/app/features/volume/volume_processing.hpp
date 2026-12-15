@@ -30,6 +30,7 @@ namespace fluvel::volume_processing
  *
  * @param factor Reduction factor along each axis (at least 2).
  * @return The reduced volume; null when the volume is empty or the factor is lower than 2.
+ * @param volume The source volume.
  */
 [[nodiscard]] std::shared_ptr<const AnyVolume> downscaledByMean(const AnyVolume& volume,
                                                                 int factor);
@@ -53,6 +54,7 @@ namespace fluvel::volume_processing
  *                     the whole source volume, so that a part of a volume, or its downscaled
  *                     version, gets the same noise as the whole volume.
  * @return The noisy volume; null when the volume is empty or no noise is enabled.
+ * @param volume The source volume.
  */
 [[nodiscard]] std::shared_ptr<const AnyVolume> withNoise(const AnyVolume& volume,
                                                          const fluvel_ip::VolumeNoiseParams& params,
@@ -84,6 +86,7 @@ namespace fluvel::volume_processing
  *               and between the filters.
  * @return The filtered volume; null when the volume is empty, no filter is enabled or @p cancel
  *         became true.
+ * @param volume The source volume.
  */
 [[nodiscard]] std::shared_ptr<const AnyVolume> filtered(const AnyVolume& volume,
                                                         const fluvel_ip::VolumeFilterParams& params,
@@ -101,6 +104,7 @@ namespace fluvel::volume_processing
  * @return Null if the work was cancelled.
  *
  * @pre !volume.isEmpty()
+ * @param volume The source volume.
  */
 [[nodiscard]] std::shared_ptr<const AnyVolume>
 reducedByMaximum(const AnyVolume& volume, const std::atomic<bool>* cancel = nullptr,

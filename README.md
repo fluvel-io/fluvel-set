@@ -148,10 +148,10 @@ The project is organized into:
 fluvel-set/
 ├── src/                           # Source code
 │   ├── app/                       # Desktop/mobile Qt application
-│   │   ├── ui/                    # Windows and reusable UI components
-│   │   ├── qml/                   # Experimental UI layer
+│   │   ├── ui/                    # Windows, reusable widgets and QML components
 │   │   ├── core/                  # Application logic and orchestration
 │   │   ├── features/              # Sessions of the application
+│   │   │   ├── image/             # Image session of the QML user interface
 │   │   │   ├── video/             # Video session: camera and media sources
 │   │   │   └── volume/            # Volume session: 3D images (MRI, CT, DICOM)
 │   │   ├── media/                 # Video export (FFmpeg)
@@ -210,8 +210,6 @@ Fluvel follows a hybrid architecture:
 - **Functional organization** for image processing modules (filtering, segmentation and analysis)
 
 Build, release and deployment automation are intentionally kept outside the source tree and are handled through repository workflows and helper scripts.
-
-Some components (such as additional UI technologies and language integrations) are experimental and may evolve over time.
 
 ## 🛠️ Build
 
@@ -369,8 +367,8 @@ not needed at all, and the video export (FFmpeg) still works in the other sessio
 `OFF` on the desktop, where it can be switched on to develop it: with
 `FLUVEL_LOCAL_DEFAULT_QML_UI` at the top of `CMakeLists.txt`, like the other local development
 defaults (never used by the CI), or with an explicit value. The Linux packaging scripts always
-build the widgets one. It only has the video
-session for now: the volume session is switched off with it. When the Kirigami of the
+build the widgets one. It has the video
+session and the image session, but not the volume session, which is switched off with it. When the Kirigami of the
 distribution is used with another Qt (the one of the Qt installer), CMake finds the folder of
 its QML module: the application adds it to its QML import path, and `QML_IMPORT_PATH` gives
 it to the QML editor of Qt Creator.

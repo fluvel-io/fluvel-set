@@ -108,6 +108,12 @@ renderProjection(const AnyVolume& volume, const VolumeOrientation& orientation,
  * @param z Position along z.
  * @return The pair {column, row} in pixels (a pixel i covers [i, i + 1]).
  * @see renderProjection() for the other parameters.
+ * @param volume The volume.
+ * @param orientation Its orientation.
+ * @param camera Camera of the projection.
+ * @param width Width of the image, in pixels.
+ * @param height Height of the image, in pixels.
+ * @param pixelSize Size of a pixel of the image (see renderProjection()).
  */
 [[nodiscard]] std::array<double, 2> projectPoint(const AnyVolume& volume,
                                                  const VolumeOrientation& orientation,
@@ -125,6 +131,12 @@ renderProjection(const AnyVolume& volume, const VolumeOrientation& orientation,
  * @return RGBA pixels with premultiplied colors, row by row (see
  *         fluvel_ip::renderPlaneOverlay()).
  * @see renderProjection() for the other parameters.
+ * @param volume The volume.
+ * @param orientation Its orientation.
+ * @param camera Camera of the projection.
+ * @param width Width of the image, in pixels.
+ * @param height Height of the image, in pixels.
+ * @param pixelSize Size of a pixel of the image (see renderProjection()).
  */
 [[nodiscard]] std::vector<std::uint8_t>
 renderPlanes(const AnyVolume& volume, const VolumeOrientation& orientation,
@@ -151,6 +163,12 @@ renderPlanes(const AnyVolume& volume, const VolumeOrientation& orientation,
  * @return RGBA pixels with premultiplied colors, row by row (see
  *         fluvel_ip::renderVoxelSurface()).
  * @see renderProjection() for the other parameters.
+ * @param volume The volume.
+ * @param orientation Its orientation.
+ * @param camera Camera of the projection.
+ * @param width Width of the image, in pixels.
+ * @param height Height of the image, in pixels.
+ * @param pixelSize Size of a pixel of the image (see renderProjection()).
  */
 [[nodiscard]] std::vector<std::uint8_t>
 renderVoxelSurface(const AnyVolume& volume, const VolumeOrientation& orientation,

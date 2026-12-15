@@ -36,7 +36,7 @@ public:
 
 private:
     QTranslator qtTranslator_;  //!< Qt own strings (standard dialog buttons, ...).
-    QTranslator appTranslator_; //!< Fluvel strings, embedded as :/i18n/fluvel_<lang>.qm.
+    QTranslator appTranslator_; //!< Fluvel strings, embedded as `:/i18n/fluvel_<lang>.qm`.
 };
 
 } // namespace fluvel

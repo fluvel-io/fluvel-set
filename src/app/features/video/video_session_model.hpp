@@ -86,6 +86,7 @@ public:
     /**
      * @param cameraAllowed false when the user refused the access to the camera
      *        (Android, iOS): the camera is then not offered.
+     * @param parent Owner of the model.
      */
     explicit VideoSessionModel(bool cameraAllowed, QObject* parent = nullptr);
     ~VideoSessionModel() override;

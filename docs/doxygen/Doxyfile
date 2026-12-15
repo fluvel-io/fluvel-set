@@ -26,6 +26,9 @@ PREDEFINED             = FLUVEL_USE_QT \
                          FLUVEL_HAS_ZLIB \
                          FLUVEL_PLATFORM_DESKTOP
 
+# The links of the README use the anchors of GitHub.
+MARKDOWN_ID_STYLE      = GITHUB
+
 USE_MDFILE_AS_MAINPAGE = README.md
 
 # --------------------------------------------------
@@ -82,7 +85,6 @@ HIDE_COMPOUND_REFERENCE = YES
 HAVE_DOT               = YES
 
 CLASS_GRAPH            = YES
-CLASS_DIAGRAMS         = YES
 
 COLLABORATION_GRAPH    = YES
 
@@ -99,16 +101,15 @@ TEMPLATE_RELATIONS     = YES
 UML_LOOK               = YES
 
 DOT_IMAGE_FORMAT       = svg
-DOT_TRANSPARENT        = YES
 DOT_MULTI_TARGETS      = YES
 
 DOT_GRAPH_MAX_NODES    = 50
 
-DOT_COMMON_ATTR =
+DOT_COMMON_ATTR = \
     "fontname=\"Inter\",fontsize=\"10\",bgcolor=\"transparent\""
 
-DOT_NODE_ATTR =
+DOT_NODE_ATTR = \
     "shape=\"box\",style=\"rounded,filled\",margin=\"0.15,0.08\",fillcolor=\"#f8f9ff\",color=\"#cfd3ff\",fontcolor=\"#1d1d1f\",penwidth=\"1.2\""
 
-DOT_EDGE_ATTR =
+DOT_EDGE_ATTR = \
     "color=\"#8b5cf6\",fontcolor=\"#8b5cf6\",penwidth=\"1.3\",arrowsize=\"0.8\""

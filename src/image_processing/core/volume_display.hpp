@@ -441,6 +441,7 @@ struct VoxelProjection
  *                  The result is NaN only where the whole block is NaN.
  * @return The reduced values and, if the projection has them, the mean of the depths that are
  *         known (NaN where the whole block has none).
+ * @param projection Projection to reduce.
  */
 [[nodiscard]]
 inline VoxelProjection reduceProjection(const VoxelProjection& projection, int factor,

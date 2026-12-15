@@ -202,7 +202,7 @@ public:
      *
      * Used for stable updates in video tracking.
      *
-     * @param n_cycles Number of cycles.
+     * @param nCycles Number of cycles.
      */
     void runCycles(int nCycles);
 

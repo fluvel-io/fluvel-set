@@ -81,7 +81,7 @@ struct Rgb
      * Generates all comparison operators (==, !=, <, <=, >, >=)
      * by comparing members in declaration order.
      *
-     * @note Requires <compare>.
+     * @note Requires `<compare>`.
      */
     auto operator<=>(const Rgb&) const = default;
 
@@ -264,7 +264,7 @@ struct Components_3i
      * Generates all comparison operators (==, !=, <, <=, >, >=)
      * by comparing members in declaration order.
      *
-     * @note Requires <compare>.
+     * @note Requires `<compare>`.
      */
     auto operator<=>(const Components_3i&) const = default;
 

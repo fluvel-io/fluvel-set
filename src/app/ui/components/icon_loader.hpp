@@ -113,7 +113,7 @@ QIcon loadIcon(QIcon::ThemeIcon iconEnum, const QString& fallback, IconMode mode
  * Unlike direct QIcon construction, this function ensures that all
  * application icons go through the same loading pipeline.
  *
- * @param resourceName Qt resource path of the icon.
+ * @param svgResourceName Qt resource path of the icon.
  * @param mode Color mode applied to SVG fallback icons.
  *
  * @return Loaded icon.

@@ -142,7 +142,8 @@ public:
      * @param hasImage True if an image is loaded.
      * @param isPanRelevant True if panning is meaningful.
      */
-    virtual Qt::CursorShape availableCursor(bool /*hasImage*/, bool /*isPanRelevant*/,
+    virtual Qt::CursorShape availableCursor([[maybe_unused]] bool hasImage,
+                                            [[maybe_unused]] bool isPanRelevant,
                                             const ImageViewerWidget&, const QMouseEvent*) const
     {
         return Qt::ArrowCursor;

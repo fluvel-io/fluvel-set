@@ -73,7 +73,6 @@ public:
      * comparing pixel value to region means.
      *
      * @param point Contour point to update.
-     * @param DiscreteLevelSet Unused here but required by interface.
      */
     void computeSpeed(ContourPoint& point, const DiscreteLevelSet&) override;
 

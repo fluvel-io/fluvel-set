@@ -39,12 +39,21 @@ uses the shared layers and it opens the other sessions.
        QColor, QPointF).
    * - ``media/``
      - Video export, with FFmpeg as backend.
+   * - ``features/image/``
+     - The image session of the QML user interface: its model and its page.
    * - ``features/video/``
      - The video session: video files and camera, their sources, their
        controller and their window.
    * - ``features/volume/``
      - The volume session: volume formats and DICOM, the volume and its
        processing, the controller, the views and the window.
+
+The application has a second user interface, written in QML with Kirigami,
+used on Android and iOS (``FLUVEL_ENABLE_QML_UI``). It has the video and the
+image sessions, and replaces the windows only: the controllers are the same.
+Its components are in ``ui/qml/`` and in the ``qml/`` folder of each feature,
+and a model (``VideoSessionModel``, ``ImageSessionModel``) connects them to the
+controller of the session.
 
 The dependencies go in one direction only:
 

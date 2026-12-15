@@ -136,7 +136,8 @@ public:
      * @param image Input image.
      * @param contour Current contour data.
      */
-    virtual void onImageChanged(const AnyView<N>&, const ContourDataND<N>&)
+    virtual void onImageChanged([[maybe_unused]] const AnyView<N>& image,
+                                [[maybe_unused]] const ContourDataND<N>& contour)
     {
     }
 
@@ -157,7 +158,7 @@ public:
      * @param point Contour point to update.
      * @param phi Discrete level-set function.
      */
-    virtual void computeSpeed(ContourPointND<N>&, const DiscreteLevelSetND<N>& phi) = 0;
+    virtual void computeSpeed(ContourPointND<N>& point, const DiscreteLevelSetND<N>& phi) = 0;
 
     /**
      * @brief Called when a point switches region (in/out).
@@ -167,7 +168,8 @@ public:
      * @param point Contour point involved in the switch.
      * @param direction Direction of the switch.
      */
-    virtual void onSwitch(const ContourPointND<N>&, SwitchDirection)
+    virtual void onSwitch([[maybe_unused]] const ContourPointND<N>& point,
+                          [[maybe_unused]] SwitchDirection direction)
     {
     }
 
@@ -176,7 +178,7 @@ public:
      *
      * @param diagnostics Output diagnostics structure.
      */
-    virtual void fillDiagnostics(ContourDiagnostics&) const
+    virtual void fillDiagnostics([[maybe_unused]] ContourDiagnostics& diagnostics) const
     {
     }
 

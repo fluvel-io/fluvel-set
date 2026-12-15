@@ -88,6 +88,7 @@ public:
      * cursor. It does not emit zoomChanged().
      *
      * @param zoom Scale of the image (1 = one image pixel for one screen pixel).
+     * @param fitted True when the other view shows its whole slice.
      */
     void setZoom(double zoom, bool fitted);
 

@@ -86,7 +86,7 @@ struct RegionParams
      * Generates all comparison operators (==, !=, <, <=, >, >=)
      * by comparing members in declaration order.
      *
-     * @note Requires <compare>.
+     * @note Requires `<compare>`.
      */
     auto operator<=>(const RegionParams&) const = default;
 
@@ -243,7 +243,7 @@ struct RegionColorParams : public RegionParams
      * Generates all comparison operators (==, !=, <, <=, >, >=)
      * by comparing members in declaration order.
      *
-     * @note Requires <compare>.
+     * @note Requires `<compare>`.
      */
     auto operator<=>(const RegionColorParams&) const = default;
 };

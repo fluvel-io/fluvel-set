@@ -52,6 +52,7 @@ public:
      * Must be called once, before applyInitialAudioSettings() and connectController().
      *
      * @param dialogParent Parent of the dialogs opened by the panel.
+     * @param controller Controller of the video session.
      */
     void bind(VideoController* controller, QWidget* dialogParent);
 

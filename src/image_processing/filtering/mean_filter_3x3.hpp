@@ -102,9 +102,9 @@ private:
      *
      * Combines three consecutive rows to produce the final result.
      *
-     * @param row_m1 Row at y-1 (clamped if needed).
-     * @param row_0 Row at y.
-     * @param row_p1 Row at y+1 (clamped if needed).
+     * @param rowM1 Row at y-1 (clamped if needed).
+     * @param row0 Row at y.
+     * @param rowP1 Row at y+1 (clamped if needed).
      * @param dst Destination row pointer.
      * @param width Image width in pixels.
      * @param channels Number of channels per pixel.

@@ -89,7 +89,6 @@ public:
      * based on the difference between pixel intensity and region means.
      *
      * @param point Contour point to update.
-     * @param DiscreteLevelSet Unused here but required by interface.
      */
     void computeSpeed(ContourPointN& point, const DiscreteLevelSetN&) override;
 

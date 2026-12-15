@@ -71,6 +71,9 @@ struct MaskComparisonResult
  *
  * @return The measures, with @c completed false when the computation was cancelled (the measures
  *         that need the distances are then NaN).
+ * @param width Width of the masks, in voxels.
+ * @param height Height of the masks, in voxels.
+ * @param depth Depth of the masks, in voxels (1 for an image).
  */
 MaskComparisonResult compareMasks(const std::uint8_t* a, const std::uint8_t* b, int width,
                                   int height, int depth, const VoxelSpacing& spacing,

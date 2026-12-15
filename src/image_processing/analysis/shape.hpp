@@ -31,7 +31,7 @@ public:
     /**
      * @brief Reserve memory for points.
      *
-     * @param elem_alloc_size Number of elements to reserve.
+     * @param elemAllocSize Number of elements to reserve.
      */
     void reserve(size_t elemAllocSize);
 

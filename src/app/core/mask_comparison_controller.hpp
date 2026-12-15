@@ -106,6 +106,7 @@ public:
      * @brief Constructs the controller.
      *
      * @param reader How a mask file is read (see MaskReader).
+     * @param parent Owner of the controller.
      */
     explicit MaskComparisonController(MaskReader reader, QObject* parent = nullptr);
 
