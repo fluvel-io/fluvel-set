@@ -19,6 +19,7 @@ class QQmlEngine;
 namespace fluvel
 {
 
+class CaptureController;
 class ImageController;
 
 /**
@@ -75,10 +76,14 @@ public:
     /// The view is left: a running contour is suspended.
     Q_INVOKABLE void leave();
 
+    /// Saves the image shown, with its contour, in the gallery.
+    Q_INVOKABLE void saveSnapshot();
+
 signals:
     void stateChanged();
     void statsTextChanged();
     void errorMessageChanged();
+    void snapshotSaved();
 
 private:
     void connectController();
@@ -88,6 +93,7 @@ private:
     static inline ImageSessionModel* instance_{nullptr};
 
     ImageController* controller_{nullptr};
+    CaptureController* captureController_{nullptr};
     FrameViewItem* view_{nullptr};
 
     /// Last image and contour of the controller, for a view which comes after them.

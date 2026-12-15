@@ -210,54 +210,64 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="90"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="141"/>
         <source>Back</source>
         <translation>Zurück</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="124"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="175"/>
         <source>Open an image</source>
         <translation>Bild öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
         <source>Restart</source>
         <translation>Zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="140"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="191"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="200"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="149"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="200"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="167"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="218"/>
         <source>Step</source>
         <translation>Schritt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="175"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="226"/>
         <source>Converge</source>
         <translation>Konvergieren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="102"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="153"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="114"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="165"/>
         <source>View</source>
         <translation>Ansicht</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="85"/>
+        <source>Image saved</source>
+        <translation>Bild gespeichert</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="234"/>
+        <source>Save image</source>
+        <translation>Bild speichern</translation>
     </message>
 </context>
 <context>
@@ -1973,10 +1983,15 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageSessionModel</name>
     <message>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="192"/>
-        <location filename="../src/app/features/image/image_session_model.cpp" line="210"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="213"/>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="231"/>
         <source>Failed to load image: %1</source>
         <translation>Das Bild konnte nicht geladen werden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/image/image_session_model.cpp" line="131"/>
+        <source>Failed to save the image to the gallery.</source>
+        <translation>Das Bild konnte nicht in der Galerie gespeichert werden.</translation>
     </message>
 </context>
 <context>

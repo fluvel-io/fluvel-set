@@ -78,6 +78,57 @@ Rectangle {
         }
     }
 
+    Connections {
+        target: ImageSession
+
+        function onSnapshotSaved() {
+            notice.notify(qsTr("Image saved"));
+        }
+
+        function onErrorMessageChanged() {
+            if (page.visible && ImageSession.errorMessage.length > 0)
+                notice.notify(ImageSession.errorMessage);
+        }
+    }
+
+    Rectangle {
+        id: notice
+
+        function notify(text) {
+            noticeLabel.text = text;
+            noticeTimer.restart();
+        }
+
+        anchors.centerIn: parent
+        z: 5
+        width: noticeLabel.width + Kirigami.Units.largeSpacing * 2
+        height: noticeLabel.height + Kirigami.Units.smallSpacing * 2
+        radius: Kirigami.Units.cornerRadius
+        color: "#99000000"
+        opacity: noticeTimer.running ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 150
+            }
+        }
+
+        Controls.Label {
+            id: noticeLabel
+
+            anchors.centerIn: parent
+            width: Math.min(implicitWidth, page.width - Kirigami.Units.largeSpacing * 4)
+            wrapMode: Text.WordWrap
+            color: "white"
+        }
+
+        Timer {
+            id: noticeTimer
+
+            interval: 1500
+        }
+    }
+
     RoundIconButton {
         id: backButton
 
@@ -130,7 +181,7 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Kirigami.Units.largeSpacing
-        spacing: Kirigami.Units.largeSpacing * 2
+        spacing: Kirigami.Units.largeSpacing
 
         RoundIconButton {
             size: Kirigami.Units.gridUnit * 3.5
@@ -174,6 +225,14 @@ Rectangle {
             iconPath: "media/media-seek-forward-symbolic"
             label: qsTr("Converge")
             onClicked: ImageSession.converge()
+        }
+
+        RoundIconButton {
+            size: Kirigami.Units.gridUnit * 3.5
+            enabled: frameView.hasImage
+            iconPath: "actions/camera-photo-symbolic"
+            label: qsTr("Save image")
+            onClicked: ImageSession.saveSnapshot()
         }
     }
 }

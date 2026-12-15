@@ -4,7 +4,10 @@
 #include "image_session_model.hpp"
 
 #include "application_settings.hpp"
+#include "capture_controller.hpp"
 #include "file_utils.hpp"
+#include "frame_rendering_utils.hpp"
+#include "gallery.hpp"
 #include "image_controller.hpp"
 
 #include <QFile>
@@ -55,6 +58,7 @@ ImageSessionModel::ImageSessionModel(QObject* parent)
     : QObject(parent)
     , controller_(new ImageController(
           fromVideoSettings(ApplicationSettings::instance().videoSettings()), this))
+    , captureController_(new CaptureController(this))
 {
     connectController();
 }
@@ -112,6 +116,23 @@ void ImageSessionModel::connectController()
             });
 
     connect(controller_, &ImageController::errorOccurred, this,
+            &ImageSessionModel::setErrorMessage);
+
+    connect(captureController_, &CaptureController::snapshotSaved, this,
+            [this](const QString& fileName)
+            {
+                gallery::add(fileName, this,
+                             [this](bool added)
+                             {
+                                 if (added)
+                                     emit snapshotSaved();
+                                 else
+                                     setErrorMessage(
+                                         tr("Failed to save the image to the gallery."));
+                             });
+            });
+
+    connect(captureController_, &CaptureController::snapshotError, this,
             &ImageSessionModel::setErrorMessage);
 }
 
@@ -242,6 +263,26 @@ void ImageSessionModel::step()
 void ImageSessionModel::converge()
 {
     controller_->converge();
+}
+
+void ImageSessionModel::saveSnapshot()
+{
+    if (!view_)
+        return;
+
+    const DisplayFrame frame = view_->displayFrame();
+    QImage image = frame.image;
+
+    if (!image.isNull())
+        frame_rendering_utils::drawLayers(image, frame.layers);
+
+    // As for the video: without the mask, there is nothing to set here.
+    SnapshotPreferences preferences = ApplicationSettings::instance().snapshotPreferences();
+    preferences.directory = gallery::stagingDirectory();
+    preferences.saveMask = false;
+
+    captureController_->setSnapshotPreferences(preferences);
+    captureController_->saveSnapshot(image);
 }
 
 void ImageSessionModel::leave()
