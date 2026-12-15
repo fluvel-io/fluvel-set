@@ -259,10 +259,9 @@ void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
     const qreal width = std::max(layer.pointSize.width() * k, kMinPointScreenSize);
     const qreal height = std::max(layer.pointSize.height() * k, kMinPointScreenSize);
 
-    QVector<QRectF> rects;
-
     if (layer.rects.isEmpty())
     {
+        QVector<QRectF> rects;
         rects.reserve(layer.points.size());
 
         for (const QPointF& p : layer.points)
@@ -272,15 +271,37 @@ void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
             rects.push_back(
                 QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
         }
-    }
-    else
-    {
-        rects.reserve(layer.rects.size());
 
-        for (const QRectF& rect : layer.rects)
-        {
-            rects.push_back(QRectF(target.topLeft() + rect.topLeft() * k, rect.size() * k));
-        }
+        painter->setRenderHint(QPainter::Antialiasing, false);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(layer.color);
+        painter->drawRects(rects.constData(), static_cast<int>(rects.size()));
+        return;
+    }
+
+    // Widened contour: the rectangles touch each other in the image. Each edge is computed once,
+    // from the same formula on both sides, and snapped to a screen pixel. Otherwise, when the
+    // zoom makes k fractional, two neighbours can round differently and leave a one pixel gap.
+    const auto edgeX = [&](qreal x)
+    {
+        return qRound(target.left() + x * k);
+    };
+    const auto edgeY = [&](qreal y)
+    {
+        return qRound(target.top() + y * k);
+    };
+
+    QVector<QRect> rects;
+    rects.reserve(layer.rects.size());
+
+    for (const QRectF& rect : layer.rects)
+    {
+        const int left = edgeX(rect.left());
+        const int top = edgeY(rect.top());
+
+        // Never vanish when zoomed far out.
+        rects.push_back(QRect(left, top, std::max(1, edgeX(rect.right()) - left),
+                              std::max(1, edgeY(rect.bottom()) - top)));
     }
 
     painter->setRenderHint(QPainter::Antialiasing, false);
