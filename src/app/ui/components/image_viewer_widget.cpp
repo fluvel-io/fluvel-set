@@ -7,6 +7,10 @@
 #include "drag_drop_behavior.hpp"
 #include "frame_clock.hpp"
 #include "frame_throttle.hpp"
+#ifdef FLUVEL_GPU_VIEWER
+#include "gpu_viewport.hpp"
+#include <QOpenGLWidget>
+#endif
 #include "hud_overlay_controller.hpp"
 #include "image_viewer_interaction.hpp"
 #include "interaction_set.hpp"
@@ -106,6 +110,13 @@ void ImageViewerWidget::initializeView()
 
 void ImageViewerWidget::setupView()
 {
+#ifdef FLUVEL_GPU_VIEWER
+    // Drawn by the graphics card when there is one; else the viewport stays the default one,
+    // drawn by the processor. Before the other settings, which are those of the viewport.
+    if (QOpenGLWidget* viewport = gpu_viewport::create())
+        setViewport(viewport);
+#endif
+
     // The contour item is repainted over a pixmap that changes often; the default
     // dirty-region computation left stale contour pixels on screen.
     setViewportUpdateMode(QGraphicsView::FullViewportUpdate);

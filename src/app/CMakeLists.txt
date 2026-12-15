@@ -766,6 +766,24 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
     )
 endif()
 
+# The viewer of the widgets user interface can draw with the graphics card (see
+# gpu_viewport.cpp). The QML user interface already does.
+if(FLUVEL_ENABLE_GPU_VIEWER AND NOT FLUVEL_ENABLE_QML_UI)
+    find_package(Qt6 6.7 QUIET OPTIONAL_COMPONENTS OpenGLWidgets)
+
+    if(TARGET Qt6::OpenGLWidgets)
+        list(APPEND APP_QT_LIBS Qt6::OpenGLWidgets)
+        target_compile_definitions(${APP_TARGET_NAME} PRIVATE FLUVEL_GPU_VIEWER)
+        target_sources(${APP_TARGET_NAME} PRIVATE
+            ${APP_DIR}/ui/components/gpu_viewport.cpp
+            ${APP_DIR}/ui/components/gpu_viewport.hpp
+        )
+    else()
+        fluvel_optional_missing(
+            "Qt OpenGLWidgets was not found: the image viewer is drawn by the processor.")
+    endif()
+endif()
+
 target_link_libraries(${APP_TARGET_NAME} PRIVATE
     ${APP_QT_LIBS}
     fluvel::image_processing

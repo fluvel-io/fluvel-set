@@ -37,7 +37,7 @@ set(FLUVEL_LOCAL_DEFAULT_ASAN OFF)
 set(FLUVEL_LOCAL_DEFAULT_TSAN OFF)
 
 # ON to develop the QML user interface on the desktop (Kirigami, video session only)
-set(FLUVEL_LOCAL_DEFAULT_QML_UI OFF)
+set(FLUVEL_LOCAL_DEFAULT_QML_UI ON)
 
 # =========================
 # Video export option
@@ -49,6 +49,11 @@ option(FLUVEL_ENABLE_CAMERA_SOURCE
 
 option(FLUVEL_ENABLE_MEDIA_SOURCE
        "Enable media video source"
+       ON)
+
+option(FLUVEL_ENABLE_GPU_VIEWER
+       "Draw the image of the widgets user interface with the graphics card (Qt OpenGLWidgets), \
+when the machine has a hardware OpenGL; else the viewer stays on the processor"
        ON)
 
 option(FLUVEL_ENABLE_VOLUME_SESSION
