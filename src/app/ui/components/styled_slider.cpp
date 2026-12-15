@@ -8,6 +8,8 @@
 #include <QMouseEvent>
 #include <QToolTip>
 
+#include <algorithm>
+
 namespace fluvel
 {
 
@@ -189,6 +191,24 @@ QPoint StyledSlider::handleCenter() const
     QRect groove = grooveRect();
 
     return QPoint(groove.left() + int(groove.width() * ratio()), groove.center().y());
+}
+
+int StyledSlider::valueAtPosition(const QPointF& position) const
+{
+    if (!isModernStyle())
+        return JumpSlider::valueAtPosition(position);
+
+    double ratio;
+
+    if (orientation() == Qt::Horizontal)
+        ratio = position.x() / width();
+    else
+        // Vertical sliders are inverted.
+        ratio = 1.0 - (position.y() / height());
+
+    ratio = std::clamp(ratio, 0.0, 1.0);
+
+    return minimum() + static_cast<int>(ratio * (maximum() - minimum()));
 }
 
 bool StyledSlider::isModernStyle() const

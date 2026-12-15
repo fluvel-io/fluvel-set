@@ -46,6 +46,10 @@ public:
 protected:
     void paintEvent(QPaintEvent* event) override;
 
+    /// The handle of the modern appearance goes over the whole width of the slider.
+    [[nodiscard]]
+    int valueAtPosition(const QPointF& position) const override;
+
     /**
      * @brief Draws additional content on top of the slider.
      *
