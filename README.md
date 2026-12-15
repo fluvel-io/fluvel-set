@@ -151,7 +151,7 @@ fluvel-set/
 │   │   ├── ui/                    # Windows, reusable widgets and QML components
 │   │   ├── core/                  # Application logic and orchestration
 │   │   ├── features/              # Sessions of the application
-│   │   │   ├── image/             # Image session of the QML user interface
+│   │   │   ├── image/             # QML view of the image session (its logic is in core/)
 │   │   │   ├── video/             # Video session: camera and media sources
 │   │   │   └── volume/            # Volume session: 3D images (MRI, CT, DICOM)
 │   │   ├── media/                 # Video export (FFmpeg)

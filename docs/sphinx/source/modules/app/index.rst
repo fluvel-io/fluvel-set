@@ -15,7 +15,10 @@ The sources of the application (``src/app``) are organized in two ways.
 What every session shares is organized by technical layer; what belongs to
 one session only is organized by feature. The image session is the base of
 the application, not a feature: it is the window that opens at start, it
-uses the shared layers and it opens the other sessions.
+uses the shared layers and it opens the other sessions. The folder
+``features/image/`` is not this session: the QML user interface has no widgets
+window, so its image view and the model of this view are kept there. The
+controller (``ImageController``) and the processing are the same for both.
 
 .. list-table::
    :header-rows: 1
@@ -40,7 +43,9 @@ uses the shared layers and it opens the other sessions.
    * - ``media/``
      - Video export, with FFmpeg as backend.
    * - ``features/image/``
-     - The image session of the QML user interface: its model and its page.
+     - Only what the QML user interface adds for the image session: its model
+       and its page. The image session itself stays in the shared layers
+       (``core/``, ``ui/``).
    * - ``features/video/``
      - The video session: video files and camera, their sources, their
        controller and their window.
