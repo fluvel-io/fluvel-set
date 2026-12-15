@@ -93,6 +93,7 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
         slot.infoLabel->setWordWrap(true);
 
         auto* openButton = new AnimatedPushButton(tr("Open..."));
+        openButton->setClickAnimation(ClickAnimation::None);
         openButton->setIcon(il::loadIcon(QIcon::ThemeIcon::DocumentOpen,
                                          ":/icons/file/document-open-symbolic.svg"));
         openButton->setToolTip(config_.openToolTip);
@@ -157,6 +158,7 @@ void MaskComparisonWindowBase::initialize(const MaskComparisonConfig& config)
     }
 
     compareButton_ = new AnimatedPushButton(tr("Compare"));
+    compareButton_->setClickAnimation(ClickAnimation::None);
     compareButton_->setIcon(il::loadIcon(":/icons/actions/measure-symbolic.svg"));
     compareButton_->setEnabled(false);
     connect(compareButton_, &QPushButton::clicked, controller_, &MaskComparisonController::compare);
