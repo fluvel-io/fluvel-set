@@ -153,6 +153,14 @@ struct EvolutionData
  *
  * It supports both image segmentation and video tracking scenarios.
  *
+ * The algorithm is the fast approximation of level-set curve evolution of
+ * Shi and Karl: the level-set function is stored as a few integer values and
+ * two lists of pixels, and the two cycles (data, then smoothing) alternate.
+ *
+ * @see Y. Shi and W. C. Karl, "A Real-Time Algorithm for the Approximation of
+ *      Level-Set-Based Curve Evolution", IEEE Transactions on Image Processing,
+ *      17(5):645-656, 2008.
+ *
  * @tparam N Number of dimensions of the grid: 2 for an image, 3 for a volume.
  */
 template <int N>
