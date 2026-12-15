@@ -148,6 +148,11 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
+        <translation>Sơ đồ nhanh này, với hai danh sách và bước làm mượt, là thuật toán của Shi và Karl (2008).</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
         <source>How it works</source>
         <translation>Cách hoạt động</translation>
@@ -163,82 +168,82 @@
         <translation>Đường bao nằm giữa hai danh sách điểm ảnh: Lin (xanh lá), ngay bên trong, và Lout (tím), ngay bên ngoài. Chỉ các điểm này được tính: chi phí tỉ lệ với độ dài đường bao, không phải kích thước ảnh.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
         <source>Moving the contour</source>
         <translation>Di chuyển đường bao</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Một điểm x thuộc Lout có vận tốc dương.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Nó chuyển sang Lin, và các điểm lân cận bên ngoài vào Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Điểm thuộc Lin không còn lân cận bên ngoài sẽ rời danh sách.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>Vận tốc âm đẩy một điểm của Lin ra ngoài theo cách tương tự.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Bám theo ảnh (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>Mỗi điểm trên đường bao gia nhập vùng có giá trị trung bình, c_in hoặc c_out, gần nó nhất: ở đây x vào trong còn y ra ngoài. Với ảnh màu, ba thành phần của không gian màu đã chọn được so sánh.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
         <source>Smoothing</source>
         <translation>Làm mịn</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
         <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>Mỗi điểm theo phe đa số trong hình tròn quanh nó: chỗ lõm a được lấp đầy và mũi nhọn b co lại. Ảnh không tham gia.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
         <source>The two cycles</source>
         <translation>Hai chu kỳ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
         <source>Cycle 1: data</source>
         <translation>Chu kỳ 1: dữ liệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>Đường bao bám theo ảnh: %1 lần lặp (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 2: smoothing</source>
         <translation>Chu kỳ 2: làm mượt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>Đường bao được làm mịn: %1 lần lặp (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
         <source>Smoothing is switched off.</source>
         <translation>Đã tắt làm mịn.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>Hai chu kỳ luân phiên. Với video, mỗi khung hình bắt đầu từ đường bao của khung trước: đó là bám đối tượng.</translation>
     </message>

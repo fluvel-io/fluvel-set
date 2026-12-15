@@ -148,6 +148,11 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
+        <translation>Questo schema veloce, con le sue due liste e il suo livellamento, è l’algoritmo di Shi e Karl (2008).</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
         <source>How it works</source>
         <translation>Come funziona</translation>
@@ -163,82 +168,82 @@
         <translation>Il contorno passa tra due liste di pixel: Lin (verde), appena dentro, e Lout (viola), appena fuori. Si calcolano solo questi pixel: il costo dipende dalla lunghezza del contorno, non dalla dimensione dell&apos;immagine.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
         <source>Moving the contour</source>
         <translation>Spostare il contorno</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Un punto x di Lout ha velocità positiva.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Passa in Lin, e i suoi vicini esterni entrano in Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Un punto di Lin senza vicini esterni lascia la lista.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>Una velocità negativa sposta allo stesso modo un punto di Lin verso l&apos;esterno.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Seguire l&apos;immagine (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>Ogni punto del contorno passa alla regione la cui media, c_in o c_out, è più vicina al suo valore: qui x va all&apos;interno e y all&apos;esterno. A colori, si confrontano le tre componenti dello spazio colore scelto.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
         <source>Smoothing</source>
         <translation>Regolarizzazione</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
         <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>Ogni punto segue la maggioranza in un disco attorno a sé: l&apos;incavo a viene riempito e la punta b si ritira. L&apos;immagine non interviene.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
         <source>The two cycles</source>
         <translation>I due cicli</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
         <source>Cycle 1: data</source>
         <translation>Ciclo 1: dati</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>Il contorno segue l&apos;immagine: %1 iterazioni (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 2: smoothing</source>
         <translation>Ciclo 2: levigatura</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>Il contorno viene regolarizzato: %1 iterazioni (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
         <source>Smoothing is switched off.</source>
         <translation>La regolarizzazione è disattivata.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>I due cicli si alternano. Nel video, ogni immagine parte dal contorno della precedente: è il tracciamento.</translation>
     </message>

@@ -148,6 +148,11 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
+        <translation>这种带有两个列表和平滑处理的快速方案，就是 Shi 和 Karl（2008）的算法。</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
         <source>How it works</source>
         <translation>工作原理</translation>
@@ -163,82 +168,82 @@
         <translation>轮廓位于两个像素列表之间:紧邻内侧的 Lin(绿色)和紧邻外侧的 Lout(紫色)。只计算这些像素,因此开销取决于轮廓长度,而不是图像大小。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
         <source>Moving the contour</source>
         <translation>移动轮廓</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Lout 中的点 x 速度为正。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. 它移入 Lin,其外侧邻点加入 Lout。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. 没有外侧邻点的 Lin 点从列表中移除。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>速度为负时,Lin 中的点以同样方式向外移动。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>跟随图像(Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>轮廓上的每个点归入均值(c_in 或 c_out)与其值最接近的区域:这里 x 归入内部,y 归入外部。彩色图像比较所选色彩空间的三个分量。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
         <source>Smoothing</source>
         <translation>平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
         <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>每个点跟随其周围圆盘内的多数:缺口 a 被填平,尖角 b 收缩。图像不参与。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
         <source>The two cycles</source>
         <translation>两个循环</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
         <source>Cycle 1: data</source>
         <translation>周期 1：数据</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>轮廓跟随图像:迭代 %1 次(Na)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 2: smoothing</source>
         <translation>周期 2：平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>轮廓进行平滑:迭代 %1 次(Ns)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
         <source>Smoothing is switched off.</source>
         <translation>平滑已关闭。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>两个循环交替进行。视频中,每一帧从上一帧的轮廓开始:这就是跟踪。</translation>
     </message>

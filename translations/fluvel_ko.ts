@@ -148,6 +148,11 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
+        <translation>두 개의 목록과 평활화를 사용하는 이 빠른 방식은 Shi와 Karl(2008)의 알고리즘입니다.</translation>
+    </message>
+    <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
         <source>How it works</source>
         <translation>작동 원리</translation>
@@ -163,82 +168,82 @@
         <translation>윤곽선은 두 픽셀 목록 사이에 있습니다. 바로 안쪽은 Lin(녹색), 바로 바깥쪽은 Lout(보라색)입니다. 이 픽셀들만 계산하므로 비용은 영상 크기가 아니라 윤곽선 길이에 비례합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
         <source>Moving the contour</source>
         <translation>윤곽선 이동</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="180"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Lout의 점 x는 속도가 양수입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. x는 Lin으로 옮겨지고, 바깥 이웃들이 Lout에 추가됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. 바깥 이웃이 없는 Lin의 점은 목록에서 빠집니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>속도가 음수이면 같은 방식으로 Lin의 점이 바깥으로 이동합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>영상 따라가기 (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="223"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>윤곽선의 각 점은 평균값(c_in 또는 c_out)이 자기 값에 가장 가까운 영역으로 갑니다. 여기서 x는 안쪽, y는 바깥쪽이 됩니다. 컬러에서는 선택한 색 공간의 세 성분을 비교합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
         <source>Smoothing</source>
         <translation>평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
         <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>각 점은 주변 원 안의 다수를 따릅니다. 오목한 a는 채워지고 뾰족한 b는 줄어듭니다. 영상은 관여하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
         <source>The two cycles</source>
         <translation>두 가지 사이클</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
         <source>Cycle 1: data</source>
         <translation>사이클 1: 데이터</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>윤곽선이 영상을 따라갑니다: %1회 반복(Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 2: smoothing</source>
         <translation>사이클 2: 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="251"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>윤곽선을 평활화합니다: %1회 반복(Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
         <source>Smoothing is switched off.</source>
         <translation>평활화가 꺼져 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>두 사이클은 번갈아 실행됩니다. 동영상에서는 각 프레임이 이전 프레임의 윤곽선에서 시작합니다. 이것이 추적입니다.</translation>
     </message>

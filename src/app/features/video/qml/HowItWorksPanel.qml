@@ -171,6 +171,10 @@ Controls.Page {
             Explanation {
                 text: qsTr("The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.")
             }
+
+            Explanation {
+                text: qsTr("This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).")
+            }
         }
 
         Slide {
