@@ -238,6 +238,12 @@ Rectangle {
             enabled: ImageSession.ready
             iconPath: "actions/go-next-symbolic"
             label: qsTr("Step")
+
+            // Held down, it goes on step after step, as in the widgets user interface.
+            autoRepeat: true
+            autoRepeatDelay: 300
+            autoRepeatInterval: 100
+
             onClicked: ImageSession.step()
         }
 
