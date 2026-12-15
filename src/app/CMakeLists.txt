@@ -24,37 +24,8 @@ set(app_src
     ${UI_COMP_DIR}/icon_loader.cpp
     ${UI_COMP_DIR}/icon_loader.hpp
 
-    ${UI_COMP_DIR}/image_viewer_interaction.hpp
-    ${UI_COMP_DIR}/interaction_set.cpp
-    ${UI_COMP_DIR}/interaction_set.hpp
-
-    ${UI_COMP_DIR}/image_viewer_behavior.hpp
-
-    ${UI_COMP_DIR}/image_viewer_listener.hpp
-
-    ${UI_COMP_DIR}/ui_appearance.hpp
-    ${UI_COMP_DIR}/ui_theme.hpp
-    ${UI_COMP_DIR}/slider_style.hpp
-
-    ${UI_COMP_DIR}/animated_types.hpp
-
-    ${UI_COMP_DIR}/frame_throttle.cpp
-    ${UI_COMP_DIR}/frame_throttle.hpp
-
-    ${UI_COMP_DIR}/capture_stats_utils.cpp
-    ${UI_COMP_DIR}/capture_stats_utils.hpp
-
-    ${UI_COMP_DIR}/shape_morph.cpp
-    ${UI_COMP_DIR}/shape_morph.hpp
-
     ${CORE_DIR}/image_controller.cpp
     ${CORE_DIR}/image_controller.hpp
-
-    ${CORE_DIR}/image_preview_worker.cpp
-    ${CORE_DIR}/image_preview_worker.hpp
-
-    ${CORE_DIR}/image_settings_controller.cpp
-    ${CORE_DIR}/image_settings_controller.hpp
 
     ${CORE_DIR}/capture_controller.cpp
     ${CORE_DIR}/capture_controller.hpp
@@ -82,13 +53,6 @@ set(app_src
     ${CORE_DIR}/display_adjustment.cpp
     ${CORE_DIR}/display_adjustment.hpp
 
-    ${CORE_DIR}/phi_editor.cpp
-    ${CORE_DIR}/phi_editor.hpp
-
-    ${CORE_DIR}/phi_view_model.cpp
-    ${CORE_DIR}/phi_view_model.hpp
-
-    ${CORE_DIR}/shape_type.hpp
     ${CORE_DIR}/streaming_stats.hpp
 
     ${CORE_DIR}/image_debug.cpp
@@ -107,16 +71,6 @@ set(app_src
 
     ${CORE_DIR}/per_file_store.cpp
     ${CORE_DIR}/per_file_store.hpp
-
-    ${CORE_DIR}/run_in_pool.hpp
-
-    ${CORE_DIR}/mask_comparison_controller.cpp
-    ${CORE_DIR}/mask_comparison_controller.hpp
-
-    ${CORE_DIR}/qcolor_utils.cpp
-    ${CORE_DIR}/qcolor_utils.hpp
-
-    ${CORE_DIR}/device_id_utils.hpp
 
     ${CORE_DIR}/time_utils.cpp
     ${CORE_DIR}/time_utils.hpp
@@ -157,6 +111,39 @@ set(app_src
     ${INTEROP_DIR}/image_adapters.hpp
     ${INTEROP_DIR}/color_adapters.hpp
     ${INTEROP_DIR}/contour_adapters.hpp
+)
+
+set(app_core_widgets_only_src
+    ${UI_COMP_DIR}/image_viewer_interaction.hpp
+    ${UI_COMP_DIR}/interaction_set.cpp
+    ${UI_COMP_DIR}/interaction_set.hpp
+    ${UI_COMP_DIR}/image_viewer_behavior.hpp
+    ${UI_COMP_DIR}/image_viewer_listener.hpp
+    ${UI_COMP_DIR}/ui_appearance.hpp
+    ${UI_COMP_DIR}/ui_theme.hpp
+    ${UI_COMP_DIR}/slider_style.hpp
+    ${UI_COMP_DIR}/animated_types.hpp
+    ${UI_COMP_DIR}/frame_throttle.cpp
+    ${UI_COMP_DIR}/frame_throttle.hpp
+    ${UI_COMP_DIR}/capture_stats_utils.cpp
+    ${UI_COMP_DIR}/capture_stats_utils.hpp
+    ${UI_COMP_DIR}/shape_morph.cpp
+    ${UI_COMP_DIR}/shape_morph.hpp
+    ${CORE_DIR}/image_preview_worker.cpp
+    ${CORE_DIR}/image_preview_worker.hpp
+    ${CORE_DIR}/image_settings_controller.cpp
+    ${CORE_DIR}/image_settings_controller.hpp
+    ${CORE_DIR}/phi_editor.cpp
+    ${CORE_DIR}/phi_editor.hpp
+    ${CORE_DIR}/phi_view_model.cpp
+    ${CORE_DIR}/phi_view_model.hpp
+    ${CORE_DIR}/shape_type.hpp
+    ${CORE_DIR}/run_in_pool.hpp
+    ${CORE_DIR}/mask_comparison_controller.cpp
+    ${CORE_DIR}/mask_comparison_controller.hpp
+    ${CORE_DIR}/qcolor_utils.cpp
+    ${CORE_DIR}/qcolor_utils.hpp
+    ${CORE_DIR}/device_id_utils.hpp
 )
 
 set(app_widgets_src
@@ -264,8 +251,6 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
     list(APPEND app_src
         ${VOLUME_DIR}/dicom_loader.cpp
         ${VOLUME_DIR}/dicom_loader.hpp
-        ${VOLUME_DIR}/dicom_series_dialog.cpp
-        ${VOLUME_DIR}/dicom_series_dialog.hpp
         ${VOLUME_DIR}/volume_algo_settings_widget.cpp
         ${VOLUME_DIR}/volume_algo_settings_widget.hpp
         ${VOLUME_DIR}/volume_axes.hpp
@@ -287,10 +272,6 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_settings_dialog.cpp
         ${VOLUME_DIR}/volume_settings_dialog.hpp
         ${VOLUME_DIR}/volume_slice_view.hpp
-        ${VOLUME_DIR}/raw_volume_dialog.cpp
-        ${VOLUME_DIR}/raw_volume_dialog.hpp
-        ${VOLUME_DIR}/orientation_fields.cpp
-        ${VOLUME_DIR}/orientation_fields.hpp
         ${VOLUME_DIR}/raw_volume_store.cpp
         ${VOLUME_DIR}/raw_volume_store.hpp
         ${VOLUME_DIR}/volume_window.cpp
@@ -315,14 +296,23 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         ${VOLUME_DIR}/volume_store_fields.hpp
         ${VOLUME_DIR}/volume_formats.cpp
         ${VOLUME_DIR}/volume_formats.hpp
-        ${VOLUME_DIR}/mask_comparison_window.cpp
-        ${VOLUME_DIR}/mask_comparison_window.hpp
-        ${VOLUME_DIR}/focused_view_controls.cpp
-        ${VOLUME_DIR}/focused_view_controls.hpp
         ${VOLUME_DIR}/volume_loader.cpp
         ${VOLUME_DIR}/volume_loader.hpp
         ${VOLUME_DIR}/volume_writer.cpp
         ${VOLUME_DIR}/volume_writer.hpp
+    )
+
+    list(APPEND app_widgets_src
+        ${VOLUME_DIR}/dicom_series_dialog.cpp
+        ${VOLUME_DIR}/dicom_series_dialog.hpp
+        ${VOLUME_DIR}/raw_volume_dialog.cpp
+        ${VOLUME_DIR}/raw_volume_dialog.hpp
+        ${VOLUME_DIR}/orientation_fields.cpp
+        ${VOLUME_DIR}/orientation_fields.hpp
+        ${VOLUME_DIR}/mask_comparison_window.cpp
+        ${VOLUME_DIR}/mask_comparison_window.hpp
+        ${VOLUME_DIR}/focused_view_controls.cpp
+        ${VOLUME_DIR}/focused_view_controls.hpp
     )
 endif()
 
@@ -365,7 +355,6 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
         ${VIDEO_DIR}/video_types.cpp
         ${VIDEO_DIR}/video_types.hpp
         ${VIDEO_DIR}/video_source.hpp
-        ${VIDEO_DIR}/video_source_panel.hpp
         ${VIDEO_DIR}/video_processing_thread.cpp
         ${VIDEO_DIR}/video_processing_thread.hpp
         ${VIDEO_DIR}/frame_stats_collector.cpp
@@ -374,6 +363,10 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
         ${VIDEO_DIR}/camera_format_utils.hpp
         ${VIDEO_DIR}/video_format_utils.cpp
         ${VIDEO_DIR}/video_format_utils.hpp
+    )
+
+    list(APPEND app_core_widgets_only_src
+        ${VIDEO_DIR}/video_source_panel.hpp
     )
 
     list(APPEND app_widgets_src
@@ -412,10 +405,13 @@ if(FLUVEL_USE_VIDEO_EXPORT)
 
 endif()
 
-# The widgets user interface (windows, dialogs, widgets and what only they use) is not built with
-# the QML one, which does not link Qt Widgets.
+# Not built with the QML user interface, which does not link Qt Widgets:
+# - app_widgets_src: the sources that depend on Qt Widgets (windows, dialogs, widgets);
+# - app_core_widgets_only_src: the sources of the core that only the widgets user interface uses
+#   (the contour editing, the previews, the comparison of masks, ...), without a dependency on
+#   Qt Widgets.
 if(NOT FLUVEL_ENABLE_QML_UI)
-    list(APPEND app_src ${app_widgets_src})
+    list(APPEND app_src ${app_widgets_src} ${app_core_widgets_only_src})
 endif()
 
 qt_add_executable(${APP_TARGET_NAME}
