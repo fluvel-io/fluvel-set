@@ -25,7 +25,7 @@ Kirigami.ApplicationWindow {
     property bool aboutOpen: false
     property bool howItWorksOpen: false
     property bool imageOpen: false
-    // The video was on when the image view was opened: it starts again on the way back.
+    // The video was on when the image view was opened: the way back starts it again.
     property bool videoWasOn: false
 
     function openImage() {
@@ -41,7 +41,13 @@ Kirigami.ApplicationWindow {
         ImageSession.leave();
         imageOpen = false;
 
-        if (videoWasOn)
+        // The way back leads to the main view, the camera, even if a media was open before
+        // the image. A camera that was stopped stays stopped.
+        const fromMedia = VideoSession.source === VideoSession.Media;
+
+        if (VideoSession.cameraAvailable && (fromMedia || videoWasOn))
+            VideoSession.useCamera();
+        else if (videoWasOn)
             VideoSession.start();
     }
 
