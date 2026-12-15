@@ -457,7 +457,7 @@ Item {
     Shortcut {
         sequences: ["Esc", "Back"]
         enabled: page.backToCamera
-        onActivated: VideoSession.useCamera()
+        onActivated: VideoSession.returnToCamera()
     }
 
     Kirigami.PlaceholderMessage {
@@ -581,7 +581,7 @@ Item {
         iconPath: "actions/go-next-symbolic"
         iconRotation: 180
         label: qsTr("Back")
-        onClicked: VideoSession.useCamera()
+        onClicked: VideoSession.returnToCamera()
     }
 
     RoundIconButton {
