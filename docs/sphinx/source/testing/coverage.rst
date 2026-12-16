@@ -121,6 +121,18 @@ What the automatic tests cover
        computed on a slab is the one of the filters run on the whole volume.
      - ``tests/app/test_snapshot_worker.cpp``,
        ``test_image_preview_worker.cpp``, ``test_volume_preview_worker.cpp``
+   * - Image controller
+     - The loading of an image (path, files that do not exist or are not images,
+       damaged files, extension that does not match the format, more than 8 bits,
+       image given directly); DICOM through a reader given by the test (its
+       errors and its warnings); the image displayed according to the downscale
+       and the background; the effect of the filters; a change of configuration
+       (the contour is cleared, the worker starts again; nothing starts without an
+       image or an initial contour); the contour styled for the display and its
+       scale; the commands (step, pause, restart, convergence), the segmentation
+       and its size, the acknowledgement of the frames. The text of the
+       diagnostics is not tested.
+     - ``tests/app/test_image_controller.cpp``
    * - Stream watchdog
      - When the detection of a lost stream is armed (a number of frames and a
        duration, both needed, limits included); the timeout without frame; a
