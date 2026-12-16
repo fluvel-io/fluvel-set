@@ -23,10 +23,11 @@ The test suites
    * - Python bindings
        (``tests/python``)
      - The processing library through its Python module: the active contour
-       against reference results, the filters (also on tiny images, against a
-       brute-force version), the noise, the contours, the comparison of masks,
-       the checks of the arguments. And the scripts of ``examples/``, run as
-       they are.
+       against reference results, the filters (also on tiny images and around
+       the sizes where they change implementation, against a brute-force
+       version), the anisotropic diffusion (against a NumPy version of its
+       scheme), the noise, the contours, the comparison of masks, the checks of
+       the arguments. And the scripts of ``examples/``, run as they are.
      - ``scripts/test_bindings.sh``
      - ``test-bindings.yml`` (Debug, asserts on), called by the stable
        workflow: a failing test blocks the release. ``wheels.yml`` runs the

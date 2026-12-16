@@ -28,10 +28,18 @@ What the automatic tests cover
      - ``tests/python/test_active_contour_reference.py``,
        ``test_bindings.py``, ``test_small_images.py``
    * - Filters, morphology, noise
-     - The filters against a brute-force version, on regular images and up to
-       the borders; the constant and the one-pixel images; that the input is not
-       modified; each channel filtered like a gray image; the noise, with a
-       seed or without.
+     - The mean, the median, the dilation and the erosion against a brute-force
+       version, on regular images and up to the borders, and on images a bit
+       smaller than, as large as and larger than the window (the filters change
+       their implementation with the radius and the size of the image), long
+       images, and widths around the 16 columns of a tile of the dilation; the
+       opening, the closing, the top-hats and the gradient the same way; the
+       anisotropic diffusion against a NumPy version of its scheme (both
+       conduction functions), its sum of intensities, and that a strong edge is
+       kept and a weak one smoothed; the constant and the one-pixel images; that
+       the input is not modified; each channel filtered like a gray image; the
+       noise, with a seed or without. The mean may differ by one level from the
+       mean of its window (it is rounded between its two passes).
      - ``test_bindings.py``, ``test_small_images.py``
    * - Comparison of masks
      - The measures (exact values on known shapes, empty masks, the arguments
