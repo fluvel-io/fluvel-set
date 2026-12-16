@@ -121,6 +121,12 @@ What the automatic tests cover
        computed on a slab is the one of the filters run on the whole volume.
      - ``tests/app/test_snapshot_worker.cpp``,
        ``test_image_preview_worker.cpp``, ``test_volume_preview_worker.cpp``
+   * - Stream watchdog
+     - When the detection of a lost stream is armed (a number of frames and a
+       duration, both needed, limits included); the timeout without frame; a
+       frame that moves it away; no report while it stabilizes; the age of the
+       last frame; the reset.
+     - ``tests/app/test_stream_watchdog.cpp``
    * - Settings kept for a file
      - The keys, the entries, what is kept and what is dropped (oldest entries,
        empty values).
