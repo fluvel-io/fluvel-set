@@ -47,6 +47,23 @@ FILTERS = {
     "gradient": fluvel.gradient,
 }
 
+# The mean is separable: the horizontal pass is rounded to 8 bits before the vertical pass,
+# so the result can differ by one level from the mean of the whole window. The other
+# filters are exact.
+MEAN_TOLERANCE = 1
+
+# Sizes at which a filter changes its implementation (see the filters of src/image_processing).
+# The mean, dilate and erode have a special case for the radius 1 (3x3 mean, naive morphology)
+# and another implementation from the radius 2 (sliding window, Van Herk).
+SLIDING_MIN_RADIUS = 2
+
+# The median uses the fast implementation from this radius, when the window is smaller
+# than the image (see Median::apply in median_filter.cpp).
+MEDIAN_FAST_MIN_RADIUS = 3
+
+# The Van Herk filters (dilate and erode) work on tiles of this many columns.
+VAN_HERK_TILE_PIXELS = 16
+
 # Filters whose output is the input itself on a constant image.
 IDEMPOTENT_ON_CONSTANT = ["mean", "median", "dilate", "erode", "opening", "closing"]
 
@@ -168,8 +185,7 @@ def test_filters_match_a_brute_force_reference(name, shape, radius):
     # (identical for dilate and erode).
     expected = reference_filter(image, radius, REFERENCES[name], clipped=(name == "median"))
 
-    # The mean is computed in two rounded passes: one level of difference is allowed.
-    tolerance = 1 if name == "mean" else 0
+    tolerance = MEAN_TOLERANCE if name == "mean" else 0
 
     assert (np.abs(out.astype(int) - expected.astype(int)) <= tolerance).all()
 
@@ -452,6 +468,118 @@ def test_dilate_and_erode_match_the_reference_on_regular_images(shape, radius, n
     for plane_in, plane_out in list(zip(planes(image), planes(out)))[:3]:
         expected = reference_filter(plane_in, radius, REFERENCES[name])
         assert np.array_equal(plane_out, expected)
+
+
+# The mean has a 3x3 path (radius 1) and a sliding window path (the other radii), with a fast
+# path for the pixels inside the image: tiny images only go through the borders.
+@pytest.mark.parametrize("channels", CHANNELS)
+@pytest.mark.parametrize("radius", [1, 2, 3, 7, 40])
+@pytest.mark.parametrize("shape", [(5, 5), (17, 9), (30, 64), (96, 128)])
+def test_mean_matches_the_reference_on_regular_images(shape, radius, channels):
+    image = random_image(shape, channels, seed=9)
+
+    out = fluvel.mean(image, radius)
+
+    # The alpha channel of a 4-channel image is copied, not filtered.
+    for plane_in, plane_out in list(zip(planes(image), planes(out)))[:3]:
+        expected = reference_filter(plane_in, radius, REFERENCES["mean"])
+
+        assert (np.abs(plane_out.astype(int) - expected.astype(int)) <= MEAN_TOLERANCE).all()
+
+
+#
+# Around the sizes at which the implementation changes
+#
+
+
+def kernel_size(radius):
+    return 2 * radius + 1
+
+
+def shapes_around_the_window(radius):
+    """Images a bit smaller, as large as and larger than the window, and long ones."""
+    kernel = kernel_size(radius)
+    sizes = [kernel - 1, kernel, kernel + 1, kernel + 2]
+
+    return [(size, size) for size in sizes] + [(kernel + 1, 3 * kernel), (3 * kernel, kernel + 1)]
+
+
+@pytest.mark.parametrize("name", ["mean", "dilate", "erode"])
+@pytest.mark.parametrize("radius", [1, SLIDING_MIN_RADIUS, 3, 6, 10])
+def test_smoothing_and_morphology_match_the_reference_around_the_window_size(name, radius):
+    tolerance = MEAN_TOLERANCE if name == "mean" else 0
+
+    for shape in shapes_around_the_window(radius):
+        image = random_image(shape, None, seed=14)
+
+        out = FILTERS[name](image, radius)
+        expected = reference_filter(image, radius, REFERENCES[name])
+
+        assert (np.abs(out.astype(int) - expected.astype(int)) <= tolerance).all(), shape
+
+
+# The other morphological filters are made of the dilation and the erosion.
+COMPOSED_MORPHOLOGY = {
+    "opening": lambda i, d, e: d(e(i)),
+    "closing": lambda i, d, e: e(d(i)),
+    "top_hat": lambda i, d, e: i - d(e(i)),
+    "black_top_hat": lambda i, d, e: e(d(i)) - i,
+    "gradient": lambda i, d, e: d(i) - e(i),
+}
+
+
+@pytest.mark.parametrize("name", COMPOSED_MORPHOLOGY)
+@pytest.mark.parametrize("radius", [1, SLIDING_MIN_RADIUS, 3, 6])
+def test_composed_morphology_matches_the_reference_around_the_window_size(name, radius):
+    def dilate(plane):
+        return reference_filter(plane, radius, REFERENCES["dilate"])
+
+    def erode(plane):
+        return reference_filter(plane, radius, REFERENCES["erode"])
+
+    for shape in shapes_around_the_window(radius):
+        image = random_image(shape, None, seed=17)
+
+        out = FILTERS[name](image, radius)
+        expected = COMPOSED_MORPHOLOGY[name](image.astype(np.int64), dilate, erode)
+
+        assert np.array_equal(out, expected), shape
+
+
+@pytest.mark.parametrize("radius", [MEDIAN_FAST_MIN_RADIUS - 1, MEDIAN_FAST_MIN_RADIUS, 4, 6, 10])
+def test_median_matches_the_reference_around_the_window_size(radius):
+    for shape in shapes_around_the_window(radius):
+        image = random_image(shape, None, seed=15)
+
+        out = fluvel.median(image, radius)
+        expected = reference_filter(image, radius, REFERENCES["median"], clipped=True)
+
+        assert np.array_equal(out, expected), shape
+
+
+# The width of an image is not a multiple of the tile of Van Herk, except in some of these.
+@pytest.mark.parametrize("channels", CHANNELS)
+@pytest.mark.parametrize("name", ["dilate", "erode"])
+@pytest.mark.parametrize("radius", [SLIDING_MIN_RADIUS, 5])
+@pytest.mark.parametrize(
+    "width",
+    [
+        VAN_HERK_TILE_PIXELS - 1,
+        VAN_HERK_TILE_PIXELS,
+        VAN_HERK_TILE_PIXELS + 1,
+        2 * VAN_HERK_TILE_PIXELS,
+        2 * VAN_HERK_TILE_PIXELS + 1,
+        3 * VAN_HERK_TILE_PIXELS - 1,
+    ],
+)
+def test_dilate_and_erode_match_the_reference_around_the_tile_width(width, radius, name, channels):
+    image = random_image((kernel_size(radius) + 3, width), channels, seed=16)
+
+    out = FILTERS[name](image, radius)
+
+    # The alpha channel of a 4-channel image is copied, not filtered.
+    for plane_in, plane_out in list(zip(planes(image), planes(out)))[:3]:
+        assert np.array_equal(plane_out, reference_filter(plane_in, radius, REFERENCES[name]))
 
 
 # Only the pixels whose window is entirely inside the image are compared here.
