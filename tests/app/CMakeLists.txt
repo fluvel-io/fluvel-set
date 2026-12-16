@@ -75,6 +75,16 @@ fluvel_add_app_test(test_snapshot_worker
         Qt6::Gui
 )
 
+fluvel_add_app_test(test_snapshot_controller
+    SOURCES
+        ${APP_DIR}/core/snapshot_controller.cpp
+        ${APP_DIR}/core/snapshot_worker.cpp
+        ${APP_DIR}/core/file_utils.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+)
+
 fluvel_add_app_test(test_image_preview_worker
     SOURCES
         ${APP_DIR}/core/image_preview_worker.cpp
