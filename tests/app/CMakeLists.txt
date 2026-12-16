@@ -55,6 +55,17 @@ fluvel_add_app_test(test_per_file_store
         ${APP_DIR}/core/per_file_store.cpp
 )
 
+fluvel_add_app_test(test_image_processing_worker
+    SOURCES
+        ${APP_DIR}/core/image_processing_worker.cpp
+        ${APP_DIR}/core/qimage_utils.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+    DEFINITIONS
+        FLUVEL_USE_QT
+)
+
 fluvel_add_app_test(test_mask_comparison_controller
     SOURCES
         ${APP_DIR}/core/mask_comparison_controller.cpp
