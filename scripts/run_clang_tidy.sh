@@ -77,6 +77,24 @@ else
     done < <(find "${PROJECT_ROOT}/src" -name "*.cpp" -print0 | sort -z)
 fi
 
+# A file that is not in the compilation database is not built by this configuration (the QML
+# interface and the Widgets interface exclude each other): clang-tidy would guess its options
+# from another file and report false errors such as a header that is not found.
+KEPT=()
+SKIPPED=0
+for file in "${FILES[@]}"; do
+    if grep -qF "\"${file}\"" "${BUILD_DIR}/compile_commands.json"; then
+        KEPT+=("${file}")
+    else
+        SKIPPED=$((SKIPPED + 1))
+    fi
+done
+FILES=("${KEPT[@]}")
+
+if [ "${SKIPPED}" -gt 0 ]; then
+    echo "ℹ️  ${SKIPPED} file(s) skipped: not built by this configuration (QML or Widgets only)."
+fi
+
 #######################################
 # RUN CLANG-TIDY
 #######################################
