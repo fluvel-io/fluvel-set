@@ -22,7 +22,7 @@ class QQmlEngine;
 namespace fluvel
 {
 
-class CaptureController;
+class SnapshotController;
 class VideoController;
 
 /**
@@ -242,7 +242,7 @@ private:
 
     VideoController* controller_{nullptr};
     FrameViewItem* view_{nullptr};
-    CaptureController* captureController_{nullptr};
+    SnapshotController* snapshotController_{nullptr};
 
     bool cameraAllowed_{false};
     Source source_{Source::Camera};

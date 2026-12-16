@@ -3,10 +3,11 @@
 
 #include "capture_status_presenter.hpp"
 
-#include "capture_controller.hpp"
+#include "snapshot_controller.hpp"
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "capture_stats_utils.hpp"
+#include "recording_controller.hpp"
 #endif
 
 #include <QLabel>
@@ -24,42 +25,53 @@ namespace
 constexpr int kStatusMessageTimeoutMs{5000};
 }
 
-CaptureStatusPresenter::CaptureStatusPresenter(QMainWindow* window, CaptureController* controller)
-    : QObject(window), window_(window), controller_(controller)
+CaptureStatusPresenter::CaptureStatusPresenter(QMainWindow* window, SnapshotController* controller)
+    : QObject(window), window_(window), snapshotController_(controller)
 {
-    assert(window_ && controller_);
+    assert(window_ && snapshotController_);
     assert(window_->statusBar());
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     recordingStatsLabel_ = new QLabel(window_);
     recordingStatsLabel_->hide();
     window_->statusBar()->addPermanentWidget(recordingStatsLabel_);
-
-    connect(controller_, &CaptureController::recordingStatsChanged, this,
-            &CaptureStatusPresenter::onRecordingStatsChanged);
-
-    connect(controller_, &CaptureController::recordingWarning, this,
-            &CaptureStatusPresenter::onRecordingWarning);
-
-    connect(controller_, &CaptureController::recordingError, this,
-            &CaptureStatusPresenter::onRecordingError);
-
-    connect(controller_, &CaptureController::recordingStarted, this,
-            &CaptureStatusPresenter::onRecordingStarted);
-
-    connect(controller_, &CaptureController::recordingConversionStarted, this,
-            &CaptureStatusPresenter::onRecordingConversionStarted);
-
-    connect(controller_, &CaptureController::recordingFinalized, this,
-            &CaptureStatusPresenter::onRecordingFinalized);
 #endif
 
-    connect(controller_, &CaptureController::snapshotSaved, this,
+    connect(snapshotController_, &SnapshotController::snapshotSaved, this,
             &CaptureStatusPresenter::onSnapshotSaved);
 
-    connect(controller_, &CaptureController::snapshotError, this,
+    connect(snapshotController_, &SnapshotController::snapshotError, this,
             &CaptureStatusPresenter::onSnapshotError);
 }
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+
+void CaptureStatusPresenter::setRecordingController(RecordingController* controller)
+{
+    assert(controller);
+
+    recordingController_ = controller;
+
+    connect(recordingController_, &RecordingController::recordingStatsChanged, this,
+            &CaptureStatusPresenter::onRecordingStatsChanged);
+
+    connect(recordingController_, &RecordingController::recordingWarning, this,
+            &CaptureStatusPresenter::onRecordingWarning);
+
+    connect(recordingController_, &RecordingController::recordingError, this,
+            &CaptureStatusPresenter::onRecordingError);
+
+    connect(recordingController_, &RecordingController::recordingStarted, this,
+            &CaptureStatusPresenter::onRecordingStarted);
+
+    connect(recordingController_, &RecordingController::recordingConversionStarted, this,
+            &CaptureStatusPresenter::onRecordingConversionStarted);
+
+    connect(recordingController_, &RecordingController::recordingFinalized, this,
+            &CaptureStatusPresenter::onRecordingFinalized);
+}
+
+#endif
 
 void CaptureStatusPresenter::onSnapshotSaved(const QString& filename)
 {
@@ -114,7 +126,7 @@ void CaptureStatusPresenter::onRecordingError(const QString& message)
 
 void CaptureStatusPresenter::onRecordingStatsChanged(const RecorderStats& stats)
 {
-    const auto status = capture_utils::formatRecordingStatus(controller_->recordingState(), stats);
+    const auto status = capture_utils::formatRecordingStatus(recordingController_->recordingState(), stats);
 
     if (status.text.isEmpty())
     {

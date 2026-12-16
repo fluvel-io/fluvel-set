@@ -4,7 +4,7 @@
 #include "image_session_model.hpp"
 
 #include "application_settings.hpp"
-#include "capture_controller.hpp"
+#include "snapshot_controller.hpp"
 #include "file_utils.hpp"
 #include "frame_rendering_utils.hpp"
 #include "gallery.hpp"
@@ -58,7 +58,7 @@ ImageSessionModel::ImageSessionModel(QObject* parent)
     : QObject(parent)
     , controller_(new ImageController(
           fromVideoSettings(ApplicationSettings::instance().videoSettings()), this))
-    , captureController_(new CaptureController(this))
+    , snapshotController_(new SnapshotController(this))
 {
     connectController();
 }
@@ -118,7 +118,7 @@ void ImageSessionModel::connectController()
     connect(controller_, &ImageController::errorOccurred, this,
             &ImageSessionModel::setErrorMessage);
 
-    connect(captureController_, &CaptureController::snapshotSaved, this,
+    connect(snapshotController_, &SnapshotController::snapshotSaved, this,
             [this](const QString& fileName)
             {
                 gallery::add(fileName, this,
@@ -132,7 +132,7 @@ void ImageSessionModel::connectController()
                              });
             });
 
-    connect(captureController_, &CaptureController::snapshotError, this,
+    connect(snapshotController_, &SnapshotController::snapshotError, this,
             &ImageSessionModel::setErrorMessage);
 }
 
@@ -282,8 +282,8 @@ void ImageSessionModel::saveSnapshot()
     preferences.directory = gallery::stagingDirectory();
     preferences.saveMask = false;
 
-    captureController_->setSnapshotPreferences(preferences);
-    captureController_->saveSnapshot(image);
+    snapshotController_->setSnapshotPreferences(preferences);
+    snapshotController_->saveSnapshot(image);
 }
 
 void ImageSessionModel::leave()

@@ -41,7 +41,11 @@ namespace fluvel
 struct ContourStyleConfig;
 
 class AnimatedPushButton;
-class CaptureController;
+class SnapshotController;
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+class RecordingController;
+#endif
 class CaptureControlsWidget;
 class ConfigurationActionsWidget;
 class ContrastControl;
@@ -271,7 +275,11 @@ private:
     bool mipShown_{false};
     bool view3dShown_{false};
 
-    CaptureController* captureController_{nullptr};
+    SnapshotController* snapshotController_{nullptr};
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    RecordingController* recordingController_{nullptr};
+#endif
     CaptureControlsWidget* captureWidget_{nullptr};
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT

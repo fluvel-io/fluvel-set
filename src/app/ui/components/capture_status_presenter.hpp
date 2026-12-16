@@ -14,18 +14,23 @@ class QMainWindow;
 namespace fluvel
 {
 
-class CaptureController;
+class SnapshotController;
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+class RecordingController;
+#endif
 
 /**
  * @brief Reports capture events (recording, snapshots) in a window.
  *
- * Shared by every window that owns a CaptureController. It listens to the
+ * Shared by every window that owns a SnapshotController, and a
+ * RecordingController when the application records videos. It listens to the
  * controller signals and reports them through the window status bar, a
  * permanent recording-statistics label, and message boxes for warnings
  * and errors.
  *
  * The presenter is parented to the window and must not outlive the
- * controller.
+ * controllers.
  */
 class CaptureStatusPresenter : public QObject
 {
@@ -35,9 +40,18 @@ public:
     /**
      * @param window     Window whose status bar is used and which parents
      *                   message boxes. Must not be null.
-     * @param controller Source of the capture signals. Must not be null.
+     * @param controller Source of the snapshot signals. Must not be null.
      */
-    CaptureStatusPresenter(QMainWindow* window, CaptureController* controller);
+    CaptureStatusPresenter(QMainWindow* window, SnapshotController* controller);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    /**
+     * @brief Reports the events of a recording controller too.
+     *
+     * @param controller Source of the recording signals. Must not be null.
+     */
+    void setRecordingController(RecordingController* controller);
+#endif
 
 private:
     void onSnapshotSaved(const QString& filename);
@@ -57,7 +71,11 @@ private:
 #endif
 
     QMainWindow* window_{nullptr};
-    CaptureController* controller_{nullptr};
+    SnapshotController* snapshotController_{nullptr};
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    RecordingController* recordingController_{nullptr};
+#endif
 };
 
 } // namespace fluvel

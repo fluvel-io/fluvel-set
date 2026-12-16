@@ -3,7 +3,7 @@
 
 #include "capture_controls_widget.hpp"
 #include "animated_push_button.hpp"
-#include "capture_controller.hpp"
+#include "snapshot_controller.hpp"
 #include "icon_loader.hpp"
 
 #include <QHBoxLayout>
@@ -11,6 +11,7 @@
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 #include "ffmpeg_codec_utils.hpp"
 #include "morph_button.hpp"
+#include "recording_controller.hpp"
 
 #include <QCheckBox>
 #include <QSettings>
@@ -85,8 +86,8 @@ CaptureControlsWidget::CaptureControlsWidget(QWidget* parent)
     connect(snapshotButton_, &QPushButton::clicked, this,
             [this]
             {
-                if (controller_ != nullptr)
-                    controller_->requestSnapshot();
+                if (snapshotController_ != nullptr)
+                    snapshotController_->requestSnapshot();
             });
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
@@ -106,39 +107,55 @@ CaptureControlsWidget::CaptureControlsWidget(QWidget* parent)
 #endif
 }
 
-void CaptureControlsWidget::setCaptureController(CaptureController* controller)
+void CaptureControlsWidget::setSnapshotController(SnapshotController* controller)
 {
-    if (controller_ == controller)
+    if (snapshotController_ == controller)
         return;
 
-    if (controller_ != nullptr)
-        disconnect(controller_, nullptr, this, nullptr);
+    if (snapshotController_ != nullptr)
+        disconnect(snapshotController_, nullptr, this, nullptr);
 
-    controller_ = controller;
+    snapshotController_ = controller;
 
-    if (controller_ == nullptr)
-        return;
+    if (snapshotController_ != nullptr)
+    {
+        connect(snapshotController_, &SnapshotController::streamingChanged, this,
+                &CaptureControlsWidget::onSnapshotStreamingChanged);
+    }
+
+    updateSnapshotButton();
+}
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+
+void CaptureControlsWidget::setRecordingController(RecordingController* controller)
+{
+    if (recordingController_ == controller)
+        return;
+
+    if (recordingController_ != nullptr)
+        disconnect(recordingController_, nullptr, this, nullptr);
+
+    recordingController_ = controller;
+
+    if (recordingController_ == nullptr)
+    {
+        updateRecordingButton();
+        return;
+    }
+
     applyAutoRecord();
-#endif
 
-    connect(controller_, &CaptureController::streamingChanged, this,
-            &CaptureControlsWidget::onStreamingChanged);
+    connect(recordingController_, &RecordingController::streamingChanged, this,
+            &CaptureControlsWidget::onRecordingStreamingChanged);
 
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-
-    connect(controller_, &CaptureController::recordingStateChanged, this,
+    connect(recordingController_, &RecordingController::recordingStateChanged, this,
             &CaptureControlsWidget::onRecordingStateChanged);
 
-#endif
-
-    onStreamingChanged(controller_->isStreaming());
-
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-    onRecordingStateChanged(controller_->recordingState());
-#endif
+    onRecordingStateChanged(recordingController_->recordingState());
 }
+
+#endif
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
 
@@ -176,35 +193,32 @@ void CaptureControlsWidget::onAutoRecordToggled(bool checked)
 
 void CaptureControlsWidget::applyAutoRecord()
 {
-    if (controller_ != nullptr && autoRecordCheck_ != nullptr)
-        controller_->setAutoRecord(autoRecordAvailable_ && autoRecordCheck_->isChecked());
+    if (recordingController_ != nullptr && autoRecordCheck_ != nullptr)
+        recordingController_->setAutoRecord(autoRecordAvailable_ && autoRecordCheck_->isChecked());
 }
 
 void CaptureControlsWidget::onToggleRecording()
 {
-    if (controller_ == nullptr)
+    if (recordingController_ == nullptr)
         return;
 
-    if (controller_->isRecording())
-        controller_->stopRecording();
+    if (recordingController_->isRecording())
+        recordingController_->stopRecording();
     else
-        controller_->startRecording();
+        recordingController_->startRecording();
 }
 
 #endif
 
-void CaptureControlsWidget::onStreamingChanged(bool)
+void CaptureControlsWidget::onSnapshotStreamingChanged(bool)
 {
-#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-    updateRecordingButton();
-#endif
-
     updateSnapshotButton();
 }
 
 void CaptureControlsWidget::updateSnapshotButton()
 {
-    snapshotButton_->setEnabled(controller_ != nullptr && controller_->isStreaming());
+    snapshotButton_->setEnabled(snapshotController_ != nullptr &&
+                                snapshotController_->isStreaming());
 }
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
@@ -219,7 +233,13 @@ void CaptureControlsWidget::updateRecordingButton()
     if (recordingButton_ == nullptr)
         return;
 
-    recordingButton_->setEnabled(controller_ != nullptr && controller_->isStreaming());
+    recordingButton_->setEnabled(recordingController_ != nullptr &&
+                                 recordingController_->isStreaming());
+}
+
+void CaptureControlsWidget::onRecordingStreamingChanged(bool)
+{
+    updateRecordingButton();
 }
 
 #endif

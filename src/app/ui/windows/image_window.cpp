@@ -24,9 +24,10 @@
 #include "pixel_info_behavior.hpp"
 #include "recent_files_menu.hpp"
 
-#include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
 #include "capture_status_presenter.hpp"
+#include "recording_controller.hpp"
+#include "snapshot_controller.hpp"
 
 #include "frame_rendering_utils.hpp"
 
@@ -312,34 +313,42 @@ void ImageWindow::setupControllers()
     imageController_->setDicomReader(&dicom_loader::loadImage);
 #endif
 
-    captureController_ = new CaptureController(this);
+    snapshotController_ = new SnapshotController(this);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    recordingController_ = new RecordingController(this);
+#endif
 
     // The capture controller does not read the application settings itself:
     // it receives the preferences now and whenever they change.
     {
         auto& settings = ApplicationSettings::instance();
 
-        captureController_->setSnapshotPreferences(settings.snapshotPreferences());
+        snapshotController_->setSnapshotPreferences(settings.snapshotPreferences());
 
-        connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
-                &CaptureController::setSnapshotPreferences);
+        connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, snapshotController_,
+                &SnapshotController::setSnapshotPreferences);
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-        captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
-        captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
+        recordingController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
+        recordingController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
         connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged,
-                captureController_, &CaptureController::setVideoRecordingPreferences);
+                recordingController_, &RecordingController::setVideoRecordingPreferences);
 
-        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
-                &CaptureController::setRecordingBufferSettings);
+        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, recordingController_,
+                &RecordingController::setRecordingBufferSettings);
 #endif
     }
-    captureWidget_->setCaptureController(captureController_);
+    captureWidget_->setSnapshotController(snapshotController_);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    captureWidget_->setRecordingController(recordingController_);
+#endif
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     // Here the recording follows the processing, not the display of an image.
-    captureController_->setAutoRecordOnStream(false);
+    recordingController_->setAutoRecordOnStream(false);
 
     captureWidget_->setAutoRecordAvailable(
         true, "capture/auto_record_image",
@@ -424,7 +433,11 @@ void ImageWindow::setupConnections()
                 captureImage_ = image;
 
                 if (!captureImage_.isNull())
-                    captureController_->setStreaming(true);
+                    snapshotController_->setStreaming(true);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                    recordingController_->setStreaming(true);
+#endif
             });
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
@@ -434,7 +447,7 @@ void ImageWindow::setupConnections()
         imageController_, &ImageController::contourUpdated, this,
         [this](const QVector<PointLayer>& layers)
         {
-            if (!captureController_->isAcceptingFrames())
+            if (!recordingController_->isAcceptingFrames())
                 return;
 
             if (captureImage_.isNull())
@@ -449,7 +462,7 @@ void ImageWindow::setupConnections()
 
             frame_rendering_utils::drawLayers(videoFrame.image, displayFrame.layers);
 
-            captureController_->submitFrame(videoFrame);
+            recordingController_->submitFrame(videoFrame);
         },
         Qt::QueuedConnection);
 
@@ -458,13 +471,13 @@ void ImageWindow::setupConnections()
             {
                 // A new run starts (resuming after a pause does not count).
                 if (state == WorkerState::Running && previous != WorkerState::Suspended)
-                    captureController_->requestAutoRecording();
+                    recordingController_->requestAutoRecording();
 
                 if (state != WorkerState::Running && state != WorkerState::Suspended)
-                    captureController_->cancelAutoRecording();
+                    recordingController_->cancelAutoRecording();
 
-                if (state == WorkerState::Finished && captureController_->isRecording())
-                    captureController_->stopRecording();
+                if (state == WorkerState::Finished && recordingController_->isRecording())
+                    recordingController_->stopRecording();
 
                 previous = state;
             });
@@ -472,20 +485,24 @@ void ImageWindow::setupConnections()
 #endif
 
     // Reports recording and snapshot events (status bar, message boxes).
-    new CaptureStatusPresenter(this, captureController_);
+    auto* capturePresenter = new CaptureStatusPresenter(this, snapshotController_);
 
-    connect(captureController_, &CaptureController::snapshotRequested, this,
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    capturePresenter->setRecordingController(recordingController_);
+#endif
+
+    connect(snapshotController_, &SnapshotController::snapshotRequested, this,
             [this]
             {
                 const DisplayFrame frame = imageViewer_->displayFrame();
 
                 if (frame.image.isNull())
                 {
-                    captureController_->saveSnapshot({});
+                    snapshotController_->saveSnapshot({});
                     return;
                 }
 
-                if (captureController_->saveMaskWithSnapshot())
+                if (snapshotController_->saveMaskWithSnapshot())
                 {
                     // The mask and the contours drawn on the image must come from the
                     // same state of the algorithm, which keeps running while we wait:
@@ -499,7 +516,7 @@ void ImageWindow::setupConnections()
 
                 frame_rendering_utils::drawLayers(image, frame.layers);
 
-                captureController_->saveSnapshot(image);
+                snapshotController_->saveSnapshot(image);
             });
 
     connect(imageController_, &ImageController::segmentationReady, this,
@@ -513,13 +530,13 @@ void ImageWindow::setupConnections()
 
                 if (mask.isNull())
                 {
-                    emit captureController_->snapshotError(tr("No segmentation available."));
+                    emit snapshotController_->snapshotError(tr("No segmentation available."));
                     return;
                 }
 
                 frame_rendering_utils::drawLayers(image, layers);
 
-                captureController_->saveSnapshot(image, mask);
+                snapshotController_->saveSnapshot(image, mask);
             });
 
     // Update the displayed contour.

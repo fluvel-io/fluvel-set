@@ -62,7 +62,11 @@ class ResumePromptWidget;
 class ClickableLabel;
 class AnimatedPushButton;
 class PreferencesDialog;
-class CaptureController;
+class SnapshotController;
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+class RecordingController;
+#endif
 class CaptureControlsWidget;
 
 /**
@@ -271,7 +275,11 @@ private:
 
     QPushButton* applyButton_{nullptr};
 
-    CaptureController* captureController_{nullptr};
+    SnapshotController* snapshotController_{nullptr};
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    RecordingController* recordingController_{nullptr};
+#endif
 
     /// Background of the snapshot waiting for the segmentation of the algorithm.
     QImage pendingSnapshotImage_;

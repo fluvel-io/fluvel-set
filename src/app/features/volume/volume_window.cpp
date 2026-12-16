@@ -4,9 +4,10 @@
 #include "volume_window.hpp"
 #include "animated_push_button.hpp"
 #include "application_settings.hpp"
-#include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
 #include "capture_status_presenter.hpp"
+#include "recording_controller.hpp"
+#include "snapshot_controller.hpp"
 
 #include "configuration_actions_widget.hpp"
 #include "contrast_control.hpp"
@@ -1098,29 +1099,33 @@ QImage videoFrameOf(const QImage& image, QSize& size)
 
 void VolumeWindow::setupCapture()
 {
-    captureController_ = new CaptureController(this);
+    snapshotController_ = new SnapshotController(this);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    recordingController_ = new RecordingController(this);
+#endif
 
     // The capture controller does not read the application settings itself: it receives the
     // preferences now and whenever they change.
     auto& settings = ApplicationSettings::instance();
 
-    captureController_->setSnapshotPreferences(settings.snapshotPreferences());
+    snapshotController_->setSnapshotPreferences(settings.snapshotPreferences());
 
-    connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
-            &CaptureController::setSnapshotPreferences);
+    connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, snapshotController_,
+            &SnapshotController::setSnapshotPreferences);
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-    captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
-    captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
+    recordingController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
+    recordingController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
-    connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged, captureController_,
-            &CaptureController::setVideoRecordingPreferences);
+    connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged, recordingController_,
+            &RecordingController::setVideoRecordingPreferences);
 
-    connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
-            &CaptureController::setRecordingBufferSettings);
+    connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, recordingController_,
+            &RecordingController::setRecordingBufferSettings);
 
     // The recording follows the segmentation, not the display of a volume.
-    captureController_->setAutoRecordOnStream(false);
+    recordingController_->setAutoRecordOnStream(false);
 
     captureWidget_->setAutoRecordAvailable(
         true, "capture/auto_record_volume",
@@ -1131,7 +1136,7 @@ void VolumeWindow::setupCapture()
             [this]
             {
                 // The 3D view is the one recorded when it is shown, as for the snapshot.
-                if (captureController_->isAcceptingFrames() && mipShown_ && !view3dShown_)
+                if (recordingController_->isAcceptingFrames() && mipShown_ && !view3dShown_)
                     submitRecordingFrame(projectionView_->nativeImage());
             });
 
@@ -1144,7 +1149,7 @@ void VolumeWindow::setupCapture()
 #endif
 
     // The next video can have the size of the view when it starts.
-    connect(captureController_, &CaptureController::recordingStateChanged, this,
+    connect(recordingController_, &RecordingController::recordingStateChanged, this,
             [this](RecorderState state)
             {
                 if (state == RecorderState::Stopped)
@@ -1152,15 +1157,23 @@ void VolumeWindow::setupCapture()
             });
 #endif
 
-    captureWidget_->setCaptureController(captureController_);
+    captureWidget_->setSnapshotController(snapshotController_);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    captureWidget_->setRecordingController(recordingController_);
+#endif
 
     // Reports recording and snapshot events (status bar, message boxes).
-    new CaptureStatusPresenter(this, captureController_);
+    auto* capturePresenter = new CaptureStatusPresenter(this, snapshotController_);
 
-    connect(captureController_, &CaptureController::snapshotRequested, this,
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    capturePresenter->setRecordingController(recordingController_);
+#endif
+
+    connect(snapshotController_, &SnapshotController::snapshotRequested, this,
             [this]
             {
-                captureController_->saveSnapshot(composedSnapshot());
+                snapshotController_->saveSnapshot(composedSnapshot());
             });
 }
 
@@ -1262,14 +1275,14 @@ void VolumeWindow::submitRecordingFrame(const QImage& image)
     frame.image = videoFrameOf(image, recordingSize_);
 
     if (!frame.image.isNull())
-        captureController_->submitFrame(frame);
+        recordingController_->submitFrame(frame);
 }
 
 #ifdef FLUVEL_ENABLE_VOLUME_RENDERING_3D
 
 void VolumeWindow::submitView3dFrame()
 {
-    if (captureController_->isAcceptingFrames() && view3dShown_)
+    if (recordingController_->isAcceptingFrames() && view3dShown_)
         submitRecordingFrame(view3d_->renderedImage(kView3dVideoSide));
 }
 
@@ -1277,24 +1290,24 @@ void VolumeWindow::submitView3dFrame()
 
 void VolumeWindow::followSegmentationState(WorkerState state)
 {
-    if (!captureController_)
+    if (!snapshotController_)
         return;
 
     // A new run starts (resuming after a pause does not count).
     if (state == WorkerState::Running && previousState_ != WorkerState::Suspended)
-        captureController_->requestAutoRecording();
+        recordingController_->requestAutoRecording();
 
     if (state != WorkerState::Running && state != WorkerState::Suspended)
-        captureController_->cancelAutoRecording();
+        recordingController_->cancelAutoRecording();
 
     // The last shell is drawn a moment after the last contour: the video waits for it.
-    if (state == WorkerState::Finished && captureController_->isRecording())
+    if (state == WorkerState::Finished && recordingController_->isRecording())
     {
         QTimer::singleShot(kLastFrameDelayMs, this,
                            [this]
                            {
-                               if (captureController_->isRecording())
-                                   captureController_->stopRecording();
+                               if (recordingController_->isRecording())
+                                   recordingController_->stopRecording();
                            });
     }
 
@@ -1431,17 +1444,21 @@ void VolumeWindow::setupController()
     connect(controller_, &VolumeController::volumeChanged, this,
             [this]
             {
-                if (!captureController_)
+                if (!snapshotController_)
                     return;
 
                 const auto& volume = controller_->volume();
 
+                const bool hasVolume = volume && !volume->isEmpty();
+
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
                 // The video of the previous volume ends here.
-                if (captureController_->isRecording())
-                    captureController_->stopRecording();
+                if (recordingController_->isRecording())
+                    recordingController_->stopRecording();
+
+                recordingController_->setStreaming(hasVolume);
 #endif
-                captureController_->setStreaming(volume && !volume->isEmpty());
+                snapshotController_->setStreaming(hasVolume);
             });
 
     // The panel shows the orientation of each new volume, and where it comes from.
@@ -1553,7 +1570,7 @@ void VolumeWindow::showInside([[maybe_unused]] const VolumeInside& inside)
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     // A new inside is a new image of the video, when the 3D view is the one recorded.
-    if (inside && view3dShown_ && captureController_ && captureController_->isAcceptingFrames() &&
+    if (inside && view3dShown_ && snapshotController_ && recordingController_->isAcceptingFrames() &&
         !view3dFrameTimer_->isActive())
         view3dFrameTimer_->start();
 #endif

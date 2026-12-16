@@ -2,7 +2,7 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 #include "video_session_model.hpp"
-#include "capture_controller.hpp"
+#include "snapshot_controller.hpp"
 #include "frame_rendering_utils.hpp"
 #include "gallery.hpp"
 
@@ -38,7 +38,7 @@ constexpr auto kStreamHistoryKey = "sources/history";
 VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     : QObject(parent)
     , controller_(new VideoController(ApplicationSettings::instance().videoSettings(), this))
-    , captureController_(new CaptureController(this))
+    , snapshotController_(new SnapshotController(this))
     , cameraAllowed_(cameraAllowed)
 {
     downscale_ = ApplicationSettings::instance().videoSettings().compute.downscale;
@@ -50,7 +50,7 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
     connect(qGuiApp, &QGuiApplication::applicationStateChanged, this,
             &VideoSessionModel::onApplicationStateChanged);
 
-    connect(captureController_, &CaptureController::snapshotSaved, this,
+    connect(snapshotController_, &SnapshotController::snapshotSaved, this,
             [this](const QString& fileName)
             {
                 gallery::add(fileName, this,
@@ -64,7 +64,7 @@ VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
                              });
             });
 
-    connect(captureController_, &CaptureController::snapshotError, this,
+    connect(snapshotController_, &SnapshotController::snapshotError, this,
             &VideoSessionModel::setErrorMessage);
     refreshCameras();
 
@@ -266,8 +266,8 @@ void VideoSessionModel::saveSnapshot()
     preferences.directory = gallery::stagingDirectory();
     preferences.saveMask = false;
 
-    captureController_->setSnapshotPreferences(preferences);
-    captureController_->saveSnapshot(image);
+    snapshotController_->setSnapshotPreferences(preferences);
+    snapshotController_->saveSnapshot(image);
 }
 
 // ------------------------------------------------------------

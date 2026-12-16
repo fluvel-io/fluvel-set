@@ -27,9 +27,10 @@
 #include "video_source_panel.hpp"
 #include "video_types.hpp"
 
-#include "capture_controller.hpp"
 #include "capture_controls_widget.hpp"
 #include "capture_status_presenter.hpp"
+#include "recording_controller.hpp"
+#include "snapshot_controller.hpp"
 
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
 #include "camera_source_panel.hpp"
@@ -227,31 +228,39 @@ void VideoWindow::createUi()
     applyButton_->setText(tr("Apply"));
     applyButton_->setToolTip(tr("Restart the active source using the selected configuration."));
 
-    captureController_ = new CaptureController(this);
+    snapshotController_ = new SnapshotController(this);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    recordingController_ = new RecordingController(this);
+#endif
 
     // The capture controller does not read the application settings itself:
     // it receives the preferences now and whenever they change.
     {
         auto& settings = ApplicationSettings::instance();
 
-        captureController_->setSnapshotPreferences(settings.snapshotPreferences());
+        snapshotController_->setSnapshotPreferences(settings.snapshotPreferences());
 
-        connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, captureController_,
-                &CaptureController::setSnapshotPreferences);
+        connect(&settings, &ApplicationSettings::snapshotPreferencesChanged, snapshotController_,
+                &SnapshotController::setSnapshotPreferences);
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
-        captureController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
-        captureController_->setRecordingBufferSettings(settings.recordingBufferSettings());
+        recordingController_->setVideoRecordingPreferences(settings.videoRecordingPreferences());
+        recordingController_->setRecordingBufferSettings(settings.recordingBufferSettings());
 
         connect(&settings, &ApplicationSettings::videoRecordingPreferencesChanged,
-                captureController_, &CaptureController::setVideoRecordingPreferences);
+                recordingController_, &RecordingController::setVideoRecordingPreferences);
 
-        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, captureController_,
-                &CaptureController::setRecordingBufferSettings);
+        connect(&settings, &ApplicationSettings::recordingBufferSettingsChanged, recordingController_,
+                &RecordingController::setRecordingBufferSettings);
 #endif
     }
     captureWidget_ = new CaptureControlsWidget(central_);
-    captureWidget_->setCaptureController(captureController_);
+    captureWidget_->setSnapshotController(snapshotController_);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    captureWidget_->setRecordingController(recordingController_);
+#endif
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
     captureWidget_->setAutoRecordAvailable(true, "capture/auto_record_video");
@@ -637,22 +646,34 @@ void VideoWindow::setupConnections()
     connect(&shortcutManager_, &VideoShortcutManager::escapeRequested, this,
             &VideoWindow::leaveFullscreen);
 
-    connect(videoController_, &VideoController::streamingStarted, captureController_,
+    connect(videoController_, &VideoController::streamingStarted, snapshotController_,
             [this]
             {
-                captureController_->setStreaming(true);
+                snapshotController_->setStreaming(true);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                recordingController_->setStreaming(true);
+#endif
             });
 
-    connect(videoController_, &VideoController::streamingStopped, captureController_,
+    connect(videoController_, &VideoController::streamingStopped, snapshotController_,
             [this]
             {
-                captureController_->setStreaming(false);
+                snapshotController_->setStreaming(false);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                recordingController_->setStreaming(false);
+#endif
             });
 
-    connect(videoController_, &VideoController::streamingLost, captureController_,
+    connect(videoController_, &VideoController::streamingLost, snapshotController_,
             [this]
             {
-                captureController_->setStreaming(false);
+                snapshotController_->setStreaming(false);
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+                recordingController_->setStreaming(false);
+#endif
             });
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
@@ -662,20 +683,24 @@ void VideoWindow::setupConnections()
 #endif
 
     // Reports recording and snapshot events (status bar, message boxes).
-    new CaptureStatusPresenter(this, captureController_);
+    auto* capturePresenter = new CaptureStatusPresenter(this, snapshotController_);
 
-    connect(captureController_, &CaptureController::snapshotRequested, this,
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+    capturePresenter->setRecordingController(recordingController_);
+#endif
+
+    connect(snapshotController_, &SnapshotController::snapshotRequested, this,
             [this]
             {
                 const DisplayFrame frame = imageViewer_->displayFrame();
 
                 if (frame.image.isNull())
                 {
-                    captureController_->saveSnapshot({});
+                    snapshotController_->saveSnapshot({});
                     return;
                 }
 
-                if (captureController_->saveMaskWithSnapshot())
+                if (snapshotController_->saveMaskWithSnapshot())
                 {
                     // The mask and the contours drawn on the image must come from the
                     // same state of the algorithm, which keeps evolving while we wait:
@@ -689,7 +714,7 @@ void VideoWindow::setupConnections()
 
                 frame_rendering_utils::drawLayers(image, frame.layers);
 
-                captureController_->saveSnapshot(image);
+                snapshotController_->saveSnapshot(image);
             });
 
     connect(videoController_, &VideoController::segmentationReady, this,
@@ -703,13 +728,13 @@ void VideoWindow::setupConnections()
 
                 if (mask.isNull())
                 {
-                    emit captureController_->snapshotError(tr("No segmentation available."));
+                    emit snapshotController_->snapshotError(tr("No segmentation available."));
                     return;
                 }
 
                 frame_rendering_utils::drawLayers(image, layers);
 
-                captureController_->saveSnapshot(image, mask);
+                snapshotController_->saveSnapshot(image, mask);
             });
 }
 
@@ -1415,7 +1440,7 @@ void VideoWindow::connectFrameToCapture()
         connect(videoController_, &VideoController::displayFrameReady, this,
                 [this](const DisplayFrame& displayFrame)
                 {
-                    if (!captureController_->isAcceptingFrames())
+                    if (!recordingController_->isAcceptingFrames())
                         return;
 
                     VideoFrame videoFrame;
@@ -1424,16 +1449,16 @@ void VideoWindow::connectFrameToCapture()
 
                     frame_rendering_utils::drawLayers(videoFrame.image, displayFrame.layers);
 
-                    captureController_->submitFrame(videoFrame);
+                    recordingController_->submitFrame(videoFrame);
                 });
 }
 
 void VideoWindow::onToggleRecording()
 {
-    if (captureController_->isRecording())
-        captureController_->stopRecording();
+    if (recordingController_->isRecording())
+        recordingController_->stopRecording();
     else
-        captureController_->startRecording();
+        recordingController_->startRecording();
 }
 
 #endif

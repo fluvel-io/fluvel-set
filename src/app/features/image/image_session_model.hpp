@@ -19,7 +19,7 @@ class QQmlEngine;
 namespace fluvel
 {
 
-class CaptureController;
+class SnapshotController;
 class ImageController;
 
 /**
@@ -95,7 +95,7 @@ private:
     static inline ImageSessionModel* instance_{nullptr};
 
     ImageController* controller_{nullptr};
-    CaptureController* captureController_{nullptr};
+    SnapshotController* snapshotController_{nullptr};
     FrameViewItem* view_{nullptr};
 
     /// Last image and contour of the controller, for a view which comes after them.
