@@ -103,6 +103,25 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
         endif()
     endif()
 
+    # The loaders read the sample files of tests/volume_formats and tests/dicom.
+    fluvel_add_app_test(test_volume_formats
+        SOURCES
+            ${APP_DIR}/core/dicom_file.cpp
+            ${APP_DIR}/core/file_utils.cpp
+            ${APP_DIR}/features/volume/any_volume.cpp
+            ${APP_DIR}/features/volume/dicom_loader.cpp
+            ${APP_DIR}/features/volume/volume_drawing.cpp
+            ${APP_DIR}/features/volume/volume_formats.cpp
+            ${APP_DIR}/features/volume/volume_loader.cpp
+        LIBRARIES
+            ${VOLUME_TEST_LIBRARIES}
+        DEFINITIONS
+            ${VOLUME_TEST_DEFINITIONS}
+            FLUVEL_TEST_FORMATS_DIR="${FLUVEL_ROOT_DIR}/tests/volume_formats"
+        INCLUDES
+            ${VOLUME_TEST_INCLUDES}
+    )
+
     fluvel_add_app_test(test_volume_controller
         SOURCES
             ${APP_DIR}/core/dicom_file.cpp

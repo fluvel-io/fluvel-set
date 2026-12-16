@@ -57,6 +57,22 @@ What the automatic tests cover
        file, the export of a mask; the stores of orientation, spacing and raw
        parameters (what is kept, what is refused).
      - ``tests/app/test_volume_controller.cpp``, ``test_volume_stores.cpp``
+   * - Reading of the volume formats
+     - Every file of ``tests/volume_formats`` (MetaImage, NRRD, detached header,
+       compressed, floats, 8 bits) gives the same volume: size, spacing,
+       orientation, origin and voxels; the files that are refused (missing,
+       unknown extension, no data file, truncated, compressed without zlib);
+       NIfTI files written by the test (types, scaling, doubles, orientation
+       from the sform, gzip, truncated). Every series of ``tests/dicom``: the
+       three sagittal series and the multi-frame files hold the same voxels
+       whatever the compression; the rescale slope and intercept (floats and a
+       note); a series with its files in any order is put in order of position;
+       slices without position follow their numbers; 8-bit series; a folder
+       with two series; single images, also as an 8-bit image; the series and
+       files that are refused (colour, truncated, not DICOM). The DICOM tests
+       are skipped without GDCM, the compressed ones without zlib: read the
+       skipped list.
+     - ``tests/app/test_volume_formats.cpp``
    * - Settings kept for a file
      - The keys, the entries, what is kept and what is dropped (oldest entries,
        empty values).
@@ -80,15 +96,6 @@ What has no automatic test
 
    * - Not covered
      - Note
-   * - Reading of the volume formats
-     - The sample files of ``tests/volume_formats`` (MetaImage, NRRD, detached
-       headers, compressed) and of ``tests/dicom`` (about twenty series and
-       files, the ones that must be refused included) are not read by any
-       automatic test. Only one DICOM folder is used, to check that the choice
-       made for it is not remembered. The volume tests load NRRD files that they
-       write themselves. Reading each file and comparing the voxels (the
-       README of each folder says which ones are equal) is the first test to
-       add.
    * - The windows and the user interface, widgets and QML
      - No test opens a window or runs a QML page: the image, video and volume
        sessions, the fullscreen and maximized bars, the run buttons, the display
