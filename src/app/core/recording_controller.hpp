@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: CeCILL-2.1
+// Copyright (C) 2010-2026 Fabien Bessy
+
+#pragma once
+
+#ifdef FLUVEL_ENABLE_VIDEO_EXPORT
+
+#include "application_settings_types.hpp"
+#include "frame_pipeline.hpp"
+#include "video_export_settings.hpp"
+#include "video_recorder_worker.hpp"
+
+#include <QObject>
+
+namespace fluvel
+{
+
+/**
+ * @brief Handles the recording of videos.
+ *
+ * The controller owns the recording worker and provides the API of the recording operations:
+ * - starting and stopping a recording with the preferences it was given,
+ * - forwarding video frames to the recorder,
+ * - the automatic recording (one recording per stream, or when the window asks for it),
+ * - exposing recording state and statistics.
+ *
+ * It is intentionally independent from VideoController so that it can be
+ * reused by different video sources (camera, media player, RTSP, etc.), and by the windows which
+ * record their own display. The snapshots are the job of SnapshotController.
+ *
+ * The class exists only when the application is built with the video export.
+ */
+class RecordingController : public QObject
+{
+    Q_OBJECT
+
+public:
+    /**
+     * @brief Constructs a recording controller.
+     *
+     * @param parent Parent QObject.
+     */
+    explicit RecordingController(QObject* parent = nullptr);
+
+    ~RecordingController() override = default;
+
+    /**
+     * @brief Submits a new video frame.
+     *
+     * The frame is forwarded to the recorder when recording is active.
+     *
+     * @param frame Video frame.
+     */
+    void submitFrame(const fluvel::VideoFrame& frame);
+
+    /**
+     * @brief Sets the streaming state.
+     *
+     * When the stream is gone, the recording is finalized at once and a waiting automatic
+     * recording is cancelled. A new stream starts an automatic recording if it is asked for.
+     *
+     * @param streaming True if a stream is currently active.
+     */
+    void setStreaming(bool streaming);
+
+    /**
+     * @brief Returns whether a stream is active.
+     */
+    [[nodiscard]]
+    bool isStreaming() const noexcept;
+
+    /**
+     * @brief Sets the preferences used for the next recordings.
+     *
+     * A recording already in progress keeps the preferences it started with.
+     *
+     * @param preferences Video recording preferences.
+     */
+    void setVideoRecordingPreferences(const VideoRecordingPreferences& preferences);
+
+    /**
+     * @brief Sets the buffer settings used for the next recordings.
+     *
+     * @param settings Recording buffer settings.
+     */
+    void setRecordingBufferSettings(const RecordingBufferSettings& settings);
+
+    /**
+     * @brief Starts video recording.
+     *
+     * Uses the preferences given to setVideoRecordingPreferences() and
+     * setRecordingBufferSettings().
+     */
+    void startRecording();
+
+    /**
+     * @brief Stops video recording.
+     */
+    void stopRecording();
+
+    /**
+     * @brief Returns whether a recording is active or being finalized.
+     */
+    [[nodiscard]]
+    bool isRecording() const noexcept;
+
+    /**
+     * @brief Returns whether the recorder is currently accepting video frames.
+     *
+     * This returns @c true only while recording is active and new frames can
+     * be submitted to the recorder. It returns @c false while the recorder is
+     * stopped or finalizing the recording.
+     */
+    [[nodiscard]]
+    bool isAcceptingFrames() const noexcept;
+
+    /**
+     * @brief Returns the recorder state.
+     */
+    [[nodiscard]]
+    RecorderState recordingState() const noexcept;
+
+    /**
+     * @brief Enables or disables automatic recording.
+     *
+     * When enabled, a recording is started each time a new stream starts.
+     * Stopping a recording manually does not restart it: the next recording
+     * starts with the next stream.
+     *
+     * @param enabled True to enable automatic recording.
+     */
+    void setAutoRecord(bool enabled);
+
+    /**
+     * @brief Returns whether automatic recording is enabled.
+     */
+    [[nodiscard]]
+    bool autoRecord() const noexcept;
+
+    /**
+     * @brief Chooses whether a new stream triggers the automatic recording.
+     *
+     * Enabled by default. A window whose recording is tied to another event
+     * (for example the start of an image processing run) disables it and
+     * calls requestAutoRecording() itself.
+     *
+     * @param enabled True to start the automatic recording with each stream.
+     */
+    void setAutoRecordOnStream(bool enabled);
+
+    /**
+     * @brief Starts a recording if automatic recording is enabled.
+     *
+     * If the previous recording is still being finalized, the new one starts
+     * as soon as the recorder is stopped, unless cancelAutoRecording() is
+     * called before.
+     */
+    void requestAutoRecording();
+
+    /**
+     * @brief Cancels an automatic recording waiting for the recorder.
+     */
+    void cancelAutoRecording();
+
+signals:
+
+    /**
+     * @brief Emitted whenever the recorder state changes.
+     */
+    void recordingStateChanged(fluvel::RecorderState state);
+
+    /**
+     * @brief Emitted periodically with recorder statistics.
+     */
+    void recordingStatsChanged(const fluvel::RecorderStats& stats);
+
+    /**
+     * @brief Emitted when recording starts.
+     */
+    void recordingStarted(const QString& filename);
+
+    /**
+     * @brief Emitted when the recorded files start being converted to
+     *        standard MP4.
+     */
+    void recordingConversionStarted();
+
+    /**
+     * @brief Emitted when recording has been finalized.
+     */
+    void recordingFinalized(const QString& filename);
+
+    /**
+     * @brief Emitted when a non-fatal recording warning occurs.
+     */
+    void recordingWarning(const QString& message);
+
+    /**
+     * @brief Emitted when recording fails.
+     */
+    void recordingError(const QString& message);
+
+    /**
+     * @brief Emitted when the streaming state changes.
+     */
+    void streamingChanged(bool streaming);
+
+private:
+    /**
+     * @brief Forwards recorder state changes.
+     *
+     * @param state Current recorder state.
+     */
+    void onRecordingStateChanged(RecorderState state);
+
+    VideoRecordingPreferences videoRecordingPreferences_{};
+    RecordingBufferSettings recordingBufferSettings_{};
+
+    VideoExportSettings recordingSettings_{};
+    VideoRecorderWorker recorder_;
+
+    bool autoRecord_{false};
+    bool autoRecordOnStream_{true};
+
+    // A new stream started while the previous recording was still being
+    // finalized: the automatic recording starts once the recorder is stopped.
+    bool autoStartPending_{false};
+
+    bool streaming_{false};
+};
+
+} // namespace fluvel
+
+#endif // FLUVEL_ENABLE_VIDEO_EXPORT
