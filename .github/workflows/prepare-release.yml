@@ -37,6 +37,16 @@ jobs:
           name: linux-flatpak
           path: linux
 
+      - uses: actions/download-artifact@v7
+        with:
+          name: linux-deb
+          path: linux
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: android
+          path: android
+
       - name: Debug files
         run: ls -R
 
@@ -59,6 +69,11 @@ jobs:
           cd linux
           sha256sum -c FluvelSet-linux.AppImage.sha256
           sha256sum -c FluvelSet-linux.flatpak.sha256
+          sha256sum -c FluvelSet-linux-amd64.deb.sha256
+          cd ..
+
+          cd android
+          sha256sum -c FluvelSet-android-arm64.apk.sha256
           cd ..
 
       - name: Compute version
@@ -75,7 +90,8 @@ jobs:
           BASE_SUMS=$(cat \
             windows/*.sha256 \
             macos/*.sha256 \
-            linux/*.sha256)
+            linux/*.sha256 \
+            android/*.sha256)
 
           JSON_SUMS=$(printf '%s' "$BASE_SUMS" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')
 
@@ -102,6 +118,8 @@ jobs:
           FluvelSet-macos.dmg
           FluvelSet-linux.AppImage
           FluvelSet-linux.flatpak
+          FluvelSet-linux-amd64.deb
+          FluvelSet-android-arm64.apk
 
           Checksums
           =========
@@ -109,6 +127,12 @@ jobs:
           $(cat windows/*.sha256)
           $(cat macos/*.sha256)
           $(cat linux/*.sha256)
+          $(cat android/*.sha256)
+
+          Android build
+          =============
+
+          $(cat android/BUILD_INFO.txt)
 
           --
 

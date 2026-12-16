@@ -91,8 +91,22 @@ jobs:
     uses: ./.github/workflows/build-linux.yml
     secrets: inherit
 
+  deb:
+    needs: validate-release
+
+    uses: ./.github/workflows/build-deb.yml
+    secrets: inherit
+
+
+  android:
+    needs: validate-release
+
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
+
   prepare:
-    needs: [desktop, linux]
+    needs: [desktop, linux, deb, android]
     uses: ./.github/workflows/prepare-release.yml
     secrets: inherit
 
@@ -143,6 +157,25 @@ jobs:
 
       - uses: actions/download-artifact@v7
         with:
+          name: linux-deb
+          path: linux
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: android
+          path: android
+
+      # The sources of the LGPL FFmpeg of the APK, published next to it.
+      - uses: actions/download-artifact@v7
+        with:
+          name: ffmpeg-sources
+          path: ffmpeg-sources
+
+      - name: Pack the sources of FFmpeg
+        run: tar -czf FluvelSet-android-ffmpeg-sources.tar.gz -C ffmpeg-sources .
+
+      - uses: actions/download-artifact@v7
+        with:
           name: prepared-release
           path: prepared
 
@@ -158,6 +191,9 @@ jobs:
             macos/FluvelSet-macos.dmg \
             linux/FluvelSet-linux.AppImage \
             linux/FluvelSet-linux.flatpak \
+            linux/FluvelSet-linux-amd64.deb \
+            android/FluvelSet-android-arm64.apk \
+            FluvelSet-android-ffmpeg-sources.tar.gz \
             prepared/BUILD_INFO.txt \
             --title "Fluvel Set ${GITHUB_REF_NAME#v}" \
             --notes-file "release-notes/${GITHUB_REF_NAME}.md"

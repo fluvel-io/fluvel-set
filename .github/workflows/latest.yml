@@ -43,9 +43,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           BUILD=$(RELEASE=latest .github/scripts/changed-since.sh refs/tags/latest \
-            src resources packaging cmake CMakeLists.txt ':!src/bindings' \
+            src resources packaging cmake CMakeLists.txt scripts/build_deb.sh ':!src/bindings' \
             .github/workflows/build-desktop.yml \
             .github/workflows/build-linux.yml \
+            .github/workflows/build-deb.yml \
+            .github/workflows/android.yml \
             .github/workflows/latest.yml)
 
           WEB=$(.github/scripts/changed-since.sh "${{ github.event.before }}" \
@@ -71,8 +73,24 @@ jobs:
     secrets: inherit
 
 
+  deb:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+
+    uses: ./.github/workflows/build-deb.yml
+    secrets: inherit
+
+
+  android:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
+
   prepare:
-    needs: [desktop, linux]
+    needs: [desktop, linux, deb, android]
 
     uses: ./.github/workflows/prepare-release.yml
     secrets: inherit
@@ -112,6 +130,25 @@ jobs:
         with:
           name: linux-flatpak
           path: linux
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: linux-deb
+          path: linux
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: android
+          path: android
+
+      # The sources of the LGPL FFmpeg of the APK, published next to it.
+      - uses: actions/download-artifact@v7
+        with:
+          name: ffmpeg-sources
+          path: ffmpeg-sources
+
+      - name: Pack the sources of FFmpeg
+        run: tar -czf FluvelSet-android-ffmpeg-sources.tar.gz -C ffmpeg-sources .
 
       - uses: actions/download-artifact@v7
         with:
@@ -168,6 +205,9 @@ jobs:
             macos/FluvelSet-macos.dmg \
             linux/FluvelSet-linux.AppImage \
             linux/FluvelSet-linux.flatpak \
+            linux/FluvelSet-linux-amd64.deb \
+            android/FluvelSet-android-arm64.apk \
+            FluvelSet-android-ffmpeg-sources.tar.gz \
             prepared/BUILD_INFO.txt \
             --clobber
 

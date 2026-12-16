@@ -25,12 +25,22 @@ echo ""
 echo "Linux Flatpak:"
 cat linux/commit-linux-flatpak.txt
 
+echo ""
+echo "Linux Debian package:"
+cat linux/commit-linux-deb.txt
+
+echo ""
+echo "Android:"
+cat android/commit-android.txt
+
 UNIQUE_COMMITS=$(
   for file in \
     windows/commit-windows.txt \
     macos/commit-macos.txt \
     linux/commit-linux-appimage.txt \
-    linux/commit-linux-flatpak.txt
+    linux/commit-linux-flatpak.txt \
+    linux/commit-linux-deb.txt \
+    android/commit-android.txt
   do
     tr -d '\r\n' < "$file"
     echo
@@ -46,7 +56,9 @@ for file in \
   windows/commit-windows.txt \
   macos/commit-macos.txt \
   linux/commit-linux-appimage.txt \
-  linux/commit-linux-flatpak.txt
+  linux/commit-linux-flatpak.txt \
+  linux/commit-linux-deb.txt \
+  android/commit-android.txt
 do
   CURRENT_COMMIT=$(tr -d '\r\n' < "$file")
 

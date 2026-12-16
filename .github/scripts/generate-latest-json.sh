@@ -26,7 +26,12 @@ cat > latest.json <<EOF
 
   "linux": {
     "appimage": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.AppImage",
-    "flatpak": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.flatpak"
+    "flatpak": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.flatpak",
+    "deb": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux-amd64.deb"
+  },
+
+  "android": {
+    "apk": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-android-arm64.apk"
   },
 
   "checksums": $ALL_CHECKSUMS
