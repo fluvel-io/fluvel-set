@@ -18,7 +18,7 @@ env:
 
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
 
     steps:
       - uses: actions/checkout@v5
@@ -28,10 +28,12 @@ jobs:
         run: |
           echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
+      # The newest Xcode 26 of the image, as for the macOS application.
       - name: Select Xcode
         shell: bash
         run: |
-          sudo xcode-select -s "/Applications/Xcode_26.5.app"
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE"
           xcodebuild -version
 
       - name: Install Qt for iOS
@@ -63,7 +65,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/kde-install
-          key: ios-kde-${{ env.KF_VERSION }}-qt${{ env.QT_VERSION }}-ios${{ env.IOS_DEPLOYMENT_TARGET }}-xcode26.5-v1
+          key: ios-kde-${{ env.KF_VERSION }}-qt${{ env.QT_VERSION }}-ios${{ env.IOS_DEPLOYMENT_TARGET }}-xcode26-v2
 
       # Static libraries, like Qt on iOS.
       - name: Build Extra CMake Modules and Kirigami
