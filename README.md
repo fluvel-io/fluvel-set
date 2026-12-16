@@ -62,12 +62,23 @@
 Latest builds for Windows, macOS and Linux (with per-platform instructions) are
 available on the [download page](https://fluvel-io.github.io/fluvel-set/).
 
-On Linux, two packages are provided:
+On Linux, three packages are provided:
 
 - **Flatpak** (recommended): runs on any distribution that supports Flatpak.
 - **AppImage**: built on Ubuntu 26.04, it uses the host's C and C++ libraries,
   so it needs a distribution at least as recent (Ubuntu 26.04, or a distribution
   of 2026 or later). On older systems, use the Flatpak.
+- **Debian package** (`.deb`): built for Ubuntu 26.04, it takes Qt and the other
+  libraries from the distribution. Install it with
+  `sudo apt install ./FluvelSet-linux-amd64.deb`.
+
+### Android
+
+The APK, for 64-bit ARM phones and tablets, is on the same
+[download page](https://fluvel-io.github.io/fluvel-set/). It is not on the Play
+Store: download it on the device, open it, and allow your browser or your file
+manager to install unknown apps when Android asks. To upgrade, install the new
+APK over the old one.
 
 ### Python package
 
