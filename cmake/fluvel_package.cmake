@@ -144,6 +144,13 @@ if(FLUVEL_PLATFORM_LINUX)
     set(CPACK_DEBIAN_PACKAGE_SECTION "science")
     set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 
+    # A development build (dev-<commit>) is older than the release of the same number:
+    # 0.1.0~dev<commit>, as "~" sorts before everything in the versions of Debian, even
+    # before the end of the version. A release keeps the number of the project.
+    if(FLUVEL_BUILD_VERSION MATCHES "^dev-([0-9A-Za-z]+)$")
+        set(CPACK_DEBIAN_PACKAGE_VERSION "${PROJECT_VERSION}~dev${CMAKE_MATCH_1}")
+    endif()
+
     # The dependencies are the packages of the libraries the executable is
     # linked to, found by dpkg-shlibdeps: the package is made for the
     # distribution it is built on, with its Qt.
