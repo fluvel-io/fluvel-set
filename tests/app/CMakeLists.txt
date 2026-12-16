@@ -86,6 +86,24 @@ fluvel_add_app_test(test_image_preview_worker
         FLUVEL_USE_QT
 )
 
+# The controller of the image session, with the real worker. DICOM is read by a reader that the
+# test gives, so only the detection of the files (dicom_file.cpp) is compiled in.
+fluvel_add_app_test(test_image_controller
+    SOURCES
+        ${APP_DIR}/core/contour_layers.cpp
+        ${APP_DIR}/core/dicom_file.cpp
+        ${APP_DIR}/core/file_utils.cpp
+        ${APP_DIR}/core/image_controller.cpp
+        ${APP_DIR}/core/image_processing_worker.cpp
+        ${APP_DIR}/core/qimage_utils.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+    DEFINITIONS
+        FLUVEL_USE_QT
+        FLUVEL_ENABLE_DICOM
+)
+
 # The recorder of the video session, with a fake exporter in place of video_exporter.cpp (the
 # encoding is FFmpeg's, not tested here): see tests/app/fake_video_exporter.hpp.
 fluvel_add_app_test(test_video_recorder_worker
