@@ -70,9 +70,9 @@ jobs:
             dpkg-deb --info "$deb"
           done
 
-      # The name of the file does not carry the version, so that the download page has one
-      # link that does not change.
-      - name: Name the package for the release
+      # The package keeps its name (name_version_architecture.deb): it is a native package,
+      # which follows the convention of Debian. The release gives the name to latest.json.
+      - name: Prepare the release files
         run: |
           debs=(dist/*.deb)
 
@@ -82,10 +82,10 @@ jobs:
           fi
 
           mkdir release
-          cp "${debs[0]}" release/FluvelSet-linux-amd64.deb
+          cp "${debs[0]}" release/
 
           cd release
-          sha256sum FluvelSet-linux-amd64.deb > FluvelSet-linux-amd64.deb.sha256
+          sha256sum "$(basename "${debs[0]}")" > "$(basename "${debs[0]}").sha256"
           echo "${GITHUB_SHA}" > commit-linux-deb.txt
 
       - uses: actions/upload-artifact@v6

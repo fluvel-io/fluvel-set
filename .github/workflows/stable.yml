@@ -191,7 +191,7 @@ jobs:
             macos/FluvelSet-macos.dmg \
             linux/FluvelSet-linux.AppImage \
             linux/FluvelSet-linux.flatpak \
-            linux/FluvelSet-linux-amd64.deb \
+            linux/fluvel-set_*_amd64.deb \
             android/FluvelSet-android-arm64.apk \
             FluvelSet-android-ffmpeg-sources.tar.gz \
             prepared/BUILD_INFO.txt \

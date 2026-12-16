@@ -47,6 +47,18 @@ jobs:
           name: android
           path: android
 
+      # The name of the Debian package carries its version: the pages are given the real one.
+      - name: Find the Debian package
+        run: |
+          debs=(linux/fluvel-set_*_amd64.deb)
+
+          if [ "${#debs[@]}" -ne 1 ]; then
+            echo "ERROR: one Debian package expected in linux/, found ${#debs[@]}"
+            exit 1
+          fi
+
+          echo "DEB_NAME=$(basename "${debs[0]}")" >> "$GITHUB_ENV"
+
       - name: Debug files
         run: ls -R
 
@@ -69,7 +81,7 @@ jobs:
           cd linux
           sha256sum -c FluvelSet-linux.AppImage.sha256
           sha256sum -c FluvelSet-linux.flatpak.sha256
-          sha256sum -c FluvelSet-linux-amd64.deb.sha256
+          sha256sum -c "$DEB_NAME.sha256"
           cd ..
 
           cd android
@@ -118,7 +130,7 @@ jobs:
           FluvelSet-macos.dmg
           FluvelSet-linux.AppImage
           FluvelSet-linux.flatpak
-          FluvelSet-linux-amd64.deb
+          $DEB_NAME
           FluvelSet-android-arm64.apk
 
           Checksums
