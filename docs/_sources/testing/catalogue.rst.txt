@@ -1,0 +1,227 @@
+.. This page is written by scripts/list_tests.py from the sources of the tests.
+   It is not in the repository: do not edit it.
+
+Catalogue of the tests
+======================
+
+What each automated test checks, written from its name. A test that has several
+cases (parametrized tests, data rows) is listed once: the number of cases of each
+run is in the summary of the workflow run (see :doc:`index`).
+
+77 test functions in Python, 73 in the application.
+
+Python bindings (tests/python)
+------------------------------
+
+``tests/python/test_active_contour_reference.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reference results of the active contour.
+
+* The reference covers every case
+* The region matches the reference
+* The point order matches the reference
+* The variants give different regions. Guards the cases: a variant that changes nothing is not tested by its reference.
+* Every case converges to a non trivial region. Guards the cases themselves: a reference of an empty result proves nothing.
+
+``tests/python/test_bindings.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tests of the Fluvel Python bindings.
+
+* Non contiguous color input gives same result as a copy
+* Non contiguous gray input gives same result as a copy
+* Only uint8 images are accepted
+* Invalid shapes are rejected
+* Output has the shape of the input
+* Filters can be chained on gray images
+* Noise is reproducible with a seed
+* Noise is reproducible on color images
+* Noise differs between calls without seed
+* Invalid seed
+* Invalid anisotropic diffusion parameters
+* Anisotropic diffusion without iteration is identity
+* Invalid active contour parameters
+* Ns is ignored when cycle2 is disabled
+* Invalid region parameters
+* Region lambda above the maximum is refused
+* Region weight above the maximum is refused
+* Region parameters at the maximum are accepted
+* Invalid radius
+* Find contours of an empty mask returns no contour
+* Find contours of a full mask returns the image border
+* Find contours mask matches the input mask
+* Find contours uses the first channel of color masks
+* Active contour result
+* Active contour is deterministic
+* Active contour accepts all image layouts
+* Active contour channel order is bgr by default
+* Active contour rgb image with rgb order matches bgr image
+* Active contour channel order has an effect on color images
+* Active contour channel order is ignored for grayscale
+* Active contour with an initial mask
+* Active contour invalid initial mask
+* Compare masks
+* Compare masks squares
+* Compare masks are exact
+* Compare masks on active contour
+* Compare masks empty
+* Compare masks invalid arguments
+* Repr
+* The gil is released during the computation
+* The module reports its version and commit
+
+``tests/python/test_examples.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tests that every script of examples/ runs to the end.
+
+* The examples are found
+* The example runs
+* The workflow example writes its report
+
+``tests/python/test_small_images.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Edge cases of the Fluvel Python bindings: tiny images and kernels larger than the image.
+
+* Filters accept tiny images with any radius
+* Constant image is unchanged by the filters
+* Constant image has no top hat or gradient
+* Erosion is below the image and dilation above
+* Filters match a brute force reference
+* Mean and median stay within the input range
+* A single pixel image is unchanged by the smoothing and morphology
+* Filters do not modify their input
+* Anisotropic diffusion accepts tiny images
+* Anisotropic diffusion leaves a constant image unchanged
+* Noise accepts tiny images
+* Find contours of a single pixel
+* Find contours of a full thin mask stays in the image
+* Active contour on tiny random images
+* Active contour on tiny constant images
+* Active contour failure modes on tiny constant images
+* Active contour with the cycle2 disabled on tiny images
+* Active contour with a disk larger than the image
+* Active contour with a tiny initial mask
+* Active contour rejects an initial mask of another size
+* Active contour color spaces on tiny images
+* Active contour with the maximum weights on extreme colors
+* Active contour with the maximum weights on extreme gray
+* Dilate and erode match the reference on regular images
+* Median matches the reference inside the image
+* Median matches the reference up to the borders
+* Each channel is filtered like a gray image
+* Anisotropic diffusion filters each channel like a gray image
+
+Application (tests/app)
+-----------------------
+
+``tests/app/test_mask_comparison_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestMaskComparisonController``.
+
+* Mismatch Reasons
+* Load Two Masks
+* Reading Error Keeps The Slots
+* Mismatch Keeps The Other Mask
+* One Reading At ATime
+* Cancel Stops The Reading
+* Destroyed During AReading
+* Measures Of Two Boxes
+* Identical Masks
+* A Mask Replaced During The Computation Drops Its Result
+* Compare Needs Two Masks
+
+``tests/app/test_media_resume_store.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestMediaResumeStore``.
+
+* Worth Resuming
+* Position Is Resumed Slightly Before
+* Another Duration Is Another Media
+* Modified File Is Not Resumed
+* Position Near The End Forgets The Media
+* Forget
+* Credentials Are Not Part Of AStream
+
+``tests/app/test_per_file_store.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestPerFileStore``.
+
+* Key Is AHash Of The Identity
+* Path Is Next To The Settings
+* Written Values Are Read Back
+* Write Keeps The Other Values
+* Unknown Entry Is Empty
+* Empty Key Does Nothing
+* Removing The Last Values Removes The Entry
+* Remove Entry
+* Oldest Entries Are Dropped
+
+``tests/app/test_volume_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVolumeController``.
+
+* Load AFile
+* Error Comes After The End
+* Cancel Keeps The Volume
+* One Loading At ATime
+* Folder Of Images
+* Raw Parameters Are Remembered
+* Choice Is Remembered For AFile
+* Dicom Choice Is Never Remembered
+* Export At The End Of ARun
+* Export Of AReplaced Volume Is Refused
+
+``tests/app/test_volume_formats.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVolumeFormats``.
+
+* The Reference Is The Sample Volume
+* Every Format Gives The Same Volume
+* A Compressed File Cannot Be Read Without Zlib
+* A Missing File Is Refused
+* An Unknown Extension Is Refused
+* A Header Without Its Data File Is Refused
+* Truncated Voxels Are Refused
+* Nifti Voxels And Spacing
+* Nifti Scaling Makes Floats
+* Nifti Doubles Become Floats
+* Nifti Orientation Comes From The Sform
+* A Gzip Nifti Gives The Same Volume
+* A Truncated Nifti Is Refused
+* A Series Is Found In Its Folder
+* The Sagittal Series Are The Same Volume Whatever The Compression
+* A Multi Frame File Is The Same Volume As The Series
+* The Rescale Slope And Intercept Are Applied
+* A Series In Any Order Of Files Is Put In Order Of Position
+* Slices Without Position Follow Their Numbers
+* An Eight Bit Series Stays Eight Bits
+* A Folder With Two Series Lists Them Biggest First
+* Single Images Are Volumes Of One Slice
+* A Dicom Image Opens As An Eight Bit Image
+* Color Images Are Refused
+* Damaged Files Are Refused
+* Without Dicom The Files Are Refused With An Explanation
+
+``tests/app/test_volume_stores.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVolumeStores``.
+
+* Orientation Round Trip
+* Spacing Round Trip
+* Spacing That Means Nothing Is Rejected
+* Raw Parameters Round Trip
+* Raw Unknown Or Changed File
+* Raw Entry Written Before Orientation And Spacing
+* Raw Entry Edited By Hand Is Rejected
+* Geometry Parts Are Independent
+* Geometry Of AFolder
+* Geometry Of AMissing File Is Not Kept

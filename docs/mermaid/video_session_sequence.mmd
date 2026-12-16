@@ -26,6 +26,8 @@ sequenceDiagram
     C->>S: open and play
     C->>T: setAlgoConfig(session)
 
+    Note over C,S: Starting: until the stream is stable, or startup timeout.<br/>Then streaming: watched for losses, except while paused.<br/>After a resume or a seek: stable again, or same timeout.<br/>Frames are processed and shown from the first one.
+
     Note over S,V: For each video frame
 
     loop while streaming

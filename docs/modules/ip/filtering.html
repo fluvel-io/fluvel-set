@@ -161,6 +161,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../testing/index.html">
+    Tests
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -251,6 +258,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../py/index.html">
     Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../testing/index.html">
+    Tests
   </a>
 </li>
 
@@ -520,9 +534,9 @@ when many images are filtered.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>row_m1</strong> – Row at y-1 (clamped if needed). </p></li>
-<li><p><strong>row_0</strong> – Row at y. </p></li>
-<li><p><strong>row_p1</strong> – Row at y+1 (clamped if needed). </p></li>
+<li><p><strong>rowM1</strong> – Row at y-1 (clamped if needed). </p></li>
+<li><p><strong>row0</strong> – Row at y. </p></li>
+<li><p><strong>rowP1</strong> – Row at y+1 (clamped if needed). </p></li>
 <li><p><strong>dst</strong> – Destination row pointer. </p></li>
 <li><p><strong>width</strong> – Image width in pixels. </p></li>
 <li><p><strong>channels</strong> – Number of channels per pixel. </p></li>
@@ -1089,7 +1103,7 @@ when many images are filtered.</p>
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip6filter12TemporalMean6accum_E">
-<span id="_CPPv3N9fluvel_ip6filter12TemporalMean6accum_E"></span><span id="_CPPv2N9fluvel_ip6filter12TemporalMean6accum_E"></span><span id="fluvel_ip::filter::TemporalMean::accum___Grid2D:Rgb_f:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1TemporalMean_1a417d8ab928b82b401eba80835812de29"></span><a class="reference internal" href="ip_core.html#_CPPv4I0EN9fluvel_ip6Grid2DE" title="fluvel_ip::Grid2D"><span class="n"><span class="pre">Grid2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip5Rgb_fE" title="fluvel_ip::Rgb_f"><span class="n"><span class="pre">Rgb_f</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accum_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter12TemporalMean6accum_E" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N9fluvel_ip6filter12TemporalMean6accum_E"></span><span id="_CPPv2N9fluvel_ip6filter12TemporalMean6accum_E"></span><span id="fluvel_ip::filter::TemporalMean::accum___Grid2D:Rgb_f:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1TemporalMean_1a417d8ab928b82b401eba80835812de29"></span><a class="reference internal" href="ip_core.html#_CPPv4I0EN9fluvel_ip6Grid2DE" title="fluvel_ip::Grid2D"><span class="n"><span class="pre">Grid2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="ip_core.html#_CPPv4N9fluvel_ip5Rgb_fE" title="fluvel_ip::Rgb_f"><span class="n"><span class="pre">Rgb_f</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accum_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter12TemporalMean6accum_E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Accumulated floating-point image (temporal average). </p>
 </dd></dl>
 
@@ -1399,13 +1413,13 @@ when many images are filtered.</p>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion8current_E">
-<span id="_CPPv3N9fluvel_ip6filter20AnisotropicDiffusion8current_E"></span><span id="_CPPv2N9fluvel_ip6filter20AnisotropicDiffusion8current_E"></span><span id="fluvel_ip::filter::AnisotropicDiffusion::current___std::vector:double:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1AnisotropicDiffusion_1aad99858a25625e2a76895e05e82b4325"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion8current_E" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N9fluvel_ip6filter20AnisotropicDiffusion8current_E"></span><span id="_CPPv2N9fluvel_ip6filter20AnisotropicDiffusion8current_E"></span><span id="fluvel_ip::filter::AnisotropicDiffusion::current___std::vector:double:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1AnisotropicDiffusion_1aad99858a25625e2a76895e05e82b4325"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion8current_E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Current diffusion buffer. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion5next_E">
-<span id="_CPPv3N9fluvel_ip6filter20AnisotropicDiffusion5next_E"></span><span id="_CPPv2N9fluvel_ip6filter20AnisotropicDiffusion5next_E"></span><span id="fluvel_ip::filter::AnisotropicDiffusion::next___std::vector:double:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1AnisotropicDiffusion_1a6ae835795b34c6e53259169f4620e79c"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">next_</span></span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion5next_E" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N9fluvel_ip6filter20AnisotropicDiffusion5next_E"></span><span id="_CPPv2N9fluvel_ip6filter20AnisotropicDiffusion5next_E"></span><span id="fluvel_ip::filter::AnisotropicDiffusion::next___std::vector:double:"></span><span class="target" id="classfluvel__ip_1_1filter_1_1AnisotropicDiffusion_1a6ae835795b34c6e53259169f4620e79c"></span><a class="reference internal" href="ip_core.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">next_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N9fluvel_ip6filter20AnisotropicDiffusion5next_E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Next diffusion buffer. </p>
 </dd></dl>
 
@@ -3028,7 +3042,7 @@ with reusable buffers.</p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/40b18c36346575b879eca0c4d944e5390c19d328"><code>40b18c3</code></a> • Built 11 December 2026, 17:03 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
             </p>
         </div>
 

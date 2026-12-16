@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Fluvel Set — Documentation</title>
+
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/fluvel.css?v=e7d6bb68" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'testing/coverage';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Catalogue of the tests" href="catalogue.html" />
+    <link rel="prev" title="Tests" href="index.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+
+<link rel="icon" type="image/svg+xml" href="../_static/fluvel.svg">
+
+<link rel="alternate icon" type="image/x-icon" href="../_static/favicon.ico">
+
+
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set  documentation - Home"/>
+    <img src="../_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set  documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/app/index.html">
+    Qt Application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/ip/index.html">
+    Image Processing Library
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/py/index.html">
+    Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tests
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/app/index.html">
+    Qt Application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/ip/index.html">
+    Image Processing Library
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/py/index.html">
+    Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tests
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalogue.html">Catalogue of the tests</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Tests</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Coverage</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="coverage">
+<h1>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">#</a></h1>
+<p>What is tested automatically, and what is not. Use it to choose what to test by
+hand: the first table says what the automatic tests already check, the second
+what is left, with the checks to do.</p>
+<p>The tests are described in <a class="reference internal" href="index.html"><span class="doc">Tests</span></a>, and each one in <a class="reference internal" href="catalogue.html"><span class="doc">Catalogue of the tests</span></a>.</p>
+<section id="what-the-automatic-tests-cover">
+<h2>What the automatic tests cover<a class="headerlink" href="#what-the-automatic-tests-cover" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 46.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What is checked automatically</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Active contour (the algorithm)</p></td>
+<td><p>The region and the order of the points of 30 cases, against reference
+results; that each case ends on a region that is not trivial; that the
+variants (parameters) change the result; that two runs give the same
+result; the layouts of the images, the order of the colour channels, an
+initial mask; the arguments that are refused; tiny images and extreme
+parameters. The library has no C++ tests of its own: it is tested through
+the bindings.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/python/test_active_contour_reference.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_small_images.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Filters, morphology, noise</p></td>
+<td><p>The filters against a brute-force version, on regular images and up to
+the borders; the constant and the one-pixel images; that the input is not
+modified; each channel filtered like a gray image; the noise, with a
+seed or without.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_small_images.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Comparison of masks</p></td>
+<td><p>The measures (exact values on known shapes, empty masks, the arguments
+that are refused); in the application, the reading of two masks, the
+reasons why they do not match, the cancel of a reading.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/app/test_mask_comparison_controller.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Python package</p></td>
+<td><p>The version and the commit that the module reports; that the computation
+releases the GIL; the same tests on each wheel built for the release.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">wheels.yml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Examples</p></td>
+<td><p>That every script of <code class="docutils literal notranslate"><span class="pre">examples/</span></code> runs to the end and shows an image;
+for the workflow example, its CSV report and its mask and overlay files.
+Also with the sanitizers.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/python/test_examples.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory errors in the bindings</p></td>
+<td><p>AddressSanitizer, UndefinedBehaviorSanitizer and leaks, on all the Python
+tests.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">asan-bindings.yml</span></code> (by hand)</p></td>
+</tr>
+<tr class="row-even"><td><p>Volume session, the logic</p></td>
+<td><p>The loading of a file (events, errors, cancel, one loading at a time), of
+a folder of images, the raw parameters and the choice remembered for a
+file, the export of a mask; the stores of orientation, spacing and raw
+parameters (what is kept, what is refused).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_controller.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">test_volume_stores.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Reading of the volume formats</p></td>
+<td><p>Every file of <code class="docutils literal notranslate"><span class="pre">tests/volume_formats</span></code> (MetaImage, NRRD, detached header,
+compressed, floats, 8 bits) gives the same volume: size, spacing,
+orientation, origin and voxels; the files that are refused (missing,
+unknown extension, no data file, truncated, compressed without zlib);
+NIfTI files written by the test (types, scaling, doubles, orientation
+from the sform, gzip, truncated). Every series of <code class="docutils literal notranslate"><span class="pre">tests/dicom</span></code>: the
+three sagittal series and the multi-frame files hold the same voxels
+whatever the compression; the rescale slope and intercept (floats and a
+note); a series with its files in any order is put in order of position;
+slices without position follow their numbers; 8-bit series; a folder
+with two series; single images, also as an 8-bit image; the series and
+files that are refused (colour, truncated, not DICOM). The DICOM tests
+are skipped without GDCM, the compressed ones without zlib: read the
+skipped list.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Settings kept for a file</p></td>
+<td><p>The keys, the entries, what is kept and what is dropped (oldest entries,
+empty values).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_per_file_store.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Resume of a media</p></td>
+<td><p>When a media is worth resuming, where it resumes, when it is forgotten (a
+modified file, the end of the media), and that the user and the password of
+a stream address do not make another media.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_media_resume_store.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Builds</p></td>
+<td><p>That the application compiles with each feature off, and the packages and
+the mobile apps build.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build-configurations.yml</span></code> and the release workflows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-has-no-automatic-test">
+<h2>What has no automatic test<a class="headerlink" href="#what-has-no-automatic-test" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Not covered</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The windows and the user interface, widgets and QML</p></td>
+<td><p>No test opens a window or runs a QML page: the image, video and volume
+sessions, the fullscreen and maximized bars, the run buttons, the display
+and the settings panels, the dialogs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The viewer</p></td>
+<td><p>Zoom, pan, the contour drawn at any zoom, the overlay of statistics, the
+mirror, fullscreen.</p></td>
+</tr>
+<tr class="row-even"><td><p>Video</p></td>
+<td><p>Camera, media files, network streams and their history, recording, the
+snapshot, the export, the hardware decoding, the performance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Volume views and 3D</p></td>
+<td><p>Slices, the cursor, the maximized view, the 3D rendering.</p></td>
+</tr>
+<tr class="row-even"><td><p>Translations</p></td>
+<td><p>Nothing checks that the strings are translated or that a translation
+fits in its widget.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mobile</p></td>
+<td><p>The Android and iOS apps are built, not started: permissions (camera,
+gallery), rotation, the keyboard.</p></td>
+</tr>
+<tr class="row-even"><td><p>Packages</p></td>
+<td><p>The Flatpak, the deb and the AppImage are built, not started.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="checks-to-do-by-hand">
+<h2>Checks to do by hand<a class="headerlink" href="#checks-to-do-by-hand" title="Link to this heading">#</a></h2>
+<p>For each change that touches one of these areas, and before a release. Running
+the application with <code class="docutils literal notranslate"><span class="pre">scripts/run_asan.sh</span></code> (and <code class="docutils literal notranslate"><span class="pre">--ui</span> <span class="pre">qml</span></code> for the QML
+interface) also finds memory errors while doing so; <code class="docutils literal notranslate"><span class="pre">scripts/run_tsan.sh</span></code> is
+for what runs in several threads (video, camera, the worker of the contour).</p>
+<section id="image-session">
+<h3>Image session<a class="headerlink" href="#image-session" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Open an image (file, drag and drop; the gallery on a phone).</p></li>
+<li><p><strong>Start</strong>, <strong>Pause</strong>, <strong>Resume</strong>, <strong>Step</strong> (hold it down: it repeats),
+<strong>Converge</strong>, <strong>Restart</strong>. The buttons are disabled while the session
+prepares, and the texts and icons follow the state. The same in the fullscreen
+bar.</p></li>
+<li><p>The algorithm settings, the pre-processing (downscale), the initial contour.</p></li>
+<li><p>The display: the colours and the thickness of the contour, no gap in the
+contour at any zoom, the overlay of statistics, fullscreen.</p></li>
+<li><p>The mirror setting is not offered for a still image.</p></li>
+<li><p>The histogram and the comparison of masks.</p></li>
+</ul>
+</section>
+<section id="video-session">
+<h3>Video session<a class="headerlink" href="#video-session" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Each source: camera (and the camera switch), media file, network stream (the
+history of the recent streams in the QML interface).</p></li>
+<li><p>The mirror: only for the camera; <strong>Auto</strong>, <strong>On</strong> and <strong>Off</strong> on a phone; no
+notification when the source changes.</p></li>
+<li><p>Recording, snapshot, export; the resume of a media at the place it stopped.</p></li>
+<li><p>A long run, with the sanitizers: no growth of memory, no crash on stop.</p></li>
+</ul>
+</section>
+<section id="volume-session-widgets-interface">
+<h3>Volume session (widgets interface)<a class="headerlink" href="#volume-session-widgets-interface" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Load a file of each format (NRRD, MetaImage, NIfTI, DICOM, raw with its
+dialog) and a folder of images or a DICOM series.</p></li>
+<li><p>The run buttons, in the control bar and in the bar of a maximized view.</p></li>
+<li><p>Orientation and spacing, the slices and the cursor, the 3D view, the export of
+the mask.</p></li>
+</ul>
+</section>
+<section id="both-interfaces">
+<h3>Both interfaces<a class="headerlink" href="#both-interfaces" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The settings are kept and applied again at the next start.</p></li>
+<li><p>Change the language: the texts fit in their buttons.</p></li>
+<li><p><strong>How it works</strong> and <strong>About</strong> open, with the right credits.</p></li>
+</ul>
+</section>
+<section id="packages-and-phones">
+<h3>Packages and phones<a class="headerlink" href="#packages-and-phones" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Start the Flatpak, the deb and the AppImage, and open an image and a video.</p></li>
+<li><p>On Android and iOS: the permissions, rotation, and the camera.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tests</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="catalogue.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Catalogue of the tests</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-automatic-tests-cover">What the automatic tests cover</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-has-no-automatic-test">What has no automatic test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks-to-do-by-hand">Checks to do by hand</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#image-session">Image session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#video-session">Video session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-session-widgets-interface">Volume session (widgets interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#both-interfaces">Both interfaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-and-phones">Packages and phones</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/testing/coverage.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<footer class="bd-footer">
+    <div class="bd-footer__inner bd-page-width">
+
+        <div class="footer-items__start">
+            <p>
+                Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
+            </p>
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
+            </p>
+        </div>
+
+        <div class="footer-items__end">
+            <p>
+                Built with Sphinx, PyData Theme, Breathe and Doxygen
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+  </body>
+</html>

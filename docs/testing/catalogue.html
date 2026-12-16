@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Fluvel Set — Documentation</title>
+
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/fluvel.css?v=e7d6bb68" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'testing/catalogue';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Coverage" href="coverage.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+
+<link rel="icon" type="image/svg+xml" href="../_static/fluvel.svg">
+
+<link rel="alternate icon" type="image/x-icon" href="../_static/favicon.ico">
+
+
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fluvel.svg" class="logo__image only-light" alt="Fluvel Set  documentation - Home"/>
+    <img src="../_static/fluvel.svg" class="logo__image only-dark pst-js-only" alt="Fluvel Set  documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/app/index.html">
+    Qt Application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/ip/index.html">
+    Image Processing Library
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/py/index.html">
+    Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tests
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/app/index.html">
+    Qt Application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/ip/index.html">
+    Image Processing Library
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modules/py/index.html">
+    Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tests
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="coverage.html">Coverage</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Catalogue of the tests</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Tests</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Catalogue of the tests</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="catalogue-of-the-tests">
+<h1>Catalogue of the tests<a class="headerlink" href="#catalogue-of-the-tests" title="Link to this heading">#</a></h1>
+<p>What each automated test checks, written from its name. A test that has several
+cases (parametrized tests, data rows) is listed once: the number of cases of each
+run is in the summary of the workflow run (see <a class="reference internal" href="index.html"><span class="doc">Tests</span></a>).</p>
+<p>77 test functions in Python, 73 in the application.</p>
+<section id="python-bindings-tests-python">
+<h2>Python bindings (tests/python)<a class="headerlink" href="#python-bindings-tests-python" title="Link to this heading">#</a></h2>
+<section id="tests-python-test-active-contour-reference-py">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_active_contour_reference.py</span></code><a class="headerlink" href="#tests-python-test-active-contour-reference-py" title="Link to this heading">#</a></h3>
+<p>Reference results of the active contour.</p>
+<ul class="simple">
+<li><p>The reference covers every case</p></li>
+<li><p>The region matches the reference</p></li>
+<li><p>The point order matches the reference</p></li>
+<li><p>The variants give different regions. Guards the cases: a variant that changes nothing is not tested by its reference.</p></li>
+<li><p>Every case converges to a non trivial region. Guards the cases themselves: a reference of an empty result proves nothing.</p></li>
+</ul>
+</section>
+<section id="tests-python-test-bindings-py">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_bindings.py</span></code><a class="headerlink" href="#tests-python-test-bindings-py" title="Link to this heading">#</a></h3>
+<p>Tests of the Fluvel Python bindings.</p>
+<ul class="simple">
+<li><p>Non contiguous color input gives same result as a copy</p></li>
+<li><p>Non contiguous gray input gives same result as a copy</p></li>
+<li><p>Only uint8 images are accepted</p></li>
+<li><p>Invalid shapes are rejected</p></li>
+<li><p>Output has the shape of the input</p></li>
+<li><p>Filters can be chained on gray images</p></li>
+<li><p>Noise is reproducible with a seed</p></li>
+<li><p>Noise is reproducible on color images</p></li>
+<li><p>Noise differs between calls without seed</p></li>
+<li><p>Invalid seed</p></li>
+<li><p>Invalid anisotropic diffusion parameters</p></li>
+<li><p>Anisotropic diffusion without iteration is identity</p></li>
+<li><p>Invalid active contour parameters</p></li>
+<li><p>Ns is ignored when cycle2 is disabled</p></li>
+<li><p>Invalid region parameters</p></li>
+<li><p>Region lambda above the maximum is refused</p></li>
+<li><p>Region weight above the maximum is refused</p></li>
+<li><p>Region parameters at the maximum are accepted</p></li>
+<li><p>Invalid radius</p></li>
+<li><p>Find contours of an empty mask returns no contour</p></li>
+<li><p>Find contours of a full mask returns the image border</p></li>
+<li><p>Find contours mask matches the input mask</p></li>
+<li><p>Find contours uses the first channel of color masks</p></li>
+<li><p>Active contour result</p></li>
+<li><p>Active contour is deterministic</p></li>
+<li><p>Active contour accepts all image layouts</p></li>
+<li><p>Active contour channel order is bgr by default</p></li>
+<li><p>Active contour rgb image with rgb order matches bgr image</p></li>
+<li><p>Active contour channel order has an effect on color images</p></li>
+<li><p>Active contour channel order is ignored for grayscale</p></li>
+<li><p>Active contour with an initial mask</p></li>
+<li><p>Active contour invalid initial mask</p></li>
+<li><p>Compare masks</p></li>
+<li><p>Compare masks squares</p></li>
+<li><p>Compare masks are exact</p></li>
+<li><p>Compare masks on active contour</p></li>
+<li><p>Compare masks empty</p></li>
+<li><p>Compare masks invalid arguments</p></li>
+<li><p>Repr</p></li>
+<li><p>The gil is released during the computation</p></li>
+<li><p>The module reports its version and commit</p></li>
+</ul>
+</section>
+<section id="tests-python-test-examples-py">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_examples.py</span></code><a class="headerlink" href="#tests-python-test-examples-py" title="Link to this heading">#</a></h3>
+<p>Tests that every script of examples/ runs to the end.</p>
+<ul class="simple">
+<li><p>The examples are found</p></li>
+<li><p>The example runs</p></li>
+<li><p>The workflow example writes its report</p></li>
+</ul>
+</section>
+<section id="tests-python-test-small-images-py">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_small_images.py</span></code><a class="headerlink" href="#tests-python-test-small-images-py" title="Link to this heading">#</a></h3>
+<p>Edge cases of the Fluvel Python bindings: tiny images and kernels larger than the image.</p>
+<ul class="simple">
+<li><p>Filters accept tiny images with any radius</p></li>
+<li><p>Constant image is unchanged by the filters</p></li>
+<li><p>Constant image has no top hat or gradient</p></li>
+<li><p>Erosion is below the image and dilation above</p></li>
+<li><p>Filters match a brute force reference</p></li>
+<li><p>Mean and median stay within the input range</p></li>
+<li><p>A single pixel image is unchanged by the smoothing and morphology</p></li>
+<li><p>Filters do not modify their input</p></li>
+<li><p>Anisotropic diffusion accepts tiny images</p></li>
+<li><p>Anisotropic diffusion leaves a constant image unchanged</p></li>
+<li><p>Noise accepts tiny images</p></li>
+<li><p>Find contours of a single pixel</p></li>
+<li><p>Find contours of a full thin mask stays in the image</p></li>
+<li><p>Active contour on tiny random images</p></li>
+<li><p>Active contour on tiny constant images</p></li>
+<li><p>Active contour failure modes on tiny constant images</p></li>
+<li><p>Active contour with the cycle2 disabled on tiny images</p></li>
+<li><p>Active contour with a disk larger than the image</p></li>
+<li><p>Active contour with a tiny initial mask</p></li>
+<li><p>Active contour rejects an initial mask of another size</p></li>
+<li><p>Active contour color spaces on tiny images</p></li>
+<li><p>Active contour with the maximum weights on extreme colors</p></li>
+<li><p>Active contour with the maximum weights on extreme gray</p></li>
+<li><p>Dilate and erode match the reference on regular images</p></li>
+<li><p>Median matches the reference inside the image</p></li>
+<li><p>Median matches the reference up to the borders</p></li>
+<li><p>Each channel is filtered like a gray image</p></li>
+<li><p>Anisotropic diffusion filters each channel like a gray image</p></li>
+</ul>
+</section>
+</section>
+<section id="application-tests-app">
+<h2>Application (tests/app)<a class="headerlink" href="#application-tests-app" title="Link to this heading">#</a></h2>
+<section id="tests-app-test-mask-comparison-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_mask_comparison_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-mask-comparison-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestMaskComparisonController</span></code>.</p>
+<ul class="simple">
+<li><p>Mismatch Reasons</p></li>
+<li><p>Load Two Masks</p></li>
+<li><p>Reading Error Keeps The Slots</p></li>
+<li><p>Mismatch Keeps The Other Mask</p></li>
+<li><p>One Reading At ATime</p></li>
+<li><p>Cancel Stops The Reading</p></li>
+<li><p>Destroyed During AReading</p></li>
+<li><p>Measures Of Two Boxes</p></li>
+<li><p>Identical Masks</p></li>
+<li><p>A Mask Replaced During The Computation Drops Its Result</p></li>
+<li><p>Compare Needs Two Masks</p></li>
+</ul>
+</section>
+<section id="tests-app-test-media-resume-store-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_media_resume_store.cpp</span></code><a class="headerlink" href="#tests-app-test-media-resume-store-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestMediaResumeStore</span></code>.</p>
+<ul class="simple">
+<li><p>Worth Resuming</p></li>
+<li><p>Position Is Resumed Slightly Before</p></li>
+<li><p>Another Duration Is Another Media</p></li>
+<li><p>Modified File Is Not Resumed</p></li>
+<li><p>Position Near The End Forgets The Media</p></li>
+<li><p>Forget</p></li>
+<li><p>Credentials Are Not Part Of AStream</p></li>
+</ul>
+</section>
+<section id="tests-app-test-per-file-store-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_per_file_store.cpp</span></code><a class="headerlink" href="#tests-app-test-per-file-store-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestPerFileStore</span></code>.</p>
+<ul class="simple">
+<li><p>Key Is AHash Of The Identity</p></li>
+<li><p>Path Is Next To The Settings</p></li>
+<li><p>Written Values Are Read Back</p></li>
+<li><p>Write Keeps The Other Values</p></li>
+<li><p>Unknown Entry Is Empty</p></li>
+<li><p>Empty Key Does Nothing</p></li>
+<li><p>Removing The Last Values Removes The Entry</p></li>
+<li><p>Remove Entry</p></li>
+<li><p>Oldest Entries Are Dropped</p></li>
+</ul>
+</section>
+<section id="tests-app-test-volume-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-volume-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVolumeController</span></code>.</p>
+<ul class="simple">
+<li><p>Load AFile</p></li>
+<li><p>Error Comes After The End</p></li>
+<li><p>Cancel Keeps The Volume</p></li>
+<li><p>One Loading At ATime</p></li>
+<li><p>Folder Of Images</p></li>
+<li><p>Raw Parameters Are Remembered</p></li>
+<li><p>Choice Is Remembered For AFile</p></li>
+<li><p>Dicom Choice Is Never Remembered</p></li>
+<li><p>Export At The End Of ARun</p></li>
+<li><p>Export Of AReplaced Volume Is Refused</p></li>
+</ul>
+</section>
+<section id="tests-app-test-volume-formats-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code><a class="headerlink" href="#tests-app-test-volume-formats-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVolumeFormats</span></code>.</p>
+<ul class="simple">
+<li><p>The Reference Is The Sample Volume</p></li>
+<li><p>Every Format Gives The Same Volume</p></li>
+<li><p>A Compressed File Cannot Be Read Without Zlib</p></li>
+<li><p>A Missing File Is Refused</p></li>
+<li><p>An Unknown Extension Is Refused</p></li>
+<li><p>A Header Without Its Data File Is Refused</p></li>
+<li><p>Truncated Voxels Are Refused</p></li>
+<li><p>Nifti Voxels And Spacing</p></li>
+<li><p>Nifti Scaling Makes Floats</p></li>
+<li><p>Nifti Doubles Become Floats</p></li>
+<li><p>Nifti Orientation Comes From The Sform</p></li>
+<li><p>A Gzip Nifti Gives The Same Volume</p></li>
+<li><p>A Truncated Nifti Is Refused</p></li>
+<li><p>A Series Is Found In Its Folder</p></li>
+<li><p>The Sagittal Series Are The Same Volume Whatever The Compression</p></li>
+<li><p>A Multi Frame File Is The Same Volume As The Series</p></li>
+<li><p>The Rescale Slope And Intercept Are Applied</p></li>
+<li><p>A Series In Any Order Of Files Is Put In Order Of Position</p></li>
+<li><p>Slices Without Position Follow Their Numbers</p></li>
+<li><p>An Eight Bit Series Stays Eight Bits</p></li>
+<li><p>A Folder With Two Series Lists Them Biggest First</p></li>
+<li><p>Single Images Are Volumes Of One Slice</p></li>
+<li><p>A Dicom Image Opens As An Eight Bit Image</p></li>
+<li><p>Color Images Are Refused</p></li>
+<li><p>Damaged Files Are Refused</p></li>
+<li><p>Without Dicom The Files Are Refused With An Explanation</p></li>
+</ul>
+</section>
+<section id="tests-app-test-volume-stores-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_stores.cpp</span></code><a class="headerlink" href="#tests-app-test-volume-stores-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVolumeStores</span></code>.</p>
+<ul class="simple">
+<li><p>Orientation Round Trip</p></li>
+<li><p>Spacing Round Trip</p></li>
+<li><p>Spacing That Means Nothing Is Rejected</p></li>
+<li><p>Raw Parameters Round Trip</p></li>
+<li><p>Raw Unknown Or Changed File</p></li>
+<li><p>Raw Entry Written Before Orientation And Spacing</p></li>
+<li><p>Raw Entry Edited By Hand Is Rejected</p></li>
+<li><p>Geometry Parts Are Independent</p></li>
+<li><p>Geometry Of AFolder</p></li>
+<li><p>Geometry Of AMissing File Is Not Kept</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="coverage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Coverage</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-bindings-tests-python">Python bindings (tests/python)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-active-contour-reference-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_active_contour_reference.py</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-bindings-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_bindings.py</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-examples-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_examples.py</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-small-images-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_small_images.py</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#application-tests-app">Application (tests/app)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-mask-comparison-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_mask_comparison_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-media-resume-store-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_media_resume_store.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-per-file-store-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_per_file_store.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-formats-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-stores-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_stores.cpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/testing/catalogue.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<footer class="bd-footer">
+    <div class="bd-footer__inner bd-page-width">
+
+        <div class="footer-items__start">
+            <p>
+                Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
+            </p>
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
+            </p>
+        </div>
+
+        <div class="footer-items__end">
+            <p>
+                Built with Sphinx, PyData Theme, Breathe and Doxygen
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+  </body>
+</html>

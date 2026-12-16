@@ -148,10 +148,10 @@ The project is organized into:
 fluvel-set/
 ├── src/                           # Source code
 │   ├── app/                       # Desktop/mobile Qt application
-│   │   ├── ui/                    # Windows and reusable UI components
-│   │   ├── qml/                   # Experimental UI layer
+│   │   ├── ui/                    # Windows, reusable widgets and QML components
 │   │   ├── core/                  # Application logic and orchestration
 │   │   ├── features/              # Sessions of the application
+│   │   │   ├── image/             # QML view of the image session (its logic is in core/)
 │   │   │   ├── video/             # Video session: camera and media sources
 │   │   │   └── volume/            # Volume session: 3D images (MRI, CT, DICOM)
 │   │   ├── media/                 # Video export (FFmpeg)
@@ -173,11 +173,11 @@ fluvel-set/
 │   ├── resources/                 # Shared datasets and images used by examples
 │   └── utils.py                   # Shared utilities used across examples
 │
-├── tests/                         # Automated tests
-│   ├── python/                    # pytest suite of the image processing library (via the bindings)
-│   └── data/                      # Sample data to test the reading of volumes
-│       ├── dicom/                 # Synthetic DICOM series and files (with their generator)
-│       └── volume_formats/        # The same volume in each volume format (NRRD, MetaImage)
+├── tests/                         # Automated tests (see the "Tests" section of the documentation)
+│   ├── python/                    # pytest suite: the bindings and the scripts of examples/
+│   ├── app/                       # QtTest programs of the application
+│   ├── dicom/                     # Synthetic DICOM series and files (with their generator)
+│   └── volume_formats/            # The same volume in each volume format (NRRD, MetaImage)
 │
 ├── resources/                     # Icons and application assets
 ├── translations/                  # Application translations (.ts, .qm)
@@ -210,8 +210,6 @@ Fluvel follows a hybrid architecture:
 - **Functional organization** for image processing modules (filtering, segmentation and analysis)
 
 Build, release and deployment automation are intentionally kept outside the source tree and are handled through repository workflows and helper scripts.
-
-Some components (such as additional UI technologies and language integrations) are experimental and may evolve over time.
 
 ## 🛠️ Build
 
@@ -364,6 +362,20 @@ The video session is built as soon as one of the two video sources is `ON`. It i
 part of the application that uses Qt Multimedia: with both sources `OFF`, Qt Multimedia is
 not needed at all, and the video export (FFmpeg) still works in the other sessions.
 
+`FLUVEL_ENABLE_QML_UI` builds a QML user interface made with the Kirigami components of KDE
+(`KF6Kirigami`), in place of the widgets one. It is `ON` by default on Android and iOS, and
+`OFF` on the desktop, where it can be switched on to develop it: with
+`FLUVEL_LOCAL_DEFAULT_QML_UI` at the top of `CMakeLists.txt`, like the other local development
+defaults (never used by the CI), or with an explicit value. The Linux packaging scripts always
+build the widgets one. It has the video
+session and the image session, but not the volume session, which is switched off with it. Qt Widgets
+is neither built nor linked with it: the windows and the widgets stay in the widgets user
+interface only.
+When the Kirigami of the
+distribution is used with another Qt (the one of the Qt installer), CMake finds the folder of
+its QML module: the application adds it to its QML import path, and `QML_IMPORT_PATH` gives
+it to the QML editor of Qt Creator.
+
 `FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES` turns this warning into a configuration error.
 It is `ON` when the `CI` environment variable is set, and is passed explicitly by the
 repository workflows, which always build the complete application: a missing library
@@ -458,18 +470,18 @@ scripts/test_app.sh
 
 ## 🧪 Test data
 
-The sample data to test the reading of volumes is in `tests/data`. It holds no patient data and
+The sample data to test the reading of volumes is in `tests/dicom` and `tests/volume_formats`. It holds no patient data and
 comes from the "MRHead" sample data of 3D Slicer (see `resources/data/MRHead.README.md`), which
 can be used without any restriction. Please cite [3D Slicer](https://www.slicer.org) when using
 it. These files are not covered by the license of Fluvel Set.
 
 | Folder | Content |
 |---|---|
-| `tests/data/dicom` | Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three `mr_sagittal_*` series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other. |
-| `tests/data/volume_formats` | The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (`.mhd` + `.raw`) or a detached NRRD header (`.nhdr` + `.raw`), MetaImage (`.mha`, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib. |
+| `tests/dicom` | Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three `mr_sagittal_*` series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other. |
+| `tests/volume_formats` | The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (`.mhd` + `.raw`) or a detached NRRD header (`.nhdr` + `.raw`), MetaImage (`.mha`, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib. |
 
 Each folder has a `README.md` that tells what every file tests. The DICOM data is made by
-`tests/data/dicom/generate.py` (deterministic, from `resources/data/MRHead.nrrd`).
+`tests/dicom/generate.py` (deterministic, from `resources/data/MRHead.nrrd`).
 
 ---
 
@@ -477,6 +489,9 @@ Each folder has a `README.md` that tells what every file tests. The DICOM data i
 
 Fluvel is licensed under the CeCILL 2.1 license
 (CEA · CNRS · INRIA).
+
+The icons of the interface come, for most of them, from the [Breeze icon theme](https://invent.kde.org/frameworks/breeze-icons)
+of KDE, under the LGPL 3 or later (see `resources/icons/README.md`).
 
 CeCILL is a French free software license compatible with the GNU GPL,
 widely used in research and academic software.

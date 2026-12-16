@@ -160,6 +160,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="testing/index.html">
+    Tests
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -252,6 +259,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules/py/index.html">
     Python Bindings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="testing/index.html">
+    Tests
   </a>
 </li>
 
@@ -432,10 +446,10 @@ Qt is used only for visualization and interaction.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fluvel-set/
 ├── src/                           # Source code
 │   ├── app/                       # Desktop/mobile Qt application
-│   │   ├── ui/                    # Windows and reusable UI components
-│   │   ├── qml/                   # Experimental UI layer
+│   │   ├── ui/                    # Windows, reusable widgets and QML components
 │   │   ├── core/                  # Application logic and orchestration
 │   │   ├── features/              # Sessions of the application
+│   │   │   ├── image/             # QML view of the image session (its logic is in core/)
 │   │   │   ├── video/             # Video session: camera and media sources
 │   │   │   └── volume/            # Volume session: 3D images (MRI, CT, DICOM)
 │   │   ├── media/                 # Video export (FFmpeg)
@@ -457,11 +471,11 @@ Qt is used only for visualization and interaction.</p>
 │   ├── resources/                 # Shared datasets and images used by examples
 │   └── utils.py                   # Shared utilities used across examples
 │
-├── tests/                         # Automated tests
-│   ├── python/                    # pytest suite of the image processing library (via the bindings)
-│   └── data/                      # Sample data to test the reading of volumes
-│       ├── dicom/                 # Synthetic DICOM series and files (with their generator)
-│       └── volume_formats/        # The same volume in each volume format (NRRD, MetaImage)
+├── tests/                         # Automated tests (see the "Tests" section of the documentation)
+│   ├── python/                    # pytest suite: the bindings and the scripts of examples/
+│   ├── app/                       # QtTest programs of the application
+│   ├── dicom/                     # Synthetic DICOM series and files (with their generator)
+│   └── volume_formats/            # The same volume in each volume format (NRRD, MetaImage)
 │
 ├── resources/                     # Icons and application assets
 ├── translations/                  # Application translations (.ts, .qm)
@@ -494,7 +508,6 @@ Qt is used only for visualization and interaction.</p>
 <li><p><strong>Functional organization</strong> for image processing modules (filtering, segmentation and analysis)</p></li>
 </ul>
 <p>Build, release and deployment automation are intentionally kept outside the source tree and are handled through repository workflows and helper scripts.</p>
-<p>Some components (such as additional UI technologies and language integrations) are experimental and may evolve over time.</p>
 </section>
 </section>
 <section id="build">
@@ -666,6 +679,19 @@ NRRD and MetaImage volumes cannot be read.</p>
 <p>The video session is built as soon as one of the two video sources is <code class="docutils literal notranslate"><span class="pre">ON</span></code>. It is the only
 part of the application that uses Qt Multimedia: with both sources <code class="docutils literal notranslate"><span class="pre">OFF</span></code>, Qt Multimedia is
 not needed at all, and the video export (FFmpeg) still works in the other sessions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FLUVEL_ENABLE_QML_UI</span></code> builds a QML user interface made with the Kirigami components of KDE
+(<code class="docutils literal notranslate"><span class="pre">KF6Kirigami</span></code>), in place of the widgets one. It is <code class="docutils literal notranslate"><span class="pre">ON</span></code> by default on Android and iOS, and
+<code class="docutils literal notranslate"><span class="pre">OFF</span></code> on the desktop, where it can be switched on to develop it: with
+<code class="docutils literal notranslate"><span class="pre">FLUVEL_LOCAL_DEFAULT_QML_UI</span></code> at the top of <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, like the other local development
+defaults (never used by the CI), or with an explicit value. The Linux packaging scripts always
+build the widgets one. It has the video
+session and the image session, but not the volume session, which is switched off with it. Qt Widgets
+is neither built nor linked with it: the windows and the widgets stay in the widgets user
+interface only.
+When the Kirigami of the
+distribution is used with another Qt (the one of the Qt installer), CMake finds the folder of
+its QML module: the application adds it to its QML import path, and <code class="docutils literal notranslate"><span class="pre">QML_IMPORT_PATH</span></code> gives
+it to the QML editor of Qt Creator.</p>
 <p><code class="docutils literal notranslate"><span class="pre">FLUVEL_REQUIRE_OPTIONAL_DEPENDENCIES</span></code> turns this warning into a configuration error.
 It is <code class="docutils literal notranslate"><span class="pre">ON</span></code> when the <code class="docutils literal notranslate"><span class="pre">CI</span></code> environment variable is set, and is passed explicitly by the
 repository workflows, which always build the complete application: a missing library
@@ -748,7 +774,7 @@ application, and runs them:</p>
 <hr class="docutils" />
 <section id="test-data">
 <h2>🧪 Test data<a class="headerlink" href="#test-data" title="Link to this heading">#</a></h2>
-<p>The sample data to test the reading of volumes is in <code class="docutils literal notranslate"><span class="pre">tests/data</span></code>. It holds no patient data and
+<p>The sample data to test the reading of volumes is in <code class="docutils literal notranslate"><span class="pre">tests/dicom</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/volume_formats</span></code>. It holds no patient data and
 comes from the “MRHead” sample data of 3D Slicer (see <code class="docutils literal notranslate"><span class="pre">resources/data/MRHead.README.md</span></code>), which
 can be used without any restriction. Please cite <a class="reference external" href="https://www.slicer.org">3D Slicer</a> when using
 it. These files are not covered by the license of Fluvel Set.</p>
@@ -759,23 +785,25 @@ it. These files are not covered by the license of Fluvel Set.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/data/dicom</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/dicom</span></code></p></td>
 <td><p>Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three <code class="docutils literal notranslate"><span class="pre">mr_sagittal_*</span></code> series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/data/volume_formats</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/volume_formats</span></code></p></td>
 <td><p>The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (<code class="docutils literal notranslate"><span class="pre">.mhd</span></code> + <code class="docutils literal notranslate"><span class="pre">.raw</span></code>) or a detached NRRD header (<code class="docutils literal notranslate"><span class="pre">.nhdr</span></code> + <code class="docutils literal notranslate"><span class="pre">.raw</span></code>), MetaImage (<code class="docutils literal notranslate"><span class="pre">.mha</span></code>, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Each folder has a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> that tells what every file tests. The DICOM data is made by
-<code class="docutils literal notranslate"><span class="pre">tests/data/dicom/generate.py</span></code> (deterministic, from <code class="docutils literal notranslate"><span class="pre">resources/data/MRHead.nrrd</span></code>).</p>
+<code class="docutils literal notranslate"><span class="pre">tests/dicom/generate.py</span></code> (deterministic, from <code class="docutils literal notranslate"><span class="pre">resources/data/MRHead.nrrd</span></code>).</p>
 </section>
 <hr class="docutils" />
 <section id="license">
 <h2>📜 License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
 <p>Fluvel is licensed under the CeCILL 2.1 license
 (CEA · CNRS · INRIA).</p>
+<p>The icons of the interface come, for most of them, from the <a class="reference external" href="https://invent.kde.org/frameworks/breeze-icons">Breeze icon theme</a>
+of KDE, under the LGPL 3 or later (see <code class="docutils literal notranslate"><span class="pre">resources/icons/README.md</span></code>).</p>
 <p>CeCILL is a French free software license compatible with the GNU GPL,
 widely used in research and academic software.</p>
 <p><a class="reference external" href="https://cecill.info/licences/Licence_CeCILL_V2.1-en.html">CeCILL 2.1 License</a></p>
@@ -921,6 +949,13 @@ widely used in research and academic software.</p>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="testing/index.html">Tests</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html#the-test-suites">The test suites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html#checks-that-are-not-in-the-ci">Checks that are not in the CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html#reading-the-result-of-a-run">Reading the result of a run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html#test-data">Test data</a></li>
+</ul>
+</li>
 </ul>
 </div>
 
@@ -1032,7 +1067,7 @@ widely used in research and academic software.</p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/40b18c36346575b879eca0c4d944e5390c19d328"><code>40b18c3</code></a> • Built 11 December 2026, 17:03 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
             </p>
         </div>
 

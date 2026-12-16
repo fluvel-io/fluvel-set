@@ -15,7 +15,10 @@ The sources of the application (``src/app``) are organized in two ways.
 What every session shares is organized by technical layer; what belongs to
 one session only is organized by feature. The image session is the base of
 the application, not a feature: it is the window that opens at start, it
-uses the shared layers and it opens the other sessions.
+uses the shared layers and it opens the other sessions. The folder
+``features/image/`` is not this session: the QML user interface has no widgets
+window, so its image view and the model of this view are kept there. The
+controller (``ImageController``) and the processing are the same for both.
 
 .. list-table::
    :header-rows: 1
@@ -39,12 +42,24 @@ uses the shared layers and it opens the other sessions.
        QColor, QPointF).
    * - ``media/``
      - Video export, with FFmpeg as backend.
+   * - ``features/image/``
+     - Only what the QML user interface adds for the image session: its model
+       and its page. The image session itself stays in the shared layers
+       (``core/``, ``ui/``).
    * - ``features/video/``
      - The video session: video files and camera, their sources, their
        controller and their window.
    * - ``features/volume/``
      - The volume session: volume formats and DICOM, the volume and its
        processing, the controller, the views and the window.
+
+The application has a second user interface, written in QML with Kirigami,
+used on Android and iOS (``FLUVEL_ENABLE_QML_UI``). It has the video and the
+image sessions, and replaces the windows only: the controllers are the same.
+Its components are in ``ui/qml/`` and in the ``qml/`` folder of each feature,
+and a model (``VideoSessionModel``, ``ImageSessionModel``) connects them to the
+controller of the session.
+Its C++ classes are described in :doc:`app_qml`.
 
 The dependencies go in one direction only:
 
@@ -560,6 +575,7 @@ apply to this dialog.
    :maxdepth: 2
 
    ui/index
+   app_qml
    app_core
    app_media
    app_interop
