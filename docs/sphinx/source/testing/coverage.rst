@@ -110,6 +110,17 @@ What the automatic tests cover
        what FFmpeg writes is not tested.
      - ``tests/app/test_video_recorder_worker.cpp``,
        ``fake_video_exporter.cpp``
+   * - Snapshot and preview threads
+     - The snapshot thread: the name of the files (base name, timestamp, format,
+       never overwriting a file), the mask saved next to the image as a PNG, the
+       errors (folder that does not exist, format that cannot be written), the
+       order, the limit of the queue, the end with requests waiting. The
+       previews of the downscale and of the filters (image and volume): the id of
+       the answer, only the latest request is run, a missing or unsupported
+       image, the size after the downscale, and for a volume that the slice
+       computed on a slab is the one of the filters run on the whole volume.
+     - ``tests/app/test_snapshot_worker.cpp``,
+       ``test_image_preview_worker.cpp``, ``test_volume_preview_worker.cpp``
    * - Settings kept for a file
      - The keys, the entries, what is kept and what is dropped (oldest entries,
        empty values).
@@ -141,8 +152,7 @@ What has no automatic test
      - Zoom, pan, the contour drawn at any zoom, the overlay of statistics, the
        mirror, fullscreen.
    * - Video
-     - Camera, media files, network streams and their history, the snapshot,
-       the encoding itself (FFmpeg: codecs, files that play), the hardware
+     - Camera, media files, network streams and their history, the encoding itself (FFmpeg: codecs, files that play), the hardware
        decoding, the performance.
    * - Volume views and 3D
      - Slices, the cursor, the maximized view, the 3D rendering.
