@@ -27,15 +27,6 @@ set(app_src
     ${CORE_DIR}/image_controller.cpp
     ${CORE_DIR}/image_controller.hpp
 
-    ${CORE_DIR}/capture_controller.cpp
-    ${CORE_DIR}/capture_controller.hpp
-
-    ${CORE_DIR}/recording_controller.cpp
-    ${CORE_DIR}/recording_controller.hpp
-
-    ${CORE_DIR}/snapshot_controller.cpp
-    ${CORE_DIR}/snapshot_controller.hpp
-
     ${CORE_DIR}/recording_controller.cpp
     ${CORE_DIR}/recording_controller.hpp
 
