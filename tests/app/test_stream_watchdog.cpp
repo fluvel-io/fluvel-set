@@ -2,8 +2,8 @@
 // Copyright (C) 2010-2026 Fabien Bessy
 
 // Tests of StreamWatchdog: when the detection of a lost stream is armed, and when it reports it.
-// The watchdog has no clock: the times are given by the test, so nothing here waits. The values
-// of the class (5 frames, 500 ms of stabilization, 2 s of timeout) are written in the tests.
+// The watchdog has no clock: the times are given by the test, so nothing here waits. The limits
+// are the constants of the class, so that the tests follow them when they change.
 
 #include <QtTest>
 
@@ -14,20 +14,28 @@ using namespace fluvel;
 namespace
 {
 
-constexpr int64_t kMs = 1'000'000;
+constexpr int kFrames = StreamWatchdog::kMinStableFrames;
+constexpr int64_t kStabilization = StreamWatchdog::kStabilizationNs;
+constexpr int64_t kTimeout = StreamWatchdog::kStreamLossTimeoutNs;
 
-/// Frames at the given times (in ms).
-void feed(StreamWatchdog& watchdog, std::initializer_list<int> timesMs)
+/// Time between two frames: the stabilization is reached exactly at the last of kFrames frames.
+constexpr int64_t kStep = kStabilization / (kFrames - 1);
+
+static_assert(kFrames >= 2 && kStabilization % (kFrames - 1) == 0,
+              "the tests need the stabilization to be a multiple of the frame steps");
+
+/// @p count frames, one every @p step, from @p start.
+void feed(StreamWatchdog& watchdog, int count, int64_t start = 0, int64_t step = kStep)
 {
-    for (const int t : timesMs)
-        watchdog.frameReceived(t * kMs);
+    for (int i = 0; i < count; ++i)
+        watchdog.frameReceived(start + i * step);
 }
 
-/// A watchdog that is armed, the last frame being at 500 ms.
+/// A watchdog that is just armed: its last frame is at kStabilization.
 StreamWatchdog armed()
 {
     StreamWatchdog watchdog;
-    feed(watchdog, {0, 125, 250, 375, 500});
+    feed(watchdog, kFrames);
 
     return watchdog;
 }
@@ -45,26 +53,26 @@ private slots:
 
         QVERIFY(!watchdog.isArmed());
         QVERIFY(!watchdog.hasTimedOut(0));
-        QVERIFY(!watchdog.hasTimedOut(1'000'000 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(1000 * kTimeout));
     }
 
-    void itIsArmedAfterFiveFramesAndHalfASecond()
+    void itIsArmedWhenTheFramesAndTheDurationAreReached()
     {
         StreamWatchdog watchdog;
 
-        feed(watchdog, {0, 125, 250, 375});
+        feed(watchdog, kFrames - 1);
         QVERIFY(!watchdog.isArmed());
 
-        feed(watchdog, {500});
+        watchdog.frameReceived(kStabilization);
         QVERIFY(watchdog.isArmed());
     }
 
-    void itIsNotArmedByManyFramesInLessThanHalfASecond()
+    void itIsNotArmedByManyFramesInLessThanTheDuration()
     {
         StreamWatchdog watchdog;
 
-        for (int t = 0; t < 100; ++t)
-            watchdog.frameReceived(t * kMs); // 100 frames in 99 ms
+        // Ten times the frames, all in less than the stabilization.
+        feed(watchdog, 10 * kFrames, 0, (kStabilization - 1) / (10 * kFrames));
 
         QVERIFY(!watchdog.isArmed());
     }
@@ -73,60 +81,65 @@ private slots:
     {
         StreamWatchdog watchdog;
 
-        feed(watchdog, {0, 400, 800, 1200});
-
+        feed(watchdog, kFrames - 1, 0, 10 * kStabilization);
         QVERIFY(!watchdog.isArmed());
 
-        // The fifth frame is what was missing.
-        feed(watchdog, {1600});
+        // The last frame was what was missing.
+        watchdog.frameReceived(100 * kStabilization);
         QVERIFY(watchdog.isArmed());
     }
 
-    void halfASecondExactlyIsEnoughAndLessIsNot()
+    void theDurationIsReachedExactlyAndOneNanosecondLessIsNotEnough()
     {
         StreamWatchdog justShort;
-        feed(justShort, {0, 100, 200, 300, 499});
+        feed(justShort, kFrames - 1);
+        justShort.frameReceived(kStabilization - 1);
         QVERIFY(!justShort.isArmed());
 
         StreamWatchdog exact;
-        feed(exact, {0, 100, 200, 300, 500});
+        feed(exact, kFrames - 1);
+        exact.frameReceived(kStabilization);
         QVERIFY(exact.isArmed());
     }
 
     void theFirstFrameCountsAndStartsTheStabilization()
     {
-        // Five frames in all, the first one included, and the 500 ms are counted from it.
+        // The frames are counted from the first one, and so is the duration, wherever it is.
+        const int64_t start = 1000 * kStabilization;
+
         StreamWatchdog watchdog;
 
-        feed(watchdog, {10'000, 10'100, 10'200, 10'300, 10'400});
-        QVERIFY(!watchdog.isArmed()); // 400 ms only
+        feed(watchdog, kFrames - 1, start);
+        QVERIFY(!watchdog.isArmed()); // not enough time yet
 
-        feed(watchdog, {10'500});
+        watchdog.frameReceived(start + kStabilization);
         QVERIFY(watchdog.isArmed());
     }
 
-    void itTimesOutOnlyAfterTwoSecondsWithoutFrame()
+    void itTimesOutOnlyAfterTheTimeoutWithoutFrame()
     {
-        const StreamWatchdog watchdog = armed(); // last frame at 500 ms
+        const StreamWatchdog watchdog = armed();
+        const int64_t last = kStabilization;
 
-        QVERIFY(!watchdog.hasTimedOut(500 * kMs));
-        QVERIFY(!watchdog.hasTimedOut(2'499 * kMs));
-        QVERIFY(!watchdog.hasTimedOut(2'500 * kMs)); // exactly 2 s: not yet
-        QVERIFY(watchdog.hasTimedOut(2'501 * kMs));
-        QVERIFY(watchdog.hasTimedOut(60'000 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(last));
+        QVERIFY(!watchdog.hasTimedOut(last + kTimeout - 1));
+        QVERIFY(!watchdog.hasTimedOut(last + kTimeout)); // exactly the timeout: not yet
+        QVERIFY(watchdog.hasTimedOut(last + kTimeout + 1));
+        QVERIFY(watchdog.hasTimedOut(last + 100 * kTimeout));
     }
 
     void aFrameMovesTheTimeoutAway()
     {
         StreamWatchdog watchdog = armed();
+        const int64_t late = kStabilization + kTimeout + 1;
 
-        QVERIFY(watchdog.hasTimedOut(3'000 * kMs));
+        QVERIFY(watchdog.hasTimedOut(late));
 
-        watchdog.frameReceived(2'900 * kMs);
+        watchdog.frameReceived(late);
 
-        QVERIFY(!watchdog.hasTimedOut(3'000 * kMs));
-        QVERIFY(!watchdog.hasTimedOut(4'900 * kMs));
-        QVERIFY(watchdog.hasTimedOut(4'901 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(late));
+        QVERIFY(!watchdog.hasTimedOut(late + kTimeout));
+        QVERIFY(watchdog.hasTimedOut(late + kTimeout + 1));
         QVERIFY(watchdog.isArmed());
     }
 
@@ -134,26 +147,26 @@ private slots:
     {
         StreamWatchdog watchdog;
 
-        feed(watchdog, {0, 100, 200});
+        feed(watchdog, kFrames - 2);
 
         QVERIFY(!watchdog.isArmed());
-        QVERIFY(!watchdog.hasTimedOut(100'000 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(1000 * kTimeout));
     }
 
     void theAgeIsTheTimeSinceTheLastFrame()
     {
         StreamWatchdog watchdog;
 
-        feed(watchdog, {100});
-        QCOMPARE(watchdog.frameAgeNs(350 * kMs), 250 * kMs);
+        watchdog.frameReceived(100);
+        QCOMPARE(watchdog.frameAgeNs(350), int64_t{250});
 
         // Also when armed.
         watchdog = armed();
-        QCOMPARE(watchdog.frameAgeNs(500 * kMs), int64_t{0});
-        QCOMPARE(watchdog.frameAgeNs(1'700 * kMs), 1'200 * kMs);
+        QCOMPARE(watchdog.frameAgeNs(kStabilization), int64_t{0});
+        QCOMPARE(watchdog.frameAgeNs(kStabilization + 1200), int64_t{1200});
 
-        watchdog.frameReceived(1'700 * kMs);
-        QCOMPARE(watchdog.frameAgeNs(1'800 * kMs), 100 * kMs);
+        watchdog.frameReceived(kStabilization + 1200);
+        QCOMPARE(watchdog.frameAgeNs(kStabilization + 1300), int64_t{100});
     }
 
     void resetGoesBackToTheStartAndTheStabilizationIsDoneAgain()
@@ -163,13 +176,15 @@ private slots:
         watchdog.reset();
 
         QVERIFY(!watchdog.isArmed());
-        QVERIFY(!watchdog.hasTimedOut(100'000 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(1000 * kTimeout));
 
-        // The old frames do not count: five new frames and 500 ms are needed.
-        feed(watchdog, {10'000, 10'100, 10'200, 10'300});
+        // The old frames do not count: all the frames and the duration are needed again.
+        const int64_t start = 10 * kTimeout;
+
+        feed(watchdog, kFrames - 1, start);
         QVERIFY(!watchdog.isArmed());
 
-        feed(watchdog, {10'500});
+        watchdog.frameReceived(start + kStabilization);
         QVERIFY(watchdog.isArmed());
     }
 
@@ -177,24 +192,24 @@ private slots:
     {
         StreamWatchdog watchdog;
 
-        feed(watchdog, {0, 100, 200, 300});
+        feed(watchdog, kFrames - 1);
         watchdog.reset();
 
-        // With the four old frames, this fifth one (after 500 ms) would arm it.
-        feed(watchdog, {600});
+        // With the old frames, this one (long after) would arm it.
+        watchdog.frameReceived(10 * kStabilization);
         QVERIFY(!watchdog.isArmed());
     }
 
     void onceArmedTheFramesOnlyMoveTheLastTime()
     {
         StreamWatchdog watchdog = armed();
+        const int64_t last = 100 * kTimeout;
 
-        for (int t = 600; t < 5'000; t += 100)
-            watchdog.frameReceived(t * kMs);
+        feed(watchdog, 50, last - 49 * kStep);
 
         QVERIFY(watchdog.isArmed());
-        QVERIFY(!watchdog.hasTimedOut(6'000 * kMs));
-        QVERIFY(watchdog.hasTimedOut(7'000 * kMs));
+        QVERIFY(!watchdog.hasTimedOut(last + kTimeout));
+        QVERIFY(watchdog.hasTimedOut(last + kTimeout + 1));
     }
 };
 

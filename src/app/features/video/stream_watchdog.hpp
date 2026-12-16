@@ -26,6 +26,43 @@ class StreamWatchdog
 {
 public:
     /**
+     * @brief Minimum number of consecutive valid frames required before
+     *        the watchdog can be armed.
+     *
+     * @details
+     * The watchdog is armed only when both this frame-count threshold and
+     * @c kStabilizationNs have been reached.
+     *
+     * A higher value delays activation of stream-loss detection and can be
+     * useful for sources with unstable startup behaviour.
+     */
+    static constexpr int kMinStableFrames{5};
+
+    /**
+     * @brief Minimum duration for which valid frames must be received before
+     *        the watchdog can be armed.
+     *
+     * @details
+     * The watchdog is armed only when both this duration and
+     * @c kMinStableFrames have been reached.
+     *
+     * A longer duration makes startup detection more tolerant but delays
+     * activation of stream-loss monitoring.
+     */
+    static constexpr int64_t kStabilizationNs{500'000'000};
+
+    /**
+     * @brief Maximum allowed age of the last valid frame before the stream
+     *        is considered lost.
+     *
+     * @details
+     * A shorter timeout detects stream interruptions sooner but may be more
+     * sensitive to temporary frame delays. A longer timeout is more tolerant
+     * of transient interruptions but delays stream-loss detection.
+     */
+    static constexpr int64_t kStreamLossTimeoutNs{2'000'000'000};
+
+    /**
      * @brief Resets the watchdog to its initial unarmed state.
      *
      * All timing and stabilization information is discarded.
@@ -68,43 +105,6 @@ public:
 
 private:
     void arm() noexcept;
-
-    /**
-     * @brief Minimum number of consecutive valid frames required before
-     *        the watchdog can be armed.
-     *
-     * @details
-     * The watchdog is armed only when both this frame-count threshold and
-     * @c kStabilizationNs have been reached.
-     *
-     * A higher value delays activation of stream-loss detection and can be
-     * useful for sources with unstable startup behaviour.
-     */
-    static constexpr int kMinStableFrames{5};
-
-    /**
-     * @brief Minimum duration for which valid frames must be received before
-     *        the watchdog can be armed.
-     *
-     * @details
-     * The watchdog is armed only when both this duration and
-     * @c kMinStableFrames have been reached.
-     *
-     * A longer duration makes startup detection more tolerant but delays
-     * activation of stream-loss monitoring.
-     */
-    static constexpr int64_t kStabilizationNs{500'000'000};
-
-    /**
-     * @brief Maximum allowed age of the last valid frame before the stream
-     *        is considered lost.
-     *
-     * @details
-     * A shorter timeout detects stream interruptions sooner but may be more
-     * sensitive to temporary frame delays. A longer timeout is more tolerant
-     * of transient interruptions but delays stream-loss detection.
-     */
-    static constexpr int64_t kStreamLossTimeoutNs{2'000'000'000};
 
     int64_t lastFrameTimestampNs_{0};
     int64_t stableSinceNs_{0};
