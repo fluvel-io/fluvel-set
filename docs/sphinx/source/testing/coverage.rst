@@ -88,6 +88,14 @@ What the automatic tests cover
        speed of a run.
      - ``tests/app/test_image_processing_worker.cpp``,
        ``test_volume_processing_worker.cpp``
+   * - Video processing thread
+     - That a frame comes back with its timestamp and its stream; that only the
+       latest frame is kept when the thread is slower than the source; a frame
+       that cannot be read; the preprocessed or the source image and the
+       downscale; the answer to the request for the result, also without any new
+       frame (paused video); a new size of frame; a change of configuration
+       while frames come in; the stop. The frames are made by the test.
+     - ``tests/app/test_video_processing_thread.cpp``
    * - Video recorder
      - The states and the signals of a recording; that every frame is encoded in
        order and that the frames sent after the stop are refused; the errors
@@ -133,9 +141,9 @@ What has no automatic test
      - Zoom, pan, the contour drawn at any zoom, the overlay of statistics, the
        mirror, fullscreen.
    * - Video
-     - Camera, media files, network streams and their history, the processing
-       thread of the frames, the snapshot, the encoding itself (FFmpeg: codecs,
-       files that play), the hardware decoding, the performance.
+     - Camera, media files, network streams and their history, the snapshot,
+       the encoding itself (FFmpeg: codecs, files that play), the hardware
+       decoding, the performance.
    * - Volume views and 3D
      - Slices, the cursor, the maximized view, the 3D rendering.
    * - Translations
