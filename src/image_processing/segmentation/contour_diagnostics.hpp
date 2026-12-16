@@ -63,7 +63,7 @@ public:
     }
 
 private:
-    std::vector<int> values_; ///< Channel values (1 or 3 typically).
+    std::vector<int> values_{}; ///< Channel values (1 or 3 typically).
 };
 
 /**

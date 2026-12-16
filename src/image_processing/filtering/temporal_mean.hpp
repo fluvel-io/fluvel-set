@@ -142,7 +142,7 @@ private:
     void updateOutput();
 
     /// Accumulated floating-point image (temporal average).
-    Grid2D<Rgb_f> accum_;
+    Grid2D<Rgb_f> accum_{};
 
     /// Spatial sampling step (used for motion estimation).
     int samplingStep_{1};

@@ -197,8 +197,8 @@ private:
     int activeChannels_{0}; //!< Number of processed channels.
     int stridePad_{0};      //!< Stride of padded buffers.
 
-    std::vector<double> current_; //!< Current diffusion buffer.
-    std::vector<double> next_;    //!< Next diffusion buffer.
+    std::vector<double> current_{}; //!< Current diffusion buffer.
+    std::vector<double> next_{};    //!< Next diffusion buffer.
 
     ImageOwner output_; //!< Output image storage.
 

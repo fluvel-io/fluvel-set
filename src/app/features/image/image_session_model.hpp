@@ -100,7 +100,7 @@ private:
 
     /// Last image and contour of the controller, for a view which comes after them.
     QImage image_;
-    QVector<PointLayer> layers_;
+    QVector<PointLayer> layers_{};
 
     WorkerState state_{WorkerState::Uninitialized};
     QString statsText_;

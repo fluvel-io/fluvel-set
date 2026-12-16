@@ -39,11 +39,11 @@ struct BoundarySwitchMappingND
 {
     ContourPointsND<N>& fromBoundary;    //!< Source boundary (points to remove from).
     ContourPointsND<N>& toBoundary;      //!< Destination boundary (points to add to).
-    SpeedValue requiredSpeedSign;        //!< Required speed sign to trigger the switch.
-    PhiValue currentToAdjacentVal;       //!< Phi value for adjacent transition.
-    PhiValue neighborFromRegionVal;      //!< Phi value for neighbor in source region.
-    PhiValue neighborToBoundaryVal;      //!< Phi value for neighbor in destination boundary.
-    PhiValue redundantToRegionVal;       //!< Phi value for redundant region update.
+    SpeedValue requiredSpeedSign{};      //!< Required speed sign to trigger the switch.
+    PhiValue currentToAdjacentVal{};     //!< Phi value for adjacent transition.
+    PhiValue neighborFromRegionVal{};    //!< Phi value for neighbor in source region.
+    PhiValue neighborToBoundaryVal{};    //!< Phi value for neighbor in destination boundary.
+    PhiValue redundantToRegionVal{};     //!< Phi value for redundant region update.
 
     /**
      * @brief Creates a mapping for a "switch in" operation.
@@ -99,9 +99,9 @@ struct EvolutionData
     float hausdorffDistance{
         std::numeric_limits<float>::quiet_NaN()}; //!< Current normalized Hausdorff distance.
 
-    PointSet intersection; //!< Intersection between current and previous shapes.
+    PointSet intersection{}; //!< Intersection between current and previous shapes.
 
-    ContourPointsND<3> previousBoundary3D;    //!< 3D: outer boundary at the previous check.
+    ContourPointsND<3> previousBoundary3D{};    //!< 3D: outer boundary at the previous check.
     BoundedHausdorff<3> boundaryDistance3D;   //!< 3D: distance between two successive boundaries.
 
     StoppingStatus stoppingStatus{StoppingStatus::None}; //!< Current stopping condition.

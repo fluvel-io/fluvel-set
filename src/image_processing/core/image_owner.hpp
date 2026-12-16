@@ -298,7 +298,7 @@ private:
     int stride_{0};
 
     /// Pixel data (row-major).
-    std::vector<uint8_t> data_;
+    std::vector<uint8_t> data_{};
 };
 
 } // namespace fluvel_ip

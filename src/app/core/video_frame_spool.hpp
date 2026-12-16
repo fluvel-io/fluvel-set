@@ -172,7 +172,7 @@ private:
          * remain movable while preserving exclusive ownership of the underlying
          * temporary file.
          */
-        std::unique_ptr<QFile> file;
+        std::unique_ptr<QFile> file{};
 
         /**
          * @brief Current write position in the segment.
@@ -210,7 +210,7 @@ private:
 
     QTemporaryDir temporaryDirectory_;
 
-    std::vector<SpoolSegment> segments_;
+    std::vector<SpoolSegment> segments_{};
 
     quint64 maximumSize_{0};
 

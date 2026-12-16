@@ -180,8 +180,8 @@ private:
     }
 
     Grid<std::uint8_t, N> marks_;
-    std::vector<Offset<N>> ball_;
-    std::vector<float> ballNorms_;
+    std::vector<Offset<N>> ball_{};
+    std::vector<float> ballNorms_{};
     float ballRadius_{-1.f};
 };
 

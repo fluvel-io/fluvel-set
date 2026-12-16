@@ -46,8 +46,8 @@ struct KernelSupport
 template <int N>
 struct InternalKernel
 {
-    std::vector<int> offsets;              ///< Linearized offsets of the kernel.
-    std::vector<Offset<N>> displacements;  ///< The same offsets per axis, in the same order.
+    std::vector<int> offsets{};              ///< Linearized offsets of the kernel.
+    std::vector<Offset<N>> displacements{};  ///< The same offsets per axis, in the same order.
     KernelSupport<N> support;              ///< Bounding box of the kernel.
 
     /**

@@ -295,7 +295,7 @@ public:
 
 private:
     /// Coordinates (x, y, then z in 3D).
-    Offset<N> position_;
+    Offset<N> position_{};
 
     /**
      * @brief Pending speed used by the algorithm to drive contour evolution.
@@ -346,8 +346,8 @@ constexpr inline Point2D_i toPoint2D(const ContourPoint& point)
  */
 struct ContourPointsSet
 {
-    ContourPoints outer;
-    ContourPoints inner;
+    ContourPoints outer{};
+    ContourPoints inner{};
 
     int gridWidth{0};
     int gridHeight{0};

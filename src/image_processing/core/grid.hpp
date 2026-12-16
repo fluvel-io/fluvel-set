@@ -414,7 +414,7 @@ private:
     Offset<N> size_{};
 
     /// Contiguous storage (axis 0 varies fastest).
-    std::vector<T> data_;
+    std::vector<T> data_{};
 };
 
 /// Grid of 2 dimensions, stored in row-major order.

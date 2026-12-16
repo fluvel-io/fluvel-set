@@ -272,7 +272,7 @@ private:
     QString statsText_;
     // Running stream and downscaling, described on the first line of the statistics.
     StreamingInfo streamingInfo_;
-    DownscaleParams downscale_;
+    DownscaleParams downscale_{};
     // Frame rate of a media which does not give it with its frames.
     double mediaFrameRate_{0.0};
 };

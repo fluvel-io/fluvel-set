@@ -129,7 +129,7 @@ private:
     int height_{0};
     int depth_{0};
     VoxelSpacing spacing_;
-    std::vector<T> data_;
+    std::vector<T> data_{};
 };
 
 } // namespace fluvel_ip

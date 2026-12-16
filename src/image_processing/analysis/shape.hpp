@@ -104,7 +104,7 @@ public:
 
 private:
     /// List of points composing the shape.
-    std::vector<Point2D_i> points_;
+    std::vector<Point2D_i> points_{};
 
     /// Random generator.
     std::mt19937 rng_{std::random_device{}()};

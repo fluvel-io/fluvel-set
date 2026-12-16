@@ -139,7 +139,7 @@ private:
     ViewConfig view_{};
     bool smoothScaling_{false};
 
-    QVector<PointLayer> layers_;
+    QVector<PointLayer> layers_{};
     FillMode fillMode_{PreserveAspectFit};
     bool mirrored_{false};
 };
