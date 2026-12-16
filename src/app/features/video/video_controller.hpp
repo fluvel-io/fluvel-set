@@ -58,6 +58,15 @@ class VideoController : public QObject
     Q_OBJECT
 
 public:
+    // --- Timing configuration ---
+
+    /// Delay in which a stable stream must be obtained after a start, a resume or a seek.
+    static constexpr int kStartupTimeoutMs{7'000};  // 7 sec
+    /// Period of the check of the stream loss.
+    static constexpr int kWatchdogPeriodMs{200};    // 0.2 sec
+    /// Period of the update of the text statistics.
+    static constexpr int kDiagnosticsPeriodMs{500}; // 0.5 sec
+
     /**
      * @brief Constructs a video controller with initial session settings.
      */
@@ -355,12 +364,6 @@ private:
 
     /// Monitors the continuity of the active video stream.
     StreamWatchdog watchdog_;
-
-    // --- Timing configuration ---
-
-    static constexpr int kStartupTimeoutMs{7'000};  // 7 sec
-    static constexpr int kWatchdogPeriodMs{200};    // 0.2 sec
-    static constexpr int kDiagnosticsPeriodMs{500}; // 0.5 sec
 
     /// True once the source being started has delivered a frame.
     bool firstFrameReceived_{false};
