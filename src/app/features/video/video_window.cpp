@@ -1400,8 +1400,9 @@ void VideoWindow::updateMirrorAvailability()
     displayBar_->setMirrorModeAvailable(available);
     fullscreenBar_->mirrorButton()->setVisible(available);
 
+    // The source changed, not the option of the user: no notification.
     imageViewer_->applyViewConfig(
-        viewForSource(ApplicationSettings::instance().videoSettings().display.view));
+        viewForSource(ApplicationSettings::instance().videoSettings().display.view), false);
 }
 
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT

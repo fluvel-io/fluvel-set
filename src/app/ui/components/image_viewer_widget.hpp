@@ -111,7 +111,15 @@ public:
      * overlays). What is drawn (image, styled layers) is decided by the caller.
      * @{
      */
-    void applyViewConfig(const fluvel::ViewConfig& view);
+
+    /**
+     * @brief Applies the presentation options.
+     *
+     * @param view The options.
+     * @param notify True to tell the user about a changed option (mirror, smoothing); false when
+     *        the caller changes it by itself and the user did not ask for it.
+     */
+    void applyViewConfig(const fluvel::ViewConfig& view, bool notify = true);
     /** @} */
 
     /**

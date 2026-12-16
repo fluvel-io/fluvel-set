@@ -1083,7 +1083,7 @@ bool ImageViewerWidget::isGrayscale() const
            lastDisplayedImage_.format() == QImage::Format_Grayscale16;
 }
 
-void ImageViewerWidget::applyViewConfig(const ViewConfig& view)
+void ImageViewerWidget::applyViewConfig(const ViewConfig& view, bool notify)
 {
     const bool previousMirrorMode = viewConfig_.mirrorMode;
     const bool previousSmoothDisplay = viewConfig_.smoothDisplay;
@@ -1100,7 +1100,7 @@ void ImageViewerWidget::applyViewConfig(const ViewConfig& view)
 
     updateViewOptions();
 
-    if (!hasImage())
+    if (!notify || !hasImage())
         return;
 
     if (previousMirrorMode != viewConfig_.mirrorMode)
