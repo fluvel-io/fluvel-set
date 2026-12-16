@@ -362,7 +362,7 @@
 <p>What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see <a class="reference internal" href="index.html"><span class="doc">Tests</span></a>).</p>
-<p>77 test functions in Python, 73 in the application.</p>
+<p>77 test functions in Python, 282 in the application.</p>
 <section id="python-bindings-tests-python">
 <h2>Python bindings (tests/python)<a class="headerlink" href="#python-bindings-tests-python" title="Link to this heading">#</a></h2>
 <section id="tests-python-test-active-contour-reference-py">
@@ -469,6 +469,77 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 </section>
 <section id="application-tests-app">
 <h2>Application (tests/app)<a class="headerlink" href="#application-tests-app" title="Link to this heading">#</a></h2>
+<section id="tests-app-test-image-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-image-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestImageController</span></code>.</p>
+<ul class="simple">
+<li><p>An Empty Path Does Nothing</p></li>
+<li><p>A File That Does Not Exist Is An Error</p></li>
+<li><p>A Folder Is An Error</p></li>
+<li><p>A File That Is Not An Image Is An Error</p></li>
+<li><p>A Damaged Image Is An Error And The Image Before Is Kept</p></li>
+<li><p>An Image Is Opened And Given As Input And Displayed</p></li>
+<li><p>A Gray Image Stays Gray And AColor Image Becomes Rgb32</p></li>
+<li><p>An Extension That Does Not Match The Format Is AWarning And The Image Is Loaded</p></li>
+<li><p>An Image Of More Than Eight Bits Is Converted With AWarning</p></li>
+<li><p>An Image Given Directly Is Taken Under Its Name</p></li>
+<li><p>A Null Image Given Directly Is Ignored</p></li>
+<li><p>The Reader Is Used For ADicom File Only</p></li>
+<li><p>A Dicom File That The Reader Refuses Is An Error With Its Message</p></li>
+<li><p>The Warnings Of The Reader Are Given</p></li>
+<li><p>Without AReader ADicom File Is Not Opened</p></li>
+<li><p>The Displayed Image Follows The Downscale And The Background</p></li>
+<li><p>The Background Is Changed Without New Computation</p></li>
+<li><p>The Filters Change The Image That Is Displayed</p></li>
+<li><p>The Image Displayed After Several Changes Is The One Of The Last Configuration</p></li>
+<li><p>Without An Image Or AContour Nothing Starts</p></li>
+<li><p>A New Configuration Clears The Contour And The Worker Starts Again</p></li>
+<li><p>The Contour Is Styled With The Display Configuration</p></li>
+<li><p>The Contour Is Scaled Only When The Source Image Is Shown</p></li>
+<li><p>The Worker Is Ready After An Image Is Loaded</p></li>
+<li><p>Converge Ends And The Segmentation Covers The Object</p></li>
+<li><p>The Segmentation Is Styled As The Displayed Contour</p></li>
+<li><p>A Step Is One Iteration And The Worker Waits</p></li>
+<li><p>Toggle Pause Resumes The Run And Restart Starts It Again</p></li>
+<li><p>A Run Does Not Stall Because The Controller Acknowledges The Frames</p></li>
+<li><p>Requesting The Segmentation Without An Image Is Answered With Nothing</p></li>
+<li><p>The Commands Without An Image Do Nothing</p></li>
+<li><p>The Controller Can Be Destroyed While It Runs</p></li>
+</ul>
+</section>
+<section id="tests-app-test-image-preview-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_preview_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-image-preview-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestImagePreviewWorker</span></code>.</p>
+<ul class="simple">
+<li><p>The Answer Carries The Id Of The Request And The Image At Its Size</p></li>
+<li><p>The Downscale Reduces Both Images</p></li>
+<li><p>The Filters Change The Processed Image Only</p></li>
+<li><p>A Color Image Is Filtered Too</p></li>
+<li><p>Only The Latest Of Several Requests Is Answered</p></li>
+<li><p>A Null Image Is Answered With Nothing</p></li>
+<li><p>An Image That The Filters Do Not Handle Is Given Back As It Is</p></li>
+<li><p>The Worker Can Be Destroyed With Requests Waiting</p></li>
+</ul>
+</section>
+<section id="tests-app-test-image-processing-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_processing_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-image-processing-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestImageProcessingWorker</span></code>.</p>
+<ul class="simple">
+<li><p>Initialize Gives The Processed Image And The Initial Contour</p></li>
+<li><p>The Generation Grows With Every Call</p></li>
+<li><p>Only The Latest Of Several Initializations Is Kept</p></li>
+<li><p>A Different Size Of Image Is Accepted</p></li>
+<li><p>Commands Without An Image Do Nothing</p></li>
+<li><p>Each Step Is One Iteration And The Worker Waits For The Next</p></li>
+<li><p>The Run Goes On Frame Per Frame And Stops In Pause</p></li>
+<li><p>The Worker Never Computes Ahead Of The Interface</p></li>
+<li><p>Restart Goes Back To The Initial Contour And Runs Again</p></li>
+<li><p>Converge Gives One Result And No Frame On The Way</p></li>
+<li><p>The Result Is The End Of The Run Until The Next Run Starts</p></li>
+<li><p>The Worker Can Be Destroyed While It Runs</p></li>
+<li><p>The Worker Can Be Destroyed Without Any Command</p></li>
+</ul>
+</section>
 <section id="tests-app-test-mask-comparison-controller-cpp">
 <h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_mask_comparison_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-mask-comparison-controller-cpp" title="Link to this heading">#</a></h3>
 <p>Test class <code class="docutils literal notranslate"><span class="pre">TestMaskComparisonController</span></code>.</p>
@@ -512,6 +583,178 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 <li><p>Removing The Last Values Removes The Entry</p></li>
 <li><p>Remove Entry</p></li>
 <li><p>Oldest Entries Are Dropped</p></li>
+</ul>
+</section>
+<section id="tests-app-test-recording-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_recording_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-recording-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestRecordingController</span></code>.</p>
+<ul class="simple">
+<li><p>The Controller Starts Idle</p></li>
+<li><p>A Recording Starts Under The Name Of The Preferences</p></li>
+<li><p>The Extension Is The One Of The Container Of The Codec</p></li>
+<li><p>The Timestamp Is Added To The Name When Asked</p></li>
+<li><p>The Circular Mode Records In AFolder Without Extension</p></li>
+<li><p>The Frames Are Encoded In Order Then The Recording Is Finalized</p></li>
+<li><p>Frames Are Only Accepted While Recording</p></li>
+<li><p>Starting Twice Does Not Open ASecond File</p></li>
+<li><p>The Conversion To Standard Mp4 Of The Preferences Is Done</p></li>
+<li><p>No Conversion Is Done When The Preferences Do Not Ask For It</p></li>
+<li><p>New Preferences Apply To The Next Recording</p></li>
+<li><p>The Buffer Settings Are Given To The Recorder</p></li>
+<li><p>A File That Cannot Be Opened Is Reported</p></li>
+<li><p>A Conversion That Fails Is Reported As AWarning</p></li>
+<li><p>The Statistics Of The Recorder Are Relayed</p></li>
+<li><p>The State Of The Stream Is Kept And Announced When It Changes</p></li>
+<li><p>A Recording Ends When The Stream Is Gone</p></li>
+<li><p>A Stream That Ends Without Recording Changes Nothing For The Recorder</p></li>
+<li><p>Nothing Starts When The Automatic Recording Is Off</p></li>
+<li><p>A New Stream Starts ARecording When The Automatic Recording Is On</p></li>
+<li><p>A New Stream Starts Nothing When The Recording On Stream Is Off</p></li>
+<li><p>A Request While Recording Waits For The End Of The Recording</p></li>
+<li><p>A Request Is Cancelled When The Automatic Recording Is Cancelled</p></li>
+<li><p>A Request Is Cancelled When The Automatic Recording Is Turned Off</p></li>
+<li><p>A Request Is Cancelled When The Stream Is Gone</p></li>
+<li><p>A Request Is Not Followed When The Stream Is Gone And Auto Record Is Off Meanwhile</p></li>
+</ul>
+</section>
+<section id="tests-app-test-snapshot-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-snapshot-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestSnapshotController</span></code>.</p>
+<ul class="simple">
+<li><p>The Controller Starts Without Stream</p></li>
+<li><p>The State Of The Stream Is Kept And Announced When It Changes</p></li>
+<li><p>The Same State Of The Stream Is Not Announced Again</p></li>
+<li><p>A Request Is Passed To The Window That Shows The Image</p></li>
+<li><p>A Request Saves Nothing By Itself</p></li>
+<li><p>The Image Is Saved Under The Name Of The Preferences</p></li>
+<li><p>The Format Of The Preferences Is Used</p></li>
+<li><p>New Preferences Apply To The Next Snapshots</p></li>
+<li><p>The Preferences Are Copied When The Snapshot Is Queued</p></li>
+<li><p>The Mask Is Saved Next To The Image</p></li>
+<li><p>An Image Alone Has No Mask</p></li>
+<li><p>The Controller Tells Whether The Mask Is Wanted</p></li>
+<li><p>An Image That Is Null Is Reported And Nothing Is Written</p></li>
+<li><p>A Folder That Cannot Be Written Is Reported By The Worker</p></li>
+<li><p>A Full Queue Is Reported Without Blocking</p></li>
+</ul>
+</section>
+<section id="tests-app-test-snapshot-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-snapshot-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestSnapshotWorker</span></code>.</p>
+<ul class="simple">
+<li><p>The Image Is Saved Under The Name Of The Preferences</p></li>
+<li><p>The Timestamp Is Added To The Name When Asked</p></li>
+<li><p>The Format Of The Preferences Is The One Of The File</p></li>
+<li><p>An Existing File Is Never Overwritten</p></li>
+<li><p>The Mask Is Saved Next To The Image As ALossless Png</p></li>
+<li><p>No Mask Is Saved When There Is None</p></li>
+<li><p>The Mask Of ASecond Snapshot Does Not Overwrite The First One</p></li>
+<li><p>A Folder That Does Not Exist Is Reported</p></li>
+<li><p>A Format That Cannot Be Written Is Reported</p></li>
+<li><p>The Snapshots Are Saved In The Order Of The Requests</p></li>
+<li><p>The Queue Has ALimit And What Was Accepted Is Saved</p></li>
+<li><p>The Worker Saves What Waits Before It Ends</p></li>
+<li><p>The Worker Can Be Destroyed Without Any Request</p></li>
+</ul>
+</section>
+<section id="tests-app-test-stream-watchdog-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_stream_watchdog.cpp</span></code><a class="headerlink" href="#tests-app-test-stream-watchdog-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestStreamWatchdog</span></code>.</p>
+<ul class="simple">
+<li><p>A New Watchdog Is Not Armed And Never Times Out</p></li>
+<li><p>It Is Armed When The Frames And The Duration Are Reached</p></li>
+<li><p>It Is Not Armed By Many Frames In Less Than The Duration</p></li>
+<li><p>It Is Not Armed By Few Frames Over ALong Time</p></li>
+<li><p>The Duration Is Reached Exactly And One Nanosecond Less Is Not Enough</p></li>
+<li><p>The First Frame Counts And Starts The Stabilization</p></li>
+<li><p>It Times Out Only After The Timeout Without Frame</p></li>
+<li><p>A Frame Moves The Timeout Away</p></li>
+<li><p>A Stream That Stops While Stabilizing Is Not Reported</p></li>
+<li><p>The Age Is The Time Since The Last Frame</p></li>
+<li><p>Reset Goes Back To The Start And The Stabilization Is Done Again</p></li>
+<li><p>Reset During The Stabilization Forgets The Frames Already Counted</p></li>
+<li><p>Once Armed The Frames Only Move The Last Time</p></li>
+</ul>
+</section>
+<section id="tests-app-test-video-controller-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_controller.cpp</span></code><a class="headerlink" href="#tests-app-test-video-controller-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVideoController</span></code>.</p>
+<ul class="simple">
+<li><p>Start Moves To Starting And Starts The Source</p></li>
+<li><p>A Source That Is Not Built Is Refused</p></li>
+<li><p>A Second Start While One Is Running Is Ignored</p></li>
+<li><p>A Source That Cannot Start Is Reported With Its Message</p></li>
+<li><p>A Source That Cannot Start Without AMessage Is Only Stopped</p></li>
+<li><p>Stop Stops The Source Once And Allows Another Start</p></li>
+<li><p>The Stream Is Established After The Frames And The Duration Of The Watchdog</p></li>
+<li><p>Many Frames In Less Than The Duration Do Not Establish The Stream</p></li>
+<li><p>A Frame Which Is Not Valid Is Ignored</p></li>
+<li><p>Nothing Is Received After The Stop</p></li>
+<li><p>A Stream That Stops Is Reported As Lost And Stopped</p></li>
+<li><p>A Paused Stream Is Not ALost Stream</p></li>
+<li><p>A Stream That Does Not Come Back After APause Times Out At Startup</p></li>
+<li><p>A Stream That Comes Back After APause Is Watched Again</p></li>
+<li><p>A Source That Pauses Before The Stream Is Established Has Started</p></li>
+<li><p>The Startup Times Out When No Frame Comes</p></li>
+<li><p>An Error While Starting Is Reported And Stops The Source</p></li>
+<li><p>An Error While Streaming Is Reported And The Stream Goes On</p></li>
+<li><p>The End Of The Source Stops The Stream</p></li>
+<li><p>The Frames Come Back Processed With Their Contour</p></li>
+<li><p>The Statistics Are Sent While Streaming Only</p></li>
+<li><p>The Segmentation Is At The Size Of The Processed Frame And The Style Of The Display</p></li>
+<li><p>The Segmentation Is Given Without Any Frame</p></li>
+<li><p>The Layers Of The Last Frame Are Restyled When The Display Changes</p></li>
+<li><p>A New Downscale Is Announced And Rescales The Layers</p></li>
+<li><p>The Controller Can Be Destroyed While Streaming</p></li>
+</ul>
+</section>
+<section id="tests-app-test-video-processing-thread-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_processing_thread.cpp</span></code><a class="headerlink" href="#tests-app-test-video-processing-thread-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVideoProcessingThread</span></code>.</p>
+<ul class="simple">
+<li><p>A Frame Comes Back Processed With Its Timestamp And Its Stream</p></li>
+<li><p>Every Frame Of The Stream Is Processed In Order When The Thread Keeps Up</p></li>
+<li><p>Only The Latest Frame Is Kept When The Thread Is Slower Than The Source</p></li>
+<li><p>A Frame That Cannot Be Read Comes Back Empty</p></li>
+<li><p>The Background Is The Preprocessed Image Or The Source</p></li>
+<li><p>The Filters Keep The Size Of The Image</p></li>
+<li><p>The Result Is Nothing Before The First Frame</p></li>
+<li><p>The Result Is Answered Without Any New Frame</p></li>
+<li><p>The Mask Is At The Size Of The Downscaled Frame</p></li>
+<li><p>A New Size Of Frame Starts The Segmentation Again</p></li>
+<li><p>The Configuration Can Change While Frames Come In</p></li>
+<li><p>Stop Ends The Thread While It Waits For Frames</p></li>
+<li><p>Stop Before The Start Lets The Thread End At Once</p></li>
+<li><p>A Stopped Thread Does Not Process Any More Frame</p></li>
+<li><p>The Thread Can Be Stopped While Frames And Requests Keep Coming</p></li>
+</ul>
+</section>
+<section id="tests-app-test-video-recorder-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_recorder_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-video-recorder-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVideoRecorderWorker</span></code>.</p>
+<ul class="simple">
+<li><p>Every Frame Is Encoded In Order Then The Recording Is Finalized</p></li>
+<li><p>Frames After Stop Are Refused</p></li>
+<li><p>Starting Twice Does Nothing And Another Recording Can Follow</p></li>
+<li><p>Stopping Without Recording Does Nothing</p></li>
+<li><p>A File That Cannot Be Opened Is Reported</p></li>
+<li><p>A Frame That Cannot Be Encoded Stops The Recording And Keeps The File</p></li>
+<li><p>A File That Cannot Be Closed Is Reported And Not Finalized</p></li>
+<li><p>An Invalid Frame Stops The Recording</p></li>
+<li><p>A Change Of Size Stops ASingle File Recording</p></li>
+<li><p>A Full Buffer Stops The Recording And What Was Kept Is Encoded</p></li>
+<li><p>The Oldest Frames Are Discarded When The Policy Is To Keep The Newest</p></li>
+<li><p>Frames Wait On Disk When Memory Is Full And Come Back Intact</p></li>
+<li><p>The Statistics Are Sent Once Per Second While Recording</p></li>
+<li><p>The Circular Mode Cuts Segments And Keeps The Last Ones</p></li>
+<li><p>The Circular Mode Starts ANew Segment When The Size Changes</p></li>
+<li><p>A Segment That Cannot Be Opened Stops The Recording</p></li>
+<li><p>The Files Are Converted Once At The End</p></li>
+<li><p>A File That Cannot Be Converted Is Kept And The User Is Warned</p></li>
+<li><p>Nothing Is Converted When It Is Not Asked</p></li>
+<li><p>A Failed Recording Is Not Converted</p></li>
+<li><p>The Worker Can Be Destroyed While It Records</p></li>
+<li><p>The Worker Can Be Destroyed Without Recording</p></li>
 </ul>
 </section>
 <section id="tests-app-test-volume-controller-cpp">
@@ -560,6 +803,44 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 <li><p>Color Images Are Refused</p></li>
 <li><p>Damaged Files Are Refused</p></li>
 <li><p>Without Dicom The Files Are Refused With An Explanation</p></li>
+</ul>
+</section>
+<section id="tests-app-test-volume-preview-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_preview_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-volume-preview-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVolumePreviewWorker</span></code>.</p>
+<ul class="simple">
+<li><p>The Answer Carries The Id And The Slice At The Size Of The Volume</p></li>
+<li><p>With Nothing Enabled The Two Images Are The Same</p></li>
+<li><p>The Slice Is The One Asked</p></li>
+<li><p>A Slice Out Of The Volume Is Brought Back To The Nearest One</p></li>
+<li><p>The Filters Change The Processed Image Only</p></li>
+<li><p>The Slab Gives The Slice Of The Whole Volume</p></li>
+<li><p>The Downscale Reduces The Processed Image Only</p></li>
+<li><p>Only The Latest Of Several Requests Is Answered</p></li>
+<li><p>A Missing Or Empty Volume Is Answered With Nothing</p></li>
+<li><p>The Worker Can Be Destroyed With Requests Waiting</p></li>
+</ul>
+</section>
+<section id="tests-app-test-volume-processing-worker-cpp">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_processing_worker.cpp</span></code><a class="headerlink" href="#tests-app-test-volume-processing-worker-cpp" title="Link to this heading">#</a></h3>
+<p>Test class <code class="docutils literal notranslate"><span class="pre">TestVolumeProcessingWorker</span></code>.</p>
+<ul class="simple">
+<li><p>Initialize Gives The Volume Then The Initial Contour</p></li>
+<li><p>The Generation Grows With Every Call</p></li>
+<li><p>Only The Latest Of Several Initializations Is Kept</p></li>
+<li><p>A Volume That Cannot Be Segmented Is Reported</p></li>
+<li><p>Commands Without AVolume Do Nothing</p></li>
+<li><p>Each Step Is One Iteration And The Inside Follows It</p></li>
+<li><p>The Run Goes On Frame Per Frame And Stops In Pause</p></li>
+<li><p>The Inside Is Only Sent While It Runs When Someone Draws It</p></li>
+<li><p>The Worker Never Computes Ahead Of The Interface</p></li>
+<li><p>Restart Goes Back To The Initial Contour And Runs Again</p></li>
+<li><p>Converge Gives One Result And No Frame On The Way</p></li>
+<li><p>The Result Is The End Of The Run Until The Next Run Starts</p></li>
+<li><p>Cancel Goes Back To Nothing</p></li>
+<li><p>The Worker Can Be Destroyed While It Runs</p></li>
+<li><p>The Worker Can Be Destroyed While It Prepares The Volume</p></li>
+<li><p>The Worker Can Be Destroyed Without Any Command</p></li>
 </ul>
 </section>
 <section id="tests-app-test-volume-stores-cpp">
@@ -627,11 +908,23 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#application-tests-app">Application (tests/app)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-image-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-image-preview-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_preview_worker.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-image-processing-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_processing_worker.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-mask-comparison-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_mask_comparison_controller.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-media-resume-store-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_media_resume_store.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-per-file-store-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_per_file_store.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-recording-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_recording_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-snapshot-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-snapshot-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_worker.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-stream-watchdog-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_stream_watchdog.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-video-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_controller.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-video-processing-thread-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_processing_thread.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-video-recorder-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_recorder_worker.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-controller-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_controller.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-formats-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-preview-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_preview_worker.cpp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-processing-worker-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_processing_worker.cpp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-app-test-volume-stores-cpp"><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_stores.cpp</span></code></a></li>
 </ul>
 </li>
@@ -671,7 +964,7 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/a5eb05871f462cb02263c12e8b0ef26715c148d2"><code>a5eb058</code></a> • Built 16 December 2026, 14:00 UTC
             </p>
         </div>
 

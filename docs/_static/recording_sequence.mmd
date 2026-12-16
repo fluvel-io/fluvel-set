@@ -10,7 +10,7 @@ sequenceDiagram
 
     box rgb(238,248,242) GUI thread
         participant W as VideoWindow<br/>(wiring)
-        participant C as CaptureController
+        participant C as RecordingController
         participant R as VideoRecorderWorker<br/>(API side)
     end
     box rgb(255,246,236) Shared, protected by a mutex

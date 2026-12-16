@@ -6533,7 +6533,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <em>#include &lt;capture_controls_widget.hpp&gt;</em></div>
 <p>Displays the capture controls. </p>
 <p>This widget provides the user interface for snapshot and video recording. It reflects the current streaming and recording state and exposes the corresponding capture actions to the user.</p>
-<p>All capture operations are delegated to a <a class="reference internal" href="../app_core.html#classfluvel_1_1CaptureController"><span class="std std-ref">CaptureController</span></a>. The widget is responsible only for presenting the controls and reflecting the controller state. </p>
+<p>The snapshots are delegated to a <a class="reference internal" href="../app_core.html#classfluvel_1_1SnapshotController"><span class="std std-ref">SnapshotController</span></a> and the recording to a <a class="reference internal" href="../app_core.html#classfluvel_1_1RecordingController"><span class="std std-ref">RecordingController</span></a>. The widget is responsible only for presenting the controls and reflecting the state of the controllers. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -6548,14 +6548,27 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget20setCaptureControllerEP17CaptureController">
-<span id="_CPPv3N6fluvel21CaptureControlsWidget20setCaptureControllerEP17CaptureController"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget20setCaptureControllerEP17CaptureController"></span><span id="fluvel::CaptureControlsWidget::setCaptureController__CaptureControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1ade063f3ab97ee9e5d953eec065d55979"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setCaptureController</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel17CaptureControllerE" title="fluvel::CaptureController"><span class="n"><span class="pre">CaptureController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget20setCaptureControllerEP17CaptureController" title="Link to this definition">#</a><br /></dt>
-<dd><p>Associates a capture controller with the widget. </p>
-<p>The widget automatically connects to the controller signals and updates its controls to reflect the current capture state.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget21setSnapshotControllerEP18SnapshotController">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget21setSnapshotControllerEP18SnapshotController"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget21setSnapshotControllerEP18SnapshotController"></span><span id="fluvel::CaptureControlsWidget::setSnapshotController__SnapshotControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1ad6223ab1d6fe92e6d980da416063d04c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setSnapshotController</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel18SnapshotControllerE" title="fluvel::SnapshotController"><span class="n"><span class="pre">SnapshotController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget21setSnapshotControllerEP18SnapshotController" title="Link to this definition">#</a><br /></dt>
+<dd><p>Associates a snapshot controller with the widget. </p>
+<p>The widget automatically connects to the controller signals and updates its snapshot button to reflect the streaming state.</p>
 <p>Passing <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> disconnects the current controller.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>controller</strong> – Capture controller. </p>
+<dd class="field-odd"><p><strong>controller</strong> – Snapshot controller. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget22setRecordingControllerEP19RecordingController">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget22setRecordingControllerEP19RecordingController"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget22setRecordingControllerEP19RecordingController"></span><span id="fluvel::CaptureControlsWidget::setRecordingController__RecordingControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1ad90a48a96fea813de297e587aaff58a1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setRecordingController</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel19RecordingControllerE" title="fluvel::RecordingController"><span class="n"><span class="pre">RecordingController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget22setRecordingControllerEP19RecordingController" title="Link to this definition">#</a><br /></dt>
+<dd><p>Associates a recording controller with the widget. </p>
+<p>The widget automatically connects to the controller signals and updates its recording controls to reflect the streaming and recording state.</p>
+<p>Passing <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> disconnects the current controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>controller</strong> – Recording controller. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -6564,7 +6577,7 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget22setAutoRecordAvailableEbRK7QStringRK7QString">
 <span id="_CPPv3N6fluvel21CaptureControlsWidget22setAutoRecordAvailableEbRK7QStringRK7QString"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget22setAutoRecordAvailableEbRK7QStringRK7QString"></span><span id="fluvel::CaptureControlsWidget::setAutoRecordAvailable__b.QStringCR.QStringCR"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a56b372b196cfe2ca5822e63849c55223"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setAutoRecordAvailable</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">available</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">settingsKey</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">toolTip</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">QString</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget22setAutoRecordAvailableEbRK7QStringRK7QString" title="Link to this definition">#</a><br /></dt>
 <dd><p>Shows or hides the automatic recording option. </p>
-<p>When available, the option is restored from the persistent settings and applied to the capture controller. Each window has its own setting, since the event that starts the recording is not the same.</p>
+<p>When available, the option is restored from the persistent settings and applied to the recording controller. Each window has its own setting, since the event that starts the recording is not the same.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6612,13 +6625,18 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget11controller_E">
-<span id="_CPPv3N6fluvel21CaptureControlsWidget11controller_E"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget11controller_E"></span><span id="fluvel::CaptureControlsWidget::controller___CaptureControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a98171d4d3812f65da159b7b9deadcd05"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel17CaptureControllerE" title="fluvel::CaptureController"><span class="n"><span class="pre">CaptureController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">controller_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget11controller_E" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget19snapshotController_E">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget19snapshotController_E"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget19snapshotController_E"></span><span id="fluvel::CaptureControlsWidget::snapshotController___SnapshotControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1add33c8c084d1128fe865e1d973bc00bd"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel18SnapshotControllerE" title="fluvel::SnapshotController"><span class="n"><span class="pre">SnapshotController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">snapshotController_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget19snapshotController_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget15snapshotButton_E">
 <span id="_CPPv3N6fluvel21CaptureControlsWidget15snapshotButton_E"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget15snapshotButton_E"></span><span id="fluvel::CaptureControlsWidget::snapshotButton___AnimatedPushButtonP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a25e2743fb6adf18c4657b02eea18f4f8"></span><a class="reference internal" href="#_CPPv4N6fluvel18AnimatedPushButtonE" title="fluvel::AnimatedPushButton"><span class="n"><span class="pre">AnimatedPushButton</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">snapshotButton_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget15snapshotButton_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget20recordingController_E">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget20recordingController_E"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget20recordingController_E"></span><span id="fluvel::CaptureControlsWidget::recordingController___RecordingControllerP"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a63c9d1f8dd0bbf2db9968c5ba32dbdde"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel19RecordingControllerE" title="fluvel::RecordingController"><span class="n"><span class="pre">RecordingController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">recordingController_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget20recordingController_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
@@ -6673,9 +6691,20 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget18onStreamingChangedEb">
-<span id="_CPPv3N6fluvel21CaptureControlsWidget18onStreamingChangedEb"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget18onStreamingChangedEb"></span><span id="fluvel::CaptureControlsWidget::onStreamingChanged__b"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a655e6dfd668eba5794afe8ab326edde5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onStreamingChanged</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">streaming</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget18onStreamingChangedEb" title="Link to this definition">#</a><br /></dt>
-<dd><p>Updates the controls according to the streaming state. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget27onRecordingStreamingChangedEb">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget27onRecordingStreamingChangedEb"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget27onRecordingStreamingChangedEb"></span><span id="fluvel::CaptureControlsWidget::onRecordingStreamingChanged__b"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1add9698e4d16015eabe41fd7d9220c734"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onRecordingStreamingChanged</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">streaming</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget27onRecordingStreamingChangedEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Updates the recording button according to the streaming state. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>streaming</strong> – True if a stream is active. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel21CaptureControlsWidget26onSnapshotStreamingChangedEb">
+<span id="_CPPv3N6fluvel21CaptureControlsWidget26onSnapshotStreamingChangedEb"></span><span id="_CPPv2N6fluvel21CaptureControlsWidget26onSnapshotStreamingChangedEb"></span><span id="fluvel::CaptureControlsWidget::onSnapshotStreamingChanged__b"></span><span class="target" id="classfluvel_1_1CaptureControlsWidget_1a453f0925726a3bb83d5448f1d2521894"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">onSnapshotStreamingChanged</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">streaming</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel21CaptureControlsWidget26onSnapshotStreamingChangedEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Updates the snapshot button according to the streaming state. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>streaming</strong> – True if a stream is active. </p>
@@ -6727,19 +6756,30 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <dd><div class="docutils container">
 <em>#include &lt;capture_status_presenter.hpp&gt;</em></div>
 <p>Reports capture events (recording, snapshots) in a window. </p>
-<p>Shared by every window that owns a <a class="reference internal" href="../app_core.html#classfluvel_1_1CaptureController"><span class="std std-ref">CaptureController</span></a>. It listens to the controller signals and reports them through the window status bar, a permanent recording-statistics label, and message boxes for warnings and errors.</p>
-<p>The presenter is parented to the window and must not outlive the controller. </p>
+<p>Shared by every window that owns a <a class="reference internal" href="../app_core.html#classfluvel_1_1SnapshotController"><span class="std std-ref">SnapshotController</span></a>, and a <a class="reference internal" href="../app_core.html#classfluvel_1_1RecordingController"><span class="std std-ref">RecordingController</span></a> when the application records videos. It listens to the controller signals and reports them through the window status bar, a permanent recording-statistics label, and message boxes for warnings and errors.</p>
+<p>The presenter is parented to the window and must not outlive the controllers. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP17CaptureController">
-<span id="_CPPv3N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP17CaptureController"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP17CaptureController"></span><span id="fluvel::CaptureStatusPresenter::CaptureStatusPresenter__QMainWindowP.CaptureControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1aeca21c7b5e85b9dbafa57fe7a0721ead"></span><span class="sig-name descname"><span class="n"><span class="pre">CaptureStatusPresenter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QMainWindow</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">window</span></span>, <a class="reference internal" href="../app_core.html#_CPPv4N6fluvel17CaptureControllerE" title="fluvel::CaptureController"><span class="n"><span class="pre">CaptureController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP17CaptureController" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP18SnapshotController">
+<span id="_CPPv3N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP18SnapshotController"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP18SnapshotController"></span><span id="fluvel::CaptureStatusPresenter::CaptureStatusPresenter__QMainWindowP.SnapshotControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1ab3059f0da5470b2b0080359632d7a6ff"></span><span class="sig-name descname"><span class="n"><span class="pre">CaptureStatusPresenter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QMainWindow</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">window</span></span>, <a class="reference internal" href="../app_core.html#_CPPv4N6fluvel18SnapshotControllerE" title="fluvel::SnapshotController"><span class="n"><span class="pre">SnapshotController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP18SnapshotController" title="Link to this definition">#</a><br /></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>window</strong> – Window whose status bar is used and which parents message boxes. Must not be null. </p></li>
-<li><p><strong>controller</strong> – Source of the capture signals. Must not be null. </p></li>
+<li><p><strong>controller</strong> – Source of the snapshot signals. Must not be null. </p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter22setRecordingControllerEP19RecordingController">
+<span id="_CPPv3N6fluvel22CaptureStatusPresenter22setRecordingControllerEP19RecordingController"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter22setRecordingControllerEP19RecordingController"></span><span id="fluvel::CaptureStatusPresenter::setRecordingController__RecordingControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1ad90a48a96fea813de297e587aaff58a1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setRecordingController</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel19RecordingControllerE" title="fluvel::RecordingController"><span class="n"><span class="pre">RecordingController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">controller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter22setRecordingControllerEP19RecordingController" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reports the events of a recording controller too. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>controller</strong> – Source of the recording signals. Must not be null. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -6806,8 +6846,13 @@ the fullscreen bar, and its reactions to the life of the stream.</p>
 <dd></dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter11controller_E">
-<span id="_CPPv3N6fluvel22CaptureStatusPresenter11controller_E"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter11controller_E"></span><span id="fluvel::CaptureStatusPresenter::controller___CaptureControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1a98171d4d3812f65da159b7b9deadcd05"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel17CaptureControllerE" title="fluvel::CaptureController"><span class="n"><span class="pre">CaptureController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">controller_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter11controller_E" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter19snapshotController_E">
+<span id="_CPPv3N6fluvel22CaptureStatusPresenter19snapshotController_E"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter19snapshotController_E"></span><span id="fluvel::CaptureStatusPresenter::snapshotController___SnapshotControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1add33c8c084d1128fe865e1d973bc00bd"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel18SnapshotControllerE" title="fluvel::SnapshotController"><span class="n"><span class="pre">SnapshotController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">snapshotController_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter19snapshotController_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6fluvel22CaptureStatusPresenter20recordingController_E">
+<span id="_CPPv3N6fluvel22CaptureStatusPresenter20recordingController_E"></span><span id="_CPPv2N6fluvel22CaptureStatusPresenter20recordingController_E"></span><span id="fluvel::CaptureStatusPresenter::recordingController___RecordingControllerP"></span><span class="target" id="classfluvel_1_1CaptureStatusPresenter_1a63c9d1f8dd0bbf2db9968c5ba32dbdde"></span><a class="reference internal" href="../app_core.html#_CPPv4N6fluvel19RecordingControllerE" title="fluvel::RecordingController"><span class="n"><span class="pre">RecordingController</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">recordingController_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6fluvel22CaptureStatusPresenter20recordingController_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -12412,14 +12457,16 @@ used throughout the application.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture">Capture</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidgetE"><code class="docutils literal notranslate"><span class="pre">fluvel::CaptureControlsWidget</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget21CaptureControlsWidgetEP7QWidget"><code class="docutils literal notranslate"><span class="pre">CaptureControlsWidget()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget20setCaptureControllerEP17CaptureController"><code class="docutils literal notranslate"><span class="pre">setCaptureController()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget21setSnapshotControllerEP18SnapshotController"><code class="docutils literal notranslate"><span class="pre">setSnapshotController()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget22setRecordingControllerEP19RecordingController"><code class="docutils literal notranslate"><span class="pre">setRecordingController()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget22setAutoRecordAvailableEbRK7QStringRK7QString"><code class="docutils literal notranslate"><span class="pre">setAutoRecordAvailable()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget20updateSnapshotButtonEv"><code class="docutils literal notranslate"><span class="pre">updateSnapshotButton()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK6fluvel21CaptureControlsWidget19hasRecordingSupportEv"><code class="docutils literal notranslate"><span class="pre">hasRecordingSupport()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget21updateRecordingButtonEv"><code class="docutils literal notranslate"><span class="pre">updateRecordingButton()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget15applyAutoRecordEv"><code class="docutils literal notranslate"><span class="pre">applyAutoRecord()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget11controller_E"><code class="docutils literal notranslate"><span class="pre">controller_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget19snapshotController_E"><code class="docutils literal notranslate"><span class="pre">snapshotController_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget15snapshotButton_E"><code class="docutils literal notranslate"><span class="pre">snapshotButton_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget20recordingController_E"><code class="docutils literal notranslate"><span class="pre">recordingController_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget16recordingButton_E"><code class="docutils literal notranslate"><span class="pre">recordingButton_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget16autoRecordCheck_E"><code class="docutils literal notranslate"><span class="pre">autoRecordCheck_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget20autoRecordAvailable_E"><code class="docutils literal notranslate"><span class="pre">autoRecordAvailable_</span></code></a></li>
@@ -12427,7 +12474,8 @@ used throughout the application.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget17onToggleRecordingEv"><code class="docutils literal notranslate"><span class="pre">onToggleRecording</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget23onRecordingStateChangedEN6fluvel13RecorderStateE"><code class="docutils literal notranslate"><span class="pre">onRecordingStateChanged</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget19onAutoRecordToggledEb"><code class="docutils literal notranslate"><span class="pre">onAutoRecordToggled</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget18onStreamingChangedEb"><code class="docutils literal notranslate"><span class="pre">onStreamingChanged</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget27onRecordingStreamingChangedEb"><code class="docutils literal notranslate"><span class="pre">onRecordingStreamingChanged</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel21CaptureControlsWidget26onSnapshotStreamingChangedEb"><code class="docutils literal notranslate"><span class="pre">onSnapshotStreamingChanged</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel13capture_utilsE"><code class="docutils literal notranslate"><span class="pre">fluvel::capture_utils</span></code></a><ul class="nav section-nav flex-column">
@@ -12439,7 +12487,8 @@ used throughout the application.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenterE"><code class="docutils literal notranslate"><span class="pre">fluvel::CaptureStatusPresenter</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP17CaptureController"><code class="docutils literal notranslate"><span class="pre">CaptureStatusPresenter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter22CaptureStatusPresenterEP11QMainWindowP18SnapshotController"><code class="docutils literal notranslate"><span class="pre">CaptureStatusPresenter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter22setRecordingControllerEP19RecordingController"><code class="docutils literal notranslate"><span class="pre">setRecordingController()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter15onSnapshotSavedERK7QString"><code class="docutils literal notranslate"><span class="pre">onSnapshotSaved()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter15onSnapshotErrorERK7QString"><code class="docutils literal notranslate"><span class="pre">onSnapshotError()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter23onRecordingStatsChangedERK13RecorderStats"><code class="docutils literal notranslate"><span class="pre">onRecordingStatsChanged()</span></code></a></li>
@@ -12451,7 +12500,8 @@ used throughout the application.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter15clearStatsLabelEv"><code class="docutils literal notranslate"><span class="pre">clearStatsLabel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter20recordingStatsLabel_E"><code class="docutils literal notranslate"><span class="pre">recordingStatsLabel_</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter7window_E"><code class="docutils literal notranslate"><span class="pre">window_</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter11controller_E"><code class="docutils literal notranslate"><span class="pre">controller_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter19snapshotController_E"><code class="docutils literal notranslate"><span class="pre">snapshotController_</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6fluvel22CaptureStatusPresenter20recordingController_E"><code class="docutils literal notranslate"><span class="pre">recordingController_</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -13256,7 +13306,7 @@ used throughout the application.</p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/a5eb05871f462cb02263c12e8b0ef26715c148d2"><code>a5eb058</code></a> • Built 16 December 2026, 14:00 UTC
             </p>
         </div>
 

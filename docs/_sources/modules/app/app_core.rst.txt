@@ -23,7 +23,9 @@ Controllers
 
 .. doxygenfile:: volume_controller.hpp
 
-.. doxygenfile:: capture_controller.hpp
+.. doxygenfile:: snapshot_controller.hpp
+
+.. doxygenfile:: recording_controller.hpp
 
 .. doxygenfile:: mask_comparison_controller.hpp
 

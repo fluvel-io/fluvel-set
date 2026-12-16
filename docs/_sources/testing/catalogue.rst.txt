@@ -8,7 +8,7 @@ What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see :doc:`index`).
 
-77 test functions in Python, 73 in the application.
+77 test functions in Python, 282 in the application.
 
 Python bindings (tests/python)
 ------------------------------
@@ -117,6 +117,77 @@ Edge cases of the Fluvel Python bindings: tiny images and kernels larger than th
 Application (tests/app)
 -----------------------
 
+``tests/app/test_image_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestImageController``.
+
+* An Empty Path Does Nothing
+* A File That Does Not Exist Is An Error
+* A Folder Is An Error
+* A File That Is Not An Image Is An Error
+* A Damaged Image Is An Error And The Image Before Is Kept
+* An Image Is Opened And Given As Input And Displayed
+* A Gray Image Stays Gray And AColor Image Becomes Rgb32
+* An Extension That Does Not Match The Format Is AWarning And The Image Is Loaded
+* An Image Of More Than Eight Bits Is Converted With AWarning
+* An Image Given Directly Is Taken Under Its Name
+* A Null Image Given Directly Is Ignored
+* The Reader Is Used For ADicom File Only
+* A Dicom File That The Reader Refuses Is An Error With Its Message
+* The Warnings Of The Reader Are Given
+* Without AReader ADicom File Is Not Opened
+* The Displayed Image Follows The Downscale And The Background
+* The Background Is Changed Without New Computation
+* The Filters Change The Image That Is Displayed
+* The Image Displayed After Several Changes Is The One Of The Last Configuration
+* Without An Image Or AContour Nothing Starts
+* A New Configuration Clears The Contour And The Worker Starts Again
+* The Contour Is Styled With The Display Configuration
+* The Contour Is Scaled Only When The Source Image Is Shown
+* The Worker Is Ready After An Image Is Loaded
+* Converge Ends And The Segmentation Covers The Object
+* The Segmentation Is Styled As The Displayed Contour
+* A Step Is One Iteration And The Worker Waits
+* Toggle Pause Resumes The Run And Restart Starts It Again
+* A Run Does Not Stall Because The Controller Acknowledges The Frames
+* Requesting The Segmentation Without An Image Is Answered With Nothing
+* The Commands Without An Image Do Nothing
+* The Controller Can Be Destroyed While It Runs
+
+``tests/app/test_image_preview_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestImagePreviewWorker``.
+
+* The Answer Carries The Id Of The Request And The Image At Its Size
+* The Downscale Reduces Both Images
+* The Filters Change The Processed Image Only
+* A Color Image Is Filtered Too
+* Only The Latest Of Several Requests Is Answered
+* A Null Image Is Answered With Nothing
+* An Image That The Filters Do Not Handle Is Given Back As It Is
+* The Worker Can Be Destroyed With Requests Waiting
+
+``tests/app/test_image_processing_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestImageProcessingWorker``.
+
+* Initialize Gives The Processed Image And The Initial Contour
+* The Generation Grows With Every Call
+* Only The Latest Of Several Initializations Is Kept
+* A Different Size Of Image Is Accepted
+* Commands Without An Image Do Nothing
+* Each Step Is One Iteration And The Worker Waits For The Next
+* The Run Goes On Frame Per Frame And Stops In Pause
+* The Worker Never Computes Ahead Of The Interface
+* Restart Goes Back To The Initial Contour And Runs Again
+* Converge Gives One Result And No Frame On The Way
+* The Result Is The End Of The Run Until The Next Run Starts
+* The Worker Can Be Destroyed While It Runs
+* The Worker Can Be Destroyed Without Any Command
+
 ``tests/app/test_mask_comparison_controller.cpp``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -161,6 +232,178 @@ Test class ``TestPerFileStore``.
 * Removing The Last Values Removes The Entry
 * Remove Entry
 * Oldest Entries Are Dropped
+
+``tests/app/test_recording_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestRecordingController``.
+
+* The Controller Starts Idle
+* A Recording Starts Under The Name Of The Preferences
+* The Extension Is The One Of The Container Of The Codec
+* The Timestamp Is Added To The Name When Asked
+* The Circular Mode Records In AFolder Without Extension
+* The Frames Are Encoded In Order Then The Recording Is Finalized
+* Frames Are Only Accepted While Recording
+* Starting Twice Does Not Open ASecond File
+* The Conversion To Standard Mp4 Of The Preferences Is Done
+* No Conversion Is Done When The Preferences Do Not Ask For It
+* New Preferences Apply To The Next Recording
+* The Buffer Settings Are Given To The Recorder
+* A File That Cannot Be Opened Is Reported
+* A Conversion That Fails Is Reported As AWarning
+* The Statistics Of The Recorder Are Relayed
+* The State Of The Stream Is Kept And Announced When It Changes
+* A Recording Ends When The Stream Is Gone
+* A Stream That Ends Without Recording Changes Nothing For The Recorder
+* Nothing Starts When The Automatic Recording Is Off
+* A New Stream Starts ARecording When The Automatic Recording Is On
+* A New Stream Starts Nothing When The Recording On Stream Is Off
+* A Request While Recording Waits For The End Of The Recording
+* A Request Is Cancelled When The Automatic Recording Is Cancelled
+* A Request Is Cancelled When The Automatic Recording Is Turned Off
+* A Request Is Cancelled When The Stream Is Gone
+* A Request Is Not Followed When The Stream Is Gone And Auto Record Is Off Meanwhile
+
+``tests/app/test_snapshot_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestSnapshotController``.
+
+* The Controller Starts Without Stream
+* The State Of The Stream Is Kept And Announced When It Changes
+* The Same State Of The Stream Is Not Announced Again
+* A Request Is Passed To The Window That Shows The Image
+* A Request Saves Nothing By Itself
+* The Image Is Saved Under The Name Of The Preferences
+* The Format Of The Preferences Is Used
+* New Preferences Apply To The Next Snapshots
+* The Preferences Are Copied When The Snapshot Is Queued
+* The Mask Is Saved Next To The Image
+* An Image Alone Has No Mask
+* The Controller Tells Whether The Mask Is Wanted
+* An Image That Is Null Is Reported And Nothing Is Written
+* A Folder That Cannot Be Written Is Reported By The Worker
+* A Full Queue Is Reported Without Blocking
+
+``tests/app/test_snapshot_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestSnapshotWorker``.
+
+* The Image Is Saved Under The Name Of The Preferences
+* The Timestamp Is Added To The Name When Asked
+* The Format Of The Preferences Is The One Of The File
+* An Existing File Is Never Overwritten
+* The Mask Is Saved Next To The Image As ALossless Png
+* No Mask Is Saved When There Is None
+* The Mask Of ASecond Snapshot Does Not Overwrite The First One
+* A Folder That Does Not Exist Is Reported
+* A Format That Cannot Be Written Is Reported
+* The Snapshots Are Saved In The Order Of The Requests
+* The Queue Has ALimit And What Was Accepted Is Saved
+* The Worker Saves What Waits Before It Ends
+* The Worker Can Be Destroyed Without Any Request
+
+``tests/app/test_stream_watchdog.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestStreamWatchdog``.
+
+* A New Watchdog Is Not Armed And Never Times Out
+* It Is Armed When The Frames And The Duration Are Reached
+* It Is Not Armed By Many Frames In Less Than The Duration
+* It Is Not Armed By Few Frames Over ALong Time
+* The Duration Is Reached Exactly And One Nanosecond Less Is Not Enough
+* The First Frame Counts And Starts The Stabilization
+* It Times Out Only After The Timeout Without Frame
+* A Frame Moves The Timeout Away
+* A Stream That Stops While Stabilizing Is Not Reported
+* The Age Is The Time Since The Last Frame
+* Reset Goes Back To The Start And The Stabilization Is Done Again
+* Reset During The Stabilization Forgets The Frames Already Counted
+* Once Armed The Frames Only Move The Last Time
+
+``tests/app/test_video_controller.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVideoController``.
+
+* Start Moves To Starting And Starts The Source
+* A Source That Is Not Built Is Refused
+* A Second Start While One Is Running Is Ignored
+* A Source That Cannot Start Is Reported With Its Message
+* A Source That Cannot Start Without AMessage Is Only Stopped
+* Stop Stops The Source Once And Allows Another Start
+* The Stream Is Established After The Frames And The Duration Of The Watchdog
+* Many Frames In Less Than The Duration Do Not Establish The Stream
+* A Frame Which Is Not Valid Is Ignored
+* Nothing Is Received After The Stop
+* A Stream That Stops Is Reported As Lost And Stopped
+* A Paused Stream Is Not ALost Stream
+* A Stream That Does Not Come Back After APause Times Out At Startup
+* A Stream That Comes Back After APause Is Watched Again
+* A Source That Pauses Before The Stream Is Established Has Started
+* The Startup Times Out When No Frame Comes
+* An Error While Starting Is Reported And Stops The Source
+* An Error While Streaming Is Reported And The Stream Goes On
+* The End Of The Source Stops The Stream
+* The Frames Come Back Processed With Their Contour
+* The Statistics Are Sent While Streaming Only
+* The Segmentation Is At The Size Of The Processed Frame And The Style Of The Display
+* The Segmentation Is Given Without Any Frame
+* The Layers Of The Last Frame Are Restyled When The Display Changes
+* A New Downscale Is Announced And Rescales The Layers
+* The Controller Can Be Destroyed While Streaming
+
+``tests/app/test_video_processing_thread.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVideoProcessingThread``.
+
+* A Frame Comes Back Processed With Its Timestamp And Its Stream
+* Every Frame Of The Stream Is Processed In Order When The Thread Keeps Up
+* Only The Latest Frame Is Kept When The Thread Is Slower Than The Source
+* A Frame That Cannot Be Read Comes Back Empty
+* The Background Is The Preprocessed Image Or The Source
+* The Filters Keep The Size Of The Image
+* The Result Is Nothing Before The First Frame
+* The Result Is Answered Without Any New Frame
+* The Mask Is At The Size Of The Downscaled Frame
+* A New Size Of Frame Starts The Segmentation Again
+* The Configuration Can Change While Frames Come In
+* Stop Ends The Thread While It Waits For Frames
+* Stop Before The Start Lets The Thread End At Once
+* A Stopped Thread Does Not Process Any More Frame
+* The Thread Can Be Stopped While Frames And Requests Keep Coming
+
+``tests/app/test_video_recorder_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVideoRecorderWorker``.
+
+* Every Frame Is Encoded In Order Then The Recording Is Finalized
+* Frames After Stop Are Refused
+* Starting Twice Does Nothing And Another Recording Can Follow
+* Stopping Without Recording Does Nothing
+* A File That Cannot Be Opened Is Reported
+* A Frame That Cannot Be Encoded Stops The Recording And Keeps The File
+* A File That Cannot Be Closed Is Reported And Not Finalized
+* An Invalid Frame Stops The Recording
+* A Change Of Size Stops ASingle File Recording
+* A Full Buffer Stops The Recording And What Was Kept Is Encoded
+* The Oldest Frames Are Discarded When The Policy Is To Keep The Newest
+* Frames Wait On Disk When Memory Is Full And Come Back Intact
+* The Statistics Are Sent Once Per Second While Recording
+* The Circular Mode Cuts Segments And Keeps The Last Ones
+* The Circular Mode Starts ANew Segment When The Size Changes
+* A Segment That Cannot Be Opened Stops The Recording
+* The Files Are Converted Once At The End
+* A File That Cannot Be Converted Is Kept And The User Is Warned
+* Nothing Is Converted When It Is Not Asked
+* A Failed Recording Is Not Converted
+* The Worker Can Be Destroyed While It Records
+* The Worker Can Be Destroyed Without Recording
 
 ``tests/app/test_volume_controller.cpp``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -209,6 +452,44 @@ Test class ``TestVolumeFormats``.
 * Color Images Are Refused
 * Damaged Files Are Refused
 * Without Dicom The Files Are Refused With An Explanation
+
+``tests/app/test_volume_preview_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVolumePreviewWorker``.
+
+* The Answer Carries The Id And The Slice At The Size Of The Volume
+* With Nothing Enabled The Two Images Are The Same
+* The Slice Is The One Asked
+* A Slice Out Of The Volume Is Brought Back To The Nearest One
+* The Filters Change The Processed Image Only
+* The Slab Gives The Slice Of The Whole Volume
+* The Downscale Reduces The Processed Image Only
+* Only The Latest Of Several Requests Is Answered
+* A Missing Or Empty Volume Is Answered With Nothing
+* The Worker Can Be Destroyed With Requests Waiting
+
+``tests/app/test_volume_processing_worker.cpp``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Test class ``TestVolumeProcessingWorker``.
+
+* Initialize Gives The Volume Then The Initial Contour
+* The Generation Grows With Every Call
+* Only The Latest Of Several Initializations Is Kept
+* A Volume That Cannot Be Segmented Is Reported
+* Commands Without AVolume Do Nothing
+* Each Step Is One Iteration And The Inside Follows It
+* The Run Goes On Frame Per Frame And Stops In Pause
+* The Inside Is Only Sent While It Runs When Someone Draws It
+* The Worker Never Computes Ahead Of The Interface
+* Restart Goes Back To The Initial Contour And Runs Again
+* Converge Gives One Result And No Frame On The Way
+* The Result Is The End Of The Run Until The Next Run Starts
+* Cancel Goes Back To Nothing
+* The Worker Can Be Destroyed While It Runs
+* The Worker Can Be Destroyed While It Prepares The Volume
+* The Worker Can Be Destroyed Without Any Command
 
 ``tests/app/test_volume_stores.cpp``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -443,6 +443,104 @@ are skipped without GDCM, the compressed ones without zlib: read the
 skipped list.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p>Computation threads, image and volume</p></td>
+<td><p>The commands that the interface sends to the worker (initialize, pause,
+step, restart, converge, result, cancel) and what comes back: the
+signals and their generation, that only the latest of several
+initializations is run, that a step is one iteration, that nothing
+moves in pause, that the worker never computes ahead of the interface
+(acknowledgement of each frame), that converge sends no frame on the
+way, that the result of a run is kept until the next run, that the
+inside of a volume is only sent while it runs when someone draws it,
+the volumes that cannot be segmented, and that the worker can be
+destroyed while it runs. Small images and volumes, long waits: the
+tests do not depend on the speed of the machine. No test checks the
+speed of a run.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_processing_worker.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test_volume_processing_worker.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Video processing thread</p></td>
+<td><p>That a frame comes back with its timestamp and its stream; that only the
+latest frame is kept when the thread is slower than the source; a frame
+that cannot be read; the preprocessed or the source image and the
+downscale; the answer to the request for the result, also without any new
+frame (paused video); a new size of frame; a change of configuration
+while frames come in; the stop. The frames are made by the test.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_processing_thread.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Video recorder</p></td>
+<td><p>The states and the signals of a recording; that every frame is encoded in
+order and that the frames sent after the stop are refused; the errors
+(a file that cannot be opened, a frame that cannot be encoded, a file
+that cannot be closed, an invalid frame, a change of size); the buffer
+between the camera and the encoder (full: the recording stops, or the
+oldest frames are discarded; frames that wait on disk come back intact);
+the statistics; the circular mode (segments, old ones removed, a new
+segment when the size changes, a segment that cannot be opened); the
+conversion to standard MP4 (once, at the end, only when asked, a failure
+is a warning); the destruction while it records. The encoder is a fake:
+what FFmpeg writes is not tested.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_recorder_worker.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fake_video_exporter.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Snapshot and preview threads</p></td>
+<td><p>The snapshot thread: the name of the files (base name, timestamp, format,
+never overwriting a file), the mask saved next to the image as a PNG, the
+errors (folder that does not exist, format that cannot be written), the
+order, the limit of the queue, the end with requests waiting. The
+previews of the downscale and of the filters (image and volume): the id of
+the answer, only the latest request is run, a missing or unsupported
+image, the size after the downscale, and for a volume that the slice
+computed on a slab is the one of the filters run on the whole volume.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_worker.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test_image_preview_worker.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">test_volume_preview_worker.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Image controller</p></td>
+<td><p>The loading of an image (path, files that do not exist or are not images,
+damaged files, extension that does not match the format, more than 8 bits,
+image given directly); DICOM through a reader given by the test (its
+errors and its warnings); the image displayed according to the downscale
+and the background; the effect of the filters; a change of configuration
+(the contour is cleared, the worker starts again; nothing starts without an
+image or an initial contour); the contour styled for the display and its
+scale; the commands (step, pause, restart, convergence), the segmentation
+and its size, the acknowledgement of the frames. The text of the
+diagnostics is not tested.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_controller.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Video controller</p></td>
+<td><p>With a source made by the test: the start (a source that is refused, that
+cannot start, a second start); the stream established after the frames and
+the duration of the watchdog, not before; invalid frames and frames after
+the stop; the loss of the stream; a pause that is not a loss, and the
+return of the stream after it; the timeout of the startup; the errors and
+the end of the source; the frames, the contour, the statistics, the
+segmentation (size, scale) and the layers restyled when the settings change.
+The text of the statistics, the camera and media sources are not tested.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_controller.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Snapshot and recording controllers</p></td>
+<td><p>The snapshots: the state of the stream, the request passed to the window,
+the name and the format of the file taken from the preferences (copied
+when the snapshot is queued), the mask next to the image, a null image, a
+folder that cannot be written, a full queue. The recordings, with a fake
+exporter: the name and the extension from the preferences (codec, circular
+mode, timestamp), the frames accepted only while recording, the states and
+the signals relayed (started, finalized, warning, error, conversion,
+statistics), the conversion and the buffer settings that reach the
+recorder, the end of a recording when the stream goes away, and the
+automatic recordings (on a new stream, on request, a request that waits for
+the end of the previous recording, and that is cancelled).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_controller.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test_recording_controller.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Stream watchdog</p></td>
+<td><p>When the detection of a lost stream is armed (a number of frames and a
+duration, both needed, limits included); the timeout without frame; a
+frame that moves it away; no report while it stabilizes; the age of the
+last frame; the reset.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_stream_watchdog.cpp</span></code></p></td>
+</tr>
 <tr class="row-even"><td><p>Settings kept for a file</p></td>
 <td><p>The keys, the entries, what is kept and what is dropped (oldest entries,
 empty values).</p></td>
@@ -486,8 +584,8 @@ and the settings panels, the dialogs.</p></td>
 mirror, fullscreen.</p></td>
 </tr>
 <tr class="row-even"><td><p>Video</p></td>
-<td><p>Camera, media files, network streams and their history, recording, the
-snapshot, the export, the hardware decoding, the performance.</p></td>
+<td><p>Camera, media files, network streams and their history, the encoding itself (FFmpeg: codecs, files that play), the hardware
+decoding, the performance.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Volume views and 3D</p></td>
 <td><p>Slices, the cursor, the maximized view, the 3D rendering.</p></td>
@@ -660,7 +758,7 @@ the mask.</p></li>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/49ff6aebd2f6924728371b6cc6f22c4be6bcdf7f"><code>49ff6ae</code></a> • Built 16 December 2026, 04:24 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/a5eb05871f462cb02263c12e8b0ef26715c148d2"><code>a5eb058</code></a> • Built 16 December 2026, 14:00 UTC
             </p>
         </div>
 
