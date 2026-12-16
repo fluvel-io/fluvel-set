@@ -2,9 +2,13 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-"""Check the sanitizer logs written by the ASan workflow of the Python bindings.
+"""Check the sanitizer logs written by the ASan workflows (Python bindings, application tests).
 
-Usage: check-asan-logs.py <log directory> [exit status of pytest]
+Usage: check-asan-logs.py [--no-leak-report-needed] <log directory> [exit status of the tests]
+
+Python and NumPy are not built with the sanitizers, nor are Qt and the other libraries of the
+application tests. The logs of a run of the application tests may have no leak at all: with
+--no-leak-report-needed, the absence of a LeakSanitizer report is not an error.
 
 Python and NumPy are not built with the sanitizers: at exit, CPython alone
 leaves hundreds of blocks that LeakSanitizer reports as leaks. A LeakSanitizer
@@ -33,12 +37,14 @@ from pathlib import Path
 LEAK_RECORD_START = re.compile(r"\n(?=(?:Direct|Indirect) leak of )")
 
 # The allocation goes through the code of Fluvel.
-FLUVEL_FRAME = re.compile(r"/src/(?:image_processing|bindings)/|fluvel_ip::")
+FLUVEL_FRAME = re.compile(r"/src/(?:image_processing|bindings|app)/|fluvel_ip::")
 
 # One-time initialization of the module at import.
 MODULE_INIT_FRAME = re.compile(r"pybind11_(?:init|exec)_fluvel|PyInit_fluvel")
 
 MAX_REPORT_LINES = 300
+
+NO_LEAK_REPORT_NEEDED = "--no-leak-report-needed"
 
 # "#3 0x7f... in function (file:line)": the part after the address.
 FRAME_ADDRESS = re.compile(r"^\s*#\d+ 0x[0-9a-f]+ in ")
@@ -93,12 +99,15 @@ def print_report(title, text, limit):
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
+    arguments = [argument for argument in sys.argv[1:] if argument != NO_LEAK_REPORT_NEEDED]
+    leak_report_needed = len(arguments) == len(sys.argv) - 1
+
+    if len(arguments) not in (1, 2):
         sys.exit(__doc__)
 
-    pytest_failed = len(sys.argv) == 3 and sys.argv[2] != "0"
+    pytest_failed = len(arguments) == 2 and arguments[1] != "0"
 
-    logs = sorted(path for path in Path(sys.argv[1]).glob("asan*") if path.is_file())
+    logs = sorted(path for path in Path(arguments[0]).glob("asan*") if path.is_file())
 
     errors = 0
     leak_check_ran = False
@@ -133,7 +142,7 @@ def main():
     print(
         f"Leak records: {leaks_total} in total, "
         f"{leaks_total - leaks_from_init - leaks_count} outside of Fluvel "
-        f"(Python, NumPy: ignored), {leaks_from_init} from the module initialization "
+        f"(Python, NumPy, Qt: ignored), {leaks_from_init} from the module initialization "
         f"(ignored), {leaks_count} from Fluvel"
     )
 
@@ -146,7 +155,7 @@ def main():
     if errors or leaks_of_fluvel:
         return 1
 
-    if not leak_check_ran and not pytest_failed:
+    if leak_report_needed and not leak_check_ran and not pytest_failed:
         # The interpreter itself always leaves some blocks: no leak report at
         # all means that the leak detection was not active.
         print("::error::No LeakSanitizer report found: the leak detection did not run")

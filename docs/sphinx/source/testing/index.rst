@@ -48,6 +48,14 @@ The test suites
      - ``scripts/test_app.sh``
      - ``test-app.yml`` (Debug), called by the stable workflow: a failing test
        blocks the release. It can also be started by hand.
+   * - Application with sanitizers
+       (``tests/app``)
+     - The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer
+       (an error stops the run). The leaks of the code of Fluvel are a step of
+       their own, which fails with the place of the allocation; the leaks of Qt
+       are filtered out (``.github/scripts/check-asan-logs.py``).
+     - ``scripts/test_app.sh`` with ``FLUVEL_TEST_CMAKE_ARGS=-DENABLE_ASAN=ON``
+     - ``asan-app.yml``, started by hand.
    * - Build configurations
      - That the application compiles with each feature switched off, and with
        the QML interface on the desktop. Nothing is run.

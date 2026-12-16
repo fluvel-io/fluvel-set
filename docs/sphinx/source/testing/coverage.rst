@@ -61,6 +61,12 @@ What the automatic tests cover
        the last test of the run, which fails with the place of the allocation;
        it is skipped without the sanitizers.
      - ``asan-bindings.yml`` (by hand), ``tests/python/test_leaks.py``
+   * - Memory errors in the application tests
+     - AddressSanitizer and UndefinedBehaviorSanitizer on the C++ tests of the
+       application (an error stops the run). The leaks of the code of Fluvel
+       are a step of their own, which fails with the place of the allocation;
+       the leaks of Qt are ignored.
+     - ``asan-app.yml`` (by hand)
    * - Volume session, the logic
      - The loading of a file (events, errors, cancel, one loading at a time), of
        a folder of images, the raw parameters and the choice remembered for a

@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: Application tests with sanitizers
+
+# Builds the C++ tests of the application (tests/app) with AddressSanitizer and
+# UndefinedBehaviorSanitizer (ENABLE_ASAN), in the Qt builder image of the other builds, and runs
+# them with ctest, like the "Test application" workflow.
+#
+# - A test that fails, or an error of a sanitizer (it stops the program), fails the step "Run the
+#   tests".
+# - The leaks are looked for apart, by the step "Memory leaks of the code of Fluvel": it reads the
+#   reports of LeakSanitizer and keeps the leaks that come from the code of Fluvel (src/app,
+#   src/image_processing). The leaks of Qt and of the other libraries are ignored (see
+#   .github/scripts/check-asan-logs.py). A run with no leak at all is correct here.
+#
+# Manual only: it does not change what the stable workflow does. The tests do not build any window
+# nor any QML: the user interface is the one of the CI (widgets).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: asan-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-docker:
+    uses: ./.github/workflows/docker-image.yml
+
+  asan:
+    name: Application tests with ASan + UBSan
+    needs: prepare-docker
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Docker image
+        run: echo "QT_BUILDER_IMAGE=$(.github/scripts/qt-builder-image.sh "$GITHUB_REPOSITORY")" >> "$GITHUB_ENV"
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Pull Docker image
+        run: docker pull ${{ env.QT_BUILDER_IMAGE }}
+
+      # The options of the sanitizers:
+      # - an error of AddressSanitizer or of UndefinedBehaviorSanitizer stops the program
+      #   (halt_on_error, abort_on_error), and the test fails;
+      # - the report of each program is written in its own file (log_path);
+      # - the leaks must not change the exit status (exitcode=0), so that a leak is not mixed up with
+      #   a failing test: the step "Memory leaks of the code of Fluvel" reads them.
+      - name: Run the tests
+        id: tests
+        run: |
+          mkdir -p asan-app-logs
+
+          set +e
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            -e ASAN_OPTIONS="halt_on_error=1:detect_leaks=1:symbolize=1:strict_string_checks=1:check_initialization_order=1:detect_stack_use_after_return=1:abort_on_error=1:malloc_context_size=30:log_path=/workspace/asan-app-logs/asan" \
+            -e LSAN_OPTIONS="exitcode=0:report_objects=1" \
+            -e UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
+            ${{ env.QT_BUILDER_IMAGE }} \
+            bash -c '
+              set -e
+              cd /workspace
+
+              unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH
+
+              rm -rf build-app-tests
+              FLUVEL_TEST_CMAKE_ARGS="-DQt6_DIR=$Qt6_DIR -DENABLE_ASAN=ON" scripts/test_app.sh
+            '
+          status=$?
+          set -e
+
+          echo "ctest exit status: $status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      # A leak of the code of Fluvel is an error with the place of the allocation. The tests
+      # stopped by a sanitizer do not reach the leak check at exit, and their report is
+      # printed here too.
+      - name: Memory leaks of the code of Fluvel
+        id: leaks
+        run: |
+          set +e
+          python3 .github/scripts/check-asan-logs.py --no-leak-report-needed asan-app-logs "${{ steps.tests.outputs.status }}"
+          status=$?
+          set -e
+
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Summary of the tests
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Application tests with ASan and UBSan" build-app-tests/tests/app >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: test-results-asan-app
+          path: build-app-tests/tests/app/*.xml
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: asan-app-logs
+          path: asan-app-logs
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Result
+        run: |
+          echo "tests / sanitizer error: ${{ steps.tests.outputs.status }}"
+          echo "memory leaks of the code of Fluvel: ${{ steps.leaks.outputs.status }}"
+
+          if [ "${{ steps.tests.outputs.status }}" != "0" ]
+          then
+            echo "::error::A test failed, or a sanitizer reported an error"
+          fi
+
+          if [ "${{ steps.leaks.outputs.status }}" != "0" ]
+          then
+            echo "::error::A memory leak comes from the code of Fluvel (see the step \"Memory leaks of the code of Fluvel\")"
+          fi
+
+          if [ "${{ steps.tests.outputs.status }}" != "0" ] || [ "${{ steps.leaks.outputs.status }}" != "0" ]
+          then
+            exit 1
+          fi
