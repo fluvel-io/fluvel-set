@@ -104,6 +104,12 @@ fluvel_add_app_test(test_video_recorder_worker
         ${APP_DIR}/media
 )
 
+# Not tied to Qt: the times are given by the test.
+fluvel_add_app_test(test_stream_watchdog
+    SOURCES
+        ${APP_DIR}/features/video/stream_watchdog.cpp
+)
+
 fluvel_add_app_test(test_mask_comparison_controller
     SOURCES
         ${APP_DIR}/core/mask_comparison_controller.cpp
