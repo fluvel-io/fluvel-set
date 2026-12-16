@@ -4,7 +4,7 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
         <translation>Simgeleri, KDE’nin Breeze simge temasından gelir ve aynı lisans altındadır.</translation>
     </message>
@@ -19,44 +19,59 @@
         <translation>Araştırma ve eğitim için level-set aktif konturlarla görüntü ve video bölütleme.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="167"/>
         <source>Documentation</source>
         <translation>Belgeler</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="196"/>
         <source>Scientific Background</source>
         <translation>Bilimsel altyapı</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Bu uygulama, GNU Kısıtlı Genel Kamu Lisansı kapsamında Qt ve FFmpeg kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="125"/>
         <source>Licenses</source>
         <translation>Lisanslar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
         <source>Links</source>
         <translation>Bağlantılar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="162"/>
         <source>Website</source>
         <translation>Web sitesi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Source code (GitHub)</source>
         <translation>Kaynak kodu (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="177"/>
         <source>Report a bug</source>
         <translation>Hata bildir</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="104"/>
+        <source>Desktop version</source>
+        <translation>Masaüstü sürümü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="112"/>
+        <source>Fluvel Set is also available for Windows, macOS and Linux, with the segmentation of 3D volumes.</source>
+        <translation>Fluvel Set, 3B hacimlerin bölütlenmesiyle birlikte Windows, macOS ve Linux için de mevcuttur.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="117"/>
+        <source>Download for computers</source>
+        <translation>Bilgisayar için indir</translation>
     </message>
 </context>
 <context>

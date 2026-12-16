@@ -4,7 +4,7 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
         <translation>Các biểu tượng lấy từ bộ biểu tượng Breeze của KDE, theo cùng giấy phép.</translation>
     </message>
@@ -19,44 +19,59 @@
         <translation>Phân đoạn ảnh và video bằng đường viền động level-set, phục vụ nghiên cứu và giảng dạy.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="167"/>
         <source>Documentation</source>
         <translation>Tài liệu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="196"/>
         <source>Scientific Background</source>
         <translation>Cơ sở khoa học</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Ứng dụng này sử dụng Qt và FFmpeg theo Giấy phép Công cộng GNU Hạn chế.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="125"/>
         <source>Licenses</source>
         <translation>Giấy phép</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
         <source>Links</source>
         <translation>Liên kết</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="162"/>
         <source>Website</source>
         <translation>Trang web</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Source code (GitHub)</source>
         <translation>Mã nguồn (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="177"/>
         <source>Report a bug</source>
         <translation>Báo lỗi</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="104"/>
+        <source>Desktop version</source>
+        <translation>Phiên bản máy tính</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="112"/>
+        <source>Fluvel Set is also available for Windows, macOS and Linux, with the segmentation of 3D volumes.</source>
+        <translation>Fluvel Set cũng có cho Windows, macOS và Linux, kèm phân đoạn thể tích 3D.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="117"/>
+        <source>Download for computers</source>
+        <translation>Tải về cho máy tính</translation>
     </message>
 </context>
 <context>

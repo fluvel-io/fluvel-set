@@ -95,6 +95,29 @@ Controls.Page {
                 }
             }
 
+            // The application has a desktop version, which does more (the volumes are not part of
+            // this interface).
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                level: 3
+                text: qsTr("Desktop version")
+                wrapMode: Text.WordWrap
+            }
+
+            Controls.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                text: qsTr("Fluvel Set is also available for Windows, macOS and Linux, with the segmentation of 3D volumes.")
+                wrapMode: Text.WordWrap
+            }
+
+            LinkRow {
+                text: qsTr("Download for computers")
+                url: "https://fluvel-io.github.io/fluvel-set/"
+            }
+
             Kirigami.Heading {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2

@@ -4,7 +4,7 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
         <translation>其图标来自 KDE 的 Breeze 图标主题，使用相同的许可证。</translation>
     </message>
@@ -19,44 +19,59 @@
         <translation>使用水平集活动轮廓对图像和视频进行分割，用于研究和教学。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="167"/>
         <source>Documentation</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="196"/>
         <source>Scientific Background</source>
         <translation>科学背景</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>本应用按照 GNU 宽通用公共许可证使用 Qt 和 FFmpeg。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="125"/>
         <source>Licenses</source>
         <translation>许可证</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="162"/>
         <source>Website</source>
         <translation>网站</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Source code (GitHub)</source>
         <translation>源代码 (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="177"/>
         <source>Report a bug</source>
         <translation>报告错误</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="104"/>
+        <source>Desktop version</source>
+        <translation>桌面版</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="112"/>
+        <source>Fluvel Set is also available for Windows, macOS and Linux, with the segmentation of 3D volumes.</source>
+        <translation>Fluvel Set 也提供 Windows、macOS 和 Linux 版本，支持三维体数据分割。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="117"/>
+        <source>Download for computers</source>
+        <translation>下载电脑版</translation>
     </message>
 </context>
 <context>

@@ -4,7 +4,7 @@
 <context>
     <name>AboutPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="121"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
         <source>Its icons come from the Breeze icon theme of KDE, under the same license.</source>
         <translation>Le sue icone provengono dal tema di icone Breeze di KDE, con la stessa licenza.</translation>
     </message>
@@ -19,44 +19,59 @@
         <translation>Segmentazione di immagini e video con contorni attivi level-set, per la ricerca e la didattica.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="144"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="167"/>
         <source>Documentation</source>
         <translation>Documentazione</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="173"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="196"/>
         <source>Scientific Background</source>
         <translation>Basi scientifiche</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="120"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="143"/>
         <source>This application uses Qt and FFmpeg, under the GNU Lesser General Public License.</source>
         <translation>Questa applicazione usa Qt e FFmpeg, secondo la GNU Lesser General Public License.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="102"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="125"/>
         <source>Licenses</source>
         <translation>Licenze</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="130"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="153"/>
         <source>Links</source>
         <translation>Collegamenti</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="139"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="162"/>
         <source>Website</source>
         <translation>Sito web</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="149"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="172"/>
         <source>Source code (GitHub)</source>
         <translation>Codice sorgente (GitHub)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="154"/>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="177"/>
         <source>Report a bug</source>
         <translation>Segnala un bug</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="104"/>
+        <source>Desktop version</source>
+        <translation>Versione desktop</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="112"/>
+        <source>Fluvel Set is also available for Windows, macOS and Linux, with the segmentation of 3D volumes.</source>
+        <translation>Fluvel Set è disponibile anche per Windows, macOS e Linux, con la segmentazione di volumi 3D.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/AboutPanel.qml" line="117"/>
+        <source>Download for computers</source>
+        <translation>Scarica per computer</translation>
     </message>
 </context>
 <context>
