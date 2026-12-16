@@ -132,6 +132,27 @@ fluvel_add_app_test(test_video_recorder_worker
         ${APP_DIR}/media
 )
 
+# The recording controller, with the same fake exporter.
+fluvel_add_app_test(test_recording_controller
+    SOURCES
+        ${APP_DIR}/core/file_utils.cpp
+        ${APP_DIR}/core/frame_clock.cpp
+        ${APP_DIR}/core/recording_controller.cpp
+        ${APP_DIR}/core/recording_session.cpp
+        ${APP_DIR}/core/video_frame_buffer.cpp
+        ${APP_DIR}/core/video_frame_spool.cpp
+        ${APP_DIR}/core/video_recorder_worker.cpp
+        ${APP_DIR}/media/video_exporter_utils.cpp
+        fake_video_exporter.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+    DEFINITIONS
+        FLUVEL_ENABLE_VIDEO_EXPORT
+    INCLUDES
+        ${APP_DIR}/media
+)
+
 # Not tied to Qt: the times are given by the test.
 fluvel_add_app_test(test_stream_watchdog
     SOURCES
