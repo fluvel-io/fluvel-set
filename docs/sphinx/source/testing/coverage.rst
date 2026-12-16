@@ -73,6 +73,21 @@ What the automatic tests cover
        are skipped without GDCM, the compressed ones without zlib: read the
        skipped list.
      - ``tests/app/test_volume_formats.cpp``
+   * - Computation threads, image and volume
+     - The commands that the interface sends to the worker (initialize, pause,
+       step, restart, converge, result, cancel) and what comes back: the
+       signals and their generation, that only the latest of several
+       initializations is run, that a step is one iteration, that nothing
+       moves in pause, that the worker never computes ahead of the interface
+       (acknowledgement of each frame), that converge sends no frame on the
+       way, that the result of a run is kept until the next run, that the
+       inside of a volume is only sent while it runs when someone draws it,
+       the volumes that cannot be segmented, and that the worker can be
+       destroyed while it runs. Small images and volumes, long waits: the
+       tests do not depend on the speed of the machine. No test checks the
+       speed of a run.
+     - ``tests/app/test_image_processing_worker.cpp``,
+       ``test_volume_processing_worker.cpp``
    * - Settings kept for a file
      - The keys, the entries, what is kept and what is dropped (oldest entries,
        empty values).
