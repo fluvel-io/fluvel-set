@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-# Manual check that the desktop application builds with each feature option switched off.
-# The regular workflows only build the complete application, so the reduced configurations
-# are not compiled anywhere else.
+# Manual check that the desktop application builds with each feature option switched off, and
+# with the QML user interface. The regular workflows only build the complete application with the
+# widgets interface, so these configurations are not compiled anywhere else on the desktop.
 
 name: Build Configurations (manual)
 
@@ -29,6 +29,10 @@ jobs:
         include:
           - name: full
             options: ""
+          # The QML interface (video and image sessions, no volume session) on the desktop. The CI
+          # otherwise builds it only for Android and iOS.
+          - name: qml
+            options: "-DFLUVEL_ENABLE_QML_UI=ON"
           - name: no-camera
             options: "-DFLUVEL_ENABLE_CAMERA_SOURCE=OFF"
           - name: no-media
