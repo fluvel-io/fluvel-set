@@ -191,6 +191,24 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
     )
 endif()
 
+# The thread of the video session: the frames are QVideoFrame (Qt Multimedia), made by the test.
+if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
+    find_package(Qt6 REQUIRED COMPONENTS Multimedia)
+
+    fluvel_add_app_test(test_video_processing_thread
+        SOURCES
+            ${APP_DIR}/core/frame_clock.cpp
+            ${APP_DIR}/core/qimage_utils.cpp
+            ${APP_DIR}/features/video/video_processing_thread.cpp
+        LIBRARIES
+            fluvel::image_processing
+            Qt6::Gui
+            Qt6::Multimedia
+        DEFINITIONS
+            FLUVEL_USE_QT
+    )
+endif()
+
 if(FLUVEL_ENABLE_MEDIA_SOURCE)
     fluvel_add_app_test(test_media_resume_store
         SOURCES
