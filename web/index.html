@@ -60,8 +60,6 @@
 
   </div>
 
-  <h2 class="download-group">Desktop app</h2>
-
   <div class="platform-grid">
 
     <div class="platform" id="platform_windows">
@@ -100,6 +98,10 @@
           AppImage
         </a>
 
+        <a id="deb" class="button-primary">
+          Debian package (.deb)
+        </a>
+
       </div>
 
     </div>
@@ -114,6 +116,22 @@
 
         <a id="macos" class="button-primary">
           DMG
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="platform" id="platform_android">
+      <h3 class="platform-title">
+        <img src="icons/android.svg" class="platform-icon" alt="Android icon">
+        Android
+      </h3>
+
+      <div class="download-buttons">
+
+        <a id="apk" class="button-primary">
+          APK
         </a>
 
       </div>
@@ -172,7 +190,7 @@
 
     <summary>
       Installation help
-      <span class="section-subtitle">(Windows, macOS, Linux, Python)</span>
+      <span class="section-subtitle">(Windows, macOS, Linux, Android, Python)</span>
     </summary>
 
     <details class="help-section">
@@ -272,6 +290,58 @@ flatpak run io.github.fluvel_io.fluvel-set</code></pre>
         <p>
           The Flatpak runs on any distribution. This bundle is not updated
           automatically: download the new file to upgrade.
+        </p>
+      </div>
+    </details>
+
+    <details class="help-section">
+      <summary>
+        Linux
+        <span class="section-subtitle">(Debian package)</span>
+      </summary>
+
+      <div class="help-body">
+        <p>
+          The package is built for Ubuntu&nbsp;26.04 and takes its libraries
+          (Qt, FFmpeg) from the distribution, which installs them for you:
+        </p>
+        <pre><code>sudo apt install ./FluvelSet-linux-amd64.deb</code></pre>
+        <p>
+          Then start Fluvel Set from the application menu. To remove it:
+          <code>sudo apt remove fluvel-set</code>.
+        </p>
+        <p>
+          The package is not updated automatically: download the new file and
+          install it the same way to upgrade. On another distribution, use the
+          Flatpak.
+        </p>
+      </div>
+    </details>
+
+    <details class="help-section">
+      <summary>
+        Android
+        <span class="section-subtitle">(APK)</span>
+      </summary>
+
+      <div class="help-body">
+        <p>
+          The APK is for 64-bit ARM phones and tablets. It does not come from
+          the Play Store, so Android asks you to allow the installation:
+        </p>
+        <ol>
+          <li>Download the APK on the device and open it.</li>
+          <li>
+            When Android says that installing from this source is not allowed,
+            open <strong>Settings</strong> and allow your browser or your file
+            manager to <strong>install unknown apps</strong>.
+          </li>
+          <li>Go back and confirm the installation.</li>
+        </ol>
+        <p>
+          To upgrade, install the new APK over the old one. If Android refuses
+          it, uninstall Fluvel Set first: the key that signs the APK can differ
+          between builds, and the settings of the application are then lost.
         </p>
       </div>
     </details>
