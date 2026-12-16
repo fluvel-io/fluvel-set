@@ -27,9 +27,6 @@ set(app_src
     ${CORE_DIR}/image_controller.cpp
     ${CORE_DIR}/image_controller.hpp
 
-    ${CORE_DIR}/recording_controller.cpp
-    ${CORE_DIR}/recording_controller.hpp
-
     ${CORE_DIR}/snapshot_controller.cpp
     ${CORE_DIR}/snapshot_controller.hpp
 
@@ -397,6 +394,9 @@ endif()
 if(FLUVEL_USE_VIDEO_EXPORT)
 
     list(APPEND app_src
+        ${CORE_DIR}/recording_controller.cpp
+        ${CORE_DIR}/recording_controller.hpp
+
         ${FFMPEG_DIR}/ffmpeg_video_exporter.cpp
         ${FFMPEG_DIR}/ffmpeg_video_exporter.hpp
 
