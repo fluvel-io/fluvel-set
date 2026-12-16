@@ -66,6 +66,26 @@ fluvel_add_app_test(test_image_processing_worker
         FLUVEL_USE_QT
 )
 
+fluvel_add_app_test(test_snapshot_worker
+    SOURCES
+        ${APP_DIR}/core/snapshot_worker.cpp
+        ${APP_DIR}/core/file_utils.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+)
+
+fluvel_add_app_test(test_image_preview_worker
+    SOURCES
+        ${APP_DIR}/core/image_preview_worker.cpp
+        ${APP_DIR}/core/qimage_utils.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+    DEFINITIONS
+        FLUVEL_USE_QT
+)
+
 # The recorder of the video session, with a fake exporter in place of video_exporter.cpp (the
 # encoding is FFmpeg's, not tested here): see tests/app/fake_video_exporter.hpp.
 fluvel_add_app_test(test_video_recorder_worker
@@ -157,6 +177,20 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
             ${APP_DIR}/features/volume/volume_preprocess.cpp
             ${APP_DIR}/features/volume/volume_processing.cpp
             ${APP_DIR}/features/volume/volume_processing_worker.cpp
+        LIBRARIES
+            fluvel::image_processing
+            Qt6::Gui
+        DEFINITIONS
+            FLUVEL_USE_QT
+    )
+
+    fluvel_add_app_test(test_volume_preview_worker
+        SOURCES
+            ${APP_DIR}/features/volume/any_volume.cpp
+            ${APP_DIR}/features/volume/volume_drawing.cpp
+            ${APP_DIR}/features/volume/volume_preprocess.cpp
+            ${APP_DIR}/features/volume/volume_processing.cpp
+            ${APP_DIR}/features/volume/volume_preview_worker.cpp
         LIBRARIES
             fluvel::image_processing
             Qt6::Gui
