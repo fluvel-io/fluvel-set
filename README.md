@@ -173,11 +173,11 @@ fluvel-set/
 │   ├── resources/                 # Shared datasets and images used by examples
 │   └── utils.py                   # Shared utilities used across examples
 │
-├── tests/                         # Automated tests
-│   ├── python/                    # pytest suite of the image processing library (via the bindings)
-│   └── data/                      # Sample data to test the reading of volumes
-│       ├── dicom/                 # Synthetic DICOM series and files (with their generator)
-│       └── volume_formats/        # The same volume in each volume format (NRRD, MetaImage)
+├── tests/                         # Automated tests (see the "Tests" section of the documentation)
+│   ├── python/                    # pytest suite: the bindings and the scripts of examples/
+│   ├── app/                       # QtTest programs of the application
+│   ├── dicom/                     # Synthetic DICOM series and files (with their generator)
+│   └── volume_formats/            # The same volume in each volume format (NRRD, MetaImage)
 │
 ├── resources/                     # Icons and application assets
 ├── translations/                  # Application translations (.ts, .qm)
@@ -470,18 +470,18 @@ scripts/test_app.sh
 
 ## 🧪 Test data
 
-The sample data to test the reading of volumes is in `tests/data`. It holds no patient data and
+The sample data to test the reading of volumes is in `tests/dicom` and `tests/volume_formats`. It holds no patient data and
 comes from the "MRHead" sample data of 3D Slicer (see `resources/data/MRHead.README.md`), which
 can be used without any restriction. Please cite [3D Slicer](https://www.slicer.org) when using
 it. These files are not covered by the license of Fluvel Set.
 
 | Folder | Content |
 |---|---|
-| `tests/data/dicom` | Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three `mr_sagittal_*` series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other. |
-| `tests/data/volume_formats` | The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (`.mhd` + `.raw`) or a detached NRRD header (`.nhdr` + `.raw`), MetaImage (`.mha`, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib. |
+| `tests/dicom` | Synthetic DICOM series and files (about 12 MB): sagittal and axial series, uncompressed or compressed (JPEG 2000, lossless JPEG), 8 and 16 bits, rescale slope and intercept, series without position, a folder with two series, multi-frame files, single images, and files that must be refused (RGB, truncated, not DICOM). The three `mr_sagittal_*` series and the multi-frame files hold exactly the same voxels, so the loaded volumes can be compared with each other. |
+| `tests/volume_formats` | The same MRHead volume (130 x 256 x 256) written in each volume format: raw data with a MetaImage header (`.mhd` + `.raw`) or a detached NRRD header (`.nhdr` + `.raw`), MetaImage (`.mha`, uncompressed and compressed), NRRD in 8 bits and in 32-bit floats (gzip). The compressed ones need zlib. |
 
 Each folder has a `README.md` that tells what every file tests. The DICOM data is made by
-`tests/data/dicom/generate.py` (deterministic, from `resources/data/MRHead.nrrd`).
+`tests/dicom/generate.py` (deterministic, from `resources/data/MRHead.nrrd`).
 
 ---
 

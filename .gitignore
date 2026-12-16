@@ -133,6 +133,9 @@ docs/sphinx/build/
 # from the repository root README.md
 docs/sphinx/source/README.md
 
+# The catalogue of the tests, written by scripts/list_tests.py before Sphinx runs.
+docs/sphinx/source/testing/catalogue.rst
+
 # Generated automatically from assets/videos
 web/assets/
 

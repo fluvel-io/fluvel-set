@@ -1,0 +1,165 @@
+Coverage
+========
+
+What is tested automatically, and what is not. Use it to choose what to test by
+hand: the first table says what the automatic tests already check, the second
+what is left, with the checks to do.
+
+The tests are described in :doc:`index`, and each one in :doc:`catalogue`.
+
+What the automatic tests cover
+------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 46 30
+
+   * - Feature
+     - What is checked automatically
+     - Where
+   * - Active contour (the algorithm)
+     - The region and the order of the points of 30 cases, against reference
+       results; that each case ends on a region that is not trivial; that the
+       variants (parameters) change the result; that two runs give the same
+       result; the layouts of the images, the order of the colour channels, an
+       initial mask; the arguments that are refused; tiny images and extreme
+       parameters. The library has no C++ tests of its own: it is tested through
+       the bindings.
+     - ``tests/python/test_active_contour_reference.py``,
+       ``test_bindings.py``, ``test_small_images.py``
+   * - Filters, morphology, noise
+     - The filters against a brute-force version, on regular images and up to
+       the borders; the constant and the one-pixel images; that the input is not
+       modified; each channel filtered like a gray image; the noise, with a
+       seed or without.
+     - ``test_bindings.py``, ``test_small_images.py``
+   * - Comparison of masks
+     - The measures (exact values on known shapes, empty masks, the arguments
+       that are refused); in the application, the reading of two masks, the
+       reasons why they do not match, the cancel of a reading.
+     - ``test_bindings.py``, ``tests/app/test_mask_comparison_controller.cpp``
+   * - Python package
+     - The version and the commit that the module reports; that the computation
+       releases the GIL; the same tests on each wheel built for the release.
+     - ``test_bindings.py``, ``wheels.yml``
+   * - Examples
+     - That every script of ``examples/`` runs to the end and shows an image;
+       for the workflow example, its CSV report and its mask and overlay files.
+       Also with the sanitizers.
+     - ``tests/python/test_examples.py``
+   * - Memory errors in the bindings
+     - AddressSanitizer, UndefinedBehaviorSanitizer and leaks, on all the Python
+       tests.
+     - ``asan-bindings.yml`` (by hand)
+   * - Volume session, the logic
+     - The loading of a file (events, errors, cancel, one loading at a time), of
+       a folder of images, the raw parameters and the choice remembered for a
+       file, the export of a mask; the stores of orientation, spacing and raw
+       parameters (what is kept, what is refused).
+     - ``tests/app/test_volume_controller.cpp``, ``test_volume_stores.cpp``
+   * - Settings kept for a file
+     - The keys, the entries, what is kept and what is dropped (oldest entries,
+       empty values).
+     - ``tests/app/test_per_file_store.cpp``
+   * - Resume of a media
+     - When a media is worth resuming, where it resumes, when it is forgotten (a
+       modified file, the end of the media), and that the user and the password of
+       a stream address do not make another media.
+     - ``tests/app/test_media_resume_store.cpp``
+   * - Builds
+     - That the application compiles with each feature off, and the packages and
+       the mobile apps build.
+     - ``build-configurations.yml`` and the release workflows
+
+What has no automatic test
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Not covered
+     - Note
+   * - Reading of the volume formats
+     - The sample files of ``tests/volume_formats`` (MetaImage, NRRD, detached
+       headers, compressed) and of ``tests/dicom`` (about twenty series and
+       files, the ones that must be refused included) are not read by any
+       automatic test. Only one DICOM folder is used, to check that the choice
+       made for it is not remembered. The volume tests load NRRD files that they
+       write themselves. Reading each file and comparing the voxels (the
+       README of each folder says which ones are equal) is the first test to
+       add.
+   * - The windows and the user interface, widgets and QML
+     - No test opens a window or runs a QML page: the image, video and volume
+       sessions, the fullscreen and maximized bars, the run buttons, the display
+       and the settings panels, the dialogs.
+   * - The viewer
+     - Zoom, pan, the contour drawn at any zoom, the overlay of statistics, the
+       mirror, fullscreen.
+   * - Video
+     - Camera, media files, network streams and their history, recording, the
+       snapshot, the export, the hardware decoding, the performance.
+   * - Volume views and 3D
+     - Slices, the cursor, the maximized view, the 3D rendering.
+   * - Translations
+     - Nothing checks that the strings are translated or that a translation
+       fits in its widget.
+   * - Mobile
+     - The Android and iOS apps are built, not started: permissions (camera,
+       gallery), rotation, the keyboard.
+   * - Packages
+     - The Flatpak, the deb and the AppImage are built, not started.
+
+Checks to do by hand
+--------------------
+
+For each change that touches one of these areas, and before a release. Running
+the application with ``scripts/run_asan.sh`` (and ``--ui qml`` for the QML
+interface) also finds memory errors while doing so; ``scripts/run_tsan.sh`` is
+for what runs in several threads (video, camera, the worker of the contour).
+
+Image session
+^^^^^^^^^^^^^
+
+* Open an image (file, drag and drop; the gallery on a phone).
+* **Start**, **Pause**, **Resume**, **Step** (hold it down: it repeats),
+  **Converge**, **Restart**. The buttons are disabled while the session
+  prepares, and the texts and icons follow the state. The same in the fullscreen
+  bar.
+* The algorithm settings, the pre-processing (downscale), the initial contour.
+* The display: the colours and the thickness of the contour, no gap in the
+  contour at any zoom, the overlay of statistics, fullscreen.
+* The mirror setting is not offered for a still image.
+* The histogram and the comparison of masks.
+
+Video session
+^^^^^^^^^^^^^
+
+* Each source: camera (and the camera switch), media file, network stream (the
+  history of the recent streams in the QML interface).
+* The mirror: only for the camera; **Auto**, **On** and **Off** on a phone; no
+  notification when the source changes.
+* Recording, snapshot, export; the resume of a media at the place it stopped.
+* A long run, with the sanitizers: no growth of memory, no crash on stop.
+
+Volume session (widgets interface)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Load a file of each format (NRRD, MetaImage, NIfTI, DICOM, raw with its
+  dialog) and a folder of images or a DICOM series.
+* The run buttons, in the control bar and in the bar of a maximized view.
+* Orientation and spacing, the slices and the cursor, the 3D view, the export of
+  the mask.
+
+Both interfaces
+^^^^^^^^^^^^^^^
+
+* The settings are kept and applied again at the next start.
+* Change the language: the texts fit in their buttons.
+* **How it works** and **About** open, with the right credits.
+
+Packages and phones
+^^^^^^^^^^^^^^^^^^^
+
+* Start the Flatpak, the deb and the AppImage, and open an image and a video.
+* On Android and iOS: the permissions, rotation, and the camera.

@@ -8,3 +8,4 @@
    modules/app/index
    modules/ip/index
    modules/py/index
+   testing/index

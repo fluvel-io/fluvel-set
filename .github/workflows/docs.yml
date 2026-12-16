@@ -18,9 +18,11 @@ on:
       - 'docs/**'
       - 'assets/**'
       - 'src/**'
+      - 'tests/**'
       - 'README.md'
       - '.github/workflows/docs.yml'
       - 'scripts/generate_docs.sh'
+      - 'scripts/list_tests.py'
       - 'scripts/setup_venv.sh'
       - 'pyproject.toml'
 

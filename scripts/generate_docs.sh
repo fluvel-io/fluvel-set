@@ -81,6 +81,11 @@ if [ -n "$FLUVEL_DOCS_COMMIT" ] && ! git diff --quiet HEAD; then
 fi
 export FLUVEL_DOCS_COMMIT FLUVEL_DOCS_BRANCH FLUVEL_DOCS_MODIFIED
 
+# The catalogue of the tests, read from their sources.
+echo "🧪 Listing the tests..."
+
+python3 "${SCRIPT_DIR}/list_tests.py"
+
 echo "🌐 Building Sphinx documentation..."
 
 "${VENV}/bin/sphinx-build" -E -a -b html "$SPHINX_SOURCE" "$OUTPUT"
