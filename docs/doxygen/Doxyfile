@@ -24,7 +24,16 @@ PREDEFINED             = FLUVEL_USE_QT \
                          FLUVEL_ENABLE_VOLUME_RENDERING_3D \
                          FLUVEL_ENABLE_DICOM \
                          FLUVEL_HAS_ZLIB \
-                         FLUVEL_PLATFORM_DESKTOP
+                         FLUVEL_PLATFORM_DESKTOP \
+                         "Q_PROPERTY(x)=" \
+                         "QML_SINGLETON=" \
+                         "Q_INVOKABLE="
+
+# Only the macros above are expanded. The Qt macros are removed: Doxygen makes a "property"
+# member of each Q_PROPERTY, which Breathe cannot render (KeyError: 'property'), and the
+# others end up in the type of the member that follows them (Q_INVOKABLE bool f()).
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
 
 # The links of the README use the anchors of GitHub.
 MARKDOWN_ID_STYLE      = GITHUB
