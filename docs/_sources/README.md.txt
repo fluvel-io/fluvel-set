@@ -94,6 +94,9 @@ pip install fluvel-set --find-links https://github.com/fluvel-io/fluvel-set/rele
 pip install "fluvel-set[examples]"   # adds OpenCV, used by the scripts of examples/
 ```
 
+The wheels of a stable version are attached to its release: replace `latest-python` by the
+tag of the version (for example `v1.0.0`) in the `--find-links` address.
+
 Then:
 
 ```python
