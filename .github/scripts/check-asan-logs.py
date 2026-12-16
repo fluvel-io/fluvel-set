@@ -53,6 +53,36 @@ def allocation_site(record):
     return "unknown"
 
 
+def find_fluvel_leaks(text):
+    """The leak records of a sanitizer report that come from the code of Fluvel.
+
+    Returns the number of records, the number of those from the initialization of the module
+    (ignored) and the leaks of Fluvel, as {allocation site: [records]}. This is also used by
+    tests/python/test_leaks.py.
+    """
+    total = 0
+    from_init = 0
+    of_fluvel = {}  # allocation site -> [records]
+
+    for record in LEAK_RECORD_START.split(text):
+        if not record.startswith(("Direct leak", "Indirect leak")):
+            continue
+
+        total += 1
+
+        if not FLUVEL_FRAME.search(record):
+            continue
+
+        if MODULE_INIT_FRAME.search(record):
+            from_init += 1
+            continue
+
+        record = record.split("\nObjects leaked above:")[0]
+        of_fluvel.setdefault(allocation_site(record), []).append(record)
+
+    return total, from_init, of_fluvel
+
+
 def print_report(title, text, limit):
     print(f"::group::{title}")
     lines = text.splitlines()
@@ -89,21 +119,13 @@ def main():
 
         leak_check_ran = True
 
-        for record in LEAK_RECORD_START.split(text):
-            if not record.startswith(("Direct leak", "Indirect leak")):
-                continue
+        total, from_init, of_fluvel = find_fluvel_leaks(text)
 
-            leaks_total += 1
+        leaks_total += total
+        leaks_from_init += from_init
 
-            if not FLUVEL_FRAME.search(record):
-                continue
-
-            if MODULE_INIT_FRAME.search(record):
-                leaks_from_init += 1
-                continue
-
-            record = record.split("\nObjects leaked above:")[0]
-            leaks_of_fluvel.setdefault(allocation_site(record), []).append(record)
+        for site, records in of_fluvel.items():
+            leaks_of_fluvel.setdefault(site, []).extend(records)
 
     print(f"Sanitizer logs: {len(logs)} file(s)")
     leaks_count = sum(len(records) for records in leaks_of_fluvel.values())

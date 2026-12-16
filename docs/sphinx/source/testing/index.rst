@@ -35,8 +35,9 @@ The test suites
        OpenCV).
    * - Python bindings with sanitizers
      - The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer,
-       and the leak detection. The leaks of Python and NumPy are filtered out
-       (``.github/scripts/check-asan-logs.py``).
+       and the leak detection: the last test (``test_leaks.py``) fails when
+       there is a leak in the code of Fluvel. The leaks of Python and NumPy are
+       filtered out (``.github/scripts/check-asan-logs.py``).
      - ``pip wheel . -Ccmake.define.ENABLE_ASAN=ON``, as in the workflow
      - ``asan-bindings.yml``, started by hand.
    * - Application

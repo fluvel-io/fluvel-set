@@ -56,9 +56,11 @@ What the automatic tests cover
        Also with the sanitizers.
      - ``tests/python/test_examples.py``
    * - Memory errors in the bindings
-     - AddressSanitizer, UndefinedBehaviorSanitizer and leaks, on all the Python
-       tests.
-     - ``asan-bindings.yml`` (by hand)
+     - AddressSanitizer and UndefinedBehaviorSanitizer on all the Python tests
+       (an error stops the run). The leaks of the code of Fluvel are checked by
+       the last test of the run, which fails with the place of the allocation;
+       it is skipped without the sanitizers.
+     - ``asan-bindings.yml`` (by hand), ``tests/python/test_leaks.py``
    * - Volume session, the logic
      - The loading of a file (events, errors, cancel, one loading at a time), of
        a folder of images, the raw parameters and the choice remembered for a
