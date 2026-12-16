@@ -36,6 +36,7 @@
 
 #include "file_utils.hpp"
 #include "icon_loader.hpp"
+#include "run_controls.hpp"
 #include "preferences_dialog.hpp"
 
 #include <QAction>
@@ -961,56 +962,7 @@ void VolumeWindow::setTitleFor(const QString& sourceName)
 
 void VolumeWindow::setupControlBar()
 {
-    startResumeIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackStart,
-                                    ":/icons/media/media-playback-start-symbolic.svg");
-    restartIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaylistRepeat,
-                                ":/icons/media/media-playlist-repeat-symbolic.svg");
-    pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
-                              ":/icons/media/media-playback-pause-symbolic.svg");
-
-    startResumeIconFs_ =
-        il::loadIcon(":/icons/media/media-playback-start-symbolic.svg", il::IconMode::Light);
-    restartIconFs_ =
-        il::loadIcon(":/icons/media/media-playlist-repeat-symbolic.svg", il::IconMode::Light);
-    pauseIconFs_ =
-        il::loadIcon(":/icons/media/media-playback-pause-symbolic.svg", il::IconMode::Light);
-
-    restartButton_ = new AnimatedPushButton(tr("Start"));
-    restartButton_->setClickAnimation(ClickAnimation::None);
-    restartButton_->setToolTip(tr("Run the active contour."));
-    restartButton_->setIcon(startResumeIcon_);
-
-    togglePauseButton_ = new AnimatedPushButton(tr("Resume"));
-    togglePauseButton_->setTransitionEffect(TransitionEffect::Flip);
-    togglePauseButton_->setClickAnimation(ClickAnimation::None);
-    togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
-    togglePauseButton_->setIcon(pauseIcon_);
-
-    stepButton_ = new AnimatedPushButton(tr("Step"));
-    stepButton_->setClickAnimation(ClickAnimation::None);
-    stepButton_->setToolTip(tr("Advance the active contour by one iteration."));
-    stepButton_->setIcon(
-        il::loadIcon(QIcon::ThemeIcon::GoNext, ":/icons/actions/go-next-symbolic.svg"));
-    stepButton_->setAutoRepeat(true);
-    stepButton_->setAutoRepeatDelay(300);
-    stepButton_->setAutoRepeatInterval(100);
-
-    convergeButton_ = new AnimatedPushButton(tr("Converge"));
-    convergeButton_->setClickAnimation(ClickAnimation::None);
-    convergeButton_->setToolTip(tr("Run until completion without displaying intermediate steps."));
-    convergeButton_->setIcon(il::loadIcon(QIcon::ThemeIcon::MediaSeekForward,
-                                          ":/icons/media/media-seek-forward-symbolic.svg"));
-
-    const int w = AnimatedPushButton::recommendedWidth(
-        *restartButton_,
-        {tr("Start"), tr("Restart"), tr("Pause"), tr("Resume"), tr("Step"), tr("Converge")});
-
-    for (AnimatedPushButton* button :
-         {restartButton_, togglePauseButton_, stepButton_, convergeButton_})
-    {
-        button->setFixedWidth(w);
-        button->setEnabled(false); // until the worker is ready
-    }
+    runControls_ = new RunControls(this);
 
     configurationActions_ = new ConfigurationActionsWidget(this);
     captureWidget_ = new CaptureControlsWidget(this);
@@ -1022,10 +974,10 @@ void VolumeWindow::setupControlBar()
     controlLayout->setContentsMargins(8, 4, 8, 4);
     controlLayout->setSpacing(ui::kControlSpacing);
 
-    controlLayout->addWidget(restartButton_);
-    controlLayout->addWidget(togglePauseButton_);
-    controlLayout->addWidget(stepButton_);
-    controlLayout->addWidget(convergeButton_);
+    controlLayout->addWidget(runControls_->restartButton());
+    controlLayout->addWidget(runControls_->pauseButton());
+    controlLayout->addWidget(runControls_->stepButton());
+    controlLayout->addWidget(runControls_->convergeButton());
     controlLayout->addSpacing(3 * ui::kControlSpacing);
     controlLayout->addWidget(captureWidget_);
     controlLayout->addStretch();
@@ -1054,30 +1006,12 @@ void VolumeWindow::setupControlBar()
     // The buttons over a maximized view do the same as those of the control bar.
     focusControls_ = new FocusedViewControls(this);
 
-    auto* focusBar = focusControls_->bar();
+    runControls_->attachBar(focusControls_->bar());
 
-    focusBar->restartButton()->setIcon(startResumeIconFs_);
-    focusBar->pauseButton()->setIcon(pauseIconFs_);
-    focusBar->stepButton()->setIcon(
-        il::loadIcon(":/icons/actions/go-next-symbolic.svg", il::IconMode::Light));
-    focusBar->convergeButton()->setIcon(
-        il::loadIcon(":/icons/media/media-seek-forward-symbolic.svg", il::IconMode::Light));
-
-    for (AnimatedPushButton* button : {focusBar->restartButton(), focusBar->pauseButton(),
-                                       focusBar->stepButton(), focusBar->convergeButton()})
-        button->setEnabled(false); // until the worker is ready
-
-    const auto connectButtons = [this](AnimatedPushButton* button, AnimatedPushButton* focusButton,
-                                       void (VolumeController::*action)())
-    {
-        connect(button, &QPushButton::clicked, controller_, action);
-        connect(focusButton, &QPushButton::clicked, controller_, action);
-    };
-
-    connectButtons(restartButton_, focusBar->restartButton(), &VolumeController::restart);
-    connectButtons(togglePauseButton_, focusBar->pauseButton(), &VolumeController::togglePause);
-    connectButtons(stepButton_, focusBar->stepButton(), &VolumeController::step);
-    connectButtons(convergeButton_, focusBar->convergeButton(), &VolumeController::converge);
+    connect(runControls_, &RunControls::restartRequested, controller_, &VolumeController::restart);
+    connect(runControls_, &RunControls::pauseRequested, controller_, &VolumeController::togglePause);
+    connect(runControls_, &RunControls::stepRequested, controller_, &VolumeController::step);
+    connect(runControls_, &RunControls::convergeRequested, controller_, &VolumeController::converge);
 }
 
 void VolumeWindow::openSettingsDialog()
@@ -1119,75 +1053,6 @@ void VolumeWindow::openSettingsDialog()
             &ApplicationSettings::instance(), &ApplicationSettings::setVolumeComputeSettings);
 
     dialog->open();
-}
-
-void VolumeWindow::updateButtonState(WorkerState state)
-{
-    const bool enabled = state != WorkerState::Uninitialized && state != WorkerState::Initializing;
-
-    const bool pauseEnabled = state == WorkerState::Running || state == WorkerState::Suspended;
-
-    restartButton_->setEnabled(enabled);
-    stepButton_->setEnabled(enabled);
-    convergeButton_->setEnabled(enabled);
-    togglePauseButton_->setEnabled(pauseEnabled);
-
-    // The buttons over a maximized view have no text.
-    auto* focusBar = focusControls_->bar();
-
-    focusBar->restartButton()->setEnabled(enabled);
-    focusBar->stepButton()->setEnabled(enabled);
-    focusBar->convergeButton()->setEnabled(enabled);
-    focusBar->pauseButton()->setEnabled(pauseEnabled);
-
-    if (state == WorkerState::Ready)
-    {
-        restartButton_->setText(tr("Start"));
-        restartButton_->setToolTip(tr("Run the active contour."));
-    }
-    else if (state == WorkerState::Running || state == WorkerState::Suspended)
-    {
-        restartButton_->setText(tr("Restart"));
-        restartButton_->setToolTip(tr("Restart the active contour from its initial state."));
-    }
-
-    if (state == WorkerState::Running)
-    {
-        togglePauseButton_->setText(tr("Pause"));
-        togglePauseButton_->setToolTip(tr("Suspend execution and display the current state."));
-    }
-    else if (state == WorkerState::Suspended)
-    {
-        togglePauseButton_->setText(tr("Resume"));
-        togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
-    }
-}
-
-void VolumeWindow::updateButtonIcons(WorkerState state)
-{
-    auto* focusBar = focusControls_->bar();
-
-    if (state == WorkerState::Ready)
-    {
-        restartButton_->setIcon(startResumeIcon_);
-        focusBar->restartButton()->setIcon(startResumeIconFs_);
-    }
-    else if (state == WorkerState::Running || state == WorkerState::Suspended)
-    {
-        restartButton_->setIcon(restartIcon_);
-        focusBar->restartButton()->setIcon(restartIconFs_);
-    }
-
-    if (state == WorkerState::Running)
-    {
-        togglePauseButton_->setAnimatedIcon(pauseIcon_);
-        focusBar->pauseButton()->setAnimatedIcon(pauseIconFs_);
-    }
-    else if (state == WorkerState::Suspended)
-    {
-        togglePauseButton_->setAnimatedIcon(startResumeIcon_);
-        focusBar->pauseButton()->setAnimatedIcon(startResumeIconFs_);
-    }
 }
 
 namespace
@@ -1638,8 +1503,7 @@ void VolumeWindow::setupController()
                     statusBar()->currentMessage() == tr("Preparing the segmentation..."))
                     statusBar()->clearMessage();
 
-                updateButtonState(state);
-                updateButtonIcons(state);
+                runControls_->setState(state);
 #ifdef FLUVEL_ENABLE_VIDEO_EXPORT
                 followSegmentationState(state);
 #endif

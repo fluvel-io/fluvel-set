@@ -46,6 +46,7 @@ class CaptureControlsWidget;
 class ConfigurationActionsWidget;
 class ContrastControl;
 class FocusedViewControls;
+class RunControls;
 class MaskComparisonWindow;
 class RecentFilesMenu;
 class VolumeDisplayWidget;
@@ -160,12 +161,6 @@ private:
 
     /// Opens the dialog of the volume session settings.
     void openSettingsDialog();
-
-    /// Enables the buttons and sets their texts and tooltips according to the worker state.
-    void updateButtonState(WorkerState state);
-
-    /// Sets the icons of the buttons according to the worker state.
-    void updateButtonIcons(WorkerState state);
 
     /// Creates the controller of the session and shows what it sends.
     void setupController();
@@ -345,21 +340,11 @@ private:
     RecentFilesMenu* recentVolumes_{nullptr};
 
     ConfigurationActionsWidget* configurationActions_{nullptr};
-    AnimatedPushButton* restartButton_{nullptr};
-    AnimatedPushButton* togglePauseButton_{nullptr};
-    AnimatedPushButton* stepButton_{nullptr};
-    AnimatedPushButton* convergeButton_{nullptr};
+    /// The four buttons that drive the contour: the row of the control bar and the bar over a
+    /// maximized view.
+    RunControls* runControls_{nullptr};
 
-    QIcon startResumeIcon_;
-    QIcon restartIcon_;
-    QIcon pauseIcon_;
-
-    /// The same icons, light, for the buttons over a maximized view.
-    QIcon startResumeIconFs_;
-    QIcon restartIconFs_;
-    QIcon pauseIconFs_;
-
-    /// The four buttons shown over a maximized view.
+    /// The panel over a maximized view.
     FocusedViewControls* focusControls_{nullptr};
 };
 

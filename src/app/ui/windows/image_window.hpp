@@ -39,40 +39,6 @@ class QLabel;
 namespace fluvel
 {
 
-/**
- * @brief Set of control buttons associated with an active contour session.
- *
- * This structure groups together the UI controls used to drive the
- * active contour execution. It is used by both the standard toolbar
- * and the fullscreen control overlay.
- */
-struct ControlButtons
-{
-    QPushButton* restart{nullptr};
-    QPushButton* pause{nullptr};
-    QPushButton* step{nullptr};
-    QPushButton* converge{nullptr};
-};
-
-/**
- * @brief Visual presentation of a control button set.
- *
- * A control theme combines:
- * - the target buttons to update
- * - the icons to display
- * - presentation options such as text and tooltip visibility
- *
- * This allows the same update logic to be reused for both
- * the standard toolbar and the fullscreen overlay controls.
- */
-struct ControlTheme
-{
-    ControlButtons buttons;
-
-    bool showText{true};
-    bool showToolTips{true};
-};
-
 class SettingsDialog;
 class AboutDialog;
 class PreferencesDialog;
@@ -80,6 +46,7 @@ class PreferencesDialog;
 class ConfigurationActionsWidget;
 class DisplaySettingsWidget;
 class FullscreenImageControlBar;
+class RunControls;
 
 class CaptureController;
 class CaptureControlsWidget;
@@ -196,8 +163,6 @@ private:
     void leaveFullscreen();
 
     void positionFullscreenBar();
-    void updateButtonState(const ControlTheme& theme, WorkerState state);
-    void updateButtonIcons(WorkerState state);
     void onActivityDetected(const QPoint& pos);
     void onIdle();
 
@@ -218,23 +183,12 @@ private:
     QMenu* sessionMenu_{nullptr};
     QMenu* helpMenu_{nullptr};
 
-    AnimatedPushButton* restartButton_{nullptr};
-    AnimatedPushButton* togglePauseButton_{nullptr};
-    AnimatedPushButton* stepButton_{nullptr};
-    AnimatedPushButton* convergeButton_{nullptr};
-
     ConfigurationActionsWidget* configurationActions_{nullptr};
 
     QWidget* controlBar_{nullptr};
 
-    QIcon startResumeIcon_;
-    QIcon restartIcon_;
-    QIcon pauseIcon_;
-
-    /// Icons used by the fullscreen control bar.
-    QIcon startResumeIconFs_;
-    QIcon restartIconFs_;
-    QIcon pauseIconFs_;
+    /// The four buttons that drive the contour: the row of the window and the fullscreen bar.
+    RunControls* runControls_{nullptr};
 
     DisplaySettingsWidget* displayBar_{nullptr};
 
@@ -280,9 +234,6 @@ private:
 
     QPropertyAnimation* showAnimation_{nullptr};
     QPropertyAnimation* hideAnimation_{nullptr};
-
-    ControlTheme normalTheme_;
-    ControlTheme fullscreenTheme_;
 
     CaptureController* captureController_{nullptr};
 

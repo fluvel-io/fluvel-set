@@ -13,6 +13,7 @@
 #include "display_settings_widget.hpp"
 #include "fullscreen_image_control_bar.hpp"
 #include "icon_loader.hpp"
+#include "run_controls.hpp"
 
 #include "autofit_behavior.hpp"
 #include "drag_drop_behavior.hpp"
@@ -92,73 +93,7 @@ void ImageWindow::setupUi()
         resize(900, 600);
     }
 
-    startResumeIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackStart,
-                                    ":/icons/media/media-playback-start-symbolic.svg");
-    restartIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaylistRepeat,
-                                ":/icons/media/media-playlist-repeat-symbolic.svg");
-    pauseIcon_ = il::loadIcon(QIcon::ThemeIcon::MediaPlaybackPause,
-                              ":/icons/media/media-playback-pause-symbolic.svg");
-
-    startResumeIconFs_ =
-        il::loadIcon(":/icons/media/media-playback-start-symbolic.svg", il::IconMode::Light);
-    restartIconFs_ =
-        il::loadIcon(":/icons/media/media-playlist-repeat-symbolic.svg", il::IconMode::Light);
-    pauseIconFs_ =
-        il::loadIcon(":/icons/media/media-playback-pause-symbolic.svg", il::IconMode::Light);
-
-    restartButton_ = new AnimatedPushButton(tr("Start"));
-    restartButton_->setClickAnimation(ClickAnimation::None);
-    restartButton_->setToolTip(tr("Run the active contour."));
-    restartButton_->setIcon(startResumeIcon_);
-
-    togglePauseButton_ = new AnimatedPushButton(tr("Resume"));
-    togglePauseButton_->setTransitionEffect(TransitionEffect::Flip);
-    togglePauseButton_->setClickAnimation(ClickAnimation::None);
-
-    togglePauseButton_->setToolTip(tr("Resume the active contour execution."));
-    togglePauseButton_->setIcon(pauseIcon_);
-
-    stepButton_ = new AnimatedPushButton(tr("Step"));
-    stepButton_->setClickAnimation(ClickAnimation::None);
-    stepButton_->setToolTip(tr("Advance the active contour by one iteration."));
-
-    QIcon stepIcon = il::loadIcon(QIcon::ThemeIcon::GoNext, ":/icons/actions/go-next-symbolic.svg");
-    QIcon stepIconFs = il::loadIcon(":/icons/actions/go-next-symbolic.svg", il::IconMode::Light);
-
-    stepButton_->setIcon(stepIcon);
-
-    stepButton_->setAutoRepeat(true);
-    stepButton_->setAutoRepeatDelay(300);
-    stepButton_->setAutoRepeatInterval(100);
-
-    convergeButton_ = new AnimatedPushButton(tr("Converge"));
-    convergeButton_->setClickAnimation(ClickAnimation::None);
-    convergeButton_->setToolTip(tr("Run until completion without displaying intermediate steps."));
-
-    QIcon convergeIcon = il::loadIcon(QIcon::ThemeIcon::MediaSeekForward,
-                                      ":/icons/media/media-seek-forward-symbolic.svg");
-    QIcon convergeIconFs =
-        il::loadIcon(":/icons/media/media-seek-forward-symbolic.svg", il::IconMode::Light);
-
-    convergeButton_->setIcon(convergeIcon);
-
-    restartButton_->setEnabled(false);
-    togglePauseButton_->setEnabled(false);
-    stepButton_->setEnabled(false);
-    convergeButton_->setEnabled(false);
-
-    normalTheme_.buttons = {restartButton_, togglePauseButton_, stepButton_, convergeButton_};
-    normalTheme_.showText = true;
-    normalTheme_.showToolTips = true;
-
-    const int w = AnimatedPushButton::recommendedWidth(
-        *restartButton_,
-        {tr("Start"), tr("Restart"), tr("Pause"), tr("Resume"), tr("Step"), tr("Converge")});
-
-    restartButton_->setFixedWidth(w);
-    togglePauseButton_->setFixedWidth(w);
-    stepButton_->setFixedWidth(w);
-    convergeButton_->setFixedWidth(w);
+    runControls_ = new RunControls(this);
 
     configurationActions_ = new ConfigurationActionsWidget(this);
 
@@ -178,10 +113,10 @@ void ImageWindow::setupUi()
     controlLayout->setContentsMargins(8, 4, 8, 4);
     controlLayout->setSpacing(kControlSpacing);
 
-    controlLayout->addWidget(restartButton_);
-    controlLayout->addWidget(togglePauseButton_);
-    controlLayout->addWidget(stepButton_);
-    controlLayout->addWidget(convergeButton_);
+    controlLayout->addWidget(runControls_->restartButton());
+    controlLayout->addWidget(runControls_->pauseButton());
+    controlLayout->addWidget(runControls_->stepButton());
+    controlLayout->addWidget(runControls_->convergeButton());
     controlLayout->addSpacing(3 * kControlSpacing);
     controlLayout->addWidget(captureWidget_);
     controlLayout->addStretch();
@@ -208,16 +143,7 @@ void ImageWindow::setupUi()
 
     fullscreenBar_ = new FullscreenImageControlBar(imageViewer_);
 
-    fullscreenTheme_.buttons = {fullscreenBar_->restartButton(), fullscreenBar_->pauseButton(),
-                                fullscreenBar_->stepButton(), fullscreenBar_->convergeButton()};
-
-    fullscreenBar_->restartButton()->setIcon(startResumeIconFs_);
-    fullscreenBar_->pauseButton()->setIcon(pauseIconFs_);
-    fullscreenBar_->stepButton()->setIcon(stepIconFs);
-    fullscreenBar_->convergeButton()->setIcon(convergeIconFs);
-
-    fullscreenTheme_.showText = false;
-    fullscreenTheme_.showToolTips = false;
+    runControls_->attachBar(fullscreenBar_);
 
     fullscreenBar_->hide();
 
@@ -643,20 +569,6 @@ void ImageWindow::setupConnections()
                 updateWindowTitle();
             });
 
-    // fullscreen bar connections
-
-    connect(fullscreenBar_->restartButton(), &QPushButton::clicked, imageController_,
-            &ImageController::restart);
-
-    connect(fullscreenBar_->pauseButton(), &QPushButton::clicked, imageController_,
-            &ImageController::togglePause);
-
-    connect(fullscreenBar_->stepButton(), &QPushButton::clicked, imageController_,
-            &ImageController::step);
-
-    connect(fullscreenBar_->convergeButton(), &QPushButton::clicked, imageController_,
-            &ImageController::converge);
-
     connect(imageViewer_, &ImageViewerWidget::activityDetected, this,
             &ImageWindow::onActivityDetected);
 
@@ -780,16 +692,18 @@ void ImageWindow::setupUserActionsConnections()
 
     connect(aboutAct_, &QAction::triggered, aboutDialog_, &AboutDialog::show);
 
-    // ---   6 buttons   ---
+    // ---   Run buttons: the row and the fullscreen bar   ---
 
-    connect(restartButton_, &QPushButton::clicked, imageController_, &ImageController::restart);
+    connect(runControls_, &RunControls::restartRequested, imageController_,
+            &ImageController::restart);
 
-    connect(togglePauseButton_, &QPushButton::clicked, imageController_,
+    connect(runControls_, &RunControls::pauseRequested, imageController_,
             &ImageController::togglePause);
 
-    connect(stepButton_, &QPushButton::clicked, imageController_, &ImageController::step);
+    connect(runControls_, &RunControls::stepRequested, imageController_, &ImageController::step);
 
-    connect(convergeButton_, &QPushButton::clicked, imageController_, &ImageController::converge);
+    connect(runControls_, &RunControls::convergeRequested, imageController_,
+            &ImageController::converge);
 
     connect(configurationActions_, &ConfigurationActionsWidget::displayPanelToggled, displayBar_,
             &DisplaySettingsWidget::setPanelVisible);
@@ -949,9 +863,7 @@ void ImageWindow::updateWindowTitle()
 
 void ImageWindow::onStateChanged(WorkerState state)
 {
-    updateButtonState(normalTheme_, state);
-    updateButtonState(fullscreenTheme_, state);
-    updateButtonIcons(state);
+    runControls_->setState(state);
 }
 
 #if defined(FLUVEL_ENABLE_CAMERA_SOURCE) || defined(FLUVEL_ENABLE_MEDIA_SOURCE)
@@ -1074,118 +986,6 @@ void ImageWindow::positionFullscreenBar()
     const int y = imageViewer_->height() - size.height() - kBottomMargin;
 
     fullscreenBar_->move(x, y);
-}
-
-void ImageWindow::updateButtonState(const ControlTheme& theme, WorkerState state)
-{
-    const bool enabled =
-        (state != WorkerState::Uninitialized && state != WorkerState::Initializing);
-
-    const bool pauseEnabled = (state == WorkerState::Running || state == WorkerState::Suspended);
-
-    theme.buttons.restart->setEnabled(enabled);
-    theme.buttons.pause->setEnabled(pauseEnabled);
-    theme.buttons.step->setEnabled(enabled);
-    theme.buttons.converge->setEnabled(enabled);
-
-    auto setText = [&](QPushButton* button, const QString& text)
-    {
-        button->setText(theme.showText ? text : QString{});
-    };
-
-    auto setToolTip = [&](QPushButton* button, const QString& text)
-    {
-        button->setToolTip(theme.showToolTips ? text : QString{});
-    };
-
-    //
-    // Restart / Start
-    //
-
-    if (state == WorkerState::Running || state == WorkerState::Suspended)
-    {
-        setText(theme.buttons.restart, tr("Restart"));
-
-        setToolTip(theme.buttons.restart, tr("Restart the active contour from its initial state."));
-    }
-    else if (state == WorkerState::Ready)
-    {
-        setText(theme.buttons.restart, tr("Start"));
-
-        setToolTip(theme.buttons.restart, tr("Run the active contour."));
-    }
-
-    //
-    // Pause / Resume
-    //
-
-    if (state == WorkerState::Running)
-    {
-        setText(theme.buttons.pause, tr("Pause"));
-
-        setToolTip(theme.buttons.pause, tr("Suspend execution and display the current state."));
-    }
-    else if (state == WorkerState::Suspended)
-    {
-        setText(theme.buttons.pause, tr("Resume"));
-
-        setToolTip(theme.buttons.pause, tr("Resume the active contour execution."));
-    }
-
-    //
-    // Step
-    //
-
-    setText(theme.buttons.step, tr("Step"));
-
-    setToolTip(theme.buttons.step, tr("Advance the active contour by one iteration."));
-
-    //
-    // Converge
-    //
-
-    setText(theme.buttons.converge, tr("Converge"));
-
-    setToolTip(theme.buttons.converge,
-               tr("Run until completion without displaying intermediate steps."));
-}
-
-void ImageWindow::updateButtonIcons(WorkerState state)
-{
-    //
-    // Start / Restart
-    //
-    if (state == WorkerState::Ready)
-    {
-        restartButton_->setIcon(startResumeIcon_);
-        fullscreenBar_->restartButton()->setIcon(startResumeIconFs_);
-    }
-    else if (state == WorkerState::Running || state == WorkerState::Suspended)
-    {
-        restartButton_->setIcon(restartIcon_);
-        fullscreenBar_->restartButton()->setIcon(restartIconFs_);
-    }
-
-    //
-    // Pause / Resume
-    //
-
-    if (state == WorkerState::Running)
-    {
-        togglePauseButton_->setEnabled(true);
-        fullscreenBar_->pauseButton()->setEnabled(true);
-
-        togglePauseButton_->setAnimatedIcon(pauseIcon_);
-        fullscreenBar_->pauseButton()->setAnimatedIcon(pauseIconFs_);
-    }
-    else if (state == WorkerState::Suspended)
-    {
-        togglePauseButton_->setEnabled(true);
-        fullscreenBar_->pauseButton()->setEnabled(true);
-
-        togglePauseButton_->setAnimatedIcon(startResumeIcon_);
-        fullscreenBar_->pauseButton()->setAnimatedIcon(startResumeIconFs_);
-    }
 }
 
 void ImageWindow::onActivityDetected(const QPoint& pos)

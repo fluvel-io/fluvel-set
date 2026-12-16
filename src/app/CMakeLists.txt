@@ -216,6 +216,8 @@ set(app_widgets_src
     ${UI_COMP_DIR}/styled_slider.hpp
     ${UI_COMP_DIR}/fullscreen_image_control_bar.cpp
     ${UI_COMP_DIR}/fullscreen_image_control_bar.hpp
+    ${UI_COMP_DIR}/run_controls.cpp
+    ${UI_COMP_DIR}/run_controls.hpp
     ${UI_COMP_DIR}/animated_tab_widget.cpp
     ${UI_COMP_DIR}/animated_tab_widget.hpp
     ${UI_COMP_DIR}/clickable_label.cpp
