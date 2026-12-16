@@ -98,10 +98,14 @@ jobs:
     secrets: inherit
 
 
+  # The bundle for the Play Console is also built: it stays an artifact of the run (not
+  # attached to the release), to be downloaded from the page of the run.
   android:
     needs: validate-release
 
     uses: ./.github/workflows/android.yml
+    with:
+      playstore: true
     secrets: inherit
 
 
