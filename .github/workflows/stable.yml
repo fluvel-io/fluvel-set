@@ -109,6 +109,12 @@ jobs:
     secrets: inherit
 
 
+  # The Python wheels of the same version, attached to the same release.
+  wheels:
+    needs: validate-release
+    uses: ./.github/workflows/wheels.yml
+    secrets: inherit
+
   prepare:
     needs: [desktop, linux, deb, android]
     uses: ./.github/workflows/prepare-release.yml
@@ -126,7 +132,7 @@ jobs:
     secrets: inherit
 
   publish:
-    needs: [prepare, tests, app-tests]
+    needs: [prepare, wheels, tests, app-tests]
     runs-on: ubuntu-latest
 
     permissions:
@@ -183,6 +189,18 @@ jobs:
           name: prepared-release
           path: prepared
 
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: wheels-*
+          path: wheelhouse
+          merge-multiple: true
+
+      - name: Verify the wheels
+        run: .github/scripts/verify-wheels.sh
+
+      - name: Generate BUILD_INFO-python.txt
+        run: .github/scripts/generate-wheels-build-info.sh
+
       - name: Install gh
         run: |
           command -v gh || (apt update && apt install -y gh)
@@ -199,5 +217,7 @@ jobs:
             android/FluvelSet-android-arm64.apk \
             FluvelSet-android-ffmpeg-sources.tar.gz \
             prepared/BUILD_INFO.txt \
+            wheelhouse/*.whl \
+            BUILD_INFO-python.txt \
             --title "Fluvel Set ${GITHUB_REF_NAME#v}" \
             --notes-file "release-notes/${GITHUB_REF_NAME}.md"
