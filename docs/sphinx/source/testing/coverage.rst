@@ -143,6 +143,20 @@ What the automatic tests cover
        segmentation (size, scale) and the layers restyled when the settings change.
        The text of the statistics, the camera and media sources are not tested.
      - ``tests/app/test_video_controller.cpp``
+   * - Snapshot and recording controllers
+     - The snapshots: the state of the stream, the request passed to the window,
+       the name and the format of the file taken from the preferences (copied
+       when the snapshot is queued), the mask next to the image, a null image, a
+       folder that cannot be written, a full queue. The recordings, with a fake
+       exporter: the name and the extension from the preferences (codec, circular
+       mode, timestamp), the frames accepted only while recording, the states and
+       the signals relayed (started, finalized, warning, error, conversion,
+       statistics), the conversion and the buffer settings that reach the
+       recorder, the end of a recording when the stream goes away, and the
+       automatic recordings (on a new stream, on request, a request that waits for
+       the end of the previous recording, and that is cancelled).
+     - ``tests/app/test_snapshot_controller.cpp``,
+       ``test_recording_controller.cpp``
    * - Stream watchdog
      - When the detection of a lost stream is armed (a number of frames and a
        duration, both needed, limits included); the timeout without frame; a
