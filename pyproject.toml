@@ -45,6 +45,9 @@ bindings = [
     "pybind11>=2.13",
     "numpy>=1.23",
     "pytest>=8",
+    # Runs the scripts of examples/ in the tests (tests/python/test_examples.py). The headless
+    # package needs no graphic library: the tests show no window.
+    "opencv-python-headless",
 ]
 examples = [
     "numpy>=1.23",

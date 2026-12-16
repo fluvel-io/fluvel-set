@@ -51,4 +51,7 @@ jobs:
         run: cmake --build build-bindings
 
       - name: Run tests
+        env:
+          # The examples are tests too: a missing OpenCV is an error, not a skip.
+          FLUVEL_REQUIRE_EXAMPLES: "1"
         run: PYTHONPATH=build-bindings/python python -m pytest tests/python -q
