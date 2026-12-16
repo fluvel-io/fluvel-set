@@ -74,7 +74,9 @@ jobs:
       # which follows the convention of Debian. The release gives the name to latest.json.
       # GitHub changes the "~" of a development version into a ".", in the name of an
       # asset only: the file is given this name here, so that the name is the same everywhere.
+      # bash: the default shell of the steps in this container is sh, which has no arrays.
       - name: Prepare the release files
+        shell: bash
         run: |
           debs=(dist/*.deb)
 
