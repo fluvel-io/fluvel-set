@@ -239,7 +239,7 @@ void FrameViewItem::paint(QPainter* painter)
     painter->setRenderHint(QPainter::SmoothPixmapTransform, smoothScaling_);
     painter->drawImage(target, shownImage_);
 
-    for (const PointLayer& layer : layers_)
+    for (const PointLayer& layer : std::as_const(layers_))
     {
         if (layer.visible && !layer.points.isEmpty())
             drawLayer(painter, layer, target);

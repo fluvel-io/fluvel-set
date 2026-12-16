@@ -95,6 +95,9 @@ public:
 
     void paint(QPainter* painter) override;
 
+    /// The image and the contours shown, to save them.
+    [[nodiscard]] fluvel::DisplayFrame displayFrame() const;
+
 public slots:
     /// Show a frame; its layers replace the current ones unless it keeps them.
     void setDisplayFrame(const fluvel::DisplayFrame& frame);
@@ -104,9 +107,6 @@ public slots:
 
     /// Remove the image and the layers.
     void clear();
-
-    /// The image and the contours shown, to save them.
-    [[nodiscard]] DisplayFrame displayFrame() const;
 
 signals:
     void imageChanged();

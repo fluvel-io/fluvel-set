@@ -8,6 +8,7 @@
 #include <QStringList>
 
 #include <algorithm>
+#include <array>
 
 namespace fluvel
 {
@@ -21,9 +22,10 @@ constexpr int kMaxIterations = 200;
 constexpr int kMinDiskRadius = 1;
 constexpr int kMaxDiskRadius = 10;
 
-const QList<fluvel_ip::ColorSpaceOption> kColorSpaces{
-    fluvel_ip::ColorSpaceOption::RGB, fluvel_ip::ColorSpaceOption::YUV,
-    fluvel_ip::ColorSpaceOption::Lab, fluvel_ip::ColorSpaceOption::Luv};
+constexpr std::array kColorSpaces{fluvel_ip::ColorSpaceOption::RGB,
+                                  fluvel_ip::ColorSpaceOption::YUV,
+                                  fluvel_ip::ColorSpaceOption::Lab,
+                                  fluvel_ip::ColorSpaceOption::Luv};
 
 const VideoComputeConfig& compute()
 {
@@ -192,12 +194,14 @@ void VideoSettingsModel::setLambdaIn(int weight)
 
 int VideoSettingsModel::colorSpace() const
 {
-    return static_cast<int>(kColorSpaces.indexOf(compute().contourConfig.regionParams.colorSpace));
+    const auto it = std::ranges::find(kColorSpaces, compute().contourConfig.regionParams.colorSpace);
+
+    return it == kColorSpaces.end() ? -1 : static_cast<int>(it - kColorSpaces.begin());
 }
 
 void VideoSettingsModel::setColorSpace(int index)
 {
-    if (index < 0 || index >= kColorSpaces.size() || index == colorSpace())
+    if (index < 0 || index >= static_cast<int>(kColorSpaces.size()) || index == colorSpace())
         return;
 
     const fluvel_ip::ColorSpaceOption space = kColorSpaces[index];

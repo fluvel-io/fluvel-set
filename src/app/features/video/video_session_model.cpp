@@ -354,7 +354,9 @@ void VideoSessionModel::refreshCameras()
     int frontCount = 0;
     int rearCount = 0;
 
-    for (const QCameraDevice& device : QMediaDevices::videoInputs())
+    const QList<QCameraDevice> devices = QMediaDevices::videoInputs();
+
+    for (const QCameraDevice& device : devices)
     {
         if (device.id() == defaultDevice.id())
             defaultIndex = static_cast<int>(cameraIds_.size());
@@ -521,7 +523,9 @@ SourceConfig VideoSessionModel::sourceConfig() const
         config.type = SourceType::Camera;
         config.camera.deviceId = cameraIds_.value(cameraIndex_);
 
-        for (const QCameraDevice& device : QMediaDevices::videoInputs())
+        const QList<QCameraDevice> devices = QMediaDevices::videoInputs();
+
+        for (const QCameraDevice& device : devices)
         {
             if (device.id() != config.camera.deviceId)
                 continue;
