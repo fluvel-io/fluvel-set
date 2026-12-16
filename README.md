@@ -70,7 +70,7 @@ On Linux, three packages are provided:
   of 2026 or later). On older systems, use the Flatpak.
 - **Debian package** (`.deb`): built for Ubuntu 26.04, it takes Qt and the other
   libraries from the distribution. Install it with
-  `sudo apt install ./FluvelSet-linux-amd64.deb`.
+  `sudo apt install ./fluvel-set_*.deb`.
 
 ### Android
 
