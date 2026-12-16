@@ -634,6 +634,139 @@ def test_each_channel_is_filtered_like_a_gray_image(name, shape, radius):
     assert np.array_equal(out_rgba[..., 3], rgba[..., 3])
 
 
+# The result is rounded to 8 bits once, at the end: one level of difference is allowed with
+# the reference, which rounds the same way but may differ in the last bit of a double.
+DIFFUSION_TOLERANCE = 1
+
+# Amplitudes relative to kappa: a step much larger than kappa is an edge that is kept, a step
+# much smaller is smoothed.
+STRONG_STEP_IN_KAPPAS = 5
+WEAK_STEP_IN_KAPPAS = 0.1
+
+# The conduction functions of the model, as a function of the squared gradient over kappa^2.
+CONDUCTIONS = {
+    "Exponential": lambda value: np.exp(-value),
+    "Rational": lambda value: 1.0 / (1.0 + value),
+}
+
+# 4 neighbours at distance 1 and 4 diagonal ones at distance 2 (squared length, as in the model).
+DIFFUSION_NEIGHBOURS = [
+    (-1, -1, 2.0), (0, -1, 1.0), (1, -1, 2.0),
+    (-1, 0, 1.0), (1, 0, 1.0),
+    (-1, 1, 2.0), (0, 1, 1.0), (1, 1, 2.0),
+]  # fmt: skip
+
+
+def reference_diffusion(plane, conduction, iterations, lambda_, kappa):
+    """Perona-Malik with 8 neighbours, replicated borders, in double precision."""
+    height, width = plane.shape
+    current = plane.astype(np.float64)
+
+    for _ in range(iterations):
+        padded = np.pad(current, 1, mode="edge")
+        flux = np.zeros_like(current)
+
+        for dx, dy, distance in DIFFUSION_NEIGHBOURS:
+            neighbour = padded[1 + dy : 1 + dy + height, 1 + dx : 1 + dx + width]
+            nabla = neighbour - current
+
+            flux += CONDUCTIONS[conduction](nabla * nabla / (kappa * kappa)) * nabla / distance
+
+        current = current + lambda_ * flux
+
+    return np.floor(np.clip(current, 0.0, 255.0) + 0.5).astype(np.uint8)
+
+
+def diffusion_params(conduction="Exponential", **fields):
+    params = fluvel.AnisoParams()
+    params.conduction = getattr(fluvel.ConductionFunction, conduction)
+
+    for name, value in fields.items():
+        setattr(params, name, value)
+
+    return params
+
+
+def gentle_image(shape, channels, seed):
+    """An image whose gradients are within kappa: the diffusion changes it a lot."""
+    kappa = fluvel.AnisoParams().kappa
+    full = shape if channels is None else (*shape, channels)
+    base = np.random.default_rng(seed).integers(0, int(kappa), full)
+
+    return (base + int(kappa)).astype(np.uint8)
+
+
+@pytest.mark.parametrize("image_kind", ["gentle", "random"])
+@pytest.mark.parametrize("settings", [{}, {"iterations": 1}, {"iterations": 25}, {"lambda_": 0.05}, {"kappa": 8.0}])
+@pytest.mark.parametrize("conduction", CONDUCTIONS)
+@pytest.mark.parametrize("shape", [(1, 1), (1, 2), (2, 2), (3, 7), (8, 8), (30, 41)])
+def test_anisotropic_diffusion_matches_the_reference(shape, conduction, settings, image_kind):
+    image = gentle_image(shape, None, 18) if image_kind == "gentle" else random_image(shape, None, seed=18)
+    params = diffusion_params(conduction, **settings)
+
+    out = fluvel.anisotropic_diffusion(image, params)
+    expected = reference_diffusion(image, conduction, params.iterations, params.lambda_, params.kappa)
+
+    assert (np.abs(out.astype(int) - expected.astype(int)) <= DIFFUSION_TOLERANCE).all()
+
+
+@pytest.mark.parametrize("conduction", CONDUCTIONS)
+def test_anisotropic_diffusion_keeps_the_sum_of_the_intensities(conduction):
+    # The flux between two pixels is the same for both, and the replicated borders give none:
+    # only the final rounding to 8 bits changes the sum.
+    image = gentle_image((40, 50), None, 19)
+    params = diffusion_params(conduction)
+
+    out = fluvel.anisotropic_diffusion(image, params)
+
+    rounding_bound = 0.5 * image.size
+
+    assert abs(int(out.sum(dtype=np.int64)) - int(image.sum(dtype=np.int64))) <= rounding_bound
+
+
+@pytest.mark.parametrize("conduction", CONDUCTIONS)
+def test_anisotropic_diffusion_smooths_more_with_a_larger_kappa_and_more_iterations(conduction):
+    image = gentle_image((48, 48), None, 20)
+    default = fluvel.AnisoParams()
+
+    def spread(**fields):
+        out = fluvel.anisotropic_diffusion(image, diffusion_params(conduction, **fields))
+        return out.astype(np.float64).var()
+
+    assert spread(kappa=default.kappa * 4) < spread(kappa=default.kappa / 4)
+    assert spread(iterations=default.iterations * 4) < spread(iterations=1)
+    assert spread(iterations=1) < image.astype(np.float64).var()
+
+
+def step_image(low, high, shape=(16, 24)):
+    image = np.full(shape, low, np.uint8)
+    image[:, shape[1] // 2 :] = high
+
+    return image
+
+
+@pytest.mark.parametrize("conduction", CONDUCTIONS)
+def test_anisotropic_diffusion_keeps_a_strong_edge_and_smooths_a_weak_one(conduction):
+    kappa = fluvel.AnisoParams().kappa
+    low = 60
+
+    strong = step_image(low, low + int(STRONG_STEP_IN_KAPPAS * kappa))
+    weak = step_image(low, low + max(1, int(WEAK_STEP_IN_KAPPAS * kappa)))
+
+    params = diffusion_params(conduction)
+
+    out_strong = fluvel.anisotropic_diffusion(strong, params)
+    out_weak = fluvel.anisotropic_diffusion(weak, params)
+
+    # Rational conduction lets a little through, even for a large gradient: compare the jump.
+    jump_strong = int(out_strong[0, -1]) - int(out_strong[0, 0])
+    jump_weak = int(out_weak[0, -1]) - int(out_weak[0, 0])
+
+    assert jump_strong == int(strong[0, -1]) - int(strong[0, 0])
+    assert jump_weak <= int(weak[0, -1]) - int(weak[0, 0])
+    assert not np.array_equal(out_weak, weak)
+
+
 @pytest.mark.parametrize("shape", [(1, 1), (2, 2), (3, 7), (30, 41)])
 def test_anisotropic_diffusion_filters_each_channel_like_a_gray_image(shape):
     rng = np.random.default_rng(13)
