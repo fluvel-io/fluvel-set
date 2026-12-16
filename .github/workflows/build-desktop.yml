@@ -252,14 +252,17 @@ jobs:
   # MACOS BUILD
   # =========================
   macos:
-    runs-on: macos-26
+    runs-on: macos-15
 
     steps:
       - uses: actions/checkout@v5
 
+      # The image of macOS 15 does not have the same Xcode as the one of macOS 26:
+      # the newest Xcode 26 it has is taken.
       - name: Select Xcode
         run: |
-          sudo xcode-select -s "/Applications/Xcode_26.5.app"
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE"
           xcodebuild -version
 
       - name: Compute version
@@ -289,7 +292,7 @@ jobs:
 
           cmake --fresh -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
             -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}" \
             \
             -DFLUVEL_BUILD_APP=ON \
