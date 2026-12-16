@@ -130,6 +130,8 @@ Fullscreen Controls
 
 .. doxygenfile:: fullscreen_image_control_bar.hpp
 
+.. doxygenfile:: run_controls.hpp
+
 .. doxygenfile:: fullscreen_video_control_bar.hpp
 
 .. doxygenfile:: resume_prompt_widget.hpp
