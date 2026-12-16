@@ -3,7 +3,7 @@
 
 name: Android APK
 
-# Run by hand, or called by another workflow. It is not part of the "latest" release.
+# Run by hand, or called by the release workflows (latest and stable).
 # The APK is always built; the box adds the bundle (AAB) that the Play Store takes.
 on:
   workflow_dispatch:
@@ -48,7 +48,11 @@ jobs:
       - name: Compute version
         shell: bash
         run: |
-          echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+              echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+              echo "VERSION=dev-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          fi
 
           # The Play Store wants a greater number for each upload.
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
