@@ -127,6 +127,20 @@ jobs:
           python3 -I "$GITHUB_WORKSPACE/.kde-ci/android_ffmpeg.py" \
             "$RUNNER_TEMP/CraftRoot/etc/blueprints/locations/craft-blueprints-kde/libs"
 
+      # The libraries of Gradle (the Android Gradle plugin and what it needs, a few hundred
+      # files) come from Maven Central, which answers 429 (too many requests) to the runners
+      # of GitHub from time to time. Kept in a cache, they are downloaded once.
+      - name: Keep the Gradle libraries
+        shell: bash
+        run: echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle" >> "$GITHUB_ENV"
+
+      - name: Cache the Gradle libraries
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/gradle
+          key: gradle-android-${{ env.CRAFT_CACHE_VERSION }}-${{ hashFiles('.kde-ci/craft/*.py') }}
+          restore-keys: gradle-android-${{ env.CRAFT_CACHE_VERSION }}-
+
       - name: Build the APK
         shell: bash
         run: |
@@ -138,9 +152,22 @@ jobs:
             --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
             fluvel-set
 
-          time craft $CRAFT_FFMPEG_OPTIONS --no-cache \
-            --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
-            fluvel-set
+          # The package is made by Gradle, which downloads its libraries: when the server
+          # refuses, try again after a pause (the compilation done is kept).
+          for attempt in 1 2 3; do
+              if time craft $CRAFT_FFMPEG_OPTIONS --no-cache \
+                  --options fluvel-set.srcDir="$GITHUB_WORKSPACE" \
+                  fluvel-set; then
+                  exit 0
+              fi
+
+              if [ "$attempt" -lt 3 ]; then
+                  echo "::warning::The build failed (attempt $attempt of 3): trying again in 2 minutes."
+                  sleep 120
+              fi
+          done
+
+          exit 1
 
       - name: Check FFmpeg in the APK
         shell: bash
