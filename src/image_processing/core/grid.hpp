@@ -281,6 +281,8 @@ public:
      */
     size_t offset(const Offset<N>& coordinates) const noexcept
     {
+        // NOLINTBEGIN(bugprone-branch-clone): the branches of "if constexpr" are not clones; in an
+        // instantiation, the ones that are not taken are empty.
         // The 2D and 3D cases are written out: they are the ones used in the inner loops.
         if constexpr (N == 2)
         {
@@ -306,6 +308,7 @@ public:
 
             return result;
         }
+        // NOLINTEND(bugprone-branch-clone)
     }
 
     template <typename... Ints>
@@ -320,6 +323,8 @@ public:
      */
     bool valid(const Offset<N>& coordinates) const noexcept
     {
+        // NOLINTBEGIN(bugprone-branch-clone): the branches of "if constexpr" are not clones; in an
+        // instantiation, the ones that are not taken are empty.
         // The 2D and 3D cases are written out, like in offset().
         if constexpr (N == 2)
         {
@@ -343,6 +348,7 @@ public:
 
             return true;
         }
+        // NOLINTEND(bugprone-branch-clone)
     }
 
     bool valid(int x, int y) const noexcept

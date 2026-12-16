@@ -41,7 +41,7 @@ bool is30fps(float fps)
 
 int findBestFormatIndex(const QList<QCameraFormat>& formats)
 {
-    constexpr qint64 kWantedPixels{640 * 480};
+    constexpr qint64 kWantedPixels{qint64{640} * 480};
 
     // The lower, the better: the size first, then the shape, the frame rate and the pixel
     // format.

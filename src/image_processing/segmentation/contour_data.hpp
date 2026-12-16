@@ -97,6 +97,7 @@ public:
      * @param phiHeight Height of the domain.
      * @param connectivity Neighborhood connectivity (4 or 8).
      */
+    // NOLINTNEXTLINE(readability-identifier-naming): false positive, ContourPointsND is a type.
     ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary, int phiWidth,
                   int phiHeight, Connectivity connectivity = Connectivity::Four)
         requires(N == 2);
@@ -109,6 +110,7 @@ public:
      * @param extents Size of the domain along each axis.
      * @param connectivity Neighborhood connectivity.
      */
+    // NOLINTNEXTLINE(readability-identifier-naming): false positive, ContourPointsND is a type.
     ContourDataND(ContourPointsND<N> outerBoundary, ContourPointsND<N> innerBoundary,
                   const Offset<N>& extents, Connectivity connectivity = Connectivity::Four);
 

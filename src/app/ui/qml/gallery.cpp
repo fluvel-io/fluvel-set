@@ -39,6 +39,7 @@ QString stagingDirectory()
 #endif
 }
 
+// NOLINTNEXTLINE(performance-unnecessary-value-param): "done" is moved into the callback on iOS.
 void add(const QString& filePath, QObject* context, std::function<void(bool)> done)
 {
 #if defined(Q_OS_ANDROID)
