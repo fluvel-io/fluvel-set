@@ -88,6 +88,20 @@ What the automatic tests cover
        speed of a run.
      - ``tests/app/test_image_processing_worker.cpp``,
        ``test_volume_processing_worker.cpp``
+   * - Video recorder
+     - The states and the signals of a recording; that every frame is encoded in
+       order and that the frames sent after the stop are refused; the errors
+       (a file that cannot be opened, a frame that cannot be encoded, a file
+       that cannot be closed, an invalid frame, a change of size); the buffer
+       between the camera and the encoder (full: the recording stops, or the
+       oldest frames are discarded; frames that wait on disk come back intact);
+       the statistics; the circular mode (segments, old ones removed, a new
+       segment when the size changes, a segment that cannot be opened); the
+       conversion to standard MP4 (once, at the end, only when asked, a failure
+       is a warning); the destruction while it records. The encoder is a fake:
+       what FFmpeg writes is not tested.
+     - ``tests/app/test_video_recorder_worker.cpp``,
+       ``fake_video_exporter.cpp``
    * - Settings kept for a file
      - The keys, the entries, what is kept and what is dropped (oldest entries,
        empty values).
@@ -119,8 +133,9 @@ What has no automatic test
      - Zoom, pan, the contour drawn at any zoom, the overlay of statistics, the
        mirror, fullscreen.
    * - Video
-     - Camera, media files, network streams and their history, recording, the
-       snapshot, the export, the hardware decoding, the performance.
+     - Camera, media files, network streams and their history, the processing
+       thread of the frames, the snapshot, the encoding itself (FFmpeg: codecs,
+       files that play), the hardware decoding, the performance.
    * - Volume views and 3D
      - Slices, the cursor, the maximized view, the 3D rendering.
    * - Translations
