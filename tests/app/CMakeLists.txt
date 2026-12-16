@@ -66,6 +66,24 @@ fluvel_add_app_test(test_image_processing_worker
         FLUVEL_USE_QT
 )
 
+# The recorder of the video session, with a fake exporter in place of video_exporter.cpp (the
+# encoding is FFmpeg's, not tested here): see tests/app/fake_video_exporter.hpp.
+fluvel_add_app_test(test_video_recorder_worker
+    SOURCES
+        ${APP_DIR}/core/frame_clock.cpp
+        ${APP_DIR}/core/recording_session.cpp
+        ${APP_DIR}/core/video_frame_buffer.cpp
+        ${APP_DIR}/core/video_frame_spool.cpp
+        ${APP_DIR}/core/video_recorder_worker.cpp
+        ${APP_DIR}/media/video_exporter_utils.cpp
+        fake_video_exporter.cpp
+    LIBRARIES
+        fluvel::image_processing
+        Qt6::Gui
+    INCLUDES
+        ${APP_DIR}/media
+)
+
 fluvel_add_app_test(test_mask_comparison_controller
     SOURCES
         ${APP_DIR}/core/mask_comparison_controller.cpp
