@@ -16,8 +16,8 @@ CameraPermission::CameraPermission(QObject* parent)
 {
 }
 
-// NOLINTNEXTLINE(performance-unnecessary-value-param): the callback is copied into the request on
-// mobile, where it is answered later.
+// The callback is copied into the request on mobile, where it is answered later.
+// NOLINTNEXTLINE(performance-unnecessary-value-param)
 void CameraPermission::request(std::function<void(bool granted)> callback)
 {
 #if defined(FLUVEL_PLATFORM_MOBILE)
