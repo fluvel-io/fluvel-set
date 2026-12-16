@@ -13,8 +13,6 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-#include <cmath>
-
 using namespace fluvel;
 namespace fields = fluvel::volume_store_fields;
 
