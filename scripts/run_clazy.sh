@@ -4,6 +4,7 @@
 #
 # Run Clazy (Qt specific static analysis) on every .cpp file of src/.
 # The checks are chosen in scripts/clazy.conf.
+# Two passes, one for each interface (Widgets, then QML): see analysis_passes.sh.
 #
 # Usage:
 #   scripts/run_clazy.sh                 # all files
@@ -16,8 +17,8 @@
 #   JOBS            number of parallel jobs (default: number of CPU cores)
 #   CLAZY_CHECKS    overrides the checks of scripts/clazy.conf
 #
-# The compilation database is shared with scripts/run_clang_tidy.sh
-# (build-clang-tidy/). It is created here only if it does not exist yet.
+# The compilation databases are shared with scripts/run_clang_tidy.sh (build-clang-tidy/ and
+# build-clang-tidy-qml/). They are created here only if they do not exist yet.
 # The full report is written to build-clang-tidy/clazy.log.
 # The compiler warning -Wfloat-equal is switched off here: clazy ignores NOLINT, and
 # scripts/run_clang_tidy.sh already reports it, with the exact comparisons explained.
@@ -39,6 +40,7 @@ set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
 fluvel_find_qt
 
 BUILD_DIR="${PROJECT_ROOT}/build-clang-tidy"
+QML_BUILD_DIR="${PROJECT_ROOT}/build-clang-tidy-qml"
 CLAZY="${CLAZY:-$HOME/Qt/Tools/QtCreator/libexec/qtcreator/clang/bin/clazy-standalone}"
 JOBS="${JOBS:-$(nproc)}"
 LOG_FILE="${BUILD_DIR}/clazy.log"
@@ -63,16 +65,16 @@ echo "🧪 Checks: ${CLAZY_CHECKS}"
 # CONFIGURE (only if needed)
 #######################################
 
+source "${SCRIPT_DIR}/analysis_passes.sh"
+
 if [ ! -f "${BUILD_DIR}/compile_commands.json" ]; then
     echo "⚙️  Configuring ${BUILD_DIR}..."
-    cmake \
-        -S "${PROJECT_ROOT}" \
-        -B "${BUILD_DIR}" \
-        -DCMAKE_BUILD_TYPE=Debug \
-        -DCMAKE_PREFIX_PATH="${QT_PATH}" \
-        -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-        -DFLUVEL_BUILD_APP=ON \
-        -DFLUVEL_BUILD_BIND=ON
+    fluvel_configure_pass "${BUILD_DIR}" OFF
+fi
+
+if [ ! -f "${QML_BUILD_DIR}/compile_commands.json" ]; then
+    echo "⚙️  Configuring ${QML_BUILD_DIR}..."
+    fluvel_configure_pass "${QML_BUILD_DIR}" ON
 fi
 
 #######################################
@@ -93,23 +95,40 @@ fi
 # RUN CLAZY
 #######################################
 
-echo "🔍 Running clazy on ${#FILES[@]} file(s) with ${JOBS} job(s)..."
+fluvel_split_files "${BUILD_DIR}" "${QML_BUILD_DIR}" "${FILES[@]}"
+
+if [ "${SKIPPED_FILES}" -gt 0 ]; then
+    echo "ℹ️  ${SKIPPED_FILES} file(s) skipped: built by neither interface."
+fi
+
+echo "🔍 Running clazy on ${#WIDGETS_FILES[@]} Widgets file(s) and ${#QML_FILES[@]} QML file(s) with ${JOBS} job(s)..."
 
 OUT_DIR="$(mktemp -d)"
 trap 'rm -rf "${OUT_DIR}"' EXIT
 
-export CLAZY BUILD_DIR OUT_DIR CLAZY_CHECKS CLAZY_IGNORE_DIRS PROJECT_ROOT
+export CLAZY OUT_DIR CLAZY_CHECKS CLAZY_IGNORE_DIRS PROJECT_ROOT
 
-# One output file per source, so parallel runs never mix their messages.
-printf '%s\0' "${FILES[@]}" |
-    xargs -0 -P "${JOBS}" -I {} bash -c '
-        file="$1"
-        out="${OUT_DIR}/$(printf "%s" "${file}" | md5sum | cut -d" " -f1).txt"
-        "${CLAZY}" -p "${BUILD_DIR}" --checks="${CLAZY_CHECKS}" \
-            --extra-arg=-Wno-float-equal \
-            --ignore-dirs="${CLAZY_IGNORE_DIRS}" \
-            --header-filter="${PROJECT_ROOT}/src/" "${file}" > "${out}" 2>&1 || true
-    ' _ {}
+# Runs clazy on the files given after the build folder.
+run_pass() {
+    local build_dir="$1"
+    shift
+
+    [ "$#" -gt 0 ] || return 0
+
+    # One output file per source, so parallel runs never mix their messages.
+    printf '%s\0' "$@" |
+        PASS_DIR="${build_dir}" xargs -0 -P "${JOBS}" -I {} bash -c '
+            file="$1"
+            out="${OUT_DIR}/$(printf "%s" "${file}" | md5sum | cut -d" " -f1).txt"
+            "${CLAZY}" -p "${PASS_DIR}" --checks="${CLAZY_CHECKS}" \
+                --extra-arg=-Wno-float-equal \
+                --ignore-dirs="${CLAZY_IGNORE_DIRS}" \
+                --header-filter="${PROJECT_ROOT}/src/" "${file}" > "${out}" 2>&1 || true
+        ' _ {}
+}
+
+run_pass "${BUILD_DIR}" "${WIDGETS_FILES[@]+"${WIDGETS_FILES[@]}"}"
+run_pass "${QML_BUILD_DIR}" "${QML_FILES[@]+"${QML_FILES[@]}"}"
 
 #######################################
 # REPORT

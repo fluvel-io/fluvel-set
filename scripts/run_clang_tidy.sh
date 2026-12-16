@@ -3,6 +3,7 @@
 # Copyright (C) 2010-2026 Fabien Bessy
 #
 # Run clang-tidy on every .cpp file of src/ with the rules of .clang-tidy.
+# Two passes, one for each interface (Widgets, then QML): see analysis_passes.sh.
 #
 # Usage:
 #   scripts/run_clang_tidy.sh                 # all files
@@ -14,7 +15,8 @@
 #   CLANG_TIDY   clang-tidy executable (default: the one found in PATH)
 #   JOBS         number of parallel jobs (default: number of CPU cores)
 #
-# The full report is written to build-clang-tidy/clang-tidy.log.
+# The full report is written to build-clang-tidy/clang-tidy.log (build-clang-tidy-qml/ holds
+# the compilation database of the QML pass).
 # The exit code is 0 when nothing is reported, 1 otherwise.
 
 set -euo pipefail
@@ -33,6 +35,7 @@ set -- "${FLUVEL_ARGS[@]+"${FLUVEL_ARGS[@]}"}"
 fluvel_find_qt
 
 BUILD_DIR="${PROJECT_ROOT}/build-clang-tidy"
+QML_BUILD_DIR="${PROJECT_ROOT}/build-clang-tidy-qml"
 CLANG_TIDY="${CLANG_TIDY:-clang-tidy}"
 JOBS="${JOBS:-$(nproc)}"
 LOG_FILE="${BUILD_DIR}/clang-tidy.log"
@@ -50,17 +53,13 @@ echo "🔧 Using $(command -v "${CLANG_TIDY}")"
 # CONFIGURE (idempotent)
 #######################################
 
-echo "🧹 Cleaning ${BUILD_DIR}..."
-rm -rf "${BUILD_DIR}"
+source "${SCRIPT_DIR}/analysis_passes.sh"
 
-cmake \
-    -S "${PROJECT_ROOT}" \
-    -B "${BUILD_DIR}" \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DCMAKE_PREFIX_PATH="${QT_PATH}" \
-    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-    -DFLUVEL_BUILD_APP=ON \
-    -DFLUVEL_BUILD_BIND=ON
+echo "🧹 Cleaning ${BUILD_DIR} and ${QML_BUILD_DIR}..."
+rm -rf "${BUILD_DIR}" "${QML_BUILD_DIR}"
+
+fluvel_configure_pass "${BUILD_DIR}" OFF
+fluvel_configure_pass "${QML_BUILD_DIR}" ON
 
 #######################################
 # SELECT FILES
@@ -77,42 +76,41 @@ else
     done < <(find "${PROJECT_ROOT}/src" -name "*.cpp" -print0 | sort -z)
 fi
 
-# A file that is not in the compilation database is not built by this configuration (the QML
-# interface and the Widgets interface exclude each other): clang-tidy would guess its options
-# from another file and report false errors such as a header that is not found.
-KEPT=()
-SKIPPED=0
-for file in "${FILES[@]}"; do
-    if grep -qF "\"${file}\"" "${BUILD_DIR}/compile_commands.json"; then
-        KEPT+=("${file}")
-    else
-        SKIPPED=$((SKIPPED + 1))
-    fi
-done
-FILES=("${KEPT[@]}")
+fluvel_split_files "${BUILD_DIR}" "${QML_BUILD_DIR}" "${FILES[@]}"
 
-if [ "${SKIPPED}" -gt 0 ]; then
-    echo "ℹ️  ${SKIPPED} file(s) skipped: not built by this configuration (QML or Widgets only)."
+if [ "${SKIPPED_FILES}" -gt 0 ]; then
+    echo "ℹ️  ${SKIPPED_FILES} file(s) skipped: built by neither interface."
 fi
 
 #######################################
 # RUN CLANG-TIDY
 #######################################
 
-echo "🔍 Running clang-tidy on ${#FILES[@]} file(s) with ${JOBS} job(s)..."
+echo "🔍 Running clang-tidy on ${#WIDGETS_FILES[@]} Widgets file(s) and ${#QML_FILES[@]} QML file(s) with ${JOBS} job(s)..."
 
 OUT_DIR="$(mktemp -d)"
 trap 'rm -rf "${OUT_DIR}"' EXIT
 
-export CLANG_TIDY BUILD_DIR OUT_DIR
+export CLANG_TIDY OUT_DIR
 
-# One output file per source, so parallel runs never mix their messages.
-printf '%s\0' "${FILES[@]}" |
-    xargs -0 -P "${JOBS}" -I {} bash -c '
-        file="$1"
-        out="${OUT_DIR}/$(printf "%s" "${file}" | md5sum | cut -d" " -f1).txt"
-        "${CLANG_TIDY}" --quiet -p "${BUILD_DIR}" "${file}" > "${out}" 2>&1 || true
-    ' _ {}
+# Runs clang-tidy on the files given after the build folder.
+run_pass() {
+    local build_dir="$1"
+    shift
+
+    [ "$#" -gt 0 ] || return 0
+
+    # One output file per source, so parallel runs never mix their messages.
+    printf '%s\0' "$@" |
+        PASS_DIR="${build_dir}" xargs -0 -P "${JOBS}" -I {} bash -c '
+            file="$1"
+            out="${OUT_DIR}/$(printf "%s" "${file}" | md5sum | cut -d" " -f1).txt"
+            "${CLANG_TIDY}" --quiet -p "${PASS_DIR}" "${file}" > "${out}" 2>&1 || true
+        ' _ {}
+}
+
+run_pass "${BUILD_DIR}" "${WIDGETS_FILES[@]+"${WIDGETS_FILES[@]}"}"
+run_pass "${QML_BUILD_DIR}" "${QML_FILES[@]+"${QML_FILES[@]}"}"
 
 #######################################
 # REPORT
