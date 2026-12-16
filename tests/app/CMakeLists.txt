@@ -40,7 +40,11 @@ function(fluvel_add_app_test name)
     target_compile_definitions(${name} PRIVATE ${ARG_DEFINITIONS})
     target_link_libraries(${name} PRIVATE Qt6::Core Qt6::Test ${ARG_LIBRARIES})
 
-    add_test(NAME ${name} COMMAND ${name})
+    # The result is also written as a JUnit report (one test case per test function and data row),
+    # which the CI turns into a summary of what was tested. The text stays on the standard output.
+    add_test(NAME ${name} COMMAND ${name}
+        -o -,txt
+        -o ${CMAKE_CURRENT_BINARY_DIR}/${name}.xml,junitxml)
 
     # No display is needed: the tests that use Qt GUI classes run without one too.
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

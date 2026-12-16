@@ -58,3 +58,16 @@ jobs:
               rm -rf build-app-tests
               FLUVEL_TEST_CMAKE_ARGS="-DQt6_DIR=$Qt6_DIR" scripts/test_app.sh
             '
+
+      # What was tested is written on the page of the run (one report per test program).
+      - name: Summary of the tests
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Application tests (Debug)" build-app-tests/tests/app >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: test-results-app
+          path: build-app-tests/tests/app/*.xml
+          retention-days: 7
+          if-no-files-found: ignore

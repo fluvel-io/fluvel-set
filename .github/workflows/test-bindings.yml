@@ -54,4 +54,19 @@ jobs:
         env:
           # The examples are tests too: a missing OpenCV is an error, not a skip.
           FLUVEL_REQUIRE_EXAMPLES: "1"
-        run: PYTHONPATH=build-bindings/python python -m pytest tests/python -q
+        run: |
+          PYTHONPATH=build-bindings/python python -m pytest tests/python -q -ra \
+            --junitxml=test-results/bindings.xml
+
+      # What was tested is written on the page of the run, and the reports are kept.
+      - name: Summary of the tests
+        if: always()
+        run: python .github/scripts/test-summary.py "Python bindings tests (Debug)" test-results >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: test-results-bindings
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore
