@@ -3,16 +3,22 @@
 
 name: Build Debian Package
 
-# Run by hand (Actions tab): builds a .deb for Ubuntu 26.04 with
-# scripts/build_deb.sh in an Ubuntu 26.04 container, so that its development
-# packages are not needed on a development machine. The .deb is given as an
-# artifact; it is made for this version of Ubuntu only (the packages it depends
-# on have other names or versions elsewhere).
+# Run by hand (Actions tab) or called by the release workflows: builds a .deb for
+# Ubuntu 26.04 with scripts/build_deb.sh in an Ubuntu 26.04 container, so that its
+# development packages are not needed on a development machine. The .deb is given as
+# an artifact, with its checksum and the commit it was built from; it is made for this
+# version of Ubuntu only (the packages it depends on have other names or versions
+# elsewhere).
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version shown by the application (empty for dev-<commit>)
+        description: Version shown by the application (empty for the tag, or dev-<commit>)
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      version:
         type: string
         default: ''
 
@@ -36,14 +42,23 @@ jobs:
 
       - uses: actions/checkout@v5
 
+      # The version asked for; else the one of the tag; else the script takes dev-<commit>.
       - name: Build the package
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
           options=(--install-deps --origin "GitHub Actions")
 
-          if [ -n "${{ inputs.version }}" ]; then
-            options+=(--version "${{ inputs.version }}")
+          version="$VERSION_INPUT"
+
+          if [ -z "$version" ] && [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          fi
+
+          if [ -n "$version" ]; then
+            options+=(--version "$version")
           fi
 
           scripts/build_deb.sh "${options[@]}"
@@ -55,7 +70,25 @@ jobs:
             dpkg-deb --info "$deb"
           done
 
+      # The name of the file does not carry the version, so that the download page has one
+      # link that does not change.
+      - name: Name the package for the release
+        run: |
+          debs=(dist/*.deb)
+
+          if [ "${#debs[@]}" -ne 1 ]; then
+            echo "ERROR: one package expected in dist/, found ${#debs[@]}"
+            exit 1
+          fi
+
+          mkdir release
+          cp "${debs[0]}" release/FluvelSet-linux-amd64.deb
+
+          cd release
+          sha256sum FluvelSet-linux-amd64.deb > FluvelSet-linux-amd64.deb.sha256
+          echo "${GITHUB_SHA}" > commit-linux-deb.txt
+
       - uses: actions/upload-artifact@v6
         with:
-          name: fluvel-set-deb-ubuntu-26.04
-          path: dist/*.deb
+          name: linux-deb
+          path: release/*
