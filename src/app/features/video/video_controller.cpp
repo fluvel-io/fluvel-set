@@ -367,73 +367,79 @@ bool VideoController::hasActiveSource() const
 void VideoController::createSources()
 {
 #ifdef FLUVEL_ENABLE_CAMERA_SOURCE
-    sources_.append(new CameraVideoSource(this));
+    addSource(new CameraVideoSource(this));
 #endif
 
 #ifdef FLUVEL_ENABLE_MEDIA_SOURCE
-    sources_.append(new MediaVideoSource(this));
+    addSource(new MediaVideoSource(this));
 #endif
+}
 
-    for (VideoSource* source : std::as_const(sources_))
-    {
-        // One sink per source. Shared, Qt detaches the capture session of the camera from
-        // it when the media player takes it, and on Android the camera then stays black
-        // once attached again.
-        auto* sink = new QVideoSink(source);
-        source->setVideoSink(sink);
+void VideoController::addSource(VideoSource* source)
+{
+    if (!source)
+        return;
 
-        // Direct: the thread which emits a frame marks it with the number of the stream,
-        // before it waits in the queue of the thread of the controller. A camera keeps its
-        // sink from one stream to the next, and a frame queued before a restart would
-        // otherwise be taken for a new one.
-        connect(
-            sink, &QVideoSink::videoFrameChanged, this,
-            [this](const QVideoFrame& frame)
+    source->setParent(this);
+    sources_.append(source);
+
+    // One sink per source. Shared, Qt detaches the capture session of the camera from
+    // it when the media player takes it, and on Android the camera then stays black
+    // once attached again.
+    auto* sink = new QVideoSink(source);
+    source->setVideoSink(sink);
+
+    // Direct: the thread which emits a frame marks it with the number of the stream,
+    // before it waits in the queue of the thread of the controller. A camera keeps its
+    // sink from one stream to the next, and a frame queued before a restart would
+    // otherwise be taken for a new one.
+    connect(
+        sink, &QVideoSink::videoFrameChanged, this,
+        [this](const QVideoFrame& frame)
+        {
+            const uint32_t streamId = streamId_;
+
+            // Called at once from the thread of the controller, queued from another one.
+            QMetaObject::invokeMethod(this,
+                                      [this, frame, streamId]
+                                      {
+                                          onFrameReceived(frame, streamId);
+                                      });
+        },
+        Qt::DirectConnection);
+
+    connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
+
+    // End of media, camera unplugged...
+    connect(source, &VideoSource::ended, this, &VideoController::stop);
+
+    // Paused or seeking media sends no frame for a while: this is not a lost stream.
+    connect(source, &VideoSource::frameFlowInterrupted, this,
+            [this]
             {
-                const uint32_t streamId = streamId_;
+                // Paused or seeking before the stream was established: frames
+                // did come, the source has started.
+                if (state_ == StreamingState::Starting && firstFrameReceived_)
+                    establishStream();
 
-                // Called at once from the thread of the controller, queued from another one.
-                QMetaObject::invokeMethod(this,
-                                          [this, frame, streamId]
-                                          {
-                                              onFrameReceived(frame, streamId);
-                                          });
-            },
-            Qt::DirectConnection);
+                watchdog_.reset();
 
-        connect(source, &VideoSource::errorOccurred, this, &VideoController::onSourceError);
+                // No delay runs while no frame is expected.
+                if (state_ == StreamingState::Streaming)
+                    startupTimer_.stop();
+            });
 
-        // End of media, camera unplugged...
-        connect(source, &VideoSource::ended, this, &VideoController::stop);
+    // Frames expected again: the watchdog has to take over within the startup
+    // timeout, or a stream which died meanwhile would freeze without a word.
+    connect(source, &VideoSource::frameFlowResumed, this,
+            [this]
+            {
+                if (state_ != StreamingState::Streaming)
+                    return;
 
-        // Paused or seeking media sends no frame for a while: this is not a lost stream.
-        connect(source, &VideoSource::frameFlowInterrupted, this,
-                [this]
-                {
-                    // Paused or seeking before the stream was established: frames
-                    // did come, the source has started.
-                    if (state_ == StreamingState::Starting && firstFrameReceived_)
-                        establishStream();
-
-                    watchdog_.reset();
-
-                    // No delay runs while no frame is expected.
-                    if (state_ == StreamingState::Streaming)
-                        startupTimer_.stop();
-                });
-
-        // Frames expected again: the watchdog has to take over within the startup
-        // timeout, or a stream which died meanwhile would freeze without a word.
-        connect(source, &VideoSource::frameFlowResumed, this,
-                [this]
-                {
-                    if (state_ != StreamingState::Streaming)
-                        return;
-
-                    watchdog_.reset();
-                    startupTimer_.start(kStartupTimeoutMs);
-                });
-    }
+                watchdog_.reset();
+                startupTimer_.start(kStartupTimeoutMs);
+            });
 }
 
 void VideoController::onSourceError(const QString& errorString)

@@ -120,6 +120,15 @@ public:
     }
 
     /**
+     * @brief Adds a source and connects it to the controller.
+     *
+     * The controller takes the ownership of the source, gives it its video sink and reacts to its
+     * signals. The sources of the build (camera, media) are added by the controller itself; this
+     * is for another source, such as the one of a test.
+     */
+    void addSource(VideoSource* source);
+
+    /**
      * @brief Update processing configuration for video session.
      */
     void onVideoSettingsChanged(const VideoSessionSettings& session);
