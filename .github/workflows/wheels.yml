@@ -6,12 +6,15 @@ name: Fluvel Set Python wheels
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+# One group per ref: a push on the release branch does not cancel the wheels of a tag
+# (the stable release calls this workflow).
 concurrency:
-  group: fluvel-wheels
+  group: fluvel-wheels-${{ github.ref }}
   cancel-in-progress: true
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [release]
 
@@ -19,12 +22,13 @@ jobs:
 
   # Wheels are built only if something that goes into them changed since the
   # commit of the "latest-python" tag (moved when the wheels are published), or
-  # if the "latest-python" release does not exist.
+  # if the "latest-python" release does not exist. A tag (stable release) always
+  # builds them.
   changes:
     runs-on: ubuntu-latest
 
     outputs:
-      build: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.build }}
+      build: ${{ github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' || steps.filter.outputs.build }}
 
     steps:
       - uses: actions/checkout@v5
@@ -89,10 +93,11 @@ jobs:
   # "latest-python" release. It has its own tag, moved to the commit the wheels
   # were built from, so that the source archives of the release match the
   # wheels. The applications keep their own "latest" release.
+  # Not for a tag: the stable release attaches the wheels to its own release.
   publish-latest:
     needs: build
 
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
 
     runs-on: ubuntu-latest
 
