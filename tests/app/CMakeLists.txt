@@ -265,6 +265,29 @@ if(FLUVEL_ENABLE_CAMERA_SOURCE OR FLUVEL_ENABLE_MEDIA_SOURCE)
         DEFINITIONS
             FLUVEL_USE_QT
     )
+
+    # The controller of the video session, with a source made by the test (a fake one added with
+    # addSource()): the camera and the media sources of the application are not built here.
+    fluvel_add_app_test(test_video_controller
+        SOURCES
+            ${APP_DIR}/core/contour_layers.cpp
+            ${APP_DIR}/core/frame_clock.cpp
+            ${APP_DIR}/core/qimage_utils.cpp
+            ${APP_DIR}/features/video/camera_format_utils.cpp
+            ${APP_DIR}/features/video/frame_stats_collector.cpp
+            ${APP_DIR}/features/video/stream_watchdog.cpp
+            ${APP_DIR}/features/video/video_controller.cpp
+            ${APP_DIR}/features/video/video_processing_thread.cpp
+            ${APP_DIR}/features/video/video_format_utils.cpp
+            ${APP_DIR}/features/video/video_source.hpp
+            ${APP_DIR}/features/video/video_types.cpp
+        LIBRARIES
+            fluvel::image_processing
+            Qt6::Gui
+            Qt6::Multimedia
+        DEFINITIONS
+            FLUVEL_USE_QT
+    )
 endif()
 
 if(FLUVEL_ENABLE_MEDIA_SOURCE)
