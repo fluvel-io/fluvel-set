@@ -1439,47 +1439,34 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
-    <name>fluvel::CaptureController</name>
-    <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="236"/>
-        <source>No frame available.</source>
-        <translation>사용 가능한 프레임이 없습니다.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="244"/>
-        <source>Snapshot queue is full.</source>
-        <translation>스냅샷 대기열이 가득 찼습니다.</translation>
-    </message>
-</context>
-<context>
     <name>fluvel::CaptureControlsWidget</name>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="49"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="50"/>
         <source>Take snapshot</source>
         <translation>스냅샷 찍기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="75"/>
         <source>Auto</source>
         <translation>자동</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="75"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="76"/>
         <source>Start recording automatically when a new stream starts.</source>
         <translation>새 스트림이 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="239"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="259"/>
         <source>Start video recording.</source>
         <translation>비디오 녹화를 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="245"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="265"/>
         <source>Stop video recording.</source>
         <translation>비디오 녹화를 중지합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="251"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="271"/>
         <source>Finalizing video recording...</source>
         <translation>비디오 녹화를 마무리하는 중...</translation>
     </message>
@@ -1487,32 +1474,32 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CaptureStatusPresenter</name>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="66"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="78"/>
         <source>Snapshot saved: %1</source>
         <translation>스냅샷 저장됨: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="85"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="97"/>
         <source>Recording to: %1</source>
         <translation>녹화 위치: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="101"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="113"/>
         <source>Recording saved: %1</source>
         <translation>녹화 저장됨: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="94"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="106"/>
         <source>Converting to standard MP4... Please wait.</source>
         <translation>표준 MP4로 변환하는 중... 잠시 기다려 주세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="107"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="119"/>
         <source>Recording warning</source>
         <translation>녹화 경고</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="112"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="124"/>
         <source>Recording error</source>
         <translation>녹화 오류</translation>
     </message>
@@ -2081,7 +2068,7 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="142"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -2090,167 +2077,167 @@ or choose File → Open</source>
 또는 파일 → 열기를 선택하세요</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="197"/>
         <source>&amp;Image</source>
         <translation>이미지(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="198"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="205"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="206"/>
         <source>Switch to the image session.</source>
         <translation>이미지 세션으로 전환합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="223"/>
         <source>Vo&amp;lume</source>
         <translation>볼륨(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="223"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="224"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="227"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="228"/>
         <source>Open a volume session.</source>
         <translation>볼륨 세션을 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="230"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="231"/>
         <source>&amp;Quit</source>
         <translation>종료(&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="238"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="239"/>
         <source>&amp;Open...</source>
         <translation>열기(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="252"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="253"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="257"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="258"/>
         <source>&amp;Histogram</source>
         <translation>히스토그램(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="258"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="259"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>표시된 이미지의 히스토그램을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="259"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="264"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
         <source>&amp;About</source>
         <translation>정보(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>처리가 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="825"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="842"/>
         <source>Image</source>
         <translation>이미지</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="241"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="242"/>
         <source>Supported image formats: %1</source>
         <translation>지원되는 이미지 형식: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="208"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="209"/>
         <source>&amp;Video</source>
         <translation>비디오(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="210"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="211"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="218"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="219"/>
         <source>Open a video session.</source>
         <translation>비디오 세션을 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="266"/>
         <source>Application information, license and home page.</source>
         <translation>애플리케이션 정보, 라이선스, 홈페이지.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="275"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
         <source>&amp;Session</source>
         <translation>세션(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="287"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="296"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="297"/>
         <source>&amp;Help</source>
         <translation>도움말(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="645"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="662"/>
         <source>Open Image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="902"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="919"/>
         <source>Information</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="804"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="821"/>
         <source>Opened image: %1</source>
         <translation>이미지 열림: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="849"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="866"/>
         <source>Gray</source>
         <translation>회색</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="895"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="912"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="516"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="533"/>
         <source>No segmentation available.</source>
         <translation>사용 가능한 분할 결과가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="248"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="249"/>
         <source>&amp;Compare masks...</source>
         <translation>마스크 비교(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="251"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>두 마스크(예: 분할 결과와 기준)를 Dice 계수와 윤곽 사이의 거리로 비교합니다.</translation>
     </message>
@@ -3475,6 +3462,19 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::SnapshotController</name>
+    <message>
+        <location filename="../src/app/core/snapshot_controller.cpp" line="58"/>
+        <source>No frame available.</source>
+        <translation>사용 가능한 프레임이 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/snapshot_controller.cpp" line="66"/>
+        <source>Snapshot queue is full.</source>
+        <translation>스냅샷 대기열이 가득 찼습니다.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::SnapshotWorker</name>
     <message>
         <location filename="../src/app/core/snapshot_worker.cpp" line="85"/>
@@ -3621,27 +3621,27 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="228"/>
         <source>Apply</source>
         <translation>적용</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="175"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="176"/>
         <source>Source: </source>
         <translation>소스: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="185"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="186"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>카메라, 비디오 파일 또는 네트워크 스트림을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="228"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="229"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>선택한 설정으로 활성 소스를 다시 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="296"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="305"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -3650,17 +3650,17 @@ or click Open...</source>
 또는 [열기]를 클릭하세요...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="984"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1009"/>
         <source>Started</source>
         <translation>시작됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1058"/>
         <source>Stopped</source>
         <translation>중지됨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1052"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1077"/>
         <source>Source: %1
 
 %2</source>
@@ -3669,69 +3669,69 @@ or click Open...</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1115"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1140"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1116"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1141"/>
         <source>Start selected source.</source>
         <translation>선택한 소스를 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1127"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1139"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1164"/>
         <source>Stop active source.</source>
         <translation>활성 소스를 중지합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1000"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1219"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1025"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1244"/>
         <source>Video</source>
         <translation>비디오</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1088"/>
         <source>Source startup failed</source>
         <translation>소스 시작 오류</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1064"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1089"/>
         <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>%1초 안에 안정적인 스트림을 얻지 못했습니다.
 소스를 사용할 수 없거나 응답하지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1081"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1106"/>
         <source>Source stream lost</source>
         <translation>소스 스트림 끊김</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1082"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1107"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>%1초 동안 유효한 프레임을 받지 못했습니다.
 소스 스트림이 중지되었거나 더 이상 사용할 수 없을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1126"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1138"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1151"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1163"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1148"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1173"/>
         <source>Starting...</source>
         <translation>시작하는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1149"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1174"/>
         <source>Camera startup in progress.</source>
         <translation>카메라를 시작하는 중입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="706"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="731"/>
         <source>No segmentation available.</source>
         <translation>사용 가능한 분할 결과가 없습니다.</translation>
     </message>
@@ -4619,262 +4619,262 @@ Wheel to zoom, middle-drag to pan, right-drag to adjust the contrast.</source>
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="327"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
         <source>Axial</source>
         <translation>횡단면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="329"/>
         <source>Coronal</source>
         <translation>관상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="330"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="331"/>
         <source>Sagittal</source>
         <translation>시상면</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="336"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="338"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>최대 강도 투영: 각 복셀 줄을 따라 가장 큰 값을 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="349"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="350"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="376"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1647"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="377"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1664"/>
         <source>Intensity window</source>
         <translation>강도 창</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="559"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="560"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>3D 보기에서는 이 볼륨을 표시할 수 없습니다. 대신 MIP가 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="564"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="565"/>
         <source>&amp;Display panel</source>
         <translation>표시 패널(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="575"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="576"/>
         <source>&amp;View</source>
         <translation>보기(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="589"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="590"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>단면 확대/축소 연동(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="592"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="593"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>한 단면 보기를 확대/축소하면 나머지 두 보기도 같은 방식으로 확대/축소됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="604"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
         <source>Open image &amp;series...</source>
         <translation>이미지 시리즈 열기(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="607"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="608"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>여러 이미지(또는 여러 페이지의 TIFF)를 볼륨으로 불러옵니다. 이미지 한 장이 슬라이스 하나가 됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="609"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="610"/>
         <source>Open &amp;folder...</source>
         <translation>폴더 열기(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="614"/>
         <source>Open &amp;volume file...</source>
         <translation>볼륨 파일 열기(&amp;V)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="640"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="641"/>
         <source>Clear recent files</source>
         <translation>최근 파일 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="778"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
         <source>Open volume file</source>
         <translation>볼륨 파일 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="941"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>볼륨을 불러왔습니다: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="233"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (데모)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="986"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
         <source>Segmentation</source>
         <translation>분할</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1488"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1503"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1505"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1520"/>
         <source>Preparing the segmentation...</source>
         <translation>분할을 준비하는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="619"/>
         <source>Open &amp;raw volume...</source>
         <translation>원시 볼륨 열기(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="197"/>
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1567"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1584"/>
         <source>Iteration %1</source>
         <translation>반복 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1571"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1588"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>반복 %1 (%2), %3초, 내부 평균 %4, 외부 평균 %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1494"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1511"/>
         <source>Segmentation failed: %1</source>
         <translation>분할 실패: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="621"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>복셀의 원시 파일을 불러옵니다. 파일에 크기와 복셀 형식이 없으므로 입력해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="631"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="632"/>
         <source>&amp;File</source>
         <translation>파일(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="686"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
         <source>Images (%1)</source>
         <translation>이미지 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="689"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="690"/>
         <source>Open image series</source>
         <translation>이미지 시리즈 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="713"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="714"/>
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="822"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1406"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1420"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="823"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1399"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1419"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1433"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="804"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>원시 볼륨 (*.raw *.bin *.vol *.img *.dat);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="806"/>
         <source>Open raw volume</source>
         <translation>원시 볼륨 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Loading the volume...</source>
         <translation>볼륨을 불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1666"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1683"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>복셀 (%1, %2, %3)   값: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="653"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>분할(마스크) 내보내기(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="654"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="655"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>표면 안쪽을 볼륨으로 저장합니다(안쪽 1, 바깥쪽 0). 불러온 볼륨과 같은 기하 구조를 가집니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1360"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1373"/>
         <source>Export segmentation</source>
         <translation>분할 내보내기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1399"/>
         <source>This version cannot write compressed files.</source>
         <translation>이 버전은 압축 파일을 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1410"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1423"/>
         <source>Segmentation exported: %1</source>
         <translation>분할을 내보냈습니다: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1132"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>분할이 시작될 때 녹화를 자동으로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="662"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="663"/>
         <source>&amp;Compare masks...</source>
         <translation>마스크 비교(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="664"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="665"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>두 마스크(예: 분할 결과와 기준)를 Dice 계수와 표면 사이의 거리로 비교합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="668"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="669"/>
         <source>&amp;Analysis</source>
         <translation>분석(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="406"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="407"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>강도 창: 검은색에서 흰색으로 표시되는 값 범위의 폭(W)과 중심인 레벨(L)입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="611"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="612"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>폴더의 모든 이미지(또는 폴더의 DICOM 시리즈)를 볼륨으로 불러옵니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="616"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>NRRD, MetaImage, NIfTI 또는 DICOM 파일로 저장된 볼륨을 불러옵니다. 크기와 복셀 형식은 파일 자체에 기록되어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="774"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>볼륨: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;모든 파일 (*)</translation>
     </message>

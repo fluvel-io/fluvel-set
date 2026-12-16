@@ -1439,47 +1439,34 @@ R: %3  G: %4  B: %5</translation>
     </message>
 </context>
 <context>
-    <name>fluvel::CaptureController</name>
-    <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="236"/>
-        <source>No frame available.</source>
-        <translation>Tidak ada frame yang tersedia.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/core/capture_controller.cpp" line="244"/>
-        <source>Snapshot queue is full.</source>
-        <translation>Antrean cuplikan penuh.</translation>
-    </message>
-</context>
-<context>
     <name>fluvel::CaptureControlsWidget</name>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="49"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="50"/>
         <source>Take snapshot</source>
         <translation>Ambil cuplikan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="74"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="75"/>
         <source>Auto</source>
         <translation>Otomatis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="75"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="76"/>
         <source>Start recording automatically when a new stream starts.</source>
         <translation>Mulai merekam secara otomatis saat aliran baru dimulai.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="239"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="259"/>
         <source>Start video recording.</source>
         <translation>Mulai perekaman video.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="245"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="265"/>
         <source>Stop video recording.</source>
         <translation>Hentikan perekaman video.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="251"/>
+        <location filename="../src/app/ui/components/capture_controls_widget.cpp" line="271"/>
         <source>Finalizing video recording...</source>
         <translation>Menyelesaikan perekaman video...</translation>
     </message>
@@ -1487,32 +1474,32 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::CaptureStatusPresenter</name>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="66"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="78"/>
         <source>Snapshot saved: %1</source>
         <translation>Cuplikan disimpan: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="85"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="97"/>
         <source>Recording to: %1</source>
         <translation>Merekam ke: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="101"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="113"/>
         <source>Recording saved: %1</source>
         <translation>Rekaman disimpan: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="94"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="106"/>
         <source>Converting to standard MP4... Please wait.</source>
         <translation>Mengonversi ke MP4 standar... Harap tunggu.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="107"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="119"/>
         <source>Recording warning</source>
         <translation>Peringatan perekaman</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="112"/>
+        <location filename="../src/app/ui/components/capture_status_presenter.cpp" line="124"/>
         <source>Recording error</source>
         <translation>Kesalahan perekaman</translation>
     </message>
@@ -2081,7 +2068,7 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>fluvel::ImageWindow</name>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="141"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="142"/>
         <source>Drop an image here
 
 or choose File → Open</source>
@@ -2090,167 +2077,167 @@ or choose File → Open</source>
 atau pilih Berkas → Buka</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="196"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="197"/>
         <source>&amp;Image</source>
         <translation>&amp;Gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="197"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="198"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="205"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="206"/>
         <source>Switch to the image session.</source>
         <translation>Beralih ke sesi gambar.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="222"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="223"/>
         <source>Vo&amp;lume</source>
         <translation>Vo&amp;lume</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="223"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="224"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="227"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="228"/>
         <source>Open a volume session.</source>
         <translation>Buka sesi volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="230"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="231"/>
         <source>&amp;Quit</source>
         <translation>&amp;Keluar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="238"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="239"/>
         <source>&amp;Open...</source>
         <translation>&amp;Buka...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="292"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="293"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analisis</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="252"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="253"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="257"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="258"/>
         <source>&amp;Histogram</source>
         <translation>&amp;Histogram</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="258"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="259"/>
         <source>Show the histogram of the displayed image.</source>
         <translation>Tampilkan histogram gambar yang sedang ditampilkan.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="259"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="260"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="264"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
         <source>&amp;About</source>
         <translation>&amp;Tentang</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="346"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="355"/>
         <source>Start recording automatically when the processing starts.</source>
         <translation>Mulai merekam secara otomatis saat pemrosesan dimulai.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="825"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="842"/>
         <source>Image</source>
         <translation>Gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="241"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="242"/>
         <source>Supported image formats: %1</source>
         <translation>Format gambar yang didukung: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="208"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="209"/>
         <source>&amp;Video</source>
         <translation>&amp;Video</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="210"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="211"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="218"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="219"/>
         <source>Open a video session.</source>
         <translation>Buka sesi video.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="290"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="291"/>
         <source>Clear recent files</source>
         <translation>Hapus berkas terbaru</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="265"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="266"/>
         <source>Application information, license and home page.</source>
         <translation>Informasi aplikasi, lisensi, dan beranda.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="275"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="276"/>
         <source>&amp;Session</source>
         <translation>&amp;Sesi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="286"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="287"/>
         <source>&amp;File</source>
         <translation>&amp;Berkas</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="296"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="297"/>
         <source>&amp;Help</source>
         <translation>&amp;Bantuan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="645"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="662"/>
         <source>Open Image</source>
         <translation>Buka gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="902"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="919"/>
         <source>Information</source>
         <translation>Informasi</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="804"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="821"/>
         <source>Opened image: %1</source>
         <translation>Gambar dibuka: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="849"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="866"/>
         <source>Gray</source>
         <translation>Abu-abu</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="895"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="912"/>
         <source>Error</source>
         <translation>Kesalahan</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="516"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="533"/>
         <source>No segmentation available.</source>
         <translation>Tidak ada segmentasi yang tersedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="248"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="249"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Bandingkan masker...</translation>
     </message>
     <message>
-        <location filename="../src/app/ui/windows/image_window.cpp" line="250"/>
+        <location filename="../src/app/ui/windows/image_window.cpp" line="251"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their contours.</source>
         <translation>Membandingkan dua masker (misalnya segmentasi dan acuan) dengan koefisien Dice dan jarak antar kontur keduanya.</translation>
     </message>
@@ -3475,6 +3462,19 @@ rtsp://192.168.1.110:1935/live</translation>
     </message>
 </context>
 <context>
+    <name>fluvel::SnapshotController</name>
+    <message>
+        <location filename="../src/app/core/snapshot_controller.cpp" line="58"/>
+        <source>No frame available.</source>
+        <translation>Tidak ada frame yang tersedia.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/core/snapshot_controller.cpp" line="66"/>
+        <source>Snapshot queue is full.</source>
+        <translation>Antrean cuplikan penuh.</translation>
+    </message>
+</context>
+<context>
     <name>fluvel::SnapshotWorker</name>
     <message>
         <location filename="../src/app/core/snapshot_worker.cpp" line="85"/>
@@ -3621,27 +3621,27 @@ Kontur: %7 titik</translation>
 <context>
     <name>fluvel::VideoWindow</name>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="227"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="228"/>
         <source>Apply</source>
         <translation>Terapkan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="175"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="176"/>
         <source>Source: </source>
         <translation>Sumber: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="185"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="186"/>
         <source>Select a camera, video file, or network stream.</source>
         <translation>Pilih kamera, berkas video, atau aliran jaringan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="228"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="229"/>
         <source>Restart the active source using the selected configuration.</source>
         <translation>Mulai ulang sumber aktif dengan pengaturan yang dipilih.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="296"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="305"/>
         <source>Drop a video here
 
 or click Open...</source>
@@ -3650,17 +3650,17 @@ or click Open...</source>
 atau klik Buka...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="984"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1009"/>
         <source>Started</source>
         <translation>Dimulai</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1033"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1058"/>
         <source>Stopped</source>
         <translation>Dihentikan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1052"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1077"/>
         <source>Source: %1
 
 %2</source>
@@ -3669,69 +3669,69 @@ atau klik Buka...</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1115"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1140"/>
         <source>Start</source>
         <translation>Mulai</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1116"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1141"/>
         <source>Start selected source.</source>
         <translation>Mulai sumber yang dipilih.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1127"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1139"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1152"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1164"/>
         <source>Stop active source.</source>
         <translation>Hentikan sumber aktif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1000"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1219"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1025"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1244"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1063"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1088"/>
         <source>Source startup failed</source>
         <translation>Kesalahan saat memulai sumber</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1064"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1089"/>
         <source>No stable stream was obtained within %1 seconds.
 The source may be unavailable or not responding.</source>
         <translation>Tidak diperoleh aliran yang stabil dalam %1 detik.
 Sumber mungkin tidak tersedia atau tidak merespons.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1081"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1106"/>
         <source>Source stream lost</source>
         <translation>Aliran sumber terputus</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1082"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1107"/>
         <source>No valid frame was received for %1 seconds.
 The source stream may have stalled or become unavailable.</source>
         <translation>Tidak ada frame valid yang diterima selama %1 detik.
 Aliran sumber mungkin telah berhenti atau tidak lagi tersedia.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1126"/>
-        <location filename="../src/app/features/video/video_window.cpp" line="1138"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1151"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1163"/>
         <source>Stop</source>
         <translation>Hentikan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1148"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1173"/>
         <source>Starting...</source>
         <translation>Memulai...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="1149"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="1174"/>
         <source>Camera startup in progress.</source>
         <translation>Kamera sedang dimulai.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_window.cpp" line="706"/>
+        <location filename="../src/app/features/video/video_window.cpp" line="731"/>
         <source>No segmentation available.</source>
         <translation>Tidak ada segmentasi yang tersedia.</translation>
     </message>
@@ -4619,262 +4619,262 @@ Roda untuk memperbesar, seret tombol tengah untuk menggeser dan tombol kanan unt
 <context>
     <name>fluvel::VolumeWindow</name>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="327"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
         <source>Axial</source>
         <translation>Aksial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="328"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="329"/>
         <source>Coronal</source>
         <translation>Koronal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="330"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="331"/>
         <source>Sagittal</source>
         <translation>Sagital</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="335"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="336"/>
         <source>MIP</source>
         <translation>MIP</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="337"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="338"/>
         <source>Maximum intensity projection: the largest value along each line of voxels.</source>
         <translation>Proyeksi intensitas maksimum: nilai terbesar di sepanjang setiap garis voxel.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="349"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="350"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="376"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1647"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="377"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1664"/>
         <source>Intensity window</source>
         <translation>Jendela intensitas</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="559"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="560"/>
         <source>The 3D view cannot show this volume: the MIP is shown instead.</source>
         <translation>Tampilan 3D tidak dapat menampilkan volume ini: MIP ditampilkan sebagai gantinya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="564"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="565"/>
         <source>&amp;Display panel</source>
         <translation>Panel &amp;tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="575"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="576"/>
         <source>&amp;View</source>
         <translation>&amp;Tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="589"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="590"/>
         <source>&amp;Link the zoom of the slices</source>
         <translation>&amp;Kaitkan zoom irisan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="592"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="593"/>
         <source>Zooming one slice view zooms the other two the same way.</source>
         <translation>Memperbesar satu tampilan irisan memperbesar dua lainnya dengan cara yang sama.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="604"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="605"/>
         <source>Open image &amp;series...</source>
         <translation>Buka &amp;seri gambar...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="607"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="608"/>
         <source>Load several images (or one multi-page TIFF) as a volume, one image per slice.</source>
         <translation>Muat beberapa gambar (atau satu TIFF multihalaman) sebagai volume, satu gambar per irisan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="609"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="610"/>
         <source>Open &amp;folder...</source>
         <translation>Buka &amp;folder...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="613"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="614"/>
         <source>Open &amp;volume file...</source>
         <translation>Buka berkas &amp;volume...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="640"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="641"/>
         <source>Clear recent files</source>
         <translation>Hapus berkas terbaru</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="778"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="779"/>
         <source>Open volume file</source>
         <translation>Buka berkas volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="940"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="941"/>
         <source>Volume loaded: %1 x %2 x %3, %4</source>
         <translation>Volume dimuat: %1 x %2 x %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="232"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="233"/>
         <source>MRHead (demo)</source>
         <translation>MRHead (demo)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="986"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="987"/>
         <source>Segmentation</source>
         <translation>Segmentasi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1488"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1503"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1505"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1520"/>
         <source>Preparing the segmentation...</source>
         <translation>Menyiapkan segmentasi...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="618"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="619"/>
         <source>Open &amp;raw volume...</source>
         <translation>Buka volume &amp;mentah...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="196"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="197"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1567"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1584"/>
         <source>Iteration %1</source>
         <translation>Iterasi %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1571"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1588"/>
         <source>Iteration %1 (%2), %3 s, inside mean %4, outside mean %5</source>
         <translation>Iterasi %1 (%2), %3 dtk, rata-rata dalam %4, rata-rata luar %5</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1494"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1511"/>
         <source>Segmentation failed: %1</source>
         <translation>Segmentasi gagal: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="620"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="621"/>
         <source>Load a raw file of voxels. Its sizes and voxel type are asked, since the file does not contain them.</source>
         <translation>Memuat berkas mentah berisi voksel. Ukuran dan jenis voksel akan ditanyakan karena berkas tidak memuatnya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="631"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="632"/>
         <source>&amp;File</source>
         <translation>&amp;Berkas</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="686"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="687"/>
         <source>Images (%1)</source>
         <translation>Gambar (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="689"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="690"/>
         <source>Open image series</source>
         <translation>Buka seri gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="713"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="714"/>
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="822"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1406"/>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1420"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="823"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1399"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1419"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1433"/>
         <source>Error</source>
         <translation>Kesalahan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="803"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="804"/>
         <source>Raw volumes (*.raw *.bin *.vol *.img *.dat);;All files (*)</source>
         <translation>Volume mentah (*.raw *.bin *.vol *.img *.dat);;Semua berkas (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="805"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="806"/>
         <source>Open raw volume</source>
         <translation>Buka volume mentah</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Loading the volume...</source>
         <translation>Memuat volume...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="872"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="873"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1666"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1683"/>
         <source>Voxel (%1, %2, %3)   Value: %4</source>
         <translation>Voxel (%1, %2, %3)   Nilai: %4</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="652"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="653"/>
         <source>&amp;Export segmentation (mask)...</source>
         <translation>&amp;Ekspor segmentasi (masker)...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="654"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="655"/>
         <source>Save the inside of the surface as a volume (1 inside, 0 outside) with the geometry of the loaded volume.</source>
         <translation>Menyimpan bagian dalam permukaan sebagai volume (1 di dalam, 0 di luar) dengan geometri volume yang dimuat.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1360"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1373"/>
         <source>Export segmentation</source>
         <translation>Ekspor segmentasi</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1386"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1399"/>
         <source>This version cannot write compressed files.</source>
         <translation>Versi ini tidak dapat menulis berkas terkompresi.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1410"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1423"/>
         <source>Segmentation exported: %1</source>
         <translation>Segmentasi diekspor: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="1127"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="1132"/>
         <source>Start recording automatically when the segmentation starts.</source>
         <translation>Mulai merekam secara otomatis saat segmentasi dimulai.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="662"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="663"/>
         <source>&amp;Compare masks...</source>
         <translation>&amp;Bandingkan masker...</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="664"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="665"/>
         <source>Compare two masks (for example a segmentation and a reference) with the Dice coefficient and the distances between their surfaces.</source>
         <translation>Membandingkan dua masker (misalnya segmentasi dan referensi) dengan koefisien Dice dan jarak antar permukaannya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="668"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="669"/>
         <source>&amp;Analysis</source>
         <translation>&amp;Analisis</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="406"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="407"/>
         <source>Intensity window: the width (W) and the level (L), the center, of the range of values shown from black to white.</source>
         <translation>Jendela intensitas: lebar (W) dan level (L), yaitu titik tengah, dari rentang nilai yang ditampilkan dari hitam hingga putih.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="611"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="612"/>
         <source>Load all the images of a folder (or the DICOM series of a folder) as a volume.</source>
         <translation>Muat semua gambar dalam folder (atau seri DICOM dalam folder) sebagai volume.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="615"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="616"/>
         <source>Load a volume stored as a NRRD, MetaImage, NIfTI or DICOM file, which describes its own sizes and voxel type.</source>
         <translation>Memuat volume yang disimpan sebagai berkas NRRD, MetaImage, NIfTI, atau DICOM, yang menjelaskan sendiri ukuran dan jenis voksel-nya.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/volume/volume_window.cpp" line="774"/>
+        <location filename="../src/app/features/volume/volume_window.cpp" line="775"/>
         <source>Volumes: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;All files (*)</source>
         <translation>Volume: NRRD, MetaImage, NIfTI, DICOM (*.nrrd *.nhdr *.mha *.mhd *.nii *.nii.gz *.dcm *.dicom);;Semua berkas (*)</translation>
     </message>
