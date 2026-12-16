@@ -238,7 +238,9 @@ QByteArray gzip(const QDir& dir, const QByteArray& bytes)
     gzclose(file);
 
     QFile read(path);
-    read.open(QIODevice::ReadOnly);
+
+    if (!read.open(QIODevice::ReadOnly))
+        qFatal("Cannot read the gzip file back");
 
     return read.readAll();
 }
