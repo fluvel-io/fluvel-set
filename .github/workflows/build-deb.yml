@@ -72,6 +72,8 @@ jobs:
 
       # The package keeps its name (name_version_architecture.deb): it is a native package,
       # which follows the convention of Debian. The release gives the name to latest.json.
+      # GitHub changes the "~" of a development version into a ".", in the name of an
+      # asset only: the file is given this name here, so that the name is the same everywhere.
       - name: Prepare the release files
         run: |
           debs=(dist/*.deb)
@@ -81,11 +83,14 @@ jobs:
             exit 1
           fi
 
+          name="$(basename "${debs[0]}")"
+          name="${name//\~/.}"
+
           mkdir release
-          cp "${debs[0]}" release/
+          cp "${debs[0]}" "release/$name"
 
           cd release
-          sha256sum "$(basename "${debs[0]}")" > "$(basename "${debs[0]}").sha256"
+          sha256sum "$name" > "$name.sha256"
           echo "${GITHUB_SHA}" > commit-linux-deb.txt
 
       - uses: actions/upload-artifact@v6

@@ -211,6 +211,19 @@ jobs:
             prepared/BUILD_INFO.txt \
             --clobber
 
+      # The name of the package carries its version: each build adds one. Only the last stays.
+      - name: Remove the previous Debian packages
+        run: |
+          keep=$(basename linux/fluvel-set_*_amd64.deb)
+
+          gh release view latest --json assets --jq '.assets[].name' \
+            | grep -E '^fluvel-set_.*_amd64\.deb$' \
+            | grep -vxF "$keep" \
+            | while read -r name; do
+                echo "Removing $name"
+                gh release delete-asset latest "$name" --yes
+              done || true
+
   deploy:
     needs: [changes, prepare, release]
 
