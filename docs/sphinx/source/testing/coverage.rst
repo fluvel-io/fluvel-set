@@ -133,6 +133,16 @@ What the automatic tests cover
        and its size, the acknowledgement of the frames. The text of the
        diagnostics is not tested.
      - ``tests/app/test_image_controller.cpp``
+   * - Video controller
+     - With a source made by the test: the start (a source that is refused, that
+       cannot start, a second start); the stream established after the frames and
+       the duration of the watchdog, not before; invalid frames and frames after
+       the stop; the loss of the stream; a pause that is not a loss, and the
+       return of the stream after it; the timeout of the startup; the errors and
+       the end of the source; the frames, the contour, the statistics, the
+       segmentation (size, scale) and the layers restyled when the settings change.
+       The text of the statistics, the camera and media sources are not tested.
+     - ``tests/app/test_video_controller.cpp``
    * - Stream watchdog
      - When the detection of a lost stream is armed (a number of frames and a
        duration, both needed, limits included); the timeout without frame; a
