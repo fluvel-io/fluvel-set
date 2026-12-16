@@ -133,6 +133,19 @@ if(FLUVEL_ENABLE_VOLUME_SESSION)
             ${VOLUME_TEST_INCLUDES}
     )
 
+    fluvel_add_app_test(test_volume_processing_worker
+        SOURCES
+            ${APP_DIR}/features/volume/any_volume.cpp
+            ${APP_DIR}/features/volume/volume_preprocess.cpp
+            ${APP_DIR}/features/volume/volume_processing.cpp
+            ${APP_DIR}/features/volume/volume_processing_worker.cpp
+        LIBRARIES
+            fluvel::image_processing
+            Qt6::Gui
+        DEFINITIONS
+            FLUVEL_USE_QT
+    )
+
     fluvel_add_app_test(test_volume_controller
         SOURCES
             ${APP_DIR}/core/dicom_file.cpp
