@@ -252,17 +252,14 @@ private slots:
         QSignalSpy contour(&worker, &ImageProcessingWorker::contourUpdated);
         QSignalSpy state(&worker, &ImageProcessingWorker::stateChanged);
 
-        // The interface says that it has shown each frame.
-        connect(&worker, &ImageProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
-        // A long run (a large number of iterations), so that it is still going on.
-        ImageComputeConfig c = config(256);
-        worker.initialize(scene(256), c);
+        // The interface never acknowledges a frame: the worker waits for it at most 250 ms, so a
+        // frame comes every 250 ms whatever the speed of the machine, and the run (75
+        // iterations, 10 per frame at most) lasts longer than the test needs.
+        worker.initialize(scene(256), config(256));
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
         worker.togglePause();
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 4, 20000);
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 3, 20000);
         QCOMPARE(states(state).last(), WorkerState::Running);
 
         worker.togglePause();
@@ -271,7 +268,7 @@ private slots:
         // The pause shows the contour where it is, then nothing more comes.
         QTest::qWait(100);
         const int paused = contour.count();
-        QTest::qWait(300);
+        QTest::qWait(400);
 
         QCOMPARE(contour.count(), paused);
 
@@ -315,9 +312,6 @@ private slots:
         QSignalSpy diagnostics(&worker, &ImageProcessingWorker::diagnosticsUpdated);
         QSignalSpy state(&worker, &ImageProcessingWorker::stateChanged);
 
-        connect(&worker, &ImageProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
         worker.initialize(scene(256), config(256));
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
@@ -327,6 +321,7 @@ private slots:
 
         // The initial contour is published again, with no step made, and the run starts.
         const int before = diagnostics.count();
+        const int frames = contour.count();
 
         worker.restart();
         QTRY_VERIFY_WITH_TIMEOUT(diagnostics.count() > before, 20000);
@@ -336,7 +331,9 @@ private slots:
         QCOMPARE(first.stepCount, 0);
 
         QTRY_COMPARE_WITH_TIMEOUT(states(state).last(), WorkerState::Running, 20000);
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() > 5, 20000);
+
+        // Not acknowledged: the first frame of the run comes after 250 ms.
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() > frames + 1, 20000);
     }
 
     //

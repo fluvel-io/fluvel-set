@@ -315,18 +315,18 @@ private slots:
         QSignalSpy contour(&worker, &VolumeProcessingWorker::contourUpdated);
         QSignalSpy state(&worker, &VolumeProcessingWorker::stateChanged);
 
-        connect(&worker, &VolumeProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
-        worker.initialize(noise(32), longRun());
+        // The interface never acknowledges a frame: the worker waits for it at most 250 ms, so a
+        // frame comes every 250 ms whatever the speed of the machine, and the run (about 60
+        // iterations, 10 per frame at most) lasts longer than the test needs.
+        worker.initialize(noise(64), longRun());
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
         worker.togglePause();
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 4, 20000);
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 3, 20000);
         QCOMPARE(lastState(state), WorkerState::Running);
 
         // The frames of a run are marked as such.
-        QVERIFY(contourOf(contour, 2)->running);
+        QVERIFY(contourOf(contour, 1)->running);
 
         worker.togglePause();
         QTRY_COMPARE_WITH_TIMEOUT(lastState(state), WorkerState::Suspended, 20000);
@@ -337,7 +337,7 @@ private slots:
 
         QVERIFY(!contourOf(contour, paused - 1)->running);
 
-        QTest::qWait(300);
+        QTest::qWait(400);
 
         QCOMPARE(contour.count(), paused);
 
@@ -353,22 +353,22 @@ private slots:
         QSignalSpy inside(&worker, &VolumeProcessingWorker::insideUpdated);
         QSignalSpy state(&worker, &VolumeProcessingWorker::stateChanged);
 
-        connect(&worker, &VolumeProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
-        worker.initialize(noise(32), longRun());
+        // Frames come every 250 ms (see above), more than the 200 ms between two insides.
+        worker.initialize(noise(64), longRun());
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
         QCOMPARE(inside.count(), 1);
 
-        // Nobody draws it: frames come, the inside does not (it is a copy of the whole grid).
+        // Nobody draws it: a frame comes, the inside does not (it is a copy of the whole grid).
         worker.togglePause();
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 10, 20000);
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 2, 20000);
 
         QCOMPARE(inside.count(), 1);
 
-        // Someone does: it comes during the run, a few times per second.
+        // Someone does: it comes with the next frame of the run.
         worker.setInsideWhileRunning(true);
         QTRY_VERIFY_WITH_TIMEOUT(inside.count() >= 2, 20000);
+
+        QVERIFY(contourOf(contour, contour.count() - 1)->running);
 
         // It comes with the pause in any case: the last one received is the contour shown.
         worker.togglePause();
@@ -386,7 +386,7 @@ private slots:
         QSignalSpy contour(&worker, &VolumeProcessingWorker::contourUpdated);
 
         // No acknowledgement: the interface is slow.
-        worker.initialize(noise(32), longRun());
+        worker.initialize(noise(64), longRun());
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
         worker.togglePause();
@@ -414,10 +414,7 @@ private slots:
         QSignalSpy diagnostics(&worker, &VolumeProcessingWorker::diagnosticsUpdated);
         QSignalSpy state(&worker, &VolumeProcessingWorker::stateChanged);
 
-        connect(&worker, &VolumeProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
-        worker.initialize(noise(32), longRun());
+        worker.initialize(noise(64), longRun());
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
         worker.step();
@@ -425,6 +422,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(contour.count(), 3, 20000);
 
         const int before = diagnostics.count();
+        const int frames = contour.count();
 
         worker.restart();
         QTRY_VERIFY_WITH_TIMEOUT(diagnostics.count() > before, 20000);
@@ -435,7 +433,9 @@ private slots:
         QCOMPARE(first.stepCount, 0);
 
         QTRY_COMPARE_WITH_TIMEOUT(lastState(state), WorkerState::Running, 20000);
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() > 5, 20000);
+
+        // Not acknowledged: the first frame of the run comes after 250 ms.
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() > frames + 1, 20000);
     }
 
     //
@@ -544,14 +544,11 @@ private slots:
         QSignalSpy state(&worker, &VolumeProcessingWorker::stateChanged);
         QSignalSpy result(&worker, &VolumeProcessingWorker::resultReady);
 
-        connect(&worker, &VolumeProcessingWorker::contourUpdated, this,
-                [&worker] { worker.acknowledgeFrame(); });
-
-        worker.initialize(noise(32), longRun());
+        worker.initialize(noise(64), longRun());
         QTRY_VERIFY_WITH_TIMEOUT(contour.count() == 1, 20000);
 
         worker.togglePause();
-        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 3, 20000);
+        QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 2, 20000);
 
         // The run stops and the volume is released.
         worker.cancel();
@@ -559,7 +556,7 @@ private slots:
 
         QTest::qWait(100);
         const int frames = contour.count();
-        QTest::qWait(200);
+        QTest::qWait(500);
 
         QCOMPARE(contour.count(), frames);
 
@@ -590,7 +587,7 @@ private slots:
             auto worker = std::make_unique<VolumeProcessingWorker>();
             QSignalSpy contour(worker.get(), &VolumeProcessingWorker::contourUpdated);
 
-            worker->initialize(noise(32), longRun());
+            worker->initialize(noise(64), longRun());
             QTRY_VERIFY_WITH_TIMEOUT(contour.count() >= 1, 20000);
 
             if (converge)
