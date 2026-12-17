@@ -681,15 +681,11 @@ Item {
         z: 20
         visible: text.length > 0
         text: page.openError || VideoSession.errorMessage
-        actions: [
-            Kirigami.Action {
-                text: qsTr("Close")
-                onTriggered: {
-                    page.openError = "";
-                    VideoSession.clearError();
-                }
-            }
-        ]
+        closeText: qsTr("Close")
+        onClosed: {
+            page.openError = "";
+            VideoSession.clearError();
+        }
     }
 
     // --- Buttons ---

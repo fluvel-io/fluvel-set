@@ -176,12 +176,8 @@ Rectangle {
         z: 20
         visible: ImageSession.errorMessage.length > 0
         text: ImageSession.errorMessage
-        actions: [
-            Kirigami.Action {
-                text: qsTr("Close")
-                onTriggered: ImageSession.clearError()
-            }
-        ]
+        closeText: qsTr("Close")
+        onClosed: ImageSession.clearError()
     }
 
     RoundIconButton {
