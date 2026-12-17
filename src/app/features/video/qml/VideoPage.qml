@@ -532,7 +532,13 @@ Item {
         // On the image only, not on the borders around it. Mapped from the scene: the image
         // may be zoomed or turned.
         onDoubleTapped: (eventPoint) => {
-            if (frameView.isOnImage(frameView.mapFromItem(null, eventPoint.scenePosition)))
+            // A disabled button lets the taps through: they are not meant for the image.
+            const onButton = [switchButton, startButton, pauseButton].some(
+                button => button.visible
+                          && button.contains(button.mapFromItem(null, eventPoint.scenePosition)))
+
+            if (!onButton
+                    && frameView.isOnImage(frameView.mapFromItem(null, eventPoint.scenePosition)))
                 page.fullscreen = !page.fullscreen
         }
     }
@@ -741,6 +747,8 @@ Item {
 
     // Left: change of camera.
     RoundIconButton {
+        id: switchButton
+
         property bool turned: false
 
         anchors.left: parent.left
@@ -751,11 +759,8 @@ Item {
         iconPath: "actions/camera-switch-symbolic"
         iconRotation: turned ? 180 : 0
         label: qsTr("Switch camera")
+        enabled: !page.switchingCamera && !page.cameraStarting
         onClicked: {
-            // Not disabled during a change: the greyed icon would hide its own rotation.
-            if (page.switchingCamera || page.cameraStarting)
-                return;
-
             turned = !turned;
             page.switchCamera();
         }
@@ -779,6 +784,8 @@ Item {
         anchors.rightMargin: Kirigami.Units.largeSpacing
         visible: page.controlsVisible && page.mediaSource && !page.stopped
         label: VideoSession.paused ? qsTr("Resume") : qsTr("Pause")
+        // Nothing to pause until the first image.
+        enabled: VideoSession.state !== VideoSession.Starting
         onClicked: VideoSession.togglePause()
 
         FlipIcon {
@@ -787,7 +794,8 @@ Item {
             height: width
             iconPath: VideoSession.paused ? "media/media-playback-start-symbolic"
                                           : "media/media-playback-pause-symbolic"
-            color: pauseButton.Material.foreground
+            color: pauseButton.enabled ? pauseButton.Material.foreground
+                                       : pauseButton.Material.hintTextColor
         }
     }
 
@@ -921,13 +929,10 @@ Item {
         anchors.bottomMargin: Kirigami.Units.largeSpacing
         visible: page.controlsVisible
         size: Kirigami.Units.gridUnit * 4
-        enabled: !page.stopped || VideoSession.canStart
+        // A camera which starts can only be stopped once its startup lasts.
+        enabled: page.stopped ? VideoSession.canStart : !page.cameraStarting || page.cancelAllowed
         label: page.stopped ? qsTr("Start") : qsTr("Stop")
-        // Ignored rather than disabled: the button would blink at each start.
         onClicked: {
-            if (page.cameraStarting && !page.cancelAllowed)
-                return;
-
             if (page.stopped)
                 VideoSession.start();
             else
