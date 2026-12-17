@@ -83,8 +83,8 @@ Kirigami.ApplicationWindow {
             Material.accent: root.darkAccentColor
             anchors.fill: parent
             // Any panel over the video: its buttons and gestures are off.
-            settingsOpen: root.settingsOpen || root.aboutOpen || root.howItWorksOpen
-                          || root.imageOpen
+            panelOpen: root.settingsOpen || root.aboutOpen || root.howItWorksOpen
+                       || root.imageOpen
             displayOpen: root.displayOpen
             // The video stays whole above the panel.
             bottomInset: root.displayOpen ? displayPanel.height : 0

@@ -19,7 +19,9 @@ Item {
     // The video is on black: what is shown with it is dark, whatever the theme of the user.
     Material.theme: Material.Dark
 
-    property bool settingsOpen: false
+    // A panel covers the video: settings, about, how it works or the image view. The display
+    // panel is apart, the video stays visible above it.
+    property bool panelOpen: false
     property bool displayOpen: false
     // Height taken at the bottom by the display panel.
     property real bottomInset: 0
@@ -51,7 +53,7 @@ Item {
     // A double tap enters it and leaves it, as in fluvel-count.
     property bool fullscreen: false
 
-    readonly property bool controlsVisible: !settingsOpen && !displayOpen && !fullscreen
+    readonly property bool controlsVisible: !panelOpen && !displayOpen && !fullscreen
     // The camera is the main view: from a media, an arrow leads back to it, as from an image.
     readonly property bool backToCamera: controlsVisible && mediaSource
                                          && VideoSession.cameraAvailable
@@ -442,7 +444,7 @@ Item {
         id: gestures
 
         // A panel covers the video: its gestures must not take the touches meant for the panel.
-        enabled: !page.settingsOpen
+        enabled: !page.panelOpen
         anchors.fill: parent
         anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
@@ -530,7 +532,7 @@ Item {
     // in every orientation and size of the window.
     TapHandler {
         acceptedButtons: Qt.LeftButton
-        enabled: frameView.hasImage && !page.stopped && !page.settingsOpen && !page.displayOpen
+        enabled: frameView.hasImage && !page.stopped && !page.panelOpen && !page.displayOpen
         // On the image only, not on the borders around it. Mapped from the scene: the image
         // may be zoomed or turned.
         onDoubleTapped: (eventPoint) => {
@@ -635,7 +637,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.topMargin: Kirigami.Units.largeSpacing
             width: Math.min(implicitWidth, parent.width)
-            visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.settingsOpen
+            visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.panelOpen
                      && !page.fullscreen && text.length > 0
             text: VideoSession.statsText
             // One line per line of the text: on a narrow screen, or in a wordy language, the
