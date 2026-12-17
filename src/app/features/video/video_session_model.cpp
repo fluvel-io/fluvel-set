@@ -183,7 +183,7 @@ void VideoSessionModel::connectController()
     connect(controller_, &VideoController::streamingLost, this,
             [this](const StreamingInfo&, double)
             {
-                setErrorMessage(tr("The video stream was lost."));
+                emit streamLost(tr("The video stream was lost."));
             });
 
     connect(controller_, &VideoController::textStatsUpdated, this,

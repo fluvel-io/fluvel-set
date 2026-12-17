@@ -213,6 +213,8 @@ public:
 
 signals:
     void snapshotSaved();
+    /// The stream stopped while it was running: the work on it is interrupted.
+    void streamLost(const QString& message);
     void sourceChanged();
     void camerasChanged();
     void streamHistoryChanged();

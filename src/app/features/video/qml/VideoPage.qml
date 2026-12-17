@@ -23,6 +23,8 @@ Item {
     // panel is apart, the video stays visible above it.
     property bool panelOpen: false
     property bool displayOpen: false
+    /// Why the last image or address could not be opened.
+    property string openError: ""
     // Height taken at the bottom by the display panel.
     property real bottomInset: 0
 
@@ -181,12 +183,18 @@ Item {
             frameView.clear();
         }
 
+        function onStreamLost(message) {
+            streamLostLabel.text = message;
+            streamLostDialog.open();
+        }
+
         function onSnapshotSaved() {
             cameraNamePill.notify(qsTr("Image saved"));
         }
 
         function onStateChanged() {
             if (VideoSession.state === VideoSession.Starting) {
+                page.openError = "";
                 page.opening = !page.switchingCamera && !VideoSession.automaticStart;
                 page.returning = !page.switchingCamera && VideoSession.automaticStart;
             }
@@ -278,36 +286,15 @@ Item {
         title: qsTr("Open an image")
         nameFilters: [ImageSession.imageFileFilter()]
         onAccepted: {
-            if (ImageSession.open(selectedFile))
+            page.openError = "";
+
+            if (ImageSession.open(selectedFile)) {
                 page.requestImage();
-            else
-                imageError.open();
-        }
-    }
-
-    Controls.Dialog {
-        id: imageError
-
-        Material.theme: Material.Dark
-        Material.accent: page.Material.accent
-
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
-                        Kirigami.Units.gridUnit * 24)
-        modal: true
-        // The default veil of the dark theme is a light one.
-        Controls.Overlay.modal: Rectangle {
-            color: "#99000000"
-        }
-        title: qsTr("Open an image")
-        standardButtons: Controls.Dialog.Ok
-
-        Controls.Label {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            text: ImageSession.errorMessage
-            wrapMode: Text.WordWrap
+            } else {
+                // Told here: the image view must not tell it again.
+                page.openError = ImageSession.errorMessage;
+                ImageSession.clearError();
+            }
         }
     }
 
@@ -335,10 +322,12 @@ Item {
             streamField.selectAll();
         }
         onAccepted: {
+            page.openError = "";
+
             if (VideoSession.openStream(streamField.text))
                 page.requestVideo();
             else
-                streamError.open();
+                page.openError = qsTr("This address is not valid.");
         }
 
         ColumnLayout {
@@ -707,13 +696,16 @@ Item {
         width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
                         Kirigami.Units.gridUnit * 24)
         z: 20
-        visible: VideoSession.errorMessage.length > 0
-        text: VideoSession.errorMessage
+        visible: text.length > 0
+        text: page.openError || VideoSession.errorMessage
         type: Kirigami.MessageType.Error
         actions: [
             Kirigami.Action {
                 text: qsTr("Close")
-                onTriggered: VideoSession.clearError()
+                onTriggered: {
+                    page.openError = "";
+                    VideoSession.clearError();
+                }
             }
         ]
     }
@@ -987,9 +979,9 @@ Item {
         onClicked: page.showSources(sourceButton)
     }
 
-    // An invalid address is told after the dialog, which has closed.
+    // Only for what interrupts the work. A failure to open is a message which does not block.
     Controls.Dialog {
-        id: streamError
+        id: streamLostDialog
 
         Material.theme: Material.Dark
         Material.accent: page.Material.accent
@@ -1003,13 +995,13 @@ Item {
         Controls.Overlay.modal: Rectangle {
             color: "#99000000"
         }
-        title: qsTr("Network stream")
         standardButtons: Controls.Dialog.Ok
 
         Controls.Label {
+            id: streamLostLabel
+
             anchors.left: parent.left
             anchors.right: parent.right
-            text: qsTr("This address is not valid.")
             wrapMode: Text.WordWrap
         }
     }
