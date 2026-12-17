@@ -168,7 +168,7 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
         <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
         <translation>Dit snelle schema, met zijn twee lijsten en zijn afvlakking, is het algoritme van Shi en Karl (2008).</translation>
     </message>
@@ -188,150 +188,165 @@
         <translation>De contour ligt tussen twee lijsten met pixels: Lin (groen), net binnen, en Lout (paars), net buiten. Alleen deze pixels worden berekend: de kosten volgen de lengte van de contour, niet de grootte van het beeld.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).</source>
+        <translation>De twee lijsten grenzen aan elkaar: elk punt van Lin heeft minstens één buur in Lout, en elk punt van Lout minstens één in Lin (buren zijn de pixels erboven, eronder, links en rechts).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>Moving the contour</source>
         <translation>De contour verplaatsen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Een punt x uit Lout heeft een positieve snelheid.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="196"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Het gaat naar Lin, en zijn buitenburen komen in Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="205"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Een punt uit Lin zonder buitenbuur verlaat de lijst.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="214"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>Een negatieve snelheid verplaatst een punt uit Lin op dezelfde manier naar buiten.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Het beeld volgen (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>Elk contourpunt gaat naar het gebied waarvan het gemiddelde, c_in of c_out, het dichtst bij zijn waarde ligt: hier gaat x naar binnen en y naar buiten. In kleur worden de drie componenten van de gekozen kleurruimte vergeleken.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
+        <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
+        <translation>De snelheid meet hoeveel beter het punt bij de binnenkant past dan bij de buitenkant: positief, dan schakelt het punt naar binnen; negatief, naar buiten.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="238"/>
         <source>Smoothing</source>
         <translation>Afvlakking</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
-        <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
-        <translation>Elk punt volgt de meerderheid in een schijf eromheen: de inkeping a wordt gevuld en de punt b krimpt. Het beeld speelt geen rol.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
+        <translation>Elk punt van Lin en Lout telt de binnen- en buitenpixels van een schijf rondom zich. Een punt dat vooral door de binnenkant is omgeven, sluit zich aan bij de binnenkant; een punt dat vooral door de buitenkant is omgeven, verlaat die: de inkeping a wordt gevuld en de punt b krimpt. Het beeld speelt geen rol.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
         <source>The two cycles</source>
         <translation>De twee cycli</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 1: data</source>
         <translation>Cyclus 1: gegevens</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>De contour volgt het beeld: %1 iteraties (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>Cycle 2: smoothing</source>
         <translation>Cyclus 2: afvlakking</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>De contour wordt afgevlakt: %1 iteraties (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="262"/>
         <source>Smoothing is switched off.</source>
         <translation>Afvlakking staat uit.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>De twee cycli wisselen elkaar af. Bij video begint elk beeld bij de contour van het vorige: dat is volgen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
+        <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
+        <translation>Ze stoppen wanneer de contour niet meer beweegt of de iteratielimiet is bereikt.</translation>
     </message>
 </context>
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="194"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="179"/>
         <source>Close</source>
         <translation>Sluiten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="209"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="192"/>
         <source>Back</source>
         <translation>Terug</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="330"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="313"/>
         <source>Open an image</source>
         <translation>Afbeelding openen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Restart</source>
         <translation>Opnieuw instellen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="282"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="265"/>
         <source>Step</source>
         <translation>Stap</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="297"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="280"/>
         <source>Converge</source>
         <translation>Convergeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="204"/>
         <source>Settings</source>
         <translation>Instellingen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="216"/>
         <source>View</source>
         <translation>Beeld</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="135"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="125"/>
         <source>Image saved</source>
         <translation>Afbeelding opgeslagen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="319"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="302"/>
         <source>Save image</source>
         <translation>Afbeelding opslaan</translation>
     </message>
@@ -804,39 +819,39 @@ R: %3  G: %4  B: %5</translation>
         <translation>Geschiedenis wissen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Start</source>
         <translation>Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Stop</source>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="923"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="912"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="775"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
         <source>Switch camera</source>
         <translation>Camera wisselen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="748"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="732"/>
         <source>Settings</source>
         <translation>Instellingen</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="978"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="964"/>
         <source>Open a video</source>
         <translation>Een video openen</translation>
     </message>
@@ -871,37 +886,37 @@ R: %3  G: %4  B: %5</translation>
         <translation>Over</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="560"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="566"/>
         <source>Press the start button, or open a video.</source>
         <translation>Druk op de startknop of open een video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="608"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>No camera</source>
         <translation>Geen camera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="724"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="708"/>
         <source>Help</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="760"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="744"/>
         <source>View</source>
         <translation>Beeld</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="842"/>
         <source>Playback position</source>
         <translation>Afspeelpositie</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="895"/>
         <source>Resume from %1?</source>
         <translation>Hervatten vanaf %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="916"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="905"/>
         <source>Start over</source>
         <translation>Opnieuw beginnen</translation>
     </message>
@@ -911,17 +926,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>Dit adres is ongeldig.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="704"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="690"/>
         <source>Close</source>
         <translation>Sluiten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
         <source>Starting…</source>
         <translation>Bezig met starten…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="792"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="778"/>
         <source>Save image</source>
         <translation>Afbeelding opslaan</translation>
     </message>
@@ -941,7 +956,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Afbeelding openen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="736"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Back</source>
         <translation>Terug</translation>
     </message>
@@ -2523,7 +2538,7 @@ of kies Bestand → Openen</translation>
         <translation>Een lokaal videobestand kiezen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="89"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="91"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2554,88 +2569,88 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="447"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="449"/>
         <source>File / URL</source>
         <translation>Bestand / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="531"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="533"/>
         <source>Opened video: %1</source>
         <translation>Video geopend: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="584"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="596"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="603"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="586"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="605"/>
         <source>Open Video File</source>
         <translation>Videobestand openen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="604"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="606"/>
         <source>Unsupported video format: %1</source>
         <translation>Niet-ondersteund videoformaat: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="749"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1062"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="751"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1064"/>
         <source>Volume %1%</source>
         <translation>Volume: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="780"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="782"/>
         <source>Clear source history</source>
         <translation>Bronnengeschiedenis wissen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="887"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="889"/>
         <source>Play</source>
         <translation>Afspelen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="891"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="893"/>
         <source>Pause</source>
         <translation>Pauzeren</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="959"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="961"/>
         <source>Resume playback</source>
         <translation>Weergave hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="949"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="960"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="951"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="962"/>
         <source>Resume from %1?</source>
         <translation>Hervatten vanaf %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="965"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="967"/>
         <source>Resume</source>
         <translation>Hervatten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="966"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="968"/>
         <source>Start over</source>
         <translation>Opnieuw beginnen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Muted</source>
         <translation>Gedempt</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Unmuted</source>
         <translation>Geluid aan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1103"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1105"/>
         <source>Volume: %1%</source>
         <translation>Volume: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="562"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="564"/>
         <source>Media error</source>
         <translation>Multimediafout</translation>
     </message>
@@ -3563,32 +3578,32 @@ Contour: %7 pt</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="177"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="179"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>Binnen %1 s is geen stabiele stream verkregen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="186"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="188"/>
         <source>The video stream was lost.</source>
         <translation>De videostream is verbroken.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera</source>
         <translation>Voorcamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera %1</source>
         <translation>Voorcamera %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera</source>
         <translation>Achtercamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera %1</source>
         <translation>Achtercamera %1</translation>
     </message>

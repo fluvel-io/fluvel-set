@@ -173,6 +173,9 @@ Controls.Page {
             }
 
             Explanation {
+                text: qsTr("The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).")
+            }
+            Explanation {
                 text: qsTr("This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).")
             }
         }
@@ -226,6 +229,9 @@ Controls.Page {
             Explanation {
                 text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.")
             }
+            Explanation {
+                text: qsTr("The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.")
+            }
         }
 
         Slide {
@@ -236,7 +242,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.")
+                text: qsTr("Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.")
             }
         }
 
@@ -258,6 +264,9 @@ Controls.Page {
 
             Explanation {
                 text: qsTr("The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.")
+            }
+            Explanation {
+                text: qsTr("They stop when the contour no longer moves, or when the iteration limit is reached.")
             }
         }
     }

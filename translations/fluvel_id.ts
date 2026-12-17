@@ -168,7 +168,7 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
         <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
         <translation>Skema cepat ini, dengan dua daftarnya dan penghalusannya, adalah algoritma Shi dan Karl (2008).</translation>
     </message>
@@ -188,150 +188,165 @@
         <translation>Kontur berada di antara dua daftar piksel: Lin (hijau), tepat di dalam, dan Lout (ungu), tepat di luar. Hanya piksel ini yang dihitung: biayanya mengikuti panjang kontur, bukan ukuran gambar.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).</source>
+        <translation>Kedua daftar saling berdampingan: setiap titik di Lin memiliki setidaknya satu tetangga di Lout, dan setiap titik di Lout memiliki setidaknya satu di Lin (tetangga adalah piksel di atas, bawah, kiri, dan kanan).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>Moving the contour</source>
         <translation>Menggerakkan kontur</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Sebuah titik x di Lout memiliki kecepatan positif.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="196"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Titik itu pindah ke Lin, dan tetangga luarnya masuk ke Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="205"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Titik di Lin tanpa tetangga luar keluar dari daftar.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="214"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>Kecepatan negatif menggeser titik di Lin ke luar dengan cara yang sama.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Mengikuti gambar (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>Setiap titik kontur bergabung ke wilayah yang rata-ratanya, c_in atau c_out, paling dekat dengan nilainya: di sini x masuk ke dalam dan y ke luar. Pada gambar berwarna, tiga komponen ruang warna yang dipilih dibandingkan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
+        <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
+        <translation>Kecepatan mengukur seberapa lebih cocok titik itu dengan bagian dalam daripada bagian luar: jika positif, titik berpindah ke dalam; jika negatif, ke luar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="238"/>
         <source>Smoothing</source>
         <translation>Penghalusan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
-        <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
-        <translation>Setiap titik mengikuti mayoritas dalam cakram di sekitarnya: lekukan a terisi dan tonjolan b menyusut. Gambar tidak berperan.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
+        <translation>Setiap titik di Lin dan Lout menghitung piksel dalam dan luar pada sebuah cakram di sekelilingnya. Titik yang sebagian besar dikelilingi bagian dalam bergabung dengan bagian dalam, titik yang sebagian besar dikelilingi bagian luar meninggalkannya: lekukan a terisi dan tonjolan b menyusut. Gambar tidak berperan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
         <source>The two cycles</source>
         <translation>Dua siklus</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 1: data</source>
         <translation>Siklus 1: data</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>Kontur mengikuti gambar: %1 iterasi (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>Cycle 2: smoothing</source>
         <translation>Siklus 2: penghalusan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>Kontur dihaluskan: %1 iterasi (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="262"/>
         <source>Smoothing is switched off.</source>
         <translation>Penghalusan dimatikan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>Kedua siklus bergantian. Pada video, setiap bingkai dimulai dari kontur bingkai sebelumnya: inilah pelacakan.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
+        <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
+        <translation>Keduanya berhenti saat kontur tidak bergerak lagi atau batas iterasi tercapai.</translation>
     </message>
 </context>
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="194"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="179"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="209"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="192"/>
         <source>Back</source>
         <translation>Kembali</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="330"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="313"/>
         <source>Open an image</source>
         <translation>Buka gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Restart</source>
         <translation>Atur ulang</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Start</source>
         <translation>Mulai</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="282"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="265"/>
         <source>Step</source>
         <translation>Langkah</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="297"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="280"/>
         <source>Converge</source>
         <translation>Konvergen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="204"/>
         <source>Settings</source>
         <translation>Pengaturan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="216"/>
         <source>View</source>
         <translation>Tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="135"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="125"/>
         <source>Image saved</source>
         <translation>Gambar disimpan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="319"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="302"/>
         <source>Save image</source>
         <translation>Simpan gambar</translation>
     </message>
@@ -804,39 +819,39 @@ R: %3  G: %4  B: %5</translation>
         <translation>Hapus riwayat</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Start</source>
         <translation>Mulai</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Stop</source>
         <translation>Hentikan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="923"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="912"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="775"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
         <source>Switch camera</source>
         <translation>Ganti kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="748"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="732"/>
         <source>Settings</source>
         <translation>Pengaturan</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="978"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="964"/>
         <source>Open a video</source>
         <translation>Buka video</translation>
     </message>
@@ -871,37 +886,37 @@ R: %3  G: %4  B: %5</translation>
         <translation>Tentang</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="560"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="566"/>
         <source>Press the start button, or open a video.</source>
         <translation>Tekan tombol mulai, atau buka video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="608"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>No camera</source>
         <translation>Tidak ada kamera</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="724"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="708"/>
         <source>Help</source>
         <translation>Bantuan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="760"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="744"/>
         <source>View</source>
         <translation>Tampilan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="842"/>
         <source>Playback position</source>
         <translation>Posisi pemutaran</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="895"/>
         <source>Resume from %1?</source>
         <translation>Lanjutkan dari %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="916"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="905"/>
         <source>Start over</source>
         <translation>Mulai dari awal</translation>
     </message>
@@ -911,17 +926,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>Alamat ini tidak valid.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="704"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="690"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
         <source>Starting…</source>
         <translation>Memulai…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="792"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="778"/>
         <source>Save image</source>
         <translation>Simpan gambar</translation>
     </message>
@@ -941,7 +956,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Buka gambar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="736"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Back</source>
         <translation>Kembali</translation>
     </message>
@@ -2523,7 +2538,7 @@ atau pilih Berkas → Buka</translation>
         <translation>Pilih berkas video lokal.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="89"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="91"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2554,88 +2569,88 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="447"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="449"/>
         <source>File / URL</source>
         <translation>Berkas / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="531"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="533"/>
         <source>Opened video: %1</source>
         <translation>Video dibuka: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="584"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="596"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="603"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="586"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="605"/>
         <source>Open Video File</source>
         <translation>Buka berkas video</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="604"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="606"/>
         <source>Unsupported video format: %1</source>
         <translation>Format video tidak didukung: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="749"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1062"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="751"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1064"/>
         <source>Volume %1%</source>
         <translation>Volume: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="780"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="782"/>
         <source>Clear source history</source>
         <translation>Hapus riwayat sumber</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="887"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="889"/>
         <source>Play</source>
         <translation>Putar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="891"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="893"/>
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="959"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="961"/>
         <source>Resume playback</source>
         <translation>Lanjutkan pemutaran</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="949"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="960"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="951"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="962"/>
         <source>Resume from %1?</source>
         <translation>Lanjutkan dari %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="965"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="967"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="966"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="968"/>
         <source>Start over</source>
         <translation>Mulai dari awal</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Muted</source>
         <translation>Dibisukan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Unmuted</source>
         <translation>Suara aktif</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1103"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1105"/>
         <source>Volume: %1%</source>
         <translation>Volume: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="562"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="564"/>
         <source>Media error</source>
         <translation>Kesalahan multimedia</translation>
     </message>
@@ -3563,32 +3578,32 @@ Kontur: %7 titik</translation>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="177"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="179"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>Tidak diperoleh aliran yang stabil dalam %1 dtk.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="186"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="188"/>
         <source>The video stream was lost.</source>
         <translation>Aliran video terputus.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera</source>
         <translation>Kamera depan</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera %1</source>
         <translation>Kamera depan %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera</source>
         <translation>Kamera belakang</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera %1</source>
         <translation>Kamera belakang %1</translation>
     </message>

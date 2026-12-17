@@ -168,7 +168,7 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
         <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
         <translation>두 개의 목록과 평활화를 사용하는 이 빠른 방식은 Shi와 Karl(2008)의 알고리즘입니다.</translation>
     </message>
@@ -188,150 +188,165 @@
         <translation>윤곽선은 두 픽셀 목록 사이에 있습니다. 바로 안쪽은 Lin(녹색), 바로 바깥쪽은 Lout(보라색)입니다. 이 픽셀들만 계산하므로 비용은 영상 크기가 아니라 윤곽선 길이에 비례합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="181"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
+        <source>The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).</source>
+        <translation>두 목록은 서로 인접해 있습니다. Lin의 모든 점은 Lout에 이웃이 하나 이상 있고, Lout의 모든 점도 Lin에 이웃이 하나 이상 있습니다(이웃은 위, 아래, 왼쪽, 오른쪽의 픽셀입니다).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
         <source>Moving the contour</source>
         <translation>윤곽선 이동</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Lout의 점 x는 속도가 양수입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="196"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. x는 Lin으로 옮겨지고, 바깥 이웃들이 Lout에 추가됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="205"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. 바깥 이웃이 없는 Lin의 점은 목록에서 빠집니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="214"/>
         <source>A negative speed moves a point of Lin outwards in the same way.</source>
         <translation>속도가 음수이면 같은 방식으로 Lin의 점이 바깥으로 이동합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>영상 따라가기 (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
         <translation>윤곽선의 각 점은 평균값(c_in 또는 c_out)이 자기 값에 가장 가까운 영역으로 갑니다. 여기서 x는 안쪽, y는 바깥쪽이 됩니다. 컬러에서는 선택한 색 공간의 세 성분을 비교합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
+        <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
+        <translation>속도는 점이 바깥보다 안쪽에 얼마나 더 잘 맞는지를 나타냅니다. 양수이면 점은 안쪽으로, 음수이면 바깥쪽으로 이동합니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="238"/>
         <source>Smoothing</source>
         <translation>평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
-        <source>Each point takes the side of the majority in a disk around it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
-        <translation>각 점은 주변 원 안의 다수를 따릅니다. 오목한 a는 채워지고 뾰족한 b는 줄어듭니다. 영상은 관여하지 않습니다.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
+        <translation>Lin과 Lout의 각 점은 주변 원 안에 있는 안쪽 픽셀과 바깥쪽 픽셀을 셉니다. 대부분 안쪽으로 둘러싸인 점은 안쪽에 합류하고, 대부분 바깥쪽으로 둘러싸인 점은 안쪽을 떠납니다. 오목한 a는 채워지고 뾰족한 b는 줄어듭니다. 영상은 관여하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="244"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
         <source>The two cycles</source>
         <translation>두 가지 사이클</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Cycle 1: data</source>
         <translation>사이클 1: 데이터</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="249"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>윤곽선이 영상을 따라갑니다: %1회 반복(Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
         <source>Cycle 2: smoothing</source>
         <translation>사이클 2: 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>윤곽선을 평활화합니다: %1회 반복(Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="256"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="262"/>
         <source>Smoothing is switched off.</source>
         <translation>평활화가 꺼져 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
         <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>두 사이클은 번갈아 실행됩니다. 동영상에서는 각 프레임이 이전 프레임의 윤곽선에서 시작합니다. 이것이 추적입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
+        <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
+        <translation>윤곽이 더 이상 움직이지 않거나 반복 횟수 한도에 도달하면 멈춥니다.</translation>
     </message>
 </context>
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="194"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="179"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="209"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="192"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="330"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="313"/>
         <source>Open an image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="253"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="263"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="282"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="265"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="297"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="280"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="221"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="204"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="233"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="216"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="135"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="125"/>
         <source>Image saved</source>
         <translation>이미지를 저장했습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="319"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="302"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -804,39 +819,39 @@ R: %3  G: %4  B: %5</translation>
         <translation>기록 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="947"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="923"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="912"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="775"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
         <source>Switch camera</source>
         <translation>카메라 전환</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="803"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="748"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="732"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="978"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="964"/>
         <source>Open a video</source>
         <translation>비디오 열기</translation>
     </message>
@@ -871,37 +886,37 @@ R: %3  G: %4  B: %5</translation>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="560"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="566"/>
         <source>Press the start button, or open a video.</source>
         <translation>시작 버튼을 누르거나 비디오를 여세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="608"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
         <source>No camera</source>
         <translation>카메라 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="724"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="708"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="760"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="744"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="842"/>
         <source>Playback position</source>
         <translation>재생 위치</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="895"/>
         <source>Resume from %1?</source>
         <translation>%1부터 이어서 재생할까요?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="916"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="905"/>
         <source>Start over</source>
         <translation>처음부터 재생</translation>
     </message>
@@ -911,17 +926,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>유효하지 않은 주소입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="704"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="690"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="559"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
         <source>Starting…</source>
         <translation>시작하는 중…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="792"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="778"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -941,7 +956,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="736"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
@@ -2523,7 +2538,7 @@ or choose File → Open</source>
         <translation>로컬 비디오 파일을 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="89"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="91"/>
         <source>Media URL examples:
 
 HTTP video:
@@ -2554,88 +2569,88 @@ https://192.168.1.110:8080/video
 rtsp://192.168.1.110:1935/live</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="447"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="449"/>
         <source>File / URL</source>
         <translation>파일 / URL</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="531"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="533"/>
         <source>Opened video: %1</source>
         <translation>비디오 열림: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="584"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="596"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="603"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="586"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="598"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="605"/>
         <source>Open Video File</source>
         <translation>비디오 파일 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="604"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="606"/>
         <source>Unsupported video format: %1</source>
         <translation>지원되지 않는 동영상 형식: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="749"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1062"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="751"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1064"/>
         <source>Volume %1%</source>
         <translation>볼륨: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="780"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="782"/>
         <source>Clear source history</source>
         <translation>소스 기록 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="887"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="889"/>
         <source>Play</source>
         <translation>재생</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="891"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="893"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="959"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="961"/>
         <source>Resume playback</source>
         <translation>이어서 재생</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="949"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="960"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="951"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="962"/>
         <source>Resume from %1?</source>
         <translation>%1부터 이어서 재생할까요?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="965"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="967"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="950"/>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="966"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="952"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="968"/>
         <source>Start over</source>
         <translation>처음부터 재생</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Muted</source>
         <translation>음소거</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1077"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1079"/>
         <source>Unmuted</source>
         <translation>소리 켜짐</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="1103"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="1105"/>
         <source>Volume: %1%</source>
         <translation>볼륨: %1%</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/media_source_panel.cpp" line="562"/>
+        <location filename="../src/app/features/video/media_source_panel.cpp" line="564"/>
         <source>Media error</source>
         <translation>멀티미디어 오류</translation>
     </message>
@@ -3563,32 +3578,32 @@ Contour: %7 pts</source>
 <context>
     <name>fluvel::VideoSessionModel</name>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="177"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="179"/>
         <source>No stable stream was obtained within %1 s.</source>
         <translation>%1초 안에 안정적인 스트림을 얻지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="186"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="188"/>
         <source>The video stream was lost.</source>
         <translation>비디오 스트림이 끊겼습니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera</source>
         <translation>전면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="379"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="381"/>
         <source>Front camera %1</source>
         <translation>전면 카메라 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera</source>
         <translation>후면 카메라</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/video_session_model.cpp" line="384"/>
+        <location filename="../src/app/features/video/video_session_model.cpp" line="386"/>
         <source>Rear camera %1</source>
         <translation>후면 카메라 %1</translation>
     </message>
