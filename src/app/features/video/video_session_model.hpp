@@ -55,6 +55,8 @@ class VideoSessionModel : public QObject
     Q_PROPERTY(int cameraIndex READ cameraIndex WRITE setCameraIndex NOTIFY cameraIndexChanged)
     Q_PROPERTY(QString cameraName READ cameraName NOTIFY cameraIndexChanged)
     Q_PROPERTY(QUrl mediaUrl READ mediaUrl WRITE setMediaUrl NOTIFY mediaUrlChanged)
+    // The file name, or the address of a stream without its password.
+    Q_PROPERTY(QString mediaName READ mediaName NOTIFY mediaUrlChanged)
 
     Q_PROPERTY(fluvel::VideoSessionModel::State state READ state NOTIFY stateChanged)
     Q_PROPERTY(bool paused READ paused NOTIFY pausedChanged)
@@ -116,6 +118,7 @@ public:
     [[nodiscard]] QString cameraName() const;
 
     [[nodiscard]] QUrl mediaUrl() const;
+    [[nodiscard]] QString mediaName() const;
     void setMediaUrl(const QUrl& url);
 
     [[nodiscard]] State state() const;
@@ -223,6 +226,8 @@ signals:
     void resumeOfferChanged();
     void canStartChanged();
     void errorMessageChanged();
+    /// The video file or the stream asked for could not be opened.
+    void mediaOpenFailed();
     void statsTextChanged();
 
 private:

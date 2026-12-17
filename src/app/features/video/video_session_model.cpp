@@ -15,6 +15,7 @@
 #include "camera_format_utils.hpp"
 
 #include <QCameraDevice>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QMediaDevices>
 #include <QSettings>
@@ -33,6 +34,8 @@ namespace fluvel
 namespace
 {
 constexpr auto kStreamHistoryKey = "sources/history";
+/// Scheme of the addresses given by the file picker of Android.
+constexpr auto kContentScheme = "content";
 }
 
 VideoSessionModel::VideoSessionModel(bool cameraAllowed, QObject* parent)
@@ -161,6 +164,9 @@ void VideoSessionModel::connectController()
             {
                 restarting_ = false;
                 setErrorMessage(info.errorString);
+
+                if (source_ == Source::Media && info.state != StreamingState::Streaming)
+                    emit mediaOpenFailed();
             });
 
     connect(controller_, &VideoController::startupTimeout, this,
@@ -169,6 +175,9 @@ void VideoSessionModel::connectController()
                 restarting_ = false;
                 setErrorMessage(
                     tr("No stable stream was obtained within %1 s.").arg(timeoutSec, 0, 'f', 0));
+
+                if (source_ == Source::Media)
+                    emit mediaOpenFailed();
             });
 
     connect(controller_, &VideoController::streamingLost, this,
@@ -493,6 +502,18 @@ void VideoSessionModel::saveStreamHistory() const
 QUrl VideoSessionModel::mediaUrl() const
 {
     return mediaUrl_;
+}
+
+QString VideoSessionModel::mediaName() const
+{
+    if (mediaUrl_.isLocalFile())
+        return mediaUrl_.fileName();
+
+    // The address does not hold the name of the file: Qt asks Android for it.
+    if (mediaUrl_.scheme() == kContentScheme)
+        return QFileInfo(mediaUrl_.toString()).fileName();
+
+    return mediaUrl_.toDisplayString(QUrl::RemovePassword);
 }
 
 void VideoSessionModel::setMediaUrl(const QUrl& url)

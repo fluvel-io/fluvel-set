@@ -36,6 +36,8 @@ Item {
 
     readonly property bool stopped: VideoSession.state === VideoSession.Stopped
     readonly property bool mediaSource: VideoSession.source === VideoSession.Media
+    // Its name is then shown: the screen must not look like the one of the camera.
+    readonly property bool stoppedMedia: stopped && mediaSource && VideoSession.mediaName.length > 0
     // Until the stream of a camera is established, its buttons ignore taps: opening
     // and closing it in quick succession freezes it on some devices.
     readonly property bool cameraStarting: !mediaSource
@@ -173,6 +175,11 @@ Item {
 
     Connections {
         target: VideoSession
+
+        // The image of the previous source must not pass for the one that failed.
+        function onMediaOpenFailed() {
+            frameView.clear();
+        }
 
         function onSnapshotSaved() {
             cameraNamePill.notify(qsTr("Image saved"));
@@ -611,6 +618,29 @@ Item {
         }
     }
 
+    // Name of the stopped media, above the start button.
+    Rectangle {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: startButton.top
+        anchors.bottomMargin: Kirigami.Units.largeSpacing
+        width: mediaNameLabel.width + Kirigami.Units.largeSpacing * 2
+        height: mediaNameLabel.height + Kirigami.Units.smallSpacing * 2
+        radius: height / 2
+        color: "#99000000"
+        visible: page.stoppedMedia && !page.panelOpen && !page.displayOpen
+
+        Controls.Label {
+            id: mediaNameLabel
+
+            anchors.centerIn: parent
+            width: Math.min(implicitWidth, page.width - Kirigami.Units.largeSpacing * 4)
+            // A long address keeps its beginning and its end.
+            elide: Text.ElideMiddle
+            text: VideoSession.mediaName
+            color: "white"
+        }
+    }
+
     // Statistics of the processing, at the top, between the buttons: they fall on the black band
     // in portrait. A tap on this area, even when they are hidden, shows or hides them.
     Item {
@@ -657,9 +687,10 @@ Item {
     }
 
     Kirigami.InlineMessage {
-        Material.theme: Material.System
+        Material.theme: Material.Dark
 
-        anchors.top: parent.top
+        // Below the buttons of the top: the arrow back to the camera must stay in sight.
+        anchors.top: displayButton.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin: Kirigami.Units.largeSpacing
         width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
@@ -716,6 +747,8 @@ Item {
     }
 
     RoundIconButton {
+        id: displayButton
+
         anchors.right: parent.right
         anchors.top: settingsButton.bottom
         anchors.margins: Kirigami.Units.largeSpacing
