@@ -30,6 +30,17 @@ PAGE_DIR="$ROOT_DIR/web"
 TMP="$ROOT_DIR/.icon_tmp"
 
 # =========================
+# Mobile icons
+# =========================
+# Shared by Android and iOS.
+ICON_BACKGROUND="#121212"
+
+# Android adaptive icon, in dp: a layer of 108, of which the launcher cuts its own shape. The
+# logo stays inside the circle of 66 that no shape cuts.
+ADAPTIVE_LAYER_DP=108
+ADAPTIVE_LOGO_HEIGHT_DP=48
+
+# =========================
 # Check dependencies
 # =========================
 command -v rsvg-convert >/dev/null || {
@@ -165,6 +176,34 @@ rsvg-convert -w 96  -h 96  "$SRC" > "$ANDROID_RES/mipmap-xhdpi/fluvel.png"
 rsvg-convert -w 144 -h 144 "$SRC" > "$ANDROID_RES/mipmap-xxhdpi/fluvel.png"
 rsvg-convert -w 192 -h 192 "$SRC" > "$ANDROID_RES/mipmap-xxxhdpi/fluvel.png"
 
+# Adaptive icon, declared in mipmap-anydpi-v26/fluvel.xml: the logo alone on a transparent
+# layer, over a plain background.
+adaptive_foreground() {
+    local density="$1" percent="$2"
+    local layer=$((ADAPTIVE_LAYER_DP * percent / 100))
+    local logo=$((ADAPTIVE_LOGO_HEIGHT_DP * percent / 100))
+
+    magick "$TMP/master.png" \
+        -trim +repage -resize "x$logo" \
+        -background none -gravity center -extent "${layer}x${layer}" \
+        "PNG32:$ANDROID_RES/mipmap-$density/fluvel_foreground.png"
+}
+
+adaptive_foreground mdpi 100
+adaptive_foreground hdpi 150
+adaptive_foreground xhdpi 200
+adaptive_foreground xxhdpi 300
+adaptive_foreground xxxhdpi 400
+
+mkdir -p "$ANDROID_RES/values"
+cat > "$ANDROID_RES/values/fluvel_icon_colors.xml" <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by scripts/generate_icons.sh. -->
+<resources>
+    <color name="fluvel_icon_background">$ICON_BACKGROUND</color>
+</resources>
+EOF
+
 # =========================
 # iOS
 # =========================
@@ -174,7 +213,7 @@ echo "Generating iOS icons..."
 # background, with a margin.
 magick "$TMP/master.png" \
     -trim +repage -resize x676 \
-    -background "#121212" -gravity center -extent 1024x1024 \
+    -background "$ICON_BACKGROUND" -gravity center -extent 1024x1024 \
     -alpha remove -alpha off \
     "$TMP/ios.png"
 

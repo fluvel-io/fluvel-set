@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by scripts/generate_icons.sh. -->
+<resources>
+    <color name="fluvel_icon_background">#121212</color>
+</resources>
