@@ -19,6 +19,9 @@ Item {
     // The video is on black: what is shown with it is dark, whatever the theme of the user.
     Material.theme: Material.Dark
 
+    // Dark surface under the error messages, which Kirigami tints with red.
+    readonly property color errorSurfaceColor: "#2e2e2e"
+
     // A panel covers the video: settings, about, how it works or the image view. The display
     // panel is apart, the video stays visible above it.
     property bool panelOpen: false
@@ -673,6 +676,9 @@ Item {
         id: errorNotice
 
         Material.theme: Material.Dark
+        // The theme alone leaves the background light on a phone set to light. Not the default
+        // dark color: Material takes it as no color at all.
+        Material.background: page.errorSurfaceColor
 
         // Below the buttons of the top: the arrow back to the camera must stay in sight.
         anchors.top: displayButton.bottom
