@@ -168,7 +168,7 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="182"/>
         <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
         <translation>Эта быстрая схема с двумя списками и сглаживанием — алгоритм Ши и Карла (2008).</translation>
     </message>
@@ -184,8 +184,8 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="172"/>
-        <source>The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.</source>
-        <translation>Контур проходит между двумя списками пикселей: Lin (зелёные) сразу внутри и Lout (фиолетовые) сразу снаружи. Вычисляются только эти пиксели: затраты зависят от длины контура, а не от размера изображения.</translation>
+        <source>The contour lies between two lists of pixels: Lin (green, φ = −1), just inside, and Lout (purple, φ = +1), just outside.</source>
+        <translation>Контур проходит между двумя списками пикселей: Lin (зелёные, φ = −1) сразу внутри и Lout (фиолетовые, φ = +1) сразу снаружи.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
@@ -193,94 +193,114 @@
         <translation>Два списка смежны: у каждой точки Lin есть хотя бы один сосед в Lout, а у каждой точки Lout — хотя бы один в Lin (соседи — пиксели сверху, снизу, слева и справа).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="184"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
+        <source>Only these pixels are computed: the cost follows the length of the contour, not the size of the image.</source>
+        <translation>Вычисляются только эти пиксели: затраты зависят от длины контура, а не от размера изображения.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
         <source>Moving the contour</source>
         <translation>Перемещение контура</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
+        <translation>Контур сдвигается на один пиксель за два полушага. Switch in сдвигает его наружу: точка из Lout с положительной скоростью оказывается внутри. Switch out сдвигает его внутрь: точка из Lin с отрицательной скоростью оказывается снаружи.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. У точки x из Lout положительная скорость.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="196"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Она переходит в Lin, а её внешние соседи попадают в Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="205"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Точка из Lin без внешнего соседа покидает список.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="214"/>
-        <source>A negative speed moves a point of Lin outwards in the same way.</source>
-        <translation>Отрицательная скорость так же сдвигает точку из Lin наружу.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="220"/>
+        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
+        <translation>Switch out работает так же, но в обратную сторону: точка из Lin с отрицательной скоростью переходит в Lout, а её внутренние соседи присоединяются к Lin.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="225"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Следование изображению (Чана–Везе)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
-        <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.</source>
-        <translation>Каждая точка контура переходит в область, среднее которой, c_in или c_out, ближе к её значению: здесь x переходит внутрь, а y наружу. Для цвета сравниваются три компоненты выбранного цветового пространства.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="236"/>
+        <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside.</source>
+        <translation>Каждая точка контура переходит в область, среднее которой, c_in или c_out, ближе к её значению: здесь x переходит внутрь, а y наружу.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
         <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
         <translation>Скорость показывает, насколько точка лучше соответствует внутренней области, чем внешней: если она положительна, точка переходит внутрь, если отрицательна — наружу.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="238"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="242"/>
+        <source>In color, the three components of the chosen color space are compared.</source>
+        <translation>Для цвета сравниваются три компоненты выбранного цветового пространства.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="247"/>
         <source>Smoothing</source>
         <translation>Сглаживание</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="245"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
         <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>Каждая точка Lin и Lout считает внутренние и внешние пиксели в круге вокруг себя. Точка, окружённая в основном внутренней областью, присоединяется к ней, а точка, окружённая в основном внешней областью, покидает внутреннюю область: выемка a заполняется, а выступ b уменьшается. Изображение здесь не участвует.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="259"/>
         <source>The two cycles</source>
         <translation>Два цикла</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="263"/>
         <source>Cycle 1: data</source>
         <translation>Цикл 1: данные</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="264"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>Контур следует изображению: итераций (Na): %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="260"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
         <source>Cycle 2: smoothing</source>
         <translation>Цикл 2: сглаживание</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>Контур сглаживается: итераций (Ns): %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="262"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="271"/>
         <source>Smoothing is switched off.</source>
         <translation>Сглаживание отключено.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
-        <source>The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.</source>
-        <translation>Два цикла чередуются. В видео каждый кадр начинает с контура предыдущего: это и есть слежение.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="275"/>
+        <source>The two cycles alternate.</source>
+        <translation>Два цикла чередуются.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="278"/>
         <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
         <translation>Они останавливаются, когда контур перестаёт двигаться или достигнут предел числа итераций.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
+        <source>On video, each image starts from the contour of the previous one: this is tracking.</source>
+        <translation>В видео каждый кадр начинает с контура предыдущего: это и есть слежение.</translation>
     </message>
 </context>
 <context>

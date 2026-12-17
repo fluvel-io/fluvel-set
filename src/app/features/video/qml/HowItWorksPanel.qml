@@ -169,11 +169,14 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("The contour lies between two lists of pixels: Lin (green), just inside, and Lout (purple), just outside. Only these pixels are computed: the cost follows the length of the contour, not the size of the image.")
+                text: qsTr("The contour lies between two lists of pixels: Lin (green, φ = −1), just inside, and Lout (purple, φ = +1), just outside.")
             }
 
             Explanation {
                 text: qsTr("The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).")
+            }
+            Explanation {
+                text: qsTr("Only these pixels are computed: the cost follows the length of the contour, not the size of the image.")
             }
             Explanation {
                 text: qsTr("This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).")
@@ -182,6 +185,9 @@ Controls.Page {
 
         Slide {
             title: qsTr("Moving the contour")
+            Explanation {
+                text: qsTr("The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.")
+            }
 
             Explanation {
                 text: qsTr("1. A point x of Lout has a positive speed.")
@@ -211,7 +217,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("A negative speed moves a point of Lin outwards in the same way.")
+                text: qsTr("A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.")
             }
         }
 
@@ -227,10 +233,13 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside. In color, the three components of the chosen color space are compared.")
+                text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside.")
             }
             Explanation {
                 text: qsTr("The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.")
+            }
+            Explanation {
+                text: qsTr("In color, the three components of the chosen color space are compared.")
             }
         }
 
@@ -263,10 +272,13 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("The two cycles alternate. On video, each image starts from the contour of the previous one: this is tracking.")
+                text: qsTr("The two cycles alternate.")
             }
             Explanation {
                 text: qsTr("They stop when the contour no longer moves, or when the iteration limit is reached.")
+            }
+            Explanation {
+                text: qsTr("On video, each image starts from the contour of the previous one: this is tracking.")
             }
         }
     }
