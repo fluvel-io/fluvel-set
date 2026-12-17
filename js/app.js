@@ -53,6 +53,8 @@ function setupCopyButton(btn, text) {
 function detectOS() {
   const ua = navigator.userAgent.toLowerCase();
 
+  // Android says "Linux" too: it comes first.
+  if (ua.includes("android")) return "android";
   if (ua.includes("win")) return "windows";
   if (ua.includes("mac")) return "macos";
   if (ua.includes("linux")) return "linux";
@@ -142,11 +144,14 @@ fetch("latest.json")
     setLink("win_portable", data.windows?.portable);
     setLink("flatpak", data.linux?.flatpak);
     setLink("appimage", data.linux?.appimage);
+    setLink("deb", data.linux?.deb);
     setLink("macos", data.macos?.dmg);
+    setLink("apk", data.android?.apk);
 
     hidePlatformIfEmpty("platform_windows", ["win_installer", "win_portable"]);
-    hidePlatformIfEmpty("platform_linux", ["flatpak", "appimage"]);
+    hidePlatformIfEmpty("platform_linux", ["flatpak", "appimage", "deb"]);
     hidePlatformIfEmpty("platform_macos", ["macos"]);
+    hidePlatformIfEmpty("platform_android", ["apk"]);
 
     // ===== CHECKSUMS =====
     const container = document.getElementById("checksums");
