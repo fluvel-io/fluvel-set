@@ -32,7 +32,10 @@ Kirigami.ApplicationWindow {
         if (imageOpen)
             return;
 
-        videoWasOn = VideoSession.state !== VideoSession.Stopped;
+        // On a phone, the file dialog sends the application to the background, which stops the
+        // camera: the image may be chosen before the application is active again.
+        videoWasOn = VideoSession.state !== VideoSession.Stopped
+                     || VideoSession.isRestartPending();
         VideoSession.stop();
         imageOpen = true;
     }

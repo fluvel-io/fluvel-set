@@ -153,6 +153,13 @@ public:
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
 
+    /// True when the source was stopped by the application going to the background, and starts
+    /// again once it is active: it is not stopped for the user.
+    Q_INVOKABLE bool isRestartPending() const noexcept
+    {
+        return restartOnActive_;
+    }
+
     /// Use the next camera; a running stream goes on with it.
     Q_INVOKABLE void nextCamera();
 
