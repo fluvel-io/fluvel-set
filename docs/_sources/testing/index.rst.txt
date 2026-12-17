@@ -23,10 +23,11 @@ The test suites
    * - Python bindings
        (``tests/python``)
      - The processing library through its Python module: the active contour
-       against reference results, the filters (also on tiny images, against a
-       brute-force version), the noise, the contours, the comparison of masks,
-       the checks of the arguments. And the scripts of ``examples/``, run as
-       they are.
+       against reference results, the filters (also on tiny images and around
+       the sizes where they change implementation, against a brute-force
+       version), the anisotropic diffusion (against a NumPy version of its
+       scheme), the noise, the contours, the comparison of masks, the checks of
+       the arguments. And the scripts of ``examples/``, run as they are.
      - ``scripts/test_bindings.sh``
      - ``test-bindings.yml`` (Debug, asserts on), called by the stable
        workflow: a failing test blocks the release. ``wheels.yml`` runs the
@@ -34,8 +35,9 @@ The test suites
        OpenCV).
    * - Python bindings with sanitizers
      - The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer,
-       and the leak detection. The leaks of Python and NumPy are filtered out
-       (``.github/scripts/check-asan-logs.py``).
+       and the leak detection: the last test (``test_leaks.py``) fails when
+       there is a leak in the code of Fluvel. The leaks of Python and NumPy are
+       filtered out (``.github/scripts/check-asan-logs.py``).
      - ``pip wheel . -Ccmake.define.ENABLE_ASAN=ON``, as in the workflow
      - ``asan-bindings.yml``, started by hand.
    * - Application
@@ -46,6 +48,14 @@ The test suites
      - ``scripts/test_app.sh``
      - ``test-app.yml`` (Debug), called by the stable workflow: a failing test
        blocks the release. It can also be started by hand.
+   * - Application with sanitizers
+       (``tests/app``)
+     - The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer
+       (an error stops the run). The leaks of the code of Fluvel are a step of
+       their own, which fails with the place of the allocation; the leaks of Qt
+       are filtered out (``.github/scripts/check-asan-logs.py``).
+     - ``scripts/test_app.sh`` with ``FLUVEL_TEST_CMAKE_ARGS=-DENABLE_ASAN=ON``
+     - ``asan-app.yml``, started by hand.
    * - Build configurations
      - That the application compiles with each feature switched off, and with
        the QML interface on the desktop. Nothing is run.

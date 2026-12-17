@@ -8,7 +8,7 @@ What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see :doc:`index`).
 
-77 test functions in Python, 282 in the application.
+87 test functions in Python, 282 in the application.
 
 Python bindings (tests/python)
 ------------------------------
@@ -80,6 +80,13 @@ Tests that every script of examples/ runs to the end.
 * The example runs
 * The workflow example writes its report
 
+``tests/python/test_leaks.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The last test of the run under the sanitizers: is there a leak in the code of Fluvel?
+
+* There is no leak in the code of fluvel
+
 ``tests/python/test_small_images.py``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -109,9 +116,18 @@ Edge cases of the Fluvel Python bindings: tiny images and kernels larger than th
 * Active contour with the maximum weights on extreme colors
 * Active contour with the maximum weights on extreme gray
 * Dilate and erode match the reference on regular images
+* Mean matches the reference on regular images
+* Smoothing and morphology match the reference around the window size
+* Composed morphology matches the reference around the window size
+* Median matches the reference around the window size
+* Dilate and erode match the reference around the tile width
 * Median matches the reference inside the image
 * Median matches the reference up to the borders
 * Each channel is filtered like a gray image
+* Anisotropic diffusion matches the reference
+* Anisotropic diffusion keeps the sum of the intensities
+* Anisotropic diffusion smooths more with a larger kappa and more iterations
+* Anisotropic diffusion keeps a strong edge and smooths a weak one
 * Anisotropic diffusion filters each channel like a gray image
 
 Application (tests/app)

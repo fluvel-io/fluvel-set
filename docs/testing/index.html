@@ -385,10 +385,11 @@ the sources of the tests).</p></li>
 <tr class="row-even"><td><p>Python bindings
 (<code class="docutils literal notranslate"><span class="pre">tests/python</span></code>)</p></td>
 <td><p>The processing library through its Python module: the active contour
-against reference results, the filters (also on tiny images, against a
-brute-force version), the noise, the contours, the comparison of masks,
-the checks of the arguments. And the scripts of <code class="docutils literal notranslate"><span class="pre">examples/</span></code>, run as
-they are.</p></td>
+against reference results, the filters (also on tiny images and around
+the sizes where they change implementation, against a brute-force
+version), the anisotropic diffusion (against a NumPy version of its
+scheme), the noise, the contours, the comparison of masks, the checks of
+the arguments. And the scripts of <code class="docutils literal notranslate"><span class="pre">examples/</span></code>, run as they are.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scripts/test_bindings.sh</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test-bindings.yml</span></code> (Debug, asserts on), called by the stable
 workflow: a failing test blocks the release. <code class="docutils literal notranslate"><span class="pre">wheels.yml</span></code> runs the
@@ -397,8 +398,9 @@ OpenCV).</p></td>
 </tr>
 <tr class="row-odd"><td><p>Python bindings with sanitizers</p></td>
 <td><p>The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer,
-and the leak detection. The leaks of Python and NumPy are filtered out
-(<code class="docutils literal notranslate"><span class="pre">.github/scripts/check-asan-logs.py</span></code>).</p></td>
+and the leak detection: the last test (<code class="docutils literal notranslate"><span class="pre">test_leaks.py</span></code>) fails when
+there is a leak in the code of Fluvel. The leaks of Python and NumPy are
+filtered out (<code class="docutils literal notranslate"><span class="pre">.github/scripts/check-asan-logs.py</span></code>).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">wheel</span> <span class="pre">.</span> <span class="pre">-Ccmake.define.ENABLE_ASAN=ON</span></code>, as in the workflow</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">asan-bindings.yml</span></code>, started by hand.</p></td>
 </tr>
@@ -411,13 +413,22 @@ the comparison of masks, the resume of a media.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test-app.yml</span></code> (Debug), called by the stable workflow: a failing test
 blocks the release. It can also be started by hand.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Build configurations</p></td>
+<tr class="row-odd"><td><p>Application with sanitizers
+(<code class="docutils literal notranslate"><span class="pre">tests/app</span></code>)</p></td>
+<td><p>The same tests, with AddressSanitizer and UndefinedBehaviorSanitizer
+(an error stops the run). The leaks of the code of Fluvel are a step of
+their own, which fails with the place of the allocation; the leaks of Qt
+are filtered out (<code class="docutils literal notranslate"><span class="pre">.github/scripts/check-asan-logs.py</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/test_app.sh</span></code> with <code class="docutils literal notranslate"><span class="pre">FLUVEL_TEST_CMAKE_ARGS=-DENABLE_ASAN=ON</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">asan-app.yml</span></code>, started by hand.</p></td>
+</tr>
+<tr class="row-even"><td><p>Build configurations</p></td>
 <td><p>That the application compiles with each feature switched off, and with
 the QML interface on the desktop. Nothing is run.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-DFLUVEL_ENABLE_...=OFF</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">build-configurations.yml</span></code>, started by hand.</p></td>
 </tr>
-<tr class="row-even"><td><p>Packages and mobile builds</p></td>
+<tr class="row-odd"><td><p>Packages and mobile builds</p></td>
 <td><p>That the Flatpak, the deb, the AppImage, the Windows and macOS builds,
 the APK and the iOS app build. The result is not started.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scripts/build_*.sh</span></code></p></td>
@@ -550,7 +561,7 @@ Each folder has a <code class="docutils literal notranslate"><span class="pre">R
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/012dea969404cb737b24d22a919027686af11a7f"><code>012dea9</code></a> • Built 16 December 2026, 15:34 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/ded34266e406ef974b2e1c7da15381f947a81fa2"><code>ded3426</code></a> • Built 17 December 2026, 01:50 UTC
             </p>
         </div>
 

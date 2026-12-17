@@ -362,7 +362,7 @@
 <p>What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see <a class="reference internal" href="index.html"><span class="doc">Tests</span></a>).</p>
-<p>77 test functions in Python, 282 in the application.</p>
+<p>87 test functions in Python, 282 in the application.</p>
 <section id="python-bindings-tests-python">
 <h2>Python bindings (tests/python)<a class="headerlink" href="#python-bindings-tests-python" title="Link to this heading">#</a></h2>
 <section id="tests-python-test-active-contour-reference-py">
@@ -432,6 +432,13 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 <li><p>The workflow example writes its report</p></li>
 </ul>
 </section>
+<section id="tests-python-test-leaks-py">
+<h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_leaks.py</span></code><a class="headerlink" href="#tests-python-test-leaks-py" title="Link to this heading">#</a></h3>
+<p>The last test of the run under the sanitizers: is there a leak in the code of Fluvel?</p>
+<ul class="simple">
+<li><p>There is no leak in the code of fluvel</p></li>
+</ul>
+</section>
 <section id="tests-python-test-small-images-py">
 <h3><code class="docutils literal notranslate"><span class="pre">tests/python/test_small_images.py</span></code><a class="headerlink" href="#tests-python-test-small-images-py" title="Link to this heading">#</a></h3>
 <p>Edge cases of the Fluvel Python bindings: tiny images and kernels larger than the image.</p>
@@ -460,9 +467,18 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 <li><p>Active contour with the maximum weights on extreme colors</p></li>
 <li><p>Active contour with the maximum weights on extreme gray</p></li>
 <li><p>Dilate and erode match the reference on regular images</p></li>
+<li><p>Mean matches the reference on regular images</p></li>
+<li><p>Smoothing and morphology match the reference around the window size</p></li>
+<li><p>Composed morphology matches the reference around the window size</p></li>
+<li><p>Median matches the reference around the window size</p></li>
+<li><p>Dilate and erode match the reference around the tile width</p></li>
 <li><p>Median matches the reference inside the image</p></li>
 <li><p>Median matches the reference up to the borders</p></li>
 <li><p>Each channel is filtered like a gray image</p></li>
+<li><p>Anisotropic diffusion matches the reference</p></li>
+<li><p>Anisotropic diffusion keeps the sum of the intensities</p></li>
+<li><p>Anisotropic diffusion smooths more with a larger kappa and more iterations</p></li>
+<li><p>Anisotropic diffusion keeps a strong edge and smooths a weak one</p></li>
 <li><p>Anisotropic diffusion filters each channel like a gray image</p></li>
 </ul>
 </section>
@@ -904,6 +920,7 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-active-contour-reference-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_active_contour_reference.py</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-bindings-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_bindings.py</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-examples-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_examples.py</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-leaks-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_leaks.py</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-python-test-small-images-py"><code class="docutils literal notranslate"><span class="pre">tests/python/test_small_images.py</span></code></a></li>
 </ul>
 </li>
@@ -964,7 +981,7 @@ run is in the summary of the workflow run (see <a class="reference internal" hre
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/012dea969404cb737b24d22a919027686af11a7f"><code>012dea9</code></a> • Built 16 December 2026, 15:34 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/ded34266e406ef974b2e1c7da15381f947a81fa2"><code>ded3426</code></a> • Built 17 December 2026, 01:50 UTC
             </p>
         </div>
 

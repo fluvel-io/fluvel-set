@@ -391,10 +391,18 @@ the bindings.</p></td>
 <code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_small_images.py</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Filters, morphology, noise</p></td>
-<td><p>The filters against a brute-force version, on regular images and up to
-the borders; the constant and the one-pixel images; that the input is not
-modified; each channel filtered like a gray image; the noise, with a
-seed or without.</p></td>
+<td><p>The mean, the median, the dilation and the erosion against a brute-force
+version, on regular images and up to the borders, and on images a bit
+smaller than, as large as and larger than the window (the filters change
+their implementation with the radius and the size of the image), long
+images, and widths around the 16 columns of a tile of the dilation; the
+opening, the closing, the top-hats and the gradient the same way; the
+anisotropic diffusion against a NumPy version of its scheme (both
+conduction functions), its sum of intensities, and that a strong edge is
+kept and a weak one smoothed; the constant and the one-pixel images; that
+the input is not modified; each channel filtered like a gray image; the
+noise, with a seed or without. The mean may differ by one level from the
+mean of its window (it is rounded between its two passes).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_bindings.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_small_images.py</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Comparison of masks</p></td>
@@ -415,18 +423,27 @@ Also with the sanitizers.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/python/test_examples.py</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Memory errors in the bindings</p></td>
-<td><p>AddressSanitizer, UndefinedBehaviorSanitizer and leaks, on all the Python
-tests.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">asan-bindings.yml</span></code> (by hand)</p></td>
+<td><p>AddressSanitizer and UndefinedBehaviorSanitizer on all the Python tests
+(an error stops the run). The leaks of the code of Fluvel are checked by
+the last test of the run, which fails with the place of the allocation;
+it is skipped without the sanitizers.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">asan-bindings.yml</span></code> (by hand), <code class="docutils literal notranslate"><span class="pre">tests/python/test_leaks.py</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Volume session, the logic</p></td>
+<tr class="row-even"><td><p>Memory errors in the application tests</p></td>
+<td><p>AddressSanitizer and UndefinedBehaviorSanitizer on the C++ tests of the
+application (an error stops the run). The leaks of the code of Fluvel
+are a step of their own, which fails with the place of the allocation;
+the leaks of Qt are ignored.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">asan-app.yml</span></code> (by hand)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Volume session, the logic</p></td>
 <td><p>The loading of a file (events, errors, cancel, one loading at a time), of
 a folder of images, the raw parameters and the choice remembered for a
 file, the export of a mask; the stores of orientation, spacing and raw
 parameters (what is kept, what is refused).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_controller.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">test_volume_stores.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Reading of the volume formats</p></td>
+<tr class="row-even"><td><p>Reading of the volume formats</p></td>
 <td><p>Every file of <code class="docutils literal notranslate"><span class="pre">tests/volume_formats</span></code> (MetaImage, NRRD, detached header,
 compressed, floats, 8 bits) gives the same volume: size, spacing,
 orientation, origin and voxels; the files that are refused (missing,
@@ -443,7 +460,7 @@ are skipped without GDCM, the compressed ones without zlib: read the
 skipped list.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_volume_formats.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Computation threads, image and volume</p></td>
+<tr class="row-odd"><td><p>Computation threads, image and volume</p></td>
 <td><p>The commands that the interface sends to the worker (initialize, pause,
 step, restart, converge, result, cancel) and what comes back: the
 signals and their generation, that only the latest of several
@@ -459,7 +476,7 @@ speed of a run.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_processing_worker.cpp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">test_volume_processing_worker.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Video processing thread</p></td>
+<tr class="row-even"><td><p>Video processing thread</p></td>
 <td><p>That a frame comes back with its timestamp and its stream; that only the
 latest frame is kept when the thread is slower than the source; a frame
 that cannot be read; the preprocessed or the source image and the
@@ -468,7 +485,7 @@ frame (paused video); a new size of frame; a change of configuration
 while frames come in; the stop. The frames are made by the test.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_processing_thread.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Video recorder</p></td>
+<tr class="row-odd"><td><p>Video recorder</p></td>
 <td><p>The states and the signals of a recording; that every frame is encoded in
 order and that the frames sent after the stop are refused; the errors
 (a file that cannot be opened, a frame that cannot be encoded, a file
@@ -483,7 +500,7 @@ what FFmpeg writes is not tested.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_recorder_worker.cpp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">fake_video_exporter.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Snapshot and preview threads</p></td>
+<tr class="row-even"><td><p>Snapshot and preview threads</p></td>
 <td><p>The snapshot thread: the name of the files (base name, timestamp, format,
 never overwriting a file), the mask saved next to the image as a PNG, the
 errors (folder that does not exist, format that cannot be written), the
@@ -495,7 +512,7 @@ computed on a slab is the one of the filters run on the whole volume.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_worker.cpp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">test_image_preview_worker.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">test_volume_preview_worker.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Image controller</p></td>
+<tr class="row-odd"><td><p>Image controller</p></td>
 <td><p>The loading of an image (path, files that do not exist or are not images,
 damaged files, extension that does not match the format, more than 8 bits,
 image given directly); DICOM through a reader given by the test (its
@@ -508,7 +525,7 @@ and its size, the acknowledgement of the frames. The text of the
 diagnostics is not tested.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_image_controller.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Video controller</p></td>
+<tr class="row-even"><td><p>Video controller</p></td>
 <td><p>With a source made by the test: the start (a source that is refused, that
 cannot start, a second start); the stream established after the frames and
 the duration of the watchdog, not before; invalid frames and frames after
@@ -519,7 +536,7 @@ segmentation (size, scale) and the layers restyled when the settings change.
 The text of the statistics, the camera and media sources are not tested.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_video_controller.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Snapshot and recording controllers</p></td>
+<tr class="row-odd"><td><p>Snapshot and recording controllers</p></td>
 <td><p>The snapshots: the state of the stream, the request passed to the window,
 the name and the format of the file taken from the preferences (copied
 when the snapshot is queued), the mask next to the image, a null image, a
@@ -534,25 +551,25 @@ the end of the previous recording, and that is cancelled).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_snapshot_controller.cpp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">test_recording_controller.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Stream watchdog</p></td>
+<tr class="row-even"><td><p>Stream watchdog</p></td>
 <td><p>When the detection of a lost stream is armed (a number of frames and a
 duration, both needed, limits included); the timeout without frame; a
 frame that moves it away; no report while it stabilizes; the age of the
 last frame; the reset.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_stream_watchdog.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Settings kept for a file</p></td>
+<tr class="row-odd"><td><p>Settings kept for a file</p></td>
 <td><p>The keys, the entries, what is kept and what is dropped (oldest entries,
 empty values).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_per_file_store.cpp</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Resume of a media</p></td>
+<tr class="row-even"><td><p>Resume of a media</p></td>
 <td><p>When a media is worth resuming, where it resumes, when it is forgotten (a
 modified file, the end of the media), and that the user and the password of
 a stream address do not make another media.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests/app/test_media_resume_store.cpp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Builds</p></td>
+<tr class="row-odd"><td><p>Builds</p></td>
 <td><p>That the application compiles with each feature off, and the packages and
 the mobile apps build.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">build-configurations.yml</span></code> and the release workflows</p></td>
@@ -758,7 +775,7 @@ the mask.</p></li>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/012dea969404cb737b24d22a919027686af11a7f"><code>012dea9</code></a> • Built 16 December 2026, 15:34 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/ded34266e406ef974b2e1c7da15381f947a81fa2"><code>ded3426</code></a> • Built 17 December 2026, 01:50 UTC
             </p>
         </div>
 
