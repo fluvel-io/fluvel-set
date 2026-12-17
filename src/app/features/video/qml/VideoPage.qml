@@ -750,6 +750,7 @@ Item {
         id: switchButton
 
         property bool turned: false
+        readonly property real disabledIconOpacity: 0.6
 
         anchors.left: parent.left
         anchors.verticalCenter: startButton.verticalCenter
@@ -760,6 +761,8 @@ Item {
         iconRotation: turned ? 180 : 0
         label: qsTr("Switch camera")
         enabled: !page.switchingCamera && !page.cameraStarting
+        // Greyed less than the other buttons, so that its rotation stays visible.
+        disabledIconColor: Qt.alpha(Material.foreground, disabledIconOpacity)
         onClicked: {
             turned = !turned;
             page.switchCamera();

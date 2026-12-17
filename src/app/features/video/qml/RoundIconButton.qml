@@ -16,6 +16,9 @@ Controls.RoundButton {
     property real iconScale: 0.48
     property real iconRotation: 0
 
+    // Colour of the icon while the button is disabled.
+    property color disabledIconColor: Material.hintTextColor
+
     // What the button does, for the screen readers: there is no text on screen.
     property string label
 
@@ -35,7 +38,7 @@ Controls.RoundButton {
         visible: root.iconPath.length > 0
         source: visible ? "qrc:/icons/" + root.iconPath + ".svg" : ""
         isMask: true
-        color: root.enabled ? root.Material.foreground : root.Material.hintTextColor
+        color: root.enabled ? root.Material.foreground : root.disabledIconColor
         rotation: root.iconRotation
 
         Behavior on rotation {
