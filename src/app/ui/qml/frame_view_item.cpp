@@ -16,8 +16,9 @@ namespace fluvel
 namespace
 {
 
-// A point smaller than this on screen could vanish when the image is shown reduced.
-constexpr qreal kMinPointScreenSize = 1.0;
+// A point smaller than this could vanish when the image is shown reduced. In physical pixels:
+// on a phone, a logical one covers several, and neighbouring points would hide each other.
+constexpr int kMinPointDevicePixels{1};
 
 } // namespace
 
@@ -259,52 +260,42 @@ void FrameViewItem::drawLayer(QPainter* painter, const PointLayer& layer,
     const qreal toItem = target.width() / image_.width();
     const qreal k = toImage * toItem;
 
-    const qreal width = std::max(layer.pointSize.width() * k, kMinPointScreenSize);
-    const qreal height = std::max(layer.pointSize.height() * k, kMinPointScreenSize);
+    // The rectangles to fill, in the layer coordinates.
+    QVector<QRectF> cells = layer.rects;
 
-    if (layer.rects.isEmpty())
+    if (cells.isEmpty())
     {
-        QVector<QRectF> rects;
-        rects.reserve(layer.points.size());
+        const qreal width = layer.pointSize.width();
+        const qreal height = layer.pointSize.height();
 
+        cells.reserve(layer.points.size());
+
+        // A point is already the center of its pixel: (x + 0.5, y + 0.5).
         for (const QPointF& p : layer.points)
-        {
-            // A point is already the center of its pixel: (x + 0.5, y + 0.5).
-            const QPointF center = target.topLeft() + p * k;
-            rects.push_back(
-                QRectF(center.x() - 0.5 * width, center.y() - 0.5 * height, width, height));
-        }
-
-        painter->setRenderHint(QPainter::Antialiasing, false);
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(layer.color);
-        painter->drawRects(rects.constData(), static_cast<int>(rects.size()));
-        return;
+            cells.push_back(QRectF(p.x() - 0.5 * width, p.y() - 0.5 * height, width, height));
     }
 
-    // Widened contour: the rectangles touch each other in the image. Each edge is computed once,
-    // from the same formula on both sides, and snapped to a screen pixel. Otherwise, when the
-    // zoom makes k fractional, two neighbours can round differently and leave a one pixel gap.
-    const auto edgeX = [&](qreal x)
-    {
-        return qRound(target.left() + x * k);
-    };
-    const auto edgeY = [&](qreal y)
-    {
-        return qRound(target.top() + y * k);
-    };
+    // The cells touch each other in the image. Their edges are snapped to the physical pixels,
+    // with the same formula on both sides of an edge: no gap and no overlap, whatever the scale.
+    const QTransform toDevice = painter->deviceTransform();
+    const QTransform fromDevice = toDevice.inverted();
 
-    QVector<QRect> rects;
-    rects.reserve(layer.rects.size());
+    QVector<QRectF> rects;
+    rects.reserve(cells.size());
 
-    for (const QRectF& rect : layer.rects)
+    for (const QRectF& cell : std::as_const(cells))
     {
-        const int left = edgeX(rect.left());
-        const int top = edgeY(rect.top());
+        const QRectF onDevice = toDevice.mapRect(
+            QRectF(target.topLeft() + cell.topLeft() * k, cell.size() * k));
 
-        // Never vanish when zoomed far out.
-        rects.push_back(QRect(left, top, std::max(1, edgeX(rect.right()) - left),
-                              std::max(1, edgeY(rect.bottom()) - top)));
+        const int left = qRound(onDevice.left());
+        const int top = qRound(onDevice.top());
+
+        const QRect snapped(
+            left, top, std::max(kMinPointDevicePixels, qRound(onDevice.right()) - left),
+            std::max(kMinPointDevicePixels, qRound(onDevice.bottom()) - top));
+
+        rects.push_back(fromDevice.mapRect(QRectF(snapped)));
     }
 
     painter->setRenderHint(QPainter::Antialiasing, false);
