@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Python bindings with sanitizers
+name: "Test: bindings with sanitizers"
 
 # Builds the Python wheel with AddressSanitizer and UndefinedBehaviorSanitizer
 # (ENABLE_ASAN), installs it in a clean environment and runs the same tests as

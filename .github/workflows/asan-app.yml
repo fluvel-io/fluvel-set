@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Application tests with sanitizers
+name: "Test: application with sanitizers"
 
 # Builds the C++ tests of the application (tests/app) with AddressSanitizer and
 # UndefinedBehaviorSanitizer (ENABLE_ASAN), in the Qt builder image of the other builds, and runs
-# them with ctest, like the "Test application" workflow.
+# them with ctest, like the "Test: application" workflow.
 #
 # - A test that fails, or an error of a sanitizer (it stops the program), fails the step "Run the
 #   tests".

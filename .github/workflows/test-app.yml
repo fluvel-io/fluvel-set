@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Test application
+name: "Test: application"
 
 # C++ tests of the application (QtTest, run by ctest; see tests/app). Built in Debug so that the
 # asserts are enabled, in the Qt builder image used by the other builds.

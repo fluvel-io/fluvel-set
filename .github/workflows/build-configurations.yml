@@ -5,7 +5,7 @@
 # with the QML user interface. The regular workflows only build the complete application with the
 # widgets interface, so these configurations are not compiled anywhere else on the desktop.
 
-name: Build Configurations (manual)
+name: "Test: build configurations"
 
 on:
   workflow_dispatch:

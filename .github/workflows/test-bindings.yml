@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Test bindings
+name: "Test: bindings"
 
 # Fast check of the image processing library through its Python bindings.
 # Built in Debug so that the asserts of the library are enabled.

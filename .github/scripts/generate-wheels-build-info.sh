@@ -41,5 +41,5 @@ PACKAGE_VERSION=$(echo "$FIRST_WHEEL" | cut -d- -f2)
   echo ""
   echo "--"
   echo ""
-  echo "Generated automatically by the Fluvel Set Python wheels workflow."
+  echo "Generated automatically by the Python wheels workflow."
 } > BUILD_INFO-python.txt

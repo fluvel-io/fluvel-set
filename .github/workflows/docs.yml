@@ -5,7 +5,7 @@
 # the "docs/" folder of the gh-pages branch, next to the distribution page
 # deployed by latest.yml (which never touches this folder).
 
-name: Fluvel Set Docs
+name: "Docs: site"
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Update Conan Lock
+name: "Infra: Conan lock"
 
 # Run by hand (Actions tab) after a change of conanfile.txt, on the same kind of machine as the
 # Windows build. The updated conan.lock is given as an artifact: download it and commit it.

@@ -6,7 +6,7 @@
 # "mermaid-diagrams" artifact, then commit the SVG files to docs/mermaid/.
 # Nothing is published and nothing is pushed.
 
-name: Fluvel Set Diagrams
+name: "Docs: diagrams"
 
 on:
   workflow_dispatch:

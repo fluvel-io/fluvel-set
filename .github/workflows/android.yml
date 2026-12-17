@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Android APK
+name: "Build: Android APK"
 
 # Run by hand, or called by the release workflows (latest and stable).
 # The APK is always built; the box adds the bundle (AAB) that the Play Store takes.

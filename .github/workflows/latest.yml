@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: Fluvel Set Latest
+name: "Release: latest"
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1
 # Copyright (C) 2010-2026 Fabien Bessy
 
-name: iOS app
+name: "Build: iOS"
 
 # Run by hand only, to try it. It is not part of the "latest" release. The application is
 # not signed: it cannot be installed on an iPhone as it is.
