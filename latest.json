@@ -1,8 +1,8 @@
 {
-  "version": "dev-e056ba9",
+  "version": "dev-0904bb8",
   "branch": "release",
-  "commit": "e056ba9c",
-  "date": "2026-12-17T06:55:51Z",
+  "commit": "0904bb80",
+  "date": "2026-12-17T15:00:11Z",
 
   "windows": {
     "installer": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-win64-installer.exe",
@@ -16,12 +16,12 @@
   "linux": {
     "appimage": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.AppImage",
     "flatpak": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-linux.flatpak",
-    "deb": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/fluvel-set_1.0.0.deve056ba9_amd64.deb"
+    "deb": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/fluvel-set_1.0.0.dev0904bb8_amd64.deb"
   },
 
   "android": {
     "apk": "https://github.com/fluvel-io/fluvel-set/releases/download/latest/FluvelSet-android-arm64.apk"
   },
 
-  "checksums": "7dc3a2b051eda5728406f2f3b402f7a370d680da429e34058553961efa8c246a  FluvelSet-win64-installer.exe\r\nd56ae2768e159aea246d67edbbcb8d6e93578d249af1578c78eac200fafdc5fc  FluvelSet-win64-portable.zip\r\n9ab016783fe6c8dbdc9239bbe06ec989619ec69e36e6e318a3330f7dbeb462bb  FluvelSet-macos.dmg\n4a74fa538b274315fb1d47c016fff21a29168d2f8ea577b91fedf02eb543c285  FluvelSet-linux.AppImage\n12278bd7bceb26e0d3ff9409b89bfe952ff2365623f362dded6e5d0040f08035  FluvelSet-linux.flatpak\n6effbed6716571db6d794b9085f34293684a6b4a1fd6072a379890ee3c094f5a  fluvel-set_1.0.0.deve056ba9_amd64.deb\nba9eb3cbe9aeadc24a3cd9ae1c7da1f3b5ebc4c5fa09d0fb918a3e51b23d9c6b  FluvelSet-android-arm64.apk"
+  "checksums": "f81be60e1db600ff5bab8934225f28a2378aedb646246343fffcf528180d65b1  FluvelSet-win64-installer.exe\r\nb7ea866feccadfe7f2819f0c16bc0ffa152d6f3f6944171969da050db41588f7  FluvelSet-win64-portable.zip\r\n1c5010f717a7e7dbe474986a7ec6fad21f73a02a7026c1b18fc5af75e181f48f  FluvelSet-macos.dmg\n66d4240d1fc0db93c55f7e322b7995a60a2f83f51920cc7868cd155906539ed5  FluvelSet-linux.AppImage\n980ba0dcc35c362eaa2e39ded5212e6b80ae59e1fb594ee1dd8008c62ee60830  FluvelSet-linux.flatpak\n5bb3eaf6a4bbf7462c3d3c3958c5304ad0f30a8c4543c65211ccd53c62c5dca4  fluvel-set_1.0.0.dev0904bb8_amd64.deb\n93541de0f1c8bc9f7a2fea0b0a18e1035aa2b8a43e3c84d51b9b2219a0905e18  FluvelSet-android-arm64.apk"
 }
