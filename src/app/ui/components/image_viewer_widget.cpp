@@ -139,6 +139,14 @@ void ImageViewerWidget::setupItems()
     pixmapItem_ = new QGraphicsPixmapItem(contentRoot_);
     pixmapItem_->setZValue(0);
 
+    // A widened contour may go beyond the image: its items are clipped to it.
+    contourClipItem_ = new QGraphicsRectItem(contentRoot_);
+    contourClipItem_->setPen(Qt::NoPen);
+    contourClipItem_->setBrush(Qt::NoBrush);
+    contourClipItem_->setFlag(QGraphicsItem::ItemClipsChildrenToShape, true);
+    contourClipItem_->setAcceptedMouseButtons(Qt::NoButton);
+    contourClipItem_->setZValue(100.0);
+
     // The outline is clipped to the image, as it was when it was drawn into it.
     shapeClipItem_ = new QGraphicsRectItem(contentRoot_);
     shapeClipItem_->setPen(Qt::NoPen);
@@ -254,8 +262,7 @@ ContourPointsItem* ImageViewerWidget::layerItem(int index)
     // simply emptied, which avoids allocating graphics items on every frame.
     while (layerItems_.size() <= index)
     {
-        auto* item = new ContourPointsItem(contentRoot_);
-        item->setZValue(100.0);
+        auto* item = new ContourPointsItem(contourClipItem_);
 
         layerItems_.push_back(item);
         layerColors_.push_back(Qt::red);
@@ -439,7 +446,8 @@ void ImageViewerWidget::updateSceneRect(const QImage& img)
     scene_->setSceneRect(0.0, 0.0, static_cast<qreal>(img.width()),
                          static_cast<qreal>(img.height()));
 
-    // The outline of the shape is clipped to the image.
+    // The contour and the outline of the shape are clipped to the image.
+    contourClipItem_->setRect(scene_->sceneRect());
     shapeClipItem_->setRect(scene_->sceneRect());
 }
 

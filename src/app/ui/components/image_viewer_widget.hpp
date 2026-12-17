@@ -532,6 +532,9 @@ private:
 
     ViewConfig viewConfig_{};
 
+    /// Clips the contour items to the image.
+    QGraphicsRectItem* contourClipItem_{nullptr};
+
     /// Outline drawn under (wide) and over (narrow) to be visible on any background.
     QGraphicsRectItem* shapeClipItem_{nullptr};
     QGraphicsPathItem* shapeOutlineItem_{nullptr};

@@ -230,6 +230,9 @@ void FrameViewItem::paint(QPainter* painter)
 
     painter->save();
 
+    // A widened contour may go beyond the image: nothing is drawn around it.
+    painter->setClipRect(target);
+
     if (mirrored_)
     {
         painter->translate(target.center().x() * 2.0, 0.0);
