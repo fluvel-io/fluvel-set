@@ -687,6 +687,8 @@ Item {
     }
 
     Kirigami.InlineMessage {
+        id: errorNotice
+
         Material.theme: Material.Dark
 
         // Below the buttons of the top: the arrow back to the camera must stay in sight.
@@ -983,8 +985,13 @@ Item {
     Controls.Dialog {
         id: streamLostDialog
 
+        // The colors of the error message of Kirigami: the background tinted with red.
+        readonly property real errorTintOpacity: 0.12
+
         Material.theme: Material.Dark
-        Material.accent: page.Material.accent
+        Material.accent: Material.color(Material.Red, Material.Shade200)
+        Material.background: Qt.tint(errorNotice.Material.background,
+                                     Qt.alpha(Material.accent, errorTintOpacity))
 
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
@@ -1002,6 +1009,7 @@ Item {
 
             anchors.left: parent.left
             anchors.right: parent.right
+            color: Material.color(Material.Red, Material.Shade100)
             wrapMode: Text.WordWrap
         }
     }
