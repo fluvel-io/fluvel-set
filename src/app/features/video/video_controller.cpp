@@ -19,6 +19,12 @@
 namespace fluvel
 {
 
+namespace
+{
+/// Frame rates and latencies are shown without decimals: the text must fit on a phone.
+constexpr int kRateAndLatencyDecimals{0};
+} // namespace
+
 VideoController::VideoController(const VideoSessionSettings& session, QObject* parent)
     : QObject(parent)
     , processingThread_(this)
@@ -280,11 +286,11 @@ void VideoController::updateDiagnostics()
     QString textStats = QString(tr("In | Proc | Disp: %1 | %2 | %3 fps\n"
                                    "Lat: %4 ms (proc %5) | Drop: %6 %\n"
                                    "Contour: %7 pts"))
-                            .arg(stats.receivedFps, 0, 'f', 1)
-                            .arg(stats.processedFps, 0, 'f', 1)
-                            .arg(stats.displayedFps, 0, 'f', 1)
-                            .arg(stats.avgLatencyDisplayMs, 0, 'f', 1)
-                            .arg(stats.avgLatencyProcMs, 0, 'f', 1)
+                            .arg(stats.receivedFps, 0, 'f', kRateAndLatencyDecimals)
+                            .arg(stats.processedFps, 0, 'f', kRateAndLatencyDecimals)
+                            .arg(stats.displayedFps, 0, 'f', kRateAndLatencyDecimals)
+                            .arg(stats.avgLatencyDisplayMs, 0, 'f', kRateAndLatencyDecimals)
+                            .arg(stats.avgLatencyProcMs, 0, 'f', kRateAndLatencyDecimals)
                             .arg(100.f * stats.dropRate, 0, 'f', 1)
                             .arg(stats.avgContourSize, 0, 'f', 0);
 
