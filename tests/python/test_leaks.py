@@ -17,12 +17,17 @@ import ctypes
 import gc
 import importlib.util
 import os
+import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG_CHECKER = ROOT / ".github" / "scripts" / "check-asan-logs.py"
+
+# The workflow of the sanitizers runs on Linux. ctypes.CDLL(None), which gives the symbols of the
+# process, is not possible on Windows (TypeError).
+SANITIZER_PLATFORM = "linux"
 
 LEAK_CHECK_SYMBOL = "__lsan_do_recoverable_leak_check"
 LOG_PATH_OPTION = "log_path="
@@ -33,6 +38,9 @@ MAX_RECORD_LINES = 40
 
 def leak_check_function():
     """The function of the sanitizer runtime that looks for leaks now, or None."""
+    if not sys.platform.startswith(SANITIZER_PLATFORM):
+        return None
+
     return getattr(ctypes.CDLL(None), LEAK_CHECK_SYMBOL, None)
 
 
