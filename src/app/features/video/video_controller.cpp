@@ -23,6 +23,13 @@ namespace
 {
 /// Frame rates and latencies are shown without decimals: the text must fit on a phone.
 constexpr int kRateAndLatencyDecimals{0};
+/// Each value is padded to a fixed width, so that the length of a line, and with it the size of
+/// the font fitted to the screen, does not change with the values.
+constexpr int kFrameRateWidth{2};
+constexpr int kLatencyWidth{3};
+constexpr int kDropRateWidth{4};
+/// A space as wide as a digit.
+constexpr char16_t kFigureSpace{u'\u2007'};
 } // namespace
 
 VideoController::VideoController(const VideoSessionSettings& session, QObject* parent)
@@ -283,16 +290,18 @@ void VideoController::updateDiagnostics()
                          snap.dropRate,         snap.avgLatencyDisplayMs, snap.maxLatencyDisplayMs,
                          snap.avgLatencyProcMs, snap.avgContourSize};
 
-    QString textStats = QString(tr("In | Proc | Disp: %1 | %2 | %3 fps\n"
-                                   "Lat: %4 ms (proc %5) | Drop: %6 %\n"
-                                   "Contour: %7 pts"))
-                            .arg(stats.receivedFps, 0, 'f', kRateAndLatencyDecimals)
-                            .arg(stats.processedFps, 0, 'f', kRateAndLatencyDecimals)
-                            .arg(stats.displayedFps, 0, 'f', kRateAndLatencyDecimals)
-                            .arg(stats.avgLatencyDisplayMs, 0, 'f', kRateAndLatencyDecimals)
-                            .arg(stats.avgLatencyProcMs, 0, 'f', kRateAndLatencyDecimals)
-                            .arg(100.f * stats.dropRate, 0, 'f', 1)
-                            .arg(stats.avgContourSize, 0, 'f', 0);
+    QString textStats =
+        QString(tr("In | Proc | Disp: %1 | %2 | %3 fps\n"
+                   "Lat: %4 ms (proc %5) | Drop: %6 %\n"
+                   "Contour: %7 pts"))
+            .arg(stats.receivedFps, kFrameRateWidth, 'f', kRateAndLatencyDecimals, kFigureSpace)
+            .arg(stats.processedFps, kFrameRateWidth, 'f', kRateAndLatencyDecimals, kFigureSpace)
+            .arg(stats.displayedFps, kFrameRateWidth, 'f', kRateAndLatencyDecimals, kFigureSpace)
+            .arg(stats.avgLatencyDisplayMs, kLatencyWidth, 'f', kRateAndLatencyDecimals,
+                 kFigureSpace)
+            .arg(stats.avgLatencyProcMs, kLatencyWidth, 'f', kRateAndLatencyDecimals, kFigureSpace)
+            .arg(100.f * stats.dropRate, kDropRateWidth, 'f', 1, kFigureSpace)
+            .arg(stats.avgContourSize, 0, 'f', 0);
 
     emit textStatsUpdated(textStats);
 }
