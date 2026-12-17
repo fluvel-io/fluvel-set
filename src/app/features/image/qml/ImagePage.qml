@@ -134,11 +134,6 @@ Rectangle {
         function onSnapshotSaved() {
             notice.notify(qsTr("Image saved"));
         }
-
-        function onErrorMessageChanged() {
-            if (page.visible && ImageSession.errorMessage.length > 0)
-                notice.notify(ImageSession.errorMessage);
-        }
     }
 
     Rectangle {
@@ -179,6 +174,27 @@ Rectangle {
 
             interval: 1500
         }
+    }
+
+    // The errors stay until closed, as in the video view.
+    Kirigami.InlineMessage {
+        Material.theme: Material.Dark
+
+        anchors.top: displayButton.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin: Kirigami.Units.largeSpacing
+        width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2,
+                        Kirigami.Units.gridUnit * 24)
+        z: 20
+        visible: ImageSession.errorMessage.length > 0
+        text: ImageSession.errorMessage
+        type: Kirigami.MessageType.Error
+        actions: [
+            Kirigami.Action {
+                text: qsTr("Close")
+                onTriggered: ImageSession.clearError()
+            }
+        ]
     }
 
     RoundIconButton {

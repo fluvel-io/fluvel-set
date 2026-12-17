@@ -246,6 +246,11 @@ void ImageSessionModel::setErrorMessage(const QString& message)
     emit errorMessageChanged();
 }
 
+void ImageSessionModel::clearError()
+{
+    setErrorMessage({});
+}
+
 void ImageSessionModel::restart()
 {
     controller_->restart();

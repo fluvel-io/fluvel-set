@@ -78,6 +78,7 @@ public:
 
     /// Saves the image shown, with its contour, in the gallery.
     Q_INVOKABLE void saveSnapshot();
+    Q_INVOKABLE void clearError();
 
 signals:
     void stateChanged();
