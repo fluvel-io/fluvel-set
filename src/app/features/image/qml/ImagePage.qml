@@ -149,7 +149,9 @@ Rectangle {
             noticeTimer.restart();
         }
 
-        anchors.centerIn: parent
+        // At the bottom, above the buttons, so as not to hide the image.
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: actionRow.y - height - Kirigami.Units.largeSpacing
         z: 5
         width: noticeLabel.width + Kirigami.Units.largeSpacing * 2
         height: noticeLabel.height + Kirigami.Units.smallSpacing * 2
@@ -218,6 +220,8 @@ Rectangle {
 
     // The controls of the contour, above the capture and the sources.
     Row {
+        id: actionRow
+
         visible: page.controlsVisible
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: bottomRow.top
