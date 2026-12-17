@@ -441,6 +441,8 @@ Item {
     GestureView {
         id: gestures
 
+        // A panel covers the video: its gestures must not take the touches meant for the panel.
+        enabled: !page.settingsOpen
         anchors.fill: parent
         anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
