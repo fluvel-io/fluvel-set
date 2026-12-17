@@ -84,6 +84,13 @@ Item {
     }
 
     function startFlip() {
+        // Stopped while the view was coming back: no frame will come.
+        if (page.stopped) {
+            VideoSession.nextCamera();
+            cameraNamePill.show();
+            return;
+        }
+
         // Changed before the animation: closing and opening a camera block the interface
         // for a moment, which would cut the animation.
         page.waitingForCamera = true;
@@ -151,6 +158,17 @@ Item {
     // fades in, as the opening would be too much for a start the user did not ask.
     property bool returning: false
 
+    // Source and size of the last frame shown: the zoom and the turn of the view are kept
+    // for as long as they do not change, across a stop and a start.
+    property string viewSource
+
+    function currentSource() {
+        const source = page.mediaSource ? VideoSession.mediaUrl.toString()
+                                        : "camera " + VideoSession.cameraIndex;
+
+        return source + " " + frameView.imageSize.width + "x" + frameView.imageSize.height;
+    }
+
     Connections {
         target: VideoSession
 
@@ -166,7 +184,6 @@ Item {
 
             if (page.stopped) {
                 page.fullscreen = false;
-                gestures.reset();
                 veilAnimation.restart();
 
                 // Cancelled while changing camera: turn the view back.
@@ -477,14 +494,19 @@ Item {
                 if (page.waitingForCamera && !flipOut.running && !page.stopped)
                     page.finishFlip();
 
+                // The zoom of another source does not apply to this one.
+                if ((page.opening || page.returning) && !page.stopped
+                        && page.currentSource() !== page.viewSource)
+                    gestures.reset();
+
+                if (!page.stopped)
+                    page.viewSource = page.currentSource();
+
                 if (page.opening && !page.stopped) {
                     page.opening = false;
-                    // The zoom of the previous source does not apply to this one.
-                    gestures.reset();
                     openAnimation.restart();
                 } else if (page.returning && !page.stopped) {
                     page.returning = false;
-                    gestures.reset();
                     returnAnimation.restart();
                 }
             }
