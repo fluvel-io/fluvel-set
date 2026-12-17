@@ -56,13 +56,15 @@ Item {
     readonly property bool backToCamera: controlsVisible && mediaSource
                                          && VideoSession.cameraAvailable
 
-    // --- Change of camera, as in fluvel-count: the last image of the old camera is kept,
-    // the camera changes, then the view turns away and turns back with the new one. ---
+    // --- Change of camera, as in fluvel-count: the view comes back to 100 % and upright, as
+    // the zoom of a camera means nothing for another one. Then the last image of the old camera
+    // is kept, the camera changes, the view turns away and turns back with the new one. ---
 
     property real flipDirection: 1
     property bool waitingForCamera: false
 
-    readonly property bool switchingCamera: flipOut.running || waitingForCamera || flipIn.running
+    readonly property bool switchingCamera: gestures.restoring || flipOut.running
+                                            || waitingForCamera || flipIn.running
 
     function switchCamera() {
         if (page.switchingCamera)
@@ -77,6 +79,11 @@ Item {
             return;
         }
 
+        // The flip follows, see onRestored.
+        gestures.restore();
+    }
+
+    function startFlip() {
         // Changed before the animation: closing and opening a camera block the interface
         // for a moment, which would cut the animation.
         page.waitingForCamera = true;
@@ -421,6 +428,7 @@ Item {
         anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
         cropped: page.fullscreen
+        onRestored: page.startFlip()
 
         FrameView {
             id: frameView
