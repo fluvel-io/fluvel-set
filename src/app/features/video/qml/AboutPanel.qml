@@ -10,7 +10,7 @@ import FluvelSet
 
 // About the application, in a panel that slides over the settings. Kirigami.AboutItem shows
 // the version and the libraries. The licenses and the links are rows: a chevron for what is
-// read in the application, an arrow for what leaves it.
+// read in the application, an icon for what leaves it.
 Controls.Page {
     id: page
 
@@ -211,7 +211,10 @@ Controls.Page {
     component PanelRow: Controls.ItemDelegate {
         id: row
 
-        property string mark: "›"
+        // The row leaves the application: another icon than the chevron. Both are drawn, not
+        // characters: the chevron is thicker than the icons, and Android shows "↗" as a blue emoji.
+        property bool external: false
+        readonly property real markOpacity: 0.8
 
         Layout.fillWidth: true
         leftPadding: Kirigami.Units.largeSpacing * 2
@@ -224,11 +227,13 @@ Controls.Page {
                 elide: Text.ElideRight
             }
 
-            Controls.Label {
-                text: row.mark
-                // The arrow is drawn larger than the chevron for a same size of font.
-                font.pixelSize: Kirigami.Units.gridUnit * (row.mark === "›" ? 1.5 : 1.1)
-                opacity: 0.6
+            Kirigami.Icon {
+                source: "qrc:/icons/actions/" + (row.external ? "open-link" : "go-next") + "-symbolic.svg"
+                isMask: true
+                color: row.Material.foreground
+                implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                implicitHeight: implicitWidth
+                opacity: row.markOpacity
             }
         }
     }
@@ -236,7 +241,7 @@ Controls.Page {
     component LinkRow: PanelRow {
         property url url
 
-        mark: "↗"
+        external: true
         onClicked: Qt.openUrlExternally(url)
     }
 

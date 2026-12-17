@@ -598,6 +598,7 @@ set(APP_RESOURCES
     ${FLUVEL_RESOURCES_DIR}/icons/actions/help-about-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/go-next-symbolic.svg
+    ${FLUVEL_RESOURCES_DIR}/icons/actions/open-link-symbolic.svg
 
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-video-symbolic.svg
     ${FLUVEL_RESOURCES_DIR}/icons/actions/camera-switch-symbolic.svg
