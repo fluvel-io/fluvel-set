@@ -103,8 +103,7 @@ Rectangle {
             onTapped: VideoDisplay.overlay = !VideoDisplay.overlay
         }
 
-        // Discreet, on a dark veil: they stay readable over a bright image.
-        Controls.Label {
+        StatsLabel {
             anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.topMargin: Kirigami.Units.largeSpacing
@@ -112,15 +111,6 @@ Rectangle {
             visible: VideoDisplay.overlay && page.controlsVisible && frameView.hasImage
                      && text.length > 0
             text: ImageSession.statsText
-            wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHCenter
-            color: "white"
-            font: Kirigami.Theme.smallFont
-            padding: Kirigami.Units.smallSpacing
-            background: Rectangle {
-                color: Qt.rgba(0, 0, 0, 0.6)
-                radius: Kirigami.Units.cornerRadius
-            }
         }
     }
 

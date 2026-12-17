@@ -658,11 +658,7 @@ Item {
             onTapped: VideoDisplay.overlay = !VideoDisplay.overlay
         }
 
-        // Discreet, on a dark veil: they stay readable over a bright image.
-        Controls.Label {
-            // Below this, the statistics could not be read.
-            readonly property int minimumStatsPointSize: 6
-
+        StatsLabel {
             anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.topMargin: Kirigami.Units.largeSpacing
@@ -670,19 +666,6 @@ Item {
             visible: VideoDisplay.overlay && frameView.hasImage && !page.stopped && !page.panelOpen
                      && !page.fullscreen && text.length > 0
             text: VideoSession.statsText
-            // One line per line of the text: on a narrow screen, or in a wordy language, the
-            // font shrinks rather than leaving a few characters alone on a line.
-            wrapMode: Text.NoWrap
-            fontSizeMode: Text.HorizontalFit
-            minimumPointSize: minimumStatsPointSize
-            horizontalAlignment: Text.AlignHCenter
-            color: "white"
-            font: Kirigami.Theme.smallFont
-            padding: Kirigami.Units.smallSpacing
-            background: Rectangle {
-                color: Qt.rgba(0, 0, 0, 0.6)
-                radius: Kirigami.Units.cornerRadius
-            }
         }
     }
 
