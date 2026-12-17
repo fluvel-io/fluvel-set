@@ -571,7 +571,8 @@ Item {
         explanation: page.stopped ? qsTr("Press the start button, or open a video.") : ""
     }
 
-    // Name of the camera, for a moment after a change.
+    // For a moment: the name of the camera after a change, in the middle, or a confirmation, at
+    // the bottom so as not to hide the image.
     Rectangle {
         id: cameraNamePill
 
@@ -588,7 +589,15 @@ Item {
             pillTimer.restart();
         }
 
-        anchors.centerIn: parent
+        // Above what stands over the start button.
+        readonly property real bottomLimit: resumeBanner.visible ? resumeBanner.y
+                                            : timeline.visible ? timeline.y
+                                            : mediaNamePill.visible ? mediaNamePill.y
+                                            : startButton.y
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: message.length > 0 ? bottomLimit - height - Kirigami.Units.largeSpacing
+                              : (parent.height - height) / 2
         z: 5
         width: cameraNameLabel.width + Kirigami.Units.largeSpacing * 2
         height: cameraNameLabel.height + Kirigami.Units.smallSpacing * 2
@@ -620,6 +629,8 @@ Item {
 
     // Name of the stopped media, above the start button.
     Rectangle {
+        id: mediaNamePill
+
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: startButton.top
         anchors.bottomMargin: Kirigami.Units.largeSpacing
