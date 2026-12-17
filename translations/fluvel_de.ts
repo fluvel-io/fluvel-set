@@ -168,137 +168,182 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="182"/>
-        <source>This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).</source>
-        <translation>Dieses schnelle Verfahren mit seinen zwei Listen und seiner Glättung ist der Algorithmus von Shi und Karl (2008).</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="241"/>
+        <source>This fast level set scheme is the algorithm of Shi and Karl (2008).</source>
+        <translation>Dieses schnelle Level-Set-Verfahren ist der Algorithmus von Shi und Karl (2008).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="110"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="131"/>
         <source>How it works</source>
         <translation>So funktioniert es</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="165"/>
-        <source>Two lists of pixels</source>
-        <translation>Zwei Listen von Pixeln</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="186"/>
+        <source>Two representations of the contour</source>
+        <translation>Doppelte Darstellung der Kontur</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="172"/>
-        <source>The contour lies between two lists of pixels: Lin (green, φ = −1), just inside, and Lout (purple, φ = +1), just outside.</source>
-        <translation>Die Kontur liegt zwischen zwei Pixellisten: Lin (grün, φ = −1) direkt innen und Lout (violett, φ = +1) direkt außen.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
+        <source>The contour is represented in two ways at once:</source>
+        <translation>Die Kontur wird gleichzeitig auf zwei Arten dargestellt:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="176"/>
-        <source>The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).</source>
-        <translation>Die beiden Listen sind benachbart: Jeder Punkt von Lin hat mindestens einen Nachbarn in Lout, und jeder Punkt von Lout mindestens einen in Lin (Nachbarn sind die Pixel oben, unten, links und rechts).</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="196"/>
+        <source>a grid φ of the same size as the image (the discrete level set), which holds only four values:</source>
+        <translation>durch ein Gitter φ in der Größe des Bildes (das diskrete Level-Set), das nur vier Werte annimmt:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="179"/>
-        <source>Only these pixels are computed: the cost follows the length of the contour, not the size of the image.</source>
-        <translation>Nur diese Pixel werden berechnet: Der Aufwand folgt der Länge der Kontur, nicht der Bildgröße.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="204"/>
+        <source>−3 for the inside region</source>
+        <translation>−3 für die innere Region</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="187"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="207"/>
+        <source>−1 for the inner boundary</source>
+        <translation>−1 für den inneren Rand</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="210"/>
+        <source>+1 for the outer boundary</source>
+        <translation>+1 für den äußeren Rand</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="213"/>
+        <source>+3 for the outside region</source>
+        <translation>+3 für die äußere Region</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="217"/>
+        <source>two lists of adjacent points for the two boundaries:</source>
+        <translation>durch zwei Listen benachbarter Punkte für die beiden Ränder:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="225"/>
+        <source>Lin (green, φ = −1)</source>
+        <translation>Lin (grün, φ = −1)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="228"/>
+        <source>Lout (purple, φ = +1)</source>
+        <translation>Lout (violett, φ = +1)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="232"/>
+        <source>Only the speeds of the points of the lists are computed, so the grid is never scanned entirely: the cost follows the length of the contour, not the size of the image.</source>
+        <translation>Nur die Geschwindigkeiten der Punkte in den Listen werden berechnet, das Gitter wird also nie vollständig durchlaufen: Der Aufwand folgt der Länge der Kontur, nicht der Bildgröße.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="235"/>
+        <source>The grid is still needed, because it keeps the spatial information: the neighbors of a point are read directly, which a list cannot give.</source>
+        <translation>Das Gitter wird trotzdem gebraucht, denn es bewahrt die räumliche Information: Die Nachbarn eines Punktes lassen sich direkt ablesen, was eine Liste nicht bietet.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="238"/>
+        <source>The lists say where to compute, while the grid says how to evolve.</source>
+        <translation>Die Listen sagen, wo zu berechnen ist, das Gitter, wie sich die Kontur entwickelt.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="246"/>
         <source>Moving the contour</source>
         <translation>Die Kontur bewegen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="189"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
         <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
         <translation>Die Kontur bewegt sich in zwei Halbschritten um ein Pixel. Ein Switch in verschiebt sie nach außen: Ein Punkt von Lout mit positiver Geschwindigkeit gelangt ins Innere. Ein Switch out verschiebt sie nach innen: Ein Punkt von Lin mit negativer Geschwindigkeit gelangt nach außen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="193"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
         <source>1. A point x of Lout has a positive speed.</source>
         <translation>1. Ein Punkt x aus Lout hat eine positive Geschwindigkeit.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="202"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
         <translation>2. Er wechselt nach Lin, und seine äußeren Nachbarn kommen zu Lout.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="211"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
         <source>3. A point of Lin with no outside neighbor leaves the list.</source>
         <translation>3. Ein Punkt aus Lin ohne äußeren Nachbarn verlässt die Liste.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="220"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
         <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
         <translation>Ein Switch out funktioniert genauso in umgekehrter Richtung: Ein Punkt von Lin mit negativer Geschwindigkeit geht nach Lout, und seine inneren Nachbarn kommen zu Lin.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="225"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Dem Bild folgen (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="236"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="295"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside.</source>
         <translation>Jeder Konturpunkt geht zu der Region, deren Mittelwert, c_in oder c_out, seinem Wert am nächsten liegt: Hier geht x nach innen und y nach außen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="239"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="298"/>
         <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
         <translation>Die Geschwindigkeit misst, wie viel besser der Punkt zum Inneren als zum Äußeren passt: positiv, wechselt der Punkt nach innen; negativ, nach außen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="242"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="301"/>
         <source>In color, the three components of the chosen color space are compared.</source>
         <translation>Bei Farbe werden die drei Komponenten des gewählten Farbraums verglichen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="247"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="306"/>
         <source>Smoothing</source>
         <translation>Glättung</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="313"/>
         <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.</source>
         <translation>Jeder Punkt von Lin und Lout zählt die inneren und äußeren Pixel einer Kreisscheibe um sich herum. Ein überwiegend vom Inneren umgebener Punkt schließt sich dem Inneren an, ein überwiegend vom Äußeren umgebener verlässt es: Die Kerbe a wird gefüllt, die Spitze b schrumpft. Das Bild spielt keine Rolle.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="259"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="318"/>
         <source>The two cycles</source>
         <translation>Die zwei Zyklen</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="322"/>
         <source>Cycle 1: data</source>
         <translation>Zyklus 1: Daten</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="264"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="323"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>Die Kontur folgt dem Bild: %1 Iterationen (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="269"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="328"/>
         <source>Cycle 2: smoothing</source>
         <translation>Zyklus 2: Glättung</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="329"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>Die Kontur wird geglättet: %1 Iterationen (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="271"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="330"/>
         <source>Smoothing is switched off.</source>
         <translation>Die Glättung ist ausgeschaltet.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="275"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="334"/>
         <source>The two cycles alternate.</source>
         <translation>Die zwei Zyklen wechseln sich ab.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="278"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="337"/>
         <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
         <translation>Sie enden, wenn sich die Kontur nicht mehr bewegt oder die Iterationsgrenze erreicht ist.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="340"/>
         <source>On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>Im Video startet jedes Bild von der Kontur des vorherigen: Das ist Tracking.</translation>
     </message>

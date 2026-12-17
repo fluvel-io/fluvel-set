@@ -50,6 +50,27 @@ Controls.Page {
         wrapMode: Text.WordWrap
     }
 
+    // An item of a list: the bullet on the left, the text, which wraps, on the right.
+    component Bullet: RowLayout {
+        property alias text: label.text
+
+        Layout.fillWidth: true
+        Layout.leftMargin: Kirigami.Units.largeSpacing
+        spacing: Kirigami.Units.largeSpacing
+
+        Controls.Label {
+            Layout.alignment: Qt.AlignTop
+            text: "•"
+        }
+
+        Controls.Label {
+            id: label
+
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+        }
+    }
+
     // A drawing, rasterized at the pixel density of the screen.
     component Figure: Image {
         property string name
@@ -162,24 +183,62 @@ Controls.Page {
         clip: true
 
         Slide {
-            title: qsTr("Two lists of pixels")
+            title: qsTr("Two representations of the contour")
 
             Figure {
                 name: "lists"
             }
 
             Explanation {
-                text: qsTr("The contour lies between two lists of pixels: Lin (green, φ = −1), just inside, and Lout (purple, φ = +1), just outside.")
+                text: qsTr("The contour is represented in two ways at once:")
             }
+            Bullet {
+                text: qsTr("a grid φ of the same size as the image (the discrete level set), which holds only four values:")
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                spacing: 0
 
-            Explanation {
-                text: qsTr("The two lists are adjacent: every point of Lin has at least one neighbor in Lout, and every point of Lout at least one in Lin (the neighbors are the pixels above, below, left and right).")
+                Explanation {
+                    text: qsTr("−3 for the inside region")
+                }
+                Explanation {
+                    text: qsTr("−1 for the inner boundary")
+                }
+                Explanation {
+                    text: qsTr("+1 for the outer boundary")
+                }
+                Explanation {
+                    text: qsTr("+3 for the outside region")
+                }
+            }
+            Bullet {
+                text: qsTr("two lists of adjacent points for the two boundaries:")
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                spacing: 0
+
+                Explanation {
+                    text: qsTr("Lin (green, φ = −1)")
+                }
+                Explanation {
+                    text: qsTr("Lout (purple, φ = +1)")
+                }
             }
             Explanation {
-                text: qsTr("Only these pixels are computed: the cost follows the length of the contour, not the size of the image.")
+                text: qsTr("Only the speeds of the points of the lists are computed, so the grid is never scanned entirely: the cost follows the length of the contour, not the size of the image.")
             }
             Explanation {
-                text: qsTr("This fast scheme, with its two lists and its smoothing, is the algorithm of Shi and Karl (2008).")
+                text: qsTr("The grid is still needed, because it keeps the spatial information: the neighbors of a point are read directly, which a list cannot give.")
+            }
+            Explanation {
+                text: qsTr("The lists say where to compute, while the grid says how to evolve.")
+            }
+            Explanation {
+                text: qsTr("This fast level set scheme is the algorithm of Shi and Karl (2008).")
             }
         }
 
