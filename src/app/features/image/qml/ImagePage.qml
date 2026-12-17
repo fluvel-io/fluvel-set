@@ -30,9 +30,6 @@ Rectangle {
 
     Material.theme: Material.Dark
 
-    // Dark surface under the error messages, which Kirigami tints with red.
-    readonly property color errorSurfaceColor: "#2e2e2e"
-
     Shortcut {
         sequences: ["Esc", "Back"]
         enabled: page.visible && page.controlsVisible
@@ -170,12 +167,7 @@ Rectangle {
     }
 
     // The errors stay until closed, as in the video view.
-    Kirigami.InlineMessage {
-        Material.theme: Material.Dark
-        // The theme alone leaves the background light on a phone set to light. Not the default
-        // dark color: Material takes it as no color at all.
-        Material.background: page.errorSurfaceColor
-
+    ErrorMessage {
         anchors.top: displayButton.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin: Kirigami.Units.largeSpacing
@@ -184,7 +176,6 @@ Rectangle {
         z: 20
         visible: ImageSession.errorMessage.length > 0
         text: ImageSession.errorMessage
-        type: Kirigami.MessageType.Error
         actions: [
             Kirigami.Action {
                 text: qsTr("Close")

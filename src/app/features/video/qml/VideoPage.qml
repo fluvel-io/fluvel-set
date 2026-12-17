@@ -19,9 +19,6 @@ Item {
     // The video is on black: what is shown with it is dark, whatever the theme of the user.
     Material.theme: Material.Dark
 
-    // Dark surface under the error messages, which Kirigami tints with red.
-    readonly property color errorSurfaceColor: "#2e2e2e"
-
     // A panel covers the video: settings, about, how it works or the image view. The display
     // panel is apart, the video stays visible above it.
     property bool panelOpen: false
@@ -672,13 +669,8 @@ Item {
         }
     }
 
-    Kirigami.InlineMessage {
+    ErrorMessage {
         id: errorNotice
-
-        Material.theme: Material.Dark
-        // The theme alone leaves the background light on a phone set to light. Not the default
-        // dark color: Material takes it as no color at all.
-        Material.background: page.errorSurfaceColor
 
         // Below the buttons of the top: the arrow back to the camera must stay in sight.
         anchors.top: displayButton.bottom
@@ -689,7 +681,6 @@ Item {
         z: 20
         visible: text.length > 0
         text: page.openError || VideoSession.errorMessage
-        type: Kirigami.MessageType.Error
         actions: [
             Kirigami.Action {
                 text: qsTr("Close")
@@ -974,13 +965,9 @@ Item {
     Controls.Dialog {
         id: streamLostDialog
 
-        // The colors of the error message of Kirigami: the background tinted with red.
-        readonly property real errorTintOpacity: 0.12
-
         Material.theme: Material.Dark
         Material.accent: Material.color(Material.Red, Material.Shade200)
-        Material.background: Qt.tint(errorNotice.Material.background,
-                                     Qt.alpha(Material.accent, errorTintOpacity))
+        Material.background: errorNotice.surfaceColor
 
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent

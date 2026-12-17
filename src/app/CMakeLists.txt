@@ -509,6 +509,7 @@ if(FLUVEL_ENABLE_QML_UI)
             features/video/qml/SettingsPage.qml
             features/video/qml/DisplayPanel.qml
             features/video/qml/RoundIconButton.qml
+            features/video/qml/ErrorMessage.qml
             features/video/qml/StatsLabel.qml
             features/video/qml/StartStopIcon.qml
             features/video/qml/FlipIcon.qml
