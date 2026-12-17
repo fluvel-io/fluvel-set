@@ -80,6 +80,8 @@ MediaSourcePanel::MediaSourcePanel(QObject* parent)
     urlCombo_->setMinimumContentsLength(30);
 
     urlCombo_->setEditable(true);
+    // Return must not keep what is typed: an address enters the history once it plays.
+    urlCombo_->setInsertPolicy(QComboBox::NoInsert);
 
     urlCombo_->lineEdit()->addAction(networkIcon, QLineEdit::LeadingPosition);
 

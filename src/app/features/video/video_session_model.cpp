@@ -123,7 +123,9 @@ void VideoSessionModel::connectController()
                 restarting_ = false;
 
                 // A stream typed by the user is kept once it plays: not a mistyped address.
-                if (!typedStream_.isEmpty() && typedStream_ == mediaUrl_)
+                // The media has to be what started: a camera keeps the address of the media.
+                if (source_ == Source::Media && !typedStream_.isEmpty() &&
+                    typedStream_ == mediaUrl_)
                     addToStreamHistory(typedStream_);
                 updateFrontCamera();
                 setState(State::Streaming);
