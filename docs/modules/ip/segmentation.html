@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=e7d6bb68" />
+    <link rel="stylesheet" type="text/css" href="../../_static/fluvel.css?v=02051193" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -404,8 +404,8 @@ only four values:</p>
 </li>
 <li><p>two lists of adjacent points for the two boundaries:</p>
 <ul>
-<li><p>Lin (green, φ = −1)</p></li>
-<li><p>Lout (purple, φ = +1)</p></li>
+<li><p><span class="lin">Lin</span> (φ = −1)</p></li>
+<li><p><span class="lout">Lout</span> (φ = +1)</p></li>
 </ul>
 </li>
 </ul>
@@ -422,21 +422,21 @@ say where to compute, while the grid says how to evolve.</p>
 </div></section>
 <section id="moving-the-contour">
 <h3>Moving the contour<a class="headerlink" href="#moving-the-contour" title="Link to this heading">#</a></h3>
-<p>The contour moves by one pixel in two half steps: a <em>switch in</em> moves it
-outward, a <em>switch out</em> moves it inward. For a switch in, the speeds are first
-computed on Lout, which is then scanned. The figure follows the case of a point
-<strong>x</strong>: every point of Lout with a strictly positive speed (here <strong>x</strong>) is moved;
-it moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout
-(φ = +1); once Lout has been scanned, every point of Lin with no outside
+<p>The contour moves by one pixel in two half steps: a <strong>switch in</strong> moves it
+outward, a <strong>switch out</strong> moves it inward. For a <strong>switch in</strong>, the speeds are first
+computed on <span class="lout">Lout</span>, which is then scanned. The figure follows the case of a point
+<strong>x</strong>: every point of <span class="lout">Lout</span> with a strictly positive speed (here <strong>x</strong>) is moved;
+it moves to <span class="lin">Lin</span> (φ: +1 → −1), and its outside neighbors (φ = +3) join <span class="lout">Lout</span>
+(φ = +1); once <span class="lout">Lout</span> has been scanned, every point of <span class="lin">Lin</span> with no outside
 neighbor leaves the list (φ = −3).</p>
 <div class="fluvel-figure">
   <a href="../../_static/level_set_switch.svg" target="_blank">
     <img src="../../_static/level_set_switch.svg" alt="One half step: switch in, then elimination of redundant points"
          style="max-width:900px; width:100%; height:auto;">
   </a>
-</div><p>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a
-point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside
-neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside
+</div><p>A <strong>switch out</strong> is the reciprocal procedure: the speeds are computed on <span class="lin">Lin</span>, and a
+point with a strictly negative speed moves to <span class="lout">Lout</span> (φ: −1 → +1). Its inside
+neighbors (φ = −3) join <span class="lin">Lin</span> (φ = −1), then the points of <span class="lout">Lout</span> with no inside
 neighbor leave the list (φ = +3).</p>
 </section>
 <section id="data-speed">
@@ -444,7 +444,7 @@ neighbor leave the list (φ = +3).</p>
 <p>Each point of the contour joins the region whose mean, c_in or c_out, is closest
 to its own value: here <strong>x</strong> joins the inside and <strong>y</strong> the outside. The speed
 measures how much better the point fits the inside than the outside: positive,
-the point switches in; negative, it switches out. In color, the three
+the point makes a <strong>switch in</strong>; negative, a <strong>switch out</strong>. In color, the three
 components of the chosen color space are compared.</p>
 <div class="fluvel-figure">
   <a href="../../_static/chan_vese_speed.svg" target="_blank">
@@ -454,7 +454,7 @@ components of the chosen color space are compared.</p>
 </div></section>
 <section id="smoothing-speed">
 <h3>Smoothing speed<a class="headerlink" href="#smoothing-speed" title="Link to this heading">#</a></h3>
-<p>Each point of Lin and Lout counts the inside and outside pixels of a disk around
+<p>Each point of <span class="lin">Lin</span> and <span class="lout">Lout</span> counts the inside and outside pixels of a disk around
 it. A point mostly surrounded by the inside joins the inside, a point mostly
 surrounded by the outside leaves it: the notch <strong>a</strong> is filled and the spike
 <strong>b</strong> shrinks. The image plays no part.</p>
@@ -4189,7 +4189,7 @@ Returns -1 for interior side, +1 for exterior side. </p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/dc7ee05a6958ab2a3765777966170641efed5d18"><code>dc7ee05</code></a> • Built 18 December 2026, 02:10 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/1ec0c4536673ab8e8bb945b768268067dc8543ab"><code>1ec0c45</code></a> • Built 18 December 2026, 07:50 UTC
             </p>
         </div>
 
