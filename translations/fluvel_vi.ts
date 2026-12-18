@@ -249,28 +249,28 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
-        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
-        <translation>Đường bao dịch chuyển một điểm ảnh qua hai nửa bước. Switch in đẩy nó ra ngoài: một điểm của Lout có vận tốc dương vào bên trong. Switch out đẩy nó vào trong: một điểm của Lin có vận tốc âm ra bên ngoài.</translation>
+        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.</source>
+        <translation>Đường viền tiến lên một điểm ảnh trong hai nửa bước: switch in đẩy nó ra ngoài, switch out đẩy nó vào trong. Với switch in, trước hết tính tốc độ trên Lout, rồi duyệt Lout. Các hình minh họa theo trường hợp của một điểm x.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
-        <source>1. A point x of Lout has a positive speed.</source>
-        <translation>1. Một điểm x thuộc Lout có vận tốc dương.</translation>
+        <source>1. Every point of Lout with a strictly positive speed (here x) is moved.</source>
+        <translation>1. Mọi điểm của Lout có tốc độ dương hẳn (ở đây là x) đều được di chuyển.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
-        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
-        <translation>2. Nó chuyển sang Lin, và các điểm lân cận bên ngoài vào Lout.</translation>
+        <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
+        <translation>2. Nó chuyển sang Lin (φ: +1 → −1), và các điểm kề phía ngoài của nó (φ = +3) gia nhập Lout (φ = +1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
-        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
-        <translation>3. Điểm thuộc Lin không còn lân cận bên ngoài sẽ rời danh sách.</translation>
+        <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
+        <translation>3. Sau khi duyệt xong Lout, mọi điểm của Lin không có điểm kề phía ngoài sẽ rời khỏi danh sách (φ = −3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
-        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
-        <translation>Switch out hoạt động theo cách tương tự nhưng ngược lại: một điểm của Lin có vận tốc âm chuyển sang Lout, và các điểm lân cận bên trong của nó gia nhập Lin.</translation>
+        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>Switch out là thủ tục ngược lại: tính tốc độ trên Lin, và điểm có tốc độ âm hẳn chuyển sang Lout (φ: −1 → +1). Các điểm kề phía trong của nó (φ = −3) gia nhập Lin (φ = −1), sau đó các điểm của Lout không có điểm kề phía trong sẽ rời khỏi danh sách (φ = +3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>

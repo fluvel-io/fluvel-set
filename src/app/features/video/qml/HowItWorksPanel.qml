@@ -245,11 +245,11 @@ Controls.Page {
         Slide {
             title: qsTr("Moving the contour")
             Explanation {
-                text: qsTr("The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.")
+                text: qsTr("The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.")
             }
 
             Explanation {
-                text: qsTr("1. A point x of Lout has a positive speed.")
+                text: qsTr("1. Every point of Lout with a strictly positive speed (here x) is moved.")
             }
 
             Figure {
@@ -258,7 +258,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("2. It moves to Lin, and its outside neighbors join Lout.")
+                text: qsTr("2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).")
             }
 
             Figure {
@@ -267,7 +267,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("3. A point of Lin with no outside neighbor leaves the list.")
+                text: qsTr("3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).")
             }
 
             Figure {
@@ -276,7 +276,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.")
+                text: qsTr("A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).")
             }
         }
 

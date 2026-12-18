@@ -249,28 +249,28 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
-        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
-        <translation>Le contour avance d&apos;un pixel en deux demi-pas. Un switch in le déplace vers l&apos;extérieur : un point de Lout, de vitesse positive, rejoint l&apos;intérieur. Un switch out le déplace vers l&apos;intérieur : un point de Lin, de vitesse négative, rejoint l&apos;extérieur.</translation>
+        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.</source>
+        <translation>Le contour avance d&apos;un pixel en deux demi-pas : un switch in le déplace vers l&apos;extérieur, un switch out vers l&apos;intérieur. Pour un switch in, on calcule d&apos;abord les vitesses sur Lout, puis on parcourt Lout. Les figures suivent le cas d&apos;un point x.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
-        <source>1. A point x of Lout has a positive speed.</source>
-        <translation>1. Un point x de Lout a une vitesse positive.</translation>
+        <source>1. Every point of Lout with a strictly positive speed (here x) is moved.</source>
+        <translation>1. Tout point de Lout de vitesse strictement positive (ici x) est déplacé.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
-        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
-        <translation>2. Il passe dans Lin, et ses voisins extérieurs rejoignent Lout.</translation>
+        <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
+        <translation>2. Il passe dans Lin (φ : +1 → −1), et ses voisins extérieurs (φ = +3) rejoignent Lout (φ = +1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
-        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
-        <translation>3. Un point de Lin sans voisin extérieur quitte la liste.</translation>
+        <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
+        <translation>3. Une fois Lout parcouru, tout point de Lin sans voisin extérieur quitte la liste (φ = −3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
-        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
-        <translation>Un switch out fonctionne de la même façon en sens inverse : un point de Lin de vitesse négative passe dans Lout, et ses voisins intérieurs rejoignent Lin.</translation>
+        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>Un switch out est la procédure réciproque : on calcule les vitesses sur Lin, un point de vitesse strictement négative passe dans Lout (φ : −1 → +1), ses voisins intérieurs (φ = −3) rejoignent Lin (φ = −1), puis les points de Lout sans voisin intérieur quittent la liste (φ = +3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>

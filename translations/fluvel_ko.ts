@@ -249,28 +249,28 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
-        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
-        <translation>윤곽선은 두 번의 반 단계로 한 픽셀 움직입니다. switch in은 윤곽선을 바깥쪽으로 움직입니다. 속도가 양수인 Lout의 점이 안쪽에 합류합니다. switch out은 윤곽선을 안쪽으로 움직입니다. 속도가 음수인 Lin의 점이 바깥쪽에 합류합니다.</translation>
+        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.</source>
+        <translation>윤곽은 두 번의 반 단계로 한 픽셀씩 이동합니다. switch in은 윤곽을 바깥쪽으로, switch out은 안쪽으로 움직입니다. switch in에서는 먼저 Lout의 속도를 계산한 다음 Lout을 순회합니다. 그림은 점 x의 경우를 따릅니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
-        <source>1. A point x of Lout has a positive speed.</source>
-        <translation>1. Lout의 점 x는 속도가 양수입니다.</translation>
+        <source>1. Every point of Lout with a strictly positive speed (here x) is moved.</source>
+        <translation>1. 속도가 엄밀히 양수인 Lout의 점은 모두(여기서는 x) 이동합니다.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
-        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
-        <translation>2. x는 Lin으로 옮겨지고, 바깥 이웃들이 Lout에 추가됩니다.</translation>
+        <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
+        <translation>2. 이 점은 Lin으로 이동하고(φ: +1 → −1), 바깥쪽 인접점(φ = +3)은 Lout에 합류합니다(φ = +1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
-        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
-        <translation>3. 바깥 이웃이 없는 Lin의 점은 목록에서 빠집니다.</translation>
+        <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
+        <translation>3. Lout 순회가 끝나면, 바깥쪽 인접점이 없는 Lin의 점은 모두 목록에서 빠집니다(φ = −3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
-        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
-        <translation>switch out도 같은 방식으로 반대 방향으로 이루어집니다. 속도가 음수인 Lin의 점이 Lout으로 이동하고, 그 안쪽 이웃 점들이 Lin에 합류합니다.</translation>
+        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>switch out은 그 반대 절차입니다. Lin의 속도를 계산하고, 속도가 엄밀히 음수인 점은 Lout으로 이동합니다(φ: −1 → +1). 그 안쪽 인접점(φ = −3)은 Lin에 합류하고(φ = −1), 이후 안쪽 인접점이 없는 Lout의 점은 목록에서 빠집니다(φ = +3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>

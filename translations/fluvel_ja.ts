@@ -249,28 +249,28 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
-        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
-        <translation>輪郭は2つの半ステップで1ピクセル動きます。switch in は輪郭を外側へ動かします。速度が正の Lout の点が内側に加わります。switch out は輪郭を内側へ動かします。速度が負の Lin の点が外側に加わります。</translation>
+        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.</source>
+        <translation>輪郭は2つの半ステップで1ピクセル進みます。switch in は輪郭を外側へ、switch out は内側へ動かします。switch in では、まず Lout 上の速度を計算し、次に Lout を走査します。図は点 x の場合を示しています。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
-        <source>1. A point x of Lout has a positive speed.</source>
-        <translation>1. Lout の点 x の速度が正です。</translation>
+        <source>1. Every point of Lout with a strictly positive speed (here x) is moved.</source>
+        <translation>1. 速度が厳密に正の Lout の点はすべて(ここでは x)移動します。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
-        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
-        <translation>2. x は Lin に移り、外側の隣接点が Lout に加わります。</translation>
+        <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
+        <translation>2. この点は Lin に移り(φ: +1 → −1)、その外側の隣接点(φ = +3)が Lout に加わります(φ = +1)。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
-        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
-        <translation>3. 外側の隣接点がない Lin の点はリストから外れます。</translation>
+        <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
+        <translation>3. Lout の走査が終わると、外側の隣接点を持たない Lin の点はすべてリストから外れます(φ = −3)。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
-        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
-        <translation>switch out も同じ要領で逆向きに行われます。速度が負の Lin の点が Lout に移り、その内側の隣接点が Lin に加わります。</translation>
+        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>switch out は逆の手順です。Lin 上の速度を計算し、速度が厳密に負の点は Lout に移ります(φ: −1 → +1)。その内側の隣接点(φ = −3)が Lin に加わり(φ = −1)、その後、内側の隣接点を持たない Lout の点がリストから外れます(φ = +3)。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>

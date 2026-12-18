@@ -249,28 +249,28 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
-        <source>The contour moves by one pixel in two half steps. A switch in moves it outward: a point of Lout, with a positive speed, joins the inside. A switch out moves it inward: a point of Lin, with a negative speed, joins the outside.</source>
-        <translation>Kontur, iki yarım adımda bir piksel ilerler. Switch in onu dışarı kaydırır: Lout&apos;taki pozitif hızlı bir nokta içeriye geçer. Switch out onu içeri kaydırır: Lin&apos;deki negatif hızlı bir nokta dışarıya geçer.</translation>
+        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.</source>
+        <translation>Kontur iki yarım adımda bir piksel ilerler: switch in onu dışa, switch out ise içe doğru kaydırır. Bir switch in için önce Lout üzerindeki hızlar hesaplanır, sonra Lout taranır. Şekiller bir x noktası örneğini izler.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
-        <source>1. A point x of Lout has a positive speed.</source>
-        <translation>1. Lout&apos;taki bir x noktasının hızı pozitiftir.</translation>
+        <source>1. Every point of Lout with a strictly positive speed (here x) is moved.</source>
+        <translation>1. Hızı kesinlikle pozitif olan her Lout noktası (burada x) taşınır.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
-        <source>2. It moves to Lin, and its outside neighbors join Lout.</source>
-        <translation>2. Lin&apos;e geçer ve dış komşuları Lout&apos;a katılır.</translation>
+        <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
+        <translation>2. Nokta Lin&apos;e geçer (φ: +1 → −1) ve dış komşuları (φ = +3) Lout&apos;a katılır (φ = +1).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="270"/>
-        <source>3. A point of Lin with no outside neighbor leaves the list.</source>
-        <translation>3. Lin&apos;de dış komşusu olmayan nokta listeden çıkar.</translation>
+        <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
+        <translation>3. Lout tarandıktan sonra, dış komşusu olmayan her Lin noktası listeden çıkar (φ = −3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="279"/>
-        <source>A switch out works the same way the other way round: a point of Lin with a negative speed moves to Lout, and its inside neighbors join Lin.</source>
-        <translation>Switch out aynı şekilde, ters yönde çalışır: Lin&apos;deki negatif hızlı bir nokta Lout&apos;a geçer ve içteki komşuları Lin&apos;e katılır.</translation>
+        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>Switch out ters yöndeki işlemdir: hızlar Lin üzerinde hesaplanır ve hızı kesinlikle negatif olan nokta Lout&apos;a geçer (φ: −1 → +1). İç komşuları (φ = −3) Lin&apos;e katılır (φ = −1), ardından iç komşusu olmayan Lout noktaları listeden çıkar (φ = +3).</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="284"/>
