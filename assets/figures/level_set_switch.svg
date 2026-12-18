@@ -2,8 +2,8 @@
 <rect x="0.5" y="0.5" width="935" height="433" rx="14" fill="#ffffff" stroke="#e5e5ea"/>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff9f0a"/></marker><marker id="ag" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
 <text x="32" y="40" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="start">One half step: switch in</text>
-<text x="32" y="62" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">The points of Lout whose speed F is positive move the contour outward by one pixel.</text>
-<text x="32" y="80" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Switch out is the mirror step: points of Lin with F &lt; 0 go to Lout, and redundant points of Lout become +3.</text>
+<text x="32" y="62" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">The points of Lout whose speed F is strictly positive move the contour outward by one pixel.</text>
+<text x="32" y="80" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Switch out is the mirror step: points of Lin with F &lt; 0 go to Lout, and the points of Lout with no inside neighbor become +3.</text>
 <text x="32" y="120" font-size="14" font-weight="600" fill="#1d1d1f" text-anchor="start">1. Speed of Lout</text>
 <text x="32" y="136" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">x has F &gt; 0</text>
 <rect x="32" y="142" width="36" height="36" fill="#f5f5f7" stroke="#ffffff" stroke-width="1.5"/>
@@ -88,7 +88,7 @@
 <text x="175" y="219" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">x</text>
 <line x1="294" y1="232.0" x2="330" y2="232.0" stroke="#6e6e73" stroke-width="2" marker-end="url(#ag)"/>
 <text x="342" y="120" font-size="14" font-weight="600" fill="#1d1d1f" text-anchor="start">2. Switch in x</text>
-<text x="342" y="136" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start"><tspan font-weight="700">x</tspan> → Lin, its +3 neighbours → Lout</text>
+<text x="342" y="136" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start"><tspan font-weight="700">x</tspan> → Lin, its +3 neighbors → Lout</text>
 <rect x="342" y="142" width="36" height="36" fill="#f5f5f7" stroke="#ffffff" stroke-width="1.5"/>
 <text x="360.0" y="165.0" font-size="13" font-weight="400" fill="#86868b" text-anchor="middle">+3</text>
 <rect x="378" y="142" width="36" height="36" fill="#f5f5f7" stroke="#ffffff" stroke-width="1.5"/>
@@ -174,7 +174,7 @@
 <text x="485" y="219" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">x</text>
 <line x1="604" y1="232.0" x2="640" y2="232.0" stroke="#6e6e73" stroke-width="2" marker-end="url(#ag)"/>
 <text x="652" y="120" font-size="14" font-weight="600" fill="#1d1d1f" text-anchor="start">3. Eliminate redundant points</text>
-<text x="652" y="136" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">Lin points with no outside neighbour → −3</text>
+<text x="652" y="136" font-size="12" font-weight="400" fill="#6e6e73" text-anchor="start">Lin points with no outside neighbor → −3</text>
 <rect x="652" y="142" width="36" height="36" fill="#f5f5f7" stroke="#ffffff" stroke-width="1.5"/>
 <text x="670.0" y="165.0" font-size="13" font-weight="400" fill="#86868b" text-anchor="middle">+3</text>
 <rect x="688" y="142" width="36" height="36" fill="#f5f5f7" stroke="#ffffff" stroke-width="1.5"/>
@@ -258,6 +258,6 @@
 <circle cx="795" cy="215" r="8" fill="#ff9f0a"/>
 <text x="795" y="219" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">x</text>
 <text x="32" y="356" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">In step 2, the new points of Lout are added after the scan of Lout: they are only examined at the next switch in.</text>
-<text x="32" y="374" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">In step 3, the point below <tspan font-weight="700">x</tspan> lost its last outside neighbour: it is no longer on the contour and joins the inside region.</text>
+<text x="32" y="374" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">In step 3, the point below <tspan font-weight="700">x</tspan> lost its last outside neighbor: it is no longer on the contour and joins the inside region.</text>
 <text x="32" y="392" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">An iteration is a switch in followed by a switch out, each one with its elimination of redundant points.</text>
 </svg>

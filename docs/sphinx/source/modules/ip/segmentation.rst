@@ -34,23 +34,40 @@ while internal regularization is handled by a dedicated internal model.
 How It Works
 ------------
 
-The active contour follows the fast two-cycle algorithm of Shi and Karl: the
-level-set function is not computed by solving a partial differential equation,
-it is approximated by a few integer values and two lists of pixels, which keeps
-the evolution fast enough for real-time video.
+The active contour follows the fast two-cycle algorithm of Shi and Karl (2008):
+the level set function is not computed by solving a partial differential
+equation, it is approximated by a few integer values and two lists of points,
+which keeps the evolution fast enough for real-time video.
 
-The level set as two lists
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Two representations of the contour
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Each pixel of the grid holds a value φ among −3, −1, +1 and +3. The contour lies
-between the inner boundary Lin (φ = −1) and the outer boundary Lout (φ = +1),
-which are the only pixels stored in lists.
+The contour is represented in two ways at once:
+
+* a grid φ (the discrete level set), of the same size as the image, which holds
+  only four values:
+
+  * −3 for the inside region
+  * −1 for the inner boundary
+  * +1 for the outer boundary
+  * +3 for the outside region
+
+* two lists of adjacent points for the two boundaries:
+
+  * Lin (green, φ = −1)
+  * Lout (purple, φ = +1)
+
+Only the speeds of the points of the lists are computed, so the grid is never
+scanned entirely: the cost follows the length of the contour, not the size of
+the image. The grid is still needed, because it keeps the spatial information:
+the neighbors of a point are read directly, which a list cannot give. The lists
+say where to compute, while the grid says how to evolve.
 
 .. raw:: html
 
    <div class="fluvel-figure">
      <a href="../../_static/level_set_lists.svg" target="_blank">
-       <img src="../../_static/level_set_lists.svg" alt="The contour as two lists of pixels"
+       <img src="../../_static/level_set_lists.svg" alt="The contour as a grid φ and two lists of points"
             style="max-width:900px; width:100%; height:auto;">
      </a>
    </div>
@@ -59,11 +76,13 @@ which are the only pixels stored in lists.
 Moving the contour
 ~~~~~~~~~~~~~~~~~~
 
-The contour moves by one pixel with two half steps. The *switch in* moves the
-points of Lout whose speed is positive into Lin; the *switch out* moves the
-points of Lin whose speed is negative into Lout. After each half step, the
-points that are no longer next to the other side of the contour are removed
-from their list.
+The contour moves by one pixel in two half steps: a *switch in* moves it
+outward, a *switch out* moves it inward. For a switch in, the speeds are first
+computed on Lout, which is then scanned. The figure follows the case of a point
+**x**: every point of Lout with a strictly positive speed (here **x**) is moved;
+it moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout
+(φ = +1); once Lout has been scanned, every point of Lin with no outside
+neighbor leaves the list (φ = −3).
 
 .. raw:: html
 
@@ -75,18 +94,26 @@ from their list.
    </div>
 
 
-The two cycles
-~~~~~~~~~~~~~~
+A switch out is the reciprocal procedure: the speeds are computed on Lin, and a
+point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside
+neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside
+neighbor leave the list (φ = +3).
 
-Cycle 1 moves the contour with a speed computed from the image; cycle 2 smooths
-it with a speed that only depends on the contour. They alternate until the
-lists converge or the contour stops moving.
+
+Data speed
+~~~~~~~~~~
+
+Each point of the contour joins the region whose mean, c_in or c_out, is closest
+to its own value: here **x** joins the inside and **y** the outside. The speed
+measures how much better the point fits the inside than the outside: positive,
+the point switches in; negative, it switches out. In color, the three
+components of the chosen color space are compared.
 
 .. raw:: html
 
    <div class="fluvel-figure">
-     <a href="../../_static/active_contour_cycles.svg" target="_blank">
-       <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
+     <a href="../../_static/chan_vese_speed.svg" target="_blank">
+       <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
             style="max-width:900px; width:100%; height:auto;">
      </a>
    </div>
@@ -94,6 +121,11 @@ lists converge or the contour stops moving.
 
 Smoothing speed
 ~~~~~~~~~~~~~~~
+
+Each point of Lin and Lout counts the inside and outside pixels of a disk around
+it. A point mostly surrounded by the inside joins the inside, a point mostly
+surrounded by the outside leaves it: the notch **a** is filled and the spike
+**b** shrinks. The image plays no part.
 
 .. raw:: html
 
@@ -105,17 +137,23 @@ Smoothing speed
    </div>
 
 
-Data speed
-~~~~~~~~~~
+The two cycles
+~~~~~~~~~~~~~~
+
+Cycle 1 moves the contour with the data speed, computed from the image; cycle 2
+smooths it with the smoothing speed, which only depends on the contour. The two
+cycles alternate. They stop when the contour no longer moves, or when the
+iteration limit is reached.
 
 .. raw:: html
 
    <div class="fluvel-figure">
-     <a href="../../_static/chan_vese_speed.svg" target="_blank">
-       <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
+     <a href="../../_static/active_contour_cycles.svg" target="_blank">
+       <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
             style="max-width:900px; width:100%; height:auto;">
      </a>
    </div>
+
 
 
 References
