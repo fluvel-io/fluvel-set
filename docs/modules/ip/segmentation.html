@@ -385,58 +385,94 @@ while internal regularization is handled by a dedicated internal model.</p>
 </div></section>
 <section id="how-it-works">
 <h2>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
-<p>The active contour follows the fast two-cycle algorithm of Shi and Karl: the
-level-set function is not computed by solving a partial differential equation,
-it is approximated by a few integer values and two lists of pixels, which keeps
-the evolution fast enough for real-time video.</p>
-<section id="the-level-set-as-two-lists">
-<h3>The level set as two lists<a class="headerlink" href="#the-level-set-as-two-lists" title="Link to this heading">#</a></h3>
-<p>Each pixel of the grid holds a value φ among −3, −1, +1 and +3. The contour lies
-between the inner boundary Lin (φ = −1) and the outer boundary Lout (φ = +1),
-which are the only pixels stored in lists.</p>
+<p>The active contour follows the fast two-cycle algorithm of Shi and Karl (2008):
+the level set function is not computed by solving a partial differential
+equation, it is approximated by a few integer values and two lists of points,
+which keeps the evolution fast enough for real-time video.</p>
+<section id="two-representations-of-the-contour">
+<h3>Two representations of the contour<a class="headerlink" href="#two-representations-of-the-contour" title="Link to this heading">#</a></h3>
+<p>The contour is represented in two ways at once:</p>
+<ul class="simple">
+<li><p>a grid φ (the discrete level set), of the same size as the image, which holds
+only four values:</p>
+<ul>
+<li><p>−3 for the inside region</p></li>
+<li><p>−1 for the inner boundary</p></li>
+<li><p>+1 for the outer boundary</p></li>
+<li><p>+3 for the outside region</p></li>
+</ul>
+</li>
+<li><p>two lists of adjacent points for the two boundaries:</p>
+<ul>
+<li><p>Lin (green, φ = −1)</p></li>
+<li><p>Lout (purple, φ = +1)</p></li>
+</ul>
+</li>
+</ul>
+<p>Only the speeds of the points of the lists are computed, so the grid is never
+scanned entirely: the cost follows the length of the contour, not the size of
+the image. The grid is still needed, because it keeps the spatial information:
+the neighbors of a point are read directly, which a list cannot give. The lists
+say where to compute, while the grid says how to evolve.</p>
 <div class="fluvel-figure">
   <a href="../../_static/level_set_lists.svg" target="_blank">
-    <img src="../../_static/level_set_lists.svg" alt="The contour as two lists of pixels"
+    <img src="../../_static/level_set_lists.svg" alt="The contour as a grid φ and two lists of points"
          style="max-width:900px; width:100%; height:auto;">
   </a>
 </div></section>
 <section id="moving-the-contour">
 <h3>Moving the contour<a class="headerlink" href="#moving-the-contour" title="Link to this heading">#</a></h3>
-<p>The contour moves by one pixel with two half steps. The <em>switch in</em> moves the
-points of Lout whose speed is positive into Lin; the <em>switch out</em> moves the
-points of Lin whose speed is negative into Lout. After each half step, the
-points that are no longer next to the other side of the contour are removed
-from their list.</p>
+<p>The contour moves by one pixel in two half steps: a <em>switch in</em> moves it
+outward, a <em>switch out</em> moves it inward. For a switch in, the speeds are first
+computed on Lout, which is then scanned. The figure follows the case of a point
+<strong>x</strong>: every point of Lout with a strictly positive speed (here <strong>x</strong>) is moved;
+it moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout
+(φ = +1); once Lout has been scanned, every point of Lin with no outside
+neighbor leaves the list (φ = −3).</p>
 <div class="fluvel-figure">
   <a href="../../_static/level_set_switch.svg" target="_blank">
     <img src="../../_static/level_set_switch.svg" alt="One half step: switch in, then elimination of redundant points"
          style="max-width:900px; width:100%; height:auto;">
   </a>
-</div></section>
-<section id="the-two-cycles">
-<h3>The two cycles<a class="headerlink" href="#the-two-cycles" title="Link to this heading">#</a></h3>
-<p>Cycle 1 moves the contour with a speed computed from the image; cycle 2 smooths
-it with a speed that only depends on the contour. They alternate until the
-lists converge or the contour stops moving.</p>
+</div><p>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a
+point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside
+neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside
+neighbor leave the list (φ = +3).</p>
+</section>
+<section id="data-speed">
+<h3>Data speed<a class="headerlink" href="#data-speed" title="Link to this heading">#</a></h3>
+<p>Each point of the contour joins the region whose mean, c_in or c_out, is closest
+to its own value: here <strong>x</strong> joins the inside and <strong>y</strong> the outside. The speed
+measures how much better the point fits the inside than the outside: positive,
+the point switches in; negative, it switches out. In color, the three
+components of the chosen color space are compared.</p>
 <div class="fluvel-figure">
-  <a href="../../_static/active_contour_cycles.svg" target="_blank">
-    <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
+  <a href="../../_static/chan_vese_speed.svg" target="_blank">
+    <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
          style="max-width:900px; width:100%; height:auto;">
   </a>
 </div></section>
 <section id="smoothing-speed">
 <h3>Smoothing speed<a class="headerlink" href="#smoothing-speed" title="Link to this heading">#</a></h3>
+<p>Each point of Lin and Lout counts the inside and outside pixels of a disk around
+it. A point mostly surrounded by the inside joins the inside, a point mostly
+surrounded by the outside leaves it: the notch <strong>a</strong> is filled and the spike
+<strong>b</strong> shrinks. The image plays no part.</p>
 <div class="fluvel-figure">
   <a href="../../_static/majority_vote.svg" target="_blank">
     <img src="../../_static/majority_vote.svg" alt="Majority vote in a disk"
          style="max-width:900px; width:100%; height:auto;">
   </a>
 </div></section>
-<section id="data-speed">
-<h3>Data speed<a class="headerlink" href="#data-speed" title="Link to this heading">#</a></h3>
+<section id="the-two-cycles">
+<h3>The two cycles<a class="headerlink" href="#the-two-cycles" title="Link to this heading">#</a></h3>
+<p>Cycle 1 moves the contour with the data speed, computed from the image; cycle 2
+smooths it with the smoothing speed, which only depends on the contour. The two
+cycles alternate. They stop when the contour no longer moves, or when the
+iteration limit is reached.</p>
 <div class="fluvel-figure">
-  <a href="../../_static/chan_vese_speed.svg" target="_blank">
-    <img src="../../_static/chan_vese_speed.svg" alt="The Chan–Vese region speed"
+  <a href="../../_static/active_contour_cycles.svg" target="_blank">
+    <img src="../../_static/active_contour_cycles.svg" alt="The two cycles of the algorithm and their stopping conditions"
          style="max-width:900px; width:100%; height:auto;">
   </a>
 </div></section>
@@ -3671,11 +3707,11 @@ Returns -1 for interior side, +1 for exterior side. </p>
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How It Works</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-level-set-as-two-lists">The level set as two lists</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-representations-of-the-contour">Two representations of the contour</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-the-contour">Moving the contour</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-two-cycles">The two cycles</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smoothing-speed">Smoothing speed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-speed">Data speed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smoothing-speed">Smoothing speed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-two-cycles">The two cycles</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
@@ -4153,7 +4189,7 @@ Returns -1 for interior side, +1 for exterior side. </p>
             <p>
                 Fluvel Set — Level-set segmentation of images, real-time video and 3D volumes
             </p>
-            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/9fd2b6a12c51ffea282d91e324444f2bddda31ec"><code>9fd2b6a</code></a> • Built 17 December 2026, 17:46 UTC
+            <p class="fluvel-source">Branch <code>release</code> • Commit <a href="https://github.com/fluvel-io/fluvel-set/commit/dc7ee05a6958ab2a3765777966170641efed5d18"><code>dc7ee05</code></a> • Built 18 December 2026, 02:10 UTC
             </p>
         </div>
 
