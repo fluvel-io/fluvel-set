@@ -553,6 +553,40 @@ table {
     1.5rem 0;
 }
 
+/* The names of the two lists of the contour, in the colors of their frames in the figures:
+   the purple and the green are lightened in the dark theme. */
+
+.lin,
+.lout {
+
+  font-weight:
+    700;
+}
+
+html[data-theme="light"] .lin {
+
+  color:
+    #1e7a3a;
+}
+
+html[data-theme="light"] .lout {
+
+  color:
+    #5856d6;
+}
+
+html[data-theme="dark"] .lin {
+
+  color:
+    #34c759;
+}
+
+html[data-theme="dark"] .lout {
+
+  color:
+    #9a98ff;
+}
+
 /* ========================================================= */
 /* SELECTION                                                  */
 /* ========================================================= */

@@ -168,182 +168,172 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="243"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>This fast level set scheme is the algorithm of Shi and Karl (2008).</source>
         <translation>この高速なレベルセット手法が Shi と Karl(2008)のアルゴリズムです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="133"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="151"/>
         <source>How it works</source>
         <translation>仕組み</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="188"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="206"/>
         <source>Two representations of the contour</source>
         <translation>輪郭の二重表現</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="213"/>
         <source>The contour is represented in two ways at once:</source>
         <translation>輪郭は2通りの方法で同時に表されます：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>a grid φ (the discrete level set), of the same size as the image, which holds only four values:</source>
         <translation>グリッド φ(離散レベルセット)として。画像と同じ大きさで、取る値は4つだけです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="206"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="224"/>
         <source>−3 for the inside region</source>
         <translation>−3:内部領域</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="209"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>−1 for the inner boundary</source>
         <translation>−1:内側の境界</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
         <source>+1 for the outer boundary</source>
         <translation>+1:外側の境界</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="215"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
         <source>+3 for the outside region</source>
         <translation>+3:外部領域</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="237"/>
         <source>two lists of adjacent points for the two boundaries:</source>
         <translation>2つの境界を表す、隣接する点の2つのリストとして。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
-        <source>Lin (green, φ = −1)</source>
-        <translation>Lin(緑、φ = −1)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
-        <source>Lout (purple, φ = +1)</source>
-        <translation>Lout(紫、φ = +1)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="234"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
         <source>Only the speeds of the points of the lists are computed, so the grid is never scanned entirely: the cost follows the length of the contour, not the size of the image.</source>
         <translation>計算するのはリストの点の速度だけなので、グリッド全体をたどることはなく、計算量は画像の大きさではなく輪郭の長さに比例します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="237"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The grid is still needed, because it keeps the spatial information: the neighbors of a point are read directly, which a list cannot give.</source>
         <translation>それでもグリッドは必要です。空間情報が保たれ、点の隣接点を直接読み取れるからです。リストにはできないことです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="258"/>
         <source>The lists say where to compute, while the grid says how to evolve.</source>
         <translation>リストはどこを計算するかを示し、グリッドは輪郭がどう変化するかを示します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
         <source>Moving the contour</source>
         <translation>輪郭を動かす</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
-        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point &lt;b&gt;x&lt;/b&gt;.</source>
-        <translation>輪郭は2つの半ステップで1ピクセル進みます。switch in は輪郭を外側へ、switch out は内側へ動かします。switch in では、まず Lout 上の速度を計算し、次に Lout を走査します。図は点 &lt;b&gt;x&lt;/b&gt; の場合を示しています。</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="268"/>
+        <source>The contour moves by one pixel in two half steps: a &lt;b&gt;switch in&lt;/b&gt; moves it outward, a &lt;b&gt;switch out&lt;/b&gt; moves it inward. For a &lt;b&gt;switch in&lt;/b&gt;, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point &lt;b&gt;x&lt;/b&gt;.</source>
+        <translation>輪郭は2つの半ステップで1ピクセル進みます。&lt;b&gt;switch in&lt;/b&gt; は輪郭を外側へ、&lt;b&gt;switch out&lt;/b&gt; は内側へ動かします。&lt;b&gt;switch in&lt;/b&gt; では、まず Lout 上の速度を計算し、次に Lout を走査します。図は点 &lt;b&gt;x&lt;/b&gt; の場合を示しています。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="272"/>
         <source>1. Every point of Lout with a strictly positive speed (here &lt;b&gt;x&lt;/b&gt;) is moved.</source>
         <translation>1. 速度が厳密に正の Lout の点はすべて(ここでは &lt;b&gt;x&lt;/b&gt;)移動します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
         <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
         <translation>2. この点は Lin に移り(φ: +1 → −1)、その外側の隣接点(φ = +3)が Lout に加わります(φ = +1)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="272"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="290"/>
         <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
         <translation>3. Lout の走査が終わると、外側の隣接点を持たない Lin の点はすべてリストから外れます(φ = −3)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
-        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
-        <translation>switch out は逆の手順です。Lin 上の速度を計算し、速度が厳密に負の点は Lout に移ります(φ: −1 → +1)。その内側の隣接点(φ = −3)が Lin に加わり(φ = −1)、その後、内側の隣接点を持たない Lout の点がリストから外れます(φ = +3)。</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="299"/>
+        <source>A &lt;b&gt;switch out&lt;/b&gt; is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>&lt;b&gt;switch out&lt;/b&gt; は逆の手順です。Lin 上の速度を計算し、速度が厳密に負の点は Lout に移ります(φ: −1 → +1)。その内側の隣接点(φ = −3)が Lin に加わり(φ = −1)、その後、内側の隣接点を持たない Lout の点がリストから外れます(φ = +3)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="286"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="304"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>画像に従う(Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="297"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="315"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here &lt;b&gt;x&lt;/b&gt; joins the inside and &lt;b&gt;y&lt;/b&gt; the outside.</source>
         <translation>輪郭の各点は、平均値(c_in または c_out)が自分の値に近い領域に加わります。ここでは &lt;b&gt;x&lt;/b&gt; は内側、&lt;b&gt;y&lt;/b&gt; は外側になります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="300"/>
-        <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
-        <translation>速度は、その点が外側よりも内側にどれだけよく合っているかを表します。正なら点は内側へ、負なら外側へ移ります。</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="318"/>
+        <source>The speed measures how much better the point fits the inside than the outside: positive, the point makes a &lt;b&gt;switch in&lt;/b&gt;; negative, a &lt;b&gt;switch out&lt;/b&gt;.</source>
+        <translation>速度は、その点が外側よりも内側にどれだけよく合っているかを表します。正なら点は &lt;b&gt;switch in&lt;/b&gt;、負なら &lt;b&gt;switch out&lt;/b&gt; を行います。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="303"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="321"/>
         <source>In color, the three components of the chosen color space are compared.</source>
         <translation>カラーでは、選んだ色空間の3成分を比較します。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="308"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="326"/>
         <source>Smoothing</source>
         <translation>平滑化</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="315"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="333"/>
         <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch &lt;b&gt;a&lt;/b&gt; is filled and the spike &lt;b&gt;b&lt;/b&gt; shrinks. The image plays no part.</source>
         <translation>Lin と Lout の各点は、周囲の円内にある内側と外側のピクセルを数えます。主に内側に囲まれた点は内側に加わり、主に外側に囲まれた点は内側から離れます。くぼみ &lt;b&gt;a&lt;/b&gt; は埋まり、突起 &lt;b&gt;b&lt;/b&gt; は縮みます。画像は関係しません。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="320"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="338"/>
         <source>The two cycles</source>
         <translation>2つのサイクル</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="324"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="342"/>
         <source>Cycle 1: data</source>
         <translation>サイクル 1: データ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="325"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="343"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>輪郭が画像に従います:%1 回の反復(Na)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="348"/>
         <source>Cycle 2: smoothing</source>
         <translation>サイクル 2: 平滑化</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="331"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="349"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>輪郭を平滑化します:%1 回の反復(Ns)。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="332"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="350"/>
         <source>Smoothing is switched off.</source>
         <translation>平滑化はオフです。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="336"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="354"/>
         <source>The two cycles alternate.</source>
         <translation>2つのサイクルは交互に実行されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="339"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="357"/>
         <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
         <translation>輪郭がもう動かなくなるか、反復回数の上限に達すると止まります。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="342"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="360"/>
         <source>On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>動画では各フレームが前のフレームの輪郭から始まります。これが追跡です。</translation>
     </message>
@@ -884,18 +874,18 @@ R: %3  G: %4  B: %5</translation>
         <translation>履歴を消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="912"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="913"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
@@ -905,7 +895,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>カメラを切り替え</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
@@ -916,7 +906,7 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="964"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="965"/>
         <source>Open a video</source>
         <translation>動画を開く</translation>
     </message>
@@ -971,17 +961,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="842"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="843"/>
         <source>Playback position</source>
         <translation>再生位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="895"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="896"/>
         <source>Resume from %1?</source>
         <translation>%1 から再開しますか？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="905"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
         <source>Start over</source>
         <translation>最初から再生</translation>
     </message>
@@ -1001,7 +991,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>開始しています…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="778"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="779"/>
         <source>Save image</source>
         <translation>画像を保存</translation>
     </message>

@@ -168,182 +168,172 @@
 <context>
     <name>HowItWorksPanel</name>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="243"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="261"/>
         <source>This fast level set scheme is the algorithm of Shi and Karl (2008).</source>
         <translation>Este esquema rápido de level set es el algoritmo de Shi y Karl (2008).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="133"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="151"/>
         <source>How it works</source>
         <translation>Cómo funciona</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="188"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="206"/>
         <source>Two representations of the contour</source>
         <translation>Doble representación del contorno</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="213"/>
         <source>The contour is represented in two ways at once:</source>
         <translation>El contorno se representa de dos formas a la vez:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="198"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="216"/>
         <source>a grid φ (the discrete level set), of the same size as the image, which holds only four values:</source>
         <translation>con una cuadrícula φ (el level set discreto), del mismo tamaño que la imagen, que solo toma cuatro valores:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="206"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="224"/>
         <source>−3 for the inside region</source>
         <translation>−3 para la región interior</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="209"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
         <source>−1 for the inner boundary</source>
         <translation>−1 para la frontera interior</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="212"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
         <source>+1 for the outer boundary</source>
         <translation>+1 para la frontera exterior</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="215"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="233"/>
         <source>+3 for the outside region</source>
         <translation>+3 para la región exterior</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="237"/>
         <source>two lists of adjacent points for the two boundaries:</source>
         <translation>con dos listas de puntos adyacentes para las dos fronteras:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="227"/>
-        <source>Lin (green, φ = −1)</source>
-        <translation>Lin (verde, φ = −1)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="230"/>
-        <source>Lout (purple, φ = +1)</source>
-        <translation>Lout (violeta, φ = +1)</translation>
-    </message>
-    <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="234"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="252"/>
         <source>Only the speeds of the points of the lists are computed, so the grid is never scanned entirely: the cost follows the length of the contour, not the size of the image.</source>
         <translation>Solo se calculan las velocidades de los puntos de las listas, así que la cuadrícula nunca se recorre entera: el coste depende de la longitud del contorno, no del tamaño de la imagen.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="237"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="255"/>
         <source>The grid is still needed, because it keeps the spatial information: the neighbors of a point are read directly, which a list cannot give.</source>
         <translation>Aun así, la cuadrícula es necesaria porque conserva la información espacial: los vecinos de un punto se leen directamente, algo que una lista no permite.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="240"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="258"/>
         <source>The lists say where to compute, while the grid says how to evolve.</source>
         <translation>Las listas dicen dónde calcular, mientras que la cuadrícula dice cómo evolucionar.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="248"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
         <source>Moving the contour</source>
         <translation>Mover el contorno</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="250"/>
-        <source>The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point &lt;b&gt;x&lt;/b&gt;.</source>
-        <translation>El contorno avanza un píxel en dos medios pasos: un switch in lo desplaza hacia el exterior y un switch out hacia el interior. Para un switch in, primero se calculan las velocidades sobre Lout y luego se recorre Lout. Las figuras siguen el caso de un punto &lt;b&gt;x&lt;/b&gt;.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="268"/>
+        <source>The contour moves by one pixel in two half steps: a &lt;b&gt;switch in&lt;/b&gt; moves it outward, a &lt;b&gt;switch out&lt;/b&gt; moves it inward. For a &lt;b&gt;switch in&lt;/b&gt;, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point &lt;b&gt;x&lt;/b&gt;.</source>
+        <translation>El contorno avanza un píxel en dos medios pasos: un &lt;b&gt;switch in&lt;/b&gt; lo desplaza hacia el exterior y un &lt;b&gt;switch out&lt;/b&gt; hacia el interior. Para un &lt;b&gt;switch in&lt;/b&gt;, primero se calculan las velocidades sobre Lout y luego se recorre Lout. Las figuras siguen el caso de un punto &lt;b&gt;x&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="254"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="272"/>
         <source>1. Every point of Lout with a strictly positive speed (here &lt;b&gt;x&lt;/b&gt;) is moved.</source>
         <translation>1. Todo punto de Lout con velocidad estrictamente positiva (aquí &lt;b&gt;x&lt;/b&gt;) se desplaza.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="263"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
         <source>2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).</source>
         <translation>2. Pasa a Lin (φ: +1 → −1) y sus vecinos exteriores (φ = +3) se unen a Lout (φ = +1).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="272"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="290"/>
         <source>3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).</source>
         <translation>3. Una vez recorrido Lout, todo punto de Lin sin vecino exterior sale de la lista (φ = −3).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="281"/>
-        <source>A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
-        <translation>Un switch out es el procedimiento recíproco: se calculan las velocidades sobre Lin y un punto con velocidad estrictamente negativa pasa a Lout (φ: −1 → +1). Sus vecinos interiores (φ = −3) se unen a Lin (φ = −1) y después los puntos de Lout sin vecino interior salen de la lista (φ = +3).</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="299"/>
+        <source>A &lt;b&gt;switch out&lt;/b&gt; is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).</source>
+        <translation>Un &lt;b&gt;switch out&lt;/b&gt; es el procedimiento recíproco: se calculan las velocidades sobre Lin y un punto con velocidad estrictamente negativa pasa a Lout (φ: −1 → +1). Sus vecinos interiores (φ = −3) se unen a Lin (φ = −1) y después los puntos de Lout sin vecino interior salen de la lista (φ = +3).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="286"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="304"/>
         <source>Following the image (Chan–Vese)</source>
         <translation>Seguir la imagen (Chan–Vese)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="297"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="315"/>
         <source>Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here &lt;b&gt;x&lt;/b&gt; joins the inside and &lt;b&gt;y&lt;/b&gt; the outside.</source>
         <translation>Cada punto del contorno se une a la región cuya media, c_in o c_out, está más cerca de su valor: aquí &lt;b&gt;x&lt;/b&gt; se une al interior e &lt;b&gt;y&lt;/b&gt; al exterior.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="300"/>
-        <source>The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.</source>
-        <translation>La velocidad mide cuánto mejor se ajusta el punto al interior que al exterior: positiva, el punto pasa al interior; negativa, pasa al exterior.</translation>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="318"/>
+        <source>The speed measures how much better the point fits the inside than the outside: positive, the point makes a &lt;b&gt;switch in&lt;/b&gt;; negative, a &lt;b&gt;switch out&lt;/b&gt;.</source>
+        <translation>La velocidad mide cuánto mejor se ajusta el punto al interior que al exterior: positiva, el punto hace un &lt;b&gt;switch in&lt;/b&gt;; negativa, un &lt;b&gt;switch out&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="303"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="321"/>
         <source>In color, the three components of the chosen color space are compared.</source>
         <translation>En color, se comparan las tres componentes del espacio de color elegido.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="308"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="326"/>
         <source>Smoothing</source>
         <translation>Suavizado</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="315"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="333"/>
         <source>Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch &lt;b&gt;a&lt;/b&gt; is filled and the spike &lt;b&gt;b&lt;/b&gt; shrinks. The image plays no part.</source>
         <translation>Cada punto de Lin y de Lout cuenta los píxeles interiores y exteriores de un disco a su alrededor. Un punto rodeado sobre todo por el interior se une al interior, uno rodeado sobre todo por el exterior lo abandona: el hueco &lt;b&gt;a&lt;/b&gt; se rellena y el pico &lt;b&gt;b&lt;/b&gt; se reduce. La imagen no interviene.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="320"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="338"/>
         <source>The two cycles</source>
         <translation>Los dos ciclos</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="324"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="342"/>
         <source>Cycle 1: data</source>
         <translation>Ciclo 1: datos</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="325"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="343"/>
         <source>The contour follows the image: %1 iterations (Na).</source>
         <translation>El contorno sigue la imagen: %1 iteraciones (Na).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="348"/>
         <source>Cycle 2: smoothing</source>
         <translation>Ciclo 2: suavizado</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="331"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="349"/>
         <source>The contour is smoothed: %1 iterations (Ns).</source>
         <translation>El contorno se suaviza: %1 iteraciones (Ns).</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="332"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="350"/>
         <source>Smoothing is switched off.</source>
         <translation>El suavizado está desactivado.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="336"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="354"/>
         <source>The two cycles alternate.</source>
         <translation>Los dos ciclos se alternan.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="339"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="357"/>
         <source>They stop when the contour no longer moves, or when the iteration limit is reached.</source>
         <translation>Se detienen cuando el contorno deja de moverse o cuando se alcanza el límite de iteraciones.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="342"/>
+        <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="360"/>
         <source>On video, each image starts from the contour of the previous one: this is tracking.</source>
         <translation>En vídeo, cada imagen parte del contorno de la anterior: es el seguimiento.</translation>
     </message>
@@ -884,18 +874,18 @@ R: %3  G: %4  B: %5</translation>
         <translation>Borrar historial</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="937"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="912"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="913"/>
         <source>Resume</source>
         <translation>Reanudar</translation>
     </message>
@@ -905,7 +895,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Cambiar de cámara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="789"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
@@ -916,7 +906,7 @@ R: %3  G: %4  B: %5</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="964"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="965"/>
         <source>Open a video</source>
         <translation>Abrir un vídeo</translation>
     </message>
@@ -971,17 +961,17 @@ R: %3  G: %4  B: %5</translation>
         <translation>Vista</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="842"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="843"/>
         <source>Playback position</source>
         <translation>Posición de reproducción</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="895"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="896"/>
         <source>Resume from %1?</source>
         <translation>¿Reanudar desde %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="905"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
         <source>Start over</source>
         <translation>Empezar de nuevo</translation>
     </message>
@@ -1001,7 +991,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Iniciando…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="778"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="779"/>
         <source>Save image</source>
         <translation>Guardar imagen</translation>
     </message>

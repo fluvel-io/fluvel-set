@@ -16,6 +16,24 @@ Controls.Page {
 
     signal requestBack
 
+    // The colors of the two lists in the figures, to be read on the background of the theme:
+    // the green and the purple are lightened on a dark one, and darkened on a light one.
+    readonly property color linColorOnDark: "#34c759"
+    readonly property color loutColorOnDark: "#9a98ff"
+    readonly property color linColorOnLight: "#1e7a3a"
+    readonly property color loutColorOnLight: "#5856d6"
+    readonly property bool darkTheme: Material.theme === Material.Dark
+    readonly property color linTextColor: darkTheme ? linColorOnDark : linColorOnLight
+    readonly property color loutTextColor: darkTheme ? loutColorOnDark : loutColorOnLight
+
+    // The names of the lists, in bold and in the color of their frame in the figures.
+    function terms(text) {
+        return text.replace(/(^|[^A-Za-z])(Lin|Lout)(?![A-Za-z])/g, function (match, before, term) {
+            const color = term === "Lin" ? linTextColor : loutTextColor;
+            return before + "<b><font color=\"" + color + "\">" + term + "</font></b>";
+        });
+    }
+
     background: Rectangle {
         color: page.Material.backgroundColor
     }
@@ -224,10 +242,10 @@ Controls.Page {
                 spacing: 0
 
                 Explanation {
-                    text: qsTr("Lin (green, φ = −1)")
+                    text: page.terms("Lin") + " (φ = −1)"
                 }
                 Explanation {
-                    text: qsTr("Lout (purple, φ = +1)")
+                    text: page.terms("Lout") + " (φ = +1)"
                 }
             }
             Explanation {
@@ -247,11 +265,11 @@ Controls.Page {
         Slide {
             title: qsTr("Moving the contour")
             Explanation {
-                text: qsTr("The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point <b>x</b>.")
+                text: page.terms(qsTr("The contour moves by one pixel in two half steps: a <b>switch in</b> moves it outward, a <b>switch out</b> moves it inward. For a <b>switch in</b>, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point <b>x</b>."))
             }
 
             Explanation {
-                text: qsTr("1. Every point of Lout with a strictly positive speed (here <b>x</b>) is moved.")
+                text: page.terms(qsTr("1. Every point of Lout with a strictly positive speed (here <b>x</b>) is moved."))
             }
 
             Figure {
@@ -260,7 +278,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1).")
+                text: page.terms(qsTr("2. It moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout (φ = +1)."))
             }
 
             Figure {
@@ -269,7 +287,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3).")
+                text: page.terms(qsTr("3. Once Lout has been scanned, every point of Lin with no outside neighbor leaves the list (φ = −3)."))
             }
 
             Figure {
@@ -278,7 +296,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("A switch out is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3).")
+                text: page.terms(qsTr("A <b>switch out</b> is the reciprocal procedure: the speeds are computed on Lin, and a point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside neighbor leave the list (φ = +3)."))
             }
         }
 
@@ -297,7 +315,7 @@ Controls.Page {
                 text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here <b>x</b> joins the inside and <b>y</b> the outside.")
             }
             Explanation {
-                text: qsTr("The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.")
+                text: qsTr("The speed measures how much better the point fits the inside than the outside: positive, the point makes a <b>switch in</b>; negative, a <b>switch out</b>.")
             }
             Explanation {
                 text: qsTr("In color, the three components of the chosen color space are compared.")
@@ -312,7 +330,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch <b>a</b> is filled and the spike <b>b</b> shrinks. The image plays no part.")
+                text: page.terms(qsTr("Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch <b>a</b> is filled and the spike <b>b</b> shrinks. The image plays no part."))
             }
         }
 

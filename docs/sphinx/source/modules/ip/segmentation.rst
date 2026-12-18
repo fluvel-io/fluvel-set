@@ -34,6 +34,9 @@ while internal regularization is handled by a dedicated internal model.
 How It Works
 ------------
 
+.. role:: lin
+.. role:: lout
+
 The active contour follows the fast two-cycle algorithm of Shi and Karl (2008):
 the level set function is not computed by solving a partial differential
 equation, it is approximated by a few integer values and two lists of points,
@@ -54,8 +57,8 @@ The contour is represented in two ways at once:
 
 * two lists of adjacent points for the two boundaries:
 
-  * Lin (green, φ = −1)
-  * Lout (purple, φ = +1)
+  * :lin:`Lin` (φ = −1)
+  * :lout:`Lout` (φ = +1)
 
 Only the speeds of the points of the lists are computed, so the grid is never
 scanned entirely: the cost follows the length of the contour, not the size of
@@ -76,12 +79,12 @@ say where to compute, while the grid says how to evolve.
 Moving the contour
 ~~~~~~~~~~~~~~~~~~
 
-The contour moves by one pixel in two half steps: a *switch in* moves it
-outward, a *switch out* moves it inward. For a switch in, the speeds are first
-computed on Lout, which is then scanned. The figure follows the case of a point
-**x**: every point of Lout with a strictly positive speed (here **x**) is moved;
-it moves to Lin (φ: +1 → −1), and its outside neighbors (φ = +3) join Lout
-(φ = +1); once Lout has been scanned, every point of Lin with no outside
+The contour moves by one pixel in two half steps: a **switch in** moves it
+outward, a **switch out** moves it inward. For a **switch in**, the speeds are first
+computed on :lout:`Lout`, which is then scanned. The figure follows the case of a point
+**x**: every point of :lout:`Lout` with a strictly positive speed (here **x**) is moved;
+it moves to :lin:`Lin` (φ: +1 → −1), and its outside neighbors (φ = +3) join :lout:`Lout`
+(φ = +1); once :lout:`Lout` has been scanned, every point of :lin:`Lin` with no outside
 neighbor leaves the list (φ = −3).
 
 .. raw:: html
@@ -94,9 +97,9 @@ neighbor leaves the list (φ = −3).
    </div>
 
 
-A switch out is the reciprocal procedure: the speeds are computed on Lin, and a
-point with a strictly negative speed moves to Lout (φ: −1 → +1). Its inside
-neighbors (φ = −3) join Lin (φ = −1), then the points of Lout with no inside
+A **switch out** is the reciprocal procedure: the speeds are computed on :lin:`Lin`, and a
+point with a strictly negative speed moves to :lout:`Lout` (φ: −1 → +1). Its inside
+neighbors (φ = −3) join :lin:`Lin` (φ = −1), then the points of :lout:`Lout` with no inside
 neighbor leave the list (φ = +3).
 
 
@@ -106,7 +109,7 @@ Data speed
 Each point of the contour joins the region whose mean, c_in or c_out, is closest
 to its own value: here **x** joins the inside and **y** the outside. The speed
 measures how much better the point fits the inside than the outside: positive,
-the point switches in; negative, it switches out. In color, the three
+the point makes a **switch in**; negative, a **switch out**. In color, the three
 components of the chosen color space are compared.
 
 .. raw:: html
@@ -122,7 +125,7 @@ components of the chosen color space are compared.
 Smoothing speed
 ~~~~~~~~~~~~~~~
 
-Each point of Lin and Lout counts the inside and outside pixels of a disk around
+Each point of :lin:`Lin` and :lout:`Lout` counts the inside and outside pixels of a disk around
 it. A point mostly surrounded by the inside joins the inside, a point mostly
 surrounded by the outside leaves it: the notch **a** is filled and the spike
 **b** shrinks. The image plays no part.
