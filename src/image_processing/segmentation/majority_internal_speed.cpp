@@ -17,9 +17,9 @@ void MajorityInternalSpeedND<N>::computeSpeed(ContourPointND<N>& point,
                                               const DiscreteLevelSetND<N>& phi)
 {
     // Internal speed Fint is computed using a local majority vote
-    // on the interior/exterior labeling of neighboring pixels.
-    // This is equivalent to a smoothed Heaviside convolution
-    // described in the reference paper.
+    // on the interior/exterior labeling of neighboring pixels, as in the
+    // reference paper: only the sign of the speed matters, so counting
+    // the neighbors is enough.
 
     // Note: the direction is intentionally inverted.
     // If the neighborhood is mostly inside, the boundary locally

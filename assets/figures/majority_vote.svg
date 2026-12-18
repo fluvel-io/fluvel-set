@@ -313,5 +313,6 @@
 <text x="572" y="338" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">A tie leaves the point in place.</text>
 <text x="572" y="356" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">The vote does not use the image:</text>
 <text x="572" y="372" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">it only depends on the contour.</text>
-<text x="32" y="418" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">The reference paper uses a Gaussian smoothing of the inside indicator; the majority vote is a discrete equivalent, in integers only.</text>
+<text x="32" y="411" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">As in the reference paper, the smoothing comes down to a majority vote: only the sign of the speed matters,</text>
+<text x="32" y="428" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">so counting the neighbors inside and outside is enough.</text>
 </svg>
