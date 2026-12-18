@@ -229,9 +229,9 @@
 <circle cx="529.5294117647059" cy="292" r="7" fill="#ff9f0a"/>
 <text x="529.5294117647059" y="295.5" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">y</text>
 <text x="482" y="340" font-size="12.5" font-weight="600" fill="#1d1d1f" text-anchor="start">x: Lout, I = 211, closer to c_in</text>
-<text x="482" y="356" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">F &gt; 0: switch in, x joins the inside</text>
+<text x="482" y="356" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">F &gt; 0: switch in, <tspan font-weight="700">x</tspan> joins the inside</text>
 <text x="482" y="382" font-size="12.5" font-weight="600" fill="#1d1d1f" text-anchor="start">y: Lin, I = 36, closer to c_out</text>
-<text x="482" y="398" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">F &lt; 0: switch out, y joins the outside</text>
+<text x="482" y="398" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">F &lt; 0: switch out, <tspan font-weight="700">y</tspan> joins the outside</text>
 <text x="32" y="452" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">Here λin = λout = 1. The sums of gray levels of the two regions follow each switch, so the means cost nothing to update:</text>
 <text x="32" y="470" font-size="12.5" font-weight="400" fill="#6e6e73" text-anchor="start">they are refreshed at the start of each iteration of cycle 1.</text>
 </svg>

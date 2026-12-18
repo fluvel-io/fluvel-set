@@ -45,9 +45,11 @@ Controls.Page {
         }
     }
 
+    // The letters that name a point of a drawing are written in bold (<b>), as in the drawing.
     component Explanation: Controls.Label {
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
+        textFormat: Text.StyledText
     }
 
     // An item of a list: the bullet on the left, the text, which wraps, on the right.
@@ -193,7 +195,7 @@ Controls.Page {
                 text: qsTr("The contour is represented in two ways at once:")
             }
             Bullet {
-                text: qsTr("a grid φ of the same size as the image (the discrete level set), which holds only four values:")
+                text: qsTr("a grid φ (the discrete level set), of the same size as the image, which holds only four values:")
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -245,11 +247,11 @@ Controls.Page {
         Slide {
             title: qsTr("Moving the contour")
             Explanation {
-                text: qsTr("The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point x.")
+                text: qsTr("The contour moves by one pixel in two half steps: a switch in moves it outward, a switch out moves it inward. For a switch in, the speeds are first computed on Lout, which is then scanned. The figures follow the case of a point <b>x</b>.")
             }
 
             Explanation {
-                text: qsTr("1. Every point of Lout with a strictly positive speed (here x) is moved.")
+                text: qsTr("1. Every point of Lout with a strictly positive speed (here <b>x</b>) is moved.")
             }
 
             Figure {
@@ -292,7 +294,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here x joins the inside and y the outside.")
+                text: qsTr("Each point of the contour joins the region whose mean, c_in or c_out, is closest to its own value: here <b>x</b> joins the inside and <b>y</b> the outside.")
             }
             Explanation {
                 text: qsTr("The speed measures how much better the point fits the inside than the outside: positive, the point switches in; negative, it switches out.")
@@ -310,7 +312,7 @@ Controls.Page {
             }
 
             Explanation {
-                text: qsTr("Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch a is filled and the spike b shrinks. The image plays no part.")
+                text: qsTr("Each point of Lin and Lout counts the inside and outside pixels of a disk around it. A point mostly surrounded by the inside joins the inside, a point mostly surrounded by the outside leaves it: the notch <b>a</b> is filled and the spike <b>b</b> shrinks. The image plays no part.")
             }
         }
 
