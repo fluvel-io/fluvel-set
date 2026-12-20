@@ -255,7 +255,7 @@ Controls.Page {
                 text: qsTr("The grid is still needed, because it keeps the spatial information: the neighbors of a point are read directly, which a list cannot give.")
             }
             Explanation {
-                text: qsTr("The lists say where to compute, while the grid says how to evolve.")
+                text: qsTr("The lists say where to compute, while the grid says how to move the contour.")
             }
             Explanation {
                 text: qsTr("This fast level set scheme is the algorithm of Shi and Karl (2008).")

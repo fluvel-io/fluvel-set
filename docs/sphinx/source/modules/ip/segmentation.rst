@@ -64,7 +64,7 @@ Only the speeds of the points of the lists are computed, so the grid is never
 scanned entirely: the cost follows the length of the contour, not the size of
 the image. The grid is still needed, because it keeps the spatial information:
 the neighbors of a point are read directly, which a list cannot give. The lists
-say where to compute, while the grid says how to evolve.
+say where to compute, while the grid says how to move the contour.
 
 .. raw:: html
 

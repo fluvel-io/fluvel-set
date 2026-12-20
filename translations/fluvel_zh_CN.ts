@@ -229,8 +229,8 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="258"/>
-        <source>The lists say where to compute, while the grid says how to evolve.</source>
-        <translation>列表说明在哪里计算,网格说明轮廓如何演化。</translation>
+        <source>The lists say where to compute, while the grid says how to move the contour.</source>
+        <translation>列表说明在哪里计算,网格说明如何移动轮廓。</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>

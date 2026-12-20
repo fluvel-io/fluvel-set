@@ -229,8 +229,8 @@
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="258"/>
-        <source>The lists say where to compute, while the grid says how to evolve.</source>
-        <translation>Daftar menunjukkan di mana menghitung, sedangkan kisi menunjukkan bagaimana kontur berevolusi.</translation>
+        <source>The lists say where to compute, while the grid says how to move the contour.</source>
+        <translation>Daftar menunjukkan di mana menghitung, sedangkan kisi menunjukkan bagaimana menggeser kontur.</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/HowItWorksPanel.qml" line="266"/>
