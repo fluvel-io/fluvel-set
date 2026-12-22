@@ -76,7 +76,7 @@ jobs:
 
           for module in extra-cmake-modules kirigami; do
               git clone --depth 1 --branch "v${KF_VERSION}" \
-                "https://invent.kde.org/frameworks/${module}.git" "$RUNNER_TEMP/${module}"
+                "https://github.com/KDE/${module}.git" "$RUNNER_TEMP/${module}"
 
               "$QT_CMAKE" \
                 -S "$RUNNER_TEMP/${module}" \
