@@ -73,6 +73,23 @@ Kirigami.ApplicationWindow {
     Material.theme: Material.System
     Material.accent: themeAccentColor
 
+    // The Back key of Android closes the panel on top. The pages have their own for the rest
+    // (full screen, way back to the camera): they are off while a panel is open.
+    Shortcut {
+        sequence: "Back"
+        enabled: root.displayOpen || root.settingsOpen || root.aboutOpen || root.howItWorksOpen
+        onActivated: {
+            if (root.howItWorksOpen)
+                root.howItWorksOpen = false;
+            else if (root.aboutOpen)
+                root.aboutOpen = false;
+            else if (root.settingsOpen)
+                root.settingsOpen = false;
+            else
+                root.displayOpen = false;
+        }
+    }
+
     Item {
         anchors.fill: parent
         clip: true
