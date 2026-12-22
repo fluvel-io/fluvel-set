@@ -1525,6 +1525,11 @@ R: %3  G: %4  B: %5</translation>
         <source>Camera not found</source>
         <translation>Không tìm thấy camera</translation>
     </message>
+    <message>
+        <location filename="../src/app/features/video/camera_video_source.cpp" line="153"/>
+        <source>The camera was disconnected.</source>
+        <translation>Camera đã bị ngắt kết nối.</translation>
+    </message>
 </context>
 <context>
     <name>fluvel::CaptureControlsWidget</name>

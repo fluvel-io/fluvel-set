@@ -148,7 +148,11 @@ void CameraVideoSource::onVideoInputsChanged()
                                              });
 
         if (!stillExists)
+        {
+            // Told before the stream ends: the error stays displayed once it is stopped.
+            emit errorOccurred(tr("The camera was disconnected."));
             emit ended();
+        }
     }
 
     emit devicesChanged(devices);
