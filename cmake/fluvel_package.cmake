@@ -260,6 +260,9 @@ if(FLUVEL_PLATFORM_ANDROID)
 
     message(STATUS "Android packaging handled by Qt")
 
+    # Google Play asks new applications and updates to target Android 16 (API level 36) or higher.
+    set(FLUVEL_ANDROID_TARGET_SDK 36)
+
     # --- Android packaging ---
     set_target_properties(${APP_TARGET_NAME} PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR ${FLUVEL_PACKAGING_DIR}/android
@@ -267,6 +270,7 @@ if(FLUVEL_PLATFORM_ANDROID)
         # Libraries compressed in the APK and extracted at installation. Gradle refuses the
         # manifest attribute android:extractNativeLibs; this property exists from Qt 6.11.
         QT_ANDROID_LEGACY_PACKAGING TRUE
+        QT_ANDROID_TARGET_SDK_VERSION ${FLUVEL_ANDROID_TARGET_SDK}
 
         # --- Options possibles ---
         # QT_ANDROID_APP_NAME ${APP_TARGET_NAME}
