@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: CeCILL-2.1
+# Copyright (C) 2010-2026 Fabien Bessy
+
+name: "Infra: Android Docker image"
+
+# Builds the image of docker/android-builder, only when it does not exist yet: its tag follows
+# the Dockerfile.
+on:
+  workflow_call:
+    outputs:
+      image:
+        description: Reference of the image
+        value: ${{ jobs.docker-image.outputs.image }}
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker-image:
+    runs-on: ubuntu-24.04
+
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Login
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | \
+          docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Look for the image
+        id: image
+        run: |
+          IMAGE=$(.github/scripts/android-builder-image.sh "$GITHUB_REPOSITORY")
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+
+          if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The SDK of the runner is of no use here, and the image needs the room.
+      - name: Free disk space
+        if: steps.image.outputs.exists == 'false'
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          df -h /
+
+      - name: Set up Docker Buildx
+        if: steps.image.outputs.exists == 'false'
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the image
+        if: steps.image.outputs.exists == 'false'
+        run: |
+          docker buildx build \
+            -t "${{ steps.image.outputs.image }}" \
+            --push \
+            docker/android-builder
