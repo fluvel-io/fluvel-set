@@ -91,7 +91,13 @@ Kirigami.ApplicationWindow {
     }
 
     Item {
+        // Since Android 15, the application is drawn under the bars of the system: the pages stay
+        // inside the safe area, so that none of their buttons is hidden by a bar.
         anchors.fill: parent
+        anchors.topMargin: root.SafeArea.margins.top
+        anchors.bottomMargin: root.SafeArea.margins.bottom
+        anchors.leftMargin: root.SafeArea.margins.left
+        anchors.rightMargin: root.SafeArea.margins.right
         clip: true
 
         VideoPage {
