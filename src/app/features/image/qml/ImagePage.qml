@@ -24,7 +24,11 @@ Rectangle {
     // Height taken at the bottom by the display panel.
     property real bottomInset: 0
 
-    readonly property bool controlsVisible: !settingsOpen && !displayOpen
+    // Full screen: the buttons are hidden and the image fills the screen, cut at its edges.
+    // A double tap enters it and leaves it, as in the video view.
+    property bool fullscreen: false
+
+    readonly property bool controlsVisible: !settingsOpen && !displayOpen && !fullscreen
 
     color: "black"
 
@@ -34,6 +38,12 @@ Rectangle {
         sequences: ["Esc", "Back"]
         enabled: page.visible && page.controlsVisible
         onActivated: page.requestBack()
+    }
+
+    Shortcut {
+        sequences: ["Esc", "Back"]
+        enabled: page.visible && page.fullscreen
+        onActivated: page.fullscreen = false
     }
 
     // Opening of an image: it fades in while growing, as the first frame of a video does.
@@ -62,6 +72,23 @@ Rectangle {
     // Nothing goes through to the video behind.
     MouseArea {
         anchors.fill: parent
+
+        TapHandler {
+            acceptedButtons: Qt.LeftButton
+            enabled: frameView.hasImage && !page.settingsOpen && !page.displayOpen
+            // On the image only, not on the borders around it. Mapped from the scene: the image
+            // may be zoomed or turned.
+            onDoubleTapped: (eventPoint) => {
+                // A disabled button lets the taps through: they are not meant for the image.
+                const onButton = [...actionRow.children, saveButton].some(
+                    button => button.visible
+                              && button.contains(button.mapFromItem(null, eventPoint.scenePosition)));
+
+                if (!onButton
+                        && frameView.isOnImage(frameView.mapFromItem(null, eventPoint.scenePosition)))
+                    page.fullscreen = !page.fullscreen;
+            }
+        }
     }
 
     GestureView {
@@ -70,6 +97,7 @@ Rectangle {
         anchors.fill: parent
         anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
+        cropped: page.fullscreen
 
         FrameView {
             id: frameView
@@ -81,6 +109,7 @@ Rectangle {
             brightness: VideoDisplay.brightness
             contrast: VideoDisplay.contrast
             autoContrast: VideoDisplay.autoContrast
+            fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
             onImageSizeChanged: gestures.reset()
             Component.onCompleted: ImageSession.setView(frameView)
         }
@@ -118,6 +147,7 @@ Rectangle {
         target: ImageSession
 
         function onImageOpened() {
+            page.fullscreen = false;
             openAnimation.restart();
         }
 
@@ -294,6 +324,8 @@ Rectangle {
         visible: page.controlsVisible
 
         RoundIconButton {
+            id: saveButton
+
             anchors.left: parent.horizontalCenter
             anchors.leftMargin: Kirigami.Units.gridUnit * 2 + Kirigami.Units.largeSpacing
             anchors.verticalCenter: parent.verticalCenter
