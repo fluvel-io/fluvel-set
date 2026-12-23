@@ -8,7 +8,7 @@ What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see :doc:`index`).
 
-87 test functions in Python, 283 in the application.
+87 test functions in Python, 284 in the application.
 
 Python bindings (tests/python)
 ------------------------------
@@ -351,6 +351,7 @@ Test class ``TestVideoController``.
 * A Second Start While One Is Running Is Ignored
 * A Source That Cannot Start Is Reported With Its Message
 * A Source That Cannot Start Without AMessage Is Only Stopped
+* A Frame Queued By The Previous Stream Is Not Taken For ANew One
 * Stop Stops The Source Once And Allows Another Start
 * The Stream Is Established After The Frames And The Duration Of The Watchdog
 * Many Frames In Less Than The Duration Do Not Establish The Stream
