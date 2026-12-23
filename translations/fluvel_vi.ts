@@ -879,39 +879,39 @@ R: %3  G: %4  B: %5</translation>
         <translation>Xóa lịch sử</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1017"/>
         <source>Start</source>
         <translation>Bắt đầu</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1017"/>
         <source>Stop</source>
         <translation>Dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="987"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="992"/>
         <source>Resume</source>
         <translation>Tiếp tục</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="836"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="841"/>
         <source>Switch camera</source>
         <translation>Đổi máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="806"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="811"/>
         <source>Settings</source>
         <translation>Cài đặt</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="306"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1039"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1044"/>
         <source>Open a video</source>
         <translation>Mở video</translation>
     </message>
@@ -951,32 +951,32 @@ R: %3  G: %4  B: %5</translation>
         <translation>Nhấn nút bắt đầu hoặc mở một video.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="688"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="693"/>
         <source>No camera</source>
         <translation>Không có máy ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="782"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="787"/>
         <source>Help</source>
         <translation>Trợ giúp</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="818"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="823"/>
         <source>View</source>
         <translation>Xem</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="917"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="922"/>
         <source>Playback position</source>
         <translation>Vị trí phát</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="970"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
         <source>Resume from %1?</source>
         <translation>Tiếp tục từ %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="980"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="985"/>
         <source>Start over</source>
         <translation>Phát lại từ đầu</translation>
     </message>
@@ -986,7 +986,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Địa chỉ này không hợp lệ.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="764"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
@@ -996,7 +996,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Đang khởi động…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="858"/>
         <source>Save image</source>
         <translation>Lưu ảnh</translation>
     </message>
@@ -1016,7 +1016,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>Mở hình ảnh</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="794"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="799"/>
         <source>Back</source>
         <translation>Quay lại</translation>
     </message>

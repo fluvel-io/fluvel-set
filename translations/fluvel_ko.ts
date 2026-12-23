@@ -879,39 +879,39 @@ R: %3  G: %4  B: %5</translation>
         <translation>기록 지우기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1017"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1017"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="987"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="992"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="836"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="841"/>
         <source>Switch camera</source>
         <translation>카메라 전환</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="869"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="806"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="811"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
         <location filename="../src/app/features/video/qml/VideoPage.qml" line="306"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1039"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1044"/>
         <source>Open a video</source>
         <translation>비디오 열기</translation>
     </message>
@@ -951,32 +951,32 @@ R: %3  G: %4  B: %5</translation>
         <translation>시작 버튼을 누르거나 비디오를 여세요.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="688"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="693"/>
         <source>No camera</source>
         <translation>카메라 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="782"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="787"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="818"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="823"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="917"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="922"/>
         <source>Playback position</source>
         <translation>재생 위치</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="970"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
         <source>Resume from %1?</source>
         <translation>%1부터 이어서 재생할까요?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="980"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="985"/>
         <source>Start over</source>
         <translation>처음부터 재생</translation>
     </message>
@@ -986,7 +986,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>유효하지 않은 주소입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="764"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
@@ -996,7 +996,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>시작하는 중…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="858"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -1016,7 +1016,7 @@ R: %3  G: %4  B: %5</translation>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="794"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="799"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>

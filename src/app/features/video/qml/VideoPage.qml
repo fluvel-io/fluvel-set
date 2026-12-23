@@ -644,8 +644,12 @@ Item {
         // Empty: the name of the camera.
         property string message
 
+        // Kept while it goes away, although the next camera is already chosen.
+        property string cameraName
+
         function show() {
             message = "";
+            cameraName = VideoSession.cameraName;
             pillTimer.restart();
         }
 
@@ -674,8 +678,9 @@ Item {
         color: "#99000000"
         opacity: pillTimer.running ? 1 : 0
 
+        // By the thread of the rendering: the opening of a camera blocks the interface.
         Behavior on opacity {
-            NumberAnimation {
+            OpacityAnimator {
                 duration: 150
             }
         }
@@ -685,7 +690,7 @@ Item {
 
             anchors.centerIn: parent
             text: cameraNamePill.message.length > 0 ? cameraNamePill.message
-                  : VideoSession.cameraName.length > 0 ? VideoSession.cameraName : qsTr("No camera")
+                  : cameraNamePill.cameraName.length > 0 ? cameraNamePill.cameraName : qsTr("No camera")
             color: "white"
         }
 
