@@ -63,9 +63,6 @@ VideoController::VideoController(const VideoSessionSettings& session, QObject* p
     connect(&processingThread_, &VideoProcessingThread::resultReady, this,
             &VideoController::onResultReady, Qt::QueuedConnection);
 
-    connect(&processingThread_, &VideoProcessingThread::frameProcessed, this,
-            &VideoController::onFrameProcessed);
-
     processingThread_.start();
 }
 
@@ -219,11 +216,6 @@ void VideoController::establishStream()
         source->onStreamingStarted();
 }
 
-void VideoController::onFrameProcessed(quint64 contourSize)
-{
-    frameStats_.frameProcessed(contourSize);
-}
-
 void VideoController::onFrameDisplayed(const FrameTimestamps& ts)
 {
     frameStats_.frameDisplayed(ts);
@@ -234,6 +226,8 @@ void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
     // A frame still in the processing when its stream was stopped or replaced.
     if (frame.streamId != streamId_ || state_ == StreamingState::Stopped)
         return;
+
+    frameStats_.frameProcessed(frame.outerContour.size() + frame.innerContour.size());
 
     DisplayFrame displayFrame;
 

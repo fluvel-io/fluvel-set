@@ -107,9 +107,6 @@ signals:
     void resultReady(const QImage& mask, const fluvel_ip::Contour& outerContour,
                      const fluvel_ip::Contour& innerContour);
 
-    /// Emitted after processing a frame (contour size for diagnostics).
-    void frameProcessed(quint64 contourSize);
-
     /// Emitted when a processed frame is available.
     void processedFrameReady(fluvel::ProcessedFrame frame);
 

@@ -125,7 +125,6 @@ private slots:
     {
         Running running;
         QSignalSpy processed(&running.thread, &VideoProcessingThread::processedFrameReady);
-        QSignalSpy count(&running.thread, &VideoProcessingThread::frameProcessed);
 
         running.thread.submitFrame(received(scene(), 123456, 7));
 
@@ -141,11 +140,6 @@ private slots:
         // The image and the contours are those of the frame.
         QCOMPARE(frame.image.size(), QSize(64, 48));
         QVERIFY(!frame.outerContour.empty());
-
-        // The diagnostics are told the size of the contours.
-        QCOMPARE(count.count(), 1);
-        QCOMPARE(count.at(0).at(0).toULongLong(),
-                 static_cast<quint64>(frame.outerContour.size() + frame.innerContour.size()));
     }
 
     void everyFrameOfTheStreamIsProcessedInOrderWhenTheThreadKeepsUp()
@@ -192,7 +186,6 @@ private slots:
     {
         Running running;
         QSignalSpy processed(&running.thread, &VideoProcessingThread::processedFrameReady);
-        QSignalSpy count(&running.thread, &VideoProcessingThread::frameProcessed);
 
         ReceivedFrame invalid;
         invalid.receiveTimestampNs = 99;
@@ -208,7 +201,7 @@ private slots:
         QVERIFY(frame.image.isNull());
         QVERIFY(frame.outerContour.empty());
         QCOMPARE(frame.receiveTimestampNs, int64_t{99});
-        QCOMPARE(count.at(0).at(0).toULongLong(), quint64{0});
+        QVERIFY(frame.innerContour.empty());
 
         running.thread.submitFrame(received(scene(), 100));
 
