@@ -73,6 +73,11 @@ Item {
     // From the veil to the first frame of the new camera.
     property bool waitingForCamera: false
 
+    readonly property int switchVeilDuration: 150
+    // Closing and opening a camera block the interface for a moment: the veil is started before,
+    // and is then animated by the thread of the rendering.
+    readonly property int veilStartDuration: 30
+
     readonly property bool switchingCamera: waitingForCamera || flipOut.running
                                             || flipIn.running
 
@@ -94,31 +99,24 @@ Item {
 
         page.waitingForCamera = true;
         frameView.frozen = true;
-        switchVeilAnimation.restart();
+        page.showVeil(page.switchVeilDuration);
+        openTimer.restart();
     }
 
     // The new camera will send no frame (error, stopped): the view stays as it is.
     function cancelSwitch() {
+        openTimer.stop();
         cameraTimeout.stop();
         page.waitingForCamera = false;
         frameView.frozen = false;
     }
 
-    NumberAnimation {
-        id: switchVeilAnimation
+    Timer {
+        id: openTimer
 
-        target: page
-        property: "veil"
-        to: 1
-        duration: 150
-        easing.type: Easing.OutCubic
+        interval: page.veilStartDuration
 
-        // Not before: closing and opening a camera block the interface for a moment, which would
-        // cut the animation.
-        onFinished: {
-            if (!page.waitingForCamera)
-                return;
-
+        onTriggered: {
             cameraTimeout.restart();
             VideoSession.nextCamera();
 
@@ -228,7 +226,7 @@ Item {
 
             if (page.stopped) {
                 page.fullscreen = false;
-                veilAnimation.restart();
+                page.showVeil(page.stopVeilDuration);
 
                 // Cancelled while changing camera.
                 if (page.waitingForCamera)
@@ -237,18 +235,33 @@ Item {
         }
     }
 
-    // --- Stopped: the last frame stays, blurred and darkened, as in the video window. ---
+    // --- The veil: the last frame stays, blurred and darkened, as in the video window. When the
+    // video is stopped, and while the camera is changed. ---
 
-    // From 0 (the video as it is) to 1 (fully veiled).
-    property real veil: 0
+    readonly property int stopVeilDuration: 300
+    property bool veiled: false
 
-    NumberAnimation {
+    function showVeil(duration) {
+        if (page.veiled)
+            return;
+
+        page.veiled = true;
+        veilAnimation.duration = duration;
+        veilAnimation.restart();
+    }
+
+    function clearVeil() {
+        veilAnimation.stop();
+        page.veiled = false;
+        veil.opacity = 0;
+    }
+
+    OpacityAnimator {
         id: veilAnimation
 
-        target: page
-        property: "veil"
+        target: veil
+        from: 0
         to: 1
-        duration: 300
         easing.type: Easing.OutCubic
     }
 
@@ -473,86 +486,110 @@ Item {
         imageSize: frameView.imageSize
         cropped: page.fullscreen
 
-        FrameView {
-            id: frameView
+        Item {
+            id: turningView
 
             anchors.fill: parent
-            mirrored: page.shownMirrored
-            smoothScaling: VideoDisplay.smoothDisplay
-            // The zoom scales what is painted: without smoothing, its pixels stay sharp.
-            smooth: VideoDisplay.smoothDisplay
-            brightness: VideoDisplay.brightness
-            contrast: VideoDisplay.contrast
-            autoContrast: VideoDisplay.autoContrast
-            fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
-            Component.onCompleted: VideoSession.setView(frameView)
-
-            // Nothing to show: back to the buttons.
-            onHasImageChanged: {
-                if (!hasImage) {
-                    page.fullscreen = false;
-                    gestures.reset();
-                }
-            }
-
-            // Done by the GPU, only while there is something to veil.
-            layer.enabled: page.veil > 0 && hasImage
-            layer.smooth: true
-            layer.effect: MultiEffect {
-                autoPaddingEnabled: false
-                blurEnabled: true
-                blurMax: 32
-                blur: 0.7 * page.veil
-                saturation: -0.4 * page.veil
-                // Over black: darkens in proportion, as the video window does.
-                opacity: 1 - 0.55 * page.veil
-            }
-
-            // The new camera is ready.
-            onFrameHeld: {
-                if (!page.waitingForCamera || switchVeilAnimation.running)
-                    return;
-
-                cameraTimeout.stop();
-                flipOut.restart();
-                page.waitingForCamera = false;
-            }
-
-            onFrameShown: {
-                page.shownMirrored = page.mirrored;
-
-                // The first frame of the next stream is shown as it is.
-                if (!page.stopped) {
-                    veilAnimation.stop();
-                    page.veil = 0;
-                }
-
-                // The zoom of another source does not apply to this one.
-                if ((page.opening || page.returning) && !page.stopped
-                        && page.currentSource() !== page.viewSource)
-                    gestures.reset();
-
-                if (!page.stopped)
-                    page.viewSource = page.currentSource();
-
-                if (page.opening && !page.stopped) {
-                    page.opening = false;
-                    openAnimation.restart();
-                } else if (page.returning && !page.stopped) {
-                    page.returning = false;
-                    returnAnimation.restart();
-                }
-            }
 
             transform: Rotation {
                 id: viewRotation
 
-                origin.x: frameView.width / 2
-                origin.y: frameView.height / 2
+                origin.x: turningView.width / 2
+                origin.y: turningView.height / 2
                 axis.x: 0
                 axis.y: 1
                 axis.z: 0
                 angle: 0
+            }
+
+            // An item of its own: the effect of the veil cannot read a painted item directly.
+            Item {
+                id: veilSource
+
+                anchors.fill: parent
+
+                FrameView {
+                    id: frameView
+
+                    anchors.fill: parent
+                    mirrored: page.shownMirrored
+                    smoothScaling: VideoDisplay.smoothDisplay
+                    // The zoom scales what is painted: without smoothing, its pixels stay sharp.
+                    smooth: VideoDisplay.smoothDisplay
+                    brightness: VideoDisplay.brightness
+                    contrast: VideoDisplay.contrast
+                    autoContrast: VideoDisplay.autoContrast
+                    fillMode: page.fullscreen ? FrameView.PreserveAspectCrop : FrameView.PreserveAspectFit
+                    Component.onCompleted: VideoSession.setView(frameView)
+
+                    // Nothing to show: back to the buttons.
+                    onHasImageChanged: {
+                        if (!hasImage) {
+                            page.fullscreen = false;
+                            gestures.reset();
+                        }
+                    }
+
+                    // The new camera is ready.
+                    onFrameHeld: {
+                        if (!page.waitingForCamera || openTimer.running)
+                            return;
+
+                        cameraTimeout.stop();
+                        flipOut.restart();
+                        page.waitingForCamera = false;
+                    }
+
+                    onFrameShown: {
+                        page.shownMirrored = page.mirrored;
+
+                        // The first frame of the next stream is shown as it is.
+                        if (!page.stopped)
+                            page.clearVeil();
+
+                        // The zoom of another source does not apply to this one.
+                        if ((page.opening || page.returning) && !page.stopped
+                                && page.currentSource() !== page.viewSource)
+                            gestures.reset();
+
+                        if (!page.stopped)
+                            page.viewSource = page.currentSource();
+
+                        if (page.opening && !page.stopped) {
+                            page.opening = false;
+                            openAnimation.restart();
+                        } else if (page.returning && !page.stopped) {
+                            page.returning = false;
+                            returnAnimation.restart();
+                        }
+                    }
+                }
+            }
+
+            // Over the view, so that only an opacity is animated. Drawn by the GPU, only while
+            // there is something to veil.
+            Item {
+                id: veil
+
+                anchors.fill: parent
+                visible: page.veiled && frameView.hasImage
+                opacity: 0
+
+                Rectangle {
+                    anchors.fill: parent
+                    color: "black"
+                }
+
+                MultiEffect {
+                    anchors.fill: parent
+                    source: veilSource
+                    autoPaddingEnabled: false
+                    blurEnabled: true
+                    blurMax: 32
+                    blur: 0.7
+                    saturation: -0.4
+                    opacity: 0.45
+                }
             }
         }
     }

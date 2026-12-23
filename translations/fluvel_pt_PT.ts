@@ -869,154 +869,154 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="387"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="400"/>
         <source>Recent streams</source>
         <translation>Streams recentes</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="393"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="406"/>
         <source>Clear history</source>
         <translation>Limpar histórico</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1012"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="827"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="950"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="987"/>
         <source>Resume</source>
         <translation>Retomar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="799"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="836"/>
         <source>Switch camera</source>
         <translation>Mudar de câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="827"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="864"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="806"/>
         <source>Settings</source>
         <translation>Definições</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="293"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1002"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="306"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1039"/>
         <source>Open a video</source>
         <translation>Abrir um vídeo</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="345"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="358"/>
         <source>Network stream</source>
         <translation>Fluxo de rede</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="367"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="380"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>Endereço do fluxo (RTSP, HTTP, HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="425"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="438"/>
         <source>Video file…</source>
         <translation>Ficheiro de vídeo…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="430"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="443"/>
         <source>Network stream…</source>
         <translation>Fluxo de rede…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="462"/>
         <source>How it works</source>
         <translation>Como funciona</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="454"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="467"/>
         <source>About</source>
         <translation>Acerca</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="599"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="636"/>
         <source>Press the start button, or open a video.</source>
         <translation>Prima o botão de iniciar ou abra um vídeo.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="651"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="688"/>
         <source>No camera</source>
         <translation>Nenhuma câmara</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="782"/>
         <source>Help</source>
         <translation>Ajuda</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="781"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="818"/>
         <source>View</source>
         <translation>Ver</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="880"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="917"/>
         <source>Playback position</source>
         <translation>Posição de reprodução</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="933"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="970"/>
         <source>Resume from %1?</source>
         <translation>Retomar a partir de %1?</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="943"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="980"/>
         <source>Start over</source>
         <translation>Recomeçar do início</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="357"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="370"/>
         <source>This address is not valid.</source>
         <translation>Este endereço não é válido.</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="727"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="764"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="598"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="635"/>
         <source>Starting…</source>
         <translation>A iniciar…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="816"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="853"/>
         <source>Save image</source>
         <translation>Guardar imagem</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="219"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="217"/>
         <source>Image saved</source>
         <translation>Imagem guardada</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="435"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="448"/>
         <source>Image…</source>
         <translation>Imagem…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="313"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="326"/>
         <source>Open an image</source>
         <translation>Abrir uma imagem</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="757"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="794"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
