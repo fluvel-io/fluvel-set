@@ -231,8 +231,8 @@ void VideoController::onFrameDisplayed(const FrameTimestamps& ts)
 
 void VideoController::onProcessedFrameReady(const ProcessedFrame& frame)
 {
-    // A frame of the previous stream, still in the processing when it was replaced.
-    if (frame.streamId != streamId_)
+    // A frame still in the processing when its stream was stopped or replaced.
+    if (frame.streamId != streamId_ || state_ == StreamingState::Stopped)
         return;
 
     DisplayFrame displayFrame;

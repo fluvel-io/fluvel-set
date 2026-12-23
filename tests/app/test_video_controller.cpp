@@ -12,6 +12,7 @@
 #include <QImage>
 #include <QPainter>
 #include <QSignalSpy>
+#include <QThread>
 #include <QVideoFrame>
 #include <QVideoFrameFormat>
 #include <QVideoSink>
@@ -354,6 +355,22 @@ private slots:
         // The frames of the new stream are shown.
         f.source.sendFrame();
         QTRY_COMPARE_WITH_TIMEOUT(displayed.count(), 1, kMarginMs);
+    }
+
+    void aFrameInTheProcessingWhenTheStreamStopsIsNotShown()
+    {
+        Fixture f;
+        QVERIFY(f.establish());
+
+        // Processed in the other thread, but not delivered yet to this one, which is blocked.
+        f.source.sendFrame();
+        QThread::msleep(kLateFrameMs);
+        f.controller.stop();
+
+        QSignalSpy displayed(&f.controller, &VideoController::displayFrameReady);
+
+        QTest::qWait(kLateFrameMs);
+        QCOMPARE(displayed.count(), 0);
     }
 
     void stopStopsTheSourceOnceAndAllowsAnotherStart()
