@@ -89,6 +89,9 @@ Item {
             return;
         }
 
+        // The name of the old camera, still there if it was just chosen.
+        cameraNamePill.hide();
+
         page.waitingForCamera = true;
         frameView.frozen = true;
         switchVeilAnimation.restart();
@@ -607,6 +610,10 @@ Item {
         function show() {
             message = "";
             pillTimer.restart();
+        }
+
+        function hide() {
+            pillTimer.stop();
         }
 
         function notify(text) {

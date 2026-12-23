@@ -869,154 +869,154 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="384"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="387"/>
         <source>Recent streams</source>
         <translation>最近のストリーム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="390"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="393"/>
         <source>Clear history</source>
         <translation>履歴を消去</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="968"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="968"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="975"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="943"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="827"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="950"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="792"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="799"/>
         <source>Switch camera</source>
         <translation>カメラを切り替え</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="827"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="769"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="290"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="995"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="293"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="1002"/>
         <source>Open a video</source>
         <translation>動画を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="342"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="345"/>
         <source>Network stream</source>
         <translation>ネットワークストリーム</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="367"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>ストリームのアドレス (RTSP、HTTP、HLS):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="422"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="425"/>
         <source>Video file…</source>
         <translation>動画ファイル…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="427"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="430"/>
         <source>Network stream…</source>
         <translation>ネットワークストリーム…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="446"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="449"/>
         <source>How it works</source>
         <translation>仕組み</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="451"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="454"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="596"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="599"/>
         <source>Press the start button, or open a video.</source>
         <translation>開始ボタンを押すか、動画を開いてください。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="644"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="651"/>
         <source>No camera</source>
         <translation>カメラがありません</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="745"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="774"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="781"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="873"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="880"/>
         <source>Playback position</source>
         <translation>再生位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="926"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="933"/>
         <source>Resume from %1?</source>
         <translation>%1 から再開しますか？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="936"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="943"/>
         <source>Start over</source>
         <translation>最初から再生</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="354"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="357"/>
         <source>This address is not valid.</source>
         <translation>このアドレスは無効です。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="727"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="595"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="598"/>
         <source>Starting…</source>
         <translation>開始しています…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="809"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="816"/>
         <source>Save image</source>
         <translation>画像を保存</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="216"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="219"/>
         <source>Image saved</source>
         <translation>画像を保存しました</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="432"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="435"/>
         <source>Image…</source>
         <translation>画像…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="310"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="313"/>
         <source>Open an image</source>
         <translation>画像を開く</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="750"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="757"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
