@@ -85,6 +85,7 @@ void VideoController::start(const SourceConfig& config)
 
     state_ = StreamingState::Starting;
     firstFrameReceived_ = false;
+    oldFramesDelivered_ = false;
     ++streamId_;
     streamingInfo_ = {};
     emit streamingStarting();
@@ -119,6 +120,18 @@ void VideoController::start(const SourceConfig& config)
 
     startupInfo_ = source->info();
 
+    // A camera hands its frames over to the sink through the queue of this thread. Closing it
+    // blocks this thread, for long on a phone: the frames sent meanwhile come only now, and
+    // take the number of the new stream. They are all in the queue before this call.
+    QMetaObject::invokeMethod(
+        this,
+        [this, streamId = streamId_.load()]
+        {
+            if (streamId == streamId_)
+                oldFramesDelivered_ = true;
+        },
+        Qt::QueuedConnection);
+
     startupTimer_.start(kStartupTimeoutMs);
 }
 
@@ -144,7 +157,7 @@ void VideoController::onFrameReceived(const QVideoFrame& frame, uint32_t streamI
 {
     // A frame still queued when its stream was stopped or replaced: it must not count
     // for the watchdog, nor be processed.
-    if (streamId != streamId_ || state_ == StreamingState::Stopped)
+    if (streamId != streamId_ || !oldFramesDelivered_ || state_ == StreamingState::Stopped)
         return;
 
 #ifdef FLUVEL_SIMULATE_STARTUP_TIMEOUT

@@ -43,6 +43,9 @@ constexpr int kFrameIntervalMs =
 constexpr int kLossMs =
     static_cast<int>(StreamWatchdog::kStreamLossTimeoutNs / 1'000'000) + 2 * VideoController::kWatchdogPeriodMs;
 
+/// Time for a late frame to be processed and shown, if it was not ignored.
+constexpr int kLateFrameMs = 300;
+
 /// Time that a pause is long (more than the delay of the loss).
 constexpr int kLongPauseMs = kLossMs + 500;
 
@@ -152,6 +155,18 @@ public:
     void sendFrame()
     {
         sink_->setVideoFrame(videoFrame());
+    }
+
+    /// A frame sent from the thread of a camera: it waits in the queue of the sink.
+    void queueFrame()
+    {
+        QMetaObject::invokeMethod(
+            sink_,
+            [sink = sink_]
+            {
+                sink->setVideoFrame(videoFrame());
+            },
+            Qt::QueuedConnection);
     }
 
     bool accepts{true};
@@ -319,6 +334,26 @@ private slots:
         f.controller.start(mediaConfig());
 
         QCOMPARE(f.controller.streamingState(), StreamingState::Starting);
+    }
+
+    void aFrameQueuedByThePreviousStreamIsNotTakenForANewOne()
+    {
+        Fixture f;
+        QVERIFY(f.establish());
+
+        // Sent while the camera is being closed, which blocks this thread.
+        f.source.queueFrame();
+        f.controller.stop();
+        f.controller.start(mediaConfig());
+
+        QSignalSpy displayed(&f.controller, &VideoController::displayFrameReady);
+
+        QTest::qWait(kLateFrameMs);
+        QCOMPARE(displayed.count(), 0);
+
+        // The frames of the new stream are shown.
+        f.source.sendFrame();
+        QTRY_COMPARE_WITH_TIMEOUT(displayed.count(), 1, kMarginMs);
     }
 
     void stopStopsTheSourceOnceAndAllowsAnotherStart()
@@ -517,6 +552,7 @@ private slots:
 
         f.controller.start(mediaConfig());
 
+        QCoreApplication::processEvents(); // the start is over
         f.source.sendFrame();
         QTest::qWait(kFrameIntervalMs);
         f.source.frameFlowInterrupted();

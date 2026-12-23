@@ -310,6 +310,9 @@ private:
     /// by the threads which emit the frames.
     std::atomic<uint32_t> streamId_{0};
 
+    /// False while the queue may still hold frames of the previous stream, see start().
+    bool oldFramesDelivered_{false};
+
     /// Called when frame processing has completed.
     void onFrameProcessed(quint64 contourSize);
 
