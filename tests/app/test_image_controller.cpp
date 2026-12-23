@@ -41,6 +41,17 @@ constexpr QRgb kColor = qRgb(200, 40, 40);
 /// Bytes of a file that no image reader knows.
 const QByteArray kGarbage("this is not an image at all");
 
+/// Orientation that a phone held upright writes in a JPEG file, right after its start marker:
+/// to be turned by 90 degrees (Qt does not write it, it turns the image instead).
+constexpr int kJpegStartSize = 2;
+const QByteArray kQuarterTurnExif = QByteArray::fromHex("ffe10022"             // Exif segment
+                                                        "457869660000"         // "Exif"
+                                                        "4d4d002a00000008"     // TIFF header
+                                                        "0001"                 // one entry
+                                                        "01120003000000010006" // orientation: 6
+                                                        "0000"
+                                                        "00000000");
+
 /// Part of a PNG that is kept to make a damaged file: its header is read, its data are cut.
 constexpr int kKeptPercent = 40;
 
@@ -256,6 +267,25 @@ private slots:
         QVERIFY(displayed.count() >= 1);
         QCOMPARE(errors.count(), 0);
         QCOMPARE(warnings.count(), 0);
+    }
+
+    void aPhotoStoredTurnedIsShownUpright()
+    {
+        ImageController controller(session(), nullptr);
+        QSignalSpy input(&controller, &ImageController::inputImageReady);
+
+        const QImage stored = scene().copy(0, 0, kSize, kSize / 2);
+
+        QByteArray bytes;
+        QBuffer buffer(&bytes);
+        buffer.open(QIODevice::WriteOnly);
+        QVERIFY(stored.save(&buffer, "JPG"));
+        bytes.insert(kJpegStartSize, kQuarterTurnExif);
+
+        controller.loadImage(writeBytes("portrait.jpg", bytes));
+
+        QCOMPARE(input.count(), 1);
+        QCOMPARE(input.at(0).at(0).value<QImage>().size(), stored.size().transposed());
     }
 
     void aGrayImageStaysGrayAndAColorImageBecomesRgb32()

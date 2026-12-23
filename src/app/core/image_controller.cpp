@@ -114,6 +114,9 @@ void ImageController::loadImage(const QString& path)
 
     QImageReader reader(path);
 
+    // A photo is often stored turned, with its orientation beside.
+    reader.setAutoTransform(true);
+
     const QString extension = file_utils::normalizeImageFormat(QFileInfo(path).suffix());
     const QString detected = file_utils::normalizeImageFormat(QString::fromLatin1(reader.format()));
 
