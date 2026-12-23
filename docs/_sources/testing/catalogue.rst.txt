@@ -8,7 +8,7 @@ What each automated test checks, written from its name. A test that has several
 cases (parametrized tests, data rows) is listed once: the number of cases of each
 run is in the summary of the workflow run (see :doc:`index`).
 
-87 test functions in Python, 282 in the application.
+87 test functions in Python, 283 in the application.
 
 Python bindings (tests/python)
 ------------------------------
@@ -144,6 +144,7 @@ Test class ``TestImageController``.
 * A File That Is Not An Image Is An Error
 * A Damaged Image Is An Error And The Image Before Is Kept
 * An Image Is Opened And Given As Input And Displayed
+* A Photo Stored Turned Is Shown Upright
 * A Gray Image Stays Gray And AColor Image Becomes Rgb32
 * An Extension That Does Not Match The Format Is AWarning And The Image Is Loaded
 * An Image Of More Than Eight Bits Is Converted With AWarning
