@@ -19,8 +19,6 @@ Item {
     property bool cropped: false
 
     readonly property real maxZoom: 5
-    // Short: it delays what was asked for, a change of camera.
-    readonly property int restoreDuration: 120
 
     property real zoom: 1
     property real angle: 0
@@ -33,11 +31,6 @@ Item {
     readonly property bool gestureActive: pinch.active || drag.active
     // Nothing to move without an image.
     readonly property bool hasImage: imageSize.width > 0 && imageSize.height > 0
-
-    readonly property bool restoring: restoreAnimation.running
-
-    // The image is back to 100 % and upright, see restore().
-    signal restored
 
     clip: true
 
@@ -108,23 +101,7 @@ Item {
         settleAnimation.start();
     }
 
-    // Animated reset(), which emits restored() at the end: at once when there is nothing to undo.
-    function restore() {
-        settleAnimation.stop();
-
-        if (zoom === 1 && angle % 360 === 0 && offsetX === 0 && offsetY === 0) {
-            reset();
-            restored();
-            return;
-        }
-
-        // The shortest way to an upright image.
-        restoreAngleAnimation.to = Math.round(angle / 360) * 360;
-        restoreAnimation.restart();
-    }
-
     function reset() {
-        restoreAnimation.stop();
         settleAnimation.stop();
         zoom = 1;
         angle = 0;
@@ -138,7 +115,6 @@ Item {
         if (gestureActive)
             return;
 
-        restoreAnimation.complete();
         settle();
         settleAnimation.complete();
     }
@@ -150,8 +126,7 @@ Item {
 
     onGestureActiveChanged: {
         if (gestureActive) {
-            restoreAnimation.complete();
-            settleAnimation.stop();
+                settleAnimation.stop();
         } else {
             settle();
         }
@@ -192,55 +167,6 @@ Item {
             target: root
             property: "offsetY"
             duration: 200
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    ParallelAnimation {
-        id: restoreAnimation
-
-        onFinished: {
-            root.angle = 0;
-            root.restored();
-        }
-
-        NumberAnimation {
-            target: root
-            property: "zoom"
-            to: 1
-            duration: root.restoreDuration
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            id: restoreAngleAnimation
-            target: root
-            property: "angle"
-            duration: root.restoreDuration
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: root
-            property: "turnFit"
-            to: 1
-            duration: root.restoreDuration
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: root
-            property: "offsetX"
-            to: 0
-            duration: root.restoreDuration
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: root
-            property: "offsetY"
-            to: 0
-            duration: root.restoreDuration
             easing.type: Easing.OutCubic
         }
     }

@@ -9,6 +9,7 @@
 #include <QTimer>
 
 #include <algorithm>
+#include <utility>
 
 namespace fluvel
 {
@@ -27,6 +28,28 @@ FrameViewItem::FrameViewItem(QQuickItem* parent)
 {
     setAntialiasing(false);
     setOpaquePainting(false);
+}
+
+bool FrameViewItem::frozen() const
+{
+    return frozen_;
+}
+
+void FrameViewItem::setFrozen(bool frozen)
+{
+    if (frozen_ == frozen)
+        return;
+
+    frozen_ = frozen;
+    emit frozenChanged();
+
+    if (!frozen_ && heldFrame_)
+        setDisplayFrame(*std::exchange(heldFrame_, std::nullopt));
+}
+
+void FrameViewItem::dropHeldFrame()
+{
+    heldFrame_.reset();
 }
 
 bool FrameViewItem::hasImage() const
@@ -156,7 +179,11 @@ QSize FrameViewItem::imageSize() const
 void FrameViewItem::setDisplayFrame(const DisplayFrame& frame)
 {
     if (frozen_)
+    {
+        heldFrame_ = frame;
+        emit frameHeld();
         return;
+    }
 
     const bool hadImage = hasImage();
     const QSize previousSize = image_.size();
@@ -205,6 +232,7 @@ void FrameViewItem::clear()
 {
     const bool hadImage = hasImage();
 
+    heldFrame_.reset();
     image_ = {};
     shownImage_ = {};
     layers_.clear();

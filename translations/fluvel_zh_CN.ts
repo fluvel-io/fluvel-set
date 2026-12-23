@@ -869,154 +869,154 @@ R: %3  G: %4  B: %5</translation>
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="360"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="384"/>
         <source>Recent streams</source>
         <translation>最近的流</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="366"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="390"/>
         <source>Clear history</source>
         <translation>清除历史记录</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="968"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="938"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="968"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="913"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="943"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="792"/>
         <source>Switch camera</source>
         <translation>切换摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="790"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="820"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="732"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="762"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="266"/>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="965"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="290"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="995"/>
         <source>Open a video</source>
         <translation>打开视频</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="318"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="342"/>
         <source>Network stream</source>
         <translation>网络流</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="340"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="364"/>
         <source>Address of the stream (RTSP, HTTP, HLS):</source>
         <translation>流的地址（RTSP、HTTP、HLS）：</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="398"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="422"/>
         <source>Video file…</source>
         <translation>视频文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="403"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="427"/>
         <source>Network stream…</source>
         <translation>网络流…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="422"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="446"/>
         <source>How it works</source>
         <translation>工作原理</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="427"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="451"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="566"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="596"/>
         <source>Press the start button, or open a video.</source>
         <translation>请按开始按钮，或打开一个视频。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="614"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="644"/>
         <source>No camera</source>
         <translation>没有摄像头</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="708"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="738"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="744"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="774"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="843"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="873"/>
         <source>Playback position</source>
         <translation>播放位置</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="896"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="926"/>
         <source>Resume from %1?</source>
         <translation>从 %1 继续播放？</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="906"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="936"/>
         <source>Start over</source>
         <translation>从头开始</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="330"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="354"/>
         <source>This address is not valid.</source>
         <translation>此地址无效。</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="690"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="565"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="595"/>
         <source>Starting…</source>
         <translation>正在启动…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="779"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="809"/>
         <source>Save image</source>
         <translation>保存图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="192"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="216"/>
         <source>Image saved</source>
         <translation>图像已保存</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="408"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="432"/>
         <source>Image…</source>
         <translation>图像…</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="286"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="310"/>
         <source>Open an image</source>
         <translation>打开图像</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/VideoPage.qml" line="720"/>
+        <location filename="../src/app/features/video/qml/VideoPage.qml" line="750"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>

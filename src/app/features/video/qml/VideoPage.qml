@@ -62,15 +62,19 @@ Item {
     readonly property bool backToCamera: controlsVisible && mediaSource
                                          && VideoSession.cameraAvailable
 
-    // --- Change of camera, as in fluvel-count: the view comes back to 100 % and upright, as
-    // the zoom of a camera means nothing for another one. Then the last image of the old camera
-    // is kept, the camera changes, the view turns away and turns back with the new one. ---
+    // --- Change of camera, as in fluvel-count: the last image of the old camera is veiled, as
+    // when the video is stopped, for as long as the next one is not ready. The view then turns at
+    // once, from one image to the other: how long a camera takes to open depends on the device,
+    // and must not be seen in the middle. The zoom of a camera means nothing for another one: the
+    // view is back to 100 % and upright with the new image. ---
 
     property real flipDirection: 1
+
+    // From the veil to the first frame of the new camera.
     property bool waitingForCamera: false
 
-    readonly property bool switchingCamera: gestures.restoring || flipOut.running
-                                            || waitingForCamera || flipIn.running
+    readonly property bool switchingCamera: waitingForCamera || flipOut.running
+                                            || flipIn.running
 
     function switchCamera() {
         if (page.switchingCamera)
@@ -85,31 +89,49 @@ Item {
             return;
         }
 
-        // The flip follows, see onRestored.
-        gestures.restore();
-    }
-
-    function startFlip() {
-        // Stopped while the view was coming back: no frame will come.
-        if (page.stopped) {
-            VideoSession.nextCamera();
-            cameraNamePill.show();
-            return;
-        }
-
-        // Changed before the animation: closing and opening a camera block the interface
-        // for a moment, which would cut the animation.
         page.waitingForCamera = true;
         frameView.frozen = true;
-        VideoSession.nextCamera();
-        flipOut.restart();
+        switchVeilAnimation.restart();
     }
 
-    function finishFlip() {
+    // The new camera will send no frame (error, stopped): the view stays as it is.
+    function cancelSwitch() {
+        cameraTimeout.stop();
         page.waitingForCamera = false;
         frameView.frozen = false;
-        flipTimeout.stop();
-        flipIn.restart();
+    }
+
+    NumberAnimation {
+        id: switchVeilAnimation
+
+        target: page
+        property: "veil"
+        to: 1
+        duration: 150
+        easing.type: Easing.OutCubic
+
+        // Not before: closing and opening a camera block the interface for a moment, which would
+        // cut the animation.
+        onFinished: {
+            if (!page.waitingForCamera)
+                return;
+
+            cameraTimeout.restart();
+            VideoSession.nextCamera();
+
+            // From here, the frames are those of the new camera only.
+            frameView.dropHeldFrame();
+        }
+    }
+
+    Timer {
+        id: cameraTimeout
+
+        interval: 3000
+        onTriggered: {
+            page.cancelSwitch();
+            gestures.reset();
+        }
     }
 
     NumberAnimation {
@@ -122,14 +144,10 @@ Item {
         duration: 180
         easing.type: Easing.InCubic
         onFinished: {
-            // The frames of the old camera still on their way have been ignored: the next
-            // one shown comes from the new camera.
+            // Seen from the side: the held frame replaces the old image.
+            gestures.reset();
             frameView.frozen = false;
-            flipTimeout.restart();
-
-            // Stopped while the view was turning away: no frame will come.
-            if (page.stopped)
-                page.finishFlip();
+            flipIn.restart();
         }
     }
 
@@ -145,14 +163,6 @@ Item {
         onFinished: cameraNamePill.show()
     }
 
-    // The new camera may never send a frame (error): turn the view back anyway.
-    Timer {
-        id: flipTimeout
-
-        interval: 3000
-        onTriggered: page.finishFlip()
-    }
-
     // --- Opening of a source: its first frame fades in while growing, as an image does in
     // fluvel-count. A change of camera has its own animation, and a start which the user did
     // not ask (the return from an image) has none. ---
@@ -163,6 +173,20 @@ Item {
     // True until the first frame of a source started again on a return is shown: it only
     // fades in, as the opening would be too much for a start the user did not ask.
     property bool returning: false
+
+    // Automatic: the front camera of a phone is mirrored, the other sources are not.
+    readonly property bool mirrored: !page.mediaSource
+                                     && (VideoDisplay.mirrorAuto ? VideoSession.frontCamera
+                                                                 : VideoDisplay.mirrored)
+
+    // For the image on the screen: while a source starts, it is still the one of the previous
+    // source, which must not turn over.
+    property bool shownMirrored: false
+
+    onMirroredChanged: {
+        if (VideoSession.state !== VideoSession.Starting)
+            page.shownMirrored = page.mirrored;
+    }
 
     // Source and size of the last frame shown: the zoom and the turn of the view are kept
     // for as long as they do not change, across a stop and a start.
@@ -203,9 +227,9 @@ Item {
                 page.fullscreen = false;
                 veilAnimation.restart();
 
-                // Cancelled while changing camera: turn the view back.
-                if (page.waitingForCamera && !flipOut.running)
-                    page.finishFlip();
+                // Cancelled while changing camera.
+                if (page.waitingForCamera)
+                    page.cancelSwitch();
             }
         }
     }
@@ -445,15 +469,12 @@ Item {
         anchors.bottomMargin: page.bottomInset
         imageSize: frameView.imageSize
         cropped: page.fullscreen
-        onRestored: page.startFlip()
 
         FrameView {
             id: frameView
 
             anchors.fill: parent
-            // Automatic: the front camera of a phone is mirrored, the other sources are not.
-            mirrored: !page.mediaSource
-                      && (VideoDisplay.mirrorAuto ? VideoSession.frontCamera : VideoDisplay.mirrored)
+            mirrored: page.shownMirrored
             smoothScaling: VideoDisplay.smoothDisplay
             // The zoom scales what is painted: without smoothing, its pixels stay sharp.
             smooth: VideoDisplay.smoothDisplay
@@ -484,15 +505,24 @@ Item {
                 opacity: 1 - 0.55 * page.veil
             }
 
+            // The new camera is ready.
+            onFrameHeld: {
+                if (!page.waitingForCamera || switchVeilAnimation.running)
+                    return;
+
+                cameraTimeout.stop();
+                flipOut.restart();
+                page.waitingForCamera = false;
+            }
+
             onFrameShown: {
+                page.shownMirrored = page.mirrored;
+
                 // The first frame of the next stream is shown as it is.
                 if (!page.stopped) {
                     veilAnimation.stop();
                     page.veil = 0;
                 }
-
-                if (page.waitingForCamera && !flipOut.running && !page.stopped)
-                    page.finishFlip();
 
                 // The zoom of another source does not apply to this one.
                 if ((page.opening || page.returning) && !page.stopped

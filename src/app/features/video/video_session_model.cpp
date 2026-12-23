@@ -114,6 +114,7 @@ void VideoSessionModel::connectController()
             [this]()
             {
                 setState(State::Starting);
+                updateFrontCamera();
             });
 
     connect(controller_, &VideoController::streamingStarted, this,
@@ -127,7 +128,6 @@ void VideoSessionModel::connectController()
                 if (source_ == Source::Media && !typedStream_.isEmpty() &&
                     typedStream_ == mediaUrl_)
                     addToStreamHistory(typedStream_);
-                updateFrontCamera();
                 setState(State::Streaming);
             });
 
@@ -752,8 +752,8 @@ VideoSessionModel::State VideoSessionModel::state() const
 
 void VideoSessionModel::updateFrontCamera()
 {
-    // Taken when the stream starts, not when the camera is chosen: the image of the previous
-    // camera must not turn over while it is still shown.
+    // Known before the first frame, so that it is shown the right way at once. The view does not
+    // apply it to the image of the previous camera.
     const bool front = source_ == Source::Camera && cameraFront_.value(cameraIndex_, false);
 
     if (front == frontCamera_)

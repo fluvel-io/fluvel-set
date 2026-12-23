@@ -16,6 +16,8 @@
 #include <QVector>
 #include <QtQml/qqmlregistration.h>
 
+#include <optional>
+
 namespace fluvel
 {
 
@@ -31,8 +33,9 @@ class FrameViewItem : public QQuickPaintedItem
     Q_OBJECT
     QML_NAMED_ELEMENT(FrameView)
 
-    // While true, the frames received are ignored: the view keeps what it shows.
-    Q_PROPERTY(bool frozen MEMBER frozen_ NOTIFY frozenChanged)
+    // While true, the view keeps what it shows. The last frame received is held, and shown
+    // afterwards.
+    Q_PROPERTY(bool frozen READ frozen WRITE setFrozen NOTIFY frozenChanged)
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY imageChanged)
     Q_PROPERTY(QSize imageSize READ imageSize NOTIFY imageSizeChanged)
     Q_PROPERTY(FillMode fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
@@ -53,6 +56,13 @@ public:
     Q_ENUM(FillMode)
 
     explicit FrameViewItem(QQuickItem* parent = nullptr);
+
+    [[nodiscard]]
+    bool frozen() const;
+    void setFrozen(bool frozen);
+
+    /// Forget the frame held while the view is frozen: its source is replaced.
+    Q_INVOKABLE void dropHeldFrame();
 
     [[nodiscard]]
     bool hasImage() const;
@@ -120,6 +130,9 @@ signals:
     void frameShown();
     void frozenChanged();
 
+    /// Emitted for each frame received while the view is frozen.
+    void frameHeld();
+
     /// Emitted once a frame was handed to the scene graph, for the display statistics.
     void frameDisplayed(const fluvel::FrameTimestamps& timestamps);
 
@@ -130,6 +143,7 @@ private:
     void drawLayer(QPainter* painter, const PointLayer& layer, const QRectF& target) const;
 
     bool frozen_{false};
+    std::optional<DisplayFrame> heldFrame_;
 
     QImage image_;
 
