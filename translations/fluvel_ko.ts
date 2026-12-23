@@ -341,67 +341,67 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="179"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="209"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="192"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="222"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="313"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="345"/>
         <source>Open an image</source>
         <translation>이미지 열기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="266"/>
         <source>Restart</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="266"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="276"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="276"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="265"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="295"/>
         <source>Step</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="280"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="310"/>
         <source>Converge</source>
         <translation>수렴</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="204"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="234"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="216"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>View</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="125"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="155"/>
         <source>Image saved</source>
         <translation>이미지를 저장했습니다</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="302"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="334"/>
         <source>Save image</source>
         <translation>이미지 저장</translation>
     </message>
@@ -781,84 +781,89 @@ R: %3  G: %4  B: %5</translation>
         <translation>움직임 적응형 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="98"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="112"/>
         <source>Cycle 1: data</source>
         <translation>사이클 1: 데이터</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="103"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>Connectivity: </source>
         <translation>연결성: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="105"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-연결 (폰 노이만)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="105"/>
         <source>8-connected (Moore)</source>
         <translation>8-연결 (무어)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="110"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="116"/>
         <source>Iterations (Na):</source>
         <translation>반복 횟수 (Na):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="118"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="124"/>
         <source>λout: </source>
         <translation>λout: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="126"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
         <source>λin: </source>
         <translation>λin: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="141"/>
         <source>Color space:</source>
         <translation>색 공간:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="142"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="148"/>
         <source>1st component weight: </source>
         <translation>1번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="150"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="156"/>
         <source>2nd component weight: </source>
         <translation>2번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="158"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
         <source>3rd component weight: </source>
         <translation>3번째 성분 가중치: </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
         <source>Cycle 2: smoothing</source>
         <translation>사이클 2: 평활화</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="171"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
         <source>Smoothing:</source>
         <translation>평활화:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
         <source>Iterations (Ns):</source>
         <translation>반복 횟수 (Ns):</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="186"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
         <source>Disk radius:</source>
         <translation>원판 반지름:</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
         <source>Restore defaults</source>
         <translation>기본값 복원</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <source>Contour</source>
+        <translation>윤곽선</translation>
     </message>
 </context>
 <context>
@@ -1913,101 +1918,101 @@ R: %3  G: %4  B: %5</translation>
         <translation>지원되지 않는 이미지 형식입니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="124"/>
+        <location filename="../src/app/core/image_controller.cpp" line="127"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>이미지 파일 확장자가 감지된 형식과 다릅니다: .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="132"/>
+        <location filename="../src/app/core/image_controller.cpp" line="135"/>
         <source>Failed to load image: %1</source>
         <translation>이미지를 불러오지 못했습니다: %1</translation>
     </message>
     <message>
         <location filename="../src/app/core/image_controller.cpp" line="108"/>
-        <location filename="../src/app/core/image_controller.cpp" line="138"/>
+        <location filename="../src/app/core/image_controller.cpp" line="141"/>
         <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
         <translation>이미지의 채널당 비트 수가 8비트를 초과합니다. 8비트로 변환됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="360"/>
+        <location filename="../src/app/core/image_controller.cpp" line="363"/>
         <source>n/a</source>
         <translation>해당 없음</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="381"/>
         <source>Step: %1
 </source>
         <translation>단계: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="379"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>State: %1
 </source>
         <translation>상태: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="385"/>
         <source>Reason: %1
 </source>
         <translation>이유: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="387"/>
         <source>Reason: 
 </source>
         <translation>이유: 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="388"/>
+        <location filename="../src/app/core/image_controller.cpp" line="391"/>
         <source>Mean in: %1
 </source>
         <translation>내부 평균: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="390"/>
+        <location filename="../src/app/core/image_controller.cpp" line="393"/>
         <source>Mean out: %1
 </source>
         <translation>외부 평균: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="397"/>
+        <location filename="../src/app/core/image_controller.cpp" line="400"/>
         <source>Hausdorff: —
 </source>
         <translation>하우스도르프: —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="399"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>하우스도르프: %1%
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="402"/>
+        <location filename="../src/app/core/image_controller.cpp" line="405"/>
         <source>Compute time: %1 s
 </source>
         <translation>계산 시간: %1초
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="449"/>
-        <location filename="../src/app/core/image_controller.cpp" line="463"/>
-        <location filename="../src/app/core/image_controller.cpp" line="465"/>
+        <location filename="../src/app/core/image_controller.cpp" line="452"/>
+        <location filename="../src/app/core/image_controller.cpp" line="466"/>
+        <location filename="../src/app/core/image_controller.cpp" line="468"/>
         <source>Speed: %1 it/s
 </source>
         <translation>속도: %1 회/초
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="450"/>
-        <location filename="../src/app/core/image_controller.cpp" line="467"/>
+        <location filename="../src/app/core/image_controller.cpp" line="453"/>
+        <location filename="../src/app/core/image_controller.cpp" line="470"/>
         <source>Contour: %1 pts</source>
         <translation>윤곽선: %1점</translation>
     </message>

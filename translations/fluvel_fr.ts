@@ -341,67 +341,67 @@
 <context>
     <name>ImagePage</name>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="179"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="209"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="192"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="222"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="313"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="345"/>
         <source>Open an image</source>
         <translation>Ouvrir une image</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="266"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="236"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="266"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="276"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="276"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="265"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="295"/>
         <source>Step</source>
         <translation>Étape</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="280"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="310"/>
         <source>Converge</source>
         <translation>Convergence</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="204"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="234"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="216"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="246"/>
         <source>View</source>
         <translation>Vue</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="125"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="155"/>
         <source>Image saved</source>
         <translation>Image enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/features/image/qml/ImagePage.qml" line="302"/>
+        <location filename="../src/app/features/image/qml/ImagePage.qml" line="334"/>
         <source>Save image</source>
         <translation>Enregistrer l’image</translation>
     </message>
@@ -781,84 +781,89 @@ R : %3  G : %4  B : %5</translation>
         <translation>Lissage adaptatif au mouvement</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="98"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="112"/>
         <source>Cycle 1: data</source>
         <translation>Cycle 1 : données</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="103"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
         <source>Connectivity: </source>
         <translation>Connectivité : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="105"/>
         <source>4-connected (Von Neumann)</source>
         <translation>4-connexe (Von Neumann)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="104"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="105"/>
         <source>8-connected (Moore)</source>
         <translation>8-connexe (Moore)</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="110"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="116"/>
         <source>Iterations (Na):</source>
         <translation>Itérations (Na) :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="118"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="124"/>
         <source>λout: </source>
         <translation>λout : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="126"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="132"/>
         <source>λin: </source>
         <translation>λin : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="135"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="141"/>
         <source>Color space:</source>
         <translation>Espace de couleurs :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="142"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="148"/>
         <source>1st component weight: </source>
         <translation>Poids de la 1ʳᵉ composante : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="150"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="156"/>
         <source>2nd component weight: </source>
         <translation>Poids de la 2ᵉ composante : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="158"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="164"/>
         <source>3rd component weight: </source>
         <translation>Poids de la 3ᵉ composante : </translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="167"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="173"/>
         <source>Cycle 2: smoothing</source>
         <translation>Cycle 2 : lissage</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="171"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
         <source>Smoothing:</source>
         <translation>Lissage :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="177"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="183"/>
         <source>Iterations (Ns):</source>
         <translation>Itérations (Ns) :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="186"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="192"/>
         <source>Disk radius:</source>
         <translation>Rayon du disque :</translation>
     </message>
     <message>
-        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="195"/>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="201"/>
         <source>Restore defaults</source>
         <translation>Valeurs par défaut</translation>
+    </message>
+    <message>
+        <location filename="../src/app/features/video/qml/SettingsPage.qml" line="99"/>
+        <source>Contour</source>
+        <translation>Contour</translation>
     </message>
 </context>
 <context>
@@ -1913,101 +1918,101 @@ R : %3  G : %4  B : %5</translation>
         <translation>Format d’image non pris en charge.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="124"/>
+        <location filename="../src/app/core/image_controller.cpp" line="127"/>
         <source>Image file extension differs from detected format: .%1 → %2</source>
         <translation>L’extension du fichier image diffère du format détecté : .%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="132"/>
+        <location filename="../src/app/core/image_controller.cpp" line="135"/>
         <source>Failed to load image: %1</source>
         <translation>Impossible de charger l’image : %1</translation>
     </message>
     <message>
         <location filename="../src/app/core/image_controller.cpp" line="108"/>
-        <location filename="../src/app/core/image_controller.cpp" line="138"/>
+        <location filename="../src/app/core/image_controller.cpp" line="141"/>
         <source>The image has more than 8 bits per channel: it is converted to 8 bits.</source>
         <translation>L’image a plus de 8 bits par canal : elle est convertie en 8 bits.</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="360"/>
+        <location filename="../src/app/core/image_controller.cpp" line="363"/>
         <source>n/a</source>
         <translation>n/a</translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="378"/>
+        <location filename="../src/app/core/image_controller.cpp" line="381"/>
         <source>Step: %1
 </source>
         <translation>Étape : %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="379"/>
+        <location filename="../src/app/core/image_controller.cpp" line="382"/>
         <source>State: %1
 </source>
         <translation>État : %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="382"/>
+        <location filename="../src/app/core/image_controller.cpp" line="385"/>
         <source>Reason: %1
 </source>
         <translation>Motif : %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="384"/>
+        <location filename="../src/app/core/image_controller.cpp" line="387"/>
         <source>Reason: 
 </source>
         <translation>Motif : 
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="388"/>
+        <location filename="../src/app/core/image_controller.cpp" line="391"/>
         <source>Mean in: %1
 </source>
         <translation>Moy. int. : %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="390"/>
+        <location filename="../src/app/core/image_controller.cpp" line="393"/>
         <source>Mean out: %1
 </source>
         <translation>Moy. ext. : %1
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="397"/>
+        <location filename="../src/app/core/image_controller.cpp" line="400"/>
         <source>Hausdorff: —
 </source>
         <translation>Hausdorff : —
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="399"/>
+        <location filename="../src/app/core/image_controller.cpp" line="402"/>
         <source>Hausdorff: %1 %
 </source>
         <translation>Hausdorff : %1 %
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="402"/>
+        <location filename="../src/app/core/image_controller.cpp" line="405"/>
         <source>Compute time: %1 s
 </source>
         <translation>Temps de calcul : %1 s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="449"/>
-        <location filename="../src/app/core/image_controller.cpp" line="463"/>
-        <location filename="../src/app/core/image_controller.cpp" line="465"/>
+        <location filename="../src/app/core/image_controller.cpp" line="452"/>
+        <location filename="../src/app/core/image_controller.cpp" line="466"/>
+        <location filename="../src/app/core/image_controller.cpp" line="468"/>
         <source>Speed: %1 it/s
 </source>
         <translation>Vitesse : %1 it/s
 </translation>
     </message>
     <message>
-        <location filename="../src/app/core/image_controller.cpp" line="450"/>
-        <location filename="../src/app/core/image_controller.cpp" line="467"/>
+        <location filename="../src/app/core/image_controller.cpp" line="453"/>
+        <location filename="../src/app/core/image_controller.cpp" line="470"/>
         <source>Contour: %1 pts</source>
         <translation>Contour : %1 pts</translation>
     </message>

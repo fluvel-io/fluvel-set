@@ -93,9 +93,10 @@ Controls.Page {
                     onToggled: VideoSettings.temporalSmoothing = checked
                 }
 
+                // Used by both cycles.
                 Kirigami.Separator {
                     Kirigami.FormData.isSection: true
-                    Kirigami.FormData.label: qsTr("Cycle 1: data")
+                    Kirigami.FormData.label: qsTr("Contour")
                 }
 
                 Controls.ComboBox {
@@ -104,6 +105,11 @@ Controls.Page {
                     model: [qsTr("4-connected (Von Neumann)"), qsTr("8-connected (Moore)")]
                     currentIndex: VideoSettings.connectivity === 8 ? 1 : 0
                     onActivated: index => VideoSettings.connectivity = index === 1 ? 8 : 4
+                }
+
+                Kirigami.Separator {
+                    Kirigami.FormData.isSection: true
+                    Kirigami.FormData.label: qsTr("Cycle 1: data")
                 }
 
                 Controls.SpinBox {
